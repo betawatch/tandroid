@@ -1,41 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class n12 extends FrameLayout {
-    private final Path a;
-    public final ue3 b;
+public final class n12 extends nt0 {
+    public final /* synthetic */ ChatActivityEnterView H;
 
-    public n12(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new ue3((byte) 9);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n12(ChatActivityEnterView chatActivityEnterView, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.H = chatActivityEnterView;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = bm.M(20.0f);
-        RectF rectF = bm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, xw7.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), bm.M(6.0f) + getPaddingTop());
-        ue3 ue3Var = this.b;
-        ue3Var.q(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        ue3Var.q(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 1) {
+            return;
+        }
+        chatActivityEnterView.R3.i(f);
     }
 }

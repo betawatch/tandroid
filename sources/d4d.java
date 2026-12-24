@@ -1,32 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class d4d extends rm3 {
-    public final ShapeDrawable H;
-    public final /* synthetic */ s4d I;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d4d implements View.OnApplyWindowInsetsListener {
+    public rqd a = null;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ x78 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d4d(s4d s4dVar, Context context) {
-        super(context);
-        this.I = s4dVar;
-        this.H = p0c.Z(bm.M(22.0f), s4dVar.getThemedColor(p0c.X5));
+    public d4d(View view, x78 x78Var) {
+        this.b = view;
+        this.c = x78Var;
     }
 
-    @Override // rm3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(p0c.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        rqd h = rqd.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        x78 x78Var = this.c;
+        if (i < 30) {
+            e4d.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return x78Var.A1(view, h).g();
+            }
         }
-        super.dispatchDraw(canvas);
+        this.a = h;
+        rqd A1 = x78Var.A1(view, h);
+        if (i >= 30) {
+            return A1.g();
+        }
+        WeakHashMap weakHashMap = m4d.a;
+        c4d.c(view);
+        return A1.g();
     }
 }

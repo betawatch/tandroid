@@ -1,55 +1,96 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ay1 extends i02 {
-    public final Rect G;
-    public final /* synthetic */ ChatActivityEnterView H;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ay1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.H = chatActivityEnterView;
-        this.G = new Rect();
+public abstract /* synthetic */ class ay1 {
+    public static void a(zyb zybVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            zybVar.a(view.getUniqueDrawingId());
+        } else {
+            zybVar.b = true;
+        }
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        int i = ChatActivityEnterView.V7;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.k0()) {
-            if (chatActivityEnterView.p1 == null) {
-                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
-                chatActivityEnterView.p1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = bm.M(12.0f);
-            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.p1.draw(canvas);
-            return;
-        }
-        if (!chatActivityEnterView.b1) {
-            super.draw(canvas);
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Rect rect = this.G;
-        rect.set(0, 0, measuredWidth2, measuredHeight2);
-        rect.inset(bm.M(7.5f), bm.M(7.5f));
-        Drawable drawable = getCurrentState() == g02.b ? chatActivityEnterView.C4 : chatActivityEnterView.B4;
-        drawable.setBounds(rect);
-        drawable.draw(canvas);
+    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
+
+    public static /* synthetic */ RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
+
+    public static /* synthetic */ RenderNode d(String str) {
+        return new RenderNode(str);
+    }
+
+    public static /* synthetic */ MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
+
+    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
+
+    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static /* synthetic */ WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static /* synthetic */ void j() {
+    }
+
+    public static /* synthetic */ RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static /* synthetic */ void l() {
+    }
+
+    public static /* synthetic */ RenderNode m() {
+        return new RenderNode("giftLens");
+    }
+
+    public static /* synthetic */ void n() {
+    }
+
+    public static /* synthetic */ RenderNode o() {
+        return new RenderNode("giftLensBackdrop");
+    }
+
+    public static /* synthetic */ void p() {
+    }
+
+    public static /* synthetic */ RenderNode q() {
+        return new RenderNode("debug");
+    }
+
+    public static /* synthetic */ RenderNode r() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static /* synthetic */ RenderNode s() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static /* synthetic */ RenderNode t() {
+        return new RenderNode("styleMorph");
     }
 }

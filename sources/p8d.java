@@ -1,35 +1,44 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class p8d extends AnimatorListenerAdapter {
-    public final /* synthetic */ u22 a;
-    public final /* synthetic */ y5d b;
-    public final /* synthetic */ q8d c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p8d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ int c;
 
-    public p8d(q8d q8dVar, u22 u22Var, y5d y5dVar) {
-        this.c = q8dVar;
-        this.a = u22Var;
-        this.b = y5dVar;
+    public /* synthetic */ p8d(VoIPService voIPService, int i, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            bm.x1(this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$28(i);
+                break;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                break;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                break;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                break;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
+                break;
+            default:
+                voIPService.lambda$updateConnectionState$78(i);
+                break;
         }
     }
 }

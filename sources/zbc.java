@@ -1,25 +1,18 @@
 // default package
 
-import android.view.View;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zbc implements View.OnClickListener {
-    public final /* synthetic */ scc a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class zbc {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public zbc(scc sccVar) {
-        this.a = sccVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        scc sccVar = this.a;
-        if (sccVar.N) {
-            dk.g0(sccVar, -sccVar.a, null, sccVar.f(), null, false, sccVar.K, new jg1(this, (byte) 7), sccVar.getResourceProvider());
-            return;
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        sccVar.getMessagesController().k(sccVar.a, sccVar.getUserConfig().f(), null, sccVar, false, new ns4(sccVar, (byte) 3), new ubc(sccVar));
-        xw7.e().k(xw7.Q4, new Object[0]);
-        sccVar.T0(false);
     }
 }

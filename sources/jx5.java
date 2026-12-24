@@ -1,14 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jx5 {
-    public static final eyf c = new eyf(20);
-    public final String a;
-    public final String b;
+import android.os.Binder;
 
-    public jx5(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class jx5 extends Binder implements kx5 {
+    public static final /* synthetic */ int a = 0;
 }

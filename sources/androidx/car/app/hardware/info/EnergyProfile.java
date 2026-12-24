@@ -4,7 +4,7 @@ import androidx.car.app.hardware.common.CarValue;
 import j$.util.Objects;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class EnergyProfile {
     public static final int EVCONNECTOR_TYPE_CHADEMO = 3;
@@ -73,8 +73,8 @@ public final class EnergyProfile {
         return "[ evConnectorTypes: " + this.mEvConnectorTypes + ", fuelTypes: " + this.mFuelTypes + "]";
     }
 
-    public EnergyProfile(s64 s64Var) {
-        s64Var.getClass();
+    public EnergyProfile(xa4 xa4Var) {
+        xa4Var.getClass();
         throw null;
     }
 }

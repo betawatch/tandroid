@@ -1,35 +1,471 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.net.http.SslError;
+import android.os.Build;
+import android.text.TextUtils;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vx0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wx0 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class vx0 extends WebViewClient {
+    public boolean a = true;
+    public final ux0 b = new ux0(this, 0);
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ hy0 e;
 
-    public /* synthetic */ vx0(wx0 wx0Var, byte b) {
-        this.a = b;
-        this.b = wx0Var;
+    public vx0(hy0 hy0Var, boolean z, Context context) {
+        this.e = hy0Var;
+        this.c = z;
+        this.d = context;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        wx0 wx0Var = this.b;
-        switch (b) {
-            case 0:
-                by0 by0Var = wx0Var.d;
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    pk7.u1(by0Var.I).b4((TLRPC.TL_updates) tLObject, false);
-                }
-                bm.g3(new ax0(by0Var, (byte) 16));
-                break;
-            default:
-                bm.g3(new tw0(wx0Var, tLObject, tL_error, (byte) 1));
-                break;
+    @Override // android.webkit.WebViewClient
+    public final void doUpdateVisitedHistory(WebView webView, String str, boolean z) {
+        n31 n31Var;
+        boolean z2 = this.c;
+        hy0 hy0Var = this.e;
+        if (!z2 && ((n31Var = hy0Var.e) == null || !TextUtils.equals(n31Var.c, str))) {
+            n31 n31Var2 = new n31();
+            hy0Var.e = n31Var2;
+            n31Var2.a = Utilities.c.nextLong();
+            hy0Var.e.b = System.currentTimeMillis();
+            hy0Var.e.c = my0.r(hy0Var.getUrl());
+            hy0Var.e.d = zld.a(hy0Var);
+            sie.c(hy0Var.e);
         }
+        hy0Var.b("doUpdateVisitedHistory " + str + " " + z);
+        my0 my0Var = hy0Var.U;
+        if (my0Var != null) {
+            my0Var.G(!hy0Var.canGoBack(), !hy0Var.canGoForward());
+        }
+        super.doUpdateVisitedHistory(webView, str, z);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onPageCommitVisible(WebView webView, String str) {
+        my0 my0Var;
+        hy0 hy0Var = this.e;
+        hy0Var.b("onPageCommitVisible " + str);
+        boolean z = this.c;
+        if (z && !end.a("DOCUMENT_START_SCRIPT") && (my0Var = hy0Var.U) != null) {
+            boolean z2 = my0.U0;
+            if (my0Var.o()) {
+                hy0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
+            }
+        }
+        if (z) {
+            hy0Var.R = true;
+            String z22 = cn.z2(null, R.raw.webview_app_ext);
+            boolean z3 = g41.a;
+            hy0Var.c(z22.replace("$DEBUG$", "true"));
+        } else {
+            hy0Var.R = true;
+            String z23 = cn.z2(null, R.raw.webview_ext);
+            boolean z4 = g41.a;
+            hy0Var.c(z23.replace("$DEBUG$", "true"));
+            hy0Var.c(cn.z2(null, R.raw.webview_share));
+        }
+        super.onPageCommitVisible(webView, str);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onPageFinished(WebView webView, String str) {
+        my0 my0Var;
+        hy0 hy0Var = this.e;
+        hy0Var.b = true;
+        hy0Var.b("onPageFinished");
+        boolean z = this.c;
+        if (z && !end.a("DOCUMENT_START_SCRIPT") && (my0Var = hy0Var.U) != null) {
+            boolean z2 = my0.U0;
+            if (my0Var.o()) {
+                hy0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
+            }
+        }
+        my0 my0Var2 = hy0Var.U;
+        if (my0Var2 != null) {
+            my0Var2.S(str, true);
+        } else {
+            hy0Var.b("onPageFinished: no container");
+        }
+        if (z) {
+            hy0Var.R = true;
+            String z22 = cn.z2(null, R.raw.webview_app_ext);
+            boolean z3 = g41.a;
+            hy0Var.c(z22.replace("$DEBUG$", "true"));
+        } else {
+            hy0Var.R = true;
+            String z23 = cn.z2(null, R.raw.webview_ext);
+            boolean z4 = g41.a;
+            hy0Var.c(z23.replace("$DEBUG$", "true"));
+            hy0Var.c(cn.z2(null, R.raw.webview_share));
+        }
+        hy0Var.e();
+        my0 my0Var3 = hy0Var.U;
+        if (my0Var3 != null) {
+            if (!hy0Var.I) {
+                hy0Var.getUrl();
+            }
+            my0Var3.G(!hy0Var.canGoBack(), !hy0Var.canGoForward());
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x001a, code lost:
+    
+        if (r0.T0 == null) goto L11;
+     */
+    @Override // android.webkit.WebViewClient
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onPageStarted(WebView webView, String str, Bitmap bitmap) {
+        String str2;
+        my0 my0Var;
+        boolean z = this.c;
+        hy0 hy0Var = this.e;
+        if (z && (my0Var = hy0Var.U) != null) {
+            my0Var.w0++;
+        }
+        my0 my0Var2 = hy0Var.U;
+        if (my0Var2 != null) {
+            boolean z2 = my0.U0;
+        }
+        hy0Var.getSettings().setMediaPlaybackRequiresUserGesture(true);
+        i01 i01Var = hy0Var.J;
+        if (i01Var != null) {
+            i01Var.dismiss();
+            hy0Var.J = null;
+        }
+        hy0Var.e = null;
+        hy0Var.r = null;
+        hy0Var.s = false;
+        hy0Var.w = false;
+        hy0Var.Q = false;
+        hy0Var.b("onPageStarted " + str);
+        if (hy0Var.U != null && hy0Var.h && ((str2 = hy0Var.n) == null || !TextUtils.equals(str2, str))) {
+            cn.h3(this.b, 40L);
+        }
+        my0 my0Var3 = hy0Var.U;
+        if (my0Var3 != null) {
+            my0Var3.G(!hy0Var.canGoBack(), !hy0Var.canGoForward());
+        }
+        super.onPageStarted(webView, str, bitmap);
+        hy0Var.R = false;
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
+        String str = "onReceivedError: " + webResourceError.getErrorCode() + " " + ((Object) webResourceError.getDescription());
+        hy0 hy0Var = this.e;
+        hy0Var.b(str);
+        if (hy0Var.U != null && (webResourceRequest == null || webResourceRequest.isForMainFrame())) {
+            cn.r(this.b);
+            hy0Var.r = null;
+            hy0Var.s = false;
+            hy0Var.w = false;
+            hy0Var.Q = false;
+            hy0Var.N = false;
+            hy0Var.n = (webResourceRequest == null || webResourceRequest.getUrl() == null) ? hy0Var.getUrl() : webResourceRequest.getUrl().toString();
+            my0 my0Var = hy0Var.U;
+            hy0Var.O = null;
+            my0Var.F();
+            my0 my0Var2 = hy0Var.U;
+            hy0Var.S = null;
+            my0Var2.getClass();
+            my0 my0Var3 = hy0Var.U;
+            hy0Var.h = true;
+            webResourceError.getErrorCode();
+            my0Var3.B(true, webResourceError.getDescription() != null ? webResourceError.getDescription().toString() : null);
+        }
+        super.onReceivedError(webView, webResourceRequest, webResourceError);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
+        super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
+        StringBuilder sb = new StringBuilder("onReceivedHttpError: statusCode=");
+        sb.append(webResourceResponse == null ? null : Integer.valueOf(webResourceResponse.getStatusCode()));
+        sb.append(" request=");
+        sb.append(webResourceRequest == null ? null : webResourceRequest.getUrl());
+        String sb2 = sb.toString();
+        hy0 hy0Var = this.e;
+        hy0Var.b(sb2);
+        if (hy0Var.U != null) {
+            if ((webResourceRequest == null || webResourceRequest.isForMainFrame()) && webResourceResponse != null && TextUtils.isEmpty(webResourceResponse.getMimeType())) {
+                cn.r(this.b);
+                hy0Var.r = null;
+                hy0Var.s = false;
+                hy0Var.w = false;
+                hy0Var.Q = false;
+                hy0Var.N = false;
+                hy0Var.n = (webResourceRequest == null || webResourceRequest.getUrl() == null) ? hy0Var.getUrl() : webResourceRequest.getUrl().toString();
+                my0 my0Var = hy0Var.U;
+                hy0Var.O = null;
+                my0Var.F();
+                my0 my0Var2 = hy0Var.U;
+                hy0Var.S = null;
+                my0Var2.getClass();
+                my0 my0Var3 = hy0Var.U;
+                hy0Var.h = true;
+                webResourceResponse.getStatusCode();
+                my0Var3.B(true, webResourceResponse.getReasonPhrase());
+            }
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
+        StringBuilder sb = new StringBuilder("onReceivedSslError: error=");
+        sb.append(sslError);
+        sb.append(" url=");
+        sb.append(sslError == null ? null : sslError.getUrl());
+        this.e.b(sb.toString());
+        sslErrorHandler.cancel();
+        super.onReceivedSslError(webView, sslErrorHandler, sslError);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        int i = Build.VERSION.SDK_INT;
+        hy0 hy0Var = this.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("onRenderProcessGone priority=");
+            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
+            sb.append(" didCrash=");
+            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
+            hy0Var.b(sb.toString());
+        } else {
+            hy0Var.b("onRenderProcessGone");
+        }
+        try {
+            if (!cn.O1(hy0Var.getContext())) {
+                return true;
+            }
+            Context context = hy0Var.getContext();
+            my0 my0Var = hy0Var.U;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, my0Var == null ? null : my0Var.e, context);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = xo6.M0(2131752027, null);
+            efVar.X = cn.R2(xo6.M0(2131752028, null), -1, 0, new ux0(this, (byte) 2), null);
+            alertDialog$Builder.j(xo6.M0(2131747393, null), null);
+            efVar.setOnDismissListener(new n1(this, (byte) 7));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            tk4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
+        HttpURLConnection httpURLConnection;
+        StringBuilder sb = new StringBuilder("shouldInterceptRequest ");
+        HttpURLConnection httpURLConnection2 = null;
+        sb.append(webResourceRequest == null ? null : webResourceRequest.getUrl());
+        String sb2 = sb.toString();
+        hy0 hy0Var = this.e;
+        hy0Var.b(sb2);
+        if (webResourceRequest != null && my0.n(webResourceRequest.getUrl())) {
+            hy0Var.b("proxying ton");
+            this.a = false;
+            return my0.K(webResourceRequest.getMethod(), webResourceRequest.getUrl().toString(), webResourceRequest.getRequestHeaders());
+        }
+        if (!this.c && hy0Var.f != null && this.a) {
+            byte b = 1;
+            try {
+                httpURLConnection = (HttpURLConnection) new URL(webResourceRequest.getUrl().toString()).openConnection();
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                httpURLConnection.setRequestMethod(webResourceRequest.getMethod());
+                if (webResourceRequest.getRequestHeaders() != null) {
+                    for (Map.Entry<String, String> entry : webResourceRequest.getRequestHeaders().entrySet()) {
+                        httpURLConnection.setRequestProperty(entry.getKey(), entry.getValue());
+                    }
+                }
+                httpURLConnection.connect();
+                HashMap hashMap = new HashMap();
+                for (Map.Entry<String, List<String>> entry2 : httpURLConnection.getHeaderFields().entrySet()) {
+                    String key = entry2.getKey();
+                    if (key != null) {
+                        hashMap.put(key, TextUtils.join(", ", entry2.getValue()));
+                        if (!hy0Var.I && ("cross-origin-resource-policy".equals(key.toLowerCase()) || "cross-origin-embedder-policy".equals(key.toLowerCase()))) {
+                            Iterator<String> it = entry2.getValue().iterator();
+                            while (true) {
+                                if (!it.hasNext()) {
+                                    break;
+                                }
+                                String next = it.next();
+                                if (next != null && !"unsafe-none".equals(next.toLowerCase()) && !"same-site".equals(next.toLowerCase())) {
+                                    hy0Var.b("<!> dangerous header CORS policy: " + key + ": " + next + " from " + webResourceRequest.getMethod() + " " + webResourceRequest.getUrl());
+                                    hy0Var.I = true;
+                                    cn.g3(new ux0(this, b));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                String contentType = httpURLConnection.getContentType();
+                String contentEncoding = httpURLConnection.getContentEncoding();
+                if (contentType.indexOf("; ") >= 0) {
+                    String[] split = contentType.split("; ");
+                    if (!TextUtils.isEmpty(split[0])) {
+                        contentType = split[0];
+                    }
+                    for (int i = 1; i < split.length; i++) {
+                        if (split[i].startsWith("charset=")) {
+                            contentEncoding = split[i].substring(8);
+                        }
+                    }
+                }
+                this.a = false;
+                return new WebResourceResponse(contentType, contentEncoding, httpURLConnection.getResponseCode(), httpURLConnection.getResponseMessage(), hashMap, httpURLConnection.getInputStream());
+            } catch (Exception e2) {
+                e = e2;
+                httpURLConnection2 = httpURLConnection;
+                tk4.g(e, true);
+                if (httpURLConnection2 != null) {
+                    httpURLConnection2.disconnect();
+                }
+                this.a = false;
+                return super.shouldInterceptRequest(webView, webResourceRequest);
+            }
+        }
+        this.a = false;
+        return super.shouldInterceptRequest(webView, webResourceRequest);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        px0 px0Var;
+        if (str != null && !str.trim().startsWith("sms:")) {
+            boolean startsWith = str.trim().startsWith("tel:");
+            Context context = this.d;
+            hy0 hy0Var = this.e;
+            if (startsWith) {
+                if (hy0Var.f != null) {
+                    px0 px0Var2 = hy0Var.U.c;
+                    if (px0Var2 != null) {
+                        px0Var2.j();
+                    } else {
+                        Runnable runnable = hy0Var.b0;
+                        if (runnable != null) {
+                            runnable.run();
+                            hy0Var.b0 = null;
+                        }
+                    }
+                }
+                m31.u(context, str);
+                return true;
+            }
+            Uri parse = Uri.parse(str);
+            boolean z = this.c;
+            if (!z) {
+                if (m31.n(context, str, true)) {
+                    hy0Var.b("shouldOverrideUrlLoading(" + str + ") = true (openInExternalBrowser)");
+                    if (!hy0Var.b && !hy0Var.canGoBack()) {
+                        px0 px0Var3 = hy0Var.U.c;
+                        if (px0Var3 != null) {
+                            px0Var3.j();
+                            return true;
+                        }
+                        Runnable runnable2 = hy0Var.b0;
+                        if (runnable2 != null) {
+                            runnable2.run();
+                            hy0Var.b0 = null;
+                        }
+                    }
+                    return true;
+                }
+                if (str.startsWith("intent://") || (parse != null && parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent"))) {
+                    try {
+                        String stringExtra = Intent.parseUri(parse.toString(), 1).getStringExtra("browser_fallback_url");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            hy0Var.loadUrl(stringExtra);
+                            return true;
+                        }
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                    }
+                }
+                if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
+                    hy0Var.b("shouldOverrideUrlLoading(" + str + ") = true (browser open)");
+                    m31.r(hy0Var.getContext(), parse, true, true);
+                    return true;
+                }
+            }
+            if (hy0Var.U == null || !m31.g(parse, false, null)) {
+                if (parse != null) {
+                    parse.toString();
+                }
+                hy0Var.b("shouldOverrideUrlLoading(" + str + ") = false");
+                return false;
+            }
+            if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
+                if (pq7.v1(hy0Var.U.Q).P3 != null && pq7.v1(hy0Var.U.Q).P3.contains(parse.getScheme())) {
+                    my0 my0Var = hy0Var.U;
+                    if (hy0Var.f != null) {
+                        px0 px0Var4 = my0Var.c;
+                        if (px0Var4 != null) {
+                            px0Var4.j();
+                        } else {
+                            Runnable runnable3 = hy0Var.b0;
+                            if (runnable3 != null) {
+                                runnable3.run();
+                                hy0Var.b0 = null;
+                            }
+                        }
+                        my0 my0Var2 = hy0Var.f.U;
+                        if (my0Var2 != null && (px0Var = my0Var2.c) != null) {
+                            px0Var.b();
+                        }
+                    }
+                    my0Var.E(parse, null, !my0Var.s0, false, false);
+                }
+                hy0Var.b("shouldOverrideUrlLoading(" + str + ") = true");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedError(WebView webView, int i, String str, String str2) {
+        this.e.b("onReceivedError: " + i + " " + str + " url=" + str2);
+        super.onReceivedError(webView, i, str, str2);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        hy0 hy0Var = this.e;
+        hy0Var.b("shouldInterceptRequest " + str);
+        boolean z = my0.U0;
+        if (str != null && my0.n(Uri.parse(str))) {
+            hy0Var.b("proxying ton");
+            return my0.K("GET", str, null);
+        }
+        return super.shouldInterceptRequest(webView, str);
     }
 }

@@ -1,39 +1,46 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x6b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a7b b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class x6b {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public /* synthetic */ x6b(a7b a7bVar, byte b) {
-        this.a = b;
-        this.b = a7bVar;
+    public x6b(long j, int i, long j2) {
+        alf.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a7b a7bVar = this.b;
-        switch (b) {
-            case 0:
-                a7bVar.invalidate();
-                bm.g3(new x6b(a7bVar, (byte) 1));
-                break;
-            default:
-                z6b z6bVar = a7bVar.e;
-                if (z6bVar != null) {
-                    a7bVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((oz8) z6bVar).b;
-                    RectF rectF = ProfileActivity.g7;
-                    profileActivity.r.setTranslationX(profileActivity.m2(profileActivity.I6, profileActivity.K6));
-                    profileActivity.r.setTranslationY(profileActivity.n2(profileActivity.L6));
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && x6b.class == obj.getClass()) {
+            x6b x6bVar = (x6b) obj;
+            if (this.a == x6bVar.a && this.b == x6bVar.b && this.c == x6bVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        String str = ayc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = j19.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

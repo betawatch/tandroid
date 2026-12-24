@@ -1,40 +1,39 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class da8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jb8 b;
+public final class da8 implements TextWatcher {
+    public final /* synthetic */ ea8 a;
 
-    public /* synthetic */ da8(jb8 jb8Var, byte b) {
-        this.a = b;
-        this.b = jb8Var;
+    public da8(ea8 ea8Var) {
+        this.a = ea8Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        jb8 jb8Var = this.b;
-        switch (b) {
-            case 0:
-                jb8Var.getClass();
-                bm.g3(new w38((Object) jb8Var, (Object) tL_error, (Object) tLObject, (byte) 1));
-                break;
-            case 1:
-                jb8Var.getClass();
-                bm.g3(new b08(jb8Var, tL_error, (byte) 15));
-                break;
-            case 2:
-                jb8Var.getClass();
-                bm.g3(new z98(jb8Var, (byte) 5));
-                break;
-            default:
-                bm.g3(new b08(jb8Var, tLObject, (byte) 14));
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable == null ? "" : editable.toString();
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
         }
+        boolean z = obj.isEmpty() || ".".equals(obj);
+        jl i = z ? null : jl.i(obj, kl.b);
+        if (z || i != null) {
+            this.a.A0(z ? 0L : i.b);
+        } else {
+            editable.delete(obj.length() - 1, obj.length());
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

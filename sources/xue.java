@@ -1,91 +1,223 @@
 // default package
 
-import java.util.ArrayList;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.Collection;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class xue {
-    public static void a(ArrayList arrayList) {
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            os2 os2Var = (os2) obj;
-            h83 h83Var = new h83(os2Var);
-            for (kb9 kb9Var : os2Var.b) {
-                boolean z = os2Var.e;
-                i83 i83Var = new i83(kb9Var, z);
-                if (!hashMap.containsKey(i83Var)) {
-                    hashMap.put(i83Var, new HashSet());
-                }
-                Set set = (Set) hashMap.get(i83Var);
-                if (!set.isEmpty() && !z) {
-                    throw new IllegalArgumentException("Multiple components provide " + kb9Var + ".");
-                }
-                set.add(h83Var);
-            }
-        }
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            for (h83 h83Var2 : (Set) it.next()) {
-                for (ih3 ih3Var : h83Var2.a.c) {
-                    if (ih3Var.c == 0) {
-                        Set<h83> set2 = (Set) hashMap.get(new i83(ih3Var.a, ih3Var.b == 2));
-                        if (set2 != null) {
-                            for (h83 h83Var3 : set2) {
-                                h83Var2.b.add(h83Var3);
-                                h83Var3.c.add(h83Var2);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        HashSet hashSet = new HashSet();
-        Iterator it2 = hashMap.values().iterator();
-        while (it2.hasNext()) {
-            hashSet.addAll((Set) it2.next());
-        }
-        HashSet hashSet2 = new HashSet();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            h83 h83Var4 = (h83) it3.next();
-            if (h83Var4.c.isEmpty()) {
-                hashSet2.add(h83Var4);
-            }
-        }
-        while (!hashSet2.isEmpty()) {
-            h83 h83Var5 = (h83) hashSet2.iterator().next();
-            hashSet2.remove(h83Var5);
-            i++;
-            Iterator it4 = h83Var5.b.iterator();
-            while (it4.hasNext()) {
-                h83 h83Var6 = (h83) it4.next();
-                h83Var6.c.remove(h83Var5);
-                if (h83Var6.c.isEmpty()) {
-                    hashSet2.add(h83Var6);
-                }
-            }
-        }
-        if (i == arrayList.size()) {
+public final class xue extends ske implements RandomAccess, mve {
+    public static final int[] d;
+    public static final xue e;
+    public int[] b;
+    public int c;
+
+    static {
+        int[] iArr = new int[0];
+        d = iArr;
+        e = new xue(iArr, 0, false);
+    }
+
+    public xue(int[] iArr, int i, boolean z) {
+        super(z);
+        this.b = iArr;
+        this.c = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        int intValue = ((Integer) obj).intValue();
+        c();
+        if (i < 0 || i > (i2 = this.c)) {
+            hv3.e(y50.h(i, this.c, "Index:", ", Size:"));
             return;
         }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it5 = hashSet.iterator();
-        while (it5.hasNext()) {
-            h83 h83Var7 = (h83) it5.next();
-            if (!h83Var7.c.isEmpty() && !h83Var7.b.isEmpty()) {
-                arrayList2.add(h83Var7.a);
+        int i3 = i + 1;
+        int[] iArr = this.b;
+        int length = iArr.length;
+        if (i2 < length) {
+            System.arraycopy(iArr, i, iArr, i3, i2 - i);
+        } else {
+            int[] iArr2 = new int[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, iArr2, 0, i);
+            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
+            this.b = iArr2;
+        }
+        this.b[i] = intValue;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // ske, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        c();
+        Charset charset = xve.a;
+        collection.getClass();
+        if (!(collection instanceof xue)) {
+            return super.addAll(collection);
+        }
+        xue xueVar = (xue) collection;
+        int i = xueVar.c;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.c;
+        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        int[] iArr = this.b;
+        if (i3 > iArr.length) {
+            iArr = Arrays.copyOf(iArr, i3);
+            this.b = iArr;
+        }
+        System.arraycopy(xueVar.b, 0, iArr, this.c, xueVar.c);
+        this.c = i3;
+        ((AbstractList) this).modCount++;
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) != -1;
+    }
+
+    @Override // ske, java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof xue)) {
+            return super.equals(obj);
+        }
+        xue xueVar = (xue) obj;
+        if (this.c != xueVar.c) {
+            return false;
+        }
+        int[] iArr = xueVar.b;
+        for (int i = 0; i < this.c; i++) {
+            if (this.b[i] != iArr[i]) {
+                return false;
             }
         }
-        throw new jh3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        return true;
+    }
+
+    public final int g(int i) {
+        k(i);
+        return this.b[i];
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        k(i);
+        return Integer.valueOf(this.b[i]);
+    }
+
+    public final void h(int i) {
+        c();
+        int i2 = this.c;
+        int[] iArr = this.b;
+        int length = iArr.length;
+        if (i2 == length) {
+            iArr = new int[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, iArr, 0, this.c);
+            this.b = iArr;
+        }
+        int i3 = this.c;
+        this.c = i3 + 1;
+        iArr[i3] = i;
+    }
+
+    @Override // ske, java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            i = (i * 31) + this.b[i2];
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return -1;
+        }
+        int intValue = ((Integer) obj).intValue();
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (this.b[i2] == intValue) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    public final void k(int i) {
+        if (i < 0 || i >= this.c) {
+            hv3.e(y50.h(i, this.c, "Index:", ", Size:"));
+        }
+    }
+
+    @Override // ske, java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object remove(int i) {
+        c();
+        k(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        c();
+        if (i2 < i) {
+            hv3.e("toIndex < fromIndex");
+            return;
+        }
+        int[] iArr = this.b;
+        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
+        this.c -= i2 - i;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+        int intValue = ((Integer) obj).intValue();
+        c();
+        k(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        iArr[i] = intValue;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // qve
+    public final /* bridge */ /* synthetic */ qve zzd(int i) {
+        if (i >= this.c) {
+            return new xue(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
+        }
+        qf8.d();
+        return null;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        h(((Integer) obj).intValue());
+        return true;
     }
 }

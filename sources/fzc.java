@@ -1,36 +1,126 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.content.res.ColorStateList;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fzc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
+public final class fzc extends izc {
+    public lr d;
+    public float e;
+    public lr f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    public /* synthetic */ fzc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
+    @Override // hzc
+    public final boolean a() {
+        return this.f.o() || this.d.o();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
-                break;
-            default:
-                voIPService.lambda$startGroupCall$25(tL_error);
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
+    @Override // hzc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(int[] iArr) {
+        boolean z;
+        lr lrVar;
+        lr lrVar2 = this.f;
+        boolean z2 = true;
+        if (lrVar2.o()) {
+            ColorStateList colorStateList = (ColorStateList) lrVar2.d;
+            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
+            if (colorForState != lrVar2.b) {
+                lrVar2.b = colorForState;
+                z = true;
+                lrVar = this.d;
+                if (lrVar.o()) {
+                    ColorStateList colorStateList2 = (ColorStateList) lrVar.d;
+                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
+                    if (colorForState2 != lrVar.b) {
+                        lrVar.b = colorForState2;
+                        return z | z2;
+                    }
+                }
+                z2 = false;
+                return z | z2;
+            }
         }
+        z = false;
+        lrVar = this.d;
+        if (lrVar.o()) {
+        }
+        z2 = false;
+        return z | z2;
+    }
+
+    public float getFillAlpha() {
+        return this.h;
+    }
+
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
+        return this.i;
+    }
+
+    public void setFillAlpha(float f) {
+        this.h = f;
+    }
+
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

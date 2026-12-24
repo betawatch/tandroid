@@ -1,12 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class f4f {
-    public static umd a(Context context) {
-        saf.h(context);
-        return new umd(context, new ond());
+public final class f4f implements y68 {
+    public static final f4f a = new f4f();
+
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

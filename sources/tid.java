@@ -1,94 +1,97 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class tid extends oid implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final tid x;
-    public transient sid n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class tid extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public ofd c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new tid(objArr, objArr);
+    public tid(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setSingleLine(true);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(21);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cn.r1("fonts/rmedium.ttf"));
+        addView(textView);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImportantForAccessibility(2);
+        addView(imageView, mgf.c(16.0f, 16));
     }
 
-    public tid(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // oid
-    public final int c(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+    public final void a() {
+        float height = (((getHeight() * 0.5f) - cn.M(19.0f)) * this.d) + cn.M(19.0f);
+        float width = getWidth() - (c() * 0.5f);
+        TextView textView = this.a;
+        textView.setPivotX(textView.getWidth());
+        textView.setPivotY(textView.getHeight() * 0.5f);
+        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
+        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
+        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
+        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
+        ImageView imageView = this.b;
+        imageView.setTranslationX(width - cn.M(8.0f));
+        imageView.setTranslationY(height - cn.M(8.0f));
+        imageView.setAlpha(1.0f - this.d);
+        ofd ofdVar = this.c;
+        if (ofdVar != null) {
+            ofdVar.setTranslationX(width - cn.M(20.0f));
+            this.c.setTranslationY(height - cn.M(20.0f));
+            this.c.setPivotX(cn.M(20.0f));
+            this.c.setPivotY(cn.M(20.0f));
+            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
+            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
+            this.c.setAlpha(this.f ? 0.0f : this.d);
         }
-        int length = this.s.length;
-        return false;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final float b() {
+        return ((cn.M(7.0f) - cn.M(2.0f)) * this.d) + cn.M(2.0f);
+    }
+
+    public final float c() {
+        return ((cn.M(23.0f) - cn.M(16.0f)) * this.d) + cn.M(16.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.a;
+        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
+        this.b.layout(0, 0, cn.M(16.0f), cn.M(16.0f));
+        ofd ofdVar = this.c;
+        if (ofdVar != null) {
+            ofdVar.layout(0, 0, cn.M(40.0f), cn.M(40.0f));
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+        a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30);
+        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30));
+        ofd ofdVar = this.c;
+        if (ofdVar != null) {
+            ofdVar.measure(View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30));
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // oid
-    public final int i() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        sid sidVar = this.n;
-        if (sidVar == null) {
-            pid pidVar = rid.n;
-            sidVar = sid.s;
-            this.n = sidVar;
-        }
-        return sidVar.listIterator(0);
-    }
-
-    @Override // oid
-    public final int j() {
-        return 0;
-    }
-
-    @Override // oid
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + xyb.A(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(cn.M(40.0f), i2));
     }
 }

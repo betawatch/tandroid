@@ -1,34 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p21 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f31 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class p21 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-    public /* synthetic */ p21(f31 f31Var, byte b) {
-        this.a = b;
-        this.b = f31Var;
+    public p21(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f31 f31Var = this.b;
-        switch (b) {
+    public final String toString() {
+        switch (this.a) {
             case 0:
-                f31Var.onExitTransitionStart();
-                break;
-            case 1:
-                f31Var.onEnterTransitionStart();
-                break;
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return xyb.i(sb, this.d, "}");
             default:
-                try {
-                    f31Var.performHapticFeedback(3, 2);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
+                return super.toString();
         }
+    }
+
+    public /* synthetic */ p21() {
     }
 }

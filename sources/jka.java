@@ -1,37 +1,18 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_changeAuthorizationSettings;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class jka extends ry0 {
-    public TLRPC.TL_authorization h1;
-    public SessionsActivity i1;
-    public fd9 j1;
+public final class jka implements View.OnLayoutChangeListener {
+    public final /* synthetic */ nka a;
 
-    public final void A0() {
-        TLMethod_account_changeAuthorizationSettings tLMethod_account_changeAuthorizationSettings = new TLMethod_account_changeAuthorizationSettings();
-        TLRPC.TL_authorization tL_authorization = this.h1;
-        tLMethod_account_changeAuthorizationSettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
-        tLMethod_account_changeAuthorizationSettings.call_requests_disabled = tL_authorization.call_requests_disabled;
-        tLMethod_account_changeAuthorizationSettings.flags = 3;
-        tLMethod_account_changeAuthorizationSettings.hash = tL_authorization.hash;
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_changeAuthorizationSettings, new eh2((byte) 0));
+    public jka(nka nkaVar) {
+        this.a = nkaVar;
     }
 
-    @Override // ry0, android.app.Dialog
-    public final void show() {
-        super.show();
-        this.j1.d();
-    }
-
-    public final void z0(String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        alertDialog$Builder.e(new CharSequence[]{wi6.M0(2131751723, null)}, new ii((Object) this, (Object) str, (byte) 11));
-        alertDialog$Builder.o();
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.W0();
     }
 }

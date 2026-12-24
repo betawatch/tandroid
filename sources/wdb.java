@@ -1,22 +1,40 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class wdb extends Drawable {
-    public final void a() {
-        tj2 e = tj2.e();
-        tj2.d();
-        e.d.add(this);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class wdb extends tdb {
+    public final boolean c;
+    public final ImageReceiver d;
+
+    public wdb(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        djb.m1(imageReceiver, stargiftattributemodel.document, j38.p2);
     }
 
-    public abstract void c(boolean z);
+    @Override // tdb
+    public final void a() {
+        if (this.c) {
+            this.d.J();
+        }
+    }
 
-    public abstract void d();
+    @Override // tdb
+    public final boolean b() {
+        return this.d.x() != null;
+    }
 
-    public abstract void e();
-
-    public void b(int i) {
+    public wdb(yg0 yg0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = yg0Var.getImageReceiver();
     }
 }

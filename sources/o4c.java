@@ -1,42 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class o4c implements t3a {
-    public final t3a a;
-    public final long b;
+import org.telegram.tgnet.TLRPC;
 
-    public o4c(t3a t3aVar, long j) {
-        this.a = t3aVar;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class o4c {
+    public final long a;
+    public final TLRPC.InputFile b;
+    public final TLRPC.InputEncryptedFile c;
+    public final byte[] d;
+    public final byte[] e;
 
-    @Override // t3a
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // t3a
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override // t3a
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override // t3a
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override // t3a
-    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
-        int r = this.a.r(fn4Var, ic3Var, i);
-        if (r == -4) {
-            ic3Var.e += this.b;
-        }
-        return r;
+    public o4c(long j, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2) {
+        this.a = j;
+        this.b = inputFile;
+        this.c = inputEncryptedFile;
+        this.d = bArr;
+        this.e = bArr2;
     }
 }

@@ -4,21 +4,21 @@ import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class NotificationBadge$ApexHomeBadger implements lw7 {
-    @Override // lw7
+public class NotificationBadge$ApexHomeBadger implements w28 {
+    @Override // w28
     public final void a(int i) {
         Intent intent = new Intent("com.anddoes.launcher.COUNTER_CHANGED");
-        intent.putExtra("package", nw7.d.getPackageName());
+        intent.putExtra("package", z28.d.getPackageName());
         intent.putExtra("count", i);
-        intent.putExtra("class", nw7.d.getClassName());
-        if (nw7.a(intent)) {
-            bm.g3(new bl(intent, (byte) 2));
+        intent.putExtra("class", z28.d.getClassName());
+        if (z28.a(intent)) {
+            cn.g3(new cm(intent, (byte) 2));
         }
     }
 
-    @Override // lw7
+    @Override // w28
     public final List b() {
         return Arrays.asList("com.anddoes.launcher");
     }

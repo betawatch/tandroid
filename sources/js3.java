@@ -1,189 +1,151 @@
 // default package
 
-import javax.security.auth.x500.X500Principal;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class js3 {
-    public final String a;
-    public final int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public char[] g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class js3 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public js3(X500Principal x500Principal) {
-        String name = x500Principal.getName("RFC2253");
-        this.a = name;
-        this.b = name.length();
+    public /* synthetic */ js3(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public final int a(int i) {
-        int i2;
-        int i3;
-        int i4 = i + 1;
-        int i5 = this.b;
-        String str = this.a;
-        if (i4 >= i5) {
-            cub.b(o40.j("Malformed DN: ", str));
-            return 0;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 2:
+                q78 q78Var = (q78) view;
+                float min = Math.min(19.0f, (float) Math.floor(q78Var.f + 1.0f));
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                ValueAnimator valueAnimator = q78Var.I;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(q78Var.f, min);
+                q78Var.I = ofFloat;
+                ofFloat.setDuration(250L);
+                q78Var.I.addUpdateListener(new k12(q78Var, x, y, (byte) 6));
+                q78Var.I.start();
+                return true;
+            case 3:
+                jbc jbcVar = (jbc) view;
+                int i = jbcVar.g6;
+                if (jbcVar.Ne != 2 || x57.e0(i).T() == null) {
+                    return false;
+                }
+                boolean V5 = jbcVar.getMessageObject().V5(pm9.b(x57.e0(i).T()), false);
+                jbcVar.M3(jbcVar.getMessageObject(), null, false, false, false, false);
+                jbcVar.requestLayout();
+                lm9.b(false);
+                if (V5) {
+                    mbc mbcVar = jbcVar.Oe;
+                    lm9.d(mbcVar.y, null, mbcVar.r[1], null, motionEvent.getX(), motionEvent.getY(), pm9.b(x57.e0(i).T()), jbcVar.g6, 0);
+                    lm9.f();
+                }
+                jbcVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
+                return true;
+            default:
+                return super.onDoubleTap(motionEvent);
         }
-        char[] cArr = this.g;
-        char c = cArr[i];
-        if (c >= '0' && c <= '9') {
-            i2 = c - '0';
-        } else if (c >= 'a' && c <= 'f') {
-            i2 = c - 'W';
-        } else {
-            if (c < 'A' || c > 'F') {
-                cub.b(o40.j("Malformed DN: ", str));
-                return 0;
-            }
-            i2 = c - '7';
-        }
-        char c2 = cArr[i4];
-        if (c2 >= '0' && c2 <= '9') {
-            i3 = c2 - '0';
-        } else if (c2 >= 'a' && c2 <= 'f') {
-            i3 = c2 - 'W';
-        } else {
-            if (c2 < 'A' || c2 > 'F') {
-                cub.b(o40.j("Malformed DN: ", str));
-                return 0;
-            }
-            i3 = c2 - '7';
-        }
-        return (i2 << 4) + i3;
     }
 
-    public final char b() {
-        int i;
-        int i2 = this.c + 1;
-        this.c = i2;
-        int i3 = this.b;
-        if (i2 == i3) {
-            ad5.o(this.a, "Unexpected end of DN: ");
-            return (char) 0;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ks3 ks3Var = (ks3) view;
+                ks3Var.n = true;
+                ks3Var.a();
+                return true;
+            case 2:
+                ((q78) view).H.forceFinished(true);
+            case 1:
+                return true;
+            default:
+                return super.onDown(motionEvent);
         }
-        char c = this.g[i2];
-        if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
-            switch (c) {
-                default:
-                    switch (c) {
-                        case xw7.v0 /* 59 */:
-                        case xw7.w0 /* 60 */:
-                        case xw7.x0 /* 61 */:
-                        case xw7.y0 /* 62 */:
-                            break;
-                        default:
-                            int a = a(i2);
-                            this.c++;
-                            if (a >= 128) {
-                                if (a < 192 || a > 247) {
-                                    return '?';
-                                }
-                                if (a <= 223) {
-                                    a &= 31;
-                                    i = 1;
-                                } else if (a <= 239) {
-                                    a &= 15;
-                                    i = 2;
-                                } else {
-                                    a &= 7;
-                                    i = 3;
-                                }
-                                for (int i4 = 0; i4 < i; i4++) {
-                                    int i5 = this.c;
-                                    int i6 = i5 + 1;
-                                    this.c = i6;
-                                    if (i6 == i3 || this.g[i6] != '\\') {
-                                        return '?';
-                                    }
-                                    int i7 = i5 + 2;
-                                    this.c = i7;
-                                    int a2 = a(i7);
-                                    this.c++;
-                                    if ((a2 & xw7.V2) != 128) {
-                                        return '?';
-                                    }
-                                    a = (a << 6) + (a2 & 63);
-                                }
-                            }
-                            return (char) a;
-                    }
-                case '*':
-                case '+':
-                case ',':
-                    return c;
-            }
-        }
-        return c;
     }
 
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        char c;
-        char c2;
-        char c3;
-        while (true) {
-            i = this.c;
-            i2 = this.b;
-            if (i >= i2 || this.g[i] != ' ') {
-                break;
-            }
-            this.c = i + 1;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        switch (this.a) {
+            case 2:
+                q78 q78Var = (q78) this.b;
+                q78Var.S = 0;
+                q78Var.R = 0;
+                q78Var.H.fling(0, 0, (int) (-f), (int) (-f2), TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                q78Var.postInvalidateOnAnimation();
+                return true;
+            default:
+                return super.onFling(motionEvent, motionEvent2, f, f2);
         }
-        if (i == i2) {
-            return null;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                g25 g25Var = ((ks3) view).a;
+                g25Var.d -= f * 0.5f;
+                g25Var.i -= f2 * 0.05f;
+                return true;
+            case 1:
+            default:
+                return super.onScroll(motionEvent, motionEvent2, f, f2);
+            case 2:
+                ((q78) view).c(f, f2);
+                return true;
         }
-        this.d = i;
-        this.c = i + 1;
-        while (true) {
-            i3 = this.c;
-            if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
-                break;
-            }
-            this.c = i3 + 1;
-        }
-        String str = this.a;
-        if (i3 >= i2) {
-            cub.b(o40.j("Unexpected end of DN: ", str));
-            return null;
-        }
-        this.e = i3;
-        if (this.g[i3] == ' ') {
-            while (true) {
-                i3 = this.c;
-                if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ks3 ks3Var = (ks3) view;
+                g25 g25Var = ks3Var.a;
+                if (Math.abs(g25Var.d) <= 10.0f) {
+                    float max = Math.max(1.0f, ks3Var.getWidth() / 2.0f);
+                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    ks3Var.a();
+                    float f = g25Var.d;
+                    float f2 = g25Var.i;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ks3Var.d = ofFloat;
+                    ofFloat.setDuration(220L);
+                    ks3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
+                    ks3Var.d.addUpdateListener(new vn(this, f, x, f2, y, (byte) 2));
+                    ks3Var.d.addListener(new zi2((Object) this, (byte) 16));
+                    ks3Var.d.start();
                     break;
                 }
-                this.c = i3 + 1;
-            }
-            if (this.g[i3] != '=' || i3 == i2) {
-                cub.b(o40.j("Unexpected end of DN: ", str));
-                return null;
-            }
-        }
-        this.c = i3 + 1;
-        while (true) {
-            int i4 = this.c;
-            if (i4 >= i2 || this.g[i4] != ' ') {
                 break;
-            }
-            this.c = i4 + 1;
+            case 1:
+                pe7 pe7Var = ((oe7) view).e;
+                if (!pe7Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (pe7Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= pe7Var.f.getRight() || pe7Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= pe7Var.f.getBottom())) {
+                    pe7Var.e(false);
+                }
+                break;
         }
-        int i5 = this.e;
-        int i6 = this.d;
-        if (i5 - i6 > 4) {
-            char[] cArr = this.g;
-            if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
-                i6 += 4;
-                this.d = i6;
-            }
-        }
-        return new String(this.g, i6, i5 - i6);
+        return super.onSingleTapUp(motionEvent);
     }
 }

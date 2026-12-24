@@ -1,72 +1,10 @@
 // default package
 
-import java.util.Date;
-import java.util.HashMap;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class v36 implements l64 {
-    public static final t36 f;
-    public static final t36 g;
-    public final HashMap a;
-    public final HashMap b;
-    public final s36 c;
-    public boolean d;
-    public static final s36 e = new s36((byte) 0);
-    public static final u36 h = new u36();
-
-    /* JADX WARN: Type inference failed for: r0v1, types: [t36] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [t36] */
-    static {
-        final byte b = 0;
-        f = new lqc() { // from class: t36
-            @Override // k64
-            public final void a(Object obj, Object obj2) {
-                switch (b) {
-                    case 0:
-                        ((mqc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((mqc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        g = new lqc() { // from class: t36
-            @Override // k64
-            public final void a(Object obj, Object obj2) {
-                switch (b2) {
-                    case 0:
-                        ((mqc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((mqc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
-    }
-
-    public v36() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, g);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, h);
-        hashMap.remove(Date.class);
-    }
-
-    @Override // l64
-    public final l64 a(Class cls, m08 m08Var) {
-        this.a.put(cls, m08Var);
-        this.b.remove(cls);
-        return this;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class v36 extends FrameLayout {
+    public abstract void setImageReceiver(ImageReceiver imageReceiver);
 }

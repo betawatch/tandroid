@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class m07 extends o07 {
+public interface m07 {
+    void c(int i, i93 i93Var, long j, int i2);
+
+    void e(int i, int i2, int i3, long j);
+
+    void flush();
+
+    void i1();
+
+    void setParameters(Bundle bundle);
+
+    void shutdown();
+
+    void start();
 }

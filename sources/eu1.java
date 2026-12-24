@@ -1,22 +1,224 @@
 // default package
 
-import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class eu1 extends lr0 {
-    public final /* synthetic */ iu1 O;
+public final class eu1 implements n13 {
+    public final /* synthetic */ yx1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eu1(iu1 iu1Var, Context context, int i, k0c k0cVar) {
-        super(i, k0cVar, context);
-        this.O = iu1Var;
+    public eu1(yx1 yx1Var) {
+        this.a = yx1Var;
     }
 
-    @Override // lr0
-    public final int getSideMenuWidth() {
-        zv1 zv1Var = this.O.R;
-        int i = zv1.Sd;
-        return zv1Var.m7();
+    @Override // n13
+    public final fi7 B() {
+        return null;
+    }
+
+    @Override // n13
+    public final boolean D() {
+        return false;
+    }
+
+    @Override // n13
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // n13
+    public final boolean G(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // n13
+    public final String I(boolean z) {
+        return null;
+    }
+
+    @Override // n13
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // n13
+    public final g76 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // n13
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // n13
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        if (inputStickerSet != null) {
+            yx1 yx1Var = this.a;
+            if (yx1Var.getParentActivity() != null) {
+                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+                tL_inputStickerSetID.id = inputStickerSet.id;
+                iob iobVar = new iob(yx1Var.getParentActivity(), yx1Var, tL_inputStickerSetID, null, yx1Var.e0, yx1Var.Ma);
+                boolean c8 = yx1Var.c8();
+                iobVar.j0 = c8;
+                iobVar.h = c8;
+                iobVar.b2 = z;
+                yx1Var.showDialog(iobVar);
+            }
+        }
+    }
+
+    @Override // n13
+    public final boolean U(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // n13
+    public final Boolean X(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // n13
+    public final boolean Y() {
+        return true;
+    }
+
+    @Override // n13
+    public final long a() {
+        return this.a.p6;
+    }
+
+    @Override // n13
+    public final boolean b() {
+        return this.a.S4();
+    }
+
+    @Override // n13
+    public final boolean d() {
+        return this.a.k4 == 1;
+    }
+
+    @Override // n13
+    public final TLRPC.TL_messageMediaPoll e() {
+        return null;
+    }
+
+    @Override // n13
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // n13
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // n13
+    public final TLRPC.PollAnswer j() {
+        return null;
+    }
+
+    @Override // n13
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // n13
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // n13
+    public final boolean o(int i) {
+        return true;
+    }
+
+    @Override // n13
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.e0.e(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override // n13
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // n13
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // n13
+    public final void R() {
+    }
+
+    @Override // n13
+    public final void S() {
+    }
+
+    @Override // n13
+    public final void u() {
+    }
+
+    @Override // n13
+    public final void v() {
+    }
+
+    @Override // n13
+    public final void A(String str) {
+    }
+
+    @Override // n13
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // n13
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override // n13
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override // n13
+    public final void O(xpa xpaVar) {
+    }
+
+    @Override // n13
+    public final void V(String str) {
+    }
+
+    @Override // n13
+    public final void q(String str) {
+    }
+
+    @Override // n13
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override // n13
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override // n13
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override // n13
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override // n13
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // n13
+    public final void m(CharSequence charSequence, String str, ww1 ww1Var) {
+    }
+
+    @Override // n13
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

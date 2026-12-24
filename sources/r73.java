@@ -1,37 +1,61 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class r73 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final /* synthetic */ u73 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r73 implements a15 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public r73(u73 u73Var) {
-        this.d = u73Var;
+    public /* synthetic */ r73(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        u73 u73Var = this.d;
-        float V1 = bm.V1(u73Var.e, bm.M(8.0f), u73Var.j);
-        float measuredWidth = view.getMeasuredWidth();
-        float measuredHeight = view.getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        RectF rectF2 = u73Var.f;
-        float f = u73Var.j;
-        RectF rectF3 = this.c;
-        bm.Z1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, V1);
+    @Override // a15
+    public final Object invoke() {
+        String[] names;
+        byte b = this.a;
+        nuc nucVar = nuc.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((c15) obj2).invoke(((fq9) obj).a);
+                return nucVar;
+            case 1:
+                ((c15) obj2).invoke(((fq9) obj).a);
+                return nucVar;
+            default:
+                fra fraVar = (fra) obj2;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                f3e.a((r96) obj, fraVar);
+                int f = fraVar.f();
+                for (int i = 0; i < f; i++) {
+                    List h = fraVar.h(i);
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj3 : h) {
+                        if (obj3 instanceof aa6) {
+                            arrayList.add(obj3);
+                        }
+                    }
+                    aa6 aa6Var = (aa6) (arrayList.size() == 1 ? arrayList.get(0) : null);
+                    if (aa6Var != null && (names = aa6Var.names()) != null) {
+                        for (String str : names) {
+                            String str2 = q46.a(fraVar.e(), hra.c) ? "enum value" : "property";
+                            if (linkedHashMap.containsKey(str)) {
+                                throw new z96("The suggested name '" + str + "' for " + str2 + ' ' + fraVar.g(i) + " is already one of the names for " + str2 + ' ' + fraVar.g(((Number) uy6.a(linkedHashMap, str)).intValue()) + " in " + fraVar);
+                            }
+                            linkedHashMap.put(str, Integer.valueOf(i));
+                        }
+                    }
+                }
+                return linkedHashMap.isEmpty() ? z94.a : linkedHashMap;
+        }
     }
 }

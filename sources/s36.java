@@ -1,25 +1,19 @@
 // default package
 
-import java.util.Map;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class s36 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class s36 implements m08 {
-    public final /* synthetic */ byte a;
-
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                throw new n64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                n08 n08Var = (n08) obj2;
-                n08Var.a(s79.f, entry.getKey());
-                n08Var.a(s79.g, entry.getValue());
-                return;
-            default:
-                throw new n64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-        }
+    public s36(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

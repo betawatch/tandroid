@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ace implements m08 {
-    public static final ace a = new ace();
+public final class ace implements Runnable {
+    public final jhe a;
+    public final qfe b;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    public ace(jhe jheVar, qfe qfeVar) {
+        this.a = jheVar;
+        this.b = qfeVar;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            qfe qfeVar = this.b;
+            if (rce.h.f(this.a, this, jhe.h(qfeVar))) {
+                jhe.j(this.a);
+            }
         }
-        throw null;
     }
 }

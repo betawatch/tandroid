@@ -4,9 +4,9 @@ import androidx.car.app.model.CarIcon;
 import androidx.car.app.model.Distance;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class RoutingInfo implements ns7 {
+public final class RoutingInfo implements zy7 {
     private final Distance mCurrentDistance;
     private final Step mCurrentStep;
     private final boolean mIsLoading;
@@ -60,7 +60,7 @@ public final class RoutingInfo implements ns7 {
         return "RoutingInfo";
     }
 
-    public RoutingInfo(n0a n0aVar) {
+    public RoutingInfo(u7a u7aVar) {
         throw null;
     }
 }

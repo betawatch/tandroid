@@ -1,44 +1,65 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rk4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Throwable b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class rk4 implements lqa {
-    public final /* synthetic */ sk4 a;
-
-    public rk4(sk4 sk4Var) {
-        this.a = sk4Var;
+    public /* synthetic */ rk4(Throwable th, byte b) {
+        this.a = b;
+        this.b = th;
     }
 
-    @Override // lqa
-    public final void a(TLRPC.WebPage webPage, fc7 fc7Var) {
-        vk4 vk4Var = this.a.w;
-        SpannableStringBuilder[] spannableStringBuilderArr = vk4.t0;
-        ly3.E0(vk4Var.M, fc7Var, vk4Var.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override // lqa
-    public final boolean b() {
-        return !this.a.w.p0.m();
-    }
-
-    @Override // lqa
-    public final void c(String str, boolean z) {
-        vk4 vk4Var = this.a.w;
-        if (!z) {
-            SpannableStringBuilder[] spannableStringBuilderArr = vk4.t0;
-            vk4Var.g(str);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        Throwable th = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace = th.getStackTrace();
+                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
+                        tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
+                    }
+                    Throwable cause = th.getCause();
+                    if (cause != null) {
+                        tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
+                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
+                        while (i < stackTrace2.length) {
+                            tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
+                            i++;
+                        }
+                    }
+                    tk4.j().a.flush();
+                    break;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            default:
+                try {
+                    tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace3 = th.getStackTrace();
+                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
+                        tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
+                    }
+                    Throwable cause2 = th.getCause();
+                    if (cause2 != null) {
+                        tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
+                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
+                        while (i < stackTrace4.length) {
+                            tk4.j().a.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
+                            i++;
+                        }
+                    }
+                    tk4.j().a.flush();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                boolean z = g41.a;
+                break;
         }
-        ry0 j = vu8.j(vk4Var.L, false, 1, null);
-        j.O = str;
-        j.P = false;
-        CharSequence[] charSequenceArr = {wi6.M0(2131747410, null), wi6.M0(2131751723, null)};
-        ii iiVar = new ii((Object) this, (Object) str, (byte) 5);
-        j.L = charSequenceArr;
-        j.K = iiVar;
-        vk4Var.M.showDialog(j);
     }
 }

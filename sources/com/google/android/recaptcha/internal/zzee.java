@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzee extends lsb implements ow4 {
+final class zzee extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ long zzc;
@@ -12,8 +12,8 @@ final class zzee extends lsb implements ow4 {
     private /* synthetic */ Object zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzee(zzeh zzehVar, long j, zzdw zzdwVar, String str, zzhh zzhhVar, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzee(zzeh zzehVar, long j, zzdw zzdwVar, String str, zzhh zzhhVar, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzehVar;
         this.zzc = j;
         this.zzd = zzdwVar;
@@ -21,16 +21,16 @@ final class zzee extends lsb implements ow4 {
         this.zzf = zzhhVar;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzee zzeeVar = new zzee(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzee zzeeVar = new zzee(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, x13Var);
         zzeeVar.zzg = obj;
         return zzeeVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzee) create((zzhk) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzee) create((zzhk) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x003c, code lost:
@@ -45,17 +45,17 @@ final class zzee extends lsb implements ow4 {
     
         if (r8 != r2) goto L13;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        j03 j03Var = j03.a;
+        t23 t23Var = t23.a;
         try {
             if (i == 0) {
-                jcf.b(obj);
+                jmf.b(obj);
                 zzhkVar = (zzhk) this.zzg;
                 zzeh zzehVar = this.zzb;
                 long j = this.zzc;
@@ -66,13 +66,13 @@ final class zzee extends lsb implements ow4 {
                 obj = zzdwVar.zzb(j, this);
             } else {
                 if (i != 1) {
-                    jcf.b(obj);
+                    jmf.b(obj);
                     zzeq zzeqVar = new zzeq(this.zzd, this.zze, this.zzf);
                     this.zzb.zzc = zzeqVar;
                     return zzeqVar;
                 }
                 zzhkVar = (zzhk) this.zzg;
-                jcf.b(obj);
+                jmf.b(obj);
             }
             this.zzg = null;
             this.zza = 2;

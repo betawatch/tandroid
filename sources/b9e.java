@@ -1,25 +1,20 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 /* loaded from: classes.dex */
-public final class b9e {
-    public static o8e a(Object obj, Object obj2) {
-        o8e o8eVar = (o8e) obj;
-        o8e o8eVar2 = (o8e) obj2;
-        if (!o8eVar2.isEmpty()) {
-            if (!o8eVar.a) {
-                if (o8eVar.isEmpty()) {
-                    o8eVar = new o8e();
-                } else {
-                    o8e o8eVar3 = new o8e(o8eVar);
-                    o8eVar3.a = true;
-                    o8eVar = o8eVar3;
-                }
-            }
-            o8eVar.b();
-            if (!o8eVar2.isEmpty()) {
-                o8eVar.putAll(o8eVar2);
-            }
+public abstract class b9e {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        b9e.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return o8eVar;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

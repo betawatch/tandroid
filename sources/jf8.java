@@ -1,44 +1,102 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jf8 implements cqc {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jf8 extends d6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vg8 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ jf8(vg8 vg8Var, byte b) {
+    public /* synthetic */ jf8(e eVar, Object obj, byte b) {
         this.a = b;
-        this.b = vg8Var;
+        this.c = eVar;
+        this.b = obj;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // d6
+    public final void b(int i) {
         byte b = this.a;
-        vg8 vg8Var = this.b;
+        Object obj = this.b;
+        int i2 = 0;
+        e eVar = this.c;
         switch (b) {
             case 0:
-                vg8Var.getClass();
-                vg8Var.l3 = ((Long) obj).longValue();
-                pf8 pf8Var = vg8Var.C1;
-                if (pf8Var != null) {
-                    pf8Var.Q(true);
-                    vg8Var.C1.I2();
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (i != -1) {
+                    if (i == 1) {
+                        passcodeActivity.H = !passcodeActivity.H;
+                        cn.h3(new d28(this, (c8) obj, (byte) 20), 150L);
+                        passcodeActivity.h.setText("");
+                        ep2[] ep2VarArr = passcodeActivity.n.f;
+                        int length = ep2VarArr.length;
+                        while (i2 < length) {
+                            ep2VarArr[i2].setText("");
+                            i2++;
+                        }
+                        passcodeActivity.G0();
+                        break;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                    break;
                 }
-                vg8Var.b0(true);
                 break;
             default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null) {
-                    vg8Var.j3 = tL_premium_boostsStatus;
-                    pk7.u1(vg8Var.d2).G0().b(vg8Var.c1, tL_premium_boostsStatus, new w85(vg8Var, tL_premium_boostsStatus, (byte) 23));
-                    break;
-                } else {
-                    qob qobVar = vg8Var.k0;
-                    if (qobVar != null) {
-                        qobVar.k1 = false;
-                        qobVar.U();
+                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
+                ArrayList arrayList = proxyListActivity.I;
+                if (i == -1) {
+                    if (!arrayList.isEmpty()) {
+                        proxyListActivity.a.F();
+                        break;
+                    } else {
+                        proxyListActivity.finishFragment();
+                        break;
+                    }
+                } else if (i == 0) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
+                    String M0 = xo6.M0(arrayList.size() > 1 ? 2131751433 : 2131751434, null);
+                    ef efVar = alertDialog$Builder.a;
+                    efVar.X = M0;
+                    alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                    efVar.V = xo6.M0(2131751432, null);
+                    alertDialog$Builder.j(xo6.M0(2131751521, null), new xc8(this, (byte) 27));
+                    proxyListActivity.showDialog(efVar);
+                    TextView textView = (TextView) efVar.d(-1);
+                    if (textView != null) {
+                        n9c.X(textView, l8c.k7, null);
+                        break;
+                    }
+                } else if (i == 1) {
+                    StringBuilder sb = new StringBuilder();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj2 = arrayList.get(i2);
+                        i2++;
+                        xxa xxaVar = (xxa) obj2;
+                        if (sb.length() > 0) {
+                            sb.append("\n\n");
+                        }
+                        sb.append(xxaVar.a.e());
+                    }
+                    Intent intent = new Intent("android.intent.action.SEND");
+                    intent.setType("text/plain");
+                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
+                    Intent createChooser = Intent.createChooser(intent, xo6.M0(arrayList.size() > 1 ? 2131745010 : 2131745011, null));
+                    createChooser.setFlags(TLObject.FLAG_28);
+                    ((Context) obj).startActivity(createChooser);
+                    ta2 ta2Var = proxyListActivity.a;
+                    if (ta2Var != null) {
+                        ta2Var.F();
                         break;
                     }
                 }

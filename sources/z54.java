@@ -1,93 +1,70 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class z54 implements Set, Serializable {
-    public static final z54 a = new z54();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class z54 extends gda {
+    public int h;
+    public boolean n;
+    public float r;
+    public final /* synthetic */ a64 s;
 
-    @Override // java.util.Set, java.util.Collection
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z54(a64 a64Var, Context context) {
+        super(context);
+        this.s = a64Var;
+        boolean z = a64Var.h;
+        this.n = z;
+        this.r = z ? 1.0f : 0.0f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        z8c z8cVar = new z8c((byte) 5, context, this);
+        this.b = z8cVar;
+        z8cVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = a64.h0[i];
+            y54 y54Var = new y54(this, context, a64.i0[i]);
+            y54Var.setContentDescription(a64.f(i));
+            this.b.addView(y54Var);
+        }
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void d(MotionEvent motionEvent) {
+        if (!this.n || this.d) {
+            return;
+        }
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action == 1) {
+                this.a = false;
+                return;
+            } else if (action != 2) {
+                return;
+            }
+        }
+        this.a = true;
+        if (!this.d) {
+            this.e = -1;
+        }
+        this.s.requestDisallowInterceptTouchEvent(true);
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.Y1(this.r, cn.M(30.0f), cn.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), TLObject.FLAG_30));
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean equals(Object obj) {
-        return (obj instanceof Set) && ((Set) obj).isEmpty();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return v54.a;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final int size() {
-        return 0;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return bc3.c(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray() {
-        return bc3.b(this);
+    @Override // gda, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

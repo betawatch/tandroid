@@ -1,107 +1,148 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zsc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+public final class zsc extends rqf {
+    public static final Class a;
+    public static final Constructor b;
+    public static final Method c;
+    public static final Method d;
 
-    public zsc(btc btcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = btcVar.b;
-        this.b = btcVar.i;
-        this.c = btcVar.j;
-        arrayList.add(btcVar);
+    static {
+        Class<?> cls;
+        Method method;
+        Method method2;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            Class<?> cls2 = Integer.TYPE;
+            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
+            cls = null;
+            method = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
-    public final btc a() {
-        ArrayList arrayList = this.d;
-        btc btcVar = null;
-        if (arrayList.isEmpty()) {
+    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
+        try {
+            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
+
+    public static Typeface g(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) a, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) d.invoke(null, newInstance);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
             return null;
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            btc btcVar2 = (btc) obj;
-            if (btcVar2.b()) {
-                return btcVar2;
-            }
-        }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            btc btcVar3 = (btc) arrayList.get(i2);
-            if (btcVar3.k < j && ctc.C0(btcVar3.m)) {
-                j = btcVar3.k;
-                btcVar = btcVar3;
-            }
-        }
-        return btcVar != null ? btcVar : (btc) arrayList.get(0);
     }
 
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
+    @Override // rqf
+    public final Typeface a(Context context, ax4 ax4Var, Resources resources, int i) {
+        Object obj;
+        int i2;
+        MappedByteBuffer mappedByteBuffer;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
         }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
+        if (obj != null) {
+            for (bx4 bx4Var : ax4Var.a) {
+                int i3 = bx4Var.f;
+                File c2 = sqf.c(context);
+                if (c2 != null) {
+                    try {
+                        if (sqf.a(c2, resources, i3)) {
+                            try {
+                                FileInputStream fileInputStream = new FileInputStream(c2);
+                                try {
+                                    FileChannel channel = fileInputStream.getChannel();
+                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                                    fileInputStream.close();
+                                } finally {
+                                }
+                            } catch (IOException unused2) {
+                                mappedByteBuffer = null;
+                            }
+                            i2 = (mappedByteBuffer != null && f(obj, mappedByteBuffer, bx4Var.e, bx4Var.b, bx4Var.c)) ? i2 + 1 : 0;
+                        }
+                    } finally {
+                        c2.delete();
+                    }
+                }
+                mappedByteBuffer = null;
+                if (mappedByteBuffer != null) {
+                }
+            }
+            return g(obj);
         }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        return Math.abs(min + (-240)) < 55 ? xw7.P3 : Math.abs(min + (-144)) < 55 ? xw7.Z1 : min;
+        return null;
     }
 
-    public final String toString() {
-        String str;
-        boolean z = hqa.O0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (!z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(b());
-            sb.append("p");
-            if (z2) {
-                str2 = " (" + wi6.M0(2131746042, null) + ")";
+    @Override // rqf
+    public final Typeface b(Context context, ex4[] ex4VarArr, int i) {
+        Object obj;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            int i2 = 0;
+            f5b f5bVar = new f5b(0);
+            int length = ex4VarArr.length;
+            while (true) {
+                if (i2 < length) {
+                    ex4 ex4Var = ex4VarArr[i2];
+                    Uri uri = ex4Var.a;
+                    ByteBuffer byteBuffer = (ByteBuffer) f5bVar.get(uri);
+                    if (byteBuffer == null) {
+                        byteBuffer = sqf.d(context, uri);
+                        f5bVar.put(uri, byteBuffer);
+                    }
+                    if (byteBuffer == null || !f(obj, byteBuffer, ex4Var.b, ex4Var.c, ex4Var.d)) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Typeface g = g(obj);
+                    if (g != null) {
+                        return Typeface.create(g, i);
+                    }
+                }
             }
-            sb.append(str2);
-            return sb.toString();
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(this.b);
-        sb2.append("x");
-        sb2.append(this.c);
-        if (z2) {
-            str = " (" + wi6.M0(2131746042, null) + ")";
-        } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append("\n");
-        ArrayList arrayList = this.d;
-        sb2.append(bm.j0((long) ((btc) arrayList.get(0)).l, false, false).replace(" ", ""));
-        sb2.append("/s");
-        if (((btc) arrayList.get(0)).m != null) {
-            str2 = ", " + ((btc) arrayList.get(0)).m;
-        }
-        sb2.append(str2);
-        return sb2.toString();
+        return null;
     }
 }

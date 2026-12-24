@@ -1,65 +1,32 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z8a implements Runnable {
+public final class z8a extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e9a b;
+    public final /* synthetic */ f9a b;
 
-    public /* synthetic */ z8a(e9a e9aVar, byte b) {
+    public /* synthetic */ z8a(f9a f9aVar, byte b) {
         this.a = b;
-        this.b = e9aVar;
+        this.b = f9aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        e9a e9aVar = this.b;
+        f9a f9aVar = this.b;
         switch (b) {
             case 0:
-                z8a z8aVar = e9aVar.a0;
-                if (e9aVar.x != null) {
-                    e9aVar.b0 = r1.S() / e9aVar.x.U();
-                    d9a d9aVar = e9aVar.O;
-                    if (d9aVar != null) {
-                        d9aVar.Qc = (e9aVar.x.U() - e9aVar.x.S()) / 1000;
-                        e9aVar.O.l4();
-                        t9a seekBarWaveform = e9aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = e9aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            yd2 yd2Var = seekBarWaveform.n;
-                            if (yd2Var != null) {
-                                yd2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (e9aVar.x.c0()) {
-                        bm.r(z8aVar);
-                        bm.h3(z8aVar, 16L);
-                        break;
-                    }
-                }
+                f9aVar.b0 = null;
                 break;
             case 1:
-                e9aVar.c();
-                break;
-            case 2:
-                e9aVar.b();
+                f9aVar.Y = null;
                 break;
             default:
-                if (e9aVar.d == null) {
-                    bm.g3(new z8a(e9aVar, (byte) 2));
-                    yd2 yd2Var2 = e9aVar.P;
-                    if (yd2Var2 != null) {
-                        yd2Var2.setVisibility(0);
-                        e9aVar.P.invalidate();
-                    }
-                }
-                MediaController.y().D0();
+                f9aVar.s0 = null;
                 break;
         }
     }

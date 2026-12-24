@@ -1,60 +1,178 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import com.google.android.gms.maps.model.LatLng;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class c75 {
-    public final at6 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class c75 extends ViewGroup {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final Object c;
+    public Object d;
 
-    public c75(at6 at6Var) {
-        this.a = at6Var;
-    }
-
-    public final xq5 a() {
-        at6 at6Var = this.a;
-        at6Var.getClass();
-        try {
-            t0g t0gVar = (t0g) at6Var.a;
-            Parcel Q = t0gVar.Q(t0gVar.R(), 4);
-            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
-            int i = xzd.a;
-            LatLng createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
-            Q.recycle();
-            return new xq5(createFromParcel.a, createFromParcel.b);
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c75(Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(context);
+                this.c = new Paint(1);
+                setClipToPadding(false);
+                break;
+            default:
+                this.c = new HashMap();
+                this.d = m93.h;
+                break;
         }
     }
 
-    public final void b(xq5 xq5Var) {
-        LatLng latLng = new LatLng(xq5Var.a, xq5Var.b);
-        at6 at6Var = this.a;
-        at6Var.getClass();
-        try {
-            t0g t0gVar = (t0g) at6Var.a;
-            Parcel R = t0gVar.R();
-            xzd.b(R, latLng);
-            t0gVar.V(R, 3);
-        } catch (RemoteException e) {
-            hed.f(e);
+    public final boolean a() {
+        View view = (View) this.d;
+        return view != null && view.getVisibility() == 0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                float V1 = cn.V1(0.1f, 0.75f, cn.T0(getPaddingBottom()));
+                int v0 = l8c.v0(null, l8c.xi, false);
+                int l = or2.l(l8c.q1(V1, l8c.v0(null, l8c.X5, false)), v0);
+                Paint paint = (Paint) this.c;
+                paint.setColor(v0);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
+                paint.setColor(l);
+                canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    public final void c(float f) {
-        at6 at6Var = this.a;
-        at6Var.getClass();
-        try {
-            t0g t0gVar = (t0g) at6Var.a;
-            Parcel R = t0gVar.R();
-            R.writeFloat(f);
-            t0gVar.V(R, 22);
-        } catch (RemoteException e) {
-            hed.f(e);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        switch (this.a) {
+            case 0:
+                HashMap hashMap = (HashMap) this.c;
+                int i6 = i3 - i;
+                int M = cn.M(6.0f);
+                int M2 = cn.M(28.0f);
+                boolean z2 = this.b;
+                this.b = false;
+                int i7 = 0;
+                int i8 = 0;
+                for (int i9 = 0; i9 < getChildCount(); i9++) {
+                    View childAt = getChildAt(i9);
+                    int measuredWidth = childAt.getMeasuredWidth();
+                    if (i7 > 0 && i7 + measuredWidth > i6) {
+                        i8 += M2 + M;
+                        i7 = 0;
+                    }
+                    if (childAt.getVisibility() != 8) {
+                        int[] iArr = (int[]) hashMap.get(childAt);
+                        childAt.layout(i7, i8, i7 + measuredWidth, i8 + M2);
+                        if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
+                            childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
+                            childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
+                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((m93) this.d).start();
+                        }
+                        hashMap.put(childAt, new int[]{i7, i8});
+                    }
+                    i7 += measuredWidth + M;
+                }
+                break;
+            default:
+                int childCount = getChildCount();
+                for (int i10 = 0; i10 < childCount; i10++) {
+                    View childAt2 = getChildAt(i10);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int M = cn.M(6.0f);
+                int M2 = cn.M(28.0f);
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < getChildCount(); i5++) {
+                    View childAt = getChildAt(i5);
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30));
+                    int measuredWidth = childAt.getMeasuredWidth();
+                    if (i3 > 0 && i3 + measuredWidth > size) {
+                        i4++;
+                        i3 = 0;
+                    }
+                    childAt.setVisibility(i4 < 3 ? 0 : 8);
+                    i3 += measuredWidth + M;
+                }
+                int min = Math.min(3, getChildCount() == 0 ? 0 : i4 + 1);
+                setMeasuredDimension(size, min != 0 ? ds1.i(min, 1, M, M2 * min) : 0);
+                break;
+            default:
+                boolean a = a();
+                int size2 = View.MeasureSpec.getSize(i);
+                int paddingBottom = a ? getPaddingBottom() + cn.M(44.0f) : 0;
+                setMeasuredDimension(size2, paddingBottom);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
+                int childCount = getChildCount();
+                while (r0 < childCount) {
+                    getChildAt(r0).measure(makeMeasureSpec, makeMeasureSpec2);
+                    r0++;
+                }
+                if (this.b != a) {
+                    this.b = a;
+                    WeakHashMap weakHashMap = m4d.a;
+                    c4d.c(this);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        switch (this.a) {
+            case 1:
+                super.onViewAdded(view);
+                this.d = view;
+                break;
+            default:
+                super.onViewAdded(view);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.setPadding(i, i2, i3, i4);
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    getChildAt(i5).setPadding(i, i2, i3, i4);
+                }
+                break;
+            default:
+                super.setPadding(i, i2, i3, i4);
+                break;
         }
     }
 }

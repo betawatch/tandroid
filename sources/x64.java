@@ -2,112 +2,63 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class x64 extends FrameLayout {
-    public boolean a;
-    public final pr4 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class x64 extends FrameLayout {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ p94 b;
 
-    public x64(Context context, pr4 pr4Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x64(p94 p94Var, Context context, boolean z) {
         super(context);
-        this.b = pr4Var;
+        this.b = p94Var;
+        this.a = z;
     }
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof te9)) {
-            return true;
+        p94 p94Var = this.b;
+        d74 d74Var = p94Var.F0;
+        z64 z64Var = p94Var.H0;
+        c74 c74Var = p94Var.K0;
+        if (this.a || !(view == z64Var || view == c74Var)) {
+            return super.drawChild(canvas, view, j);
         }
-        return super.drawChild(canvas, view, j);
+        canvas.save();
+        float y = d74Var.getY() + d74Var.getMeasuredHeight() + 1.0f;
+        if (view == z64Var) {
+            y = Math.max(y, c74Var.getY() + c74Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (cn.M(16.0f) * p94Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof hyb)) {
-            super.measureChildWithMargins(view, i, i2, i3, i4);
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        p94 p94Var = this.b;
+        p94Var.O0 = true;
+        p94Var.Y();
+        j74 j74Var = p94Var.X0;
+        if (j74Var != null) {
+            j74Var.a();
         }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        e74 e74Var;
-        pr4 pr4Var = this.b;
-        switch (pr4Var.a) {
-            case 11:
-                e74Var = ((sm8) pr4Var.b).t0;
-                break;
-            default:
-                e74Var = ((bnb) pr4Var.b).k0;
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        p94 p94Var = this.b;
+        p94Var.O0 = false;
+        p94Var.Y();
+        j74 j74Var = p94Var.X0;
+        if (j74Var != null) {
+            j74Var.a();
         }
-        if (e74Var == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            e74Var.n = false;
-            e74Var.r = true;
-            this.c = false;
-            this.f = true;
-            invalidate();
-            return true;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c = false;
-            e74Var.n = false;
-            e74Var.r = false;
-            this.d = motionEvent.getX();
-            this.e = motionEvent.getY();
-            this.f = false;
-            return true;
-        }
-        if (!this.f && actionMasked == 2) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (this.c || t7f.a(x, y, this.d, this.e) > bm.e) {
-                this.c = true;
-                e74Var.n = true;
-                e74Var.e(x - this.d, y - this.e);
-                this.d = x;
-                this.e = y;
-                return true;
-            }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            e74Var.n = false;
-            e74Var.r = true;
-            if (!this.c) {
-                switch (pr4Var.a) {
-                    case 11:
-                        ((sm8) pr4Var.b).o0(null, true);
-                        break;
-                    default:
-                        bnb bnbVar = (bnb) pr4Var.b;
-                        bnbVar.x0(null, true);
-                        if (bnbVar.n0) {
-                            xnb xnbVar = bnbVar.h2;
-                            xnbVar.d1.f.l();
-                            xnbVar.l0(-1, false, true);
-                            bnbVar.n0 = false;
-                        }
-                        bnbVar.I0(false);
-                        break;
-                }
-            }
-            invalidate();
-            return false;
-        }
-        return true;
     }
 }

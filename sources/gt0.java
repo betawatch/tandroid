@@ -1,34 +1,42 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gt0 implements cqc {
-    public final /* synthetic */ de a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TLRPC.TL_messages_preparedInlineMessage e;
-    public final /* synthetic */ k0c f;
-    public final /* synthetic */ gv0 g;
-    public final /* synthetic */ p h;
+public final class gt0 extends ft0 {
+    public final TL_keyboard.KeyboardInlineButton a;
 
-    public /* synthetic */ gt0(de deVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, k0c k0cVar, gv0 gv0Var, p pVar) {
-        this.a = deVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = k0cVar;
-        this.g = gv0Var;
-        this.h = pVar;
+    public gt0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+        this.a = keyboardInlineButton;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new qt0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    @Override // ft0
+    public final int a() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle == null) {
+            return 1;
+        }
+        if (keyboardButtonStyle.bg_success) {
+            return 3;
+        }
+        if (keyboardButtonStyle.bg_danger) {
+            return 4;
+        }
+        return keyboardButtonStyle.bg_primary ? 2 : 1;
+    }
+
+    @Override // ft0
+    public final long b() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            return keyboardButtonStyle.icon;
+        }
+        return 0L;
+    }
+
+    @Override // ft0
+    public final String d() {
+        return this.a.text;
     }
 }

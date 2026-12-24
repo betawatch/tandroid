@@ -1,55 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class h01 extends q9a {
-    public final /* synthetic */ byte n0;
+public final class h01 extends DrawableWrapper {
+    public final /* synthetic */ byte a = 0;
+    public Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h01(Context context, l2c l2cVar) {
-        super(l2cVar, context, false);
-        this.n0 = (byte) 3;
+    public h01(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, l4a l4aVar) {
+        super(l4aVar);
+        this.b = scrollSlidingTextTabStrip;
     }
 
-    @Override // q9a, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        switch (this.a) {
             case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
+                return (ColorFilter) this.b;
+            default:
+                return super.getColorFilter();
+        }
+    }
+
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final boolean getPadding(Rect rect) {
+        switch (this.a) {
             case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
+                if (((ScrollSlidingTextTabStrip) this.b).p0) {
+                    rect.set(0, 0, 0, 0);
+                    return false;
                 }
-                break;
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
+                rect.set(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
+                return true;
+            default:
+                return super.getPadding(rect);
+        }
+    }
+
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = getDrawable();
+                if (drawable != null) {
+                    ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) this.b;
+                    int height = rect.height();
+                    int i = ScrollSlidingTextTabStrip.t0;
+                    int d = scrollSlidingTextTabStrip.d(height);
+                    drawable.setBounds(cn.M(4.0f) + rect.left, rect.top + d, rect.right - cn.M(4.0f), rect.bottom - d);
+                    break;
                 }
                 break;
             default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
+                super.onBoundsChange(rect);
                 break;
         }
-        return d(motionEvent);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h01(Context context, boolean z, k0c k0cVar, byte b) {
-        super(k0cVar, context, z);
-        this.n0 = b;
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                this.b = colorFilter;
+                super.setColorFilter(colorFilter);
+                break;
+            default:
+                super.setColorFilter(colorFilter);
+                break;
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h01(Context context) {
-        super(context);
-        this.n0 = (byte) 1;
+    public /* synthetic */ h01(Drawable drawable) {
+        super(drawable);
     }
 }

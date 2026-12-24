@@ -1,55 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qs1 extends mw1 {
-    public final /* synthetic */ zv1 d;
+public final class qs1 extends o54 {
+    public final /* synthetic */ yx1 P1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qs1(zv1 zv1Var, Context context) {
-        super(context);
-        this.d = zv1Var;
+    public qs1(yx1 yx1Var, e eVar, Activity activity, h8c h8cVar, ArrayList arrayList) {
+        super(eVar, activity, h8cVar, arrayList);
+        this.P1 = yx1Var;
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        zv1 zv1Var = this.d;
-        ps1 ps1Var = zv1Var.b0;
-        if (ps1Var != null) {
-            ps1Var.invalidate();
-        }
-        if (getVisibility() != 8) {
-            zv1Var.E7(true);
-            FrameLayout frameLayout = zv1Var.S;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
-            }
-            zv1Var.L7();
-            zv1Var.N7();
-            View view = zv1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i != 8 || (frameLayout = this.d.S) == null) {
-            return;
-        }
-        frameLayout.setTranslationY(0.0f);
+    @Override // o54, i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.E6(false, true, 0.0f);
     }
 }

@@ -1,23 +1,23 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qmc extends bh0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(qmc.class.getName());
-    }
-
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
-    }
+public final class qmc {
+    public li3 a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public boolean k;
+    public pmc m;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public long[] f = new long[0];
+    public int[] g = new int[0];
+    public int[] h = new int[0];
+    public long[] i = new long[0];
+    public boolean[] j = new boolean[0];
+    public boolean[] l = new boolean[0];
+    public final ye8 n = new ye8();
 }

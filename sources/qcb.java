@@ -1,10 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qcb extends qe3 {
-    @Override // qe3
-    public final long K(long j, long j2, long j3) {
-        return j;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class qcb extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ meb b;
+
+    public qcb(meb mebVar, long j) {
+        this.b = mebVar;
+        this.a = j;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.Y1(this.a);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

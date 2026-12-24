@@ -1,122 +1,79 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class dja extends wdb {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
+public final class dja extends FrameLayout {
+    public final TextView a;
+    public final yj9 b;
+    public final ImageView c;
     public float d;
-    public final Paint e;
+    public ValueAnimator e;
+    public final /* synthetic */ xja f;
 
-    public dja(boolean z) {
-        if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(bm.M(2.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dja(xja xjaVar, Context context, boolean z) {
+        super(context);
+        this.f = xjaVar;
+        LinearLayout j = dg9.j(context, 0);
+        addView(j, mgf.e(-2, -2, z ? 3 : 17));
+        yj9 yj9Var = new yj9(context);
+        this.b = yj9Var;
+        yj9Var.f(R.raw.unlock_icon, 20, 20, null);
+        int i = l8c.Ff;
+        h8c h8cVar = xjaVar.d1;
+        n9c.s(yj9Var, i, h8cVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView(yj9Var, mgf.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        n9c.X(textView, i, h8cVar);
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, mgf.r(-2, -2, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(R.drawable.msg_close);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        n9c.s(imageView, l8c.Hf, h8cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, mgf.e(24, 24, 21));
+    }
+
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
+    }
+
+    public final void b(boolean z) {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
         }
+        this.d = z ? 1.0f : 0.0f;
+        float M = (1.0f - this.d) * cn.M(-8.0f);
+        yj9 yj9Var = this.b;
+        yj9Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * cn.M(-8.0f));
+        yj9Var.setAlpha(this.d);
     }
 
-    @Override // wdb
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // wdb
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // wdb
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = p0c.b2;
-        }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(xw7.d4);
-            }
-            float M = (bm.M(5.0f) * i) + (bm.M(5.0f) * this.d);
-            float f = 8.0f;
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, bm.M(this.a ? 3.0f : 4.0f), M + bm.M(4.0f), bm.M(this.a ? 7.0f : 8.0f), paint2);
-            float M2 = bm.M(this.a ? 11.0f : 12.0f);
-            float M3 = M + bm.M(4.0f);
-            if (this.a) {
-                f = 7.0f;
-            }
-            canvas2.drawLine(M, M2, M3, bm.M(f), paint2);
-            i++;
-            canvas = canvas2;
-        }
-        if (!this.c) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.b;
-        this.b = currentTimeMillis;
-        if (j > 50) {
-            j = 50;
-        }
-        this.d = (j / 500.0f) + this.d;
-        while (true) {
-            float f2 = this.d;
-            if (f2 <= 1.0f) {
-                a();
-                return;
-            }
-            this.d = f2 - 1.0f;
-        }
-    }
-
-    @Override // wdb
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), TLObject.FLAG_30));
     }
 }

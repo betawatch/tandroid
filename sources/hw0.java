@@ -1,52 +1,49 @@
 // default package
 
-import android.webkit.GeolocationPermissions;
+import j$.util.function.Predicate$-CC;
+import java.util.HashSet;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hw0 implements dw2 {
+public final /* synthetic */ class hw0 implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nw0 b;
-    public final /* synthetic */ GeolocationPermissions.Callback c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ HashSet b;
 
-    public /* synthetic */ hw0(nw0 nw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
+    public /* synthetic */ hw0(HashSet hashSet, byte b) {
         this.a = b;
-        this.b = nw0Var;
-        this.c = callback;
-        this.d = str;
+        this.b = hashSet;
     }
 
-    @Override // dw2
-    public final void accept(Object obj) {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        byte b2 = 1;
-        String str = this.d;
-        GeolocationPermissions.Callback callback = this.c;
-        nw0 nw0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean contains;
+        byte b = this.a;
+        HashSet hashSet = this.b;
+        jw0 jw0Var = (jw0) obj;
         switch (b) {
             case 0:
-                if (nw0Var.a != null) {
-                    nw0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        callback.invoke(str, false, false);
-                        break;
-                    } else {
-                        hw0 hw0Var = new hw0(nw0Var, callback, str, b2);
-                        boolean z = vw0.R0;
-                        nw0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, hw0Var);
-                        break;
-                    }
-                }
+                contains = hashSet.contains(Long.valueOf(jw0Var.b));
                 break;
             default:
-                callback.invoke(str, bool.booleanValue(), false);
-                if (bool.booleanValue()) {
-                    nw0Var.e.R.U = true;
-                    break;
-                }
+                contains = hashSet.contains(Long.valueOf(jw0Var.b));
                 break;
         }
+        return !contains;
     }
 }

@@ -1,19 +1,16 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class t94 {
-    public final ArrayList a;
-    public final tva b;
-    public final int c;
-    public final long d;
-
-    public t94(ArrayList arrayList, tva tvaVar, int i, long j) {
-        this.a = arrayList;
-        this.b = tvaVar;
-        this.c = i;
-        this.d = j;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class t94 extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        i6b i6bVar = new i6b(context, null);
+        this.fragmentView = i6bVar;
+        return i6bVar;
     }
 }

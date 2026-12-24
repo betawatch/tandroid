@@ -1,33 +1,22 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ah5 extends wg5 {
-    public final /* synthetic */ dh5 h;
+public final class ah5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    public ah5(dh5 dh5Var) {
-        this.h = dh5Var;
-        this.e = -1;
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        vg5 vg5Var = new vg5(viewGroup.getContext());
-        vg5Var.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-        ug5 ug5Var = new ug5(vg5Var);
-        dh5 dh5Var = this.h;
-        View view = dh5Var.X0;
-        RenderNode renderNode = dh5Var.V0;
-        float f = dh5Var.W0;
-        vg5 vg5Var2 = ug5Var.v;
-        vg5Var2.H = view;
-        vg5Var2.F = renderNode;
-        vg5Var2.G = f;
-        vg5Var2.setDelegate(dh5Var.Z0);
-        return ug5Var;
+    public ah5(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

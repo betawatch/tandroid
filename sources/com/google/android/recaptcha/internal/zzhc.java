@@ -9,20 +9,20 @@ import java.net.URLConnection;
 import java.util.List;
 import javax.net.ssl.HttpsURLConnection;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzhc implements zzha {
-    private final l96 zza;
+    private final mf6 zza;
 
     public zzhc() {
         int i = zzby.zza;
-        this.zza = r6f.b(zzhb.zza);
+        this.zza = ngf.b(zzhb.zza);
     }
 
     private static final void zzb(byte[] bArr) {
         for (zzwn zzwnVar : zzwq.zzk(bArr).zzl()) {
             String str = "INIT_TOTAL";
-            List b = do2.b("INIT_TOTAL", "EXECUTE_TOTAL");
+            List b = kq2.b("INIT_TOTAL", "EXECUTE_TOTAL");
             switch (zzwnVar.zzaa()) {
                 case 2:
                     str = "UNKNOWN";
@@ -107,7 +107,7 @@ public final class zzhc implements zzha {
                 case 29:
                     str = "POST_EXECUTE";
                     break;
-                case xw7.S /* 30 */:
+                case j38.S /* 30 */:
                     str = "SIGNAL_MANAGER_INITIALIZATION";
                     break;
                 case 31:

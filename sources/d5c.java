@@ -1,48 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d5c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m5c b;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.CheckBoxSquare;
 
-    public /* synthetic */ d5c(m5c m5cVar, byte b) {
-        this.a = b;
-        this.b = m5cVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class d5c extends FrameLayout {
+    public TextView a;
+    public CheckBoxSquare b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m5c m5cVar = this.b;
-        switch (b) {
-            case 0:
-                m5cVar.x();
-                break;
-            case 1:
-                k5c k5cVar = m5cVar.N;
-                if (k5cVar != null) {
-                    long j = k5cVar.a;
-                    if (j > 0) {
-                        m5cVar.I = j;
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                f5c f5cVar = m5cVar.a;
-                if (f5cVar != null) {
-                    f5cVar.c0();
-                    break;
-                }
-                break;
-            default:
-                f5c f5cVar2 = m5cVar.a;
-                if (f5cVar2 != null) {
-                    f5cVar2.t();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(xo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, l8c.h0);
         }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.h);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setChecked(boolean z) {
+        this.b.a(z, true);
     }
 }

@@ -1,252 +1,167 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.InetAddress;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.StringTokenizer;
-import java.util.logging.Level;
-import javax.net.ssl.SSLException;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cs7 {
-    public final bs7 a;
-    public final OutputStream b;
-    public final BufferedInputStream c;
-    public int d;
-    public int e;
-    public String f;
-    public int g;
-    public HashMap h;
-    public final HashMap i;
-    public as7 j;
-    public final String k;
-    public String l;
-    public final /* synthetic */ gs7 m;
+public final /* synthetic */ class cs7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ et7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    public cs7(gs7 gs7Var, bs7 bs7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
-        this.m = gs7Var;
-        this.a = bs7Var;
-        this.c = new BufferedInputStream(inputStream, TLObject.FLAG_13);
-        this.b = outputStream;
-        this.k = (inetAddress.isLoopbackAddress() || inetAddress.isAnyLocalAddress()) ? "127.0.0.1" : inetAddress.getHostAddress().toString();
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            inetAddress.getHostName().getClass();
-        }
-        this.i = new HashMap();
+    public /* synthetic */ cs7(et7 et7Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.c = j;
+        this.d = z;
     }
 
-    public static void b(String str, HashMap hashMap) {
-        String trim;
-        String str2;
-        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
-        while (stringTokenizer.hasMoreTokens()) {
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(61);
-            if (indexOf >= 0) {
-                trim = gs7.a(nextToken.substring(0, indexOf)).trim();
-                str2 = gs7.a(nextToken.substring(indexOf + 1));
-            } else {
-                trim = gs7.a(nextToken).trim();
-                str2 = "";
-            }
-            List list = (List) hashMap.get(trim);
-            if (list == null) {
-                list = new ArrayList();
-                hashMap.put(trim, list);
-            }
-            list.add(str2);
-        }
-    }
-
-    public static int d(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 >= i) {
-                return 0;
-            }
-            byte b = bArr[i3];
-            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
-                return i3 + 4;
-            }
-            if (b == 10 && bArr[i4] == 10) {
-                return i3 + 2;
-            }
-            i3 = i4;
-        }
-    }
-
-    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        String a;
-        try {
-            String readLine = bufferedReader.readLine();
-            if (readLine == null) {
-                return;
-            }
-            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
-            if (!stringTokenizer.hasMoreTokens()) {
-                throw new fs7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
-            }
-            hashMap.put("method", stringTokenizer.nextToken());
-            if (!stringTokenizer.hasMoreTokens()) {
-                throw new fs7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
-            }
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(63);
-            if (indexOf >= 0) {
-                b(nextToken.substring(indexOf + 1), hashMap2);
-                a = gs7.a(nextToken.substring(0, indexOf));
-            } else {
-                a = gs7.a(nextToken);
-            }
-            if (stringTokenizer.hasMoreTokens()) {
-                this.l = stringTokenizer.nextToken();
-            } else {
-                this.l = "HTTP/1.1";
-                gs7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
-            }
-            String readLine2 = bufferedReader.readLine();
-            while (readLine2 != null && !readLine2.trim().isEmpty()) {
-                int indexOf2 = readLine2.indexOf(58);
-                if (indexOf2 >= 0) {
-                    hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
-                }
-                readLine2 = bufferedReader.readLine();
-            }
-            hashMap.put("uri", a);
-        } catch (IOException e) {
-            throw new fs7("SERVER INTERNAL ERROR: IOException: " + e.getMessage(), e);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0092 A[Catch: fs7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #4 {fs7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0105 A[Catch: fs7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #4 {fs7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x003c, code lost:
+    
+        if (r0 == null) goto L18;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00a9 A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00ab A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Type inference failed for: r0v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v19 */
+    /* JADX WARN: Type inference failed for: r0v20 */
+    /* JADX WARN: Type inference failed for: r0v21 */
+    /* JADX WARN: Type inference failed for: r0v9, types: [org.telegram.SQLite.SQLiteCursor] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c() {
-        int D;
-        HashMap hashMap = this.i;
-        gs7 gs7Var = this.m;
-        bs7 bs7Var = this.a;
-        BufferedInputStream bufferedInputStream = this.c;
-        OutputStream outputStream = this.b;
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        int i;
+        SQLiteCursor sQLiteCursor3 = this.a;
+        int i2 = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        boolean z = this.d;
+        long j = this.c;
+        et7 et7Var = this.b;
         try {
             try {
                 try {
                     try {
-                        byte[] bArr = new byte[TLObject.FLAG_13];
-                        boolean z = false;
-                        this.d = 0;
-                        this.e = 0;
-                        bufferedInputStream.mark(TLObject.FLAG_13);
+                    } catch (Throwable th) {
+                        th = th;
+                    }
+                } catch (Exception e) {
+                    et7Var.p(e, true);
+                    if (0 == 0) {
+                        return;
+                    }
+                }
+                switch (sQLiteCursor3) {
+                    case 0:
                         try {
-                            int read = bufferedInputStream.read(bArr, 0, TLObject.FLAG_13);
-                            if (read == -1) {
-                                gs7.c(bufferedInputStream);
-                                gs7.c(outputStream);
-                                throw new SocketException("NanoHttpd Shutdown");
-                            }
-                            while (read > 0) {
-                                int i = this.e + read;
-                                this.e = i;
-                                int d = d(i, bArr);
-                                this.d = d;
-                                if (d > 0) {
-                                    break;
+                            sQLiteCursor2 = et7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
+                            try {
+                                i = sQLiteCursor2.next() ? sQLiteCursor2.intValue(0) : 0;
+                                sQLiteCursor2.dispose();
+                            } catch (Exception e2) {
+                                e = e2;
+                                et7Var.p(e, true);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
                                 }
-                                int i2 = this.e;
-                                read = bufferedInputStream.read(bArr, i2, 8192 - i2);
-                            }
-                            if (this.d < this.e) {
-                                bufferedInputStream.reset();
-                                bufferedInputStream.skip(this.d);
-                            }
-                            this.h = new HashMap();
-                            hashMap.clear();
-                            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(bArr, 0, this.e)));
-                            HashMap hashMap2 = new HashMap();
-                            a(bufferedReader, hashMap2, this.h, hashMap);
-                            String str = this.k;
-                            if (str != null) {
-                                hashMap.put("remote-addr", str);
-                                hashMap.put("http-client-ip", str);
-                            }
-                            String str2 = (String) hashMap2.get("method");
-                            if (str2 != null) {
-                                try {
-                                    D = j47.D(str2);
-                                } catch (IllegalArgumentException unused) {
+                                i = 0;
+                                if (!z) {
                                 }
-                                this.g = D;
-                                if (D != 0) {
-                                    throw new fs7("BAD REQUEST: Syntax error. HTTP verb " + ((String) hashMap2.get("method")) + " unhandled.");
-                                }
-                                this.f = (String) hashMap2.get("uri");
-                                this.j = new as7(hashMap);
-                                String str3 = (String) hashMap.get("connection");
-                                boolean z2 = "HTTP/1.1".equals(this.l) && (str3 == null || !str3.matches("(?i).*close.*"));
-                                es7 d2 = gs7Var.d(this);
-                                String str4 = (String) hashMap.get("accept-encoding");
-                                this.j.c();
-                                d2.h = this.g;
-                                if (gs7.f(d2) && str4 != null && str4.contains("gzip")) {
-                                    z = true;
-                                }
-                                d2.r = z;
-                                d2.s = z2;
-                                d2.e(outputStream);
-                                if (!z2 || d2.b()) {
-                                    throw new SocketException("NanoHttpd Shutdown");
-                                }
-                                gs7.c(d2);
-                                bs7Var.a();
+                                sQLitePreparedStatement = et7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, r5);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                et7Var.x1(false);
+                                sQLitePreparedStatement.dispose();
                                 return;
                             }
-                            D = 0;
-                            this.g = D;
-                            if (D != 0) {
+                        } catch (Exception e3) {
+                            e = e3;
+                            sQLiteCursor2 = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
                             }
-                        } catch (SSLException e) {
-                            throw e;
-                        } catch (IOException unused2) {
-                            gs7.c(bufferedInputStream);
-                            gs7.c(outputStream);
-                            throw new SocketException("NanoHttpd Shutdown");
+                            throw th;
                         }
-                    } catch (fs7 e2) {
-                        gs7.b(e2.a, "text/plain", e2.getMessage()).e(outputStream);
-                        gs7.c(outputStream);
-                    }
-                } catch (SSLException e3) {
-                    gs7.b(29, "text/plain", "SSL PROTOCOL FAILURE: " + e3.getMessage()).e(outputStream);
-                    gs7.c(outputStream);
-                } catch (IOException e4) {
-                    gs7.b(29, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e4.getMessage()).e(outputStream);
-                    gs7.c(outputStream);
+                        int i3 = !z ? i | 1 : i & (-2);
+                        sQLitePreparedStatement = et7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindLong(2, j);
+                        sQLitePreparedStatement.step();
+                        sQLitePreparedStatement.dispose();
+                        et7Var.x1(false);
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    default:
+                        try {
+                            sQLiteCursor = et7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
+                            try {
+                                boolean next = sQLiteCursor.next();
+                                sQLiteCursor3 = sQLiteCursor;
+                                if (next) {
+                                    i2 = sQLiteCursor.intValue(0);
+                                    sQLiteCursor3 = sQLiteCursor;
+                                }
+                            } catch (Exception e4) {
+                                e = e4;
+                                et7Var.p(e, true);
+                                sQLiteCursor3 = sQLiteCursor;
+                                break;
+                            }
+                        } catch (Exception e5) {
+                            e = e5;
+                            sQLiteCursor = null;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
+                        }
+                        try {
+                            try {
+                                sQLiteCursor3.dispose();
+                                int i4 = z ? i2 | 64 : i2 & (-65);
+                                sQLitePreparedStatement = et7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i4);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e6) {
+                                et7Var.p(e6, true);
+                                if (0 == 0) {
+                                    return;
+                                }
+                            }
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        } catch (Throwable th4) {
+                            if (0 != 0) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th4;
+                        }
                 }
-            } catch (SocketException e5) {
-                throw e5;
-            } catch (SocketTimeoutException e6) {
-                throw e6;
+            } catch (Throwable th5) {
+                if (0 != 0) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th5;
             }
-        } finally {
-            gs7.c(null);
-            bs7Var.a();
+        } catch (Throwable th6) {
+            th = th6;
         }
     }
 }

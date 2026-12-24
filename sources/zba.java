@@ -1,157 +1,106 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.WindowManager;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class zba extends PopupWindow {
-    public static final Field c;
-    public static final g8 d = new g8();
-    public final ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zba implements u4d {
+    public final Application a;
+    public final t4d b;
+    public final Bundle c;
+    public final fg6 d;
+    public final pq e;
 
-    static {
-        Field field = null;
-        try {
-            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException unused) {
-        }
-        c = field;
-    }
-
-    public zba(jca jcaVar) {
-        super(jcaVar, -2, -2);
-        setFocusable(true);
-        setAnimationStyle(0);
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(0);
-        setSoftInputMode(4);
-        Field field = c;
-        if (field != null) {
-            try {
-                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
-                field.set(this, d);
-            } catch (Exception unused) {
-                this.a = null;
+    public zba(Application application, yba ybaVar, Bundle bundle) {
+        t4d t4dVar;
+        this.e = ybaVar.g();
+        this.d = ybaVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            t4dVar = t4d.d;
+            if (t4dVar == null) {
+                t4dVar = new t4d(application);
+                t4d.d = t4dVar;
             }
+        } else {
+            t4dVar = new t4d(null);
         }
+        this.b = t4dVar;
     }
 
-    public final void a() {
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        layoutParams.flags |= 2;
-        layoutParams.dimAmount = 0.2f;
-        windowManager.updateViewLayout(rootView, layoutParams);
-    }
-
-    public final /* synthetic */ void b() {
-        super.dismiss();
-    }
-
-    public final void c(View view) {
-        if (getContentView() instanceof jca) {
-            ((jca) getContentView()).q(new yba(this, (byte) 0));
+    @Override // u4d
+    public final r4d h(Class cls, f73 f73Var) {
+        AutoCloseable autoCloseable;
+        Application application;
+        f73Var.getClass();
+        String str = (String) f73Var.b(cyf.e);
+        if (str == null) {
+            w5c.h("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+            return null;
         }
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener != null) {
-            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
-                }
-            }
-        }
-    }
-
-    @Override // android.widget.PopupWindow
-    public void dismiss() {
-        if (!(getContentView() instanceof jca)) {
-            super.dismiss();
-            return;
-        }
-        jca jcaVar = (jca) getContentView();
         byte b = 1;
-        yba ybaVar = new yba(this, (byte) 1);
-        Integer num = jcaVar.a2;
-        if (num != null) {
-            jca.e2.put(num, jcaVar.s0.d0());
+        byte b2 = 0;
+        if (f73Var.b(p5e.a) != null && f73Var.b(p5e.b) != null) {
+            Application application2 = (Application) f73Var.b(t4d.e);
+            boolean isAssignableFrom = dn.class.isAssignableFrom(cls);
+            Constructor a = (!isAssignableFrom || application2 == null) ? aca.a(cls, aca.b) : aca.a(cls, aca.a);
+            return a == null ? this.b.h(cls, f73Var) : (!isAssignableFrom || application2 == null) ? aca.b(cls, a, p5e.a(f73Var)) : aca.b(cls, a, application2, p5e.a(f73Var));
         }
-        ValueAnimator valueAnimator = jcaVar.X1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            jcaVar.X1 = null;
+        if (this.d == null) {
+            w5c.h("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+            return null;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        jcaVar.X1 = ofFloat;
-        ofFloat.addUpdateListener(new laa(jcaVar, b));
-        jcaVar.X1.addListener(new sa8(jcaVar, ybaVar, (byte) 16));
-        jcaVar.X1.setDuration(200L);
-        jcaVar.X1.setInterpolator(a73.h);
-        jcaVar.X1.start();
-        aba abaVar = jcaVar.g0;
-        if (abaVar != null) {
-            bm.x1(abaVar.h);
+        fg6 fg6Var = this.d;
+        if (fg6Var == null) {
+            yid.d("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+            return null;
         }
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
-            return;
-        }
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        try {
-            int i = layoutParams.flags;
-            if ((i & 2) != 0) {
-                layoutParams.flags = i & (-3);
-                layoutParams.dimAmount = 0.0f;
-                windowManager.updateViewLayout(rootView, layoutParams);
+        boolean isAssignableFrom2 = dn.class.isAssignableFrom(cls);
+        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? aca.a(cls, aca.b) : aca.a(cls, aca.a);
+        if (a2 == null) {
+            if (this.a != null) {
+                return this.b.a(cls);
             }
-        } catch (Exception unused) {
+            v4d v4dVar = v4d.b;
+            if (v4dVar == null) {
+                v4dVar = new v4d(b2);
+                v4d.b = v4dVar;
+            }
+            return v4dVar.a(cls);
         }
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view) {
-        super.showAsDropDown(view);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
-            return;
+        pq pqVar = this.e;
+        pqVar.getClass();
+        Bundle bundle = this.c;
+        Bundle c = pqVar.c(str);
+        Class[] clsArr = rba.f;
+        rba a3 = ymf.a(c, bundle);
+        sba sbaVar = new sba(str, a3);
+        sbaVar.a(pqVar, fg6Var);
+        eg6 eg6Var = ((pg6) fg6Var).b;
+        if (eg6Var == eg6.b || eg6Var.compareTo(eg6.d) >= 0) {
+            pqVar.g();
+        } else {
+            fg6Var.a(new vh3(fg6Var, pqVar, b));
         }
-        if (viewTreeObserver.isAlive()) {
-            this.b.removeOnScrollChangedListener(onScrollChangedListener);
+        r4d b3 = (!isAssignableFrom2 || (application = this.a) == null) ? aca.b(cls, a2, a3) : aca.b(cls, a2, application, a3);
+        b3.getClass();
+        s4d s4dVar = b3.a;
+        if (s4dVar.d) {
+            s4d.a(sbaVar);
+            return b3;
         }
-        this.b = null;
+        synchronized (s4dVar.a) {
+            autoCloseable = (AutoCloseable) s4dVar.b.put("androidx.lifecycle.savedstate.vm.tag", sbaVar);
+        }
+        s4d.a(autoCloseable);
+        return b3;
     }
 
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2) {
-        super.showAsDropDown(view, i, i2);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2, int i3) {
-        super.showAsDropDown(view, i, i2, i3);
-        c(view);
+    @Override // u4d
+    public final /* synthetic */ r4d t(an2 an2Var, f73 f73Var) {
+        return xyb.a(this, an2Var, f73Var);
     }
 }

@@ -1,68 +1,29 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class q12 extends FrameLayout {
-    private final Path a;
-    public final ue3 b;
-    public int c;
-    public final /* synthetic */ u22 d;
+public final class q12 extends p94 {
+    public final /* synthetic */ ChatActivityEnterView X2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q12(u22 u22Var, Context context) {
-        super(context);
-        this.d = u22Var;
-        this.a = new Path();
-        this.b = new ue3((byte) 9);
+    public q12(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, h8c h8cVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, h8cVar, z3, z4);
+        this.X2 = chatActivityEnterView;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        u22 u22Var = this.d;
-        qm0 qm0Var = u22Var.K1;
-        if (qm0Var != null) {
-            qm0Var.setBounds(0, (int) u22Var.Z2, getMeasuredWidth(), getMeasuredHeight());
-            qm0Var.draw(canvas);
-        }
-        float M = bm.M(20.0f);
-        int M2 = bm.M(7.0f);
-        int M3 = bm.M(7.0f);
-        RectF rectF = bm.P;
-        float f = M2;
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, xw7.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), bm.M(6.0f) + M2);
-        ue3 ue3Var = this.b;
-        ue3Var.q(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        ue3Var.q(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        ImageView imageView = this.d.C0;
-        int top = i5 - imageView.getTop();
-        super.onLayout(z, i, i2, i3, i4);
-        this.c = getHeight();
-        if (imageView.getVisibility() != 0 || getHeight() - imageView.getTop() == top) {
+    @Override // p94, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.X2;
+        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 0) {
             return;
         }
-        imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(a73.h).start();
+        chatActivityEnterView.R3.i(f);
     }
 }

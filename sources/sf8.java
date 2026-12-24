@@ -1,43 +1,48 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sf8 implements i97 {
-    public final /* synthetic */ vg8 a;
+public final class sf8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tf8 b;
 
-    public sf8(vg8 vg8Var) {
-        this.a = vg8Var;
+    public /* synthetic */ sf8(tf8 tf8Var, byte b) {
+        this.a = b;
+        this.b = tf8Var;
     }
 
-    @Override // i97
-    public final void E(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.C1.y1(i, i2, charSequence, z);
-    }
-
-    @Override // i97
-    public final void I(String str) {
-        pf8 pf8Var = this.a.C1;
-        pf8Var.a0();
-        pf8Var.V0.d(str);
-    }
-
-    @Override // i97
-    public final void k(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        vg8 vg8Var = this.a;
-        dk.X(vg8Var.d2, vg8Var.c1, 1, new n42(this, botInlineResult, z, i, (byte) 1));
-    }
-
-    @Override // i97
-    public final Paint.FontMetricsInt r() {
-        return this.a.C1.getEditField().getPaint().getFontMetricsInt();
-    }
-
-    @Override // i97
-    public final void z(TLRPC.TL_document tL_document, String str, Object obj) {
-        vg8 vg8Var = this.a;
-        dk.X(vg8Var.d2, vg8Var.c1, 1, new pv0(this, tL_document, str, obj, (byte) 14));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        tf8 tf8Var = this.b;
+        switch (b) {
+            case 0:
+                ag8 ag8Var = tf8Var.d;
+                if (!ag8Var.T) {
+                    ag8Var.e0 = 1.0f;
+                    ag8Var.h(1.0f);
+                    break;
+                }
+                break;
+            default:
+                ag8 ag8Var2 = tf8Var.d;
+                if (!ag8Var2.T) {
+                    pc6 pc6Var = tf8Var.c;
+                    if (pc6Var != null) {
+                        pc6Var.run();
+                    }
+                    if (yxa.p == 1 && ag8Var2.y.getVisibility() != 0 && (editTextBoldCursor = ag8Var2.r) != null) {
+                        editTextBoldCursor.requestFocus();
+                        cn.I3(ag8Var2.r);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

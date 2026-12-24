@@ -1,34 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class faa extends eaa {
-    public final ArrayList j;
+public final class faa extends c4 {
+    public static final Parcelable.Creator<faa> CREATOR = new faf((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    public faa(od9 od9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(od9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
-    }
-
-    @Override // jaa
-    public final jaa a() {
-        return new faa(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // eaa
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // eaa
-    public final od9 i(rm9 rm9Var, long j) {
-        return (od9) this.j.get((int) (j - this.d));
-    }
-
-    @Override // eaa
-    public final boolean j() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.k(parcel, 3, this.b, i);
+        umf.k(parcel, 4, this.c, i);
+        long j = this.d;
+        umf.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        umf.c(parcel, 6, this.e);
+        umf.s(parcel, r);
+        this.c = null;
     }
 }

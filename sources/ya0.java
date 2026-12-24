@@ -1,61 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.List;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ya0 {
-    public final Integer a;
-    public final Object b;
-    public final fx8 c;
-    public final sb0 d;
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
 
-    public ya0(Integer num, Object obj, fx8 fx8Var, sb0 sb0Var) {
-        this.a = num;
-        if (obj == null) {
-            hed.e("Null payload");
-            throw null;
+    public final za0 a() {
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new za0(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
         }
-        this.b = obj;
-        this.c = fx8Var;
-        this.d = sb0Var;
-    }
-
-    public static ya0 a(Object obj) {
-        return new ya0(null, obj, fx8.a, null);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
         }
-        if (!(obj instanceof ya0)) {
-            return false;
+        if (this.b == null) {
+            sb.append(" processName");
         }
-        ya0 ya0Var = (ya0) obj;
-        Integer num = ya0Var.a;
-        Integer num2 = this.a;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
-            }
-        } else if (!num2.equals(num)) {
-            return false;
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
         }
-        if (!this.b.equals(ya0Var.b) || !this.c.equals(ya0Var.c)) {
-            return false;
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
         }
-        sb0 sb0Var = ya0Var.d;
-        sb0 sb0Var2 = this.d;
-        return sb0Var2 == null ? sb0Var == null : sb0Var2.equals(sb0Var);
-    }
-
-    public final int hashCode() {
-        Integer num = this.a;
-        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        sb0 sb0Var = this.d;
-        return (hashCode ^ (sb0Var != null ? sb0Var.hashCode() : 0)) * 1000003;
-    }
-
-    public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 }

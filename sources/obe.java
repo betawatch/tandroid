@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class obe implements m08 {
+public final class obe implements y68 {
     public static final obe a = new obe();
-    public static final pe4 b = new pe4("durationMs", o40.o(m0c.o(nrd.class, new gqd(1))));
-    public static final pe4 c = new pe4("errorCode", o40.o(m0c.o(nrd.class, new gqd(2))));
-    public static final pe4 d = new pe4("isColdCall", o40.o(m0c.o(nrd.class, new gqd(3))));
-    public static final pe4 e = new pe4("autoManageModelOnBackground", o40.o(m0c.o(nrd.class, new gqd(4))));
-    public static final pe4 f = new pe4("autoManageModelOnLowMemory", o40.o(m0c.o(nrd.class, new gqd(5))));
-    public static final pe4 g = new pe4("isNnApiEnabled", o40.o(m0c.o(nrd.class, new gqd(6))));
-    public static final pe4 h = new pe4("eventsCount", o40.o(m0c.o(nrd.class, new gqd(7))));
-    public static final pe4 i = new pe4("otherErrors", o40.o(m0c.o(nrd.class, new gqd(8))));
-    public static final pe4 j = new pe4("remoteConfigValueForAcceleration", o40.o(m0c.o(nrd.class, new gqd(9))));
-    public static final pe4 k = new pe4("isAccelerated", o40.o(m0c.o(nrd.class, new gqd(10))));
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        lye lyeVar = (lye) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, lyeVar.a);
-        n08Var.a(c, lyeVar.b);
-        n08Var.a(d, lyeVar.c);
-        n08Var.a(e, null);
-        n08Var.a(f, null);
-        n08Var.a(g, null);
-        n08Var.a(h, null);
-        n08Var.a(i, null);
-        n08Var.a(j, null);
-        n08Var.a(k, null);
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

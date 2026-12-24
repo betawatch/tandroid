@@ -1,96 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class bbc extends FrameLayout implements h0c {
-    public final mf0 a;
-    public final TextView b;
-    public TLRPC.TL_forumTopic c;
-    public boolean d;
-
-    public bbc(Context context) {
-        super(context);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        xu2.s(textView, p0c.A6, null, 1, 16.0f);
-        if (wi6.a0) {
-            addView(mf0Var, o6f.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, o6f.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
-        } else {
-            addView(mf0Var, o6f.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, o6f.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            int M = bm.M(56.0f);
-            if (wi6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, p0c.h0);
-            } else {
-                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, p0c.h0);
-            }
-        }
-    }
-
-    public TLRPC.TL_forumTopic getTopic() {
-        return this.c;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
-    }
-
-    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
-        this.c = tL_forumTopic;
-        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
-        String str = tL_forumTopic.title;
-        TextView textView = this.b;
-        if (isEmpty) {
-            textView.setText(bm.E2(str));
-        } else {
-            textView.setText(bm.y1(bm.E2(str), tL_forumTopic.searchQuery, null));
-        }
-        mf0 mf0Var = this.a;
-        ps4.p(mf0Var, tL_forumTopic, false, false, null);
-        if (mf0Var == null || mf0Var.getImageReceiver() == null || !(mf0Var.getImageReceiver().s() instanceof os4)) {
-            return;
-        }
-        ((os4) mf0Var.getImageReceiver().s()).a(p0c.v0(null, p0c.W8, false));
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        mf0 mf0Var = this.a;
-        if (mf0Var != null) {
-            try {
-                if (mf0Var.getImageReceiver() == null || !(mf0Var.getImageReceiver().s() instanceof os4)) {
-                    return;
-                }
-                ((os4) mf0Var.getImageReceiver().s()).a(p0c.v0(null, p0c.W8, false));
-                mf0Var.invalidate();
-            } catch (Exception e) {
-                zf4.g(e, true);
-            }
-        }
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
+public final class bbc extends fi7 {
+    @Override // fi7
+    public final boolean y5() {
+        return false;
     }
 }

@@ -1,148 +1,125 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import org.telegram.ui.ActionBar.e;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class gda extends sz0 implements tw7 {
-    public final ma4 O1;
-    public final l61 P1;
-    public final rhb Q1;
-    public final HashMap R1;
-    public final int S1;
-    public int T1;
-    public jmc U1;
+public abstract class gda extends HorizontalScrollView {
+    public boolean a;
+    public LinearLayout b;
+    public ValueAnimator c;
+    public boolean d;
+    public int e;
+    public ValueAnimator f;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gda(e eVar, long j, int i, wu7 wu7Var) {
-        super(r2, eVar, new rz0(r3));
-        Activity parentActivity = eVar.getParentActivity();
-        rz0 rz0Var = new rz0();
-        rz0Var.a = false;
-        rz0Var.c = false;
-        rz0Var.f = 2;
-        rz0Var.g = eVar.getResourceProvider();
-        this.R1 = new HashMap();
-        this.S1 = i;
-        rhb z = pk7.u1(eVar.getCurrentAccount()).Q1().z(1, -1, j, true);
-        this.Q1 = z;
-        z.p(30, false);
-        this.A1 = bm.M(12.0f);
-        F();
-        P0();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        r1c.h(p0c.b5, this.H0, frameLayout);
-        int i2 = this.s0;
-        frameLayout.setPadding(i2, 0, i2, 0);
-        this.b.addView(frameLayout, o6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
-        View view = new View(getContext());
-        r1c.h(p0c.X6, this.H0, view);
-        frameLayout.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 55));
-        l61 l61Var = new l61(this.H0, getContext(), true);
-        this.P1 = l61Var;
-        l61Var.i(wi6.M0(2131744279, null), false, true);
-        l61Var.setEnabled(false);
-        l61Var.setOnClickListener(new b09(this, wu7Var, (byte) 12));
-        frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, 10.0f, (1.0f / bm.p) + 10.0f, 10.0f, 10.0f));
-        getContext();
-        ma4 ma4Var = new ma4(i, false);
-        this.O1 = ma4Var;
-        ma4Var.O = new es0(this, (byte) 17);
-        bi9 bi9Var = this.j1;
-        int i3 = this.s0;
-        bi9Var.setPadding(i3, 0, i3, 0);
-        this.j1.setSelectorType(9);
-        this.j1.setSelectorDrawableColor(0);
-        this.j1.setLayoutManager(ma4Var);
-        this.j1.setOnItemClickListener(new fe9(this, (byte) 7));
-        this.j1.setOnItemLongClickListener(new gh9(this, (byte) 28));
-        this.j1.setOnScrollListener(new eq7(this, (byte) 21));
-        this.U1.O(true);
+    public gda(Context context) {
+        super(context);
+        this.e = -1;
     }
 
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(bi9Var, getContext(), this.a, 0, false, new ys8(this, (byte) 21), this.H0);
-        this.U1 = jmcVar;
-        jmcVar.r = false;
-        return jmcVar;
-    }
-
-    @Override // sz0
-    public final CharSequence F0() {
-        return wi6.M0(2131744279, null);
-    }
-
-    public final void U0() {
-        ma4 ma4Var = this.O1;
-        int K0 = ma4Var.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(ma4Var.M0() - K0) + 1;
-        rhb rhbVar = this.Q1;
-        if (rhbVar != null) {
-            int i = K0 + abs;
-            int i2 = rhbVar.i();
-            int i3 = this.S1;
-            if (i > i2 - i3) {
-                rhbVar.p(Math.min(100, Math.max(1, i3 / 2) * i3 * i3), false);
+    public final void a(int i) {
+        if (this.e != i) {
+            this.e = i;
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
+            if (getScrollX() == i) {
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new f99(this, (byte) 24));
+            this.f.setInterpolator(m93.h);
+            this.f.setDuration(250L);
+            this.f.addListener(new j59((Object) this, (byte) 13));
+            this.f.start();
         }
     }
 
-    public final boolean V0(int i, View view) {
-        ykc G;
-        jmc jmcVar = this.U1;
-        if (jmcVar == null || i == 0 || (G = jmcVar.G(i - 1)) == null) {
-            return false;
-        }
-        Object obj = G.H;
-        if (obj instanceof fc7) {
-            fc7 fc7Var = (fc7) obj;
-            int i1 = fc7Var.i1();
-            Integer valueOf = Integer.valueOf(i1);
-            HashMap hashMap = this.R1;
-            if (hashMap.containsKey(valueOf)) {
-                hashMap.remove(Integer.valueOf(i1));
-                G.e = false;
-                ((nua) view).j(false, true);
+    public final void b(int i, int i2) {
+        int measuredWidth;
+        if (getChildCount() > 0) {
+            int M = cn.M(50.0f);
+            if (i < getScrollX() + M) {
+                measuredWidth = i - M;
             } else {
-                hashMap.put(Integer.valueOf(i1), fc7Var.l);
-                G.e = true;
-                ((nua) view).j(true, true);
+                if (i2 <= (getMeasuredWidth() - M) + getScrollX()) {
+                    return;
+                } else {
+                    measuredWidth = (i2 - getMeasuredWidth()) + M;
+                }
             }
-            boolean z = !hashMap.isEmpty();
-            l61 l61Var = this.P1;
-            l61Var.setEnabled(z);
-            l61Var.c(hashMap.size(), true);
-        }
-        return true;
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.F5 && ((rhb) objArr[0]) == this.Q1) {
-            this.U1.O(false);
-            U0();
+            a(qhf.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
         }
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = this.Q1.o();
-        xw7.f(this.a).b(this, xw7.F5);
+    public final void c() {
+        rn rnVar;
+        in inVar;
+        vj9 vj9Var;
+        ValueAnimator valueAnimator;
+        int childCount = this.b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.b.getChildAt(i);
+            if (childAt instanceof x54) {
+                x54 x54Var = (x54) childAt;
+                boolean z = childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth();
+                boolean z2 = this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning());
+                if (!x54Var.H && z && (vj9Var = x54Var.e) != null && !vj9Var.m0 && !z2) {
+                    x54Var.e.P(true, 0.0f);
+                    x54Var.e.start();
+                }
+                if (x54Var.H != z) {
+                    x54Var.H = z;
+                    if (z) {
+                        x54Var.invalidate();
+                        e29 e29Var = x54Var.f;
+                        if (e29Var != null) {
+                            e29Var.invalidate();
+                        }
+                        e29 e29Var2 = x54Var.f;
+                        if (e29Var2 != null && (rnVar = x54Var.x) != null && (inVar = rnVar.k) != null) {
+                            e29Var2.setImageReceiver(inVar);
+                        }
+                        yg0 yg0Var = x54Var.d;
+                        if (yg0Var != null) {
+                            yg0Var.invalidate();
+                        }
+                    } else {
+                        x54Var.b();
+                    }
+                    x54Var.c();
+                }
+            }
+        }
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.Q1.z(this.T1);
-        xw7.f(this.a).n(this, xw7.F5);
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
+            requestDisallowInterceptTouchEvent(false);
+        }
+        c();
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
+            motionEvent.getAction();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

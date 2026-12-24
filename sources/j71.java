@@ -1,38 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j71 implements l46 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m71 b;
-    public final /* synthetic */ d71 c;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-    public /* synthetic */ j71(m71 m71Var, d71 d71Var, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j71 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ j71(KeyEvent.Callback callback, Object obj, byte b) {
         this.a = b;
-        this.b = m71Var;
-        this.c = d71Var;
+        this.b = callback;
+        this.c = obj;
     }
 
-    @Override // l46
-    public final void a(int i) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        d71 d71Var = this.c;
-        m71 m71Var = this.b;
+        Object obj = this.c;
+        KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                d71Var.b = i;
-                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
-                bm.Z3(m71Var.b);
+                View view = (View) callback;
+                k71 k71Var = (k71) obj;
+                if (view != null) {
+                    view.clearFocus();
+                }
+                k71Var.requestFocus();
+                cn.I3(k71Var);
                 break;
             default:
-                if (i == 4) {
-                    m71Var.d.remove(d71Var);
-                    m71Var.Z();
-                } else {
-                    d71Var.b = i;
-                    bm.Z3(m71Var.b);
-                }
-                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
+                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((i01) callback, (Integer) obj, dialogInterface);
                 break;
         }
     }

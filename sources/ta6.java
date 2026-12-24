@@ -1,35 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ta6 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wa6 b;
-    public final /* synthetic */ va6 c;
+public final class ta6 {
+    public static final ta6 a;
+    public static final ta6 b;
+    public static final ta6 c;
+    public static final ta6 d;
+    public static final /* synthetic */ ta6[] e;
 
-    public /* synthetic */ ta6(wa6 wa6Var, va6 va6Var, byte b) {
-        this.a = b;
-        this.b = wa6Var;
-        this.c = va6Var;
+    static {
+        ta6 ta6Var = new ta6("STATE_FULLY_HIDDEN", 0);
+        a = ta6Var;
+        ta6 ta6Var2 = new ta6("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = ta6Var2;
+        ta6 ta6Var3 = new ta6("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = ta6Var3;
+        ta6 ta6Var4 = new ta6("STATE_FULLY_VISIBLE", 3);
+        d = ta6Var4;
+        e = new ta6[]{ta6Var, ta6Var2, ta6Var3, ta6Var4};
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        va6 va6Var = this.c;
-        wa6 wa6Var = this.b;
-        switch (b) {
-            case 0:
-                va6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wa6Var.invalidate();
-                break;
-            default:
-                wa6Var.getClass();
-                va6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wa6Var.invalidate();
-                break;
-        }
+    public static ta6 valueOf(String str) {
+        return (ta6) Enum.valueOf(ta6.class, str);
+    }
+
+    public static ta6[] values() {
+        return (ta6[]) e.clone();
     }
 }

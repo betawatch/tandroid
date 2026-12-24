@@ -1,25 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jac extends x1 {
-    public static final Parcelable.Creator<jac> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jac extends FrameLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Rect b;
+    public final /* synthetic */ hbc c;
 
-    public jac(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readInt();
-        this.d = parcel.readInt() != 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jac(hbc hbcVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = hbcVar;
+        this.a = i;
+        this.b = rect;
     }
 
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        hbc hbcVar = this.c;
+        Drawable drawable = hbcVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(hbcVar.a0.getLeft() - rect.left, 0, hbcVar.a0.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+        }
+        hbcVar.r.draw(canvas);
     }
 }

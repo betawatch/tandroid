@@ -1,45 +1,9 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ko9 {
-    private volatile AtomicReferenceArray<Object> array;
-
-    public ko9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
-    }
-
-    public final int a() {
-        return this.array.length();
-    }
-
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
-        }
-        return null;
-    }
-
-    public final void c(int i, f03 f03Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, f03Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, f03Var);
-        this.array = atomicReferenceArray2;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface ko9 {
+    boolean d(int i, View view);
 }

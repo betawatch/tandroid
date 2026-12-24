@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class u9a {
-    public final x9a a;
-    public final x9a b;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
 
-    public u9a(x9a x9aVar, x9a x9aVar2) {
-        this.a = x9aVar;
-        this.b = x9aVar2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u9a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
+
+    public /* synthetic */ u9a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || u9a.class != obj.getClass()) {
-            return false;
-        }
-        u9a u9aVar = (u9a) obj;
-        return this.a.equals(u9aVar.a) && this.b.equals(u9aVar.b);
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        x9a x9aVar = this.a;
-        sb.append(x9aVar);
-        x9a x9aVar2 = this.b;
-        if (x9aVar.equals(x9aVar2)) {
-            str = "";
-        } else {
-            str = ", " + x9aVar2;
-        }
-        return o40.l(sb, str, "]");
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        this.a.lambda$SetObserver$3(j);
     }
 }

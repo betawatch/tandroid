@@ -2,59 +2,59 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ry0[] b;
+    public final /* synthetic */ i01[] b;
 
-    public /* synthetic */ g5(ry0[] ry0VarArr, byte b) {
+    public /* synthetic */ g5(i01[] i01VarArr, byte b) {
         this.a = b;
-        this.b = ry0VarArr;
+        this.b = i01VarArr;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         byte b = this.a;
-        ry0[] ry0VarArr = this.b;
+        i01[] i01VarArr = this.b;
         switch (b) {
             case 0:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             case 1:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             case 2:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             case 3:
-                ry0 ry0Var = ry0VarArr[0];
-                if (ry0Var != null) {
-                    ry0Var.dismiss();
+                i01 i01Var = i01VarArr[0];
+                if (i01Var != null) {
+                    i01Var.dismiss();
                     break;
                 }
                 break;
             case 4:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             case 5:
-                ry0 ry0Var2 = ry0VarArr[0];
-                if (ry0Var2 != null) {
-                    ry0Var2.dismiss();
+                i01 i01Var2 = i01VarArr[0];
+                if (i01Var2 != null) {
+                    i01Var2.dismiss();
                     break;
                 }
                 break;
             case 6:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             case 7:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             case 8:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
             default:
-                ry0VarArr[0].dismiss();
+                i01VarArr[0].dismiss();
                 break;
         }
     }

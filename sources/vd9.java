@@ -1,79 +1,46 @@
 // default package
 
-import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vd9 implements Parcelable {
-    public static final Parcelable.Creator<vd9> CREATOR = new w47((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
+public final class vd9 implements ed7 {
+    public final kc3 a;
+    public final xc8 b;
+    public final b73 c;
+    public final sye d;
+    public final int e;
 
-    public vd9(int i, float f) {
-        this.a = i;
-        this.b = f;
+    public vd9(kc3 kc3Var, yg3 yg3Var) {
+        xc8 xc8Var = new xc8(yg3Var, (byte) 26);
+        b73 b73Var = new b73((byte) 3);
+        sye syeVar = new sye();
+        this.a = kc3Var;
+        this.b = xc8Var;
+        this.c = b73Var;
+        this.d = syeVar;
+        this.e = TLObject.FLAG_20;
     }
 
-    public static vd9 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new vd9(6, f);
-        }
-        rtd.c("Rating", "Invalid percentage-based rating value");
-        return null;
+    @Override // ed7
+    /* renamed from: e, reason: merged with bridge method [inline-methods] */
+    public final wd9 d(s67 s67Var) {
+        s67Var.b.getClass();
+        return new wd9(s67Var, this.a, this.b, this.c.q(s67Var), this.d, this.e, null);
     }
 
-    public static vd9 d(float f, int i) {
-        float f2;
-        if (i == 3) {
-            f2 = 3.0f;
-        } else if (i == 4) {
-            f2 = 4.0f;
-        } else {
-            if (i != 5) {
-                rtd.c("Rating", "Invalid rating style (" + i + ") for a star rating");
-                return null;
-            }
-            f2 = 5.0f;
-        }
-        if (f >= 0.0f && f <= f2) {
-            return new vd9(i, f);
-        }
-        rtd.c("Rating", "Trying to set out of range star-based rating");
-        return null;
+    @Override // ed7
+    public final ed7 a() {
+        return this;
     }
 
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
-        }
-        return -1.0f;
+    @Override // ed7
+    public final ed7 c() {
+        return this;
     }
 
-    public final boolean b() {
-        return this.b >= 0.0f;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
+    @Override // ed7
+    public final ed7 b(wuf wufVar) {
+        return this;
     }
 }

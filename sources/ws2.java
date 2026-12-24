@@ -1,70 +1,17 @@
 // default package
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ws2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final /* synthetic */ ys2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ws2 {
+    public final long a;
+    public final TLRPC.User b;
+    public final boolean c;
 
-    public ws2(ys2 ys2Var) {
-        this.d = ys2Var;
-    }
-
-    public final void a(View view) {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        view.getViewTreeObserver().addOnDrawListener(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (!this.c) {
-            decorView.postOnAnimation(new pe2(this, (byte) 12));
-        } else if (Looper.myLooper() == Looper.getMainLooper()) {
-            decorView.invalidate();
-        } else {
-            decorView.postInvalidate();
-        }
-    }
-
-    @Override // android.view.ViewTreeObserver.OnDrawListener
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable == null) {
-            if (SystemClock.uptimeMillis() > this.a) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-                return;
-            }
-            return;
-        }
-        runnable.run();
-        this.b = null;
-        oy oyVar = this.d.s;
-        synchronized (oyVar.c) {
-            z = oyVar.b;
-        }
-        if (z) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
+    public ws2(long j, TLRPC.User user, boolean z) {
+        this.a = j;
+        this.b = user;
+        this.c = z;
     }
 }

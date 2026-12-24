@@ -1,29 +1,41 @@
 // default package
 
-import java.io.Serializable;
+import android.database.Observable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ap9 implements Serializable {
-    public final Throwable a;
-
-    public ap9(Throwable th) {
-        th.getClass();
-        this.a = th;
+public final class ap9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ap9) {
-            return ry5.a(this.a, ((ap9) obj).a);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).a();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
     }
 
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

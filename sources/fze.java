@@ -1,8 +1,19 @@
 // default package
 
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class fze extends qxe implements bff, RandomAccess {
+public final class fze implements y68 {
+    public static final fze a = new fze();
+
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

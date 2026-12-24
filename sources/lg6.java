@@ -1,47 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.app.Activity;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class lg6 extends LinearLayout {
-    public qbb a;
-    Path b;
-    public final /* synthetic */ pg6 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface lg6 {
+    void a(String str, hg6 hg6Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lg6(pg6 pg6Var, Context context) {
-        super(context);
-        this.c = pg6Var;
-        this.b = new Path();
-    }
+    hg6 b(Class cls, String str);
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            qbb qbbVar = this.a;
-            if (qbbVar == null) {
-                qbbVar = new qbb(1, xw7.Y3);
-                this.a = qbbVar;
-            }
-            qbbVar.f(0, 0, getWidth(), getHeight());
-            qbb qbbVar2 = this.a;
-            qbbVar2.h = 30.0f;
-            qbbVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
-    }
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

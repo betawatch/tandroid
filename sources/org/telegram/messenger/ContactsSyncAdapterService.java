@@ -4,18 +4,18 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class ContactsSyncAdapterService extends Service {
-    public static cy2 a;
+    public static n03 a;
 
     @Override // android.app.Service
     public final IBinder onBind(Intent intent) {
-        cy2 cy2Var = a;
-        if (cy2Var == null) {
-            cy2Var = new cy2(this, true);
-            a = cy2Var;
+        n03 n03Var = a;
+        if (n03Var == null) {
+            n03Var = new n03(this, true);
+            a = n03Var;
         }
-        return cy2Var.getSyncAdapterBinder();
+        return n03Var.getSyncAdapterBinder();
     }
 }

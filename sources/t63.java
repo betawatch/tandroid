@@ -1,75 +1,47 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class t63 implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u63 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class t63 extends b63 {
+    public final String d;
 
-    public /* synthetic */ t63(u63 u63Var, byte b) {
-        this.a = b;
-        this.b = u63Var;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        u63 u63Var = this.b;
-        switch (b) {
-            case 0:
-                if (u63Var.c < 1.0f) {
-                    u63Var.invalidateSelf();
-                    break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public t63(String str) {
+        super(r0, r7, r2);
+        str.getClass();
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
+            String string = jSONObject.getString("name");
+            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
+            string.getClass();
+            z53 z53Var = new z53(string, string2);
+            Bundle bundle = new Bundle();
+            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            this.d = str;
+            if (str.length() != 0) {
+                try {
+                    new JSONObject(str);
+                    return;
+                } catch (Exception unused) {
                 }
-                break;
-            default:
-                if (u63Var.c > 0.0f) {
-                    u63Var.invalidateSelf();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        u63 u63Var = this.b;
-        switch (b) {
-            case 0:
-                if (u63Var.c < 1.0f) {
-                    u63Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-            default:
-                if (u63Var.c > 0.0f) {
-                    u63Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        u63 u63Var = this.b;
-        switch (b) {
-            case 0:
-                if (u63Var.c < 1.0f) {
-                    u63Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-            default:
-                if (u63Var.c > 0.0f) {
-                    u63Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
+            }
+            wo6.j("requestJson must not be empty, and must be a valid JSON");
+            throw null;
+        } catch (Exception unused2) {
+            wo6.j("user.name must be defined in requestJson");
+            throw null;
         }
     }
 }

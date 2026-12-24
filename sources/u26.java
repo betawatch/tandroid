@@ -1,30 +1,9 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u26 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k5 b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ u26(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
-    }
-
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface u26 {
+    boolean b(oo4 oo4Var, int i, Bundle bundle);
 }

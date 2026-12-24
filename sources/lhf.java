@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class lhf implements m08 {
-    public static final lhf a = new lhf();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class lhf {
+    public static int a(t11 t11Var, boolean z) {
+        int i = t11Var.b;
+        int i2 = t11Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-        throw null;
+        byte[][] bArr = (byte[][]) t11Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
+                if (b2 == b) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b = b2;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
+        }
+        return i3;
     }
 }

@@ -1,75 +1,37 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wdd {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final m88 a = new m88();
-    public final StringBuilder b = new StringBuilder();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class wdd extends ved {
+    public final /* synthetic */ ied q0;
 
-    public static String a(m88 m88Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = m88Var.b;
-        int i2 = m88Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) m88Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        m88Var.O(i - m88Var.b);
-        return sb.toString();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wdd(ied iedVar, Context context) {
+        super(context);
+        this.q0 = iedVar;
     }
 
-    public static String b(m88 m88Var, StringBuilder sb) {
-        c(m88Var);
-        if (m88Var.a() == 0) {
-            return null;
-        }
-        String a = a(m88Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) m88Var.A());
-    }
-
-    public static void c(m88 m88Var) {
-        while (true) {
-            for (boolean z = true; m88Var.a() > 0 && z; z = false) {
-                int i = m88Var.b;
-                byte[] bArr = m88Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    m88Var.O(1);
-                } else {
-                    int i2 = m88Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            m88Var.O(i2 - m88Var.b);
-                        }
-                    }
-                }
-            }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        ied iedVar = this.q0;
+        if (iedVar.r <= 0 || getMeasuredHeight() <= iedVar.r) {
             return;
         }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, iedVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
+    }
+
+    @Override // ved
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        ied iedVar = this.q0;
+        iedVar.k1(iedVar.I0);
+        iedVar.l1(fArr);
     }
 }

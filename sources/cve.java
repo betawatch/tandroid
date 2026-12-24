@@ -1,34 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum cve implements e7f {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(16);
+public final class cve implements vv9 {
+    public final Status a;
+    public final int b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    cve(int i) {
-        this.a = i;
+    public cve(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + cve.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // vv9
+    public final Status a() {
+        return this.a;
     }
 }

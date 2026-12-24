@@ -1,50 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class mz5 extends bi9 {
-    public int f3;
-    public final /* synthetic */ a06 g3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mz5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nz5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mz5(a06 a06Var, Context context) {
-        super(context, null);
-        this.g3 = a06Var;
+    public /* synthetic */ mz5(nz5 nz5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = nz5Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a06 a06Var = this.g3;
-        mz5 mz5Var = a06Var.L1;
-        if (this.f3 != View.MeasureSpec.getSize(i2)) {
-            this.f3 = View.MeasureSpec.getSize(i2);
-            a06Var.Q1 = true;
-            mz5Var.setPadding(0, 0, 0, 0);
-            a06Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.f3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < bm.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.f3 - measuredHeight;
-            }
-            a06Var.Q1 = true;
-            mz5Var.setPadding(0, i4, 0, 0);
-            a06Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                nz5 nz5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = nz5Var.i.u;
+                String str = nz5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                cn.g3(new mz5(nz5Var, j, j2, (byte) 1));
+                break;
+            default:
+                nz5 nz5Var2 = this.b;
+                j38.f(nz5Var2.h).k(j38.Z1, nz5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.Q1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

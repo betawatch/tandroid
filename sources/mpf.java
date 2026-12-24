@@ -1,9 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class mpf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class mpf implements cqf {
+    public final ArrayList a;
+
+    public mpf(Context context, uof uofVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        uofVar.getClass();
+        arrayList.add(new grf(context, uofVar));
+    }
+
+    @Override // cqf
+    public final void a(tz tzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cqf) obj).a(tzVar);
+        }
     }
 }

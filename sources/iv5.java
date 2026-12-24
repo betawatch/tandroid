@@ -1,16 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class iv5 extends dv5 {
-    @Override // ev5
-    public final ev5 a(Object obj) {
-        c(obj);
-        return this;
-    }
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public final gk9 f() {
-        this.c = true;
-        return lv5.o(this.b, this.a);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class iv5 {
+    public String J;
+    public int K;
+    public o8 L;
+    public i01 M;
+    public wj6 b;
+    public ay d;
+    public int e;
+    public View f;
+    public boolean h;
+    public TLRPC.Chat n;
+    public boolean r;
+    public View s;
+    public do6 w;
+    public VideoPlayerHolderBase x;
+    public wx y;
+    public int a = 0;
+    public final sj6 c = new sj6();
+    public final mv6 H = new mv6();
+    public ArrayList I = new ArrayList();
+
+    public abstract void a(dz dzVar, a6c a6cVar);
+
+    public abstract boolean b(dz dzVar, TL_iv.PageBlock pageBlock);
 }

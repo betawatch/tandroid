@@ -1,23 +1,35 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import j$.util.Objects;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class esa extends FragmentContextView {
-    public final /* synthetic */ kua X0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class esa {
+    public static final esa b = new esa(new HashSet());
+    public static final String c;
+    public final n16 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public esa(kua kuaVar, Context context, e eVar, kua kuaVar2, k0c k0cVar) {
-        super(context, eVar, kuaVar2, false, k0cVar);
-        this.X0 = kuaVar;
+    static {
+        String str = ayc.a;
+        c = "0";
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        kua kuaVar = this.X0;
-        kuaVar.D0.j(kuaVar.E0, i == 0, true);
+    public esa(HashSet hashSet) {
+        this.a = n16.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof esa) {
+            return this.a.equals(((esa) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

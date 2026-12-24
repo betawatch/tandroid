@@ -4,9 +4,9 @@ import java.nio.ByteBuffer;
 import java.util.List;
 import org.telegram.messenger.video.HevcDecoderConfigurationRecord;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class HevcConfigurationBox extends z1 {
+public class HevcConfigurationBox extends y1 {
     public static final String TYPE = "hvcC";
     private HevcDecoderConfigurationRecord hevcDecoderConfigurationRecord;
 
@@ -15,7 +15,7 @@ public class HevcConfigurationBox extends z1 {
         this.hevcDecoderConfigurationRecord = new HevcDecoderConfigurationRecord();
     }
 
-    @Override // z1
+    @Override // y1
     public void _parseDetails(ByteBuffer byteBuffer) {
         this.hevcDecoderConfigurationRecord.parse(byteBuffer);
     }
@@ -60,12 +60,12 @@ public class HevcConfigurationBox extends z1 {
         return this.hevcDecoderConfigurationRecord.constantFrameRate;
     }
 
-    @Override // z1
+    @Override // y1
     public void getContent(ByteBuffer byteBuffer) {
         this.hevcDecoderConfigurationRecord.write(byteBuffer);
     }
 
-    @Override // z1
+    @Override // y1
     public long getContentSize() {
         return this.hevcDecoderConfigurationRecord.getSize();
     }

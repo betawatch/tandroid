@@ -1,64 +1,303 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class vf8 extends tpa {
-    public final /* synthetic */ vg8 Q2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vf8 extends FrameLayout {
+    public static final /* synthetic */ int n = 0;
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vf8(vg8 vg8Var, Context context, String str, String str2, boolean z, uv0 uv0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, uv0Var);
-        this.Q2 = vg8Var;
-    }
-
-    @Override // tpa, ry0
-    public final void E() {
-        super.E();
-        this.Q2.A2 = null;
-    }
-
-    @Override // tpa
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            vg8 vg8Var = this.Q2;
-            j41 j41Var = new j41(vg8Var.D0, this.H0);
-            if (kp6Var.m() == 1) {
-                long j = kp6Var.j(0);
-                if (j == znc.h(this.a).n) {
-                    b41 G = j41Var.G(R.raw.saved_messages, 5000, bm.W2(wi6.a0(null, null, 2131743941, new Object[0])));
-                    G.s = false;
-                    G.j();
-                } else {
-                    int i2 = this.a;
-                    if (j < 0) {
-                        b41 G2 = j41Var.G(R.raw.forward, 5000, bm.W2(wi6.a0(null, null, 2131743954, tL_forumTopic != null ? tL_forumTopic.title : pk7.u1(i2).M0(Long.valueOf(-j)).title)));
-                        G2.s = false;
-                        G2.j();
-                    } else {
-                        b41 G3 = j41Var.G(R.raw.forward, 5000, bm.W2(wi6.a0(null, null, 2131743954, pk7.u1(i2).Z1(Long.valueOf(j)).first_name)));
-                        G3.s = false;
-                        G3.j();
-                    }
-                }
-            } else {
-                b41 Q = j41Var.Q(R.raw.forward, 36, bm.W2(wi6.G(kp6Var.m(), "StorySharedToManyChats", Integer.valueOf(kp6Var.m()))));
-                Q.s = false;
-                Q.j();
-            }
-            try {
-                vg8Var.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
+    public vf8(ag8 ag8Var, Context context) {
+        super(context);
+        this.h = ag8Var;
+        this.b = new ArrayList(4);
+        this.c = new ArrayList(4);
+        this.d = new StringBuilder(4);
+        for (int i = 0; i < 4; i++) {
+            TextView textView = new TextView(context);
+            textView.setTextColor(-1);
+            textView.setTypeface(cn.o());
+            textView.setTextSize(1, 36.0f);
+            textView.setGravity(17);
+            textView.setAlpha(0.0f);
+            textView.setPivotX(cn.M(25.0f));
+            textView.setPivotY(cn.M(25.0f));
+            addView(textView, mgf.e(50, 50, 51));
+            ((ArrayList) this.b).add(textView);
+            TextView textView2 = new TextView(context);
+            textView2.setTextColor(-1);
+            textView2.setTypeface(cn.o());
+            textView2.setTextSize(1, 36.0f);
+            textView2.setGravity(17);
+            textView2.setAlpha(0.0f);
+            textView2.setText("•");
+            textView2.setPivotX(cn.M(25.0f));
+            textView2.setPivotY(cn.M(25.0f));
+            addView(textView2, mgf.e(50, 50, 51));
+            ((ArrayList) this.c).add(textView2);
         }
     }
 
-    @Override // tpa
-    public final void I0(View view) {
-        this.Q2.V0();
+    public final void a(String str) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 4) {
+            return;
+        }
+        byte b = 3;
+        try {
+            performHapticFeedback(3);
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+        ArrayList arrayList3 = new ArrayList();
+        int length = sb.length();
+        sb.append(str);
+        TextView textView = (TextView) arrayList2.get(length);
+        textView.setText(str);
+        textView.setTranslationX(c(length));
+        Property property = View.SCALE_X;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f, 1.0f));
+        Property property2 = View.SCALE_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f, 1.0f));
+        Property property3 = View.ALPHA;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f, 1.0f));
+        Property property4 = View.TRANSLATION_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property4, cn.M(20.0f), 0.0f));
+        TextView textView2 = (TextView) arrayList.get(length);
+        textView2.setTranslationX(c(length));
+        textView2.setAlpha(0.0f);
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property4, cn.M(20.0f), 0.0f));
+        for (int i = length + 1; i < 4; i++) {
+            TextView textView3 = (TextView) arrayList2.get(i);
+            if (textView3.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property3, 0.0f));
+            }
+            TextView textView4 = (TextView) arrayList.get(i);
+            if (textView4.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, (Property<TextView, Float>) property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, (Property<TextView, Float>) property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, (Property<TextView, Float>) property3, 0.0f));
+            }
+        }
+        bi0 bi0Var = (bi0) this.f;
+        if (bi0Var != null) {
+            cn.r(bi0Var);
+        }
+        bi0 bi0Var2 = new bi0(this, length, b);
+        this.f = bi0Var2;
+        cn.h3(bi0Var2, 1500L);
+        for (int i2 = 0; i2 < length; i2++) {
+            TextView textView5 = (TextView) arrayList2.get(i2);
+            Property property5 = View.TRANSLATION_X;
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property2, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property3, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property4, 0.0f));
+            TextView textView6 = (TextView) arrayList.get(i2);
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property2, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property3, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property4, 0.0f));
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.setDuration(150L);
+        ((AnimatorSet) this.e).playTogether(arrayList3);
+        ((AnimatorSet) this.e).addListener(new uf8(this, (byte) 0));
+        ((AnimatorSet) this.e).start();
+        ((ag8) this.h).e();
+    }
+
+    public final void b(boolean z) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 0) {
+            return;
+        }
+        bi0 bi0Var = (bi0) this.f;
+        if (bi0Var != null) {
+            cn.r(bi0Var);
+            this.f = null;
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        sb.delete(0, sb.length());
+        if (z) {
+            ArrayList arrayList3 = new ArrayList();
+            for (int i = 0; i < 4; i++) {
+                TextView textView = (TextView) arrayList2.get(i);
+                float alpha = textView.getAlpha();
+                Property property = View.ALPHA;
+                Property property2 = View.SCALE_Y;
+                Property property3 = View.SCALE_X;
+                if (alpha != 0.0f) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
+                }
+                TextView textView2 = (TextView) arrayList.get(i);
+                if (textView2.getAlpha() != 0.0f) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 0.0f));
+                }
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.e = animatorSet2;
+            animatorSet2.setDuration(150L);
+            ((AnimatorSet) this.e).playTogether(arrayList3);
+            ((AnimatorSet) this.e).addListener(new uf8(this, (byte) 2));
+            ((AnimatorSet) this.e).start();
+        } else {
+            for (int i2 = 0; i2 < 4; i2++) {
+                ((TextView) arrayList2.get(i2)).setAlpha(0.0f);
+                ((TextView) arrayList.get(i2)).setAlpha(0.0f);
+            }
+        }
+        ((ag8) this.h).e();
+    }
+
+    public final int c(int i) {
+        return dg9.y(30.0f, i, (getMeasuredWidth() - (cn.M(30.0f) * ((StringBuilder) this.d).length())) / 2) - cn.M(10.0f);
+    }
+
+    public final void d(boolean z) {
+        ((ImageView) this.c).setVisibility(z ? 0 : 8);
+        TextView textView = (TextView) this.d;
+        boolean z2 = xo6.a0;
+        textView.setLayoutParams(mgf.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                Paint paint = (Paint) this.f;
+                paint.setColor(l8c.u0(l8c.X6, (h8c) this.b));
+                canvas.drawRect(0.0f, getHeight() - cn.i1(), getWidth(), getHeight(), paint);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    public final void e(String str) {
+        ((TextView) this.d).setText(str);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = (ArrayList) this.c;
+                bi0 bi0Var = (bi0) this.f;
+                if (bi0Var != null) {
+                    cn.r(bi0Var);
+                    this.f = null;
+                }
+                AnimatorSet animatorSet = (AnimatorSet) this.e;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    this.e = null;
+                }
+                for (int i5 = 0; i5 < 4; i5++) {
+                    int length = ((StringBuilder) this.d).length();
+                    ArrayList arrayList2 = (ArrayList) this.b;
+                    if (i5 < length) {
+                        TextView textView = (TextView) arrayList2.get(i5);
+                        textView.setAlpha(0.0f);
+                        textView.setScaleX(1.0f);
+                        textView.setScaleY(1.0f);
+                        textView.setTranslationY(0.0f);
+                        textView.setTranslationX(c(i5));
+                        TextView textView2 = (TextView) arrayList.get(i5);
+                        textView2.setAlpha(1.0f);
+                        textView2.setScaleX(1.0f);
+                        textView2.setScaleY(1.0f);
+                        textView2.setTranslationY(0.0f);
+                        textView2.setTranslationX(c(i5));
+                    } else {
+                        ((TextView) arrayList2.get(i5)).setAlpha(0.0f);
+                        ((TextView) arrayList.get(i5)).setAlpha(0.0f);
+                    }
+                }
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    public vf8(Context context, h8c h8cVar) {
+        super(context);
+        this.f = new Paint(1);
+        this.b = h8cVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        j19.w(textView, 1, 20.0f);
+        textView.setGravity(xo6.a0 ? 5 : 3);
+        n9c.X(textView, l8c.d5, h8cVar);
+        boolean z = xo6.a0;
+        addView(textView, mgf.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ag0 ag0Var = new ag0(false);
+        this.e = ag0Var;
+        imageView.setImageDrawable(ag0Var);
+        ag0Var.a(-1);
+        ag0Var.b(-1);
+        ag0Var.k = 220.0f;
+        addView(imageView, mgf.d(24, 24.0f, (xo6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new rxa(this, (byte) 21));
     }
 }

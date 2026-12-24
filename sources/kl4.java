@@ -1,15 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kl4 {
-    public final String a;
-    public final long b;
-    public final long c;
+import java.util.ArrayList;
+import org.telegram.tlgen.TLMethod_ephemeral_sendMessage;
 
-    public kl4(long j, long j2, String str) {
-        this.a = str;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kl4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ql4 b;
+    public final /* synthetic */ TLMethod_ephemeral_sendMessage c;
+    public final /* synthetic */ Object[] d;
+
+    public /* synthetic */ kl4(ql4 ql4Var, TLMethod_ephemeral_sendMessage tLMethod_ephemeral_sendMessage, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = ql4Var;
+        this.c = tLMethod_ephemeral_sendMessage;
+        this.d = objArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        ql4 ql4Var = this.b;
+        switch (b) {
+            case 0:
+                ql4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (qpa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                ql4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (qpa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+        }
     }
 }

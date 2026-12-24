@@ -1,79 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wj9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final cd b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final /* synthetic */ ck9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wj9 extends ImageReceiver {
+    public final /* synthetic */ yj9 Q1;
 
-    public wj9(ck9 ck9Var, Messenger messenger) {
-        this.r = ck9Var;
-        this.a = messenger;
-        cd cdVar = new cd(this);
-        this.b = cdVar;
-        this.c = new Messenger(cdVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj9(yj9 yj9Var) {
+        super(null);
+        this.Q1 = yj9Var;
     }
 
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
-            }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.Q1.c();
         }
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new vj9(this, (byte) 1));
-    }
-
-    public final void c(int i, int i2) {
-        Bundle j = j47.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, j);
-    }
-
-    public final void d(int i, int i2) {
-        Bundle j = j47.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, j);
+        return super.g0(drawable, str, i, z, i2);
     }
 }

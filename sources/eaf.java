@@ -1,49 +1,22 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class eaf {
-    public static int a(Context context, String str, int i, int i2, String str2) {
-        int noteProxyOpNoThrow;
-        if (context.checkPermission(str, i, i2) != -1) {
-            String permissionToOp = AppOpsManager.permissionToOp(str);
-            if (permissionToOp != null) {
-                if (str2 == null) {
-                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
-                    if (packagesForUid != null && packagesForUid.length > 0) {
-                        str2 = packagesForUid[0];
-                    }
-                }
-                int myUid = Process.myUid();
-                String packageName = context.getPackageName();
-                if (myUid != i2 || !Objects.equals(packageName, str2)) {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                } else if (Build.VERSION.SDK_INT >= 29) {
-                    AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
-                    noteProxyOpNoThrow = appOpsManager == null ? 1 : appOpsManager.checkOpNoThrow(permissionToOp, Binder.getCallingUid(), str2);
-                    if (noteProxyOpNoThrow == 0) {
-                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, td.i(context)) : 1;
-                    }
-                } else {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                }
-                if (noteProxyOpNoThrow != 0) {
-                    return -2;
-                }
-            }
-            return 0;
-        }
-        return -1;
+public final class eaf extends c4 {
+    public static final Parcelable.Creator<eaf> CREATOR = new faf((byte) 6);
+    public final byte[] a;
+
+    public eaf(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static int b(Context context, String str) {
-        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.c(parcel, 2, this.a);
+        umf.s(parcel, r);
     }
 }

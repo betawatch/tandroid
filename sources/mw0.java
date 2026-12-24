@@ -1,66 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Point;
+import android.text.SpannableStringBuilder;
+import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class mw0 extends WebViewClient {
-    public final /* synthetic */ WebView a;
-    public final /* synthetic */ nw0 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mw0 implements kyc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public mw0(nw0 nw0Var, WebView webView) {
-        this.b = nw0Var;
-        this.a = webView;
+    public /* synthetic */ mw0(int i, long j, kyc kycVar, TLRPC.WallPaper wallPaper) {
+        this.d = kycVar;
+        this.e = wallPaper;
+        this.b = i;
+        this.c = j;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        int i = Build.VERSION.SDK_INT;
-        qw0 qw0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
-            sb.append(" didCrash=");
-            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
-            qw0Var.b(sb.toString());
-        } else {
-            qw0Var.b("newWebView.onRenderProcessGone");
-        }
-        try {
-            if (!bm.O1(qw0Var.getContext())) {
-                return true;
-            }
-            Context context = qw0Var.getContext();
-            vw0 vw0Var = qw0Var.R;
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vw0Var == null ? null : vw0Var.e, context);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = wi6.M0(2131752060, null);
-            deVar.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new ys0(this, (byte) 4), null);
-            alertDialog$Builder.j(wi6.M0(2131747424, null), null);
-            deVar.setOnDismissListener(new o1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // kyc
+    public final void a(Object obj) {
+        String str;
+        TLRPC.Chat chat;
+        byte b = this.a;
+        int i = this.b;
+        long j = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                qkc qkcVar = (qkc) obj3;
+                gq3 gq3Var = (gq3) obj2;
+                Boolean bool = (Boolean) obj;
+                if (qkcVar != null) {
+                    qkcVar.finishFragment();
+                    gq3Var.removeSelfFromStack();
+                } else {
+                    gq3Var.finishFragment();
+                }
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (j >= 0) {
+                        TLRPC.User a2 = pq7.v1(i).a2(Long.valueOf(j));
+                        str = uwc.l(a2);
+                        chat = a2;
+                    } else {
+                        TLRPC.Chat N0 = pq7.v1(i).N0(Long.valueOf(-j));
+                        if (N0 == null) {
+                            str = "";
+                            chat = N0;
+                        } else {
+                            str = N0.title;
+                            chat = N0;
+                        }
+                    }
+                    d61 b0 = d61.b0(T);
+                    SpannableStringBuilder W2 = cn.W2(xo6.a0(null, null, bool.booleanValue() ? 2131752931 : 2131752930, str));
+                    b0.getClass();
+                    b0.V(Arrays.asList(chat), W2, null, null).k(false);
+                    break;
+                }
+                break;
+            case 1:
+                kyc kycVar = (kyc) obj3;
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
+                xid xidVar = (xid) obj;
+                if (xidVar == null) {
+                    xz5 b2 = xz5.b(wallPaper.document);
+                    ImageReceiver imageReceiver = new ImageReceiver(null);
+                    imageReceiver.C1 = false;
+                    Point point = cn.q;
+                    imageReceiver.c0(b2, (Math.min(point.x, point.y) / cn.p) + "_" + (Math.max(point.x, point.y) / cn.p) + "_f", null, ".jpg", wallPaper, 1);
+                    imageReceiver.k1 = new gh((Object) kycVar, this.b, this.c, (byte) 3);
+                    wz5.z().J(imageReceiver, null);
+                    break;
+                } else {
+                    kycVar.a(xidVar);
+                    break;
+                }
+            default:
+                String str2 = (String) obj3;
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    g98.g(j);
+                    g98.d.remove(g98.a(i, j));
+                    g98.c();
+                    g98.s(2131749429, tL_messageActionStarGiftOnchainOffer.gift);
+                    break;
+                } else {
+                    w51 G = g98.h().G(R.raw.contact_check, 3, xo6.a0(null, null, 2131749469, str2));
+                    G.u = true;
+                    G.j();
+                    break;
+                }
         }
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        vw0 vw0Var = this.b.e.R;
-        if (vw0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = vw0.R0;
-            vw0Var.E(parse, null, !vw0Var.p0, false, false);
-            this.a.destroy();
-        }
-        return true;
+    public /* synthetic */ mw0(qkc qkcVar, gq3 gq3Var, long j, int i) {
+        this.d = qkcVar;
+        this.e = gq3Var;
+        this.c = j;
+        this.b = i;
+    }
+
+    public /* synthetic */ mw0(String str, long j, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        this.d = str;
+        this.c = j;
+        this.b = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
     }
 }

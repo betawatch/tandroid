@@ -1,18 +1,23 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class db4 {
-    public final int a;
-    public final List b;
-    public final List c;
+public final class db4 extends k26 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    public db4(int i, d66[] d66VarArr, gxf[] gxfVarArr) {
-        this.a = i;
-        this.b = Arrays.asList(d66VarArr);
-        this.c = Arrays.asList(gxfVarArr);
+    @Override // k26
+    public final lw6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(ou5.a(a));
+        }
+        return null;
+    }
+
+    @Override // k26
+    public final char c() {
+        return '&';
     }
 }

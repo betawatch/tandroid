@@ -1,51 +1,65 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ck6 b;
-    public final /* synthetic */ uq5 c;
+public final class mj6 extends TLObject {
+    public static final /* synthetic */ int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.WebPage d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    public /* synthetic */ mj6(ck6 ck6Var, uq5 uq5Var, byte b) {
-        this.a = b;
-        this.b = ck6Var;
-        this.c = uq5Var;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.e = (readInt32 & 8) != 0;
+        this.f = (readInt32 & 16) != 0;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ck6 ck6Var = this.b;
-                uq5 uq5Var = this.c;
-                if (ck6Var.H != null && ck6Var.getParentActivity() != null) {
-                    try {
-                        ((ko2) uq5Var).w();
-                        ((lif) a.j()).initializeMaps(a.b);
-                        ((ko2) ck6Var.H).p(new dx(ck6Var, (byte) 9));
-                        ck6Var.x0 = true;
-                        if (ck6Var.y0) {
-                            ((ko2) ck6Var.H).z();
-                            break;
-                        }
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                ck6 ck6Var2 = this.b;
-                uq5 uq5Var2 = this.c;
-                try {
-                    ((ko2) uq5Var2).w();
-                } catch (Exception unused) {
-                }
-                bm.g3(new mj6(ck6Var2, uq5Var2, (byte) 0));
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-625858389);
+        TLRPC.WebPage webPage = this.d;
+        int i = this.a;
+        this.a = webPage != null ? i | 1 : i & (-2);
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i2 = this.a;
+        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.e ? i3 | 8 : i3 & (-9);
+        this.a = i4;
+        int i5 = this.f ? i4 | 16 : i4 & (-17);
+        this.a = i5;
+        outputSerializedData.writeInt32(i5);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
+        }
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
+        }
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
         }
     }
 }

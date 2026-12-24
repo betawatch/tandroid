@@ -3,18 +3,18 @@ package com.google.android.recaptcha.internal;
 import android.webkit.WebView;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzis {
     private final WebView zza;
-    private final i03 zzb;
+    private final s23 zzb;
 
-    public zzis(WebView webView, i03 i03Var) {
+    public zzis(WebView webView, s23 s23Var) {
         this.zza = webView;
-        this.zzb = i03Var;
+        this.zzb = s23Var;
     }
 
     public final void zzb(String str, String... strArr) {
-        y8e.b(this.zzb, new zzir((String[]) Arrays.copyOf(strArr, strArr.length), this, str, null));
+        bje.b(this.zzb, new zzir((String[]) Arrays.copyOf(strArr, strArr.length), this, str, null));
     }
 }

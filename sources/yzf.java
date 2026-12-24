@@ -1,127 +1,183 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashSet;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.Messenger;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
 import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yzf extends lma {
-    public final /* synthetic */ e3 b;
+public final class yzf implements ServiceConnection {
+    public byte a = 0;
+    public final Messenger b;
+    public s8b c;
+    public final ArrayDeque d;
+    public final SparseArray e;
+    public final /* synthetic */ u8g f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yzf(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
+    public yzf(u8g u8gVar) {
+        this.f = u8gVar;
+        rq9 rq9Var = new rq9(Looper.getMainLooper(), new txf(this, (byte) 0));
+        Looper.getMainLooper();
+        this.b = new Messenger(rq9Var);
+        this.d = new ArrayDeque();
+        this.e = new SparseArray();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
+    public final synchronized boolean a(q3g q3gVar) {
+        Throwable th;
+        yzf yzfVar;
+        qb5 y;
+        u8g u8gVar;
+        Context context;
         try {
-            return ((ur2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        oqd oqdVar = (oqd) this.b.e;
-        Object key = entry.getKey();
-        ur2 ur2Var = oqdVar.c;
-        ur2Var.getClass();
-        try {
-            obj2 = ur2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection == null) {
-            return true;
-        }
-        int size = collection.size();
-        collection.clear();
-        oqdVar.d -= size;
-        return true;
-    }
-
-    @Override // lma, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return fkf.a(this, collection);
+            try {
+                byte b = this.a;
+                byte b2 = 0;
+                try {
+                    if (b != 0) {
+                        if (b == 1) {
+                            this.d.add(q3gVar);
+                            return true;
+                        }
+                        if (b != 2) {
+                            return false;
+                        }
+                        this.d.add(q3gVar);
+                        ((ScheduledExecutorService) this.f.c).execute(new hff(this, (byte) 1));
+                        return true;
+                    }
+                    this.d.add(q3gVar);
+                    zkf.k(this.a == 0);
+                    if (Log.isLoggable("MessengerIpcClient", 2)) {
+                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
+                    }
+                    this.a = (byte) 1;
+                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                    intent.setPackage("com.google.android.gms");
+                    try {
+                        y = qb5.y();
+                        u8gVar = this.f;
+                        try {
+                            context = (Context) u8gVar.b;
+                            yzfVar = this;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            yzfVar = this;
+                        }
+                    } catch (SecurityException e) {
+                        e = e;
+                        yzfVar = this;
+                    }
+                    try {
+                        try {
+                            if (y.G(context, context.getClass().getName(), intent, yzfVar, 1)) {
+                                ((ScheduledExecutorService) u8gVar.c).schedule(new hff(yzfVar, b2), 30L, TimeUnit.SECONDS);
+                            } else {
+                                yzfVar.b("Unable to bind to service");
+                            }
+                        } catch (SecurityException e2) {
+                            e = e2;
+                            yzfVar.c("Unable to bind to service", e);
+                            return true;
+                        }
+                        return true;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th = th;
+                        throw th;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    yzfVar = this;
+                }
+            } catch (Throwable th5) {
+                th = th5;
+                yzfVar = this;
+                th = th;
+                throw th;
             }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            Iterator it = collection.iterator();
-            boolean z = false;
-            while (it.hasNext()) {
-                z |= remove(it.next());
-            }
-            return z;
+        } catch (Throwable th6) {
+            th = th6;
         }
     }
 
-    @Override // lma, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
+    public final synchronized void b(String str) {
+        c(str, null);
+    }
+
+    public final synchronized void c(String str, SecurityException securityException) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
+        }
+        byte b = this.a;
+        if (b == 0) {
+            throw new IllegalStateException();
+        }
+        if (b != 1 && b != 2) {
+            if (b != 3) {
+                return;
             }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size >= 3) {
-                ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+            this.a = (byte) 4;
+            return;
+        }
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Unbinding service");
+        }
+        this.a = (byte) 4;
+        qb5.y().F((Context) this.f.b, this);
+        p60 p60Var = new p60(str, securityException);
+        ArrayDeque arrayDeque = this.d;
+        Iterator it = arrayDeque.iterator();
+        while (it.hasNext()) {
+            ((q3g) it.next()).c(p60Var);
+        }
+        arrayDeque.clear();
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.e;
+            if (i >= sparseArray.size()) {
+                sparseArray.clear();
+                return;
             } else {
-                if (size < 0) {
-                    vi6.i(nu9.k(size, "expectedSize cannot be negative but was: "));
-                    return false;
-                }
-                ceil = size + 1;
+                ((q3g) sparseArray.valueAt(i)).c(p60Var);
+                i++;
             }
-            HashSet hashSet = new HashSet(ceil);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            oqd oqdVar = (oqd) this.b.e;
-            iod iodVar = oqdVar.a;
-            if (iodVar == null) {
-                iodVar = new iod(oqdVar, oqdVar.c);
-                oqdVar.a = iodVar;
-            }
-            return iodVar.retainAll(hashSet);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return ((ur2) this.b.d).size();
+    public final synchronized void d() {
+        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
+            }
+            this.a = (byte) 3;
+            qb5.y().F((Context) this.f.b, this);
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service connected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new mee(this, iBinder, (byte) 19));
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service disconnected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new hff(this, (byte) 2));
     }
 }

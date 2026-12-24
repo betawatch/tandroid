@@ -1,40 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class aq4 extends ArrayAdapter {
-    public final /* synthetic */ gq4 a;
+public final /* synthetic */ class aq4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FiltersSetupActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aq4(gq4 gq4Var, Context context) {
-        super(context, 0);
-        this.a = gq4Var;
+    public /* synthetic */ aq4(FiltersSetupActivity filtersSetupActivity, byte b) {
+        this.a = b;
+        this.b = filtersSetupActivity;
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        gq4 gq4Var = this.a;
-        fq4 fq4Var = gq4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = gq4Var.I.getWidth();
-        if (view != null) {
-            int i2 = fq4Var.b;
-            iq4.e(view, menuItem, fq4Var.e.Q.j != null);
-        } else {
-            iq4 iq4Var = fq4Var.e.Q;
-            Context context = fq4Var.d;
-            up4 up4Var = iq4.p;
-            view = iq4Var.b(context, menuItem, true, false, false);
-            int i3 = fq4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FiltersSetupActivity filtersSetupActivity = this.b;
+        switch (b) {
+            case 0:
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
+            case 1:
+                filtersSetupActivity.a.k1(new ay3(filtersSetupActivity, (byte) 23));
+                break;
+            case 2:
+                filtersSetupActivity.showDialog(new z19((e) filtersSetupActivity, 9, true));
+                break;
+            default:
+                filtersSetupActivity.getMessagesController().o3(true, null);
+                break;
         }
-        view.setMinimumWidth(width);
-        return view;
     }
 }

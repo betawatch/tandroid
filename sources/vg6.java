@@ -1,71 +1,35 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class vg6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vg6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wg6 b;
+    public final /* synthetic */ xg6 c;
 
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            ug6 ug6Var = (ug6) obj;
-            if (ug6Var.g > 0) {
-                i = Math.min(i, ug6Var.d);
-                i2 = Math.max(i2, bn5.b(this.a, (int) ug6Var.g, 0) + ug6Var.d);
-            }
-        }
-        Typeface typeface = bm.a;
-        return (currentTime - i2) / (i - i2);
+    public /* synthetic */ vg6(xg6 xg6Var, wg6 wg6Var, byte b) {
+        this.a = b;
+        this.c = xg6Var;
+        this.b = wg6Var;
     }
 
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ug6 ug6Var = (ug6) obj;
-            long j = ug6Var.g;
-            if (j > 0 && currentTime - ug6Var.d <= bn5.b(this.a, (int) j, 0)) {
-                i += (int) ug6Var.g;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xg6 xg6Var = this.c;
+        wg6 wg6Var = this.b;
+        switch (b) {
+            case 0:
+                wg6Var.f = null;
+                xg6Var.a();
+                break;
+            default:
+                wg6Var.f = null;
+                xg6Var.a();
+                break;
         }
-        this.d = Math.max(this.d, i);
-        return i;
-    }
-
-    public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ug6 ug6Var = (ug6) obj;
-            if (ug6Var.g > 0) {
-                currentTime = Math.min(currentTime, ug6Var.d);
-            }
-        }
-        this.c = currentTime;
     }
 }

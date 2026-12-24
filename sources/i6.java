@@ -11,9 +11,9 @@ import org.telegram.tlgen.TLMethod_help_getSupport;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i6 implements l18, vd, u45 {
+public final /* synthetic */ class i6 implements x78, we, ha5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -22,12 +22,12 @@ public final /* synthetic */ class i6 implements l18, vd, u45 {
         this.b = eVar;
     }
 
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        return this.b.onInsetsInternal(view, bhdVar);
+    @Override // x78
+    public final rqd A1(View view, rqd rqdVar) {
+        return this.b.onInsetsInternal(view, rqdVar);
     }
 
-    @Override // u45
+    @Override // ha5
     public final int i() {
         e eVar = this.b;
         return eVar.getThemedColor(eVar.getSimpleGlassBackgroundColorKey());
@@ -35,26 +35,26 @@ public final /* synthetic */ class i6 implements l18, vd, u45 {
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x0079  */
     /* JADX WARN: Removed duplicated region for block: B:33:0x009b  */
-    @Override // vd
+    @Override // we
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void u(de deVar, int i) {
+    public final void y(ef efVar, int i) {
         TLRPC.User user;
         String string;
         byte b = this.a;
         e eVar = this.b;
         switch (b) {
             case 1:
-                pk7.u1(eVar.getCurrentAccount()).K3("spambot", eVar, 1, null);
+                pq7.v1(eVar.getCurrentAccount()).M3("spambot", eVar, 1, null);
                 break;
             case 2:
                 e eVar2 = this.b;
                 int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = pk7.u1(currentAccount).a4;
-                long e1 = bm.e1(sharedPreferences, "support_id2", 0L);
+                SharedPreferences sharedPreferences = pq7.v1(currentAccount).d4;
+                long e1 = cn.e1(sharedPreferences, "support_id2", 0L);
                 if (e1 != 0) {
-                    user = pk7.u1(currentAccount).Z1(Long.valueOf(e1));
+                    user = pq7.v1(currentAccount).a2(Long.valueOf(e1));
                     if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
                         try {
                             byte[] decode = Base64.decode(string, 0);
@@ -68,20 +68,20 @@ public final /* synthetic */ class i6 implements l18, vd, u45 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            zf4.g(e, true);
+                            tk4.g(e, true);
                         }
                     }
                     if (user == null) {
-                        pk7.u1(currentAccount).l4(user, true, false);
+                        pq7.v1(currentAccount).n4(user, true, false);
                         Bundle bundle = new Bundle();
                         bundle.putLong("user_id", user.id);
-                        eVar2.presentFragment(new zv1(bundle));
+                        eVar2.presentFragment(new yx1(bundle));
                         break;
                     } else {
-                        de deVar2 = new de(3, null, eVar2.getParentActivity());
-                        deVar2.j0 = false;
-                        deVar2.show();
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLMethod_help_getSupport(), new fi((Object) sharedPreferences, (Object) deVar2, currentAccount, (Object) eVar2, (byte) 0));
+                        ef efVar2 = new ef(3, null, eVar2.getParentActivity());
+                        efVar2.m0 = false;
+                        efVar2.show();
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLMethod_help_getSupport(), new gj((Object) sharedPreferences, (Object) efVar2, currentAccount, (Object) eVar2, (byte) 0));
                         break;
                     }
                 }
@@ -91,14 +91,14 @@ public final /* synthetic */ class i6 implements l18, vd, u45 {
                 break;
             case 3:
             default:
-                mwa.h0(eVar);
+                e4b.o0(eVar);
                 break;
             case 4:
-                String str = LaunchActivity.G1;
-                mwa.h0(eVar);
+                String str = LaunchActivity.J1;
+                e4b.o0(eVar);
                 break;
             case 5:
-                eVar.presentFragment(new lkc(6, null));
+                eVar.presentFragment(new usc(6, null));
                 break;
         }
     }

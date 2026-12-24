@@ -1,40 +1,54 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wo1 implements ToIntFunction {
+public final /* synthetic */ class wo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ yx1 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ wo1(Object obj, byte b) {
+    public /* synthetic */ wo1(yx1 yx1Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = yx1Var;
+        this.c = i;
     }
 
-    @Override // java.util.function.ToIntFunction
-    public final int applyAsInt(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.b;
+        int i = this.c;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+                yx1Var.h9(i);
+                break;
             case 1:
-                RectF rectF = ProfileActivity.g7;
-                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+                yx1Var.i9(i);
+                break;
             case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((xv9) obj);
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 3:
+                this.b.l(this.c, 0, false, 0, true, 0);
+                break;
+            case 4:
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 5:
+                yx1Var.J8(i);
+                break;
+            case 6:
+                yx1Var.I8(i);
+                break;
+            case 7:
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 8:
+                yx1Var.N9(i);
+                break;
             default:
-                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
         }
     }
 }

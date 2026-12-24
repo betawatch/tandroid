@@ -2,29 +2,28 @@
 
 import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class kna extends xkc {
-    public static final /* synthetic */ int b = 0;
+public final class kna extends View {
+    public final /* synthetic */ TL_stars.StarGift a;
+    public final /* synthetic */ float b;
 
-    static {
-        xkc.h(new kna());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kna(Context context, TL_stars.StarGift starGift, float f) {
+        super(context);
+        this.a = starGift;
+        this.b = f;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        Object obj = ykcVar.H;
-        if (obj instanceof x29) {
-            x29 x29Var = (x29) obj;
-            ((mna) view).b(ykcVar.m, x29Var.d, x29Var.e, z);
-        } else if (obj instanceof ck7) {
-            ((mna) view).a(ykcVar.m, ((ck7) obj).b, true, z);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
         }
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new mna(context);
     }
 }

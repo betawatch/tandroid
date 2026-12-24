@@ -1,82 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.p;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ih implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class ih implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ LinearLayout c;
 
-    public /* synthetic */ ih(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public /* synthetic */ ih(LinearLayout linearLayout, int[] iArr) {
+        this.c = linearLayout;
+        this.b = iArr;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
+        LinearLayout linearLayout = this.c;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                Context context = (Context) obj3;
-                n83 n83Var = (n83) obj2;
-                hh hhVar = (hh) obj;
-                int i2 = ((int[]) obj4)[i];
-                if (i2 != 100) {
-                    hhVar.a(Integer.valueOf(i2), "");
-                    break;
-                } else {
-                    new rj(context, i2, n83Var, hhVar).show();
-                    break;
+                int childCount = linearLayout.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    dk9 dk9Var = (dk9) linearLayout.getChildAt(i);
+                    dk9Var.c.a(dk9Var == view, true);
                 }
+                iArr[0] = i5c.f[((Integer) view.getTag()).intValue()];
+                break;
             default:
-                p pVar = (p) obj4;
-                ArrayList arrayList = (ArrayList) obj2;
-                ArrayList arrayList2 = (ArrayList) obj;
-                yc8 yc8Var = new yc8(pVar, (Runnable) obj3);
-                TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
-                int i3 = (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) ? 0 : 1;
-                if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
-                    if (i >= i3 && i < arrayList.size() + i3) {
-                        TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i3);
-                        pVar.z0 = tL_paymentSavedCredentialsCard2;
-                        yc8Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
-                        break;
-                    } else if (i >= arrayList2.size() - 1) {
-                        if (i == arrayList2.size() - 1) {
-                            p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
-                            pVar2.d1 = pVar.d1;
-                            pVar2.e1 = pVar.e1;
-                            pVar2.U = yc8Var;
-                            pVar.presentFragment(pVar2);
-                            break;
-                        }
-                    } else {
-                        TLRPC.TL_paymentFormMethod tL_paymentFormMethod = pVar.D0.additional_methods.get((i - arrayList.size()) - i3);
-                        p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
-                        pVar3.d1 = pVar.d1;
-                        pVar3.e1 = pVar.e1;
-                        pVar3.G0 = tL_paymentFormMethod;
-                        pVar3.U = yc8Var;
-                        pVar.presentFragment(pVar3);
-                        break;
+                iArr[0] = ((Integer) view.getTag()).intValue();
+                int childCount2 = linearLayout.getChildCount();
+                for (int i2 = 0; i2 < childCount2; i2++) {
+                    View childAt = linearLayout.getChildAt(i2);
+                    if (childAt instanceof dk9) {
+                        ((dk9) childAt).c.a(childAt == view, true);
                     }
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ ih(int[] iArr, LinearLayout linearLayout) {
+        this.b = iArr;
+        this.c = linearLayout;
     }
 }

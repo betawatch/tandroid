@@ -1,29 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vm7 b;
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ pf(vm7 vm7Var, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pf implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ AlertDialog$Builder d;
+
+    public /* synthetic */ pf(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = vm7Var;
+        this.b = user;
+        this.c = eVar;
+        this.d = alertDialog$Builder;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        vm7 vm7Var = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.d;
+        e eVar = this.c;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                vm7Var.p(false);
-                break;
-            case 1:
-                vm7Var.p(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle, null));
+                }
+                alertDialog$Builder.a.M0.run();
                 break;
             default:
-                vm7Var.p(true);
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle2, null));
+                }
+                alertDialog$Builder.a.M0.run();
                 break;
         }
     }

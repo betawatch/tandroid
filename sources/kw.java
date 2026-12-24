@@ -1,53 +1,25 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class kw extends y48 {
-    public final /* synthetic */ mw c;
+public final class kw {
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public final /* synthetic */ lw c;
 
-    public kw(mw mwVar) {
-        this.c = mwVar;
+    public kw(lw lwVar) {
+        this.c = lwVar;
     }
 
-    @Override // y48
-    public final int b() {
-        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
-        if (pageblockslideshow == null) {
-            return 0;
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        return pageblockslideshow.items.size();
-    }
-
-    @Override // y48
-    public final int c(Object obj) {
-        return this.c.e.items.contains(((jw) obj).a) ? -1 : -2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // y48
-    public final Object e(yvc yvcVar, int i) {
-        uw uwVar;
-        mw mwVar = this.c;
-        ay ayVar = mwVar.y;
-        o oVar = mwVar.E;
-        TL_iv.PageBlock pageBlock = mwVar.e.items.get(i);
-        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-            zv zvVar = new zv(mwVar.getContext(), oVar, ayVar, 1);
-            zvVar.a((TL_iv.pageBlockPhoto) pageBlock, ayVar.F.cached_page, false, true);
-            uwVar = zvVar;
-        } else {
-            uw uwVar2 = new uw(mwVar.getContext(), oVar, ayVar, 1);
-            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
-            uwVar2.b(pageblockvideo, (vw) oVar.E.f(pageblockvideo.video_id), false, true);
-            uwVar = uwVar2;
-        }
-        yvcVar.addView(uwVar);
-        jw jwVar = new jw();
-        jwVar.b = uwVar;
-        jwVar.a = pageBlock;
-        return jwVar;
+        return 1000.0f / f;
     }
 }

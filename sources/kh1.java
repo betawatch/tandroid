@@ -1,103 +1,104 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import android.opengl.EGLDisplay;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kh1 implements cqc {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kh1 implements z0d {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ k0c f;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ kh1(Object obj, Context context, int i, long j, k0c k0cVar, byte b) {
+    public /* synthetic */ kh1(Object obj, Object obj2, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = context;
-        this.d = i;
-        this.e = j;
-        this.f = k0cVar;
+        this.c = obj2;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
+    @Override // z0d
+    public final void run() {
+        switch (this.a) {
             case 0:
-                final ry0 ry0Var = (ry0) obj2;
-                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
-                final byte b2 = 0;
-                final Context context = this.c;
-                final int i = this.d;
-                final long j = this.e;
-                final k0c k0cVar = this.f;
-                bm.g3(new Runnable() { // from class: lh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ry0 ry0Var2 = ry0Var;
-                        TLRPC.UserFull userFull2 = userFull;
-                        switch (b3) {
-                            case 0:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    ry0Var2.dismiss();
-                                    wh1.K0(context, i, userFull2.starref_program, j, k0cVar, true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    ry0Var2.dismiss();
-                                    wh1.K0(context, i, userFull2.starref_program, j, k0cVar, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+                ((t95) ((bb7) this.b).b).d((u95) this.c);
+                return;
             case 1:
-                final ry0 ry0Var2 = (ry0) obj2;
-                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
-                final byte b3 = 1;
-                final Context context2 = this.c;
-                final int i2 = this.d;
-                final long j2 = this.e;
-                final k0c k0cVar2 = this.f;
-                bm.g3(new Runnable() { // from class: lh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ry0 ry0Var22 = ry0Var2;
-                        TLRPC.UserFull userFull22 = userFull2;
-                        switch (b32) {
-                            case 0:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    ry0Var22.dismiss();
-                                    wh1.K0(context2, i2, userFull22.starref_program, j2, k0cVar2, true);
-                                    break;
+                ((ak3) this.b).b((zj3) this.c, true);
+                return;
+            case 2:
+                sf4 sf4Var = (sf4) this.b;
+                if (((qi3) this.c) == sf4Var.e) {
+                    sf4Var.y++;
+                    sf4Var.v();
+                    return;
+                }
+                return;
+            case 3:
+                sq4 sq4Var = (sq4) this.b;
+                f0c f0cVar = (f0c) this.c;
+                if (sq4Var.o != null || Objects.equals(sq4Var.z, f0cVar)) {
+                    return;
+                }
+                f0c f0cVar2 = sq4Var.z;
+                if (f0cVar2 != null && (f0cVar == null || !f0cVar2.a.equals(f0cVar.a))) {
+                    Executor executor = sq4Var.i;
+                    EGLDisplay eGLDisplay = sq4Var.d;
+                    if (sq4Var.B != null) {
+                        try {
+                            try {
+                                qi3 qi3Var = sq4Var.s;
+                                if (qi3Var != null) {
+                                    qi3Var.release();
+                                    sq4Var.s = null;
                                 }
-                                break;
-                            default:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    ry0Var22.dismiss();
-                                    wh1.K0(context2, i2, userFull22.starref_program, j2, k0cVar2, true);
-                                    break;
-                                }
-                                break;
+                                q2e.m(eGLDisplay, sq4Var.e, sq4Var.f, 1, 1);
+                                q2e.l(eGLDisplay, sq4Var.B);
+                            } catch (v0d e) {
+                                executor.execute(new ln4(sq4Var, e, (byte) 11));
+                            } catch (w95 e2) {
+                                executor.execute(new ln4(sq4Var, e2, (byte) 10));
+                            }
+                        } finally {
+                            sq4Var.B = null;
                         }
                     }
-                });
-                break;
+                }
+                f0c f0cVar3 = sq4Var.z;
+                sq4Var.y = (f0cVar3 != null && f0cVar != null && f0cVar3.b == f0cVar.b && f0cVar3.c == f0cVar.c && f0cVar3.d == f0cVar.d) ? false : true;
+                sq4Var.z = f0cVar;
+                return;
+            case 4:
+                dy6 dy6Var = (dy6) this.b;
+                rcc rccVar = (rcc) this.c;
+                ((t95) dy6Var.d).c((n95) dy6Var.c, rccVar.a, rccVar.b);
+                return;
+            case 5:
+                y4c y4cVar = (y4c) this.b;
+                u95 u95Var = (u95) this.c;
+                cx7 cx7Var = y4cVar.e;
+                cx7Var.getClass();
+                int i = u95Var.a;
+                q2e.j();
+                fx7 fx7Var = cx7Var.a;
+                SparseArray sparseArray = fx7Var.j;
+                String str = ayc.a;
+                alf.q(sparseArray.indexOfKey(i) >= 0);
+                dx7 dx7Var = (dx7) sparseArray.get(i);
+                dx7Var.a.a(dx7Var.b);
+                sparseArray.remove(i);
+                fx7Var.b();
+                return;
             default:
-                ((ry0[]) obj2)[0].dismiss();
-                wh1.L0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
-                break;
+                a1d a1dVar = (a1d) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                synchronized (a1dVar.e) {
+                    a1dVar.g = false;
+                }
+                countDownLatch.countDown();
+                return;
         }
     }
 }

@@ -1,92 +1,55 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class uuf extends rnf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
-
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
+public abstract class uuf {
+    public static String a(v5e v5eVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(v5eVar.size());
+        for (int i = 0; i < v5eVar.size(); i++) {
+            int h = v5eVar.h(i);
+            if (h == 34) {
+                str = "\\\"";
+            } else if (h == 39) {
+                str = "\\'";
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        str = "\\a";
+                        break;
+                    case 8:
+                        str = "\\b";
+                        break;
+                    case 9:
+                        str = "\\t";
+                        break;
+                    case 10:
+                        str = "\\n";
+                        break;
+                    case 11:
+                        str = "\\v";
+                        break;
+                    case 12:
+                        str = "\\f";
+                        break;
+                    case 13:
+                        str = "\\r";
+                        break;
+                    default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            h = (h & 7) + 48;
+                        }
+                        sb.append((char) h);
+                        continue;
+                }
+            } else {
+                str = "\\\\";
             }
-            try {
-                c = unsafe.objectFieldOffset(xuf.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(xuf.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(xuf.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(vuf.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(vuf.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                cub.c(e2);
-            } catch (RuntimeException e3) {
-                throw e3;
-            }
-        } catch (PrivilegedActionException e4) {
-            xhc.h("Could not initialize intrinsics", e4.getCause());
+            sb.append(str);
         }
-    }
-
-    @Override // rnf
-    public final ruf a(xuf xufVar) {
-        ruf rufVar;
-        ruf rufVar2 = ruf.d;
-        do {
-            rufVar = xufVar.b;
-            if (rufVar2 == rufVar) {
-                break;
-            }
-        } while (!e(xufVar, rufVar, rufVar2));
-        return rufVar;
-    }
-
-    @Override // rnf
-    public final vuf b(xuf xufVar) {
-        vuf vufVar;
-        vuf vufVar2 = vuf.c;
-        do {
-            vufVar = xufVar.c;
-            if (vufVar2 == vufVar) {
-                break;
-            }
-        } while (!g(xufVar, vufVar, vufVar2));
-        return vufVar;
-    }
-
-    @Override // rnf
-    public final void c(vuf vufVar, vuf vufVar2) {
-        a.putObject(vufVar, f, vufVar2);
-    }
-
-    @Override // rnf
-    public final void d(vuf vufVar, Thread thread) {
-        a.putObject(vufVar, e, thread);
-    }
-
-    @Override // rnf
-    public final boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
-        return wnf.a(a, xufVar, b, rufVar, rufVar2);
-    }
-
-    @Override // rnf
-    public final boolean f(xuf xufVar, Object obj, Object obj2) {
-        return wnf.a(a, xufVar, d, obj, obj2);
-    }
-
-    @Override // rnf
-    public final boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
-        return wnf.a(a, xufVar, c, vufVar, vufVar2);
+        return sb.toString();
     }
 }

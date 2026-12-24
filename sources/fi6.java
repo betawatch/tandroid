@@ -1,101 +1,137 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.graphics.PointF;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fi6 extends ReplacementSpan {
-    public final int a;
-    public View b;
-    public final ci6 c;
-    public final int d;
-    public float e;
-    public float f;
-    public float h;
-    public boolean n;
-    public boolean r;
+public class fi6 extends rp9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
 
-    public fi6(View view, int i, int i2, k0c k0cVar) {
-        this.e = 1.0f;
-        this.f = -1.0f;
-        this.h = 1.0f;
-        this.n = false;
-        this.b = view;
-        this.a = i;
-        this.d = i2;
-        ci6 ci6Var = new ci6(k0cVar);
-        this.c = ci6Var;
-        ci6Var.k(4.0f);
+    /* JADX WARN: Multi-variable type inference failed */
+    public fi6(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
     }
 
-    public final void a(int i, int i2) {
-        this.r = false;
-        Integer valueOf = Integer.valueOf(i);
-        ci6 ci6Var = this.c;
-        ci6Var.o = valueOf;
-        ci6Var.p = Integer.valueOf(i2);
+    @Override // rp9
+    public final PointF a(int i) {
+        gp9 gp9Var = this.c;
+        if (gp9Var instanceof di6) {
+            return ((di6) gp9Var).D0(i);
+        }
+        return null;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        View view;
-        boolean z = this.n;
-        int i6 = this.a;
-        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
-            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
+    @Override // rp9
+    public final void d(int i, int i2, qp9 qp9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
         }
-        float f2 = this.f;
-        ci6 ci6Var = this.c;
-        if (f2 > 0.0f) {
-            float f3 = (i3 + i5) / 2.0f;
-            int i7 = (int) f;
-            float f4 = f2 / 2.0f;
-            ci6Var.setBounds(i7, (int) (f3 - f4), i6 + i7, (int) (f4 + f3));
-        } else {
-            int i8 = (int) f;
-            float z2 = ho4.z(1.0f, this.e, j47.x(2.0f, i5, i3) / 2.0f, i3);
-            float f5 = this.d;
-            ci6Var.setBounds(i8, (int) (z2 + f5), i6 + i8, (int) (((i5 - bm.M(2.0f)) - ((1.0f - this.e) * (j47.x(2.0f, i5, i3) / 2.0f))) + f5));
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
         }
-        if (this.r && paint != null) {
-            int color = paint.getColor();
-            ci6Var.g(p0c.p1(0.1f, color), p0c.p1(0.25f, color));
-        }
-        ci6Var.setAlpha((int) ((paint == null ? xw7.d4 : paint.getAlpha()) * this.h));
-        ci6Var.draw(canvas);
-        View view2 = this.b;
-        if (view2 != null) {
-            view2.invalidate();
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                qp9Var.d = this.a;
+                h();
+            } else {
+                rp9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                qp9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        View view;
-        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = (int) fontMetrics.ascent;
-            fontMetricsInt.bottom = (int) fontMetrics.bottom;
-            fontMetricsInt.descent = (int) fontMetrics.descent;
-            fontMetricsInt.leading = (int) fontMetrics.leading;
-            fontMetricsInt.top = (int) fontMetrics.top;
-        }
-        boolean z = this.r;
-        ci6 ci6Var = this.c;
-        if (z || (ci6Var.o == null && ci6Var.p == null)) {
-            this.r = true;
-            int color = paint.getColor();
-            ci6Var.g(p0c.p1(0.1f, color), p0c.p1(0.25f, color));
-        }
-        boolean z2 = this.n;
-        int i3 = this.a;
-        return (!z2 || (view = this.b) == null || view.getMeasuredWidth() <= 0) ? i3 : ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
+    @Override // rp9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
     }
 
-    public fi6(int i, View view) {
-        this(view, i, bm.M(2.0f), null);
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // rp9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, qp9 qp9Var) {
+        int i;
+        int ceil;
+        gp9 gp9Var = this.c;
+        if (gp9Var != null && gp9Var.e()) {
+            hp9 hp9Var = (hp9) view.getLayoutParams();
+            int y = gp9.y(view) - ((ViewGroup.MarginLayoutParams) hp9Var).topMargin;
+            int v = gp9.v(view) + ((ViewGroup.MarginLayoutParams) hp9Var).bottomMargin;
+            int B = (gp9Var.n - gp9Var.B()) - gp9Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? gp9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (gp9Var.E() + this.p) - cn.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
+            }
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                qp9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
+            } else {
+                i();
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
+        }
+    }
+
+    @Override // rp9
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public fi6(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

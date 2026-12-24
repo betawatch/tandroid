@@ -1,30 +1,34 @@
 // default package
 
-import org.json.JSONObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ux9 {
-    public static final pr4 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ux9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ly9 b;
 
-    static {
-        v36 v36Var = new v36();
-        x80 x80Var = x80.a;
-        v36Var.a(ux9.class, x80Var);
-        v36Var.a(tb0.class, x80Var);
-        a = new pr4((Object) v36Var, (byte) 10);
+    public /* synthetic */ ux9(ly9 ly9Var, byte b) {
+        this.a = b;
+        this.b = ly9Var;
     }
 
-    public static tb0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ly9 ly9Var = this.b;
+        switch (b) {
+            case 0:
+                ly9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ly9Var.I0();
+                ly9Var.T.setTranslationX(cn.Y1(ly9Var.M, ly9Var.K[0] - ly9Var.L[0], 0));
+                ly9Var.T.setTranslationY(cn.Y1(ly9Var.M, ly9Var.K[1] - ly9Var.L[1], 0));
+                ly9Var.S.invalidate();
+                break;
+            default:
+                ly9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ly9Var.j0();
+                break;
         }
-        return new tb0(string, string2, string3, string4, j);
     }
 }

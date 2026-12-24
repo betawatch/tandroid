@@ -1,67 +1,39 @@
 // default package
 
-import java.math.RoundingMode;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ek2 extends th3 {
+    public final rp F = new rp((int[]) null);
+    public final /* synthetic */ qk2 G;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ek2 {
-    public final de0 a;
-    public final wec b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public long m;
-    public long[] n;
-    public int[] o;
-
-    public ek2(int i, de0 de0Var, wec wecVar, boolean z) {
-        int i2 = de0Var.d;
-        this.a = de0Var;
-        this.f = z;
-        int a = de0Var.a();
-        boolean z2 = true;
-        if (a != 1 && a != 2) {
-            z2 = false;
-        }
-        vaf.f(z2);
-        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
-        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
-        long j = de0Var.b * 1000000;
-        long j2 = de0Var.c;
-        String str = spc.a;
-        this.e = spc.b0(i2, j, j2, RoundingMode.DOWN);
-        this.b = wecVar;
-        this.d = a == 2 ? i3 | 1650720768 : -1;
-        this.m = -1L;
-        this.n = new long[512];
-        this.o = new int[512];
-        this.g = i2;
+    public ek2(qk2 qk2Var) {
+        this.G = qk2Var;
     }
 
-    public final x9a a(int i) {
-        return new x9a((this.e / this.g) * this.o[i], this.n[i]);
+    @Override // th3
+    public final void N() {
+        this.F.e();
     }
 
-    public final u9a b(long j) {
-        if (this.l == 0) {
-            x9a x9aVar = new x9a(0L, this.m);
-            return new u9a(x9aVar, x9aVar);
+    @Override // th3
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override // th3
+    public final void P(vp9 vp9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override // th3, ep9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
-        int i = (int) (j / (this.e / this.g));
-        int e = spc.e(this.o, i, true, true);
-        if (this.o[e] == i) {
-            x9a a = a(e);
-            return new u9a(a, a);
-        }
-        x9a a2 = a(e);
-        int i2 = e + 1;
-        return i2 < this.n.length ? new u9a(a2, a(i2)) : new u9a(a2, a2);
+        super.m();
     }
 }

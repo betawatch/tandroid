@@ -1,47 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class buc {
-    public static final buc d = new buc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+import android.view.View;
 
-    static {
-        String str = spc.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class buc implements kyc {
+    public final /* synthetic */ byte a;
 
-    public buc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // kyc
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                View view = (View) obj;
+                if (view instanceof hlc) {
+                    ((hlc) view).a(true);
+                    break;
+                }
+                break;
         }
-        if (obj instanceof buc) {
-            buc bucVar = (buc) obj;
-            if (this.a == bucVar.a && this.b == bucVar.b && this.c == bucVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((xw7.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public buc(int i, int i2) {
-        this(1.0f, i, i2);
     }
 }

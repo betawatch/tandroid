@@ -1,49 +1,27 @@
 // default package
 
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w65 implements OnCompleteListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w65 implements mz3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dw2 b;
+    public final /* synthetic */ z65 b;
 
-    public /* synthetic */ w65(dw2 dw2Var, byte b) {
+    public /* synthetic */ w65(z65 z65Var, byte b) {
         this.a = b;
-        this.b = dw2Var;
+        this.b = z65Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
+    @Override // mz3
+    public final void a(g9b g9bVar, float f, float f2) {
         byte b = this.a;
-        dw2 dw2Var = this.b;
+        z65 z65Var = this.b;
         switch (b) {
             case 0:
-                if (task.getException() == null) {
-                    dw2Var.accept((Location) task.getResult());
-                    break;
-                }
+                z65Var.b(f / 1000.0f);
                 break;
             default:
-                try {
-                    task.getResult(bp.class);
-                    dw2Var.accept(0);
-                    break;
-                } catch (bp e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode == 6) {
-                        dw2Var.accept(1);
-                        return;
-                    } else {
-                        if (statusCode == 8502) {
-                            dw2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                }
+                z65Var.b(Math.max(0.0f, f / 1000.0f));
+                break;
         }
     }
 }

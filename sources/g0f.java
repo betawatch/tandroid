@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class g0f implements m08 {
-    public static final g0f a = new g0f();
+import java.util.Iterator;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class g0f extends gxe {
+    public final transient Object s;
+
+    public g0f(Object obj) {
+        super((byte) 5);
+        this.s = obj;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override // gxe, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new lxe(this.s);
+    }
+
+    @Override // esd
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return yz6.m("[", this.s.toString(), "]");
     }
 }

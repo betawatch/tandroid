@@ -1,26 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class u67 implements z67, cw2 {
-    public final /* synthetic */ lp2 a;
+public final class u67 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public /* synthetic */ u67(lp2 lp2Var) {
-        this.a = lp2Var;
+    static {
+        String str = ayc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
     }
 
-    @Override // cw2
-    public final void accept(Object obj) {
-        this.a.e((br8) obj);
-    }
-
-    @Override // z67
-    public final Object m(i57 i57Var, g47 g47Var, int i) {
-        Object obj = this.a.g;
-        obj.getClass();
-        eyf eyfVar = i57Var.e;
-        i57Var.q(g47Var);
-        eyfVar.getClass();
-        return v1f.c(new mla(-6));
+    public static u67 a(Bundle bundle) {
+        Bundle p = ayc.p(bundle.getBundle(a));
+        bundle.getBoolean(b, false);
+        bundle.getBoolean(c, false);
+        bundle.getBoolean(d, false);
+        if (p == null) {
+            p = Bundle.EMPTY;
+        }
+        u67 u67Var = new u67();
+        new Bundle(p);
+        return u67Var;
     }
 }

@@ -1,58 +1,108 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.os.Message;
 import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewStub;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import androidx.appcompat.app.AlertController$RecycleListView;
+import androidx.core.widget.NestedScrollView;
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fe implements l18, awa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class fe {
+    public final Context a;
+    public final ff b;
+    public final Window c;
+    public CharSequence d;
+    public AlertController$RecycleListView e;
+    public View f;
+    public Button h;
+    public Button i;
+    public CharSequence j;
+    public Message k;
+    public Button l;
+    public NestedScrollView m;
+    public Drawable n;
+    public ImageView o;
+    public TextView p;
+    public TextView q;
+    public View r;
+    public ListAdapter s;
+    public final int u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final boolean y;
+    public final de z;
+    public boolean g = false;
+    public int t = -1;
+    public final h6 A = new h6(this, 1);
 
-    public /* synthetic */ fe(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    public fe(Context context, ff ffVar, Window window) {
+        this.a = context;
+        this.b = ffVar;
+        this.c = window;
+        de deVar = new de();
+        deVar.b = new WeakReference(ffVar);
+        this.z = deVar;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, qj9.e, R.attr.alertDialogStyle, 0);
+        this.u = obtainStyledAttributes.getResourceId(0, 0);
+        obtainStyledAttributes.getResourceId(2, 0);
+        this.v = obtainStyledAttributes.getResourceId(4, 0);
+        obtainStyledAttributes.getResourceId(5, 0);
+        this.w = obtainStyledAttributes.getResourceId(7, 0);
+        this.x = obtainStyledAttributes.getResourceId(3, 0);
+        this.y = obtainStyledAttributes.getBoolean(6, true);
+        obtainStyledAttributes.getDimensionPixelSize(1, 0);
+        obtainStyledAttributes.recycle();
+        ffVar.c().c(1);
     }
 
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        ygd ygdVar = bhdVar.a;
-        if (i >= 30) {
-            hx5 f = ygdVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
-        } else {
-            rect.set(ygdVar.i().a, ygdVar.i().b, ygdVar.i().c, ygdVar.i().d);
+    public static boolean a(View view) {
+        if (view.onCheckIsTextEditor()) {
+            return true;
         }
-        int i2 = rect.left;
-        int i3 = rect.top;
-        int i4 = rect.right;
-        int i5 = rect.bottom + bm.n;
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(i2, i3, i4, i5);
-        frameLayout.requestLayout();
-        return bhdVar;
+        if (!(view instanceof ViewGroup)) {
+            return false;
+        }
+        ViewGroup viewGroup = (ViewGroup) view;
+        int childCount = viewGroup.getChildCount();
+        while (childCount > 0) {
+            childCount--;
+            if (a(viewGroup.getChildAt(childCount))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // awa
-    public final void b(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 1:
-                bi9 bi9Var = (bi9) recyclerView;
-                dm0.a(bi9Var, canvas, rectF, bi9Var, frameLayout);
-                break;
-            default:
-                bi9 bi9Var2 = (bi9) recyclerView;
-                dm0.a(bi9Var2, canvas, rectF, bi9Var2, frameLayout);
-                break;
+    public static ViewGroup b(View view, View view2) {
+        if (view == null) {
+            if (view2 instanceof ViewStub) {
+                view2 = ((ViewStub) view2).inflate();
+            }
+            return (ViewGroup) view2;
         }
+        if (view2 != null) {
+            ViewParent parent = view2.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(view2);
+            }
+        }
+        if (view instanceof ViewStub) {
+            view = ((ViewStub) view).inflate();
+        }
+        return (ViewGroup) view;
     }
 }

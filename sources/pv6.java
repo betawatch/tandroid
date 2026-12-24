@@ -1,84 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pv6 extends vx4 {
+    public final /* synthetic */ byte f;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class pv6 {
-    public ov6 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public fc7 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public zv6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public fsc s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pv6(wcc wccVar, byte b) {
+        super(wccVar);
+        this.f = b;
+    }
 
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
+    @Override // vx4, wcc
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                wcc wccVar = this.e;
+                int e = wccVar.e(i, i2, z);
+                return e == -1 ? wccVar.a(z) : e;
+            default:
+                return super.e(i, i2, z);
         }
-        fsc fscVar = this.s;
-        if (fscVar != null && (fscVar.t || fscVar.a > 0 || fscVar.b > 0)) {
-            return true;
+    }
+
+    @Override // vx4, wcc
+    public final tcc f(int i, tcc tccVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, tccVar, z);
+                tccVar.f = true;
+                return tccVar;
+            default:
+                return super.f(i, tccVar, z);
         }
-        ov6 ov6Var = this.A;
-        return ((ov6Var == null || ov6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
     }
 
-    public final boolean c() {
-        Boolean bool = this.z;
-        return bool == null ? hqa.e1 : bool.booleanValue();
+    @Override // vx4, wcc
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                wcc wccVar = this.e;
+                int k = wccVar.k(i, i2, z);
+                return k == -1 ? wccVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
     }
 
-    public boolean d() {
-        return (this instanceof xv6) && ((xv6) this).d();
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+    @Override // vx4, wcc
+    public final vcc m(int i, vcc vccVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, vccVar, j);
+                vccVar.j = true;
+                return vccVar;
+            default:
+                return super.m(i, vccVar, j);
+        }
     }
 }

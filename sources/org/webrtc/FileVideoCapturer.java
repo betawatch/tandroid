@@ -11,7 +11,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public class FileVideoCapturer implements VideoCapturer {
     private static final String TAG = "FileVideoCapturer";
@@ -26,14 +26,14 @@ public class FileVideoCapturer implements VideoCapturer {
         }
     };
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     private interface VideoReader {
         void close();
 
         VideoFrame getNextFrame();
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     private static class VideoReaderY4M implements VideoReader {
         private static final int FRAME_DELIMETER_LENGTH = 6;
         private static final String TAG = "VideoReaderY4M";
@@ -52,7 +52,7 @@ public class FileVideoCapturer implements VideoCapturer {
             while (true) {
                 int read = this.mediaFile.read();
                 if (read == -1) {
-                    nm4.j(o40.j("Found end of file before end of header for file: ", str));
+                    jr4.h(y50.i("Found end of file before end of header for file: ", str));
                     throw null;
                 }
                 if (read == 10) {
@@ -72,11 +72,11 @@ public class FileVideoCapturer implements VideoCapturer {
                     }
                     Logging.d(TAG, "Color space: " + str2);
                     if (!str2.equals("420") && !str2.equals("420mpeg2")) {
-                        vi6.i("Does not support any other color space than I420 or I420mpeg2");
+                        wo6.j("Does not support any other color space than I420 or I420mpeg2");
                         throw null;
                     }
                     if (i % 2 == 1 || i2 % 2 == 1) {
-                        vi6.i("Does not support odd width or height");
+                        wo6.j("Does not support odd width or height");
                         throw null;
                     }
                     this.frameWidth = i;
@@ -122,7 +122,7 @@ public class FileVideoCapturer implements VideoCapturer {
                 }
                 throw new RuntimeException("Frames should be delimited by FRAME plus newline, found delimter was: '" + str + "'");
             } catch (IOException e) {
-                cub.c(e);
+                w5c.m(e);
                 return null;
             }
         }

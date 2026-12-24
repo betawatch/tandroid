@@ -1,69 +1,106 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class g4a {
-    public long a;
-    public boolean b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class g4a extends y2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
     public int c;
-    public fc7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+    public int d;
 
-    public static g4a a(int i, TLRPC.Message message) {
-        g4a g4aVar = new g4a();
-        g4aVar.a = fc7.U1(znc.h(i).e(), message);
-        g4aVar.b = false;
-        g4aVar.c = message.id;
-        g4aVar.d = new fc7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return g4aVar;
+    public g4a(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i < 0) {
+            vga.n(dg9.m(i, "ring buffer filled size should not be negative but it is "));
+            throw null;
+        }
+        if (i <= objArr.length) {
+            this.b = objArr.length;
+            this.d = i;
+        } else {
+            StringBuilder k = xyb.k(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            k.append(objArr.length);
+            throw new IllegalArgumentException(k.toString().toString());
+        }
     }
 
-    public static g4a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        g4a g4aVar = new g4a();
-        g4aVar.a = qi3.n(saveddialog.peer);
-        g4aVar.b = saveddialog.pinned;
-        g4aVar.c = saveddialog.top_message;
-        g4aVar.f = saveddialog.unread_count;
-        g4aVar.g = saveddialog.read_inbox_max_id;
-        g4aVar.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
-                break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (g4aVar.c == message.id) {
-                break;
-            }
-            i2++;
-        }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            g4aVar.d = new fc7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return g4aVar;
-    }
-
+    @Override // y2
     public final int c() {
-        TLRPC.Message message;
-        fc7 fc7Var = this.d;
-        return (fc7Var == null || (message = fc7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
+        return this.d;
     }
 
-    public final boolean d() {
-        TLRPC.Message message;
-        fc7 fc7Var = this.d;
-        return (fc7Var == null || (message = fc7Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
+    public final void g() {
+        if (20 > this.d) {
+            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        }
+        int i = this.c;
+        int i2 = this.b;
+        int i3 = (i + 20) % i2;
+        Object[] objArr = this.a;
+        if (i > i3) {
+            Arrays.fill(objArr, i, i2, (Object) null);
+            Arrays.fill(objArr, 0, i3, (Object) null);
+        } else {
+            Arrays.fill(objArr, i, i3, (Object) null);
+        }
+        this.c = i3;
+        this.d -= 20;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i < 0 || i >= i2) {
+            hv3.e(y50.h(i, i2, "index: ", ", size: "));
+            return null;
+        }
+        return this.a[(this.c + i) % this.b];
+    }
+
+    @Override // y2, java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new f4a(this);
+    }
+
+    @Override // y2, java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override // y2, java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(new Object[c()]);
     }
 }

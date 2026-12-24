@@ -1,37 +1,42 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class lxd extends bud {
-    public final transient rxd h;
-    public final transient oxd n;
+public abstract class lxd {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ dj0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ dj0 f;
 
-    public lxd(rxd rxdVar, oxd oxdVar) {
-        super((byte) 0);
-        this.h = rxdVar;
-        this.n = oxdVar;
+    public lxd(dj0 dj0Var, int i, Bundle bundle) {
+        this.f = dj0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = dj0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override // dsd
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
+    public abstract boolean a();
+
+    public abstract void b(vx2 vx2Var);
+
+    public final void c() {
+        d();
+        dj0 dj0Var = this.c;
+        synchronized (dj0Var.q) {
+            dj0Var.q.remove(this);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

@@ -1,50 +1,82 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_photos_updateProfilePhoto;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cu1 extends kn8 {
-    public final /* synthetic */ fc7 a;
-    public final /* synthetic */ xv6 b;
-    public final /* synthetic */ du1 c;
+public final class cu1 extends fo1 {
+    public final /* synthetic */ yx1 B0;
 
-    public cu1(du1 du1Var, fc7 fc7Var, xv6 xv6Var) {
-        this.c = du1Var;
-        this.a = fc7Var;
-        this.b = xv6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cu1(yx1 yx1Var, h8c h8cVar, Context context) {
+        super(h8cVar, context, false);
+        this.B0 = yx1Var;
     }
 
-    @Override // kn8, qn8
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        iu1 iu1Var = this.c.a;
-        fc7 fc7Var = this.a;
-        fc7Var.q = true;
-        xv6 xv6Var = this.b;
-        if (xv6Var.h != null || xv6Var.b) {
-            zv1 zv1Var = iu1Var.R;
-            bu1 bu1Var = new bu1(fc7Var, (byte) 0);
-            tr5 parentLayout = zv1Var.getParentLayout();
-            int currentAccount = zv1Var.getCurrentAccount();
-            vu5 vu5Var = new vu5(0, true, true);
-            vu5Var.a = zv1Var;
-            vu5Var.s(xv6Var);
-            vu5Var.b = new ao(currentAccount, bu1Var, parentLayout, vu5Var);
-            return;
+    @Override // fo1, android.view.View
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        yx1 yx1Var = this.B0;
+        if (yx1Var.Z8 == null) {
+            float y = ((yx1Var.E0.getY() + yx1Var.X9) - getY()) - cn.M(4.0f);
+            aVar = ((e) yx1Var).actionBar;
+            if (aVar.getVisibility() == 0 || yx1Var.La != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y <= 0.0f) {
+                super.onDraw(canvas);
+            } else if (y < getMeasuredHeight()) {
+                canvas.save();
+                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                super.onDraw(canvas);
+                canvas.restore();
+            }
         }
-        TLMethod_photos_updateProfilePhoto tLMethod_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
-        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-        tLMethod_photos_updateProfilePhoto.id = tL_inputPhoto;
-        TLRPC.Photo photo = fc7Var.k.action.photo;
-        tL_inputPhoto.id = photo.id;
-        tL_inputPhoto.access_hash = photo.access_hash;
-        tL_inputPhoto.file_reference = photo.file_reference;
-        iu1Var.R.getConnectionsManager().sendRequest(tLMethod_photos_updateProfilePhoto, new km(this, fc7Var, (byte) 17));
     }
 
-    @Override // kn8, qn8
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.a.R.kb.M(this.a, fileLocation, i, z, false);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        yx1 yx1Var = this.B0;
+        aVar = ((e) yx1Var).actionBar;
+        if (aVar.D() || yx1Var.i8()) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // fo1, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        yx1 yx1Var = this.B0;
+        aVar = ((e) yx1Var).actionBar;
+        if (aVar.D() || yx1Var.i8()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        setVisibility(f > 0.0f ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

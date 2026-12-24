@@ -1,38 +1,21 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class m1a {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m1a implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ de b;
-
-    public /* synthetic */ m1a(de deVar, byte b) {
-        this.a = b;
-        this.b = deVar;
-    }
-
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        de deVar = this.b;
-        switch (b) {
-            case 0:
-                bm.x1(textView);
-                View d = deVar.d(-1);
-                if (d != null) {
-                    d.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                deVar.d(-1).callOnClick();
-                return true;
-        }
+    public m1a(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

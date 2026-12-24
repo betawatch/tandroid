@@ -1,40 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class uhf {
-    public static int a(int i) {
-        if (i == 1) {
-            return 0;
+    public static Integer a(String str) {
+        if (str == null) {
+            return null;
         }
-        if (i == 2) {
-            return 1;
+        switch (str.hashCode()) {
+            case -1118317585:
+                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
+            case -962896020:
+                return str.equals("REPEAT_SINGLE") ? 2 : null;
+            case 1645938909:
+                return str.equals("REPEAT_ALL") ? 1 : null;
+            case 1645952171:
+                return str.equals("REPEAT_OFF") ? 0 : null;
+            default:
+                return null;
         }
-        if (i == 4) {
-            return 2;
+    }
+
+    public static String b(Integer num) {
+        if (num == null) {
+            return null;
         }
-        if (i == 8) {
-            return 3;
+        int intValue = num.intValue();
+        if (intValue == 0) {
+            return "REPEAT_OFF";
         }
-        if (i == 16) {
-            return 4;
+        if (intValue == 1) {
+            return "REPEAT_ALL";
         }
-        if (i == 32) {
-            return 5;
+        if (intValue == 2) {
+            return "REPEAT_SINGLE";
         }
-        if (i == 64) {
-            return 6;
+        if (intValue != 3) {
+            return null;
         }
-        if (i == 128) {
-            return 7;
-        }
-        if (i == 256) {
-            return 8;
-        }
-        if (i == 512) {
-            return 9;
-        }
-        vi6.i(nu9.k(i, "type needs to be >= FIRST and <= LAST, type="));
-        return 0;
+        return "REPEAT_ALL_AND_SHUFFLE";
     }
 }

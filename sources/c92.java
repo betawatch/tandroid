@@ -1,44 +1,48 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c92 implements a62, b32 {
-    public final /* synthetic */ l92 a;
-    public final /* synthetic */ u22 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class c92 extends t7 {
+    public final /* synthetic */ byte F0;
+    public final /* synthetic */ f38 G0;
 
-    public /* synthetic */ c92(l92 l92Var, u22 u22Var) {
-        this.a = l92Var;
-        this.b = u22Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ c92(FrameLayout frameLayout, Context context, s6 s6Var, h8c h8cVar, byte b) {
+        super(context, s6Var, 0, 0, false, h8cVar);
+        this.F0 = b;
+        this.G0 = (f38) frameLayout;
     }
 
-    @Override // a62
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        u22 u22Var = this.b;
-        if (messageMedia == null || messageMedia.geo == null) {
-            u22Var.V(true);
-            return;
+    @Override // t7, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.F0;
+        f38 f38Var = this.G0;
+        switch (b) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) f38Var).R.getText());
+                break;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((i35) f38Var).H.getText());
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((hbc) f38Var).h.getText());
+                break;
         }
-        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-        pageblockmap.geo = messageMedia.geo;
-        pageblockmap.zoom = 15;
-        pageblockmap.w = 600;
-        pageblockmap.h = 400;
-        l92 l92Var = this.a;
-        l92Var.K.V1(pageblockmap);
-        l92Var.s0(true);
-        u22Var.V(true);
     }
 
-    @Override // b32
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.K.e2((fc7) arrayList.get(0));
-        }
-        this.b.V(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c92(hbc hbcVar, Context context, s6 s6Var) {
+        super(context, s6Var, 0);
+        this.F0 = (byte) 2;
+        this.G0 = hbcVar;
     }
 }

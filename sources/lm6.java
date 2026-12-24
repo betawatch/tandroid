@@ -1,44 +1,12 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lm6 extends lm2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lm6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
-    }
-
-    @Override // lm2
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                ((nm6) obj).h(null);
-                break;
-            case 1:
-                ((gn6) obj).h(null);
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new a58(this, (byte) 3), 260L);
-                    break;
-                } else {
-                    passcodeActivity.v0();
-                    break;
-                }
-            default:
-                ((lkc) obj).D0();
-                break;
-        }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lm6 extends th3 {
+    @Override // th3
+    public final float A(View view) {
+        return 0.5f;
     }
 }

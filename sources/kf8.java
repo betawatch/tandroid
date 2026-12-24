@@ -1,100 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class kf8 extends wg6 {
-    public final /* synthetic */ qob i0;
-    public final /* synthetic */ vg8 j0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class kf8 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kf8(vg8 vg8Var, Context context, qob qobVar, fob fobVar, View view, FrameLayout frameLayout, qob qobVar2) {
-        super(context, qobVar, fobVar, view, frameLayout);
-        this.j0 = vg8Var;
-        this.i0 = qobVar2;
+    public /* synthetic */ kf8(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    @Override // wg6
-    public final void g(long j) {
-        f58 f58Var = this.j0.z1;
-        if (f58Var != null) {
-            ArrayList arrayList = f58Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((e58) arrayList.get(i)).a == j) {
-                    ((e58) arrayList.get(i)).h = true;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                ff8 ff8Var = passcodeActivity.W;
+                if (passcodeActivity.V) {
+                    passcodeActivity.n.removeCallbacks(ff8Var);
+                    ff8Var.run();
+                    break;
                 }
-            }
+                break;
+            default:
+                ff8 ff8Var2 = passcodeActivity.W;
+                if (passcodeActivity.V) {
+                    passcodeActivity.n.removeCallbacks(ff8Var2);
+                    ff8Var2.run();
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // wg6
-    public final TLRPC.Peer getDefaultSendAs() {
-        eh6 eh6Var = this.i0.B0;
-        if (eh6Var != null) {
-            return eh6Var.l();
-        }
-        return null;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // wg6
-    public final void h(int i, int i2, long j) {
-        f58 f58Var = this.j0.z1;
-        if (f58Var == null) {
-            return;
-        }
-        int i3 = f58Var.a;
-        ArrayList arrayList = f58Var.h;
-        arrayList.add(new e58(f58Var, f58Var, i3, j, i2, arrayList.size() < 5));
-        f58Var.invalidate();
+    private final void a(Editable editable) {
     }
 
-    @Override // wg6
-    public final void i() {
-        vg8 vg8Var = this.j0;
-        vg8Var.A1.setCount((int) getStarsCount());
-        vg8Var.A1.setFilled(this.a0 != null);
+    private final void b(Editable editable) {
     }
 
-    @Override // wg6
-    public final void p(boolean z, boolean z2) {
-        if (!z2 || this.g0 != z) {
-            this.g0 = z;
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
-            }
-            cv cvVar = this.c;
-            cvVar.invalidate();
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(cvVar.getAlpha(), z ? 0.0f : 1.0f);
-                this.f0 = ofFloat;
-                ofFloat.addUpdateListener(new kd4((Object) this, (byte) 29));
-                this.f0.addListener(new xk4((byte) 10, this, z));
-                this.f0.setDuration(420L);
-                this.f0.setInterpolator(a73.h);
-                this.f0.start();
-            } else {
-                this.a.setAlpha(z ? 0.0f : 0.5f);
-                cvVar.setAlpha(z ? 0.0f : 1.0f);
-            }
-            invalidate();
-        }
-        mp2 mp2Var = this.j0.y1;
-        if (mp2Var != null) {
-            mp2Var.a(z, z2);
-        }
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.j0.n0.setVisibility(i);
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

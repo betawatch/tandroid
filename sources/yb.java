@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class yb extends v6b {
+public final class yb extends teb {
     public final /* synthetic */ byte r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,87 +13,87 @@ public final class yb extends v6b {
         this.r = b;
     }
 
-    @Override // v6b
+    @Override // teb
     public final void a() {
         switch (this.r) {
             case 0:
                 super.a();
-                u6b u6bVar = this.a;
-                u6bVar.q = true;
-                u6bVar.J = false;
-                u6bVar.K = true;
-                u6bVar.H = true;
-                u6bVar.c();
+                seb sebVar = this.a;
+                sebVar.q = true;
+                sebVar.J = false;
+                sebVar.K = true;
+                sebVar.H = true;
+                sebVar.c();
                 break;
             case 1:
                 super.a();
-                u6b u6bVar2 = this.a;
-                u6bVar2.q = true;
-                u6bVar2.J = false;
-                u6bVar2.K = true;
-                u6bVar2.H = true;
-                u6bVar2.c();
+                seb sebVar2 = this.a;
+                sebVar2.q = true;
+                sebVar2.J = false;
+                sebVar2.K = true;
+                sebVar2.H = true;
+                sebVar2.c();
                 break;
             case 2:
-                u6b u6bVar3 = this.a;
-                u6bVar3.q = true;
-                u6bVar3.J = false;
-                u6bVar3.H = true;
-                u6bVar3.I = true;
-                u6bVar3.k = bm.M(-14.0f);
-                u6b u6bVar4 = this.a;
-                u6bVar4.x = (short) 2000;
-                u6bVar4.y = (short) 3000;
-                u6bVar4.r = (byte) 16;
-                u6bVar4.G = false;
-                u6bVar4.N = 28;
-                u6bVar4.P = p0c.vk;
-                u6bVar4.c();
+                seb sebVar3 = this.a;
+                sebVar3.q = true;
+                sebVar3.J = false;
+                sebVar3.H = true;
+                sebVar3.I = true;
+                sebVar3.k = cn.M(-14.0f);
+                seb sebVar4 = this.a;
+                sebVar4.x = (short) 2000;
+                sebVar4.y = (short) 3000;
+                sebVar4.r = (byte) 16;
+                sebVar4.G = false;
+                sebVar4.N = 28;
+                sebVar4.P = l8c.vk;
+                sebVar4.c();
                 break;
             case 3:
-                q75 q75Var = new q75(50);
-                this.a = q75Var;
-                q75Var.N = 100;
-                q75Var.L = false;
-                q75Var.G = false;
-                q75Var.J = true;
-                q75Var.H = true;
-                q75Var.I = false;
-                q75Var.r = (byte) 4;
-                q75Var.w = 0.98f;
-                q75Var.v = 0.98f;
-                q75Var.u = 0.98f;
-                q75Var.c();
+                fd5 fd5Var = new fd5(50);
+                this.a = fd5Var;
+                fd5Var.N = 100;
+                fd5Var.L = false;
+                fd5Var.G = false;
+                fd5Var.J = true;
+                fd5Var.H = true;
+                fd5Var.I = false;
+                fd5Var.r = (byte) 4;
+                fd5Var.w = 0.98f;
+                fd5Var.v = 0.98f;
+                fd5Var.u = 0.98f;
+                fd5Var.c();
                 break;
             case 4:
-                u6b u6bVar5 = this.a;
-                u6bVar5.q = true;
-                u6bVar5.J = false;
-                u6bVar5.H = true;
-                u6bVar5.I = true;
-                u6bVar5.k = bm.M(-14.0f);
-                u6b u6bVar6 = this.a;
-                u6bVar6.x = (short) 2000;
-                u6bVar6.y = (short) 3000;
-                u6bVar6.r = (byte) 16;
-                u6bVar6.G = false;
-                u6bVar6.N = 28;
-                u6bVar6.P = p0c.vk;
-                u6bVar6.c();
+                seb sebVar5 = this.a;
+                sebVar5.q = true;
+                sebVar5.J = false;
+                sebVar5.H = true;
+                sebVar5.I = true;
+                sebVar5.k = cn.M(-14.0f);
+                seb sebVar6 = this.a;
+                sebVar6.x = (short) 2000;
+                sebVar6.y = (short) 3000;
+                sebVar6.r = (byte) 16;
+                sebVar6.G = false;
+                sebVar6.N = 28;
+                sebVar6.P = l8c.vk;
+                sebVar6.c();
                 break;
             default:
                 super.a();
-                u6b u6bVar7 = this.a;
-                u6bVar7.q = true;
-                u6bVar7.J = false;
-                u6bVar7.K = true;
-                u6bVar7.H = true;
-                u6bVar7.c();
+                seb sebVar7 = this.a;
+                sebVar7.q = true;
+                sebVar7.J = false;
+                sebVar7.K = true;
+                sebVar7.H = true;
+                sebVar7.c();
                 break;
         }
     }
 
-    @Override // v6b
+    @Override // teb
     public final int getStarsRectWidth() {
         switch (this.r) {
             case 0:
@@ -108,12 +108,12 @@ public final class yb extends v6b {
         }
     }
 
-    @Override // v6b, android.view.View
+    @Override // teb, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.r) {
             case 2:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cn.M(52.0f));
                 break;
             case 3:
             default:
@@ -121,11 +121,11 @@ public final class yb extends v6b {
                 break;
             case 4:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cn.M(52.0f));
                 break;
             case 5:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cn.M(52.0f));
                 break;
         }
     }

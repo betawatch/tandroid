@@ -1,26 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class va3 extends oz2 {
-    public eb3 a;
-    public int b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ eb3 d;
-    public int e;
+public abstract class va3 implements Comparable, Serializable {
+    public final Comparable a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va3(eb3 eb3Var, oz2 oz2Var) {
-        super(oz2Var);
-        this.d = eb3Var;
+    public va3(Comparable comparable) {
+        this.a = comparable;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.f(this);
+    @Override // java.lang.Comparable
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public int compareTo(va3 va3Var) {
+        if (va3Var == ta3.d) {
+            return 1;
+        }
+        if (va3Var == ta3.c) {
+            return -1;
+        }
+        Comparable comparable = va3Var.a;
+        int i = gk9.c;
+        int compareTo = this.a.compareTo(comparable);
+        return compareTo != 0 ? compareTo : Boolean.compare(this instanceof ua3, va3Var instanceof ua3);
+    }
+
+    public void b(StringBuilder sb) {
+        sb.append('(');
+        sb.append(this.a);
+    }
+
+    public void c(StringBuilder sb) {
+        sb.append(this.a);
+        sb.append(']');
+    }
+
+    public Comparable d() {
+        return this.a;
+    }
+
+    public boolean e(Comparable comparable) {
+        int i = gk9.c;
+        return this.a.compareTo(comparable) < 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof va3) {
+            try {
+                if (compareTo((va3) obj) == 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
+    }
+
+    public int hashCode() {
+        return ~this.a.hashCode();
     }
 }

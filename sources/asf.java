@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class asf extends xxf {
-    private static final asf zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        asf asfVar = new asf();
-        zzb = asfVar;
-        xxf.e(asf.class, asfVar);
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class asf {
+    public static int a(int i) {
+        if (i == 1) {
+            return 0;
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        if (i == 2) {
+            return 1;
         }
-        if (i2 == 3) {
-            return new asf();
+        if (i == 4) {
+            return 2;
         }
-        if (i2 == 4) {
-            return new yrf(zzb);
+        if (i == 8) {
+            return 3;
         }
-        if (i2 != 5) {
-            return null;
+        if (i == 16) {
+            return 4;
         }
-        return zzb;
+        if (i == 32) {
+            return 5;
+        }
+        if (i == 64) {
+            return 6;
+        }
+        if (i == 128) {
+            return 7;
+        }
+        if (i == 256) {
+            return 8;
+        }
+        if (i == 512) {
+            return 9;
+        }
+        wo6.j(dg9.m(i, "type needs to be >= FIRST and <= LAST, type="));
+        return 0;
     }
 }

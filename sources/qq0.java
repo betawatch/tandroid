@@ -1,144 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class qq0 extends Drawable {
-    public final ImageView a;
-    public final Paint b;
-    public final RectF c;
-    public final long d;
-    public final Drawable e;
-    public boolean f;
-    public float g;
-    public boolean h;
-    public final gn i;
-    public final gn j;
-    public final gn k;
-    public cd9 l;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qq0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zq0 b;
 
-    public qq0(Context context, ImageView imageView) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.h = false;
-        vz vzVar = new vz(this, (byte) 22);
-        a73 a73Var = a73.h;
-        this.i = new gn(vzVar, 320L, a73Var, 0);
-        this.j = new gn(new vz(this, (byte) 22), 320L, a73Var, 0);
-        this.k = new gn(new vz(this, (byte) 22), 320L, a73Var, 0);
-        this.a = imageView;
-        this.d = System.currentTimeMillis();
-        this.e = o40.e(context, R.drawable.search_files_filled);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ qq0(zq0 zq0Var, byte b) {
+        this.a = b;
+        this.b = zq0Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f;
-        float f2;
-        cd9 cd9Var;
-        Canvas canvas2 = canvas;
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        float e = this.k.e(this.h);
-        float f3 = 0.0f;
-        char c = 2;
-        if (e < 1.0f) {
-            float f4 = 1.0f - e;
-            float f5 = (0.4f * f4) + 0.6f;
-            canvas2.save();
-            float f6 = centerX;
-            float f7 = centerY;
-            canvas2.scale(f5, f5, f6, f7);
-            Drawable drawable = this.e;
-            drawable.setBounds(xr1.A(2, centerX, drawable), xr1.z(2, centerY, drawable), xr1.x(2, centerX, drawable), xr1.m(2, centerY, drawable));
-            drawable.setAlpha((int) (f4 * 255.0f));
-            drawable.draw(canvas2);
-            float M = bm.M(14.0f);
-            int p1 = p0c.p1(0.2f * f4, -1);
-            Paint paint = this.b;
-            paint.setColor(p1);
-            canvas2.drawCircle(f6, f7, M, paint);
-            float f8 = f4 * 1.0f;
-            paint.setColor(p0c.p1(f8, -1));
-            float f9 = f6 - M;
-            f2 = 255.0f;
-            float f10 = f7 - M;
-            float f11 = f6 + M;
-            float f12 = f7 + M;
-            RectF rectF = this.c;
-            rectF.set(f9, f10, f11, f12);
-            float e2 = this.i.e(this.f);
-            paint.setColor(p0c.p1((1.0f - e2) * f4 * 0.15f, -1));
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = this.d;
-            canvas2.drawArc(rectF, (-(((((currentTimeMillis - j) % 600) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
-            float currentTimeMillis2 = ((System.currentTimeMillis() - j) * 0.45f) % 5400.0f;
-            float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
-            int i = 0;
-            while (i < 4) {
-                sb4 sb4Var = nk2.h;
-                float f13 = f3;
-                sb4Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
-                max += sb4Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
-                i++;
-                f3 = f13;
-                c = c;
-            }
-            f = f3;
-            paint.setColor(p0c.p1(f8, -1));
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.f(false, this.g)) * (-360.0f) * e2, false, paint);
-            invalidateSelf();
-            canvas2.restore();
-        } else {
-            f = 0.0f;
-            f2 = 255.0f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final zq0 zq0Var = this.b;
+        switch (b) {
+            case 0:
+                cn.x1(zq0Var.m1);
+                break;
+            case 1:
+                j38.f(hwc.w0).k(j38.Y2, zq0Var.V1, Boolean.TRUE);
+                break;
+            case 2:
+                j38.f(hwc.w0).k(j38.Y2, zq0Var.V1, Boolean.FALSE);
+                break;
+            case 3:
+                n29 n29Var = new n29(zq0Var.q1, zq0Var.a, null, zq0Var.K0);
+                n29Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: tq0
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b4 = b2;
+                        zq0 zq0Var2 = zq0Var;
+                        switch (b4) {
+                            case 0:
+                                wr5 wr5Var = zq0Var2.a2.r;
+                                if (wr5Var != null) {
+                                    wr5Var.setPaused(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                wr5 wr5Var2 = zq0Var2.a2.r;
+                                if (wr5Var2 != null) {
+                                    wr5Var2.setPaused(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                n29Var.setOnShowListener(new DialogInterface.OnShowListener() { // from class: uq0
+                    @Override // android.content.DialogInterface.OnShowListener
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b4 = b2;
+                        zq0 zq0Var2 = zq0Var;
+                        switch (b4) {
+                            case 0:
+                                wr5 wr5Var = zq0Var2.a2.r;
+                                if (wr5Var != null) {
+                                    wr5Var.setPaused(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                wr5 wr5Var2 = zq0Var2.a2.r;
+                                if (wr5Var2 != null) {
+                                    wr5Var2.setPaused(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                n29Var.show();
+                break;
+            default:
+                n29 n29Var2 = new n29(zq0Var.q1, zq0Var.a, null, zq0Var.K0);
+                n29Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: tq0
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b4 = b3;
+                        zq0 zq0Var2 = zq0Var;
+                        switch (b4) {
+                            case 0:
+                                wr5 wr5Var = zq0Var2.a2.r;
+                                if (wr5Var != null) {
+                                    wr5Var.setPaused(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                wr5 wr5Var2 = zq0Var2.a2.r;
+                                if (wr5Var2 != null) {
+                                    wr5Var2.setPaused(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                n29Var2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: uq0
+                    @Override // android.content.DialogInterface.OnShowListener
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b4 = b3;
+                        zq0 zq0Var2 = zq0Var;
+                        switch (b4) {
+                            case 0:
+                                wr5 wr5Var = zq0Var2.a2.r;
+                                if (wr5Var != null) {
+                                    wr5Var.setPaused(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                wr5 wr5Var2 = zq0Var2.a2.r;
+                                if (wr5Var2 != null) {
+                                    wr5Var2.setPaused(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                n29Var2.show();
+                break;
         }
-        if (e <= f || (cd9Var = this.l) == null) {
-            return;
-        }
-        int i2 = cd9Var.b / 2;
-        int i3 = cd9Var.c / 2;
-        cd9Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
-        this.l.setAlpha((int) (e * f2));
-        this.l.draw(canvas2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(40.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(40.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

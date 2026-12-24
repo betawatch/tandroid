@@ -1,36 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vmf extends xxf {
-    private static final vmf zzb;
-    private int zzd;
-    private int zze;
+public final class vmf implements y68 {
+    public static final vmf a = new vmf();
 
     static {
-        vmf vmfVar = new vmf();
-        zzb = vmfVar;
-        xxf.e(vmf.class, vmfVar);
+        xyb.w(xyb.p(xae.class, new s8e(1)));
     }
 
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", eyf.r});
-        }
-        if (i2 == 3) {
-            return new vmf();
-        }
-        if (i2 == 4) {
-            return new xre(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        throw null;
     }
 }

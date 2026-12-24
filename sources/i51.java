@@ -1,53 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class i51 extends FrameLayout {
-    public int a;
-    public final Rect b;
-    public final gn c;
-    public final /* synthetic */ m51 d;
+public class i51 extends r41 {
+    public final yg0 a;
+    public final TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i51(m51 m51Var, Context context) {
-        super(context);
-        this.d = m51Var;
-        this.a = -1;
-        this.b = new Rect();
-        this.c = new gn(220L, this, a73.h);
+    public i51(Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        yg0 yg0Var = new yg0(getContext());
+        this.a = yg0Var;
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        addView(yg0Var, mgf.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
+        n9c.X(textView, l8c.qj, h8cVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, mgf.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float width = getWidth() / 2.0f;
-        m51 m51Var = this.d;
-        float f = this.c.f(false, m51Var.n.getWidth()) / 2.0f;
-        int scaleX = (int) (width - (m51Var.n.getScaleX() * f));
-        int scaleY = (int) (((1.0f - m51Var.n.getScaleY()) * m51Var.n.getHeight()) + m51Var.n.getY());
-        int scaleX2 = (int) ((m51Var.n.getScaleX() * f) + width);
-        int y = (int) (m51Var.n.getY() + m51Var.n.getHeight());
-        Rect rect = this.b;
-        rect.set(scaleX, scaleY, scaleX2, y);
-        m51Var.r.setBounds(rect);
-        m51Var.r.draw(canvas);
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        m51 m51Var = this.d;
-        m51Var.n.measure(i, i2);
-        invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, bm.M(36.0f) + m51Var.n.getMeasuredHeight()), TLObject.FLAG_30));
-        if (this.a < 0) {
-            this.a = getMeasuredHeight();
-        }
+    @Override // a51
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

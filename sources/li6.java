@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class li6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi6 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ li6(wi6 wi6Var, int i, byte b) {
-        this.a = b;
-        this.b = wi6Var;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class li6 extends jxa {
+    public final /* synthetic */ pi6 T2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public li6(pi6 pi6Var, Context context, String str, String str2, h8c h8cVar) {
+        super(context, null, str, false, str2, false, h8cVar);
+        this.T2 = pi6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        wi6 wi6Var = this.b;
-        switch (b) {
-            case 0:
-                wi6Var.P = false;
-                wi6Var.j(i);
-                break;
-            case 1:
-                wi6Var.P = false;
-                wi6Var.j(i);
-                break;
-            case 2:
-                wi6Var.Z0(i, null, true, null);
-                break;
-            default:
-                wi6Var.Z0(i, null, true, null);
-                break;
+    @Override // jxa
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (mv6Var == null || mv6Var.m() != 1) {
+                a0 = xo6.a0(null, null, 2131748826, xo6.G(i, "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) mv6Var.n(0)).id;
+                a0 = (j == 0 || j == hwc.h(this.a).e()) ? xo6.M0(2131748824, null) : xo6.a0(null, null, 2131748823, pq7.v1(this.a).D1(j, true));
+            }
+            this.T2.f(cn.W2(a0));
         }
     }
 }

@@ -1,267 +1,150 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tlgen.TLMethod_messages_getWebPage;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vv extends FrameLayout implements pyb {
-    public final up5 a;
-    public final ay b;
-    public Drawable c;
-    public yw d;
-    public yw e;
-    public final ImageReceiver f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public TL_iv.pageBlockMap y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class vv extends eld {
+    public final /* synthetic */ o F0;
 
-    public vv(Activity activity, up5 up5Var, ay ayVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vv(o oVar, Activity activity) {
         super(activity);
-        this.a = up5Var;
-        this.b = ayVar;
-        setWillNotDraw(false);
-        this.f = new ImageReceiver(this);
+        this.F0 = oVar;
     }
 
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.d;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
-        yw ywVar2 = this.e;
-        if (ywVar2 != null) {
-            arrayList.add(ywVar2);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.d;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
-        yw ywVar2 = this.e;
-        if (ywVar2 != null) {
-            ywVar2.k(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.d;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
-        yw ywVar2 = this.e;
-        if (ywVar2 != null) {
-            ywVar2.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.y == null) {
-            return;
-        }
-        Paint paint = p0c.Q1;
-        int i = p0c.af;
-        up5 up5Var = this.a;
-        ((o) up5Var).getClass();
-        paint.setColor(p0c.t0(i));
-        ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.v(), imageReceiver.w(), p0c.Q1);
-        float q = imageReceiver.q();
-        Drawable[] drawableArr = p0c.M4;
-        int i2 = 0;
-        int intrinsicWidth = (int) (q - (drawableArr[0].getIntrinsicWidth() / 2));
-        int r = (int) (imageReceiver.r() - (drawableArr[0].getIntrinsicHeight() / 2));
-        Drawable drawable = drawableArr[0];
-        drawable.setBounds(intrinsicWidth, r, drawable.getIntrinsicWidth() + intrinsicWidth, drawableArr[0].getIntrinsicHeight() + r);
-        drawableArr[0].draw(canvas);
-        imageReceiver.g(canvas);
-        if (this.x == 2 && imageReceiver.D()) {
-            Drawable drawable2 = this.c;
-            if (drawable2 == null) {
-                drawable2 = getContext().getDrawable(R.drawable.map_pin).mutate();
-                this.c = drawable2;
+    @Override // eld
+    public final qld getInstantViewLoader() {
+        byte b = 0;
+        m mVar = this.F0.y0[0];
+        if (mVar.e()) {
+            hy0 webView = mVar.getWebView();
+            qld qldVar = mVar.I;
+            if (webView != null) {
+                if (qldVar != null && (qldVar.f != mVar.getWebView().b || mVar.I.e != mVar.getWebView().getProgress())) {
+                    mVar.I.d(mVar.getWebView());
+                    return mVar.I;
+                }
+                if (mVar.I != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.I.d)) {
+                    return mVar.I;
+                }
+                qld qldVar2 = mVar.I;
+                if (qldVar2 != null) {
+                    qldVar2.a();
+                    qld qldVar3 = mVar.I;
+                    TLRPC.TL_webPage tL_webPage = qldVar3.j;
+                    if (tL_webPage != null) {
+                        sld.o(tL_webPage);
+                        qldVar3.j = null;
+                    }
+                    mVar.I = null;
+                }
+                qld qldVar4 = new qld(mVar.P.b0);
+                mVar.I = qldVar4;
+                hy0 webView2 = mVar.getWebView();
+                if (!qldVar4.b) {
+                    qldVar4.b = true;
+                    qldVar4.d = webView2.getUrl();
+                    qldVar4.e = webView2.getProgress();
+                    qldVar4.f = webView2.b;
+                    qldVar4.l = sld.e(webView2, new pld(qldVar4, b));
+                    TLMethod_messages_getWebPage tLMethod_messages_getWebPage = new TLMethod_messages_getWebPage();
+                    tLMethod_messages_getWebPage.url = qldVar4.d;
+                    tLMethod_messages_getWebPage.hash = 0;
+                    qldVar4.k = ConnectionsManager.getInstance(qldVar4.a).sendRequest(tLMethod_messages_getWebPage, new aka(qldVar4, (byte) 28));
+                }
+                return mVar.I;
             }
-            int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
-            int intrinsicHeight = (int) (this.c.getIntrinsicHeight() * 0.8f);
-            int y = (int) xr1.y(imageReceiver.N0, intrinsicWidth2, 2.0f, imageReceiver.L0);
-            int i3 = (int) (((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0);
-            this.c.setAlpha((int) (imageReceiver.i1 * 255.0f));
-            this.c.setBounds(y, i3, intrinsicWidth2 + y, intrinsicHeight + i3);
-            this.c.draw(canvas);
-        }
-        if (this.d != null) {
-            canvas.save();
-            canvas.translate(this.n, this.r);
-            o.s(up5Var, canvas, this, 0);
-            this.d.d(canvas, this);
-            canvas.restore();
-            i2 = 1;
-        }
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate(this.n, this.r + this.s);
-            o.s(up5Var, canvas, this, i2);
-            this.e.d(canvas, this);
-            canvas.restore();
-        }
-        o.r(canvas, up5Var, this.y, getMeasuredHeight());
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(wi6.M0(2131748359, null));
-        if (this.d != null) {
-            sb.append(", ");
-            sb.append(this.d.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb.toString());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int M;
-        int i5;
-        int i6;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockMap pageblockmap = this.y;
-        if (pageblockmap != null) {
-            if (pageblockmap.level > 0) {
-                i4 = bm.M(18.0f) + bm.M(r0 * 14);
-                this.n = i4;
-                i5 = vu8.C(18.0f, i4, size);
-                M = i5;
-            } else {
-                this.n = bm.M(18.0f);
-                i4 = 0;
-                M = size - bm.M(36.0f);
-                i5 = size;
+            if (qldVar != null) {
+                qldVar.a();
+                qld qldVar5 = mVar.I;
+                TLRPC.TL_webPage tL_webPage2 = qldVar5.j;
+                if (tL_webPage2 != null) {
+                    sld.o(tL_webPage2);
+                    qldVar5.j = null;
+                }
+                mVar.I = null;
             }
-            TL_iv.pageBlockMap pageblockmap2 = this.y;
-            int i7 = (int) ((i5 / pageblockmap2.w) * pageblockmap2.h);
-            Point point = bm.q;
-            int max = (int) ((Math.max(point.x, point.y) - bm.M(56.0f)) * 0.9f);
-            if (i7 > max) {
-                TL_iv.pageBlockMap pageblockmap3 = this.y;
-                i5 = (int) ((max / pageblockmap3.h) * pageblockmap3.w);
-                i4 += ((size - i4) - i5) / 2;
-                i6 = max;
-            } else {
-                i6 = i7;
-            }
-            float f = i4;
-            float M2 = (this.h || this.y.level > 0) ? 0.0f : bm.M(8.0f);
-            float f2 = i5;
-            float f3 = i6;
-            ImageReceiver imageReceiver = this.f;
-            imageReceiver.g0(f, M2, f2, f3);
-            int i8 = ((o) this.a).Y;
-            TLRPC.GeoPoint geoPoint = this.y.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            float f4 = bm.p;
-            String f0 = bm.f0(i8, d, d2, (int) (f2 / f4), (int) (f3 / f4), true, 15, -1);
-            TLRPC.GeoPoint geoPoint2 = this.y.geo;
-            float f5 = bm.p;
-            vbd b = vbd.b(geoPoint2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
-            int i9 = pk7.u1(i8).h3;
-            this.x = i9;
-            ay ayVar = this.b;
-            if (i9 == 2) {
-                imageReceiver.b0(gu5.p(b), null, null, null, ayVar != null ? ayVar.F : null, 0);
-            } else {
-                imageReceiver.c0(f0, null, null, null, 0L);
-            }
-            int M3 = (int) (imageReceiver.M0 + imageReceiver.O0 + bm.M(8.0f));
-            this.r = M3;
-            TL_iv.pageBlockMap pageblockmap4 = this.y;
-            yw m = o.m(this.a, this, null, pageblockmap4.caption.text, M, M3, pageblockmap4, this.b);
-            this.d = m;
-            if (m != null) {
-                int height = this.d.d.getHeight() + bm.M(4.0f);
-                this.s = height;
-                i6 = nu9.w(4.0f, height, i6);
-                yw ywVar = this.d;
-                ywVar.s = this.n;
-                ywVar.w = this.r;
-            }
-            int i10 = i6;
-            TL_iv.pageBlockMap pageblockmap5 = this.y;
-            yw n = o.n(this.a, this, null, pageblockmap5.caption.credit, M, 0, pageblockmap5, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : gcb.a(), 0, this.b);
-            this.e = n;
-            if (n != null) {
-                i10 += this.e.d.getHeight() + bm.M(4.0f);
-                yw ywVar2 = this.e;
-                ywVar2.s = this.n;
-                ywVar2.w = this.r + this.s;
-            }
-            if (!this.h && this.y.level <= 0) {
-                i10 += bm.M(8.0f);
-            }
-            i3 = bm.M(8.0f) + i10;
         } else {
-            i3 = 1;
+            qld qldVar6 = mVar.I;
+            if (qldVar6 != null) {
+                qldVar6.a();
+                qld qldVar7 = mVar.I;
+                TLRPC.TL_webPage tL_webPage3 = qldVar7.j;
+                if (tL_webPage3 != null) {
+                    sld.o(tL_webPage3);
+                    qldVar7.j = null;
+                }
+                mVar.I = null;
+                return null;
+            }
         }
-        setMeasuredDimension(size, i3);
+        return null;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        if (motionEvent.getAction() == 0 && this.f.G(x, y)) {
-            this.w = true;
-        } else if (motionEvent.getAction() == 1 && this.w) {
-            this.w = false;
-            try {
-                TLRPC.GeoPoint geoPoint = this.y.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                zf4.g(e, true);
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.w = false;
+    public final void j(float f) {
+        int f2 = or2.f(this.e0, this.x, this.H);
+        ag0 ag0Var = this.Q;
+        ag0Var.a(f2);
+        ag0Var.b(or2.f(this.e0, this.x, this.H));
+        this.P.invalidate();
+        o oVar = this.F0;
+        ib ibVar = oVar.m0;
+        if (ibVar != null) {
+            ibVar.setOpenProgress(f);
         }
-        if (!this.w) {
-            if (!o.i(this.a, this.b, motionEvent, this, this.d, this.n, this.r)) {
-                if (!o.i(this.a, this.b, motionEvent, this, this.e, this.n, this.r + this.s) && !super.onTouchEvent(motionEvent)) {
-                    return false;
+        sy syVar = oVar.O;
+        if (syVar != null) {
+            syVar.u();
+        }
+    }
+
+    public final void k(boolean z) {
+        if (this.d0 != z) {
+            ValueAnimator valueAnimator = this.A0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.d0 = z;
+            byte b = 0;
+            ad adVar = this.f0;
+            if (z) {
+                int i = this.g0;
+                int i2 = yxa.k0;
+                if (i != i2) {
+                    this.g0 = i2;
+                    adVar.setHint(xo6.a0(null, null, 2131754344, hea.a().a));
                 }
             }
+            adVar.setVisibility(0);
+            this.Q.c(true, (this.y0 || z) ? 0.0f : 1.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e0, z ? 1.0f : 0.0f);
+            this.A0 = ofFloat;
+            ofFloat.addUpdateListener(new zgd(this, (byte) 6));
+            this.A0.addListener(new kua((byte) 16, this, z));
+            this.A0.setInterpolator(m93.h);
+            this.A0.setDuration(360L);
+            this.A0.start();
+            cn.r(new xkd(this, b));
+            cn.h3(new xkd(this, b), this.d0 ? 100L : 0L);
         }
-        return true;
+        ib ibVar = this.F0.m0;
+        if (ibVar != null) {
+            ibVar.setOpened(z);
+        }
+    }
+
+    @Override // eld, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((ViewGroup.MarginLayoutParams) this.F0.m0.getLayoutParams()).topMargin = getMeasuredHeight();
     }
 }

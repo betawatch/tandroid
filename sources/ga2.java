@@ -1,107 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ga2 extends qg0 implements h0c {
-    public int E;
-    public final ImageView s;
-    public fa2 w;
-    public TLRPC.Chat x;
-    public boolean y;
+public final /* synthetic */ class ga2 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kyc b;
 
-    public ga2(Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.d.setTypeface(bm.o());
-        ImageView imageView = new ImageView(context);
-        this.s = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int v0 = p0c.v0(null, p0c.Ei, false);
-        this.E = v0;
-        imageView.setBackground(p0c.d0(v0, 1, -1));
-        imageView.setImageResource(R.drawable.poll_remove);
-        r1c.s(imageView, p0c.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(wi6.M0(2131751554, null));
-        boolean z = wi6.a0;
-        addView(imageView, o6f.d(48, 50.0f, (z ? 3 : 5) | 17, z ? 3.0f : 0.0f, 0.0f, z ? 0.0f : 3.0f, 0.0f));
-        this.d.setPadding(bm.M(wi6.a0 ? 24.0f : 0.0f), 0, bm.M(wi6.a0 ? 0.0f : 24.0f), 0);
+    public /* synthetic */ ga2(kyc kycVar, byte b) {
+        this.a = b;
+        this.b = kycVar;
     }
 
-    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
-        String M0;
-        this.y = z;
-        this.x = chat;
-        ad0 ad0Var = this.b;
-        ad0Var.p(chat);
-        int M = bm.M(20.0f);
-        mf0 mf0Var = this.c;
-        mf0Var.setRoundRadius(M);
-        mf0Var.g(chat, ad0Var);
-        String str = chat.title;
-        og0 og0Var = this.d;
-        og0Var.k(sy3.m(str, og0Var.getPaint().getFontMetricsInt(), false, null, 0));
-        boolean V = bf2.V(chat);
-        if (z) {
-            if (i2 >= 1) {
-                M0 = wi6.G(i2, V ? "Subscribers" : "Members", new Object[0]);
-            } else {
-                M0 = wi6.M0(V ? 2131751346 : 2131754872, null);
-            }
-            setSubtitle(M0);
-        } else {
-            setSubtitle(wi6.G(i, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        kyc kycVar = this.b;
+        switch (b) {
+            case 0:
+                kycVar.a(new fy8((String) obj));
+                break;
+            case 1:
+                xid xidVar = (xid) obj;
+                if (xidVar != null) {
+                    kycVar.a(xidVar);
+                    break;
+                }
+                break;
+            case 2:
+                String str = (String) obj;
+                fh5.m("disconnect session", str);
+                kycVar.a(str);
+                break;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                kycVar.a(Boolean.valueOf(z));
+                break;
+            case 4:
+                kycVar.a((TL_stars.StarGift) obj);
+                break;
+            default:
+                kycVar.a((Boolean) obj);
+                break;
         }
-        r1c.W(this.e, p0c.l5, this.a);
-        setDivider(true);
-        ImageView imageView = this.s;
-        if (z) {
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(4);
-        }
-        imageView.setOnClickListener(new cd1((Object) this, (Object) chat, (byte) 14));
-    }
-
-    public TLRPC.Chat getChat() {
-        return this.x;
-    }
-
-    @Override // qg0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.s.measure(View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
-    }
-
-    public void setChatDeleteListener(fa2 fa2Var) {
-        this.w = fa2Var;
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            int v0 = p0c.v0(null, p0c.Ei, false);
-            ImageView imageView = this.s;
-            if (imageView == null || v0 == this.E) {
-                return;
-            }
-            this.E = v0;
-            p0c.F1(imageView.getBackground(), v0, true);
-            imageView.invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

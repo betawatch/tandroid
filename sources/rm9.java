@@ -1,74 +1,46 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class rm9 extends tm9 implements z83 {
-    public final eaa f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rm9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ e c;
 
-    public rm9(is4 is4Var, lv5 lv5Var, eaa eaaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(is4Var, lv5Var, eaaVar, arrayList, arrayList2, arrayList3);
-        this.f = eaaVar;
+    public /* synthetic */ rm9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
-    @Override // z83
-    public final long I(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override // z83
-    public final boolean I1() {
-        return this.f.j();
-    }
-
-    @Override // z83
-    public final long K0(long j, long j2) {
-        return this.f.g(j, j2);
-    }
-
-    @Override // z83
-    public final long R(long j, long j2) {
-        eaa eaaVar = this.f;
-        if (eaaVar.f != null) {
-            return -9223372036854775807L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(llb.l0(eVar.getMessagesController().N0(Long.valueOf(-j)), true));
+                break;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                break;
         }
-        long c = eaaVar.c(j, j2) + eaaVar.d(j, j2);
-        return (eaaVar.f(c, j) + eaaVar.h(c)) - eaaVar.i;
     }
 
-    @Override // z83
-    public final od9 T(long j) {
-        return this.f.i(this, j);
-    }
-
-    @Override // z83
-    public final long a(long j) {
-        return this.f.h(j);
-    }
-
-    @Override // z83
-    public final long c2() {
-        return this.f.d;
-    }
-
-    @Override // z83
-    public final long l2(long j) {
-        return this.f.e(j);
-    }
-
-    @Override // z83
-    public final long n2(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override // z83
-    public final long x(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override // tm9
-    public final z83 c() {
-        return this;
+    public /* synthetic */ rm9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

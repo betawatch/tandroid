@@ -1,52 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.Components.d;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vp3 implements dq3, x15 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cq3 b;
+public final /* synthetic */ class vp3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ xp3 b;
+    public final /* synthetic */ vp7 c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ vp3(cq3 cq3Var, byte b) {
-        this.a = b;
-        this.b = cq3Var;
+    public /* synthetic */ vp3(xp3 xp3Var, vp7 vp7Var, boolean z) {
+        this.b = xp3Var;
+        this.c = vp7Var;
+        this.d = z;
     }
 
-    public final int a(float f, float f2) {
-        cq3 cq3Var = this.b;
-        RectF rectF = cq3Var.y;
-        if (cq3Var.p(rectF)) {
-            return cq3Var.x.a(f, f2, rectF);
-        }
-        return 0;
-    }
-
-    @Override // x15
-    public final void b(Canvas canvas) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        cq3 cq3Var = this.b;
+        boolean z = this.d;
+        vp7 vp7Var = this.c;
+        xp3 xp3Var = this.b;
         switch (b) {
-            case 3:
-                d dVar = cq3Var.f;
-                dVar.a.b2.getLocationInWindow(new int[2]);
-                cq3Var.w.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
-                dVar.a(canvas);
-                canvas.restore();
+            case 0:
+                xp3Var.b.presentFragment(z ? new FiltersSetupActivity() : new go4(vp7Var, null));
                 break;
             default:
-                d dVar2 = cq3Var.f;
-                dVar2.a.b2.getLocationInWindow(new int[2]);
-                cq3Var.w.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
-                dVar2.a(canvas);
-                canvas.restore();
+                xp3Var.b.getMessagesController().b5(vp7Var, !z);
                 break;
         }
+    }
+
+    public /* synthetic */ vp3(xp3 xp3Var, boolean z, vp7 vp7Var) {
+        this.b = xp3Var;
+        this.d = z;
+        this.c = vp7Var;
     }
 }

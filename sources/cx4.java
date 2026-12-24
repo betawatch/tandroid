@@ -1,9 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface cx4 {
-    void m(Throwable th);
+public final class cx4 implements zw4 {
+    public final sw4 a;
+    public final sw4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    void onSuccess(Object obj);
+    public cx4(sw4 sw4Var, sw4 sw4Var2, int i, int i2, String str) {
+        this.a = sw4Var;
+        this.b = sw4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
+    }
 }

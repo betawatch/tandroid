@@ -1,35 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class hde extends cee {
-    public final int d;
+public abstract class hde {
+    public static final pg4 a;
+    public static final pg4[] b;
 
-    public hde(int i, byte[] bArr) {
-        super(bArr);
-        cee.k(0, i, bArr.length);
-        this.d = i;
-    }
-
-    @Override // cee
-    public final byte c(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
-        }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(nu9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // cee
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // cee
-    public final int j() {
-        return this.d;
+    static {
+        pg4 pg4Var = new pg4("wallet", 1L);
+        pg4 pg4Var2 = new pg4("wallet_biometric_auth_keys", 1L);
+        pg4 pg4Var3 = new pg4("wallet_payment_dynamic_update", 2L);
+        a = pg4Var3;
+        b = new pg4[]{pg4Var, pg4Var2, pg4Var3, new pg4("wallet_1p_initialize_buyflow", 1L), new pg4("wallet_warm_up_ui_process", 1L), new pg4("wallet_get_setup_wizard_intent", 4L), new pg4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

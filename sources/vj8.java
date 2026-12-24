@@ -1,49 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class vj8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+public final class vj8 extends ClickableSpan {
+    public final /* synthetic */ p a;
 
-    public vj8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public vj8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M = bm.M(4.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[5] = M;
-        fArr[4] = M;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        p pVar = this.a;
+        pVar.presentFragment(new usc(6, pVar.e0));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
     }
 }

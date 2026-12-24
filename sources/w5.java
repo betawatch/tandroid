@@ -6,7 +6,7 @@ import android.animation.AnimatorSet;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class w5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -22,9 +22,9 @@ public final class w5 extends AnimatorListenerAdapter {
         switch (this.a) {
             case 0:
                 a aVar = this.b;
-                AnimatorSet animatorSet = aVar.Q;
+                AnimatorSet animatorSet = aVar.T;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.Q = null;
+                    aVar.T = null;
                     break;
                 }
                 break;
@@ -40,23 +40,23 @@ public final class w5 extends AnimatorListenerAdapter {
         a aVar = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = aVar.Q;
+                AnimatorSet animatorSet = aVar.T;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.Q = null;
-                    aVar.G.setVisibility(4);
+                    aVar.T = null;
+                    aVar.J.setVisibility(4);
                     break;
                 }
                 break;
             default:
-                xxa xxaVar = aVar.n[1];
-                if (xxaVar != null && xxaVar.getParent() != null) {
+                p5b p5bVar = aVar.n[1];
+                if (p5bVar != null && p5bVar.getParent() != null) {
                     ((ViewGroup) aVar.n[1].getParent()).removeView(aVar.n[1]);
                 }
-                aVar.P0.E(aVar.n[1]);
+                aVar.S0.C(aVar.n[1]);
                 aVar.n[1] = null;
-                aVar.j1 = false;
-                Object[] objArr = aVar.h0;
-                aVar.R((String) objArr[0], ((Integer) objArr[1]).intValue(), (Runnable) aVar.h0[2]);
+                aVar.m1 = false;
+                Object[] objArr = aVar.k0;
+                aVar.S((String) objArr[0], ((Integer) objArr[1]).intValue(), (Runnable) aVar.k0[2]);
                 break;
         }
     }

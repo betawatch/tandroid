@@ -1,69 +1,26 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nb9 extends InputStream {
-    public int a;
-    public int b;
-    public final /* synthetic */ pb9 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nb9 extends meb {
+    public final /* synthetic */ byte F3;
+    public final /* synthetic */ ob9 G3;
 
-    public nb9(pb9 pb9Var, mb9 mb9Var) {
-        this.c = pb9Var;
-        this.a = pb9Var.e(mb9Var.b + 4);
-        this.b = mb9Var.c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nb9(ob9 ob9Var, Context context, int i, long j, h8c h8cVar, byte b) {
+        super(context, i, j, h8cVar, null);
+        this.F3 = b;
+        this.G3 = ob9Var;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            hed.e("buffer");
-            return 0;
+    @Override // meb, i01, vi0
+    public final d61 j() {
+        byte b = this.F3;
+        ob9 ob9Var = this.G3;
+        switch (b) {
         }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
-        }
-        if (i2 > i3) {
-            i2 = i3;
-        }
-        int i4 = this.a;
-        pb9 pb9Var = this.c;
-        int e = pb9Var.e(i4);
-        int i5 = e + i2;
-        int i6 = pb9Var.b;
-        RandomAccessFile randomAccessFile = pb9Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(e);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - e;
-            randomAccessFile.seek(e);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-        }
-        this.a = pb9Var.e(this.a + i2);
-        this.b -= i2;
-        return i2;
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        pb9 pb9Var = this.c;
-        RandomAccessFile randomAccessFile = pb9Var.a;
-        if (this.b == 0) {
-            return -1;
-        }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = pb9Var.e(this.a + 1);
-        this.b--;
-        return read;
+        return d61.b0(ob9Var.a.a);
     }
 }

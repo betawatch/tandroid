@@ -1,59 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-import org.telegram.ui.PhotoViewer;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class in3 implements ViewSwitcher.ViewFactory {
+public final /* synthetic */ class in3 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ gq3 b;
 
-    public /* synthetic */ in3(Object obj, byte b) {
+    public /* synthetic */ in3(gq3 gq3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gq3Var;
     }
 
-    @Override // android.widget.ViewSwitcher.ViewFactory
-    public final View makeView() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
+        gq3 gq3Var = this.b;
         switch (b) {
             case 0:
-                TextView textView = new TextView((Context) obj);
-                r1c.X(textView, p0c.a9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setLineSpacing(bm.M(2.0f), 1.0f);
-                return textView;
+                gq3Var.f4();
+                break;
             case 1:
-                TextView textView2 = new TextView((Context) obj);
-                textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
-                textView2.setTextSize(1, 16.0f);
-                r1c.X(textView2, p0c.A6, null);
-                r1c.D(textView2, p0c.B6, null);
-                textView2.setMaxLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((wi6.a0 ? 5 : 3) | 1);
-                return textView2;
+                if (gq3Var.b4 != null) {
+                    gq3Var.getMessagesController().A4(0L, gq3Var.b4);
+                    gq3Var.b4 = null;
+                    gq3Var.o5();
+                    break;
+                }
+                break;
             case 2:
-                TextView textView3 = new TextView((Context) obj);
-                r1c.X(textView3, p0c.x6, null);
-                textView3.setGravity(1);
-                textView3.setLineSpacing(bm.M(2.0f), 1.0f);
-                textView3.setTextSize(1, 15.0f);
-                return textView3;
+                gq3Var.H3(true);
+                break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return new hn8(photoViewer.F, photoViewer.U1, photoViewer.R, new ok8(photoViewer, (byte) 0), new to6(photoViewer, b2));
+                gq3Var.H3(true);
+                break;
         }
     }
 }

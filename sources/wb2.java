@@ -1,45 +1,52 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wb2 implements ku5 {
-    public boolean a;
-    public final /* synthetic */ f51 b;
-    public final /* synthetic */ h51 c;
+public final /* synthetic */ class wb2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ec2 b;
 
-    public wb2(h51 h51Var, f51 f51Var) {
-        this.c = h51Var;
-        this.b = f51Var;
+    public /* synthetic */ wb2(ec2 ec2Var, byte b) {
+        this.a = b;
+        this.b = ec2Var;
     }
 
-    @Override // ku5
-    public final void G(int i, Drawable drawable) {
-        cd9 cd9Var;
-        nl0 nl0Var;
-        if (this.a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ec2 ec2Var = this.b;
+        switch (b) {
+            case 0:
+                AtomicReference atomicReference = ec2Var.n;
+                p5b p5bVar = (p5b) atomicReference.get();
+                if (p5bVar != null) {
+                    ec2Var.removeView(p5bVar);
+                    atomicReference.set(null);
+                    break;
+                }
+                break;
+            case 1:
+                AtomicReference atomicReference2 = ec2Var.w;
+                p5b p5bVar2 = (p5b) atomicReference2.get();
+                if (p5bVar2 != null) {
+                    ec2Var.removeView(p5bVar2);
+                    atomicReference2.set(null);
+                    if (!ec2Var.b) {
+                        ec2Var.setClipChildren(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ec2Var.n0 = false;
+                ec2Var.l0.c(false);
+                if (ec2Var.a()) {
+                    ec2Var.f();
+                    break;
+                }
+                break;
         }
-        if ((i == 0 || i == 3) && drawable != null) {
-            this.a = true;
-            boolean z = drawable instanceof cd9;
-            f51 f51Var = this.b;
-            if (z && (nl0Var = (cd9Var = (cd9) drawable).A0) != null && nl0Var.h()) {
-                cd9Var.z0 = new dz1(this, f51Var, (byte) 26);
-            } else {
-                this.c.d();
-                f51Var.run();
-            }
-        }
-    }
-
-    @Override // ku5
-    public final void o(ImageReceiver imageReceiver) {
-    }
-
-    @Override // ku5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

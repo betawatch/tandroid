@@ -1,66 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q22 {
-    public int a = 1;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+import org.telegram.tgnet.TLRPC;
 
-    public final boolean a() {
-        int i = this.a;
-        int i2 = 2;
-        if ((i & 7) != 0) {
-            int i3 = this.d;
-            int i4 = this.b;
-            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & xw7.w1) != 0) {
-            int i5 = this.d;
-            int i6 = this.c;
-            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 1792) != 0) {
-            int i7 = this.e;
-            int i8 = this.b;
-            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 28672) != 0) {
-            int i9 = this.e;
-            int i10 = this.c;
-            if (i9 > i10) {
-                i2 = 1;
-            } else if (i9 != i10) {
-                i2 = 4;
-            }
-            if ((i & (i2 << 12)) == 0) {
-                return false;
-            }
-        }
-        return true;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface q22 {
+    i6b H();
 
-    public final void b(int i, int i2, int i3, int i4) {
-        int max = Math.max(1, i3);
-        int max2 = Math.max(0, i4);
-        int max3 = Math.max(i2, max2);
-        int max4 = Math.max(0, i - (max3 << 1));
-        int i5 = (max - 1) * max2;
-        int max5 = Math.max(0, (max4 - i5) / max);
-        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
-        int i6 = max6 / 2;
-        this.a = max;
-        this.b = max2;
-        this.c = max5;
-        this.d = max3 + i6;
-        this.e = ((max6 - i6) + max3) - max2;
-    }
+    boolean P();
+
+    long R();
+
+    long a();
+
+    long c();
+
+    TLRPC.Chat e();
+
+    fh2 getGroupCall();
+
+    TLRPC.User j();
+
+    void l(int i, int i2, boolean z, int i3, boolean z2, int i4);
+
+    boolean p();
+
+    ec2 r();
+
+    void s();
 }

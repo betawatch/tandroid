@@ -1,9 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ea6 {
-    public abstract void a(la6 la6Var);
+import java.util.List;
+import java.util.Map;
 
-    public abstract void b(la6 la6Var);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface ea6 extends da6 {
+    Object call(Object... objArr);
+
+    Object callBy(Map map);
+
+    List getParameters();
+
+    ja6 getReturnType();
+
+    List getTypeParameters();
+
+    ka6 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

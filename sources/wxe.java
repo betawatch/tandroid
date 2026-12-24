@@ -1,47 +1,9 @@
 // default package
 
-import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class wxe extends uye {
-    public final long a;
-
-    public wxe(long j) {
-        this.a = j;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        uye uyeVar = (uye) obj;
-        if (zza() != uyeVar.zza()) {
-            return zza() - uyeVar.zza();
-        }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((wxe) uyeVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && wxe.class == obj.getClass() && this.a == ((wxe) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // uye
-    public final int zza() {
-        return uye.c(this.a >= 0 ? (byte) 0 : (byte) 32);
-    }
+public interface wxe extends List {
+    Object zza();
 }

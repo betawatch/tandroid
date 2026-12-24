@@ -1,67 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class as1 extends bd2 {
-    public Runnable W;
-    public final /* synthetic */ zv1 X;
+public final /* synthetic */ class as1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ yx1 c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public as1(zv1 zv1Var, zv1 zv1Var2, yr1 yr1Var, k0c k0cVar) {
-        super(zv1Var2, yr1Var, k0cVar);
-        this.X = zv1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ as1(int i, yx1 yx1Var, boolean z) {
+        this.b = i;
+        this.c = yx1Var;
+        this.d = z;
     }
 
-    @Override // qe3
-    public final void F() {
-        zv1 zv1Var = this.X;
-        if (zv1Var.la == -1) {
-            zv1Var.la = zv1Var.getNotificationCenter().p(zv1.Yd, zv1Var.la, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        yx1 yx1Var = this.c;
+        byte b2 = this.b;
+        switch (b) {
+            case 0:
+                yx1Var.ud(b2, z);
+                break;
+            default:
+                if (b2 != 2) {
+                    yx1Var.qa();
+                    yx1Var.Pc();
+                }
+                zt2.f(d61.b0(yx1Var), b2, z);
+                break;
         }
     }
 
-    @Override // bd2, qe3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
-        }
-        zr1 zr1Var = new zr1(this, (byte) 0);
-        this.W = zr1Var;
-        bm.g3(zr1Var);
-    }
-
-    @Override // bd2
-    public final void V() {
-        zv1 zv1Var = this.X;
-        zv1Var.la = zv1Var.getNotificationCenter().p(zv1.Yd, zv1Var.la, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
-        }
-        if (l21.a) {
-            zf4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = zv1Var.b0.getAdjustPanLayoutHelper().h;
-        bm.r(p1Var);
-        p1Var.run();
-        ey1 ey1Var = zv1Var.b0.M4;
-        bm.r(ey1Var);
-        ey1Var.run();
-    }
-
-    @Override // bd2, qe3, li9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        zr1 zr1Var = new zr1(this, (byte) 1);
-        this.W = zr1Var;
-        bm.g3(zr1Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ as1(yx1 yx1Var, boolean z, int i) {
+        this.c = yx1Var;
+        this.d = z;
+        this.b = i;
     }
 }

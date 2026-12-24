@@ -1,18 +1,22 @@
 // default package
 
-import android.os.StrictMode;
-import java.util.concurrent.Callable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class okf {
-    public static Object a(Callable callable) {
-        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
-        try {
-            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
-            return callable.call();
-        } finally {
-            StrictMode.setThreadPolicy(threadPolicy);
-        }
+public final class okf extends c4 {
+    public static final Parcelable.Creator<okf> CREATOR = new faf((byte) 20);
+    public final byte[] a;
+
+    public okf(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.c(parcel, 2, this.a);
+        umf.s(parcel, r);
     }
 }

@@ -1,134 +1,192 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class w5b {
-    public final Runnable a;
-    public v5b b;
-    public v5b c;
-    public v5b d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final v5b h;
-    public final v5b i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final gn m;
-    public int n = -1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class w5b implements j46 {
+    public final wx7 a = new wx7();
+    public final fxd b = new fxd((byte) 7);
+    public final r39 c = new r39((Object) new v5b(2, null), (byte) 10);
 
+    public w5b(String str) {
+    }
+
+    @Override // j46
+    public final Object a(sd3 sd3Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
+    }
+
+    @Override // j46
+    public final Object b(x13 x13Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
+    
+        if (r8 != r5) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
+    
+        return r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
+    
+        if (r8 != r5) goto L20;
+     */
     /* JADX WARN: Multi-variable type inference failed */
-    public w5b(Runnable runnable, ArrayList arrayList, v5b v5bVar, v5b v5bVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = v5bVar;
-        this.i = v5bVar2;
-        this.j = f;
-        this.k = i;
-        gn gnVar = new gn(runnable, 300L, a73.h);
-        this.m = gnVar;
-        gnVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = v5bVar;
-        this.c = d(false);
-        this.d = d(false);
+    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Type inference failed for: r6v0, types: [w5b] */
+    /* JADX WARN: Type inference failed for: r6v1 */
+    /* JADX WARN: Type inference failed for: r6v6, types: [wx7] */
+    @Override // j46
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(c15 c15Var, x13 x13Var) {
+        t5b t5bVar;
+        int i;
+        Object obj;
+        Object obj2;
+        try {
+            if (x13Var instanceof t5b) {
+                t5bVar = (t5b) x13Var;
+                int i2 = t5bVar.e;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    t5bVar.e = i2 - TLObject.FLAG_31;
+                    Object obj3 = t5bVar.c;
+                    i = t5bVar.e;
+                    t23 t23Var = t23.a;
+                    if (i != 0) {
+                        jmf.b(obj3);
+                        t5bVar.a = c15Var;
+                        wx7 wx7Var = this.a;
+                        t5bVar.b = wx7Var;
+                        t5bVar.e = 1;
+                        Object d = wx7Var.d(t5bVar);
+                        obj = wx7Var;
+                    } else {
+                        if (i != 1) {
+                            if (i != 2) {
+                                w5c.h("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                            Object obj4 = (ux7) t5bVar.a;
+                            jmf.b(obj3);
+                            obj2 = obj4;
+                            return obj3;
+                        }
+                        Object obj5 = t5bVar.b;
+                        c15Var = (c15) t5bVar.a;
+                        jmf.b(obj3);
+                        obj = obj5;
+                    }
+                    t5bVar.a = obj;
+                    t5bVar.b = null;
+                    t5bVar.e = 2;
+                    obj3 = c15Var.invoke(t5bVar);
+                    obj2 = obj;
+                }
+            }
+            if (i != 0) {
+            }
+            t5bVar.a = obj;
+            t5bVar.b = null;
+            t5bVar.e = 2;
+            obj3 = c15Var.invoke(t5bVar);
+            obj2 = obj;
+        } finally {
+            ((wx7) this).f(null);
+        }
+        t5bVar = new t5b(this, x13Var);
+        Object obj32 = t5bVar.c;
+        i = t5bVar.e;
+        t23 t23Var2 = t23.a;
     }
 
-    public final void a() {
-        this.h.a();
-        this.i.a();
+    @Override // j46
+    public final iv4 d() {
+        return this.c;
     }
 
-    public final boolean b(float f) {
-        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
-    }
-
-    public final boolean c() {
-        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
-    }
-
-    public final v5b d(boolean z) {
-        ArrayList arrayList;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    @Override // j46
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(q15 q15Var, x13 x13Var) {
+        u5b u5bVar;
+        int i;
+        wx7 wx7Var;
+        boolean z;
+        Throwable th;
+        if (x13Var instanceof u5b) {
+            u5bVar = (u5b) x13Var;
+            int i2 = u5bVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                u5bVar.e = i2 - TLObject.FLAG_31;
+                Object obj = u5bVar.c;
+                i = u5bVar.e;
+                if (i != 0) {
+                    jmf.b(obj);
+                    wx7 wx7Var2 = this.a;
+                    boolean e = wx7Var2.e();
+                    try {
+                        Object valueOf = Boolean.valueOf(e);
+                        u5bVar.a = wx7Var2;
+                        u5bVar.b = e;
+                        u5bVar.e = 1;
+                        Object invoke = q15Var.invoke(valueOf, u5bVar);
+                        Object obj2 = t23.a;
+                        if (invoke == obj2) {
+                            return obj2;
+                        }
+                        wx7Var = wx7Var2;
+                        z = e;
+                        obj = invoke;
+                    } catch (Throwable th2) {
+                        wx7Var = wx7Var2;
+                        z = e;
+                        th = th2;
+                        if (z) {
+                            wx7Var.f(null);
+                        }
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = u5bVar.b;
+                    wx7Var = u5bVar.a;
+                    try {
+                        jmf.b(obj);
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (z) {
+                        }
+                        throw th;
+                    }
+                }
+                if (z) {
+                    wx7Var.f(null);
+                }
+                return obj;
+            }
+        }
+        u5bVar = new u5b(this, x13Var);
+        Object obj3 = u5bVar.c;
+        i = u5bVar.e;
+        if (i != 0) {
+        }
         if (z) {
-            v5b v5bVar = this.i;
-            if (v5bVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return v5bVar;
-                }
-                this.l = i - 1;
-            }
         }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (i2 != this.n && ((v5b) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((v5b) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
-        }
-        Typeface typeface = bm.a;
-        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
-        this.n = intValue;
-        return (v5b) arrayList.get(intValue);
-    }
-
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        long j;
-        v5b v5bVar;
-        int i = this.l;
-        byte b = this.k;
-        if (i >= b) {
-            j = 450;
-        } else {
-            j = b == 3 ? 4500 : 2500;
-        }
-        gn gnVar = this.m;
-        gnVar.g = j;
-        float V1 = (f * bm.V1(b == 3 ? 0.75f : 2.0f, 7.5f, gnVar.e(i >= b)) * this.j) + this.f;
-        this.f = V1;
-        v5b v5bVar2 = this.i;
-        if (V1 >= 0.0f) {
-            double d = V1;
-            if (Math.floor(d) + 1.0d > this.e && (v5bVar = this.c) != v5bVar2) {
-                this.b = v5bVar;
-                v5b v5bVar3 = this.d;
-                this.c = v5bVar3;
-                this.d = v5bVar3 == v5bVar2 ? null : d(z);
-                this.e = ((int) Math.floor(d)) + 1;
-            }
-        }
-        return this.c == v5bVar2 ? Math.min(V1, this.e + 0.5f) : V1;
+        return obj3;
     }
 }

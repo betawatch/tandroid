@@ -1,16 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tca extends qe3 {
-    public final /* synthetic */ yca F;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface tca {
+    void onScrollLimit(int i, int i2, int i3, boolean z);
 
-    public tca(yca ycaVar) {
-        this.F = ycaVar;
-    }
-
-    @Override // qe3
-    public final void P(cj9 cj9Var) {
-        this.F.W0();
-    }
+    void onScrollProgress(int i, int i2, int i3, int i4);
 }

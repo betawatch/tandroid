@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class at5 {
-    public static final mu8 c = new mu8("|S||P|");
-    public static final mu8 d = new mu8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final b26 a;
-    public final String b;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
-    
-        if (r1.isEmpty() != false) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public at5(dm4 dm4Var) {
-        dm4Var.a();
-        this.a = new b26(dm4Var.a, "com.google.android.gms.appid");
-        dm4Var.a();
-        sm4 sm4Var = dm4Var.c;
-        String str = sm4Var.e;
-        if (str == null) {
-            dm4Var.a();
-            str = sm4Var.b;
-            if (str.startsWith("1:") || str.startsWith("2:")) {
-                String[] split = str.split(":");
-                if (split.length == 4) {
-                    str = split[1];
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class at5 extends hm2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
+
+    @Override // wn6
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + TLObject.FLAG_14) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
+                    this.s = bArr;
                 }
-                str = null;
+                i = this.r.read(bArr, i2, TLObject.FLAG_14);
+                if (i != -1) {
+                    i2 += i;
+                }
             }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            b6f.a(this.r);
         }
-        this.b = str;
+    }
+
+    @Override // wn6
+    public final void i() {
+        this.w = true;
     }
 }

@@ -1,29 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class t90 extends v13 {
-    public final u90 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface t90 {
+    void dismiss();
 
-    public t90(u90 u90Var) {
-        this.a = u90Var;
-    }
+    void f(int i, int i2);
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof v13)) {
-            return false;
-        }
-        return this.a.equals(((t90) ((v13) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
-    }
+    void l();
 }

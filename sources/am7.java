@@ -1,35 +1,89 @@
 // default package
 
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class am7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ en7 b;
-    public final /* synthetic */ TLRPC.TL_chatFull c;
+    public final /* synthetic */ pq7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    public /* synthetic */ am7(en7 en7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+    public /* synthetic */ am7(pq7 pq7Var, long j, int i, boolean z, int i2, int i3, byte b) {
         this.a = b;
-        this.b = en7Var;
-        this.c = tL_chatFull;
+        this.b = pq7Var;
+        this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatFull tL_chatFull = this.c;
-        en7 en7Var = this.b;
-        switch (b) {
+        boolean z;
+        int i;
+        switch (this.a) {
             case 0:
-                xw7 notificationCenter = en7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
+                cn.g3(new am7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
                 break;
             default:
-                xw7 notificationCenter2 = en7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
+                pq7 pq7Var = this.b;
+                h58 notificationsController = pq7Var.getNotificationsController();
+                long j = this.c;
+                notificationsController.L(null, j, this.d, 0, this.e);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) pq7Var.W.f(j);
+                if (dialog != null) {
+                    int i2 = dialog.unread_count;
+                    int i3 = this.f;
+                    if (i3 != 0) {
+                        int i4 = dialog.top_message;
+                        int i5 = this.h;
+                        if (i5 > i4) {
+                            int max = Math.max(i2 - i3, 0);
+                            dialog.unread_count = max;
+                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
+                                dialog.unread_count = i;
+                            }
+                            z = dialog.unread_mark;
+                            if (z) {
+                                dialog.unread_mark = false;
+                                pq7Var.getMessagesStorage().K1(dialog.id, false);
+                            }
+                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
+                                pq7Var.s2(j, 0L, null);
+                                if (pq7Var.l0()) {
+                                    pq7Var.m5(null);
+                                    pq7Var.getNotificationCenter().k(3, new Object[0]);
+                                }
+                            }
+                            pq7Var.getNotificationCenter().k(2, 256);
+                        }
+                    }
+                    dialog.unread_count = 0;
+                    z = dialog.unread_mark;
+                    if (z) {
+                    }
+                    if (i2 == 0) {
+                    }
+                    pq7Var.s2(j, 0L, null);
+                    if (pq7Var.l0()) {
+                    }
+                    pq7Var.getNotificationCenter().k(2, 256);
+                }
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j, 0);
+                pq7Var.getNotificationsController().J(longSparseIntArray);
                 break;
         }
     }

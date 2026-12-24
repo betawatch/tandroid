@@ -1,48 +1,85 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k3b implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ o6b b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class k3b {
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public /* synthetic */ k3b(o6b o6bVar, long j, long j2, cqc cqcVar, long j3) {
-        this.b = o6bVar;
-        this.c = j;
-        this.d = j2;
-        this.f = cqcVar;
-        this.e = j3;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                o6b o6bVar = this.b;
-                o6bVar.getClass();
-                bm.g3(new v3b(o6bVar, (de) obj, tLObject, this.c, this.d, this.e, tL_error));
-                break;
-            default:
-                bm.g3(new v3b(this.b, tLObject, this.c, this.d, (cqc) obj, tL_error, this.e));
-                break;
+    public k3b(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
         }
     }
 
-    public /* synthetic */ k3b(o6b o6bVar, de deVar, long j, long j2, long j3) {
-        this.b = o6bVar;
-        this.f = deVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+    public final k3b a() {
+        return new k3b(new Random(this.a.nextLong()));
+    }
+
+    public final k3b b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
+        }
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 >= i2 || i6 != iArr2[i5]) {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            } else {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            }
+        }
+        return new k3b(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 >= 0) {
+            return this.b[i2];
+        }
+        return -1;
+    }
+
+    public k3b() {
+        this(new Random());
+    }
+
+    public k3b(Random random) {
+        this(new int[0], random);
     }
 }

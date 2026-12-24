@@ -1,59 +1,54 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx0 implements nya {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cx0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ hy0 d;
+    public final /* synthetic */ jy0 e;
 
-    public /* synthetic */ cx0(Object obj, byte b) {
+    public /* synthetic */ cx0(String[] strArr, int i, hy0 hy0Var, jy0 jy0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = strArr;
+        this.c = i;
+        this.d = hy0Var;
+        this.e = jy0Var;
     }
 
-    @Override // nya
-    public final void L(int i, boolean z) {
-        qo6 qo6Var;
-        u88 u88Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        jy0 jy0Var = this.e;
+        hy0 hy0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
         switch (b) {
             case 0:
-                sx0 sx0Var = ((by0) obj).x;
-                if (i > bm.M(20.0f)) {
-                    sx0Var.d(sx0Var.getTopActionBarOffsetY() + (-sx0Var.getOffsetY()));
-                    break;
-                }
-                break;
-            case 1:
-                cp6 cp6Var = (cp6) obj;
-                if (i > bm.M(20.0f) && cp6Var.A1()) {
-                    bm.x1(cp6Var.fragmentView);
-                }
-                if (i <= bm.M(20.0f) && (qo6Var = cp6Var.U) != null) {
-                    qo6Var.run();
-                    cp6Var.U = null;
-                    break;
-                }
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= bm.M(20.0f) && (u88Var = passcodeActivity.U) != null) {
-                    u88Var.run();
-                    passcodeActivity.U = null;
-                    break;
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        my0.t(i, hy0Var, jy0Var, "phone_requested", jSONObject);
+                        break;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                    }
                 }
                 break;
             default:
-                a9d a9dVar = (a9d) obj;
-                if (i <= bm.M(20.0f)) {
-                    i = 0;
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    my0.t(i, hy0Var, jy0Var, "write_access_requested", jSONObject2);
+                    break;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
                 }
-                a9dVar.n = i;
-                a9dVar.onInsets(a9dVar.r, a9dVar.s, a9dVar.w, a9dVar.x);
-                break;
         }
     }
 }

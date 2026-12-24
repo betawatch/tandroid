@@ -1,30 +1,28 @@
 // default package
 
-import java.util.function.LongSupplier;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class su2 extends ju2 {
-    public long d;
-    public long e;
-    public long f;
-
-    public final tu2 u(wu2 wu2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        tu2 tu2Var = new tu2(s(), new LongSupplier() { // from class: ru2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(wu2Var, tu2Var);
-        return tu2Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class su2 extends RuntimeException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public su2(String str, Parcel parcel) {
+        super(r2.toString());
+        int dataPosition = parcel.dataPosition();
+        int dataSize = parcel.dataSize();
+        int length = str.length();
+        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
+        sb.append(str);
+        sb.append(" Parcel: pos=");
+        sb.append(dataPosition);
+        sb.append(" size=");
+        sb.append(dataSize);
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    public su2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

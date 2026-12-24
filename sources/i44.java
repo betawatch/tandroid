@@ -1,26 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class i44 extends pmc {
-    public i44(Context context, int i, vpc vpcVar, aqc aqcVar, k0c k0cVar) {
-        super(context, i, -1, false, vpcVar, aqcVar, null, k0cVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class i44 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public i44(List list, int i, Throwable th) {
+        elf.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
     }
 
-    public final void T1(View view) {
-        if (view != null) {
-            float M = bm.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
-            if (i != 0) {
-                bm.K(this, new um7((Object) this, (Object) view, i, (byte) 29));
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((h44) arrayList.get(i)).getClass();
+                i++;
+            }
+        } else {
+            while (i < size) {
+                ((h44) arrayList.get(i)).a();
+                i++;
             }
         }
     }

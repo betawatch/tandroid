@@ -1,40 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class wrc {
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wrc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ VideoCapturerDevice b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ wrc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
+    public wrc(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
         this.d = i;
-        this.c = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onStateChanged$6(i, j);
-                break;
-            default:
-                videoCapturerDevice.lambda$onStateChanged$7(j, i);
-                break;
-        }
-    }
-
-    public /* synthetic */ wrc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

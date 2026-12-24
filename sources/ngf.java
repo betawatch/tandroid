@@ -1,23 +1,18 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ngf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ngf) {
-            return p9f.a(null, null) && p9f.a(this.a, ((ngf) obj).a) && p9f.a(null, null);
-        }
-        return false;
+public abstract class ngf {
+    public static mf6 a(a15 a15Var) {
+        sye syeVar = sye.c;
+        raa raaVar = new raa();
+        raaVar.a = a15Var;
+        raaVar.b = syeVar;
+        return raaVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    public static d1c b(a15 a15Var) {
+        a15Var.getClass();
+        return new d1c(a15Var);
     }
 }

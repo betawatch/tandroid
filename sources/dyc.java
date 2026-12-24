@@ -1,43 +1,7 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class dyc extends LinearLayout {
-    public final /* synthetic */ hyc a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dyc(hyc hycVar, Activity activity) {
-        super(activity);
-        this.a = hycVar;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.F.getText();
-        if (sharedState == null || TextUtils.isEmpty(text)) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(text);
-        sb.append(", ");
-        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
-            sb.append(wi6.M0(2131742773, null));
-        } else {
-            sb.append(wi6.M0(2131742770, null));
-        }
-        long callDuration = sharedState.getCallDuration();
-        if (callDuration > 0) {
-            sb.append(", ");
-            sb.append(wi6.z((int) (callDuration / 1000)));
-        }
-        accessibilityNodeInfo.setText(sb);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface dyc {
+    void a(Object obj, Object obj2);
 }

@@ -1,68 +1,51 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class oq1 extends kn8 {
-    public final /* synthetic */ zv1 a;
+public final /* synthetic */ class oq1 implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx1 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ky0 d;
 
-    public oq1(zv1 zv1Var) {
-        this.a = zv1Var;
+    public /* synthetic */ oq1(byte b, ky0 ky0Var, yx1 yx1Var, String str) {
+        this.a = b;
+        this.b = yx1Var;
+        this.c = str;
+        this.d = ky0Var;
     }
 
-    @Override // kn8, qn8
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            zv1 zv1Var = this.a;
-            if (i < zv1Var.mb.size()) {
-                zv1Var.yb((TLRPC.BotInlineResult) zv1Var.mb.get(i), z, i2, 0L);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // kn8, qn8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        hs1 hs1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            zv1 zv1Var = this.a;
-            if (i < zv1Var.mb.size() && (hs1Var = zv1Var.Y1) != null && hs1Var.getListView() != null) {
-                int childCount = zv1Var.Y1.getListView().getChildCount();
-                Object obj = zv1Var.mb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = zv1Var.Y1.getListView().getChildAt(i2);
-                    if (childAt instanceof jz2) {
-                        jz2 jz2Var = (jz2) childAt;
-                        if (jz2Var.getResult() == obj) {
-                            imageReceiver = jz2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                rn8 rn8Var = new rn8();
-                                rn8Var.b = iArr[0];
-                                rn8Var.c = iArr[1];
-                                rn8Var.d = zv1Var.Y1.getListView();
-                                rn8Var.a = imageReceiver;
-                                rn8Var.e = imageReceiver.o();
-                                rn8Var.h = imageReceiver.y();
-                                return rn8Var;
-                            }
-                        }
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        ky0 ky0Var = this.d;
+        String str = this.c;
+        yx1 yx1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        yx1Var.getClass();
+        switch (b) {
+            case 0:
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        yx1Var.getMessagesController().m(str, false);
                     }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+                    ky0Var.run();
+                    yx1Var.getParentActivity();
+                    m31.p(str);
+                    break;
                 }
-            }
+                break;
+            default:
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        yx1Var.getMessagesController().m(str, true);
+                    }
+                    ky0Var.run();
+                    m31.o(yx1Var.getParentActivity(), str, false, null);
+                    break;
+                }
+                break;
         }
-        return null;
     }
 }

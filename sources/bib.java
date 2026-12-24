@@ -1,94 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.text.TextPaint;
-import android.util.TypedValue;
+import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bib extends View {
-    public final String a;
-    public final String b;
-    public final cd9 c;
-    public final Paint d;
-    public final TextPaint e;
-    public final TextPaint f;
-    public final RectF h;
-    public float n;
-    public final Rect r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class bib extends ClickableSpan {
+    public final /* synthetic */ i01[] a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    public bib(Context context, int i, String str, String str2) {
-        super(context);
-        this.r = new Rect();
-        this.a = str;
-        this.b = str2;
-        cd9 cd9Var = new cd9(i, bm.M(36.0f), bm.M(36.0f), true, null);
-        this.c = cd9Var;
-        cd9Var.G(1);
-        cd9Var.N(this);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setColor(383310040);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
-        textPaint.setTypeface(bm.o());
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        textPaint2.setColor(-1761607681);
-        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
-        this.h = new RectF();
+    public bib(i01[] i01VarArr, Context context, boolean z) {
+        this.a = i01VarArr;
+        this.b = context;
+        this.c = z;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int M = bm.M(40.0f);
-        int measuredHeight = getMeasuredHeight() / 2;
-        int M2 = (int) ((bm.M(8.0f) * this.n) + bm.M(36.0f));
-        int i = M2 / 2;
-        int i2 = M - i;
-        int i3 = measuredHeight - i;
-        cd9 cd9Var = this.c;
-        cd9Var.setBounds(i2, i3, i2 + M2, M2 + i3);
-        cd9Var.draw(canvas);
-        if (this.n > 0.0f) {
-            float O = (1.0f - this.n) * bm.O(4.0f);
-            float f = O * 2.0f;
-            float measuredWidth = getMeasuredWidth() - f;
-            float measuredHeight2 = getMeasuredHeight() - f;
-            RectF rectF = this.h;
-            rectF.set(O, O, measuredWidth, measuredHeight2);
-            int i4 = (int) (this.n * 30.0f);
-            Paint paint = this.d;
-            paint.setAlpha(i4);
-            canvas.drawRoundRect(rectF, bm.O(12.0f), bm.O(12.0f), paint);
-            canvas.save();
-            float f2 = this.n;
-            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        }
-        canvas.drawText(this.a, bm.O(80.0f), (getMeasuredHeight() / 2.0f) - bm.O(4.0f), this.e);
-        canvas.drawText(this.b, bm.O(80.0f), bm.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
-        if (this.n > 0.0f) {
-            canvas.restore();
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        m31.u(this.b, xo6.M0(this.c ? 2131744377 : 2131744374, null));
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int M = bm.M(40.0f);
-        int measuredHeight = getMeasuredHeight() / 2;
-        int M2 = bm.M(36.0f);
-        int i3 = M2 / 2;
-        int i4 = M - i3;
-        int i5 = measuredHeight - i3;
-        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

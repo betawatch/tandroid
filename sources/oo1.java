@@ -1,46 +1,39 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oo1 implements View.OnClickListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oo1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g16 b;
+    public final /* synthetic */ yx1 b;
+    public final /* synthetic */ fo1 c;
 
-    public /* synthetic */ oo1(g16 g16Var, vc vcVar) {
-        this.a = (byte) 1;
-        this.b = g16Var;
+    public /* synthetic */ oo1(yx1 yx1Var, fo1 fo1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
+        this.c = fo1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        g16 g16Var = this.b;
+        fo1 fo1Var = this.c;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                g16Var.s();
-                break;
-            case 1:
-                if (g16Var.Q) {
-                    g16Var.v();
-                    break;
-                }
-                break;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                g16Var.s();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx1Var.ia = cn.M(30.0f) * floatValue;
+                yx1Var.T7();
+                fo1Var.setAlpha(floatValue);
                 break;
             default:
-                g16Var.s();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx1Var.ia = cn.M(30.0f) * floatValue2;
+                yx1Var.T7();
+                yx1Var.V7();
+                fo1Var.setAlpha(floatValue2);
                 break;
         }
-    }
-
-    public /* synthetic */ oo1(g16 g16Var, byte b) {
-        this.a = b;
-        this.b = g16Var;
     }
 }

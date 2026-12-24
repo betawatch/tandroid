@@ -1,42 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class q6d extends View {
-    public final /* synthetic */ x6d a;
+public final class q6d implements EglBase14.Context {
+    public final EGLContext a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q6d(x6d x6dVar, Context context) {
-        super(context);
-        this.a = x6dVar;
+    public q6d(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        x6d x6dVar = this.a;
-        if (x6dVar.Z0 > 0.0f) {
-            boolean z = x6dVar.Y0;
-            float f = x6dVar.V0;
-            float B = z ? m0c.B(f, 2.0f, 3.0f, f * f) : 1.0f - ((float) Math.pow(1.0f - f, 4.0d));
-            boolean z2 = x6dVar.Y0;
-            float f2 = (z2 || B >= 1.0f) ? -1.0f : x6dVar.Z0 * 1.2f * B;
-            w6d w6dVar = x6dVar.T0;
-            if (w6dVar == null || B >= 1.0f) {
-                canvas2 = canvas;
-            } else {
-                float f3 = z2 ? 1.0f - B : 1.0f;
-                canvas2 = canvas;
-                x6dVar.t(canvas2, w6dVar, f3, f2, true);
-            }
-            w6d w6dVar2 = x6dVar.U0;
-            if (w6dVar2 != null) {
-                x6dVar.t(canvas2, w6dVar2, x6dVar.Y0 ? B : 1.0f, f2, false);
-            }
-        }
+    @Override // org.webrtc.EglBase.Context
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override // org.webrtc.EglBase14.Context
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

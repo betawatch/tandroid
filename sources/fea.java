@@ -1,30 +1,30 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class fea extends bi9 implements eib {
-    public final /* synthetic */ wea f3;
-    public final /* synthetic */ wea g3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class fea implements View.OnClickListener {
+    public final /* synthetic */ j01 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fea(wea weaVar, Context context, n83 n83Var) {
-        super(context, n83Var);
-        this.g3 = weaVar;
-        this.f3 = weaVar;
+    public fea(j01 j01Var) {
+        this.a = j01Var;
     }
 
-    @Override // eib
-    public final void b(int[] iArr) {
-        iArr[0] = bm.M(this.f3.e);
-        iArr[1] = getMeasuredHeight();
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.g3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        gea geaVar = (gea) this.a.d;
+        for (int i = 0; i < geaVar.e.size(); i++) {
+            fi7 fi7Var = (fi7) geaVar.e.get(i);
+            boolean z = geaVar.L;
+            int i2 = hwc.w0;
+            if (z) {
+                ok4.I(k5.a(i2).a).g(fi7Var.I0());
+            } else {
+                ok4.I(k5.a(i2).a).a0(fi7Var.I0(), fi7Var, 0, 0);
+                ix3.q(geaVar.d).y();
+            }
+        }
+        geaVar.d(true);
     }
 }

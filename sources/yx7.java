@@ -1,54 +1,9 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yx7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
-
-    public yx7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
-    }
-
-    public final void a(wr5 wr5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        ur5 ur5Var = (ur5) wr5Var;
-        ur5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(wr5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            ur5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return o40.l(sb, this.c, "]");
+public final class yx7 extends Exception {
+    static {
+        t67.a("media3.muxer");
     }
 }

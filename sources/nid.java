@@ -1,73 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.os.Build;
-import android.util.Base64;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class nid {
-    public static final ujd a = new ujd("PhoneskyVerificationUtils");
+    public static qv3 a;
+    public static final int[] b = new int[j38.M1];
 
-    public static int a(Context context) {
-        try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
-            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
-                return packageInfo.versionCode;
+    static {
+        int i = 0;
+        while (true) {
+            int[] iArr = b;
+            if (i >= 129) {
+                return;
             }
-            return 0;
-        } catch (PackageManager.NameNotFoundException unused) {
-            return 0;
+            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
+            i++;
         }
-    }
-
-    public static boolean b(Signature[] signatureArr) {
-        String str;
-        ujd ujdVar = a;
-        if (signatureArr == null || (signatureArr.length) == 0) {
-            ujdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
-            return false;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Signature signature : signatureArr) {
-            byte[] byteArray = signature.toByteArray();
-            try {
-                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                messageDigest.update(byteArray);
-                str = Base64.encodeToString(messageDigest.digest(), 11);
-            } catch (NoSuchAlgorithmException unused) {
-                str = "";
-            }
-            arrayList.add(str);
-            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
-                return true;
-            }
-            String str2 = Build.TAGS;
-            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
-                return true;
-            }
-        }
-        StringBuilder sb = new StringBuilder();
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            while (true) {
-                sb.append((CharSequence) it.next());
-                if (!it.hasNext()) {
-                    break;
-                }
-                sb.append((CharSequence) ", ");
-            }
-        }
-        ujdVar.c(ho4.x("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
-        return false;
     }
 }

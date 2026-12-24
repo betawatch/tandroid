@@ -1,26 +1,19 @@
 // default package
 
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class p7f {
-    public static int a(int i) {
-        if (i >= 3) {
-            return i < 1073741824 ? (int) Math.ceil(i / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        uae.b(i, "expectedSize");
-        return i + 1;
+public final class p7f implements y68 {
+    public static final p7f a = new p7f();
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        throw null;
     }
 }

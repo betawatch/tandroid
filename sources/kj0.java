@@ -1,47 +1,46 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicInteger b;
-    public final /* synthetic */ AtomicInteger c;
-    public final /* synthetic */ lz6 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class kj0 extends oa {
+    public final boolean d;
+    public final boolean e;
+    public final ArrayList f = new ArrayList();
+    public String h;
+    public jj0 n;
+    public ij0 r;
+    public int s;
+    public boolean w;
 
-    public /* synthetic */ kj0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, lz6 lz6Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = lz6Var;
+    public kj0(boolean z, boolean z2) {
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lz6 lz6Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && lz6Var != null) {
-                    lz6Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && lz6Var != null) {
-                    lz6Var.run();
-                    break;
-                }
-                break;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && lz6Var != null) {
-                    lz6Var.run();
-                    break;
-                }
-                break;
+    public final void F() {
+        if (this.r != null) {
+            Utilities.g.a(this.r);
+            this.r = null;
+        }
+        this.s++;
+    }
+
+    public final void G(String str) {
+        F();
+        if (TextUtils.isEmpty(str)) {
+            this.f.clear();
+            this.w = false;
+            f();
+        } else {
+            this.w = true;
+            pv3 pv3Var = Utilities.g;
+            ij0 ij0Var = new ij0((gq6) this, str, (byte) 0);
+            this.r = ij0Var;
+            pv3Var.c(ij0Var, 400L);
         }
     }
 }

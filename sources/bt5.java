@@ -1,40 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.List;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bt5 extends jq6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public final class bt5 extends mj0 {
+    public final List d;
+    public final long e;
 
-    public /* synthetic */ bt5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    public bt5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
-    @Override // jq6
-    public final void a(t4e t4eVar) {
-        switch (this.g) {
-            case 0:
-                t4eVar.i(this);
-                break;
-            default:
-                t4eVar.s(this);
-                break;
-        }
+    @Override // h07
+    public final long B() {
+        a();
+        return this.e + ((ot5) this.d.get((int) this.c)).e;
     }
 
-    @Override // jq6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    @Override // h07
+    public final long u0() {
+        a();
+        ot5 ot5Var = (ot5) this.d.get((int) this.c);
+        return this.e + ot5Var.e + ot5Var.c;
     }
 }

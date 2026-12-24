@@ -1,54 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class eke extends q6f {
-    private static final x7f zzd = new eod((byte) 2);
-    private static final eke zze;
-    private static volatile gff zzf;
-    private c8f zzc = q6f.i();
+public final class eke implements y68 {
+    public static final eke a = new eke();
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [eod, x7f] */
     static {
-        eke ekeVar = new eke();
-        zze = ekeVar;
-        q6f.g(eke.class, ekeVar);
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [gff, java.lang.Object] */
-    @Override // q6f
-    public final Object d(int i) {
-        gff gffVar;
-        switch (ple.a[i - 1]) {
-            case 1:
-                return new eke();
-            case 2:
-                return new dke(zze);
-            case 3:
-                return new vff(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", fme.h});
-            case 4:
-                return zze;
-            case 5:
-                gff gffVar2 = zzf;
-                if (gffVar2 != null) {
-                    return gffVar2;
-                }
-                synchronized (eke.class) {
-                    gff gffVar3 = zzf;
-                    gffVar = gffVar3;
-                    if (gffVar3 == null) {
-                        ?? l6fVar = new l6f();
-                        zzf = l6fVar;
-                        gffVar = l6fVar;
-                    }
-                }
-                return gffVar;
-            case 6:
-                return (byte) 1;
-            default:
-                hed.b();
-            case 7:
-                return null;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,76 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bae {
-    public static final bae b = new bae(0);
-    public static final bae c = new bae(1);
-    public static final bae d = new bae(2);
-    public static final bae e = new bae(3);
-    public static final bae f = new bae(4);
-    public static final bae g = new bae(5);
-    public static final bae h = new bae(6);
-    public static final bae i = new bae(7);
-    public final /* synthetic */ byte a;
+public final class bae extends oae {
+    public final transient oae r;
 
-    public /* synthetic */ bae(byte b2) {
-        this.a = b2;
+    public bae(oae oaeVar) {
+        super((byte) 4);
+        this.r = oaeVar;
     }
 
-    public final boolean a(int i2) {
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                        }
-                }
-                break;
-            case 2:
-                if (m0c.d(i2) != 0) {
-                    break;
-                }
-                break;
-            case 3:
-                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : f3f.e : f3f.d : f3f.c : f3f.b) != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
-                    break;
-                }
-            case 5:
-                switch (i2) {
-                }
-            case 6:
-                switch (i2) {
-                }
-            default:
-                if (i2 == 0 || i2 == 1) {
-                    break;
-                }
+    @Override // oae, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        oae oaeVar = this.r;
+        vtf.a(i, oaeVar.size());
+        return oaeVar.get((oaeVar.size() - 1) - i);
+    }
+
+    @Override // oae, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        return true;
+        return -1;
+    }
+
+    @Override // oae, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // oae
+    public final oae y() {
+        return this.r;
+    }
+
+    @Override // oae, java.util.List
+    /* renamed from: z */
+    public final oae subList(int i, int i2) {
+        oae oaeVar = this.r;
+        vtf.b(i, i2, oaeVar.size());
+        return oaeVar.subList(oaeVar.size() - i2, oaeVar.size() - i).y();
     }
 }

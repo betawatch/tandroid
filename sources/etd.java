@@ -1,51 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class etd extends gtd {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ gtd r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public etd(gtd gtdVar, int i, int i2) {
-        super((byte) 0);
-        this.r = gtdVar;
-        this.h = i;
-        this.n = i2;
+public final class etd extends yb5 {
+    @Override // dj0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = ntd.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof ptd ? (ptd) queryLocalInterface : new ltd(iBinder);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dmf.a(i, this.n);
-        return this.r.get(i + this.h);
+    @Override // dj0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
+        }
+        super.e(str, fileDescriptor, printWriter, strArr);
     }
 
-    @Override // dsd
+    @Override // dj0
+    public final pg4[] f() {
+        return r6e.b;
+    }
+
+    @Override // dj0
     public final int i() {
-        return this.r.j() + this.h + this.n;
+        return 17895000;
     }
 
-    @Override // dsd
-    public final int j() {
-        return this.r.j() + this.h;
+    @Override // dj0
+    public final void j(hv5 hv5Var, Set set) {
+        if (set != null) {
+            super.j(hv5Var, set);
+        }
     }
 
-    @Override // dsd
-    public final Object[] k() {
-        return this.r.k();
+    @Override // dj0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
     }
 
-    @Override // gtd, java.util.List
-    /* renamed from: l */
-    public final gtd subList(int i, int i2) {
-        dmf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // dj0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // dj0
+    public final boolean x() {
+        return true;
     }
 }

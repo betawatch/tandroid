@@ -1,19 +1,26 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class vjd implements zjd, IInterface {
-    public final IBinder a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vjd implements sjd {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public vjd(IBinder iBinder) {
-        this.a = iBinder;
+    public vjd(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // sjd
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        hbc hbcVar = new hbc(new akd(file, file, ""), bitmap, false);
+        hbcVar.p1(0L);
+        this.a.presentFragment(hbcVar, z);
+    }
+
+    @Override // sjd
+    public final void a() {
     }
 }

@@ -1,57 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class k22 extends l22 {
-    public byte b;
-    public final /* synthetic */ u22 c;
+public final class k22 implements ao0 {
+    public final ao0 a;
+    public final boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k22(u22 u22Var, Context context) {
-        super(context);
-        this.c = u22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        k0c k0cVar = u22Var.a;
-        b65 b65Var = new b65(context);
-        b65Var.d = k0cVar;
-        b65Var.R = true;
-        b65Var.U = true;
-        TextView textView = b65Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        b65Var.b(false);
-        b65Var.b.setLayoutParams(o6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        b65Var.x = p0c.u0(p0c.Ll, k0cVar);
-        b65Var.s = p0c.u0(p0c.Jl, k0cVar);
-        b65Var.w = p0c.u0(p0c.Kl, k0cVar);
-        b65Var.a();
-        this.a = b65Var;
-        addView(b65Var, o6f.c(-1.0f, -1));
+    public k22(ao0 ao0Var, boolean z) {
+        this.a = ao0Var;
+        this.b = z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, a65 a65Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(a65Var);
-        this.b = i;
+    @Override // ao0
+    public final int B1() {
+        return this.a.B1();
     }
 
-    public final void b(boolean z) {
-        this.a.f(((long) this.b) == this.c.f2, z);
+    @Override // ao0
+    public final int F0() {
+        return this.a.F0();
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
+    @Override // ao0
+    public final float J0() {
+        return -1.0f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
+    @Override // ao0
+    public final float K0() {
+        return -1.0f;
+    }
+
+    @Override // ao0
+    public final int i() {
+        int i = this.a.i();
+        float f = ChatActivityEnterView.s9;
+        if (f <= 0.0f) {
+            return i;
+        }
+        return or2.f(Math.min(1.0f, f), i, this.b ? -394624370 : -253104912);
+    }
+
+    @Override // ao0
+    public final int k0() {
+        return this.a.k0();
+    }
+
+    @Override // ao0
+    public final float l1() {
+        return this.a.l1();
+    }
+
+    @Override // ao0
+    public final int m1() {
+        return this.a.m1();
+    }
+
+    @Override // ao0
+    public final int y0() {
+        return this.a.y0();
     }
 }

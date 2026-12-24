@@ -1,27 +1,21 @@
 // default package
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yp6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class yp6 extends o8 {
+    public final /* synthetic */ eq6 p;
 
-    public final FilterInputStream a() {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new xp6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        zp6 zp6Var = (zp6) hashMap.get("content-transfer-encoding");
-        if ("base64".equals(zp6Var == null ? null : zp6Var.a)) {
-            return new Base64InputStream(bufferedInputStream, 0);
-        }
-        zp6 zp6Var2 = (zp6) hashMap.get("content-transfer-encoding");
-        return "quoted-printable".equalsIgnoreCase(zp6Var2 != null ? zp6Var2.a : null) ? new aq6(bufferedInputStream, (byte) 0) : bufferedInputStream;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yp6(eq6 eq6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = eq6Var;
+    }
+
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.p.S0 = null;
     }
 }

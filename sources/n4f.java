@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class n4f implements m08 {
+public final class n4f implements y68 {
     public static final n4f a = new n4f();
+    public static final jj4 b = new jj4("maxMs", y50.o(xyb.p(xae.class, new s8e(1))));
+    public static final jj4 c = new jj4("minMs", y50.o(xyb.p(xae.class, new s8e(2))));
+    public static final jj4 d = new jj4("avgMs", y50.o(xyb.p(xae.class, new s8e(3))));
+    public static final jj4 e = new jj4("firstQuartileMs", y50.o(xyb.p(xae.class, new s8e(4))));
+    public static final jj4 f = new jj4("medianMs", y50.o(xyb.p(xae.class, new s8e(5))));
+    public static final jj4 g = new jj4("thirdQuartileMs", y50.o(xyb.p(xae.class, new s8e(6))));
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        qvf qvfVar = (qvf) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, qvfVar.a);
+        z68Var.a(c, qvfVar.b);
+        z68Var.a(d, qvfVar.c);
+        z68Var.a(e, qvfVar.d);
+        z68Var.a(f, qvfVar.e);
+        z68Var.a(g, qvfVar.f);
     }
 }

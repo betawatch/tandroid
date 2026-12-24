@@ -1,52 +1,6 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class w11 extends b21 {
-    @Override // b21
-    public final float a() {
-        return 0.3f;
-    }
-
-    @Override // b21
-    public final int b() {
-        return -10742;
-    }
-
-    @Override // b21
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override // b21
-    public final int d() {
-        return R.raw.photo_marker;
-    }
-
-    @Override // b21
-    public final float e() {
-        return 0.45f;
-    }
-
-    @Override // b21
-    public final float f() {
-        return 0.4f;
-    }
-
-    @Override // b21
-    public final float g() {
-        return 1.5f;
-    }
-
-    @Override // b21
-    public final float j() {
-        return 0.04f;
-    }
-
-    @Override // b21
-    public final int k() {
-        return R.drawable.paint_elliptical_brush;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface w11 {
 }

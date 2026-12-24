@@ -1,87 +1,109 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ft3 implements tw7 {
-    public final int a;
-    public final File b;
-    public fc7 c;
-    public final dt3 d;
-    public final et3 e;
-    public final ct3 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ft3 {
+    public final String a;
+    public final String[] b;
+    public volatile String[] c;
+    public volatile String[] d;
+    public volatile long e;
+    public volatile long f;
+    public long g;
+    public boolean h;
+    public int j;
+    public boolean l;
+    public boolean m;
+    public volatile float n;
+    public final Object i = new Object();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList o = new ArrayList();
+    public final HashSet p = new HashSet();
 
-    public ft3(int i, hkb hkbVar, File file, dt3 dt3Var, et3 et3Var, ct3 ct3Var) {
-        this.a = i;
-        this.b = file;
-        this.d = dt3Var;
-        this.e = et3Var;
-        this.f = ct3Var;
-        if (this.c != null) {
-            return;
-        }
-        xw7.f(i).a(this, xw7.c2);
-        xw7.f(i).a(this, xw7.d2);
-        xw7.f(i).a(this, xw7.e2);
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = 1;
-        tL_message.attachPath = file.getAbsolutePath();
-        this.c = new fc7(i, tL_message, null, false, false);
-        hkbVar.s(new zh3(this, (byte) 5));
+    public ft3(String str, String[] strArr, String[] strArr2, long j) {
+        this.a = str;
+        this.b = strArr;
+        this.c = strArr2;
+        this.e = j;
     }
 
-    public final void a(boolean z) {
-        if (this.c == null) {
-            return;
+    public final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (String str2 : str.split(",")) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(DictationAsr.M0(this, str2));
         }
-        int i = this.a;
-        xw7.f(i).n(this, xw7.c2);
-        xw7.f(i).n(this, xw7.d2);
-        xw7.f(i).n(this, xw7.e2);
-        if (z) {
-            MediaController.y().c(this.c);
-        }
-        this.c = null;
+        return sb.toString();
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.c2) {
-            return;
+    public final String b() {
+        return y50.k(new StringBuilder(), this.a, ".tzf");
+    }
+
+    public final boolean c(String str) {
+        String u = DictationAsr.u(str);
+        for (String str2 : this.b) {
+            if (str2.equals(u)) {
+                return true;
+            }
         }
-        if (i != xw7.d2) {
-            if (i == xw7.e2 && ((fc7) objArr[0]) == this.c) {
-                a(false);
-                try {
-                    File file = this.b;
-                    if (file != null) {
-                        file.delete();
+        return false;
+    }
+
+    public final String[] d(String str) {
+        String[] strArr = this.c;
+        String[] strArr2 = this.d;
+        ArrayList arrayList = new ArrayList();
+        for (String str2 : strArr2 != null ? strArr2 : strArr) {
+            if (DictationAsr.u(str2).equals(str)) {
+                arrayList.add(str2);
+            }
+        }
+        if (strArr2 != null) {
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            for (String str3 : strArr) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str4 = (String) obj;
+                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
+                        arrayList2.add(str4);
                     }
-                } catch (Exception unused) {
                 }
-                this.f.run();
-                return;
             }
-            return;
-        }
-        if (((fc7) objArr[0]) == this.c) {
-            ((Long) objArr[2]).getClass();
-            long longValue = ((Long) objArr[3]).longValue();
-            Float f = (Float) objArr[4];
-            f.getClass();
-            this.e.a(f);
-            if (longValue > 0) {
-                this.d.run();
-                VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                if (videoEncodingService != null) {
-                    videoEncodingService.stopSelf();
+            if (arrayList2.isEmpty()) {
+                String L0 = DictationAsr.L0(arrayList);
+                if (L0 != null) {
+                    arrayList.remove(L0);
+                    arrayList.add(0, L0);
                 }
-                a(false);
+            } else {
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    String str5 = (String) obj2;
+                    if (!arrayList2.contains(str5)) {
+                        arrayList2.add(str5);
+                    }
+                }
+                arrayList = arrayList2;
             }
         }
+        String[] strArr3 = DictationAsr.d[0];
+        if (DictationAsr.u(strArr3[0]).equals(str)) {
+            Collections.sort(arrayList, new i21(strArr3, (byte) 3));
+        }
+        return (String[]) arrayList.toArray(new String[0]);
     }
 }

@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bne implements m08 {
-    public static final bne a = new bne();
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bne extends c4 {
+    public static final Parcelable.Creator<bne> CREATOR = new hie((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
+
+    public bne(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 3, this.b, i);
+        umf.s(parcel, r);
     }
 }

@@ -1,43 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class z7f {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
-        }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
-        }
+public final class z7f implements y68 {
+    public static final z7f a = new z7f();
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
     }
 
-    public static String b(Integer num) {
-        if (num == null) {
-            return null;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
-        }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
-        }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
-        }
-        if (intValue != 3) {
-            return null;
-        }
-        return "REPEAT_ALL_AND_SHUFFLE";
+        throw null;
     }
 }

@@ -1,35 +1,31 @@
 // default package
 
-import android.app.Notification;
-import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.Set;
+import java.util.SortedMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class ax7 {
-    public static Notification.MediaStyle a() {
-        return new Notification.MediaStyle();
+public final class ax7 extends z2 {
+    public transient zw7 h;
+
+    @Override // z2, r3
+    public final Map d() {
+        Map map = this.e;
+        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
     }
 
-    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
-        if (iArr != null) {
-            e(mediaStyle, iArr);
-        }
-        if (mediaSessionCompat$Token != null) {
-            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
-        }
-        return mediaStyle;
+    @Override // z2, r3
+    public final Set f() {
+        Map map = this.e;
+        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
     }
 
-    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
-        mediaStyle.setMediaSession(token);
-    }
-
-    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
-        builder.setStyle(mediaStyle);
-    }
-
-    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
-        mediaStyle.setShowActionsInCompactView(iArr);
+    @Override // z2
+    public final Collection m() {
+        return (List) this.h.get();
     }
 }

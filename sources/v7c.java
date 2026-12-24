@@ -1,25 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum v7c extends t9c {
-    public v7c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v7c implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ v7c(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (!rl1Var.o()) {
-            d7cVar.h("</");
-            d7cVar.c = t9c.L;
-            return;
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        xid xidVar = (xid) obj;
+        switch (b) {
+            case 0:
+                if (xidVar != null && z && l8c.vm.add(str)) {
+                    k8c k8cVar = l8c.I;
+                    j8c i = k8cVar != null ? k8cVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        l8c.t1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (xidVar != null && z && l8c.vm.add(str)) {
+                    k8c k8cVar2 = l8c.I;
+                    g8c g8cVar = k8cVar2 != null ? k8cVar2.m0 : null;
+                    if (g8cVar != null && str.equals(g8cVar.c)) {
+                        l8c.t1(true);
+                        break;
+                    }
+                }
+                break;
         }
-        d7cVar.d(false);
-        y6c y6cVar = d7cVar.i;
-        char i = rl1Var.i();
-        y6cVar.getClass();
-        y6cVar.y(String.valueOf(i));
-        d7cVar.h.append(rl1Var.i());
-        d7cVar.a(t9c.Q);
     }
 }

@@ -1,40 +1,36 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wm implements ym {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public bn d;
-    public Rect e;
-    public qm f;
-    public oy3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+public final class wm extends ClickableSpan {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ h8c c;
+    public final /* synthetic */ Runnable d;
 
-    public wm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public wm(boolean z, int i, h8c h8cVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = h8cVar;
+        this.d = runnable;
     }
 
-    @Override // ym
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.d.run();
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(cn.o());
         }
-        if (!this.b || view.getParent() == null) {
-            view.invalidate();
-        } else {
-            ((View) view.getParent()).invalidate();
-        }
+        textPaint.setColor(l8c.u0(this.b, this.c));
     }
 }

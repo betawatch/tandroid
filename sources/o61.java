@@ -1,80 +1,116 @@
 // default package
 
-import android.net.Uri;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class o61 extends ah0 {
-    public final n61 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
+public final class o61 implements vf4 {
+    public static final w41 s = new w41();
+    public final tf4 a;
+    public final int b;
+    public final ix4 c;
+    public final SparseArray d = new SparseArray();
+    public boolean e;
+    public ab7 f;
+    public long h;
+    public iha n;
+    public ix4[] r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o61(byte[] bArr) {
-        super(false);
-        n61 n61Var = new n61(bArr);
-        this.a = n61Var;
-        vaf.f(bArr.length > 0);
+    public o61(tf4 tf4Var, int i, ix4 ix4Var) {
+        this.a = tf4Var;
+        this.b = i;
+        this.c = ix4Var;
     }
 
-    @Override // x93
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
-        }
-        this.b = null;
-        this.c = null;
+    @Override // vf4
+    public final void A1(iha ihaVar) {
+        this.n = ihaVar;
     }
 
-    @Override // x93
-    public final Uri getUri() {
-        return this.b;
+    public final im2 a() {
+        iha ihaVar = this.n;
+        if (ihaVar instanceof im2) {
+            return (im2) ihaVar;
+        }
+        if (ihaVar instanceof uz6) {
+            return ((uz6) ihaVar).a;
+        }
+        return null;
     }
 
-    @Override // x93
-    public final long open(da3 da3Var) {
-        transferInitializing(da3Var);
-        Uri uri = da3Var.a;
-        long j = da3Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = da3Var.e;
-        if (j2 > bArr.length) {
-            throw new aa3(2008);
+    @Override // vf4
+    public final void a0() {
+        SparseArray sparseArray = this.d;
+        ix4[] ix4VarArr = new ix4[sparseArray.size()];
+        for (int i = 0; i < sparseArray.size(); i++) {
+            ix4 ix4Var = ((m61) sparseArray.valueAt(i)).d;
+            ix4Var.getClass();
+            ix4VarArr[i] = ix4Var;
         }
-        int i = (int) j2;
-        this.d = i;
-        int length = bArr.length - i;
-        this.e = length;
-        if (j != -1) {
-            this.e = (int) Math.min(length, j);
-        }
-        this.f = true;
-        transferStarted(da3Var);
-        return j != -1 ? j : this.e;
+        this.r = ix4VarArr;
     }
 
-    @Override // p93
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final void b(ab7 ab7Var, long j, long j2) {
+        this.f = ab7Var;
+        this.h = j2;
+        boolean z = this.e;
+        tf4 tf4Var = this.a;
+        if (!z) {
+            tf4Var.f(this);
+            if (j != -9223372036854775807L) {
+                tf4Var.d(0L, j);
+            }
+            this.e = true;
+            return;
         }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
+        if (j == -9223372036854775807L) {
+            j = 0;
         }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+        tf4Var.d(0L, j);
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.d;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            m61 m61Var = (m61) sparseArray.valueAt(i);
+            if (ab7Var == null) {
+                m61Var.e = m61Var.c;
+            } else {
+                m61Var.f = j2;
+                vmc R = ab7Var.R(m61Var.a);
+                m61Var.e = R;
+                ix4 ix4Var = m61Var.d;
+                if (ix4Var != null) {
+                    R.g(ix4Var);
+                }
+            }
+            i++;
+        }
+    }
+
+    @Override // vf4
+    public final vmc n1(int i, int i2) {
+        SparseArray sparseArray = this.d;
+        m61 m61Var = (m61) sparseArray.get(i);
+        if (m61Var == null) {
+            alf.q(this.r == null);
+            m61Var = new m61(i, i2, i2 == this.b ? this.c : null);
+            ab7 ab7Var = this.f;
+            long j = this.h;
+            if (ab7Var == null) {
+                m61Var.e = m61Var.c;
+            } else {
+                m61Var.f = j;
+                vmc R = ab7Var.R(i2);
+                m61Var.e = R;
+                ix4 ix4Var = m61Var.d;
+                if (ix4Var != null) {
+                    R.g(ix4Var);
+                }
+            }
+            sparseArray.put(i, m61Var);
+        }
+        return m61Var;
     }
 }

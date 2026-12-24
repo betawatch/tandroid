@@ -5,7 +5,7 @@ import android.os.Trace;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final class RLottieNative {
     public final int[] a;
@@ -107,7 +107,7 @@ public final class RLottieNative {
 
     public final int c(int i, Bitmap bitmap, boolean z) {
         if (this.c.get()) {
-            cub.b("Called method on a recycled RLottie instance");
+            w5c.h("Called method on a recycled RLottie instance");
             return 0;
         }
         long j = this.b;

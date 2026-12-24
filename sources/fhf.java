@@ -1,23 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fhf implements m08 {
-    public static final fhf a = new fhf();
-    public static final pe4 b = new pe4("isForegroundConfidenceMaskEnabled", o40.o(m0c.p(m1e.class, new gzd(1))));
-    public static final pe4 c = new pe4("isForegroundBitmapEnabled", o40.o(m0c.p(m1e.class, new gzd(2))));
-    public static final pe4 d = new pe4("isMultipleSubjectsEnabled", o40.o(m0c.p(m1e.class, new gzd(3))));
-    public static final pe4 e = new pe4("isSubjectConfidenceMaskEnabled", o40.o(m0c.p(m1e.class, new gzd(4))));
-    public static final pe4 f = new pe4("isSubjectBitmapEnabled", o40.o(m0c.p(m1e.class, new gzd(5))));
+import java.math.RoundingMode;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        qvf qvfVar = (qvf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, qvfVar.a);
-        n08Var.a(c, qvfVar.b);
-        n08Var.a(d, qvfVar.c);
-        n08Var.a(e, qvfVar.d);
-        n08Var.a(f, qvfVar.e);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class fhf {
+    public static long a(long j, long j2) {
+        long j3 = j + j2;
+        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
+            return j3;
+        }
+        throw new ArithmeticException(yz6.p(j19.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        if (j4 == 0) {
+            return j3;
+        }
+        int i = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (jv6.a[roundingMode.ordinal()]) {
+            case 1:
+                ohf.b(j4 == 0);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i >= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 4:
+                return j3 + i;
+            case 5:
+                if (i <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                long abs2 = abs - (Math.abs(j2) - abs);
+                if (abs2 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (abs2 <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            default:
+                ff5.i();
+                return 0L;
+        }
+    }
+
+    public static long c(long j, long j2) {
+        ohf.a(j, "a");
+        ohf.a(j2, "b");
+        if (j == 0) {
+            return j2;
+        }
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
+    }
+
+    public static long d(long j, long j2) {
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
+        }
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
+            long j4 = j * j2;
+            if (j == 0 || j4 / j == j2) {
+                return j4;
+            }
+        }
+        return j3;
     }
 }

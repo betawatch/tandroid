@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class gef implements m08 {
+public final class gef implements y68 {
     public static final gef a = new gef();
-    public static final pe4 b = new pe4("errorCode", o40.o(m0c.p(m1e.class, new gzd(1))));
-    public static final pe4 c = new pe4("durationMs", o40.o(m0c.p(m1e.class, new gzd(2))));
-    public static final pe4 d = new pe4("subjectSegmenterOptions", o40.o(m0c.p(m1e.class, new gzd(3))));
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        ouf oufVar = (ouf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, oufVar.a);
-        n08Var.a(c, oufVar.b);
-        n08Var.a(d, oufVar.c);
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

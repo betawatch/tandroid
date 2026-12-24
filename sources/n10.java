@@ -1,48 +1,32 @@
 // default package
 
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class n10 {
-    public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final z00 d;
-    public final boolean e;
-    public final Object f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n10 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vz0 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, z00 z00Var, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = z00Var;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new m10(onAudioFocusChangeListener, handler);
-            this.f = null;
-        } else {
-            this.b = onAudioFocusChangeListener;
-            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(z00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
-        }
+    public /* synthetic */ n10(vz0 vz0Var, byte b) {
+        this.a = b;
+        this.b = vz0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        vz0 vz0Var = this.b;
+        switch (b) {
+            case 0:
+                vz0Var.run();
+                break;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                vz0Var.run();
+                break;
         }
-        if (!(obj instanceof n10)) {
-            return false;
-        }
-        n10 n10Var = (n10) obj;
-        return this.a == n10Var.a && this.e == n10Var.e && Objects.equals(this.b, n10Var.b) && this.c.equals(n10Var.c) && Objects.equals(this.d, n10Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

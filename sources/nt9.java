@@ -1,27 +1,38 @@
 // default package
 
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class nt9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class nt9 {
+    public final ix4 a;
+    public final b16 b;
+    public final long c;
+    public final List d;
+    public final ik9 e;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public nt9(ix4 ix4Var, b16 b16Var, xha xhaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        alf.f(!b16Var.isEmpty());
+        this.a = ix4Var;
+        this.b = b16.q(b16Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = xhaVar.b(this);
+        long j = xhaVar.c;
+        long j2 = xhaVar.b;
+        String str = ayc.a;
+        this.c = ayc.g0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        return hashMap != null && hashMap.containsKey(str);
+    public String a() {
+        return null;
+    }
+
+    public abstract ob3 b();
+
+    public ik9 c() {
+        return null;
     }
 }

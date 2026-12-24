@@ -1,29 +1,73 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class je9 extends si9 {
-    public final /* synthetic */ cc6 a;
-    public final /* synthetic */ pe9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class je9 implements oa4 {
+    public final /* synthetic */ byte a;
+    public final HashMap b;
+    public final HashMap c;
 
-    public je9(pe9 pe9Var, cc6 cc6Var) {
-        this.b = pe9Var;
-        this.a = cc6Var;
+    public je9(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            case 3:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+        }
     }
 
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        pe9 pe9Var = this.b;
-        if (pe9Var.x && pe9Var.y && !pe9Var.w) {
-            int M0 = this.a.M0();
-            int b = pe9Var.f.b() - 1;
-            loadCount = pe9Var.getLoadCount();
-            if (M0 >= b - loadCount) {
-                pe9Var.c();
-            }
+    public final void a(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        ie9 ie9Var = new ie9(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
         }
+        y68 y68Var = (y68) hashMap2.get(obj.getClass());
+        if (y68Var != null) {
+            y68Var.a(obj, ie9Var);
+            return;
+        }
+        throw new sa4("No encoder for " + obj.getClass());
+    }
+
+    @Override // oa4
+    public final /* bridge */ /* synthetic */ oa4 c(Class cls, y68 y68Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 1:
+                hashMap2.put(cls, y68Var);
+                hashMap.remove(cls);
+                break;
+            case 2:
+                hashMap2.put(cls, y68Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, y68Var);
+                hashMap.remove(cls);
+                break;
+        }
+        return this;
+    }
+
+    public je9(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

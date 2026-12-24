@@ -1,20 +1,20 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import java.util.Vector;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fi8 extends View {
-    public int a;
+public final class fi8 {
+    public double a;
+    public Vector b;
+    public int c;
+    public float d;
+    public v31 e;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.a;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    public void setItemSize(int i) {
-        this.a = i;
+    public fi8(wx8[] wx8VarArr) {
+        Vector vector = new Vector();
+        this.b = vector;
+        vector.addAll(Arrays.asList(wx8VarArr));
     }
 }

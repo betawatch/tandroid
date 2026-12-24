@@ -1,23 +1,47 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_initHistoryImport;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dia implements RequestDelegate {
-    public final /* synthetic */ TLMethod_messages_initHistoryImport a;
-    public final /* synthetic */ gia b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dia implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xja b;
+    public final /* synthetic */ boolean c;
 
-    public dia(gia giaVar, TLMethod_messages_initHistoryImport tLMethod_messages_initHistoryImport) {
-        this.b = giaVar;
-        this.a = tLMethod_messages_initHistoryImport;
+    public /* synthetic */ dia(xja xjaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = xjaVar;
+        this.c = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.g3(new zz8((Object) this, tLObject, (Object) this.a, tL_error, (byte) 17));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        boolean z = this.c;
+        xja xjaVar = this.b;
+        switch (b) {
+            case 0:
+                via viaVar = xjaVar.l0;
+                kia kiaVar = xjaVar.m0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue = 1.0f - floatValue;
+                }
+                float f = 1.0f - floatValue;
+                viaVar.setAlpha(f);
+                viaVar.setTranslationY(cn.M(8.0f) * floatValue);
+                kiaVar.setAlpha(floatValue);
+                kiaVar.setTranslationY(cn.M(8.0f) * f);
+                xjaVar.n0.setAlpha(kiaVar.getAlpha() * floatValue);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue2 = 1.0f - floatValue2;
+                }
+                xjaVar.n0.setAlpha(xjaVar.m0.getAlpha() * floatValue2);
+                break;
+        }
     }
 }

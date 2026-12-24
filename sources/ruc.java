@@ -1,37 +1,26 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ruc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ruc extends ColorDrawable {
+    public final int a;
+    public final h8c b;
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                boolean z = view.isShown() && view.getWindowVisibility() == 0;
-                if (booleanValue != z) {
-                    cvc.h(z ? 16 : 32, view);
-                    entry.setValue(Boolean.valueOf(z));
-                }
-            }
+    public ruc(int i, h8c h8cVar) {
+        super(l8c.u0(i, h8cVar));
+        this.a = i;
+        this.b = h8cVar;
+    }
+
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int u0 = l8c.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
         }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
+        super.draw(canvas);
     }
 }

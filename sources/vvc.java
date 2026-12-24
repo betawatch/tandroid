@@ -1,14 +1,15 @@
 // default package
 
-import android.view.ViewGroup;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class vvc extends ViewGroup.LayoutParams {
-    public boolean a;
-    public int b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vvc extends f81 {
+    public SpannableStringBuilder p0;
+
+    public void setLvlRequiredState(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) this.p0).append((CharSequence) xo6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
+        g(spannableStringBuilder, true);
+    }
 }

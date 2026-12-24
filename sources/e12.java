@@ -1,44 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e12 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u22 b;
-    public final /* synthetic */ boolean c;
+import android.view.KeyEvent;
+import android.view.View;
 
-    public /* synthetic */ e12(u22 u22Var, boolean z, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e12 implements View.OnKeyListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z65 b;
+
+    public /* synthetic */ e12(z65 z65Var, byte b) {
         this.a = b;
-        this.b = u22Var;
-        this.c = z;
+        this.b = z65Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        boolean z = this.c;
-        u22 u22Var = this.b;
+        z65 z65Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    u22Var.C0.setVisibility(8);
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !z65Var.d()) {
+                        z65Var.c(null);
+                    }
                     break;
                 }
                 break;
             case 1:
-                if (!z) {
-                    u22Var.E0.setVisibility(8);
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !z65Var.d()) {
+                        z65Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !z65Var.d()) {
+                        z65Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1) {
+                        z65Var.c(null);
+                    }
                     break;
                 }
                 break;
             default:
-                if (!z) {
-                    u22Var.getClass();
-                    break;
-                } else {
-                    u22Var.B2.setVisibility(4);
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1) {
+                        z65Var.c(null);
+                    }
                     break;
                 }
+                break;
         }
+        return true;
     }
 }

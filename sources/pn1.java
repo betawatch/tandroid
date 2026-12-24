@@ -1,42 +1,96 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import java.nio.charset.Charset;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pn1 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum pn1 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(new int[]{0, 2}, new String[0]),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(new int[]{1, 3}, "ISO-8859-1"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF45(4, "ISO-8859-2"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF59(5, "ISO-8859-3"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF73(6, "ISO-8859-4"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF87(7, "ISO-8859-5"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF106(8, "ISO-8859-6"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF125(9, "ISO-8859-7"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF144(10, "ISO-8859-8"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(11, "ISO-8859-9"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF180(12, "ISO-8859-10"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF197(13, "ISO-8859-11"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF218(15, "ISO-8859-13"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF237(16, "ISO-8859-14"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF256(17, "ISO-8859-15"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF277(18, "ISO-8859-16"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF296(20, "Shift_JIS"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF315(21, "windows-1250"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF334(22, "windows-1251"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF353(23, "windows-1252"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF372(24, "windows-1256"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF393(25, "UTF-16BE", "UnicodeBig"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF412(26, "UTF-8"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF437(new int[]{27, j38.z2}, "US-ASCII"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF457(new int[]{28}, new String[0]),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF480(29, "GB2312", "EUC_CN", "GBK"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF499(30, "EUC-KR");
 
-    public /* synthetic */ pn1(zv1 zv1Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = arrayList;
+    public static final HashMap c = new HashMap();
+    public static final HashMap d = new HashMap();
+    public final int[] a;
+    public final String[] b;
+
+    static {
+        for (pn1 pn1Var : values()) {
+            if (Charset.isSupported(pn1Var.name())) {
+                for (int i : pn1Var.a) {
+                    c.put(Integer.valueOf(i), pn1Var);
+                }
+                d.put(pn1Var.name(), pn1Var);
+                for (String str : pn1Var.b) {
+                    d.put(str, pn1Var);
+                }
+            }
+        }
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                zv1 zv1Var = this.b;
-                if (zv1Var.getParentActivity() != null && zv1Var.getParentActivity() != null) {
-                    new l14(zv1Var, zv1Var.getParentActivity(), zv1Var.Ia, this.c).show();
-                    zv1Var.L5(true);
-                    break;
-                }
-                break;
-            default:
-                zv1 zv1Var2 = this.b;
-                yq1 yq1Var = new yq1(zv1Var2, zv1Var2, zv1Var2.getParentActivity(), zv1Var2.Ia, this.c);
-                boolean V7 = zv1Var2.V7();
-                yq1Var.g0 = V7;
-                yq1Var.h = V7;
-                yq1Var.n0 = false;
-                zv1Var2.L5(false);
-                zv1Var2.showDialog(yq1Var);
-                break;
-        }
+    pn1(int i, String... strArr) {
+        this.a = new int[]{i};
+        this.b = strArr;
+    }
+
+    public static pn1 a(Charset charset) {
+        return (pn1) d.get(charset.name());
+    }
+
+    pn1(int[] iArr, String... strArr) {
+        this.a = iArr;
+        this.b = strArr;
     }
 }

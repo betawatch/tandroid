@@ -1,37 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q8a b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class k8a implements r9a {
+    public final l8a a;
+    public final r9a b;
 
-    public /* synthetic */ k8a(q8a q8aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = q8aVar;
-        this.c = encryptedChat;
+    public k8a(l8a l8aVar, r9a r9aVar) {
+        this.a = l8aVar;
+        this.b = r9aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        q8a q8aVar = this.b;
-        switch (b) {
-            case 0:
-                q8aVar.getNotificationCenter().k(38, encryptedChat);
-                q8aVar.w(encryptedChat, null);
-                break;
-            case 1:
-                q8aVar.getNotificationCenter().k(38, encryptedChat);
-                q8aVar.w(encryptedChat, null);
-                break;
-            default:
-                q8aVar.getNotificationCenter().k(38, encryptedChat);
-                break;
+    @Override // r9a
+    public final void a(int i, int i2) {
+        if (this.a.Z != i || this.a.a0 != i2) {
+            this.a.Z = i;
+            this.a.a0 = i2;
+            cn.g3(new hy9(this, (byte) 14));
         }
+        this.b.a(i, i2);
+    }
+
+    @Override // r9a
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override // r9a
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

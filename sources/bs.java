@@ -1,64 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bs implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+public final class bs implements AdapterView.OnItemClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public bs(View view, String str) {
-        this.a = view;
-        this.b = str;
+    public /* synthetic */ bs(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context == null) {
-                    int id = view2.getId();
-                    if (id == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = vu8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ds dsVar = (ds) obj;
+                gs gsVar = dsVar.a0;
+                gsVar.setSelection(i);
+                if (gsVar.getOnItemClickListener() != null) {
+                    gsVar.performItemClick(view, i, dsVar.X.getItemId(i));
                 }
-                try {
-                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                        this.c = method;
-                        this.d = context;
-                        method2 = method;
-                        break;
-                    }
-                } catch (NoSuchMethodException unused) {
-                }
-                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
-            }
-        }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            xu3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            xu3.f("Could not execute method for android:onClick", e2);
+                dsVar.dismiss();
+                break;
+            default:
+                ((SearchView) obj).m(i);
+                break;
         }
     }
 }

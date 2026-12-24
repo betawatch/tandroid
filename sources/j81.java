@@ -1,55 +1,38 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j81 implements zpc {
-    public final /* synthetic */ k81 a;
-    public final /* synthetic */ Pair b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+public final class j81 implements ByteChannel {
+    public ByteBuffer a;
 
-    public /* synthetic */ j81(k81 k81Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = k81Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return true;
     }
 
-    @Override // zpc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        k81 k81Var = this.a;
-        k81Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (k81Var.d == null) {
-                k81Var.d = new HashMap();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            k81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (k81Var instanceof oj7) {
-                k81Var.h(pair.hashCode(), currentTimeMillis);
-            }
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
         }
-        boolean z = true;
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            k81Var.a(pair, obj5);
-            bm.g3(new fh((Object) k81Var, (Object) pair, obj5, z, (byte) 2));
-        } else {
-            if (obj2 != null) {
-                l.getClass();
-                k81Var.g(this.d, this.e, obj2);
-                k81Var.a(pair, obj2);
-            }
-            bm.g3(new fh((Object) k81Var, (Object) pair, obj2, z, (byte) 2));
-        }
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

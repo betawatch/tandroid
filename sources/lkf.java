@@ -1,16 +1,28 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class lkf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, g3e g3eVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(g3eVar, j, obj, obj2)) {
-            if (unsafe.getObject(g3eVar, j) != obj && unsafe.getObject(g3eVar, j) != obj) {
-                return false;
+public final class lkf extends njf {
+    @Override // njf
+    public final void a(bgf bgfVar, bgf bgfVar2, long j) {
+        yhf yhfVar = (yhf) wsf.l(bgfVar, j);
+        yhf yhfVar2 = (yhf) wsf.l(bgfVar2, j);
+        int size = yhfVar.size();
+        int size2 = yhfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!yhfVar.zza()) {
+                yhfVar = yhfVar.zza(size2 + size);
             }
+            yhfVar.addAll(yhfVar2);
         }
-        return true;
+        if (size > 0) {
+            yhfVar2 = yhfVar;
+        }
+        wsf.d(j, bgfVar, yhfVar2);
+    }
+
+    @Override // njf
+    public final void b(long j, Object obj) {
+        ((yhf) wsf.l(obj, j)).zzb();
     }
 }

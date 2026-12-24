@@ -1,76 +1,76 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class o19 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ProfileActivity c;
+public final class o19 extends kp {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ q19 w;
 
-    public /* synthetic */ o19(ProfileActivity profileActivity, boolean z, byte b) {
-        this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ o19(q19 q19Var, Context context, byte b) {
+        super(context, true, true, true);
+        this.s = b;
+        this.w = q19Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        ti5 ti5Var;
-        byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
+    @Override // kp, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        q19 q19Var = this.w;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.g7;
-                profileActivity.t4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    kxa kxaVar = profileActivity.U0;
-                    if (kxaVar.G.getWidth() != 0 && !kxaVar.e.isFocused()) {
-                        kxaVar.e.requestFocus();
-                        bm.I3(kxaVar.e);
+                if (q19Var.U > 0.0f) {
+                    if (q19Var.T == null) {
+                        q19Var.T = new tm2(q19Var.n.getTextColor());
                     }
+                    int M = (int) ((1.0f - q19Var.U) * cn.M(24.0f));
+                    q19Var.T.setBounds(0, M, getWidth(), getHeight() + M);
+                    q19Var.T.setAlpha((int) (q19Var.U * 255.0f));
+                    q19Var.T.draw(canvas);
+                    invalidate();
                 }
-                profileActivity.b3(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.w3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    bm.Z2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    break;
+                float f = q19Var.U;
+                if (f < 1.0f) {
+                    if (f == 0.0f) {
+                        super.onDraw(canvas);
+                        break;
+                    } else {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (q19Var.U * cn.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (q19Var.U * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        break;
+                    }
                 }
                 break;
             default:
-                if (profileActivity.g0 != null && (ti5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        ti5Var.setVisibility(4);
+                if (q19Var.U > 0.0f) {
+                    if (q19Var.T == null) {
+                        q19Var.T = new tm2(q19Var.n.getTextColor());
                     }
-                    profileActivity.g0 = null;
-                    break;
+                    int M2 = (int) ((1.0f - q19Var.U) * cn.M(24.0f));
+                    q19Var.T.setBounds(0, M2, getWidth(), getHeight() + M2);
+                    q19Var.T.setAlpha((int) (q19Var.U * 255.0f));
+                    q19Var.T.draw(canvas);
+                    invalidate();
+                }
+                float f2 = q19Var.U;
+                if (f2 < 1.0f) {
+                    if (f2 == 0.0f) {
+                        super.onDraw(canvas);
+                        break;
+                    } else {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (q19Var.U * cn.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (q19Var.U * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        break;
+                    }
                 }
                 break;
         }

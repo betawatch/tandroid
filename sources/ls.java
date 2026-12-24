@@ -1,17 +1,21 @@
 // default package
 
-import android.util.DisplayMetrics;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ls extends dc6 {
-    @Override // dc6
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return bm.M(16.0f) + (i3 - i);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class ls {
+    public static Drawable[] a(TextView textView) {
+        return textView.getCompoundDrawablesRelative();
     }
 
-    @Override // dc6
-    public final float l(DisplayMetrics displayMetrics) {
-        return super.l(displayMetrics) * 3.0f;
+    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+    }
+
+    public static void c(TextView textView, Locale locale) {
+        textView.setTextLocale(locale);
     }
 }

@@ -1,45 +1,11 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class h74 {
-    public final String a;
-    public final Enum b;
-    public volatile boolean c;
-    public volatile Enum d;
-
-    public h74(String str, Enum r2) {
-        this.a = str;
-        this.b = r2;
-    }
-
-    public final Enum a() {
-        if (!this.c) {
-            synchronized (this) {
-                if (!this.c) {
-                    SharedPreferences sharedPreferences = hna.a;
-                    String str = this.a;
-                    Enum r2 = this.b;
-                    String string = sharedPreferences.getString(str, r2.name());
-                    if (string != null) {
-                        try {
-                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
-                        } catch (IllegalArgumentException unused) {
-                        }
-                    }
-                    this.d = r2;
-                    this.c = true;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final synchronized void b(Enum r3) {
-        this.d = r3;
-        this.c = true;
-        hna.a.edit().putString(this.a, r3.name()).apply();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class h74 implements View.OnClickListener {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
     }
 }

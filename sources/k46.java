@@ -1,24 +1,9 @@
 // default package
 
-import android.os.Bundle;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class k46 extends m71 {
-    public final /* synthetic */ om3 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k46(Bundle bundle, om3 om3Var) {
-        super(bundle);
-        this.f = om3Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
-            return;
-        }
-        this.f.removeSelfFromStack();
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface k46 extends List, RandomAccess {
 }

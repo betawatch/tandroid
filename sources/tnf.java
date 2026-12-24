@@ -1,27 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class tnf implements bnf {
-    public final m96 a;
-    public final kmf b;
-
-    public tnf(Context context, kmf kmfVar) {
-        this.b = kmfVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        gic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new mhf(c, (byte) 4));
-        }
-        this.a = new m96(new mhf(c, (byte) 5));
-    }
-
-    @Override // bnf
-    public final void a(oy oyVar) {
-        this.b.getClass();
-        ((hic) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), fx8.b, null), new xhc((byte) 1));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class tnf {
+    public static FrameLayout a(Activity activity, h8c h8cVar, int i, int i2, String str, String str2) {
+        FrameLayout frameLayout = new FrameLayout(activity);
+        ImageView imageView = new ImageView(activity);
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, mgf.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        textView.setTextColor(l8c.u0(l8c.d5, h8cVar));
+        textView.setTypeface(cn.o());
+        textView.setTextSize(0, cn.M(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, mgf.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextColor(l8c.u0(l8c.t6, h8cVar));
+        textView2.setTextSize(0, cn.M(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, mgf.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, mgf.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
     }
 }

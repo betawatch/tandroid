@@ -1,48 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class hk2 {
-    public final lff a;
+public final class hk2 implements yo5 {
+    public final /* synthetic */ ep5 a;
+    public final /* synthetic */ qk2 b;
 
-    public hk2(lff lffVar) {
-        saf.h(lffVar);
-        this.a = lffVar;
+    public hk2(qk2 qk2Var, ep5 ep5Var) {
+        this.b = qk2Var;
+        this.a = ep5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hk2)) {
-            return false;
-        }
-        try {
-            lff lffVar = this.a;
-            lff lffVar2 = ((hk2) obj).a;
-            r5f r5fVar = (r5f) lffVar;
-            Parcel R = r5fVar.R();
-            xzd.c(R, lffVar2);
-            Parcel Q = r5fVar.Q(R, 17);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return false;
-        }
+    @Override // yo5
+    public final void f(TLRPC.User user) {
+        this.b.F0(user.id, null, null, null, "", true, 0, false);
     }
 
-    public final int hashCode() {
-        try {
-            r5f r5fVar = (r5f) this.a;
-            Parcel Q = r5fVar.Q(r5fVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return 0;
+    @Override // yo5
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
+        qk2 qk2Var = this.b;
+        qk2Var.getMessagesController().l(qk2Var.n, qk2Var, arrayList, i, new gy(this, (byte) 6), new i82((byte) 1), null);
     }
 }

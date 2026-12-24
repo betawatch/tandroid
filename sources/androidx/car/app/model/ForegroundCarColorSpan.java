@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ForegroundCarColorSpan extends CarSpan {
     private final CarColor mCarColor;
@@ -12,12 +12,12 @@ public final class ForegroundCarColorSpan extends CarSpan {
     }
 
     public static ForegroundCarColorSpan create(CarColor carColor) {
-        ce1 ce1Var = ce1.b;
-        ce1Var.getClass();
-        if (ce1Var.a.contains(Integer.valueOf(carColor.getType()))) {
+        wf1 wf1Var = wf1.b;
+        wf1Var.getClass();
+        if (wf1Var.a.contains(Integer.valueOf(carColor.getType()))) {
             return new ForegroundCarColorSpan(carColor);
         }
-        vi6.h(carColor, "Car color type is not allowed: ");
+        wo6.i(carColor, "Car color type is not allowed: ");
         return null;
     }
 

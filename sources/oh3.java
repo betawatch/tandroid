@@ -1,71 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import java.io.IOException;
-import java.io.InputStream;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class oh3 {
-    public final /* synthetic */ byte a;
-    public final String b;
-    public final String c;
+public final class oh3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ vp9 b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewPropertyAnimator d;
+    public final /* synthetic */ th3 e;
 
-    public oh3(a57 a57Var) {
-        this.a = (byte) 0;
-        Context context = (Context) a57Var.b;
-        int e = sp2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
-        if (e != 0) {
-            this.b = "Unity";
-            String string = context.getResources().getString(e);
-            this.c = string;
-            String j = o40.j("Unity Editor version is: ", string);
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", j, null);
-                return;
-            }
-            return;
-        }
-        if (context.getAssets() != null) {
-            try {
-                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
-                if (open != null) {
-                    open.close();
-                }
-                this.b = "Flutter";
-                this.c = null;
-                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
-                    return;
-                }
-                return;
-            } catch (IOException unused) {
-            }
-        }
-        this.b = null;
-        this.c = null;
+    public oh3(th3 th3Var, vp9 vp9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = th3Var;
+        this.b = vp9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    public final String toString() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
-            case 3:
-                return this.b + ", " + this.c;
+            case 1:
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (this.e.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                    break;
+                }
+                break;
             default:
-                return super.toString();
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    public oh3(String str, String str2) {
-        this.a = (byte) 1;
-        saf.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        this.b = str;
-        this.c = (str2 == null || str2.length() <= 0) ? null : str2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vp9 vp9Var = this.b;
+        th3 th3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (th3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                th3Var.Q();
+                th3Var.d(vp9Var);
+                th3Var.A.remove(vp9Var);
+                th3Var.G();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                th3Var.M();
+                th3Var.u(vp9Var);
+                th3Var.y.remove(vp9Var);
+                th3Var.G();
+                break;
+        }
     }
 
-    public /* synthetic */ oh3(String str, String str2, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = str2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    public oh3(th3 th3Var, vp9 vp9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = th3Var;
+        this.b = vp9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

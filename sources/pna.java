@@ -1,33 +1,16 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pna implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dv0 b;
-    public final /* synthetic */ TLRPC.Document c;
+public final class pna {
+    public static final pna d = new pna(new wg1());
+    public final long a;
+    public final String b;
+    public final int c;
 
-    public /* synthetic */ pna(dv0 dv0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = dv0Var;
-        this.c = document;
-    }
-
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        dv0 dv0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                dv0Var.a(str, document);
-                break;
-            default:
-                dv0Var.a(str, document);
-                break;
-        }
+    public pna(wg1 wg1Var) {
+        this.a = wg1Var.b;
+        this.b = (String) wg1Var.c;
+        this.c = wg1Var.a;
     }
 }

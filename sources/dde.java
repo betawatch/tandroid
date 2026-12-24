@@ -1,18 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dde implements m08 {
-    public static final dde a = new dde();
-    public static final pe4 b = new pe4("identifyLanguageConfidenceThreshold", o40.o(m0c.o(nrd.class, new gqd(1))));
-    public static final pe4 c = new pe4("identifyAllLanguagesConfidenceThreshold", o40.o(m0c.o(nrd.class, new gqd(2))));
-    public static final pe4 d = new pe4("confidenceThreshold", o40.o(m0c.o(nrd.class, new gqd(3))));
+import java.util.List;
+import java.util.RandomAccess;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, null);
-        n08Var.a(c, null);
-        n08Var.a(d, ((oze) obj).a);
-    }
+/* loaded from: classes.dex */
+public interface dde extends List, RandomAccess {
+    dde i(int i);
 }

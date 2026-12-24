@@ -1,42 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Build;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y05 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i15 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class y05 implements xx7 {
+    public static final String a;
 
-    public /* synthetic */ y05(i15 i15Var, byte b) {
-        this.a = b;
-        this.b = i15Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        i15 i15Var = this.b;
-        switch (b) {
-            case 0:
-                i15Var.m1 = false;
-                break;
-            default:
-                Object obj = i15.N1;
-                if (!i15Var.I && i15Var.I1 > 0) {
-                    ValueAnimator valueAnimator = i15Var.M1;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    i15Var.M1 = ofFloat;
-                    ofFloat.addUpdateListener(new d64((Object) i15Var, i15Var.I1, (Object) new int[1], (byte) 1));
-                    i15Var.M1.setDuration(250L);
-                    i15Var.M1.setInterpolator(kb.w);
-                    i15Var.M1.start();
-                    break;
-                }
-                break;
+    static {
+        StringBuilder sb = new StringBuilder("android.media:");
+        int i = Build.VERSION.SDK_INT;
+        sb.append(i);
+        a = sb.toString();
+        z06 z06Var = new z06(4);
+        z06Var.f("video/avc", "video/3gpp", "video/mp4v-es");
+        if (i >= 24) {
+            z06Var.c("video/hevc");
         }
+        if (i >= 33) {
+            z06Var.c("video/dolby-vision");
+        }
+        if (i >= 34) {
+            z06Var.c("video/av01");
+        }
+        if (i >= 36) {
+            z06Var.c("video/apv");
+        }
+        z06Var.g();
+        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
+        ljf.a(3, objArr);
+        b16.o(3, objArr);
     }
 }

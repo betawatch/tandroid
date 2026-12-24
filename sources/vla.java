@@ -1,32 +1,30 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vla implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class vla extends uo9 implements aqb {
+    public final /* synthetic */ mma i3;
+    public final /* synthetic */ mma j3;
 
-    public /* synthetic */ vla(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vla(mma mmaVar, Context context, cb3 cb3Var) {
+        super(context, cb3Var);
+        this.j3 = mmaVar;
+        this.i3 = mmaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.q0(z);
-                break;
-            default:
-                sessionsActivity.q0(z);
-                break;
-        }
+    @Override // aqb
+    public final void b(int[] iArr) {
+        iArr[0] = cn.M(this.i3.e);
+        iArr[1] = getMeasuredHeight();
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.j3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

@@ -1,60 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class iza extends dc6 {
-    public final a73 r;
-    public int s;
-    public float t;
+public final class iza extends df4 {
+    public final c6b X;
+    public final /* synthetic */ hza Y;
+    public final /* synthetic */ a2b Z;
 
-    public iza(Context context) {
-        super(context);
-        this.r = a73.f;
-        this.t = 1.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iza(a2b a2bVar, hza hzaVar) {
+        super(100, false);
+        this.Z = a2bVar;
+        this.Y = hzaVar;
+        this.X = new c6b();
     }
 
-    @Override // dc6, yi9
-    public final void g(View view, xi9 xi9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            xi9Var.b(-j, -k, m, this.r);
+    @Override // df4
+    public final c6b B1(int i) {
+        int i2;
+        int i3;
+        zo9 adapter = this.Y.h.getAdapter();
+        a2b a2bVar = this.Z;
+        p1b[] p1bVarArr = a2bVar.i1;
+        TLRPC.Document I0 = (adapter != a2bVar.H || p1bVarArr[5].a.isEmpty()) ? null : ((fi7) p1bVarArr[5].a.get(i)).I0();
+        c6b c6bVar = this.X;
+        c6bVar.b = 100.0f;
+        c6bVar.a = 100.0f;
+        if (I0 != null) {
+            TLRPC.PhotoSize y = ok4.y(I0.thumbs, 90, false, null, false);
+            if (y != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
+                c6bVar.a = i2;
+                c6bVar.b = i3;
+            }
+            ArrayList<TLRPC.DocumentAttribute> arrayList = I0.attributes;
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    c6bVar.a = documentAttribute.w;
+                    c6bVar.b = documentAttribute.h;
+                    break;
+                }
+            }
         }
-        bm.h3(new ft6((Object) this, (byte) 29), Math.max(0, m));
+        return c6bVar;
     }
 
-    @Override // dc6
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // dc6
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // dc6
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), xw7.f2) * this.t);
-    }
-
-    @Override // dc6
-    public final void q(xi9 xi9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            xi9Var.d = this.a;
-            h();
-            return;
+    @Override // ai5, gp9
+    public final void S(em2 em2Var, sp9 sp9Var, View view, v4 v4Var) {
+        super.S(em2Var, sp9Var, view, v4Var);
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+        qb5 qb5Var = collectionItemInfo != null ? new qb5(collectionItemInfo) : null;
+        if (qb5Var != null) {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) qb5Var.a;
+            if (collectionItemInfo2.isHeading()) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+            }
         }
-        yi9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        xi9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+    }
+
+    @Override // di6
+    public final void y0(sp9 sp9Var, int[] iArr) {
+        super.y0(sp9Var, iArr);
+        hza hzaVar = this.Y;
+        int i = hzaVar.y;
+        if (i == 0 || a2b.m0(i)) {
+            iArr[1] = Math.max(iArr[1], e2b.a(1) << 1);
+        } else if (hzaVar.y == 1) {
+            iArr[1] = Math.max(iArr[1], cn.M(56.0f) << 1);
+        }
+    }
+
+    @Override // gp9
+    public final int z() {
+        if (this.Y.h.getAdapter() != this.Z.H) {
+            return 0;
+        }
+        return A();
     }
 }

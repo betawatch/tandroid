@@ -1,33 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ht8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+public final class ht8 extends Fade {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ PhotoViewer d;
 
-    public ht8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
-    }
-
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ht8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                break;
+            default:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                break;
         }
-        return this.e ? 1 : 2;
     }
 
-    public final int b() {
-        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.U1) {
+                    onAppear.addListener(new o58(this, (byte) 18));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new bm6(this, (byte) 16));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.U1) {
+                    onDisappear.addListener(new o58(this, (byte) 19));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new bm6(this, (byte) 17));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+        }
     }
 }

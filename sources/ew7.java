@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ew7 implements hs3, hj2 {
-    public static final ew7 a = new ew7();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ew7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kw7 b;
 
-    @Override // hj2
-    public final boolean a(Throwable th) {
-        return false;
+    public /* synthetic */ ew7(kw7 kw7Var, byte b) {
+        this.a = b;
+        this.b = kw7Var;
     }
 
-    @Override // hj2
-    public final f26 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
-    }
-
-    @Override // hs3
-    public final void dispose() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kw7 kw7Var = this.b;
+        switch (b) {
+            case 0:
+                kw7Var.dismiss();
+                break;
+            case 1:
+                kw7Var.X0(true, false);
+                break;
+            default:
+                kw7Var.X0(true, false);
+                break;
+        }
     }
 }

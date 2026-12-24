@@ -8,7 +8,7 @@ import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes4.dex */
 public final class LocalDate implements Temporal, j$.time.temporal.m, j$.time.chrono.b, Serializable {
     public static final LocalDate d = of(-999999999, 1, 1);
@@ -46,9 +46,9 @@ public final class LocalDate implements Temporal, j$.time.temporal.m, j$.time.ch
             j6 = j3 - ((j5 / 400) + (((j5 / 4) + (365 * j5)) - (j5 / 100)));
         }
         int i = (int) j6;
-        int i2 = ((i * 5) + 2) / xw7.i2;
+        int i2 = ((i * 5) + 2) / j38.i2;
         int i3 = ((i2 + 2) % 12) + 1;
-        int i4 = (i - (((i2 * xw7.c5) + 5) / 10)) + 1;
+        int i4 = (i - (((i2 * j38.c5) + 5) / 10)) + 1;
         long j7 = j5 + j2 + (i2 / 10);
         j$.time.temporal.a aVar = j$.time.temporal.a.YEAR;
         return new LocalDate(aVar.b.a(j7, aVar), i3, i4);

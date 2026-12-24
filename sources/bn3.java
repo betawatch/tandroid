@@ -1,27 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bn3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fn3 b;
+import j$.util.Objects;
 
-    public /* synthetic */ bn3(fn3 fn3Var, byte b) {
-        this.a = b;
-        this.b = fn3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class bn3 extends na {
+    public final long c;
+
+    public bn3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fn3 fn3Var = this.b;
-        switch (b) {
-            case 0:
-                fn3Var.X(false);
-                break;
-            default:
-                fn3Var.O(true);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof bn3) && this.c == ((bn3) obj).c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

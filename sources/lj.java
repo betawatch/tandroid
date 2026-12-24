@@ -1,68 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class lj extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ uz7 c;
+public final class lj extends FrameLayout {
+    public final /* synthetic */ jl2[] a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lj(Context context, uz7 uz7Var, byte b) {
-        super(context);
-        this.a = b;
-        this.c = uz7Var;
-        this.b = false;
+    public lj(Activity activity, jl2[] jl2VarArr) {
+        super(activity);
+        this.a = jl2VarArr;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3;
-        byte b = this.a;
-        uz7 uz7Var = this.c;
-        switch (b) {
-            case 0:
-                kj kjVar = (kj) uz7Var;
-                this.b = true;
-                Point point = bm.q;
-                i3 = point.x > point.y ? 3 : 5;
-                kjVar.setItemCount(i3);
-                kjVar.getLayoutParams().height = bm.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-            default:
-                qj qjVar = (qj) uz7Var;
-                this.b = true;
-                Point point2 = bm.q;
-                i3 = point2.x > point2.y ? 3 : 5;
-                qjVar.setItemCount(i3);
-                qjVar.getLayoutParams().height = bm.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
+        super.onMeasure(i, i2);
+        jl2[] jl2VarArr = this.a;
+        if (jl2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), cn.M(7.0f) + jl2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
         }
     }
 }

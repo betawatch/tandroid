@@ -1,110 +1,49 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class up6 {
-    public final byte a;
-    public final gm3 b;
-    public final mo7 c;
-    public int d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class up6 extends fq6 {
+    public boolean h0;
+    public final /* synthetic */ eq6 i0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public up6(int i) {
-        this.a = i;
-        if (i <= 0) {
-            vi6.i("maxSize <= 0");
-            throw null;
-        }
-        this.b = new gm3((byte) 17);
-        this.c = new mo7((byte) 21);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public up6(eq6 eq6Var, Context context, int i, long j, h8c h8cVar, boolean z, boolean z2) {
+        super(context, i, j, false, h8cVar, false, z, z2);
+        this.i0 = eq6Var;
+        this.h0 = true;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
+    @Override // fq6
+    public final void J() {
+        this.i0.J0(null);
     }
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
-    
-        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i) {
-        while (true) {
-            synchronized (this.c) {
-                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
-                    break;
-                }
-                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
-                    break;
-                }
-                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
-                entrySet.getClass();
-                Object obj = null;
-                if (entrySet instanceof List) {
-                    List list = (List) entrySet;
-                    if (!list.isEmpty()) {
-                        obj = list.get(0);
-                    }
-                } else {
-                    Iterator it = entrySet.iterator();
-                    if (it.hasNext()) {
-                        obj = it.next();
+    @Override // fq6
+    public final void N(ArrayList arrayList) {
+        int i;
+        eq6 eq6Var = this.i0;
+        fi7 fi7Var = eq6Var.M0;
+        if (fi7Var != null && fi7Var.O3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    zp6 zp6Var = (zp6) arrayList.get(i2);
+                    if (zp6Var != null && !uwc.D(zp6Var.c)) {
+                        i++;
                     }
                 }
-                Map.Entry entry = (Map.Entry) obj;
-                if (entry == null) {
-                    return;
-                }
-                Object key = entry.getKey();
-                Object value = entry.getValue();
-                gm3 gm3Var = this.b;
-                key.getClass();
-                ((LinkedHashMap) gm3Var.b).remove(key);
-                int i2 = this.d;
-                value.getClass();
-                this.d = i2 - 1;
+            } else {
+                i = 0;
             }
+            if (this.h0 && i == 1) {
+                eq6Var.t0 = ((zp6) arrayList.get(0)).a;
+            }
+            this.h0 = false;
+            eq6Var.Z.setVisibility(i != 1 ? 8 : 0);
         }
-    }
-
-    public final String toString() {
-        String str;
-        synchronized (this.c) {
-            int i = this.e;
-            int i2 = this.f + i;
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
-        }
-        return str;
+        super.N(arrayList);
     }
 }

@@ -1,45 +1,96 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class s81 extends r81 {
-    public final ArrayList f;
-    public final /* synthetic */ g91 h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class s81 {
+    public static int f;
+    public InputStream a;
+    public int b;
+    public int c;
+    public int d;
+    public cn1 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s81(g91 g91Var, int i) {
-        super(i);
-        this.h = g91Var;
-        this.f = new ArrayList();
-    }
-
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return !(this instanceof b91);
-    }
-
-    @Override // r81
-    public void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        m81 m81Var = this.h.h;
-        if (m81Var != null) {
-            byte b = this.d;
-            ArrayList arrayList3 = b == 1 ? m81Var.d : b == 2 ? m81Var.e : b == 3 ? m81Var.f : b == 5 ? m81Var.g : b == 4 ? m81Var.h : null;
-            if (arrayList3 != null) {
-                for (int i = 0; i < arrayList3.size(); i++) {
-                    l81 l81Var = (l81) arrayList3.get(i);
-                    z81 z81Var = new z81(2, true);
-                    z81Var.d = l81Var;
-                    arrayList2.add(z81Var);
-                }
+    public final int a() {
+        int i = this.d;
+        if (i == 8) {
+            this.b = this.c;
+            this.c = this.a.read();
+            i = 0;
+            this.d = 0;
+            if (this.b == -1) {
+                return -1;
             }
         }
-        E(arrayList, arrayList2);
+        int i2 = (this.b >> (7 - i)) & 1;
+        this.d = i + 1;
+        cn1 cn1Var = this.e;
+        char c = i2 == 0 ? '0' : '1';
+        int i3 = cn1Var.c;
+        char[] cArr = cn1Var.b;
+        if (i3 < cArr.length - 1) {
+            cArr[i3] = c;
+            cn1Var.c = i3 + 1;
+        }
+        f++;
+        return i2;
+    }
+
+    public final boolean b(String str) {
+        boolean z = a() != 0;
+        f(str, z ? "1" : "0");
+        return z;
+    }
+
+    public final long c(int i) {
+        if (i > 64) {
+            wo6.j("Can not readByte more then 64 bit");
+            return 0L;
+        }
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 1) | a();
+        }
+        return j;
+    }
+
+    public final long d(int i, String str) {
+        long c = c(i);
+        f(str, String.valueOf(c));
+        return c;
+    }
+
+    public final int e(String str) {
+        int i = 0;
+        int i2 = 0;
+        while (a() == 0) {
+            i2++;
+        }
+        if (i2 > 0) {
+            i = (int) (((1 << i2) - 1) + c(i2));
+        }
+        f(str, String.valueOf(i));
+        return i;
+    }
+
+    public final void f(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        int i = f;
+        cn1 cn1Var = this.e;
+        String valueOf = String.valueOf(i - cn1Var.c);
+        int length = 8 - valueOf.length();
+        sb.append("@".concat(valueOf));
+        for (int i2 = 0; i2 < length; i2++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        int length2 = (100 - sb.length()) - cn1Var.c;
+        for (int i3 = 0; i3 < length2; i3++) {
+            sb.append(' ');
+        }
+        sb.append(cn1Var);
+        sb.append(" (" + str2 + ")");
+        cn1Var.c = 0;
     }
 }

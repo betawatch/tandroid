@@ -1,63 +1,32 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ck0 implements p08 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kk0 b;
+public final class ck0 extends c4 {
+    public static final Parcelable.Creator<ck0> CREATOR = new vtd((byte) 22);
+    public final boolean a;
 
-    public /* synthetic */ ck0(kk0 kk0Var, byte b) {
-        this.a = b;
-        this.b = kk0Var;
+    public ck0(boolean z) {
+        this.a = z;
     }
 
-    @Override // p08
-    public final void P0(Object obj) {
-        byte b = this.a;
-        String str = null;
-        kk0 kk0Var = this.b;
-        switch (b) {
-            case 0:
-                pk0 pk0Var = (pk0) obj;
-                if (pk0Var != null) {
-                    kk0Var.W(pk0Var);
-                    vk0 vk0Var = kk0Var.m0;
-                    hr7 hr7Var = vk0Var.p;
-                    if (hr7Var == null) {
-                        hr7Var = new hr7();
-                        vk0Var.p = hr7Var;
-                    }
-                    vk0.f(hr7Var, null);
-                    break;
-                }
-                break;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (kk0Var.R()) {
-                        kk0Var.T();
-                    } else {
-                        vk0 vk0Var2 = kk0Var.m0;
-                        String str2 = vk0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            rk0 rk0Var = vk0Var2.d;
-                            if (rk0Var != null && (str = rk0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = kk0Var.q(R.string.default_error_msg);
-                        }
-                        kk0Var.U(13, str);
-                        kk0Var.O(2);
-                    }
-                    kk0Var.m0.e(false);
-                    break;
-                }
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof ck0) && this.a == ((ck0) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        umf.s(parcel, r);
     }
 }

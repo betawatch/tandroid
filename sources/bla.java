@@ -1,24 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bla implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gla b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bla extends oz2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ cla b;
-    public int c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bla(cla claVar, oz2 oz2Var) {
-        super(oz2Var);
-        this.b = claVar;
+    public /* synthetic */ bla(gla glaVar, byte b) {
+        this.a = b;
+        this.b = glaVar;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.a(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gla glaVar = this.b;
+        switch (b) {
+            case 0:
+                glaVar.Z0(true);
+                break;
+            case 1:
+                glaVar.e1(true, false);
+                break;
+            case 2:
+                glaVar.U0();
+                break;
+            case 3:
+                glaVar.e1(true, false);
+                break;
+            case 4:
+                glaVar.e1(true, false);
+                break;
+            case 5:
+                glaVar.e1(true, false);
+                break;
+            case 6:
+                glaVar.Y1.clear();
+                glaVar.Z1.clear();
+                glaVar.dismiss();
+                break;
+            default:
+                glaVar.dismiss();
+                break;
+        }
     }
 }

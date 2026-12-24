@@ -1,58 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class dob implements x21 {
-    public final float[] a = new float[2];
-    public final /* synthetic */ eob b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public dob(eob eobVar) {
-        this.b = eobVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class dob extends mmb {
+    public final /* synthetic */ eob S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dob(eob eobVar, Context context, h8c h8cVar) {
+        super(h8cVar, context, false);
+        this.S = eobVar;
     }
 
-    @Override // x21
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // x21
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // x21
-    public final int e(int i) {
-        qob qobVar = this.b.j0;
-        vg8 x = qobVar.x();
-        if (x == null) {
-            return 0;
-        }
-        cg8 cg8Var = x.D0;
-        eob eobVar = qobVar.s;
-        float[] fArr = this.a;
-        bm.t1(cg8Var, eobVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + cg8Var.getMeasuredHeight()));
-    }
-
-    @Override // x21
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // x21
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // x21
-    public final void b(float f) {
-    }
-
-    @Override // x21
-    public final void c(b41 b41Var) {
-    }
-
-    @Override // x21
-    public final void g(b41 b41Var) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        iob iobVar = this.S.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(iobVar.H1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(iobVar.H1, TLObject.FLAG_30));
     }
 }

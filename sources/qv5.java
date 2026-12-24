@@ -1,42 +1,7 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qv5 extends xmc {
-    public final xmc b;
-    public Object c;
-    public xmc d;
-
-    public qv5(mv5 mv5Var) {
-        super((byte) 0);
-        lk9 lk9Var = mv5Var.e;
-        xv5 xv5Var = lk9Var.a;
-        if (xv5Var == null) {
-            xv5Var = lk9Var.c();
-            lk9Var.a = xv5Var;
-        }
-        this.b = xv5Var.iterator();
-        this.c = null;
-        this.d = p16.e;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((fv5) entry.getValue()).iterator();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new gv5(obj, this.d.next());
-    }
+public final class qv5 {
+    public byte[] a;
 }

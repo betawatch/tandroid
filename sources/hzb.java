@@ -1,58 +1,92 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class hzb extends MetricAffectingSpan {
-    public final int a;
-    public final gzb b;
+public final class hzb extends View {
+    public static final /* synthetic */ int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final io e;
+    public final /* synthetic */ izb f;
 
-    public hzb(gzb gzbVar, int i) {
-        this.b = gzbVar;
-        if (i > 0) {
-            this.a = i;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hzb(izb izbVar, Context context) {
+        super(context);
+        this.f = izbVar;
+        this.d = 0;
+        this.e = new io(350L, this, new OvershootInterpolator(5.0f));
     }
 
-    public final void a(TextPaint textPaint) {
-        gzb gzbVar = this.b;
-        if (q7e.a(gzbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (q7e.a(gzbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (q7e.a(gzbVar.a, TLObject.FLAG_14)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = ((1.0f - this.e.f(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int width = getWidth() / 2;
+            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(f, f, width, paddingTop);
+            Drawable drawable = this.b;
+            if (drawable instanceof rn) {
+                ((rn) drawable).p(System.currentTimeMillis());
             }
+            this.b.draw(canvas);
         }
     }
 
-    public final boolean b() {
-        return (this.b.a & 256) > 0;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof rn) {
+            ((rn) drawable).b(this);
+        }
+        this.c = true;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof rn) {
+            ((rn) drawable).o(this);
         }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+        this.c = false;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(cn.M(3.0f), cn.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), cn.M(3.0f), cn.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), TLObject.FLAG_30));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof rn) {
+            ((rn) drawable2).o(this);
         }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+        this.b = drawable;
+        if ((drawable instanceof rn) && this.c) {
+            ((rn) drawable).b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

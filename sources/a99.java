@@ -1,52 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class a99 extends c4 {
-    public static final Parcelable.Creator<a99> CREATOR = new ynd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class a99 extends View {
+    public final /* synthetic */ int a;
 
-    public a99(String str, String str2, String str3) {
-        saf.h(str);
-        this.a = str;
-        saf.h(str2);
-        this.b = str2;
-        this.c = str3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a99(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a99)) {
-            return false;
-        }
-        a99 a99Var = (a99) obj;
-        return p9f.a(this.a, a99Var.a) && p9f.a(this.b, a99Var.b) && p9f.a(this.c, a99Var.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return o40.l(sb, this.c, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.l(parcel, 4, this.c);
-        vcf.s(parcel, r);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 }

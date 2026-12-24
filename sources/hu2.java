@@ -1,13 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hu2 extends ju2 {
-    public boolean d;
+import java.util.Comparator;
 
-    public final iu2 u(wu2 wu2Var) {
-        iu2 iu2Var = new iu2(this.a, s(), this.d);
-        q(wu2Var, iu2Var);
-        return iu2Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class hu2 extends iu2 {
+    public final int d;
+
+    public hu2(int i) {
+        this.d = i;
+    }
+
+    @Override // iu2
+    public final int f() {
+        return this.d;
+    }
+
+    @Override // iu2
+    public final iu2 a(int i, int i2) {
+        return this;
+    }
+
+    @Override // iu2
+    public final iu2 b(long j, long j2) {
+        return this;
+    }
+
+    @Override // iu2
+    public final iu2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // iu2
+    public final iu2 e(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // iu2
+    public final iu2 c(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

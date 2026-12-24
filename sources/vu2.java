@@ -1,115 +1,69 @@
 // default package
 
-import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class vu2 extends mu2 {
-    public final Set d;
-    public final int e;
-    public volatile Set f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class vu2 extends c4 {
+    public static final Parcelable.Creator<vu2> CREATOR = new z8e(6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public vu2(String str, Set set, int i) {
-        super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
-        this.e = i;
-        this.f = unmodifiableSet;
+    public vu2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
     }
 
-    @Override // mu2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonArray) {
-            TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-            HashSet hashSet = new HashSet();
-            int size = tL_jsonArray.value.size();
-            for (int i = 0; i < size; i++) {
-                TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-                if (jSONValue2 instanceof TLRPC.TL_jsonNumber) {
-                    double d = ((TLRPC.TL_jsonNumber) jSONValue2).value;
-                    if (d == Math.rint(d) && Math.abs(d) < 9.223372036854776E18d) {
-                        hashSet.add(Long.valueOf((long) d));
-                    }
-                } else if (jSONValue2 instanceof TLRPC.TL_jsonString) {
-                    String str = ((TLRPC.TL_jsonString) jSONValue2).value;
-                    Long l = null;
-                    if (str != null) {
-                        try {
-                            l = Long.valueOf(Long.parseLong(str));
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    if (l != null) {
-                        hashSet.add(l);
-                    }
-                }
-            }
-            if (!hashSet.equals(this.f)) {
-                this.f = DesugarCollections.unmodifiableSet(hashSet);
-                HashSet hashSet2 = new HashSet();
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    hashSet2.add(Long.toString(((Long) it.next()).longValue()));
-                }
-                editor.putStringSet(e(), hashSet2);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // mu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || this.f.equals(this.d)) {
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vu2)) {
             return false;
         }
-        this.f = this.d;
-        editor.remove(e());
-        return true;
+        vu2 vu2Var = (vu2) obj;
+        return this.a == vu2Var.a && this.b == vu2Var.b && this.c == vu2Var.c && this.d == vu2Var.d;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0033 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0019 A[SYNTHETIC] */
-    @Override // mu2
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(SharedPreferences sharedPreferences) {
-        Long valueOf;
-        try {
-            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
-            if (stringSet == null) {
-                this.f = this.d;
-                return;
-            }
-            HashSet hashSet = new HashSet();
-            for (String str : stringSet) {
-                if (str != null) {
-                    try {
-                        valueOf = Long.valueOf(Long.parseLong(str));
-                    } catch (NumberFormatException unused) {
-                    }
-                    if (valueOf == null) {
-                        hashSet.add(valueOf);
-                    }
-                }
-                valueOf = null;
-                if (valueOf == null) {
-                }
-            }
-            this.f = DesugarCollections.unmodifiableSet(hashSet);
-        } catch (ClassCastException e) {
-            zf4.g(e, true);
-            this.f = this.d;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
     public final String toString() {
-        return this.a + "=" + this.f;
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        umf.s(parcel, r);
     }
 }

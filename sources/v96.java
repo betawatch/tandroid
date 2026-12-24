@@ -1,97 +1,23 @@
 // default package
 
-import java.io.OutputStream;
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class v96 extends OutputStream {
-    public final /* synthetic */ byte a;
-    public long b;
+public final class v96 implements tyc {
+    public static final SimpleDateFormat a;
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        int i3;
-        int length;
-        int i4;
-        int length2;
-        int i5;
-        int length3;
-        int i6;
-        int length4;
-        int i7;
-        switch (this.a) {
-            case 0:
-                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 1:
-                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 2:
-                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 3:
-                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            default:
-                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-        }
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                this.b += bArr.length;
-                break;
-            case 1:
-                this.b += bArr.length;
-                break;
-            case 2:
-                this.b += bArr.length;
-                break;
-            case 3:
-                this.b += bArr.length;
-                break;
-            default:
-                this.b += bArr.length;
-                break;
-        }
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        switch (this.a) {
-            case 0:
-                this.b++;
-                break;
-            case 1:
-                this.b++;
-                break;
-            case 2:
-                this.b++;
-                break;
-            case 3:
-                this.b++;
-                break;
-            default:
-                this.b++;
-                break;
-        }
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        ((uyc) obj2).b(a.format((Date) obj));
     }
 }

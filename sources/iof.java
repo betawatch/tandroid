@@ -1,121 +1,87 @@
 // default package
 
-import android.content.ComponentName;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Message;
-import android.util.Log;
-import android.util.SparseArray;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class iof implements Handler.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ iof(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final boolean a(Message message) {
-        int i = message.arg1;
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
-            sb.append("Received response to request: ");
-            sb.append(i);
-            Log.d("MessengerIpcClient", sb.toString());
+public abstract class iof {
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long a(String str, long j, long j2, long j3) {
+        String str2;
+        Long l;
+        boolean z;
+        int i = n1c.a;
+        try {
+            str2 = System.getProperty(str);
+        } catch (SecurityException unused) {
+            str2 = null;
         }
-        oqf oqfVar = (oqf) this.b;
-        synchronized (oqfVar) {
-            SparseArray sparseArray = oqfVar.e;
-            guf gufVar = (guf) sparseArray.get(i);
-            if (gufVar == null) {
-                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
-                sb2.append("Received response for unknown request: ");
-                sb2.append(i);
-                Log.w("MessengerIpcClient", sb2.toString());
-                return true;
-            }
-            sparseArray.remove(i);
-            oqfVar.d();
-            Bundle data = message.getData();
-            if (data.getBoolean("unsupported", false)) {
-                gufVar.c(new e50("Not supported by GmsCore", null));
-                return true;
-            }
-            switch (gufVar.e) {
-                case 0:
-                    if (data.getBoolean("ack", false)) {
-                        gufVar.b(null);
-                        return true;
-                    }
-                    gufVar.c(new e50("Invalid response to one way request", null));
-                    return true;
-                default:
-                    Bundle bundle = data.getBundle("data");
-                    if (bundle == null) {
-                        bundle = Bundle.EMPTY;
-                    }
-                    gufVar.b(bundle);
-                    return true;
-            }
+        if (str2 == null) {
+            return j;
         }
-    }
-
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        switch (this.a) {
-            case 0:
-                return a(message);
-            default:
-                int i = message.what;
-                if (i == 0) {
-                    msf msfVar = (msf) this.b;
-                    synchronized (msfVar.a) {
-                        amf amfVar = (amf) message.obj;
-                        kof kofVar = (kof) msfVar.a.get(amfVar);
-                        if (kofVar != null && kofVar.a.isEmpty()) {
-                            if (kofVar.c) {
-                                amf amfVar2 = kofVar.e;
-                                msf msfVar2 = kofVar.h;
-                                msfVar2.c.removeMessages(1, amfVar2);
-                                msfVar2.d.F(msfVar2.b, kofVar);
-                                kofVar.c = false;
-                                kofVar.b = (byte) 2;
-                            }
-                            msfVar.a.remove(amfVar);
-                        }
-                    }
-                } else {
-                    if (i != 1) {
-                        return false;
-                    }
-                    msf msfVar3 = (msf) this.b;
-                    synchronized (msfVar3.a) {
-                        amf amfVar3 = (amf) message.obj;
-                        kof kofVar2 = (kof) msfVar3.a.get(amfVar3);
-                        if (kofVar2 != null && kofVar2.b == 3) {
-                            String valueOf = String.valueOf(amfVar3);
-                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
-                            sb.append("Timeout waiting for ServiceConnection callback ");
-                            sb.append(valueOf);
-                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
-                            ComponentName componentName = kofVar2.f;
-                            if (componentName == null) {
-                                amfVar3.getClass();
-                                componentName = null;
-                            }
-                            if (componentName == null) {
-                                String str = amfVar3.b;
-                                saf.h(str);
-                                componentName = new ComponentName(str, "unknown");
-                            }
-                            kofVar2.onServiceDisconnected(componentName);
-                        }
+        str2.getClass();
+        int length = str2.length();
+        if (length != 0) {
+            int i2 = 0;
+            char charAt = str2.charAt(0);
+            long j4 = -9223372036854775807L;
+            if (q46.b(charAt, 48) < 0) {
+                z = true;
+                if (length != 1) {
+                    if (charAt == '+') {
+                        z = false;
+                        i2 = 1;
+                    } else if (charAt == '-') {
+                        j4 = Long.MIN_VALUE;
+                        i2 = 1;
                     }
                 }
-                return true;
+            } else {
+                z = false;
+            }
+            long j5 = 0;
+            long j6 = -256204778801521550L;
+            while (i2 < length) {
+                int digit = Character.digit((int) str2.charAt(i2), 10);
+                if (digit >= 0) {
+                    if (j5 < j6) {
+                        if (j6 == -256204778801521550L) {
+                            j6 = j4 / 10;
+                            if (j5 < j6) {
+                            }
+                        }
+                    }
+                    long j7 = j5 * 10;
+                    int i3 = length;
+                    int i4 = i2;
+                    long j8 = digit;
+                    if (j7 >= j4 + j8) {
+                        j5 = j7 - j8;
+                        i2 = i4 + 1;
+                        length = i3;
+                    }
+                }
+            }
+            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
+            if (l != null) {
+                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            }
+            long longValue = l.longValue();
+            if (j2 <= longValue && longValue <= j3) {
+                return longValue;
+            }
+            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
         }
+        l = null;
+        if (l != null) {
+        }
+    }
+
+    public static int b(int i, int i2, String str) {
+        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
     }
 }

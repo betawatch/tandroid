@@ -1,12 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.SharedPreferences;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class nnf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
+            }
+            edit.apply();
         }
-        return true;
+    }
+
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

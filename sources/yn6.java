@@ -1,33 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fo6 b;
-    public final /* synthetic */ int c;
+import java.io.IOException;
 
-    public /* synthetic */ yn6(fo6 fo6Var, int i, byte b) {
-        this.a = b;
-        this.b = fo6Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fo6 fo6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new yn6(fo6Var, i, (byte) 1));
-                break;
-            case 1:
-                fo6Var.A(i);
-                break;
-            default:
-                fo6Var.f.f[i].E(1.0f);
-                break;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yn6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public yn6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
+        } else {
+            str = "";
         }
+        sb.append(str);
     }
 }

@@ -1,40 +1,37 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class id2 implements ym {
+public final class id2 extends ClickableSpan {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ id2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // ym
-    public final void invalidate() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                ((yd2) obj).y2();
-                break;
-            case 1:
-                Iterator it = ((yf5) obj).i.iterator();
-                while (it.hasNext()) {
-                    ((View) it.next()).invalidate();
-                }
-                break;
-            default:
-                sba sbaVar = (sba) obj;
-                if (!op5.b && sbaVar.getParent() != null) {
-                    ((View) sbaVar.getParent()).invalidate();
-                    break;
-                }
+                m31.u(view.getContext(), "https://t.me/BotFather");
                 break;
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                break;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

@@ -2,7 +2,7 @@ package androidx.media;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBase implements AudioAttributesImpl {
     public int a = 0;
@@ -70,7 +70,7 @@ public class AudioAttributesImplBase implements AudioAttributesImpl {
             } else if (i == 7) {
                 i3 |= 1;
             }
-            if (i2 == (i3 & xw7.v4) && this.a == audioAttributesImplBase.a && this.d == i4) {
+            if (i2 == (i3 & j38.v4) && this.a == audioAttributesImplBase.a && this.d == i4) {
                 return true;
             }
         }
@@ -140,7 +140,7 @@ public class AudioAttributesImplBase implements AudioAttributesImpl {
                 break;
             case 15:
             default:
-                str = nu9.k(i, "unknown usage ");
+                str = dg9.m(i, "unknown usage ");
                 break;
             case 16:
                 str = "USAGE_ASSISTANT";

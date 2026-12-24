@@ -1,46 +1,13 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zw7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final qk9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zw7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, qk9[] qk9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = kx7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = qk9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
-    }
-
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
-        }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
+public final class zw7 implements vzb, Serializable {
+    @Override // vzb
+    public final Object get() {
+        return new ArrayList(2);
     }
 }

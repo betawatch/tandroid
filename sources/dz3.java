@@ -1,60 +1,100 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class dz3 extends ec6 {
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ Object r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class dz3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dz3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public /* synthetic */ dz3(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    @Override // ec6, yi9
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((fz3) obj).j3 = true;
-                break;
-            case 1:
-                ((n54) obj).g0 = true;
-                break;
-            case 4:
-                ((jca) obj).y1 = true;
-                break;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static dz3 a(String str) {
+        char c;
+        alf.f(str.startsWith("Format:"));
+        String[] split = TextUtils.split(str.substring(7), ",");
+        int i = -1;
+        int i2 = -1;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        for (int i6 = 0; i6 < split.length; i6++) {
+            String c2 = mge.c(split[i6].trim());
+            c2.getClass();
+            switch (c2.hashCode()) {
+                case 100571:
+                    if (c2.equals("end")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3556653:
+                    if (c2.equals("text")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 102749521:
+                    if (c2.equals("layer")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109757538:
+                    if (c2.equals("start")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109780401:
+                    if (c2.equals("style")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    i3 = i6;
+                    break;
+                case 1:
+                    i5 = i6;
+                    break;
+                case 2:
+                    i = i6;
+                    break;
+                case 3:
+                    i2 = i6;
+                    break;
+                case 4:
+                    i4 = i6;
+                    break;
+            }
         }
-    }
-
-    @Override // ec6
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((fz3) obj).j3 = false;
-                break;
-            case 1:
-                ((n54) obj).g0 = false;
-                break;
-            case 2:
-                ((p34) obj).Q.g0 = false;
-                break;
-            case 3:
-                ((xaa) obj).R.y1 = false;
-                break;
-            case 4:
-                ((jca) obj).y1 = false;
-                break;
-            default:
-                ((xaa) obj).R.y1 = false;
-                break;
+        if (i2 == -1 || i3 == -1 || i5 == -1) {
+            return null;
         }
+        return new dz3(i, i2, i3, i4, i5, split.length);
     }
 }

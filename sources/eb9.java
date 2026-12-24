@@ -1,46 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class eb9 {
-    public TLRPC.Document A;
-    public TL_stars.TL_starGiftUnique B;
-    public long C;
-    public Bitmap D;
-    public long E;
-    public fa9 F;
-    public boolean G;
-    public byte a;
-    public Drawable[] b;
-    public qm c;
-    public qm d;
-    public Bitmap e;
-    public Bitmap f;
-    public long g;
-    public boolean h;
-    public int j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public int o;
-    public int p;
-    public int r;
-    public PorterDuffColorFilter u;
-    public long[] w;
-    public boolean[] x;
-    public long[] y;
-    public TLRPC.Document z;
-    public final Paint i = new Paint(2);
-    public int q = -1;
-    public int s = -1;
-    public int t = -1;
-    public final Paint v = new Paint(2);
+public final /* synthetic */ class eb9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ob9 b;
+
+    public /* synthetic */ eb9(ob9 ob9Var, byte b) {
+        this.a = b;
+        this.b = ob9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ob9 ob9Var = this.b;
+        switch (b) {
+            case 0:
+                ob9Var.c();
+                break;
+            case 1:
+                ob9Var.d();
+                break;
+            case 2:
+                ob9Var.g(false);
+                break;
+            default:
+                ob9Var.e();
+                break;
+        }
+    }
 }

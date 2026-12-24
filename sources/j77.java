@@ -1,19 +1,25 @@
 // default package
 
-import java.io.IOException;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface j77 extends zqa {
+    long b(long j);
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface j77 {
-    void O(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, int i2);
+    long d(ne4[] ne4VarArr, boolean[] zArr, cba[] cbaVarArr, boolean[] zArr2, long j);
 
-    void j(int i, f77 f77Var, t07 t07Var);
+    void e();
 
-    void k(int i, f77 f77Var, t07 t07Var);
+    long i(long j, jha jhaVar);
 
-    void s(int i, f77 f77Var, qh6 qh6Var, t07 t07Var);
+    void k();
 
-    void u(int i, f77 f77Var, qh6 qh6Var, t07 t07Var);
+    long m(long j);
 
-    void w(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, IOException iOException, boolean z);
+    void n(long j);
+
+    long p();
+
+    void q(i77 i77Var, long j);
+
+    smc s();
 }

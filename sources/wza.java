@@ -1,241 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wza {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final uza i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-    public wza(int i, int i2, float f, float f2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        this.i = z ? new tza(this) : new vza(this);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wza extends uea {
+    public final /* synthetic */ a2b M;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wza(a2b a2bVar, Context context, e eVar, int i, long j, h8c h8cVar) {
+        super(context, eVar, i, j, h8cVar);
+        this.M = a2bVar;
     }
 
-    public final void a(int i, int i2) {
-        uza uzaVar = this.i;
-        uzaVar.i(i2);
-        Object g = uzaVar.g();
-        int i3 = this.b;
-        System.arraycopy(g, i * i3, uzaVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
+    @Override // uea
+    public final void b(boolean z) {
+        yza yzaVar = this.M.z0;
+        yzaVar.setAlpha(1.0f - this.I);
+        yzaVar.setPivotX(yzaVar.getWidth() / 2.0f);
+        yzaVar.setScaleX(((1.0f - this.I) * 0.2f) + 0.8f);
+        yzaVar.setPivotY(cn.M(48.0f));
+        yzaVar.setScaleY(((1.0f - this.I) * 0.2f) + 0.8f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        float f;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        long j;
-        long j2;
-        int i9;
-        int i10 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i11 = this.a;
-        int i12 = 1;
-        uza uzaVar = this.i;
-        int i13 = this.b;
-        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
-            int i14 = this.j;
-            int i15 = this.h;
-            if (i14 >= i15) {
-                int i16 = 0;
-                while (true) {
-                    int i17 = this.o;
-                    if (i17 > 0) {
-                        int min = Math.min(i15, i17);
-                        a(i16, min);
-                        this.o -= min;
-                        i16 += min;
-                        f = f4;
-                        d = d2;
-                        i4 = i12;
-                        i2 = i15;
-                    } else {
-                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
-                        int i19 = this.g;
-                        int i20 = this.f;
-                        if (i13 == i12 && i18 == i12) {
-                            i = uzaVar.e(i16, i20, i19);
-                            f = f4;
-                        } else {
-                            uzaVar.d(i16, i18);
-                            f = f4;
-                            int q = uzaVar.q(i20 / i18, i19 / i18);
-                            if (i18 != i12) {
-                                int i21 = q * i18;
-                                int i22 = i18 << 2;
-                                int i23 = i21 - i22;
-                                int i24 = i21 + i22;
-                                if (i23 >= i20) {
-                                    i20 = i23;
-                                }
-                                if (i24 <= i19) {
-                                    i19 = i24;
-                                }
-                                if (i13 == i12) {
-                                    i = uzaVar.e(i16, i20, i19);
-                                } else {
-                                    uzaVar.d(i16, i12);
-                                    i = uzaVar.q(i20, i19);
-                                }
-                            } else {
-                                i = q;
-                            }
-                        }
-                        int i25 = uzaVar.j() ? this.p : i;
-                        uzaVar.f();
-                        this.p = i;
-                        double d3 = this.q;
-                        if (d2 > 1.0d) {
-                            if (d2 >= 2.0d) {
-                                i5 = i12;
-                                double d4 = (i25 / (d2 - 1.0d)) + d3;
-                                i6 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i6;
-                                uzaVar = uzaVar;
-                            } else {
-                                d = d2;
-                                i5 = i12;
-                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i6 = i25;
-                            }
-                            uzaVar.i(i6);
-                            int i26 = i15;
-                            int i27 = i6;
-                            uzaVar.m(i27, this.b, this.k, i16, i16 + i25);
-                            this.k += i27;
-                            i16 = i25 + i27 + i16;
-                            i2 = i26;
-                            i4 = i5;
-                        } else {
-                            d = d2;
-                            int i28 = i12;
-                            i2 = i15;
-                            if (d < 0.5d) {
-                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
-                                i3 = (int) Math.round(d6);
-                                this.q = d6 - i3;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i3 = i25;
-                            }
-                            int i29 = i25 + i3;
-                            uzaVar.i(i29);
-                            i4 = i28;
-                            System.arraycopy(uzaVar.g(), i16 * i13, uzaVar.h(), this.k * i13, i25 * i13);
-                            int i30 = i16;
-                            uzaVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
-                            this.k += i29;
-                            i16 = i30 + i3;
-                        }
-                    }
-                    if (i16 + i2 > i14) {
-                        break;
-                    }
-                    i15 = i2;
-                    f4 = f;
-                    i12 = i4;
-                    d2 = d;
-                }
-                int i31 = this.j - i16;
-                System.arraycopy(uzaVar.g(), i16 * i13, uzaVar.g(), 0, i31 * i13);
-                this.j = i31;
-                if (f != 1.0f || this.k == i10) {
-                }
-                long j3 = (long) (i11 / f);
-                long j4 = i11;
-                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                    j3 /= 2;
-                    j4 /= 2;
-                }
-                int i32 = this.k - i10;
-                uzaVar.n(i32);
-                System.arraycopy(uzaVar.h(), i10 * i13, uzaVar.l(), this.l * i13, i32 * i13);
-                this.k = i10;
-                this.l += i32;
-                int i33 = 0;
-                while (true) {
-                    i7 = this.l - 1;
-                    if (i33 >= i7) {
-                        break;
-                    }
-                    while (true) {
-                        i8 = this.m + 1;
-                        j = i8;
-                        long j5 = j * j3;
-                        j2 = this.n;
-                        i9 = i4;
-                        if (j5 <= j2 * j4) {
-                            break;
-                        }
-                        uzaVar.i(i9);
-                        uzaVar.k(j4, i33, j3);
-                        this.n += i9;
-                        this.k += i9;
-                    }
-                    this.m = i8;
-                    if (j == j4) {
-                        this.m = 0;
-                        vaf.p(j2 == j3 ? i9 : 0);
-                        this.n = 0;
-                    }
-                    i33++;
-                    i4 = i9;
-                }
-                if (i7 != 0) {
-                    System.arraycopy(uzaVar.l(), i7 * i13, uzaVar.l(), 0, (this.l - i7) * i13);
-                    this.l -= i7;
-                    return;
-                }
-                return;
-            }
-        } else {
-            a(0, this.j);
-            this.j = 0;
+    @Override // uea
+    public final boolean f(pm9 pm9Var) {
+        i0b i0bVar;
+        a2b a2bVar = this.M;
+        t7 t7Var = a2bVar.e0;
+        if (t7Var == null) {
+            return false;
         }
-        f = f4;
-        i4 = 1;
-        if (f != 1.0f) {
+        a2bVar.N0 = pm9Var;
+        String obj = t7Var.getSearchField().getText().toString();
+        a2bVar.L0 = (obj.length() == 0 && a2bVar.N0 == null) ? false : true;
+        a2bVar.D1(false);
+        int i = a2bVar.b0[0].y;
+        if (i == 11) {
+            m1b m1bVar = a2bVar.L;
+            if (m1bVar != null) {
+                m1bVar.E(a2bVar.N0, obj);
+            }
+            cn.x1(t7Var.getSearchField());
+            return true;
+        }
+        if (i == 12 && (i0bVar = a2bVar.M) != null) {
+            gy1 gy1Var = i0bVar.a;
+            wu1 wu1Var = gy1Var.H1;
+            if (wu1Var != null) {
+                wu1Var.e(pm9Var, true);
+            }
+            boolean z = (TextUtils.isEmpty(gy1Var.M3) && gy1Var.J3 == null) ? false : true;
+            gy1Var.L3 = z;
+            gy1Var.v0 = z;
+            gy1Var.bd(false);
+            gy1Var.Ed();
+        }
+        return true;
+    }
+
+    @Override // uea
+    public final void h(boolean z) {
+        super.h(z);
+        a2b a2bVar = this.M;
+        wza wzaVar = a2bVar.A0;
+        g(a2bVar.M0 && (a2bVar.getSelectedTab() == 11 || a2bVar.getSelectedTab() == 12) && wzaVar.a());
+        t7 t7Var = a2bVar.d0;
+        if (t7Var != null) {
+            int i = (a() && a2bVar.k1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
+            yj9 yj9Var = t7Var.y;
+            if (yj9Var != null && t7Var.H != i) {
+                if (z) {
+                    t7Var.H = i;
+                    cn.P3(yj9Var, i);
+                } else {
+                    t7Var.H = i;
+                    yj9Var.setImageResource(i);
+                }
+            }
+        }
+        t7 t7Var2 = a2bVar.e0;
+        if (t7Var2 != null) {
+            t7Var2.setSearchFieldHint(xo6.M0((wzaVar != null && wzaVar.a() && a2bVar.getSelectedTab() == 11) ? 2131745427 : 2131745395, null));
         }
     }
 }

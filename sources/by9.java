@@ -1,44 +1,87 @@
 // default package
 
-import android.os.Handler;
-import j$.util.Objects;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class by9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky9 b;
-    public final /* synthetic */ vz9 c;
-    public final /* synthetic */ long d;
+public final class by9 implements u42 {
+    public final /* synthetic */ a52 a;
+    public final /* synthetic */ ly9 b;
 
-    public /* synthetic */ by9(ky9 ky9Var, vz9 vz9Var, long j, byte b) {
-        this.a = b;
-        this.b = ky9Var;
-        this.c = vz9Var;
-        this.d = j;
+    public by9(ly9 ly9Var, a52 a52Var) {
+        this.b = ly9Var;
+        this.a = a52Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ky9 ky9Var = this.b;
-                ky9Var.c.post(new by9(ky9Var, this.c, this.d, (byte) 1));
-                break;
-            default:
-                ky9 ky9Var2 = this.b;
-                vz9 vz9Var = this.c;
-                long j = this.d;
-                if (ky9Var2.U && ky9Var2.F == vz9Var) {
-                    ky9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + ky9.y(j));
-                    c0a c0aVar = (c0a) ky9Var2.k.b;
-                    Handler handler = c0aVar.i;
-                    pr4 pr4Var = c0aVar.d;
-                    Objects.requireNonNull(pr4Var);
-                    handler.post(new gx9(pr4Var, (byte) 3));
+    @Override // u42
+    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        a52 a52Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = a52Var.s1;
+        ly9 ly9Var = this.b;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            b0a b0aVar = ly9Var.T;
+            nn0 nn0Var = b0aVar.m4;
+            b0aVar.m4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
                     break;
                 }
-                break;
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof a27) {
+                    b0a b0aVar2 = ly9Var.T;
+                    if (nn0Var != null) {
+                        b0aVar2.X1(nn0Var, (a27) obj);
+                    } else {
+                        b0aVar2.i2((a27) obj);
+                    }
+                } else {
+                    i4++;
+                }
+            }
         }
+        ly9Var.T.m4 = null;
+        a52Var.V(true);
+    }
+
+    @Override // u42
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // u42
+    public final boolean N0() {
+        return false;
+    }
+
+    @Override // u42
+    public final void u(o1 o1Var) {
+        j38.f(this.b.getCurrentAccount()).d(o1Var);
+    }
+
+    @Override // u42
+    public final void h0() {
+    }
+
+    @Override // u42
+    public final void k0() {
+    }
+
+    @Override // u42
+    public final void B0(TLRPC.User user) {
+    }
+
+    @Override // u42
+    public final void y0(Object obj) {
+    }
+
+    @Override // u42
+    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

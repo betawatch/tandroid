@@ -1,54 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ProfileActivity;
+import android.telephony.SubscriptionManager;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o6b b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class j4b extends SubscriptionManager.OnSubscriptionsChangedListener {
+    public boolean a;
 
-    public /* synthetic */ j4b(o6b o6bVar, byte b) {
-        this.a = b;
-        this.b = o6bVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        o6b o6bVar = this.b;
-        switch (b) {
-            case 0:
-                o6bVar.a2();
-                break;
-            case 1:
-                o6bVar.onBackPressed();
-                break;
-            case 2:
-                b41 Q = o6bVar.U0().Q(R.raw.timer_toast, 24, wi6.M0(2131749671, null));
-                n5b.a(Q);
-                Q.j();
-                break;
-            case 3:
-                Bundle bundle = new Bundle();
-                long j = o6bVar.O1;
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                if (j == znc.h(o6bVar.a).e()) {
-                    bundle.putBoolean("my_profile", true);
-                }
-                bundle.putBoolean("open_gifts", true);
-                bundle.putBoolean("open_gifts_upgradable", true);
-                o6b.h2(new ProfileActivity(bundle, null));
-                break;
-            default:
-                new uk5(o6bVar.getContext()).show();
-                break;
+    @Override // android.telephony.SubscriptionManager.OnSubscriptionsChangedListener
+    public final void onSubscriptionsChanged() {
+        if (this.a) {
+            this.a = false;
+        } else {
+            Utilities.d.b(new hz6((byte) 27));
         }
     }
 }

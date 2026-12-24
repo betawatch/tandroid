@@ -1,52 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class r4d extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class r4d {
+    public final s4d a = new s4d();
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    public final void a() {
+        s4d s4dVar = this.a;
+        if (!s4dVar.d) {
+            s4dVar.d = true;
+            synchronized (s4dVar.a) {
+                Iterator it = s4dVar.b.values().iterator();
+                while (it.hasNext()) {
+                    s4d.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = s4dVar.c.iterator();
+                while (it2.hasNext()) {
+                    s4d.a((AutoCloseable) it2.next());
+                }
+                s4dVar.c.clear();
+            }
+        }
+        b();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public void b() {
     }
 }

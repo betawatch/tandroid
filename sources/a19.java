@@ -1,24 +1,27 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class a19 {
+    public final String a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class a19 extends y39 {
-    public final /* synthetic */ ProfileActivity t1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a19(ProfileActivity profileActivity, Context context, long j, a aVar, q09 q09Var, z09 z09Var, u39 u39Var, p39 p39Var) {
-        super(context, j, aVar, q09Var, z09Var, u39Var, p39Var);
-        this.t1 = profileActivity;
+    public a19(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // y39
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.u5 = f;
-        profileActivity.N1();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof a19)) {
+            return false;
+        }
+        return q46.a(this.a, ((a19) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

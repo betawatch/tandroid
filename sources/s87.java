@@ -1,30 +1,20 @@
 // default package
 
-import android.location.Location;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class s87 {
+    public final Object a;
+    public final byte b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class s87 implements lia {
-    public final /* synthetic */ b97 a;
-
-    public s87(b97 b97Var) {
-        this.a = b97Var;
-    }
-
-    @Override // lia
-    public final void R1(Location location) {
-        b97 b97Var = this.a;
-        TLRPC.User user = b97Var.x0;
-        if (user == null || !user.bot_inline_geo) {
-            return;
+    public s87(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof t97) {
+            this.b = (byte) 2;
+        } else {
+            qf8.d();
+            throw null;
         }
-        b97Var.A0 = location;
-        b97Var.T(true, user, b97Var.s0, "");
-    }
-
-    @Override // lia
-    public final void z1() {
-        this.a.Q();
     }
 }

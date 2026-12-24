@@ -2,99 +2,140 @@
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
 import android.util.AttributeSet;
-import android.widget.RadioButton;
+import android.view.ActionMode;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.CheckedTextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class oq extends RadioButton implements b6c {
-    public final op a;
-    public final xy4 b;
-    public final pr c;
-    public iq d;
+public final class oq extends CheckedTextView implements zdc {
+    public final pq a;
+    public final y35 b;
+    public final qs c;
+    public jr d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0083 A[Catch: all -> 0x00a9, TryCatch #1 {all -> 0x00a9, blocks: (B:3:0x004c, B:5:0x0053, B:8:0x0059, B:9:0x007c, B:11:0x0083, B:12:0x008a, B:14:0x0091, B:21:0x0065, B:23:0x006b, B:25:0x0071), top: B:2:0x004c }] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0091 A[Catch: all -> 0x00a9, TRY_LEAVE, TryCatch #1 {all -> 0x00a9, blocks: (B:3:0x004c, B:5:0x0053, B:8:0x0059, B:9:0x007c, B:11:0x0083, B:12:0x008a, B:14:0x0091, B:21:0x0065, B:23:0x006b, B:25:0x0071), top: B:2:0x004c }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public oq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.radioButtonStyle);
-        z5c.a(context);
-        x3c.a(getContext(), this);
-        op opVar = new op(this);
-        this.a = opVar;
-        opVar.e(attributeSet, R.attr.radioButtonStyle);
-        xy4 xy4Var = new xy4(this);
-        this.b = xy4Var;
-        xy4Var.h(attributeSet, R.attr.radioButtonStyle);
-        pr prVar = new pr(this);
-        this.c = prVar;
-        prVar.f(attributeSet, R.attr.radioButtonStyle);
-        getEmojiTextViewHelper().a(attributeSet, R.attr.radioButtonStyle);
-    }
-
-    private iq getEmojiTextViewHelper() {
-        iq iqVar = this.d;
-        if (iqVar != null) {
-            return iqVar;
+        super(context, attributeSet, R.attr.checkedTextViewStyle);
+        int resourceId;
+        int resourceId2;
+        xdc.a(context);
+        ubc.a(getContext(), this);
+        qs qsVar = new qs(this);
+        this.c = qsVar;
+        qsVar.f(attributeSet, R.attr.checkedTextViewStyle);
+        qsVar.b();
+        y35 y35Var = new y35(this);
+        this.b = y35Var;
+        y35Var.h(attributeSet, R.attr.checkedTextViewStyle);
+        this.a = new pq(this);
+        Context context2 = getContext();
+        int[] iArr = qj9.l;
+        xh8 R = xh8.R(context2, attributeSet, iArr, R.attr.checkedTextViewStyle);
+        TypedArray typedArray = (TypedArray) R.c;
+        m4d.k(this, getContext(), iArr, attributeSet, (TypedArray) R.c, R.attr.checkedTextViewStyle);
+        try {
+            if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
+                try {
+                    setCheckMarkDrawable(kfe.a(getContext(), resourceId2));
+                } catch (Resources.NotFoundException unused) {
+                }
+                if (typedArray.hasValue(2)) {
+                    setCheckMarkTintList(R.D(2));
+                }
+                if (typedArray.hasValue(3)) {
+                    setCheckMarkTintMode(zx3.b(typedArray.getInt(3, -1), null));
+                }
+                R.X();
+                getEmojiTextViewHelper().a(attributeSet, R.attr.checkedTextViewStyle);
+            }
+            if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
+                setCheckMarkDrawable(kfe.a(getContext(), resourceId));
+            }
+            if (typedArray.hasValue(2)) {
+            }
+            if (typedArray.hasValue(3)) {
+            }
+            R.X();
+            getEmojiTextViewHelper().a(attributeSet, R.attr.checkedTextViewStyle);
+        } catch (Throwable th) {
+            R.X();
+            throw th;
         }
-        iq iqVar2 = new iq(this);
-        this.d = iqVar2;
-        return iqVar2;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    private jr getEmojiTextViewHelper() {
+        jr jrVar = this.d;
+        if (jrVar != null) {
+            return jrVar;
+        }
+        jr jrVar2 = new jr(this);
+        this.d = jrVar2;
+        return jrVar2;
+    }
+
+    @Override // android.widget.CheckedTextView, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            xy4Var.b();
+        qs qsVar = this.c;
+        if (qsVar != null) {
+            qsVar.b();
         }
-        pr prVar = this.c;
-        if (prVar != null) {
-            prVar.b();
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            y35Var.b();
+        }
+        pq pqVar = this.a;
+        if (pqVar != null) {
+            pqVar.b();
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView
-    public int getCompoundPaddingLeft() {
-        int compoundPaddingLeft = super.getCompoundPaddingLeft();
-        op opVar = this.a;
-        if (opVar != null) {
-            opVar.getClass();
-        }
-        return compoundPaddingLeft;
+    @Override // android.widget.TextView
+    public ActionMode.Callback getCustomSelectionActionModeCallback() {
+        return qpf.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            return xy4Var.f();
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            return y35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            return xy4Var.g();
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            return y35Var.g();
         }
         return null;
     }
 
-    public ColorStateList getSupportButtonTintList() {
-        op opVar = this.a;
-        if (opVar != null) {
-            return (ColorStateList) opVar.a;
+    public ColorStateList getSupportCheckMarkTintList() {
+        pq pqVar = this.a;
+        if (pqVar != null) {
+            return (ColorStateList) pqVar.a;
         }
         return null;
     }
 
-    public PorterDuff.Mode getSupportButtonTintMode() {
-        op opVar = this.a;
-        if (opVar != null) {
-            return (PorterDuff.Mode) opVar.b;
+    public PorterDuff.Mode getSupportCheckMarkTintMode() {
+        pq pqVar = this.a;
+        if (pqVar != null) {
+            return (PorterDuff.Mode) pqVar.b;
         }
         return null;
     }
@@ -107,6 +148,13 @@ public final class oq extends RadioButton implements b6c {
         return this.c.e();
     }
 
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        jfe.a(editorInfo, onCreateInputConnection, this);
+        return onCreateInputConnection;
+    }
+
     @Override // android.widget.TextView
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
@@ -116,31 +164,31 @@ public final class oq extends RadioButton implements b6c {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            xy4Var.i();
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            y35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            xy4Var.j(i);
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            y35Var.j(i);
         }
     }
 
-    @Override // android.widget.CompoundButton
-    public void setButtonDrawable(Drawable drawable) {
-        super.setButtonDrawable(drawable);
-        op opVar = this.a;
-        if (opVar != null) {
-            if (opVar.e) {
-                opVar.e = false;
+    @Override // android.widget.CheckedTextView
+    public void setCheckMarkDrawable(Drawable drawable) {
+        super.setCheckMarkDrawable(drawable);
+        pq pqVar = this.a;
+        if (pqVar != null) {
+            if (pqVar.e) {
+                pqVar.e = false;
             } else {
-                opVar.e = true;
-                opVar.a();
+                pqVar.e = true;
+                pqVar.b();
             }
         }
     }
@@ -148,78 +196,87 @@ public final class oq extends RadioButton implements b6c {
     @Override // android.widget.TextView
     public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        pr prVar = this.c;
-        if (prVar != null) {
-            prVar.b();
+        qs qsVar = this.c;
+        if (qsVar != null) {
+            qsVar.b();
         }
     }
 
     @Override // android.widget.TextView
     public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        pr prVar = this.c;
-        if (prVar != null) {
-            prVar.b();
+        qs qsVar = this.c;
+        if (qsVar != null) {
+            qsVar.b();
         }
+    }
+
+    @Override // android.widget.TextView
+    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
+        super.setCustomSelectionActionModeCallback(qpf.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().c(z);
     }
 
-    @Override // android.widget.TextView
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((qye) getEmojiTextViewHelper().b.b).a(inputFilterArr));
-    }
-
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            xy4Var.p(colorStateList);
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            y35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        xy4 xy4Var = this.b;
-        if (xy4Var != null) {
-            xy4Var.q(mode);
+        y35 y35Var = this.b;
+        if (y35Var != null) {
+            y35Var.q(mode);
         }
     }
 
-    public void setSupportButtonTintList(ColorStateList colorStateList) {
-        op opVar = this.a;
-        if (opVar != null) {
-            opVar.a = colorStateList;
-            opVar.c = true;
-            opVar.a();
+    public void setSupportCheckMarkTintList(ColorStateList colorStateList) {
+        pq pqVar = this.a;
+        if (pqVar != null) {
+            pqVar.a = colorStateList;
+            pqVar.c = true;
+            pqVar.b();
         }
     }
 
-    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
-        op opVar = this.a;
-        if (opVar != null) {
-            opVar.b = mode;
-            opVar.d = true;
-            opVar.a();
+    public void setSupportCheckMarkTintMode(PorterDuff.Mode mode) {
+        pq pqVar = this.a;
+        if (pqVar != null) {
+            pqVar.b = mode;
+            pqVar.d = true;
+            pqVar.b();
         }
     }
 
-    @Override // b6c
+    @Override // zdc
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        pr prVar = this.c;
-        prVar.l(colorStateList);
-        prVar.b();
+        qs qsVar = this.c;
+        qsVar.l(colorStateList);
+        qsVar.b();
     }
 
-    @Override // b6c
+    @Override // zdc
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        pr prVar = this.c;
-        prVar.m(mode);
-        prVar.b();
+        qs qsVar = this.c;
+        qsVar.m(mode);
+        qsVar.b();
     }
 
-    @Override // android.widget.CompoundButton
-    public void setButtonDrawable(int i) {
-        setButtonDrawable(q5e.a(getContext(), i));
+    @Override // android.widget.TextView
+    public final void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        qs qsVar = this.c;
+        if (qsVar != null) {
+            qsVar.g(context, i);
+        }
+    }
+
+    @Override // android.widget.CheckedTextView
+    public void setCheckMarkDrawable(int i) {
+        setCheckMarkDrawable(kfe.a(getContext(), i));
     }
 }

@@ -1,41 +1,57 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y02 implements ValueAnimator.AnimatorUpdateListener {
+public final class y02 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u22 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ y02(u22 u22Var, byte b) {
+    public /* synthetic */ y02(Object obj, byte b) {
         this.a = b;
-        this.b = u22Var;
+        this.b = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        u22 u22Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                u22Var.M1.invalidate();
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.K1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.R2 == null) {
+                        chatActivityEnterView.K1();
+                    }
+                }
                 break;
             case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                u22Var.G();
-                u22Var.b.invalidate();
+                if (i == 6) {
+                    ((kg3) obj).run();
+                    break;
+                }
                 break;
             case 2:
-                u22Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u22Var.F(u22Var.o3.a);
-                break;
-            case 3:
-                u22Var.w1();
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
                 break;
             default:
-                u22Var.w1();
+                ((SearchView) obj).p();
                 break;
         }
+        return true;
     }
 }

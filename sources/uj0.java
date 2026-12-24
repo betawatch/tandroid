@@ -1,32 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class uj0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-    public uj0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class uj0 implements o03, Iterator, Closeable {
+    public static final tj0 c = new tj0("eof ");
+    public n11 a;
+    public ArrayList b;
+
+    static {
+        rr6.a(uj0.class);
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
+    public final void a(n11 n11Var) {
+        if (n11Var != null) {
+            this.b = new ArrayList(this.b);
+            n11Var.setParent(this);
+            this.b.add(n11Var);
         }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return spc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    }
+
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((n11) this.b.get(i)).getSize();
+        }
+        return j;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw null;
+    }
+
+    public final void d(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((n11) obj).getBox(writableByteChannel);
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        n11 n11Var = this.a;
+        tj0 tj0Var = c;
+        if (n11Var == tj0Var) {
+            return false;
+        }
+        if (n11Var != null) {
+            return true;
+        }
+        try {
+            if (n11Var == null || n11Var == tj0Var) {
+                this.a = tj0Var;
+                throw new NoSuchElementException();
+            }
+            this.a = n11Var;
+            return true;
+        } catch (NoSuchElementException unused) {
+            this.a = tj0Var;
+            return false;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        n11 n11Var = this.a;
+        tj0 tj0Var = c;
+        if (n11Var != null && n11Var != tj0Var) {
+            this.a = null;
+            return n11Var;
+        }
+        this.a = tj0Var;
+        ff5.o();
+        return null;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((n11) this.b.get(i)).toString());
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

@@ -1,118 +1,86 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class di0 extends ht4 {
-    public int P = -1;
+public abstract class di0 extends ViewGroup {
+    public boolean a;
+    public bi0 b;
+    public int c;
+    public o1 d;
 
-    public final boolean w(int i, String[] strArr, int[] iArr) {
-        if (iArr == null) {
-            iArr = new int[0];
+    public di0(Context context) {
+        super(context);
+        this.a = false;
+        this.b = null;
+        this.c = 0;
+        this.d = null;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setHapticFeedbackEnabled(true);
+    }
+
+    public static float m(Drawable drawable, float f, float f2, float f3) {
+        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
+        return intrinsicWidth;
+    }
+
+    public static void o(int i, int i2, Drawable drawable) {
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    public static void p(Drawable drawable, float f, float f2) {
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    public int getBoundsLeft() {
+        return 0;
+    }
+
+    public int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    public final void k() {
+        this.a = false;
+        bi0 bi0Var = this.b;
+        if (bi0Var != null) {
+            removeCallbacks(bi0Var);
         }
-        if (strArr == null) {
-            strArr = new String[0];
+        o1 o1Var = this.d;
+        if (o1Var != null) {
+            removeCallbacks(o1Var);
         }
-        boolean z = iArr.length > 0 && iArr[0] == 0;
-        if (i == 104) {
-            if (!z) {
-                y(R.raw.permission_request_camera, wi6.M0(2131742758, null));
-                return true;
-            }
-            jg5 jg5Var = jg5.o5;
-            if (jg5Var != null) {
-                jg5Var.n1.callOnClick();
-                return true;
-            }
-        } else {
-            if (i == 4 || i == 151) {
-                if (z) {
-                    fu5.z().e(null);
-                    return true;
-                }
-                y(R.raw.permission_request_folder, i == 151 ? wi6.M0(2131746894, null) : wi6.M0(2131746892, null));
-                return true;
-            }
-            if (i == 5) {
-                if (z) {
-                    yx2.r(this.P).l();
-                    return true;
-                }
-                y(R.raw.permission_request_contacts, wi6.M0(2131746899, null));
-                return false;
-            }
-            if (i == 3 || i == 150) {
-                int min = Math.min(strArr.length, iArr.length);
-                boolean z2 = true;
-                boolean z3 = true;
-                for (int i2 = 0; i2 < min; i2++) {
-                    if ("android.permission.RECORD_AUDIO".equals(strArr[i2])) {
-                        z2 = iArr[i2] == 0;
-                    } else if ("android.permission.CAMERA".equals(strArr[i2])) {
-                        z3 = iArr[i2] == 0;
-                    }
-                }
-                if (i == 150 && (!z2 || !z3)) {
-                    y(R.raw.permission_request_camera, wi6.M0(2131746902, null));
-                    return true;
-                }
-                if (!z2) {
-                    y(R.raw.permission_request_microphone, wi6.M0(2131746904, null));
-                    return true;
-                }
-                if (!z3) {
-                    y(R.raw.permission_request_camera, wi6.M0(2131746901, null));
-                    return true;
-                }
-                if (hqa.t0) {
-                    CameraController.getInstance().initCamera(null);
-                }
-                return false;
-            }
-            if (i != 18 && i != 19 && i != 20 && i != 22) {
-                int i3 = xw7.E4;
-                int i4 = xw7.D4;
-                if (i == 2) {
-                    xw7 e = xw7.e();
-                    if (z) {
-                        i3 = i4;
-                    }
-                    e.k(i3, new Object[0]);
-                    return true;
-                }
-                if (i == 211) {
-                    xw7 e2 = xw7.e();
-                    if (z) {
-                        i3 = i4;
-                    }
-                    e2.k(i3, 1);
-                    return true;
-                }
-            } else if (!z) {
-                y(R.raw.permission_request_camera, wi6.M0(2131746901, null));
-            }
-        }
+    }
+
+    public boolean l() {
         return true;
     }
 
-    public final de x(int i, String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-        int i2 = p0c.F5;
-        alertDialog$Builder.l(i, 72, p0c.v0(null, i2, false), null);
-        alertDialog$Builder.m(i2, null);
-        SpannableStringBuilder W2 = bm.W2(str);
-        de deVar = alertDialog$Builder.a;
-        deVar.U = W2;
-        alertDialog$Builder.j(wi6.M0(2131746893, null), new mh0(this, (byte) 1));
-        alertDialog$Builder.g(wi6.M0(2131751728, null), null);
-        return deVar;
-    }
-
-    public final void y(int i, String str) {
-        x(i, str).show();
+    public final void q() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        o1 o1Var = this.d;
+        if (o1Var == null) {
+            o1Var = new o1(this, (byte) 8);
+            this.d = o1Var;
+        }
+        postDelayed(o1Var, ViewConfiguration.getTapTimeout());
     }
 }

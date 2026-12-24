@@ -1,80 +1,66 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
+import android.os.SystemClock;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class hu3 implements Parcelable {
-    public static final Parcelable.Creator<hu3> CREATOR = new m41((byte) 16);
-    public int a;
-    public final UUID b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class hu3 implements f38 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long[] b;
+    public final /* synthetic */ iu3 c;
+    public final /* synthetic */ File[] d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ CountDownLatch f;
 
-    public hu3(Parcel parcel) {
-        this.b = new UUID(parcel.readLong(), parcel.readLong());
-        this.c = parcel.readString();
-        String readString = parcel.readString();
-        String str = spc.a;
-        this.d = readString;
-        this.e = parcel.createByteArray();
+    public hu3(String str, long[] jArr, iu3 iu3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
+        this.a = str;
+        this.b = jArr;
+        this.c = iu3Var;
+        this.d = fileArr;
+        this.e = file;
+        this.f = countDownLatch;
     }
 
-    public final boolean a(UUID uuid) {
-        UUID uuid2 = x61.b;
-        UUID uuid3 = this.b;
-        return uuid2.equals(uuid3) || uuid.equals(uuid3);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hu3)) {
-            return false;
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        File file;
+        if (objArr.length != 0) {
+            Object obj = objArr[0];
+            String str = this.a;
+            if (str.equals(obj)) {
+                this.b[0] = SystemClock.elapsedRealtime();
+                if (i == j38.Z1) {
+                    iu3 iu3Var = this.c;
+                    if (iu3Var != null) {
+                        iu3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+                        return;
+                    }
+                    return;
+                }
+                if (i == j38.a2) {
+                    if (objArr.length > 1) {
+                        Object obj2 = objArr[1];
+                        if (obj2 instanceof File) {
+                            file = (File) obj2;
+                            this.d[0] = file;
+                        }
+                    }
+                    file = this.e;
+                    this.d[0] = file;
+                } else {
+                    if (i != j38.b2) {
+                        return;
+                    }
+                    StringBuilder p = j19.p("Dictation: speech models: ", str, " download failed (");
+                    p.append(objArr.length > 1 ? objArr[1] : "");
+                    p.append(")");
+                    tk4.b(p.toString());
+                    pq7.f1().edit().remove("speech_models_checked").apply();
+                }
+                this.f.countDown();
+            }
         }
-        if (obj == this) {
-            return true;
-        }
-        hu3 hu3Var = (hu3) obj;
-        return Objects.equals(this.c, hu3Var.c) && Objects.equals(this.d, hu3Var.d) && Objects.equals(this.b, hu3Var.b) && Arrays.equals(this.e, hu3Var.e);
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode() * 31;
-        String str = this.c;
-        int hashCode2 = Arrays.hashCode(this.e) + xu2.h((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
-        this.a = hashCode2;
-        return hashCode2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        UUID uuid = this.b;
-        parcel.writeLong(uuid.getMostSignificantBits());
-        parcel.writeLong(uuid.getLeastSignificantBits());
-        parcel.writeString(this.c);
-        parcel.writeString(this.d);
-        parcel.writeByteArray(this.e);
-    }
-
-    public hu3(UUID uuid, String str, String str2, byte[] bArr) {
-        uuid.getClass();
-        this.b = uuid;
-        this.c = str;
-        str2.getClass();
-        this.d = yn7.n(str2);
-        this.e = bArr;
     }
 }

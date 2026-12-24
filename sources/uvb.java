@@ -1,72 +1,149 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class uvb extends TextView {
-    public final vvb a;
-    public boolean b;
-    public boolean c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class uvb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lwb b;
 
-    public uvb(vvb vvbVar, String str) {
-        super(vvbVar.getContext());
-        this.a = vvbVar;
-        k0c k0cVar = vvbVar.a;
-        setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
-        r1c.X(this, p0c.A6, k0cVar);
-        setTypeface(bm.o());
-        setTextSize(1, 14.0f);
-        setText(str);
+    public /* synthetic */ uvb(lwb lwbVar, byte b) {
+        this.a = b;
+        this.b = lwbVar;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.b;
-        vvb vvbVar = this.a;
-        if (z || this.c) {
-            canvas2 = canvas;
-            float M = bm.M(10.0f);
-            float[] fArr = vvbVar.c;
-            float f = vvbVar.h;
-            float f2 = this.b ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            fArr[3] = 0.0f;
-            fArr[2] = 0.0f;
-            fArr[5] = 0.0f;
-            fArr[4] = 0.0f;
-            if (!this.c) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = vvbVar.b;
-            path.rewind();
-            RectF rectF = bm.P;
-            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
-            path2 = vvbVar.b;
-            path2.addRoundRect(rectF, vvbVar.c, Path.Direction.CW);
-            path3 = vvbVar.b;
-            canvas2.drawPath(path3, vvbVar.d);
-            path4 = vvbVar.b;
-            canvas2.drawPath(path4, vvbVar.e);
-        } else {
-            float f3 = vvbVar.h;
-            float f4 = vvbVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, vvbVar.d);
-            float f5 = vvbVar.h;
-            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, vvbVar.e);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        jn8 w;
+        ak9 ak9Var;
+        byte b = this.a;
+        lwb lwbVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                iwb iwbVar = lwbVar.w0;
+                awb awbVar = lwbVar.w;
+                if (awbVar != null) {
+                    awbVar.a(true);
+                }
+                lwbVar.l();
+                lwbVar.M0.e();
+                ew9 ew9Var = lwbVar.x1;
+                if (ew9Var != null) {
+                    ew9Var.b();
+                    cn.F2(lwbVar.x1);
+                    lwbVar.x1 = null;
+                }
+                ImageReceiver imageReceiver = iwbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.u0(true, true);
+                    iwbVar.b = null;
+                }
+                ImageReceiver imageReceiver2 = iwbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.setAlpha(1.0f);
+                    iwbVar.c.u0(true, true);
+                }
+                if (iwbVar.d != null && (w = lwbVar.w()) != null && (ak9Var = w.S0.d) != null) {
+                    ak9 ak9Var2 = iwbVar.d;
+                    ak9Var2.getClass();
+                    ak9Var2.c = ak9Var.c;
+                    ak9Var2.f = ak9Var.f;
+                    ak9Var2.b = ak9Var.b;
+                    ak9Var2.a = System.currentTimeMillis();
+                    ak9Var2.c();
+                }
+                u50 u50Var = lwbVar.J0;
+                if (u50Var != null) {
+                    u50Var.m();
+                }
+                SurfaceView surfaceView = lwbVar.G0;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(4);
+                }
+                lwbVar.M();
+                try {
+                    cn.g3(new vub(this, (byte) 3));
+                } catch (Exception unused) {
+                }
+                lwbVar.q0 = false;
+                lwbVar.d = false;
+                tm8 tm8Var = lwbVar.r1;
+                if (tm8Var != null) {
+                    tm8Var.run();
+                    lwbVar.r1 = null;
+                    break;
+                }
+                break;
+            case 1:
+                lwbVar.L = null;
+                lwbVar.d0 = 0.0f;
+                lwbVar.h0 = 0.0f;
+                bwb bwbVar = lwbVar.r0;
+                jn8 currentPeerView = bwbVar != null ? bwbVar.getCurrentPeerView() : null;
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
+                }
+                break;
+            default:
+                iwb iwbVar2 = lwbVar.w0;
+                lwbVar.Y = 1.0f;
+                lwbVar.l();
+                lwb.A1 = false;
+                awb awbVar2 = lwbVar.w;
+                if (awbVar2 != null) {
+                    awbVar2.a(true);
+                }
+                zvb zvbVar = lwbVar.s;
+                if (zvbVar != null) {
+                    zvbVar.invalidate();
+                }
+                ImageReceiver imageReceiver3 = iwbVar2.b;
+                if (imageReceiver3 != null && !lwbVar.d) {
+                    imageReceiver3.u0(true, true);
+                    iwbVar2.b = null;
+                }
+                ImageReceiver imageReceiver4 = iwbVar2.c;
+                if (imageReceiver4 != null && !lwbVar.d) {
+                    imageReceiver4.setAlpha(1.0f);
+                    iwbVar2.c.u0(true, true);
+                    iwbVar2.c = null;
+                }
+                jn8 w2 = lwbVar.w();
+                if (w2 != null) {
+                    w2.W0(false);
+                }
+                fn6 fn6Var = lwbVar.E0;
+                if (fn6Var != null) {
+                    fn6Var.F((1.0f - lwbVar.Z) * lwbVar.Y);
+                }
+                if (lwbVar.z1) {
+                    lwbVar.z1 = false;
+                    lwbVar.n();
+                    cn.h3(new tm8(lwbVar, b2), 30L);
+                } else if (!yxa.S) {
+                    if (lwbVar.x1 == null && lwbVar.w != null) {
+                        ew9 ew9Var2 = new ew9(lwbVar.w.getContext(), lwbVar.s);
+                        lwbVar.x1 = ew9Var2;
+                        ew9Var2.setAlpha(0.0f);
+                        lwbVar.w.addView(lwbVar.x1);
+                    }
+                    ew9 ew9Var3 = lwbVar.x1;
+                    if (ew9Var3 != null) {
+                        ew9Var3.setOnClickListener(new rxa(this, (byte) 22));
+                        lwbVar.x1.animate().alpha(1.0f).setDuration(150L).setListener(new ewb(this, b2)).start();
+                    }
+                    yxa.H(true);
+                }
+                lwbVar.U();
+                lwbVar.M0.e();
+                break;
         }
-        super.onDraw(canvas2);
     }
 }

@@ -1,48 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class zka {
-    public static final zka a = new zka();
-    public static final pr4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class zka extends na {
+    public TLRPC.User c;
+    public TLRPC.InputPeer d;
+    public TLRPC.TL_help_country e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public o2c l;
+    public o2c m;
+    public xwc n;
+    public xwc o;
+    public View p;
 
-    static {
-        v36 v36Var = new v36();
-        v36Var.a(yka.class, d90.a);
-        v36Var.a(ela.class, e90.a);
-        v36Var.a(j93.class, b90.a);
-        v36Var.a(rs.class, a90.a);
-        v36Var.a(sk.class, z80.a);
-        v36Var.a(zy8.class, c90.a);
-        v36Var.d = true;
-        b = new pr4((Object) v36Var, (byte) 10);
+    public zka(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
     }
 
-    public static rs a(dm4 dm4Var) {
-        dm4Var.a();
-        Context context = dm4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
-        dm4Var.a();
-        String str = dm4Var.c.b;
-        str.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str2 = packageInfo.versionName;
-        if (str2 == null) {
-            str2 = valueOf;
+    public static zka b(String str) {
+        zka zkaVar = new zka(8, false);
+        zkaVar.f = str;
+        return zkaVar;
+    }
+
+    public static zka c(TLRPC.User user, boolean z) {
+        zka zkaVar = new zka(3, true);
+        zkaVar.c = user;
+        zkaVar.d = null;
+        zkaVar.j = z;
+        return zkaVar;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (zka.class == naVar.getClass()) {
+                zka zkaVar = (zka) naVar;
+                if (this.j == zkaVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, zkaVar.g)) {
+                            if ((this.l == null) != (zkaVar.l == null)) {
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
         }
-        Build.MANUFACTURER.getClass();
-        dm4Var.a();
-        zy8 f = t4.f(context);
-        dm4Var.a();
-        return new rs(str, new sk(packageName, str2, valueOf, f, t4.c(context)));
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        long m;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zka.class != obj.getClass()) {
+            return false;
+        }
+        zka zkaVar = (zka) obj;
+        int i = this.a;
+        if (i != zkaVar.a) {
+            return false;
+        }
+        if (i == -1 && this.k != zkaVar.k) {
+            return false;
+        }
+        if (i == 3) {
+            TLRPC.User user = this.c;
+            long j = 0;
+            if (user != null) {
+                m = user.id;
+            } else {
+                TLRPC.InputPeer inputPeer = this.d;
+                m = inputPeer != null ? km3.m(inputPeer) : 0L;
+            }
+            TLRPC.User user2 = zkaVar.c;
+            if (user2 != null) {
+                j = user2.id;
+            } else {
+                TLRPC.InputPeer inputPeer2 = zkaVar.d;
+                if (inputPeer2 != null) {
+                    j = km3.m(inputPeer2);
+                }
+            }
+            if (m != j) {
+                return false;
+            }
+        }
+        int i2 = this.a;
+        if (i2 == 6 && this.e != zkaVar.e) {
+            return false;
+        }
+        if (i2 == 7 && !TextUtils.equals(this.f, zkaVar.f)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.f, zkaVar.f)) {
+            return false;
+        }
+        if (this.a != 9 || (TextUtils.equals(this.f, zkaVar.f) && this.h == zkaVar.h && this.i == zkaVar.i)) {
+            return this.a != 10 || this.p == zkaVar.p;
+        }
+        return false;
     }
 }

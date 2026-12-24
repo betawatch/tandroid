@@ -1,398 +1,377 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class slf {
-    public static int a(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+public enum slf implements pce {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(21),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(22),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(23),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(24),
+    b(j38.W1),
+    c(j38.X1),
+    d(j38.Y1),
+    e(j38.Z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.g2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.h2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.i2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.j2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.k2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.q2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.r2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.t2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.s2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.A2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.B2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.C2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.D2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.E2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(241),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.Q3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.R3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.S3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.T3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.U2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.V2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.W2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.X2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.h5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.i5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.j5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.k5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.l5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.r5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.s5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.t5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.u5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.v5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.B5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.C5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.D5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.E5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.L5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.M5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.N5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.O5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.V5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.W5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.X5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.Y5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(31),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(32),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(33),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(41),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(42),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(43),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(51),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(52),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(53),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(61),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(62),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(63),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(71),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(72),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(73),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(81),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(82),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(83),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(91),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(92),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(93),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.F1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.G1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(123),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.O1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.P1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.Q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.K2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.L2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.M2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.N2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.Z3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.a4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.i4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.j4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.d3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    f(j38.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1415(j38.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1428(j38.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1441(j38.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1454(j38.l3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1467(j38.m3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1480(j38.n3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1493(j38.o3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1506(j38.p3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1519(j38.t4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1532(j38.u4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1545(j38.v4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1558(j38.D4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1571(j38.N4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1584(j38.O4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1597(j38.P4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1610(j38.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1623(j38.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1636(361),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1649(371),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1662(381),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1675(391),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1688(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1701(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1714(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1727(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1740(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1753(411),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1766(412),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1779(413),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1792(414),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1805(415),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1818(421),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1831(422),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1844(423),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1857(424),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1870(441),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1883(461),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1896(462),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1909(463),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1922(464),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1935(431),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1948(432),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1961(442),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1974(443),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1987(471),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2000(472),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2013(473),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2026(474),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2039(475),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2052(451),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2065(452),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2078(453),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2091(454),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2104(481),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2117(482),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2130(483),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2143(484),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2156(491),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2169(492),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2182(501),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2195(502),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2208(503),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2221(504),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2234(511),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2247(512),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2260(513),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2273(514),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2286(521),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2299(522),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2312(523),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2325(524);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    slf(int i) {
+        this.a = i;
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, n8f n8fVar, ytd ytdVar) {
-        z6f z6fVar = (z6f) n8fVar;
-        int h = h(bArr, i2, ytdVar);
-        z6fVar.i(ytdVar.a);
-        while (h < i3) {
-            int h2 = h(bArr, h, ytdVar);
-            if (i != ytdVar.a) {
-                break;
-            }
-            h = h(bArr, h2, ytdVar);
-            z6fVar.i(ytdVar.a);
-        }
-        return h;
-    }
-
-    public static int c(int i, byte[] bArr, int i2, int i3, tif tifVar, ytd ytdVar) {
-        if ((i >>> 3) == 0) {
-            throw new i8f("Protocol message contained an invalid tag (zero).");
-        }
-        int i4 = i & 7;
-        if (i4 == 0) {
-            int i5 = i(bArr, i2, ytdVar);
-            tifVar.a(i, Long.valueOf(ytdVar.b));
-            return i5;
-        }
-        if (i4 == 1) {
-            tifVar.a(i, Long.valueOf(j(i2, bArr)));
-            return i2 + 8;
-        }
-        if (i4 == 2) {
-            int h = h(bArr, i2, ytdVar);
-            int i6 = ytdVar.a;
-            if (i6 < 0) {
-                throw i8f.b();
-            }
-            if (i6 > bArr.length - h) {
-                throw i8f.a();
-            }
-            if (i6 == 0) {
-                tifVar.a(i, u1f.c);
-            } else {
-                tifVar.a(i, u1f.j(h, i6, bArr));
-            }
-            return h + i6;
-        }
-        if (i4 != 3) {
-            if (i4 != 5) {
-                throw new i8f("Protocol message contained an invalid tag (zero).");
-            }
-            tifVar.a(i, Integer.valueOf(a(i2, bArr)));
-            return i2 + 4;
-        }
-        tif b = tif.b();
-        int i7 = (i & (-8)) | 4;
-        int i8 = 0;
-        while (true) {
-            if (i2 >= i3) {
-                break;
-            }
-            int h2 = h(bArr, i2, ytdVar);
-            int i9 = ytdVar.a;
-            if (i9 == i7) {
-                i8 = i9;
-                i2 = h2;
-                break;
-            }
-            i2 = c(i9, bArr, h2, i3, b, ytdVar);
-            i8 = i9;
-        }
-        if (i2 > i3 || i8 != i7) {
-            throw new i8f("Failed to parse the message.");
-        }
-        tifVar.a(i, b);
-        return i2;
-    }
-
-    public static int d(int i, byte[] bArr, int i2, ytd ytdVar) {
-        int i3 = i & xw7.K1;
-        int i4 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            ytdVar.a = i3 | (b << 7);
-            return i4;
-        }
-        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i4];
-        if (b2 >= 0) {
-            ytdVar.a = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            ytdVar.a = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            ytdVar.a = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                ytdVar.a = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
-    }
-
-    public static int e(agf agfVar, int i, byte[] bArr, int i2, int i3, n8f n8fVar, ytd ytdVar) {
-        int g = g(agfVar, bArr, i2, i3, ytdVar);
-        n8fVar.add(ytdVar.c);
-        while (g < i3) {
-            int h = h(bArr, g, ytdVar);
-            if (i != ytdVar.a) {
-                break;
-            }
-            g = g(agfVar, bArr, h, i3, ytdVar);
-            n8fVar.add(ytdVar.c);
-        }
-        return g;
-    }
-
-    public static int f(agf agfVar, byte[] bArr, int i, int i2, int i3, ytd ytdVar) {
-        udf udfVar = (udf) agfVar;
-        Object zza = udfVar.zza();
-        int j = udfVar.j(zza, bArr, i, i2, i3, ytdVar);
-        udfVar.b(zza);
-        ytdVar.c = zza;
-        return j;
-    }
-
-    public static int g(agf agfVar, byte[] bArr, int i, int i2, ytd ytdVar) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = d(i4, bArr, i3, ytdVar);
-            i4 = ytdVar.a;
-        }
-        int i5 = i3;
-        if (i4 < 0 || i4 > i2 - i5) {
-            throw i8f.a();
-        }
-        Object zza = agfVar.zza();
-        int i6 = i5 + i4;
-        agfVar.c(zza, bArr, i5, i6, ytdVar);
-        agfVar.b(zza);
-        ytdVar.c = zza;
-        return i6;
-    }
-
-    public static int h(byte[] bArr, int i, ytd ytdVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b < 0) {
-            return d(b, bArr, i2, ytdVar);
-        }
-        ytdVar.a = b;
-        return i2;
-    }
-
-    public static int i(byte[] bArr, int i, ytd ytdVar) {
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            ytdVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b = bArr[i2];
-        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
-            i3 = i5;
-        }
-        ytdVar.b = j2;
-        return i3;
-    }
-
-    public static long j(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int k(byte[] bArr, int i, ytd ytdVar) {
-        int h = h(bArr, i, ytdVar);
-        int i2 = ytdVar.a;
-        if (i2 < 0) {
-            throw i8f.b();
-        }
-        if (i2 == 0) {
-            ytdVar.c = "";
-            return h;
-        }
-        ytdVar.c = new String(bArr, h, i2, j7f.a);
-        return h + i2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0115  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int l(byte[] bArr, int i, ytd ytdVar) {
-        String str;
-        int h = h(bArr, i, ytdVar);
-        int i2 = ytdVar.a;
-        if (i2 < 0) {
-            throw i8f.b();
-        }
-        if (i2 == 0) {
-            ytdVar.c = "";
-            return h;
-        }
-        byte b = -16;
-        byte b2 = -32;
-        switch (ujf.a.a) {
-            case 0:
-                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
-                }
-                int i3 = h + i2;
-                char[] cArr = new char[i2];
-                int i4 = h;
-                int i5 = 0;
-                while (i4 < i3) {
-                    byte b3 = bArr[i4];
-                    if (b3 < 0) {
-                        while (i4 < i3) {
-                            int i6 = i4 + 1;
-                            byte b4 = bArr[i4];
-                            if (b4 >= 0) {
-                                int i7 = i5 + 1;
-                                cArr[i5] = (char) b4;
-                                while (i6 < i3) {
-                                    byte b5 = bArr[i6];
-                                    if (b5 >= 0) {
-                                        i6++;
-                                        cArr[i7] = (char) b5;
-                                        i7++;
-                                    } else {
-                                        i5 = i7;
-                                        i4 = i6;
-                                    }
-                                }
-                                i5 = i7;
-                                i4 = i6;
-                            } else if (b4 < -32) {
-                                if (i6 >= i3) {
-                                    throw i8f.c();
-                                }
-                                i4 += 2;
-                                hnf.c(b4, bArr[i6], cArr, i5);
-                                i5++;
-                            } else if (b4 < -16) {
-                                if (i6 >= i3 - 1) {
-                                    throw i8f.c();
-                                }
-                                int i8 = i4 + 2;
-                                i4 += 3;
-                                hnf.b(b4, bArr[i6], bArr[i8], cArr, i5);
-                                i5++;
-                            } else {
-                                if (i6 >= i3 - 2) {
-                                    throw i8f.c();
-                                }
-                                byte b6 = bArr[i6];
-                                int i9 = i4 + 3;
-                                byte b7 = bArr[i4 + 2];
-                                i4 += 4;
-                                int i10 = i5;
-                                hnf.a(b4, b6, b7, bArr[i9], cArr, i10);
-                                i5 = i10 + 2;
-                            }
-                        }
-                        str = new String(cArr, 0, i5);
-                        break;
-                    } else {
-                        i4++;
-                        cArr[i5] = (char) b3;
-                        i5++;
-                    }
-                }
-                while (i4 < i3) {
-                }
-                str = new String(cArr, 0, i5);
-            default:
-                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
-                }
-                int i11 = h + i2;
-                char[] cArr2 = new char[i2];
-                int i12 = h;
-                int i13 = 0;
-                while (i12 < i11) {
-                    byte a = mjf.a(i12, bArr);
-                    if (a < 0) {
-                        while (i12 < i11) {
-                            int i14 = i12 + 1;
-                            byte a2 = mjf.a(i12, bArr);
-                            if (a2 >= 0) {
-                                int i15 = i13 + 1;
-                                cArr2[i13] = (char) a2;
-                                while (i14 < i11) {
-                                    byte a3 = mjf.a(i14, bArr);
-                                    if (a3 >= 0) {
-                                        i14++;
-                                        cArr2[i15] = (char) a3;
-                                        i15++;
-                                    } else {
-                                        i13 = i15;
-                                        i12 = i14;
-                                    }
-                                }
-                                i13 = i15;
-                                i12 = i14;
-                            } else if (a2 < b2) {
-                                if (i14 >= i11) {
-                                    throw i8f.c();
-                                }
-                                i12 += 2;
-                                hnf.c(a2, mjf.a(i14, bArr), cArr2, i13);
-                                i13++;
-                            } else if (a2 < b) {
-                                if (i14 >= i11 - 1) {
-                                    throw i8f.c();
-                                }
-                                int i16 = i12 + 2;
-                                i12 += 3;
-                                hnf.b(a2, mjf.a(i14, bArr), mjf.a(i16, bArr), cArr2, i13);
-                                i13++;
-                            } else {
-                                if (i14 >= i11 - 2) {
-                                    throw i8f.c();
-                                }
-                                byte a4 = mjf.a(i14, bArr);
-                                int i17 = i12 + 3;
-                                byte a5 = mjf.a(i12 + 2, bArr);
-                                i12 += 4;
-                                int i18 = i13;
-                                hnf.a(a2, a4, a5, mjf.a(i17, bArr), cArr2, i18);
-                                i13 = i18 + 2;
-                            }
-                            b = -16;
-                            b2 = -32;
-                        }
-                        str = new String(cArr2, 0, i13);
-                        break;
-                    } else {
-                        i12++;
-                        cArr2[i13] = (char) a;
-                        i13++;
-                    }
-                }
-                while (i12 < i11) {
-                }
-                str = new String(cArr2, 0, i13);
-        }
-        ytdVar.c = str;
-        return h + i2;
-    }
-
-    public static int m(byte[] bArr, int i, ytd ytdVar) {
-        int h = h(bArr, i, ytdVar);
-        int i2 = ytdVar.a;
-        if (i2 < 0) {
-            throw i8f.b();
-        }
-        if (i2 > bArr.length - h) {
-            throw i8f.a();
-        }
-        if (i2 == 0) {
-            ytdVar.c = u1f.c;
-            return h;
-        }
-        ytdVar.c = u1f.j(h, i2, bArr);
-        return h + i2;
+    @Override // pce
+    public final int zza() {
+        return this.a;
     }
 }

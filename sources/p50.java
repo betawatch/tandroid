@@ -1,60 +1,73 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
+import java.io.File;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class p50 implements gf6, cw2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class p50 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ a60 b;
+    public final /* synthetic */ x50 c;
 
-    public /* synthetic */ p50(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public /* synthetic */ p50(a60 a60Var, x50 x50Var, int i) {
+        this.a = (byte) 4;
+        this.b = a60Var;
+        this.c = x50Var;
     }
 
-    @Override // cw2
-    public final void accept(Object obj) {
-        ((br8) obj).d(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        File file;
         switch (this.a) {
+            case 0:
+                a60 a60Var = this.b;
+                x50 x50Var = this.c;
+                ab7 ab7Var = a60Var.g;
+                long j = x50Var.a;
+                ab7Var.getClass();
+                return;
+            case 1:
+                a60 a60Var2 = this.b;
+                x50 x50Var2 = this.c;
+                a60Var2.g.C(x50Var2.a, x50Var2.b);
+                return;
             case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
+                a60 a60Var3 = this.b;
+                x50 x50Var3 = this.c;
+                a60Var3.g.C(x50Var3.a, x50Var3.b);
+                return;
             case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
-            case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
+                a60 a60Var4 = this.b;
+                x50 x50Var4 = this.c;
+                ab7 ab7Var2 = a60Var4.g;
+                long j2 = x50Var4.a;
+                ab7Var2.getClass();
+                return;
             default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
+                a60 a60Var5 = this.b;
+                x50 x50Var5 = this.c;
+                ab7 ab7Var3 = a60Var5.g;
+                long j3 = x50Var5.a;
+                synchronized (((m50) ab7Var3.c).c) {
+                    file = (File) ((m50) ab7Var3.c).d.remove(Long.valueOf(j3));
+                }
+                if (file != null) {
+                    ((m50) ab7Var3.c).a.post(new l50(ab7Var3, j3, (l17) ab7Var3.b, file, (byte) 0));
+                    return;
+                }
+                return;
         }
     }
 
-    @Override // gf6
-    public final void invoke(Object obj) {
-        d50 d50Var;
-        xc3 xc3Var = (xc3) obj;
-        zc3 zc3Var = xc3Var.a;
-        if (xc3Var != zc3Var.j || (d50Var = zc3Var.n) == null) {
-            return;
-        }
-        d50Var.k(this.b);
+    public /* synthetic */ p50(a60 a60Var, x50 x50Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = a60Var;
+        this.c = x50Var;
+    }
+
+    public /* synthetic */ p50(a60 a60Var, x50 x50Var, Exception exc) {
+        this.a = (byte) 3;
+        this.b = a60Var;
+        this.c = x50Var;
     }
 }

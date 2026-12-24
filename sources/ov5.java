@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ov5 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public enum ov5 {
+    c(Charset.forName("ISO-8859-1"), 1),
+    d(Charset.forName("UTF-16"), 2),
+    e(Charset.forName("UTF-16BE"), 2),
+    f(Charset.forName("UTF-8"), 1);
 
-    public ov5(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
+    public final Charset a;
+    public final byte b;
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    /* JADX WARN: Multi-variable type inference failed */
+    ov5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

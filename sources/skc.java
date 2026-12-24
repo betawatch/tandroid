@@ -1,30 +1,27 @@
 // default package
 
-import android.graphics.Typeface;
-import java.lang.reflect.Array;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class skc extends rkc {
-    @Override // rkc
-    public final Typeface i(Object obj) {
-        try {
-            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            cub.c(e);
-            return null;
-        }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class skc implements qc9 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ tkc b;
+
+    public skc(tkc tkcVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = tkcVar;
+        this.a = tL_forumTopic;
     }
 
-    @Override // rkc
-    public final Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
+    @Override // qc9
+    public final void i() {
+        wkc wkcVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        wkcVar.g0(tL_forumTopic.id);
+        cn.h3(new y9c((Object) this, (Object) tL_forumTopic, (byte) 10), 300L);
+    }
+
+    @Override // qc9
+    public final void h(v58 v58Var) {
     }
 }

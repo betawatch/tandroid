@@ -1,32 +1,21 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yd4 implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yd4 implements Executor {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wf b;
+    public final /* synthetic */ h1c b;
 
-    public /* synthetic */ yd4(wf wfVar, byte b) {
+    public /* synthetic */ yd4(h1c h1cVar, byte b) {
         this.a = b;
-        this.b = wfVar;
+        this.b = h1cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        wf wfVar = this.b;
-        switch (b) {
-            case 0:
-                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
-                break;
-            case 1:
-                ((ge4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
-                break;
-            default:
-                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
-                break;
-        }
+        this.b.f(runnable);
     }
 }

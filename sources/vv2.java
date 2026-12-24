@@ -1,51 +1,44 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class vv2 extends sv2 {
+    public final ova d;
+    public final ova e;
 
-    public /* synthetic */ vv2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public vv2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new ova(tileMode);
+        this.e = new ova(tileMode);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                break;
-            case 4:
-                bm.r(runnable);
-                bm.g3(runnable);
-                break;
-            case 5:
-                bm.r(runnable);
-                bm.g3(runnable);
-                break;
-            default:
-                bm.r(runnable);
-                bm.g3(runnable);
-                break;
+    @Override // rjd
+    public final void u0(Canvas canvas, fjd fjdVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(fjdVar.k, fjdVar);
+        Bitmap bitmap = fjdVar.h;
+        ova ovaVar = this.d;
+        boolean c = r | ovaVar.c(bitmap);
+        Bitmap d = fjdVar.d();
+        ova ovaVar2 = this.e;
+        boolean c2 = c | ovaVar2.c(d);
+        BitmapShader bitmapShader = ovaVar.d;
+        Matrix matrix = fjdVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        ovaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ovaVar.d, new ComposeShader(ovaVar2.d, ((ova) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
+        c(canvas, fjdVar);
     }
 }

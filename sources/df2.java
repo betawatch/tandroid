@@ -1,277 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class df2 extends im1 implements mt3 {
-    public final int A0;
-    public gu5 B0;
-    public boolean C0;
-    public boolean D0;
-    public final ImageReceiver y0;
-    public final ad0 z0;
+public final class df2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rh3 b;
+    public final /* synthetic */ ViewPropertyAnimator c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ gf2 e;
 
-    public df2(k0c k0cVar, Context context, boolean z) {
-        super(k0cVar, context, z);
-        this.y0 = new ImageReceiver(this);
-        this.z0 = new ad0((k0c) null);
-        this.A0 = ot3.q(getCurrentAccount()).k();
+    public /* synthetic */ df2(gf2 gf2Var, rh3 rh3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = gf2Var;
+        this.b = rh3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
-    @Override // im1
-    public final void H(Canvas canvas) {
-        if (this.C0) {
-            this.y0.g(canvas);
-        }
-    }
-
-    @Override // mt3
-    public final void N(String str) {
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize;
-        fc7 messageObject = getMessageObject();
-        if (messageObject == null || !this.C0 || this.B0 == null) {
-            return;
-        }
-        int size = messageObject.p0.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                tL_photoStrippedSize = null;
-                break;
-            }
-            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) messageObject.p0.get(i);
-            if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
-                tL_photoStrippedSize = (TLRPC.TL_photoStrippedSize) photoSize;
-                break;
-            }
-            i++;
-        }
-        this.y0.X(this.B0, "g", gu5.f(tL_photoStrippedSize, messageObject.n0), "50_50_b", this.z0, 0L, null, messageObject, 1);
-        ot3.q(getCurrentAccount()).v(this);
-    }
-
-    @Override // im1
-    public final boolean Z(MotionEvent motionEvent, boolean z) {
-        if (z && this.C0) {
-            float x = motionEvent.getX() - (this.J / 2.0f);
-            float y = motionEvent.getY() - getPaddingTop();
-            int action = motionEvent.getAction();
-            ImageReceiver imageReceiver = this.y0;
-            if (action == 0) {
-                if (getDelegate() != null && imageReceiver.G(x, y)) {
-                    this.D0 = true;
-                    t();
-                    return true;
-                }
-            } else if (this.D0) {
-                int action2 = motionEvent.getAction();
-                if (action2 == 1) {
-                    n();
-                    this.D0 = false;
-                    if (getDelegate() != null) {
-                        getDelegate().n(this);
-                        playSoundEffect(0);
-                    }
-                } else if (action2 != 2) {
-                    if (action2 == 3) {
-                        n();
-                        this.D0 = false;
-                        return true;
-                    }
-                } else if (!imageReceiver.G(x, y)) {
-                    this.D0 = false;
-                    return true;
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // im1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override // im1, rg0
-    public int getBoundsLeft() {
-        int boundsLeft = super.getBoundsLeft();
-        if (this.C0) {
-            ImageReceiver imageReceiver = this.y0;
-            if (imageReceiver.R0) {
-                return Math.min((this.J / 2) + ((int) imageReceiver.L0), boundsLeft);
-            }
-        }
-        return boundsLeft;
-    }
-
-    @Override // im1, rg0
-    public int getBoundsRight() {
-        int boundsRight = super.getBoundsRight();
-        if (this.C0) {
-            ImageReceiver imageReceiver = this.y0;
-            if (imageReceiver.R0) {
-                return Math.max((this.J / 2) + ((int) imageReceiver.v()), boundsRight);
-            }
-        }
-        return boundsRight;
-    }
-
-    @Override // im1
-    public int getCardExtraHeight() {
-        if (!this.C0) {
-            return 0;
-        }
-        return bm.M(10.0f) + bm.u;
-    }
-
-    @Override // im1, mr5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // im1
-    public xb7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // im1
-    public ac2 getItemType() {
-        return ac2.K;
-    }
-
-    @Override // im1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // mt3
-    public int getObserverTag() {
-        return this.A0;
-    }
-
-    @Override // im1
-    public ImageReceiver getPhotoImage() {
-        return this.y0;
-    }
-
-    @Override // im1, mr5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // im1, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y0.H();
-    }
-
-    @Override // im1, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ot3.q(getCurrentAccount()).v(this);
-        this.y0.J();
-    }
-
-    @Override // im1
-    public final void u(fc7 fc7Var, boolean z, boolean z2) {
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize;
-        ImageReceiver imageReceiver;
-        ot3 q = ot3.q(getCurrentAccount());
-        q.v(this);
-        TLRPC.VideoSize videoSize = null;
-        this.B0 = null;
-        this.D0 = false;
-        this.C0 = z;
-        ImageReceiver imageReceiver2 = this.y0;
-        imageReceiver2.e();
-        imageReceiver2.v0 = true;
-        imageReceiver2.h1 = null;
-        if (!z) {
-            imageReceiver2.M(0);
-            imageReceiver2.e0(null);
-            return;
-        }
-        imageReceiver2.o0(bm.u / 2);
-        imageReceiver2.M(1);
-        long E0 = fc7.E0(fc7Var.k);
-        ad0 ad0Var = this.z0;
-        ad0Var.j(E0, null, null, null);
-        if (fc7Var.k.action instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
-            imageReceiver = imageReceiver2;
-            imageReceiver.b0(null, null, ad0Var, null, fc7Var, 0);
-        } else {
-            if (fc7Var.I1 == null) {
-                int size = fc7Var.p0.size();
-                int i = 0;
-                while (true) {
-                    if (i >= size) {
-                        tL_photoStrippedSize = null;
-                        break;
-                    }
-                    TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) fc7Var.p0.get(i);
-                    if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
-                        tL_photoStrippedSize = (TLRPC.TL_photoStrippedSize) photoSize;
-                        break;
-                    }
-                    i++;
-                }
-            } else {
-                tL_photoStrippedSize = null;
-            }
-            TLRPC.PhotoSize y = uf4.y(fc7Var.p0, 640, false, null, false);
-            if (y != null) {
-                TLRPC.Photo photo = fc7Var.k.action.photo;
-                if (!photo.video_sizes.isEmpty()) {
-                    boolean z3 = hqa.a;
-                    if (nf6.e(2048)) {
-                        TLRPC.VideoSize z4 = uf4.z(1000, photo.video_sizes);
-                        if (fc7Var.z0 || q.c(4, z4.size)) {
-                            videoSize = z4;
-                        } else {
-                            this.B0 = gu5.j(z4, photo);
-                            q.a(uf4.t(null, z4), fc7Var, this);
-                        }
-                    }
-                }
-                if (videoSize != null) {
-                    imageReceiver = imageReceiver2;
-                    imageReceiver.X(gu5.j(videoSize, photo), "g", gu5.f(tL_photoStrippedSize, fc7Var.n0), "50_50_b", fc7Var.I1, 0L, null, fc7Var, 1);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        gf2 gf2Var = this.e;
+        rh3 rh3Var = this.b;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof eg2) {
+                    ((eg2) view).setAnimationOffsetX(0.0f);
                 } else {
-                    imageReceiver = imageReceiver2;
-                    imageReceiver.X(gu5.f(y, fc7Var.n0), "150_150", gu5.f(tL_photoStrippedSize, fc7Var.n0), "50_50_b", fc7Var.I1, 0L, null, fc7Var, 1);
+                    view.setTranslationX(0.0f);
                 }
-            } else {
-                imageReceiver = imageReceiver2;
-                imageReceiver.e0(ad0Var);
-            }
+                view.setTranslationY(0.0f);
+                if (gf2Var.B.remove(rh3Var.a)) {
+                    gf2Var.d(rh3Var.a);
+                    gf2Var.G();
+                    break;
+                }
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof eg2) {
+                    ((eg2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (gf2Var.B.remove(rh3Var.b)) {
+                    gf2Var.d(rh3Var.b);
+                    gf2Var.G();
+                    break;
+                }
+                break;
         }
-        imageReceiver.t0(!PhotoViewer.Q0(fc7Var), false);
     }
 
-    @Override // im1
-    public final void v(CharSequence charSequence) {
-        if (this.C0) {
-            float f = bm.u;
-            this.y0.g0((getLayoutWidth() - r4) / 2.0f, bm.M(19.0f) + getTextHeight(), f, f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                vp9 vp9Var = this.b.a;
+                break;
+            default:
+                vp9 vp9Var2 = this.b.b;
+                break;
         }
-    }
-
-    @Override // mt3
-    public final void C(boolean z) {
-    }
-
-    @Override // mt3
-    public final void h(long j, long j2) {
-    }
-
-    @Override // mt3
-    public final void m(long j, long j2) {
     }
 }

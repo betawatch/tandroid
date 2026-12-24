@@ -1,44 +1,193 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import org.telegram.messenger.NotificationBadge$AdwHomeBadger;
+import org.telegram.messenger.NotificationBadge$ApexHomeBadger;
+import org.telegram.messenger.NotificationBadge$AsusHomeBadger;
+import org.telegram.messenger.NotificationBadge$DefaultBadger;
+import org.telegram.messenger.NotificationBadge$HuaweiHomeBadger;
+import org.telegram.messenger.NotificationBadge$NewHtcHomeBadger;
+import org.telegram.messenger.NotificationBadge$NovaHomeBadger;
+import org.telegram.messenger.NotificationBadge$OPPOHomeBader;
+import org.telegram.messenger.NotificationBadge$SamsungHomeBadger;
+import org.telegram.messenger.NotificationBadge$SonyHomeBadger;
+import org.telegram.messenger.NotificationBadge$VivoHomeBadger;
+import org.telegram.messenger.NotificationBadge$XiaomiHomeBadger;
+import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z28 implements Runnable {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TLRPC.TL_textWithEntities e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ k0c h;
-    public final /* synthetic */ cqc n;
-    public final /* synthetic */ j41 r;
-    public final /* synthetic */ Runnable s;
-    public final /* synthetic */ Runnable w;
-    public final /* synthetic */ j69 x;
-    public final /* synthetic */ f3b y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class z28 {
+    public static final LinkedList a;
+    public static boolean b;
+    public static w28 c;
+    public static ComponentName d;
 
-    public /* synthetic */ z28(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, k0c k0cVar, cqc cqcVar, j41 j41Var, Runnable runnable, Runnable runnable2, j69 j69Var, f3b f3bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = tL_textWithEntities;
-        this.f = z;
-        this.h = k0cVar;
-        this.n = cqcVar;
-        this.r = j41Var;
-        this.s = runnable;
-        this.w = runnable2;
-        this.x = j69Var;
-        this.y = f3bVar;
+    static {
+        LinkedList linkedList = new LinkedList();
+        a = linkedList;
+        linkedList.add(NotificationBadge$AdwHomeBadger.class);
+        linkedList.add(NotificationBadge$ApexHomeBadger.class);
+        linkedList.add(NotificationBadge$NewHtcHomeBadger.class);
+        linkedList.add(NotificationBadge$NovaHomeBadger.class);
+        linkedList.add(NotificationBadge$SonyHomeBadger.class);
+        linkedList.add(NotificationBadge$XiaomiHomeBadger.class);
+        linkedList.add(NotificationBadge$AsusHomeBadger.class);
+        linkedList.add(NotificationBadge$HuaweiHomeBadger.class);
+        linkedList.add(NotificationBadge$OPPOHomeBader.class);
+        linkedList.add(NotificationBadge$SamsungHomeBadger.class);
+        linkedList.add(NotificationBadge$ZukHomeBadger.class);
+        linkedList.add(NotificationBadge$VivoHomeBadger.class);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        l38.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
+    public static boolean a(Intent intent) {
+        List<ResolveInfo> queryBroadcastReceivers = a.b.getPackageManager().queryBroadcastReceivers(intent, 0);
+        return queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0;
+    }
+
+    public static void b() {
+        w28 w28Var;
+        w28 w28Var2;
+        Context context = a.b;
+        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        if (launchIntentForPackage != null) {
+            d = launchIntentForPackage.getComponent();
+            Intent intent = new Intent("android.intent.action.MAIN");
+            intent.addCategory("android.intent.category.HOME");
+            ResolveInfo resolveActivity = context.getPackageManager().resolveActivity(intent, 65536);
+            if (resolveActivity != null) {
+                String str = resolveActivity.activityInfo.packageName;
+                Iterator it = a.iterator();
+                while (true) {
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    try {
+                        w28Var2 = (w28) ((Class) it.next()).newInstance();
+                    } catch (Exception unused) {
+                        w28Var2 = null;
+                    }
+                    if (w28Var2 != null && w28Var2.b().contains(str)) {
+                        c = w28Var2;
+                        break;
+                    }
+                }
+                if (c != null) {
+                    return;
+                }
+            }
+            List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 65536);
+            if (queryIntentActivities != null) {
+                for (int i = 0; i < queryIntentActivities.size(); i++) {
+                    String str2 = queryIntentActivities.get(i).activityInfo.packageName;
+                    Iterator it2 = a.iterator();
+                    while (true) {
+                        if (!it2.hasNext()) {
+                            break;
+                        }
+                        try {
+                            w28Var = (w28) ((Class) it2.next()).newInstance();
+                        } catch (Exception unused2) {
+                            w28Var = null;
+                        }
+                        if (w28Var != null && w28Var.b().contains(str2)) {
+                            c = w28Var;
+                            break;
+                        }
+                    }
+                    if (c != null) {
+                        break;
+                    }
+                }
+            }
+            if (c == null) {
+                String str3 = Build.MANUFACTURER;
+                if (str3.equalsIgnoreCase("Xiaomi")) {
+                    c = new w28() { // from class: org.telegram.messenger.NotificationBadge$XiaomiHomeBadger
+                        @Override // w28
+                        public final void a(int i2) {
+                            try {
+                                Object newInstance = Class.forName("android.app.MiuiNotification").newInstance();
+                                Field declaredField = newInstance.getClass().getDeclaredField("messageCount");
+                                declaredField.setAccessible(true);
+                                declaredField.set(newInstance, String.valueOf(i2 == 0 ? "" : Integer.valueOf(i2)));
+                            } catch (Throwable unused3) {
+                                Intent intent2 = new Intent("android.intent.action.APPLICATION_MESSAGE_UPDATE");
+                                intent2.putExtra("android.intent.extra.update_application_component_name", z28.d.getPackageName() + "/" + z28.d.getClassName());
+                                intent2.putExtra("android.intent.extra.update_application_message_text", String.valueOf(i2 != 0 ? Integer.valueOf(i2) : ""));
+                                if (z28.a(intent2)) {
+                                    cn.g3(new kk7(intent2, (byte) 3));
+                                }
+                            }
+                        }
+
+                        @Override // w28
+                        public final List b() {
+                            return Arrays.asList("com.miui.miuilite", "com.miui.home", "com.miui.miuihome", "com.miui.miuihome2", "com.miui.mihome", "com.miui.mihome2");
+                        }
+                    };
+                    return;
+                }
+                if (str3.equalsIgnoreCase("ZUK")) {
+                    c = new NotificationBadge$ZukHomeBadger();
+                    return;
+                }
+                if (str3.equalsIgnoreCase("OPPO")) {
+                    c = new w28() { // from class: org.telegram.messenger.NotificationBadge$OPPOHomeBader
+                        public int a = -1;
+
+                        @Override // w28
+                        public final void a(int i2) {
+                            if (this.a != i2) {
+                                this.a = i2;
+                                try {
+                                    Bundle bundle = new Bundle();
+                                    bundle.putInt("app_badge_count", i2);
+                                    a.b.getContentResolver().call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", (String) null, bundle);
+                                } catch (Throwable unused3) {
+                                }
+                            }
+                        }
+
+                        @Override // w28
+                        public final List b() {
+                            return Collections.singletonList("com.oppo.launcher");
+                        }
+                    };
+                } else if (str3.equalsIgnoreCase("VIVO")) {
+                    c = new w28() { // from class: org.telegram.messenger.NotificationBadge$VivoHomeBadger
+                        @Override // w28
+                        public final void a(int i2) {
+                            Intent intent2 = new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
+                            intent2.setPackage("com.vivo.launcher");
+                            intent2.putExtra("packageName", a.b.getPackageName());
+                            intent2.putExtra("className", z28.d.getClassName());
+                            intent2.putExtra("notificationNum", i2);
+                            a.b.sendBroadcast(intent2);
+                        }
+
+                        @Override // w28
+                        public final List b() {
+                            return Arrays.asList("com.vivo.launcher");
+                        }
+                    };
+                } else {
+                    c = new NotificationBadge$DefaultBadger();
+                }
+            }
+        }
     }
 }

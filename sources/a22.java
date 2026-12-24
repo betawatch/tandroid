@@ -1,99 +1,101 @@
 // default package
 
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class a22 extends so {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ u22 c;
+public interface a22 {
+    void A1();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a22(u22 u22Var, byte b) {
-        super("translation", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = u22Var;
-                super("openProgress", (byte) 0);
-                break;
-            default:
-                this.c = u22Var;
-                break;
-        }
-    }
+    boolean B0();
 
-    @Override // so
-    public final void c(Object obj, float f) {
-        float f2;
-        byte b = this.b;
-        u22 u22Var = this.c;
-        switch (b) {
-            case 0:
-                u22Var.i1 = f;
-                i22 i22Var = u22Var.I1;
-                if (i22Var != null) {
-                    if ((i22Var instanceof q72) || (u22Var.H1 instanceof q72)) {
-                        int max = Math.max(i22Var.getWidth(), u22Var.H1.getWidth());
-                        boolean z = u22Var.I1 instanceof q72;
-                        i22 i22Var2 = u22Var.H1;
-                        if (z) {
-                            i22Var2.setTranslationX((-max) * f);
-                            u22Var.I1.setTranslationX((1.0f - f) * max);
-                        } else {
-                            i22Var2.setTranslationX(max * f);
-                            u22Var.I1.setTranslationX((1.0f - f) * (-max));
-                        }
-                    } else {
-                        i22Var.setAlpha(f);
-                        u22Var.H1.setAlpha(1.0f - f);
-                        u22Var.I1.E(f);
-                        u22Var.H1.E(1.0f - Math.min(1.0f, f / 0.7f));
-                        iz izVar = u22Var.f3;
-                        if (izVar.m) {
-                            izVar.n = f;
-                            izVar.o = f;
-                        }
-                    }
-                    u22Var.d.invalidate();
-                    break;
-                }
-                break;
-            default:
-                p12 p12Var = u22Var.C2;
-                int childCount = p12Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    float f3 = (3 - i) * 32.0f;
-                    View childAt = p12Var.getChildAt(i);
-                    if (f > f3) {
-                        float f4 = f - f3;
-                        if (f4 <= 200.0f) {
-                            float f5 = f4 / 200.0f;
-                            f2 = a73.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(a73.j.getInterpolation(f5));
-                        } else {
-                            childAt.setAlpha(1.0f);
-                            float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (a73.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
-                        }
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    if (childAt instanceof l22) {
-                        ((l22) childAt).a.setAttachScale(f2);
-                    }
-                }
-                break;
-        }
-    }
+    void B1();
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(this.c.i1);
-            default:
-                return Float.valueOf(0.0f);
-        }
-    }
+    void C();
+
+    void D0(CharSequence charSequence, boolean z, boolean z2);
+
+    void E0();
+
+    boolean F0();
+
+    void H0();
+
+    void J0();
+
+    nx1 K();
+
+    void K0();
+
+    void M();
+
+    void N0(View view, CharSequence charSequence, boolean z);
+
+    void W0(CharSequence charSequence);
+
+    boolean Y0();
+
+    void a();
+
+    boolean a0();
+
+    void a1();
+
+    void c();
+
+    boolean d();
+
+    int e();
+
+    void f0();
+
+    TLRPC.Peer g();
+
+    void h();
+
+    void h0();
+
+    void i(float f);
+
+    void i1();
+
+    void k0();
+
+    void l(boolean z);
+
+    void l1();
+
+    void m();
+
+    void m1(int i);
+
+    void n();
+
+    void n1();
+
+    void p(CharSequence charSequence, boolean z, int i, int i2, long j);
+
+    TLRPC.TL_channels_sendAsPeers r();
+
+    void t(float f, int i);
+
+    void v0(int i);
+
+    void v1(boolean z);
+
+    void w();
+
+    int w0();
+
+    void w1(int i, int i2, int i3, long j, long j2, boolean z);
+
+    void x(boolean z);
+
+    TL_stories.StoryItem y0();
+
+    boolean z0(long j);
+
+    void z1();
 }

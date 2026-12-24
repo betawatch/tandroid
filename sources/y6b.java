@@ -1,31 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class y6b {
-    public fk7 a;
-    public k0c b;
-    public int c;
-    public int d;
-    public float e;
+import java.util.ArrayList;
 
-    public final void a(fk7 fk7Var) {
-        this.a = fk7Var;
-        if (fk7Var == null) {
-            this.c = p0c.u0(p0c.u8, this.b);
-            this.d = p0c.u0(p0c.m8, this.b);
-            this.c = fp2.f(this.e, this.c, 603979776);
-            this.d = fp2.f(this.e, this.d, -1);
-            return;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class y6b implements ot7 {
+    public final ArrayList a;
+
+    public y6b(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((x6b) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (((x6b) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((x6b) arrayList.get(i)).b;
+                    i++;
+                }
+            }
         }
-        int c = fk7Var.c(p0c.I.o());
-        int d = fk7Var.d(p0c.I.o());
-        k0c k0cVar = this.b;
-        int f = fp2.f(0.75f, d, c);
-        int u0 = bm.B(f) > 0.721f ? p0c.u0(p0c.p6, k0cVar) : p0c.a(0.08f, -0.08f, f);
-        this.c = u0;
-        this.d = bm.B(u0) > 0.721f ? -16777216 : -1;
-        this.c = fp2.f(this.e, this.c, 603979776);
-        this.d = fp2.f(this.e, this.d, -1);
+        alf.f(!z);
+    }
+
+    @Override // ot7
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override // ot7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || y6b.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((y6b) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override // ot7
+    public final void b(y67 y67Var) {
     }
 }

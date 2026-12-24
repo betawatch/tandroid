@@ -1,47 +1,39 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cwf extends pvf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class cwf extends h7g {
+    private static final cwf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-    public cwf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    static {
+        cwf cwfVar = new cwf();
+        zzb = cwfVar;
+        h7g.e(cwf.class, cwfVar);
     }
 
-    @Override // pvf, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        gwf gwfVar = new gwf(Executors.callable(runnable, null));
-        return new rvf(gwfVar, this.b.schedule(gwfVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        bwf bwfVar = new bwf(runnable);
-        return new rvf(bwfVar, this.b.scheduleAtFixedRate(bwfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        bwf bwfVar = new bwf(runnable);
-        return new rvf(bwfVar, this.b.scheduleWithFixedDelay(bwfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        gwf gwfVar = new gwf(callable);
-        return new rvf(gwfVar, this.b.schedule(gwfVar, j, timeUnit));
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new e9g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", nu7.r, "zzh"});
+        }
+        if (i2 == 3) {
+            return new cwf();
+        }
+        if (i2 == 4) {
+            return new j1f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

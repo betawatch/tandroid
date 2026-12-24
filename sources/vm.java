@@ -1,43 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class vm extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bn b;
+public final class vm extends ClickableSpan {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ vm(bn bnVar, byte b) {
-        this.a = b;
-        this.b = bnVar;
+    public vm(int i, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        Runnable runnable;
-        Runnable runnable2;
-        byte b = this.a;
-        bn bnVar = this.b;
-        switch (b) {
-            case 0:
-                bnVar.scaleAnimator = null;
-                bn.lockPositionChanging = false;
-                break;
-            case 1:
-                bnVar.scaleAnimator = null;
-                runnable = bnVar.removedAction;
-                if (runnable != null) {
-                    runnable2 = bnVar.removedAction;
-                    runnable2.run();
-                    bnVar.removedAction = null;
-                    break;
-                }
-                break;
-            default:
-                bnVar.moveAnimator = null;
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(this.a);
     }
 }

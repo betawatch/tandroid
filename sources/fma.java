@@ -1,54 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fma implements Application.ActivityLifecycleCallbacks {
-    public final cva a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class fma {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public fma(cva cvaVar) {
-        cvaVar.getClass();
-        this.a = cvaVar;
+    public fma(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    /* JADX WARN: Multi-variable type inference failed */
+    public fma(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public fma(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

@@ -1,46 +1,16 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ya1 implements VideoSink {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+public final class ya1 {
+    public final String a;
+    public final byte b;
+    public final ma1 c;
 
-    public /* synthetic */ ya1(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
-    }
-
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        switch (this.a) {
-            case 0:
-                boolean z = SystemClock.elapsedRealtime() - ((za1) this.b).r > 1000;
-                ((za1) this.b).r = SystemClock.elapsedRealtime();
-                ((za1) this.b).s = videoFrame.getRotatedWidth();
-                ((za1) this.b).w = videoFrame.getRotatedHeight();
-                ((za1) this.b).b.d.onFrame(videoFrame);
-                if (z && !((za1) this.b).x) {
-                    ((za1) this.b).x = true;
-                    bm.g3(((za1) this.b).y);
-                    break;
-                }
-                break;
-            default:
-                ((zh5) this.b).s = SystemClock.elapsedRealtime();
-                ((zh5) this.b).w = videoFrame.getRotatedWidth();
-                ((zh5) this.b).x = videoFrame.getRotatedHeight();
-                c0d c0dVar = ((zh5) this.b).c;
-                if (c0dVar != null) {
-                    c0dVar.d.onFrame(videoFrame);
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public ya1(String str, int i, ma1 ma1Var) {
+        this.a = str;
+        this.b = i;
+        this.c = ma1Var;
     }
 }

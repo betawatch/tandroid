@@ -1,110 +1,81 @@
 // default package
 
-import java.util.HashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e40 implements Runnable {
+public final class e40 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ f40 b;
 
-    public /* synthetic */ e40(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ e40(f40 f40Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = f40Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        jmc jmcVar;
         byte b = this.a;
-        long j = this.c;
-        long j2 = this.b;
-        Object obj = this.d;
+        f40 f40Var = this.b;
         switch (b) {
             case 0:
-                q40 q40Var = (q40) obj;
-                if (q40Var.G == 7) {
-                    long j3 = ((j2 - j) * 48000) / 1000;
-                    q40Var.p = j3;
-                    q40Var.r = 0L;
-                    q40Var.s = q40.t(j3);
-                    q40Var.j();
-                    break;
-                }
-                break;
-            case 1:
-                q40 q40Var2 = (q40) ((t30) obj).c;
-                if (j2 == q40Var2.o) {
-                    q40Var2.n = null;
-                    q40Var2.p += j;
-                    q40Var2.q = 0L;
-                    q40Var2.i.removeCallbacks(q40Var2.D);
-                    int i = q40Var2.G;
-                    if (i != 10) {
-                        if (i != 9) {
-                            if (!q40Var2.v) {
-                                if (i == 4) {
-                                    q40Var2.p();
-                                    break;
-                                }
-                            } else {
-                                q40Var2.v = false;
-                                q40Var2.j();
-                                break;
-                            }
-                        } else {
-                            q40Var2.c();
-                            q40Var2.v();
-                            break;
-                        }
-                    } else {
-                        q40Var2.c();
-                        q40Var2.v();
-                        q40Var2.m("cancelled");
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                ((eb2) obj).j0(j2, j);
-                break;
-            case 3:
-                ((cq3) obj).l(j2, Math.max(120L, j - j2));
-                break;
-            case 4:
-                pk7 pk7Var = (pk7) obj;
-                kp6 kp6Var = pk7Var.L1;
-                HashMap hashMap = pk7Var.N1;
-                if (j2 == 0) {
-                    ik7 ik7Var = (ik7) kp6Var.f(j);
-                    if (ik7Var != null) {
-                        pk7Var.P(ik7Var);
-                        pk7Var.K1.remove(ik7Var);
-                        kp6Var.l(j);
+                int i = f40Var.w + 1;
+                f40Var.w = i;
+                if (i != 1) {
+                    if (i == 2) {
+                        cn.h3(this, 2000L);
                         break;
                     }
                 } else {
-                    String str = j + "_" + j2;
-                    ik7 ik7Var2 = (ik7) hashMap.get(str);
-                    if (ik7Var2 != null) {
-                        pk7Var.P(ik7Var2);
-                        pk7Var.M1.remove(ik7Var2);
-                        hashMap.remove(str);
-                        break;
-                    }
+                    a50 a50Var = f40Var.L;
+                    a50Var.z2 = -1;
+                    a50Var.A2 = MediaController.x().y0.b0;
+                    f40Var.x = System.currentTimeMillis();
+                    cn.h3(this, 2000L);
+                    cn.g3(f40Var.I);
+                    break;
                 }
                 break;
             default:
-                ubd ubdVar = (ubd) obj;
-                ubdVar.h = j2;
-                ubdVar.n = j;
-                za zaVar = ubdVar.a;
-                if (zaVar != null && (jmcVar = zaVar.g3) != null && zaVar.H) {
-                    jmcVar.O(true);
+                a50 a50Var2 = f40Var.L;
+                m2d m2dVar = MediaController.x().m0;
+                long U = m2dVar == null ? 0L : m2dVar.U();
+                if (U != 0 && U != -9223372036854775807L) {
+                    float f = a50Var2.A2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - f40Var.x;
+                    f40Var.x = currentTimeMillis;
+                    long j2 = currentTimeMillis - f40Var.y;
+                    int i2 = f40Var.w;
+                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
+                    if (f2 < 0.0f) {
+                        f2 = 0.0f;
+                    }
+                    a50Var2.A2 = f2;
+                    fi7 fi7Var = MediaController.x().y0;
+                    if (fi7Var != null && fi7Var.U3()) {
+                        a50Var2.S0(fi7Var, false);
+                    }
+                    if (a50Var2.z2 == -1 && f40Var.w > 0) {
+                        if (j2 > 200 || a50Var2.A2 == 0.0f) {
+                            f40Var.y = currentTimeMillis;
+                            if (a50Var2.A2 == 0.0f) {
+                                MediaController.x().f0(MediaController.x().y0, 0.0f);
+                                m2d m2dVar2 = MediaController.x().m0;
+                                if (m2dVar2 != null) {
+                                    m2dVar2.f0();
+                                }
+                            } else {
+                                MediaController.x().f0(MediaController.x().y0, f2);
+                            }
+                        }
+                        if (f40Var.w > 0 && a50Var2.A2 > 0.0f) {
+                            cn.h3(f40Var.I, 16L);
+                            break;
+                        }
+                    }
+                } else {
+                    f40Var.x = System.currentTimeMillis();
                     break;
                 }
                 break;

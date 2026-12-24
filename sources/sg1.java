@@ -1,24 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class sg1 extends o8 {
-    public final /* synthetic */ fh1 p;
+import com.google.android.gms.common.api.Status;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sg1(fh1 fh1Var, rg1 rg1Var) {
-        super(rg1Var, -2, -2);
-        this.p = fh1Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sg1 implements mn8 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ sg1(byte b) {
+        this.a = b;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        fh1 fh1Var = this.p;
-        if (fh1Var.H0 != this) {
-            return;
+    @Override // mn8
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                hq.b.decrementAndGet();
+                break;
+            case 1:
+                hq.b.decrementAndGet();
+                break;
+            case 2:
+                hq.b.decrementAndGet();
+                break;
+            case 3:
+                hq.b.decrementAndGet();
+                break;
+            default:
+                hq.b.decrementAndGet();
+                break;
         }
-        b41.e();
-        fh1Var.H0 = null;
     }
 }

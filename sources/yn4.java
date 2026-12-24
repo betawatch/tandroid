@@ -1,97 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yn4 {
-    public final tj0 a;
-    public final xj0 b;
-    public uj0 c;
-    public final int d;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-    public yn4(vj0 vj0Var, xj0 xj0Var, long j, long j2, long j3, long j4, long j5, int i) {
-        this.b = xj0Var;
-        this.d = i;
-        this.a = new tj0(vj0Var, j, j2, j3, j4, j5);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class yn4 extends na {
+    public View.OnClickListener c;
+    public String d;
+    public String e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public String i;
+    public short j;
+    public int k;
+    public boolean l;
+    public TL_chatlists.TL_exportedChatlistInvite m;
+
+    public static yn4 b(int i, String str, boolean z) {
+        yn4 yn4Var = new yn4(4, false);
+        yn4Var.k = i;
+        yn4Var.d = str;
+        yn4Var.l = z;
+        return yn4Var;
     }
 
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    /* JADX WARN: Multi-variable type inference failed */
+    public static yn4 c(int i, String str, String str2, boolean z) {
+        yn4 yn4Var = new yn4(1, false);
+        yn4Var.g = z;
+        yn4Var.d = str;
+        yn4Var.i = str2;
+        yn4Var.j = i;
+        return yn4Var;
     }
 
-    public static int c(sd3 sd3Var, long j, b31 b31Var) {
-        if (j == sd3Var.d) {
-            return 0;
-        }
-        b31Var.a = j;
-        return 1;
+    public static yn4 d(String str) {
+        yn4 yn4Var = new yn4(TextUtils.isEmpty(str) ? 3 : 6, false);
+        yn4Var.d = str;
+        return yn4Var;
     }
 
-    public final int a(sd3 sd3Var, b31 b31Var) {
-        boolean z;
-        while (true) {
-            uj0 uj0Var = this.c;
-            uj0Var.getClass();
-            long j = uj0Var.f;
-            long j2 = uj0Var.g;
-            long j3 = uj0Var.h;
-            long j4 = j2 - j;
-            long j5 = this.d;
-            xj0 xj0Var = this.b;
-            if (j4 <= j5) {
-                this.c = null;
-                xj0Var.h();
-                return c(sd3Var, j, b31Var);
+    public final boolean equals(Object obj) {
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
+        if (this != obj) {
+            if (obj == null || yn4.class != obj.getClass()) {
+                return false;
             }
-            long j6 = j3 - sd3Var.d;
-            if (j6 < 0 || j6 > 262144) {
-                z = false;
-            } else {
-                sd3Var.m((int) j6, false);
-                z = true;
+            yn4 yn4Var = (yn4) obj;
+            int i = this.a;
+            if (i != yn4Var.a) {
+                return false;
             }
-            if (!z) {
-                return c(sd3Var, j3, b31Var);
-            }
-            sd3Var.f = 0;
-            wj0 b = xj0Var.b(sd3Var, uj0Var.b);
-            int i = b.a;
-            long j7 = b.b;
-            long j8 = b.c;
-            if (i == -3) {
-                this.c = null;
-                xj0Var.h();
-                return c(sd3Var, j3, b31Var);
-            }
-            if (i == -2) {
-                uj0Var.d = j7;
-                uj0Var.f = j8;
-                uj0Var.h = uj0.a(uj0Var.b, j7, uj0Var.e, j8, uj0Var.g, uj0Var.c);
-            } else {
-                if (i != -1) {
-                    if (i != 0) {
-                        cub.b("Invalid case");
-                        return 0;
-                    }
-                    long j9 = j8 - sd3Var.d;
-                    if (j9 >= 0 && j9 <= 262144) {
-                        sd3Var.m((int) j9, false);
-                    }
-                    this.c = null;
-                    xj0Var.h();
-                    return c(sd3Var, j8, b31Var);
+            if (i == 11) {
+                if (!TextUtils.equals(this.d, yn4Var.d) || !TextUtils.equals(this.e, yn4Var.e)) {
+                    return false;
                 }
-                uj0Var.e = j7;
-                uj0Var.g = j8;
-                uj0Var.h = uj0.a(uj0Var.b, uj0Var.d, j7, uj0Var.f, j8, uj0Var.c);
+            } else {
+                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, yn4Var.d)) {
+                    return false;
+                }
+                int i2 = this.a;
+                if (i2 == 0) {
+                    if (this.f != yn4Var.f) {
+                        return false;
+                    }
+                } else if (i2 == 1) {
+                    if (this.h != yn4Var.h || !TextUtils.equals(this.i, yn4Var.i) || this.j != yn4Var.j) {
+                        return false;
+                    }
+                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = yn4Var.m)) {
+                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
+                        return false;
+                    }
+                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
+                    boolean z = tL_exportedChatlistInvite3.revoked;
+                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = yn4Var.m;
+                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != yn4Var.m.peers.size()) {
+                        return false;
+                    }
+                }
             }
         }
-    }
-
-    public final void d(long j) {
-        uj0 uj0Var = this.c;
-        if (uj0Var == null || uj0Var.a != j) {
-            tj0 tj0Var = this.a;
-            this.c = new uj0(j, tj0Var.a.c(j), tj0Var.c, tj0Var.d, tj0Var.e, tj0Var.f);
-        }
+        return true;
     }
 }

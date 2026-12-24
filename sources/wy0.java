@@ -1,31 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wy0 extends FrameLayout implements jz0 {
-    public final jz0 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wy0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sz0 b;
 
-    public wy0(jz0 jz0Var) {
-        super(jz0Var.getContext());
-        this.a = jz0Var;
+    public /* synthetic */ wy0(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
-    @Override // jz0
-    public RectF getRect() {
-        return this.a.getRect();
-    }
-
-    @Override // jz0
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
-    }
-
-    @Override // jz0
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
+            case 0:
+                hy0 webView = sz0Var.H.getWebView();
+                if (webView != null) {
+                    webView.reload();
+                    break;
+                }
+                break;
+            default:
+                sz0Var.w();
+                break;
+        }
     }
 }

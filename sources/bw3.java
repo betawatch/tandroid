@@ -1,39 +1,21 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bw3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
+public final class bw3 extends l86 {
+    public final aw3 e;
 
-    public bw3(Handler handler) {
-        this.a = handler;
+    public bw3(aw3 aw3Var) {
+        this.e = aw3Var;
     }
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
+    @Override // l86
+    public final boolean k() {
+        return false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
-            }
-        }
+    @Override // l86
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

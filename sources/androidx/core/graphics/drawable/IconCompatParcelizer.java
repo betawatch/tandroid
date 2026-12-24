@@ -6,16 +6,16 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class IconCompatParcelizer {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static IconCompat read(orc orcVar) {
+    public static IconCompat read(wzc wzcVar) {
         IconCompat iconCompat = new IconCompat();
-        iconCompat.a = orcVar.f(iconCompat.a, 1);
+        iconCompat.a = wzcVar.f(iconCompat.a, 1);
         byte[] bArr = iconCompat.c;
-        if (orcVar.e(2)) {
-            Parcel parcel = ((prc) orcVar).e;
+        if (wzcVar.e(2)) {
+            Parcel parcel = ((xzc) wzcVar).e;
             int readInt = parcel.readInt();
             if (readInt < 0) {
                 bArr = null;
@@ -26,18 +26,18 @@ public class IconCompatParcelizer {
             }
         }
         iconCompat.c = bArr;
-        iconCompat.d = orcVar.g(iconCompat.d, 3);
-        iconCompat.e = orcVar.f(iconCompat.e, 4);
-        iconCompat.f = orcVar.f(iconCompat.f, 5);
-        iconCompat.g = (ColorStateList) orcVar.g(iconCompat.g, 6);
+        iconCompat.d = wzcVar.g(iconCompat.d, 3);
+        iconCompat.e = wzcVar.f(iconCompat.e, 4);
+        iconCompat.f = wzcVar.f(iconCompat.f, 5);
+        iconCompat.g = (ColorStateList) wzcVar.g(iconCompat.g, 6);
         String str = iconCompat.i;
-        if (orcVar.e(7)) {
-            str = ((prc) orcVar).e.readString();
+        if (wzcVar.e(7)) {
+            str = ((xzc) wzcVar).e.readString();
         }
         iconCompat.i = str;
         String str2 = iconCompat.j;
-        if (orcVar.e(8)) {
-            str2 = ((prc) orcVar).e.readString();
+        if (wzcVar.e(8)) {
+            str2 = ((xzc) wzcVar).e.readString();
         }
         iconCompat.j = str2;
         iconCompat.h = PorterDuff.Mode.valueOf(iconCompat.i);
@@ -48,7 +48,7 @@ public class IconCompatParcelizer {
                     iconCompat.b = parcelable;
                     return iconCompat;
                 }
-                vi6.i("Invalid icon");
+                wo6.j("Invalid icon");
                 return null;
             case 0:
             default:
@@ -81,8 +81,8 @@ public class IconCompatParcelizer {
         }
     }
 
-    public static void write(IconCompat iconCompat, orc orcVar) {
-        orcVar.getClass();
+    public static void write(IconCompat iconCompat, wzc wzcVar) {
+        wzcVar.getClass();
         iconCompat.i = iconCompat.h.name();
         switch (iconCompat.a) {
             case -1:
@@ -105,40 +105,40 @@ public class IconCompatParcelizer {
         }
         int i = iconCompat.a;
         if (-1 != i) {
-            orcVar.j(i, 1);
+            wzcVar.j(i, 1);
         }
         byte[] bArr = iconCompat.c;
         if (bArr != null) {
-            orcVar.i(2);
-            Parcel parcel = ((prc) orcVar).e;
+            wzcVar.i(2);
+            Parcel parcel = ((xzc) wzcVar).e;
             parcel.writeInt(bArr.length);
             parcel.writeByteArray(bArr);
         }
         Parcelable parcelable = iconCompat.d;
         if (parcelable != null) {
-            orcVar.k(parcelable, 3);
+            wzcVar.k(parcelable, 3);
         }
         int i2 = iconCompat.e;
         if (i2 != 0) {
-            orcVar.j(i2, 4);
+            wzcVar.j(i2, 4);
         }
         int i3 = iconCompat.f;
         if (i3 != 0) {
-            orcVar.j(i3, 5);
+            wzcVar.j(i3, 5);
         }
         ColorStateList colorStateList = iconCompat.g;
         if (colorStateList != null) {
-            orcVar.k(colorStateList, 6);
+            wzcVar.k(colorStateList, 6);
         }
         String str = iconCompat.i;
         if (str != null) {
-            orcVar.i(7);
-            ((prc) orcVar).e.writeString(str);
+            wzcVar.i(7);
+            ((xzc) wzcVar).e.writeString(str);
         }
         String str2 = iconCompat.j;
         if (str2 != null) {
-            orcVar.i(8);
-            ((prc) orcVar).e.writeString(str2);
+            wzcVar.i(8);
+            ((xzc) wzcVar).e.writeString(str2);
         }
     }
 }

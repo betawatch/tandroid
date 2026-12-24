@@ -1,30 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class o56 extends rfb {
-    public final /* synthetic */ y56 A0;
+public final class o56 extends lp9 {
+    public final /* synthetic */ di6 a;
+    public final /* synthetic */ a66 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o56(y56 y56Var, Context context, PointF pointF, float f, float f2, jya jyaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, jyaVar, document, obj);
-        this.A0 = y56Var;
+    public o56(a66 a66Var, di6 di6Var) {
+        this.b = a66Var;
+        this.a = di6Var;
     }
 
-    @Override // rfb
-    public final void q(cd9 cd9Var) {
-        PhotoViewer photoViewer = ((sm8) this.A0).V1;
-        ctc ctcVar = photoViewer.G2;
-        if (ctcVar == null) {
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        a66 a66Var = this.b;
+        a66Var.E0();
+        if (!a66Var.K1 || a66Var.J1) {
             return;
         }
-        long S = ctcVar.S();
-        long j = photoViewer.t8;
-        cd9Var.Q(S - (j > 0 ? j / 1000 : 0L));
+        if (a66Var.L1 - this.a.M0() < 10) {
+            a66Var.A0();
+        }
     }
 }

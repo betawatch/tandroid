@@ -1,0 +1,783 @@
+// default package
+
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.PrivacySettingsActivity;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class r49 extends to9 {
+    public final Context c;
+    public final /* synthetic */ PrivacyControlActivity d;
+
+    public r49(PrivacyControlActivity privacyControlActivity, Context context) {
+        this.d = privacyControlActivity;
+        this.c = context;
+    }
+
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int b = vp9Var.b();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        if (b == privacyControlActivity.g0) {
+            i7 = ((e) privacyControlActivity).currentAccount;
+            if (!j03.r(i7).t(3)) {
+                return true;
+            }
+        }
+        i = privacyControlActivity.currentPhotoForRestRow;
+        if (b == i || b == privacyControlActivity.e0) {
+            return true;
+        }
+        i2 = privacyControlActivity.photoForRestRow;
+        if (b == i2) {
+            return true;
+        }
+        i3 = privacyControlActivity.readRow;
+        if (b == i3) {
+            return true;
+        }
+        i4 = privacyControlActivity.showGiftIconRow;
+        if (b == i4 || b == privacyControlActivity.j0 || b == privacyControlActivity.s0 || b == privacyControlActivity.t0 || b == privacyControlActivity.u0 || b == privacyControlActivity.r0 || b == privacyControlActivity.q0) {
+            return true;
+        }
+        if (privacyControlActivity.H == 12 && privacyControlActivity.G0()) {
+            return false;
+        }
+        i5 = privacyControlActivity.nobodyRow;
+        if (b == i5 || b == privacyControlActivity.T || b == privacyControlActivity.l0) {
+            return true;
+        }
+        i6 = privacyControlActivity.everybodyRow;
+        return b == i6 || b == privacyControlActivity.Y || b == privacyControlActivity.X;
+    }
+
+    public final int E(ArrayList arrayList) {
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            long longValue = ((Long) arrayList.get(i2)).longValue();
+            if (longValue > 0) {
+                i++;
+            } else {
+                TLRPC.Chat N0 = this.d.getMessagesController().N0(Long.valueOf(-longValue));
+                if (N0 != null) {
+                    i += N0.participants_count;
+                }
+            }
+        }
+        return i;
+    }
+
+    @Override // zo9
+    public final int b() {
+        return this.d.w0;
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        PrivacyControlActivity privacyControlActivity = this.d;
+        if (i == privacyControlActivity.X || i == privacyControlActivity.Y || i == privacyControlActivity.g0 || i == privacyControlActivity.j0) {
+            return 0;
+        }
+        if (i == privacyControlActivity.Z || i == privacyControlActivity.U || i == privacyControlActivity.V || i == privacyControlActivity.o0 || i == privacyControlActivity.h0 || i == privacyControlActivity.e0 || i == privacyControlActivity.i0 || i == privacyControlActivity.k0) {
+            return 1;
+        }
+        i2 = privacyControlActivity.setBirthdayRow;
+        if (i == i2 || i == privacyControlActivity.p0 || i == privacyControlActivity.v0) {
+            return 1;
+        }
+        if (i == privacyControlActivity.S || i == privacyControlActivity.m0 || i == privacyControlActivity.W || i == privacyControlActivity.f0 || i == privacyControlActivity.a0) {
+            return 2;
+        }
+        i3 = privacyControlActivity.giftTypesHeaderRow;
+        if (i == i3) {
+            return 2;
+        }
+        i4 = privacyControlActivity.everybodyRow;
+        if (i == i4 || i == privacyControlActivity.T) {
+            return 3;
+        }
+        i5 = privacyControlActivity.nobodyRow;
+        if (i == i5 || i == privacyControlActivity.l0 || i == privacyControlActivity.b0 || i == privacyControlActivity.c0) {
+            return 3;
+        }
+        if (i == privacyControlActivity.R) {
+            return 4;
+        }
+        if (i == privacyControlActivity.d0) {
+            return 5;
+        }
+        i6 = privacyControlActivity.photoForRestRow;
+        if (i == i6) {
+            return 6;
+        }
+        i7 = privacyControlActivity.currentPhotoForRestRow;
+        if (i == i7) {
+            return 7;
+        }
+        i8 = privacyControlActivity.readRow;
+        if (i == i8) {
+            return 8;
+        }
+        i9 = privacyControlActivity.showGiftIconRow;
+        if (i == i9 || i == privacyControlActivity.s0 || i == privacyControlActivity.t0 || i == privacyControlActivity.u0 || i == privacyControlActivity.q0 || i == privacyControlActivity.r0) {
+            return 8;
+        }
+        i10 = privacyControlActivity.priceRow;
+        if (i == i10) {
+            return 9;
+        }
+        return i == privacyControlActivity.n0 ? 10 : 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:153:0x0235, code lost:
+    
+        if (r16.d.getUserConfig().p() == false) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:186:0x031b, code lost:
+    
+        if (r16.d.getUserConfig().p() == false) goto L166;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0252  */
+    /* JADX WARN: Removed duplicated region for block: B:127:0x0274  */
+    /* JADX WARN: Removed duplicated region for block: B:171:0x0338  */
+    /* JADX WARN: Removed duplicated region for block: B:176:0x034c  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0365  */
+    /* JADX WARN: Removed duplicated region for block: B:88:? A[RETURN, SYNTHETIC] */
+    @Override // zo9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(vp9 vp9Var, int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15 = vp9Var.f;
+        final byte b = 1;
+        r14 = 0;
+        int i16 = 0;
+        r14 = 0;
+        int i17 = 0;
+        r14 = 0;
+        int i18 = 0;
+        r14 = 0;
+        int i19 = 0;
+        r14 = 0;
+        int i20 = 0;
+        if (i15 == 0) {
+            b7c b7cVar = (b7c) vp9Var.a;
+            n9c.X(b7cVar.getTextView(), l8c.A6, this.d.getResourceProvider());
+            PrivacyControlActivity privacyControlActivity = this.d;
+            if (i == privacyControlActivity.X) {
+                String G = privacyControlActivity.L.size() != 0 ? xo6.G(E(this.d.L), "Users", new Object[0]) : xo6.M0(2131751084, null);
+                PrivacyControlActivity privacyControlActivity2 = this.d;
+                if (privacyControlActivity2.I[privacyControlActivity2.N == 2 ? (char) 0 : (char) 1]) {
+                    ArrayList arrayList = privacyControlActivity2.L;
+                    G = (arrayList == null || arrayList.isEmpty()) ? xo6.a0(null, null, 2131746343, new Object[0]) : xo6.a0(null, null, 2131746342, G);
+                }
+                PrivacyControlActivity privacyControlActivity3 = this.d;
+                if (privacyControlActivity3.H != 10) {
+                    boolean[] zArr = privacyControlActivity3.J;
+                    byte b2 = privacyControlActivity3.N;
+                    if (zArr[b2] && b2 != 0) {
+                        ArrayList arrayList2 = privacyControlActivity3.L;
+                        G = (arrayList2 == null || arrayList2.isEmpty()) ? xo6.a0(null, null, 2131746330, new Object[0]) : xo6.a0(null, null, 2131746329, G);
+                    }
+                }
+                int i21 = this.d.H;
+                if (i21 == 10) {
+                    b7cVar.c(xo6.M0(2131746312, null), G, false, false);
+                } else if (i21 == 0 || i21 == 4 || i21 == 9 || i21 == 14) {
+                    b7cVar.c(xo6.M0(2131754221, null), G, false, this.d.Y != -1);
+                } else {
+                    b7cVar.c(xo6.M0(2131754222, null), G, false, this.d.Y != -1);
+                }
+                if (this.d.H == 12) {
+                    b7cVar.setEnabled(!r0.G0());
+                    return;
+                }
+                return;
+            }
+            if (i != privacyControlActivity.Y) {
+                if (i == privacyControlActivity.g0) {
+                    i2 = ((e) privacyControlActivity).currentAccount;
+                    b7cVar.c(xo6.M0(2131746362, null), j03.r(i2).t(3) ? xo6.M0(2131748415, null) : PrivacySettingsActivity.I0(this.d.getAccountInstance(), 3), false, false);
+                    return;
+                } else {
+                    if (i == privacyControlActivity.j0) {
+                        b7cVar.b(xo6.M0(privacyControlActivity.getUserConfig().p() ? 2131746376 : 2131746377, null), false);
+                        n9c.X(b7cVar.getTextView(), l8c.h6, this.d.getResourceProvider());
+                        return;
+                    }
+                    return;
+                }
+            }
+            String G2 = privacyControlActivity.M.size() != 0 ? xo6.G(E(this.d.M), "Users", new Object[0]) : xo6.M0(2131751084, null);
+            PrivacyControlActivity privacyControlActivity4 = this.d;
+            boolean[] zArr2 = privacyControlActivity4.J;
+            byte b3 = privacyControlActivity4.N;
+            if (zArr2[b3] && b3 == 0) {
+                ArrayList arrayList3 = privacyControlActivity4.M;
+                G2 = (arrayList3 == null || arrayList3.isEmpty()) ? xo6.a0(null, null, 2131746330, new Object[0]) : xo6.a0(null, null, 2131746329, G2);
+            }
+            int i22 = this.d.H;
+            if (i22 == 0 || i22 == 4 || i22 == 9 || i22 == 14) {
+                b7cVar.c(xo6.M0(2131747922, null), G2, false, false);
+            } else {
+                b7cVar.c(xo6.M0(2131747923, null), G2, false, false);
+            }
+            if (this.d.H == 12) {
+                b7cVar.setEnabled(!r0.G0());
+                return;
+            }
+            return;
+        }
+        if (i15 == 1) {
+            s5c s5cVar = (s5c) vp9Var.a;
+            PrivacyControlActivity privacyControlActivity5 = this.d;
+            if (i == privacyControlActivity5.V) {
+                s5cVar.setText(xo6.M0(2131746313, null));
+            } else {
+                if (i == privacyControlActivity5.U) {
+                    int i23 = privacyControlActivity5.H;
+                    if (i23 == 10) {
+                        String M0 = xo6.M0(2131746371, null);
+                        final byte b4 = r14 ? (byte) 1 : (byte) 0;
+                        s5cVar.setText(cn.R2(M0, -1, 0, new Runnable(this) { // from class: p49
+                            public final /* synthetic */ r49 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b5 = b4;
+                                r49 r49Var = this.b;
+                                switch (b5) {
+                                    case 0:
+                                        r49Var.d.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                                        break;
+                                    default:
+                                        PrivacyControlActivity privacyControlActivity6 = r49Var.d;
+                                        privacyControlActivity6.showDialog((i01) el.l(privacyControlActivity6.getParentActivity(), xo6.M0(2131751161, null), xo6.M0(2131751166, null), null, new q49(r49Var, (byte) 1), null, false, false, privacyControlActivity6.getResourceProvider()).b);
+                                        break;
+                                }
+                            }
+                        }, null));
+                    } else if (i23 == 8) {
+                        s5cVar.setText(xo6.M0(2131746320, null));
+                    }
+                }
+                i3 = privacyControlActivity5.setBirthdayRow;
+                if (i == i3) {
+                    s5cVar.setText(cn.H2(cn.R2(xo6.M0(2131746420, null), -1, 0, new Runnable(this) { // from class: p49
+                        public final /* synthetic */ r49 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b5 = b;
+                            r49 r49Var = this.b;
+                            switch (b5) {
+                                case 0:
+                                    r49Var.d.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                                    break;
+                                default:
+                                    PrivacyControlActivity privacyControlActivity6 = r49Var.d;
+                                    privacyControlActivity6.showDialog((i01) el.l(privacyControlActivity6.getParentActivity(), xo6.M0(2131751161, null), xo6.M0(2131751166, null), null, new q49(r49Var, (byte) 1), null, false, false, privacyControlActivity6.getResourceProvider()).b);
+                                    break;
+                            }
+                        }
+                    }, null), true));
+                } else {
+                    PrivacyControlActivity privacyControlActivity6 = this.d;
+                    if (i == privacyControlActivity6.U) {
+                        int i24 = privacyControlActivity6.H;
+                        if (i24 == 6) {
+                            if (privacyControlActivity6.N == 1 && privacyControlActivity6.O == 1) {
+                                s5cVar.setText(xo6.M0(2131746350, null));
+                            } else {
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                                Locale locale = Locale.ENGLISH;
+                                String concat = "https://t.me/+".concat(this.d.getUserConfig().d());
+                                SpannableString spannableString = new SpannableString(concat);
+                                spannableString.setSpan(new q1((Object) this, (Object) concat, (byte) 7), 0, concat.length(), 33);
+                                spannableStringBuilder.append((CharSequence) xo6.M0(2131746352, null)).append((CharSequence) "\n\n").append((CharSequence) xo6.M0(2131746349, null)).append((CharSequence) "\n").append((CharSequence) spannableString);
+                                s5cVar.setText(spannableStringBuilder);
+                            }
+                        } else if (i24 == 5) {
+                            s5cVar.setText(xo6.M0(2131746397, null));
+                        } else if (i24 == 4) {
+                            s5cVar.setText(xo6.M0(2131746339, null));
+                        } else if (i24 == 9) {
+                            s5cVar.setText(xo6.M0(2131746428, null));
+                        } else if (i24 == 14) {
+                            s5cVar.setText(xo6.M0(2131746365, null));
+                        } else if (i24 == 11) {
+                            s5cVar.setText(xo6.M0(2131746422, null));
+                        } else if (i24 == 12) {
+                            s5cVar.setText(xo6.M0(2131746391, null));
+                        } else if (i24 == 3) {
+                            s5cVar.setText(xo6.M0(2131746411, null));
+                        } else if (i24 == 2) {
+                            s5cVar.setText(xo6.M0(2131742222, null));
+                        } else if (i24 == 1) {
+                            s5cVar.setText(xo6.M0(2131742224, null));
+                        } else {
+                            s5cVar.setText(xo6.M0(2131751608, null));
+                        }
+                    } else if (i == privacyControlActivity6.Z) {
+                        int i25 = privacyControlActivity6.H;
+                        if (i25 == 6) {
+                            s5cVar.setText(xo6.M0(2131746351, null));
+                        } else if (i25 == 5) {
+                            s5cVar.setText(xo6.M0(2131746396, null));
+                        } else if (i25 == 4) {
+                            byte b5 = privacyControlActivity6.N;
+                            if (b5 == 2) {
+                                s5cVar.setText(cn.W2(xo6.M0(2131746336, null)));
+                            } else if (b5 == 0) {
+                                s5cVar.setText(cn.W2(xo6.M0(2131746338, null)));
+                            } else {
+                                s5cVar.setText(xo6.M0(2131746337, null));
+                            }
+                        } else if (i25 == 3) {
+                            s5cVar.setText(xo6.M0(2131751606, null));
+                        } else if (i25 == 9) {
+                            s5cVar.setText(xo6.M0(2131746429, null));
+                        } else if (i25 == 14) {
+                            s5cVar.setText(xo6.M0(2131746366, null));
+                        } else if (i25 == 11) {
+                            s5cVar.setText(xo6.M0(2131746421, null));
+                        } else if (i25 == 2) {
+                            s5cVar.setText(xo6.M0(2131751609, null));
+                        } else if (i25 == 1) {
+                            s5cVar.setText(xo6.M0(2131751604, null));
+                        } else if (i25 == 12) {
+                            s5cVar.setText(xo6.M0(2131751605, null));
+                        } else if (i25 == 8) {
+                            s5cVar.setText(xo6.M0(2131746319, null));
+                        } else if (i25 == 10) {
+                            s5cVar.setText(xo6.M0(2131746310, null));
+                        } else {
+                            s5cVar.setText(xo6.M0(2131751603, null));
+                        }
+                    } else if (i == privacyControlActivity6.e0) {
+                        s5cVar.setText(xo6.M0(2131746828, null));
+                    } else if (i == privacyControlActivity6.i0) {
+                        s5cVar.setText(xo6.M0(2131748951, null));
+                    } else if (i == privacyControlActivity6.k0) {
+                        s5cVar.setText(xo6.M0(privacyControlActivity6.getUserConfig().p() ? 2131746374 : 2131746375, null));
+                    } else if (i == privacyControlActivity6.o0) {
+                        float f = privacyControlActivity6.getMessagesController().r4.X1.f() / 1000.0f;
+                        PrivacyControlActivity privacyControlActivity7 = this.d;
+                        s5cVar.setText(xo6.a0(null, null, 2131746308, fc.R0(this.d.getMessagesController().r4.X1.f()), String.valueOf(((int) (((privacyControlActivity7.Q * f) / 1000.0d) * privacyControlActivity7.getMessagesController().r4.H3.i)) / 100.0d)));
+                    } else if (i == privacyControlActivity6.p0) {
+                        SpannableString spannableString2 = new SpannableString("g");
+                        pr2 pr2Var = new pr2(R.drawable.msg_input_gift, 0);
+                        pr2Var.L = 0.583f;
+                        pr2Var.M = 0.583f;
+                        spannableString2.setSpan(pr2Var, 0, 1, 33);
+                        s5cVar.setText(xo6.V(null, null, 2131746389, spannableString2));
+                    } else if (i == privacyControlActivity6.v0) {
+                        s5cVar.setText(xo6.M0(2131746385, null));
+                    }
+                }
+            }
+            n9c.h(l8c.U6, null, s5cVar);
+            return;
+        }
+        if (i15 == 2) {
+            xr5 xr5Var = (xr5) vp9Var.a;
+            PrivacyControlActivity privacyControlActivity8 = this.d;
+            if (i != privacyControlActivity8.S) {
+                if (i == privacyControlActivity8.W) {
+                    if (privacyControlActivity8.H == 10) {
+                        xr5Var.setText(xo6.M0(2131746311, null));
+                        return;
+                    } else {
+                        xr5Var.setText(xo6.M0(2131754424, null));
+                        return;
+                    }
+                }
+                if (i == privacyControlActivity8.f0) {
+                    xr5Var.setText(xo6.M0(2131746361, null));
+                    return;
+                }
+                if (i == privacyControlActivity8.a0) {
+                    xr5Var.setText(xo6.M0(2131746347, null));
+                    return;
+                }
+                if (i == privacyControlActivity8.m0) {
+                    xr5Var.setText(xo6.M0(2131746309, null));
+                    return;
+                }
+                i4 = privacyControlActivity8.giftTypesHeaderRow;
+                if (i == i4) {
+                    xr5Var.setText(xo6.M0(2131746386, null));
+                    return;
+                }
+                return;
+            }
+            int i26 = privacyControlActivity8.H;
+            if (i26 == 6) {
+                xr5Var.setText(xo6.M0(2131746348, null));
+                return;
+            }
+            if (i26 == 5) {
+                xr5Var.setText(xo6.M0(2131746393, null));
+                return;
+            }
+            if (i26 == 4) {
+                xr5Var.setText(xo6.M0(2131746335, null));
+                return;
+            }
+            if (i26 == 9) {
+                xr5Var.setText(xo6.M0(2131746427, null));
+                return;
+            }
+            if (i26 == 14) {
+                xr5Var.setText(xo6.M0(2131746364, null));
+                return;
+            }
+            if (i26 == 3) {
+                xr5Var.setText(xo6.M0(2131747316, null));
+                return;
+            }
+            if (i26 == 2) {
+                xr5Var.setText(xo6.M0(2131742223, null));
+                return;
+            }
+            if (i26 == 1) {
+                xr5Var.setText(xo6.M0(2131742225, null));
+                return;
+            }
+            if (i26 == 8) {
+                xr5Var.setText(xo6.M0(2131746317, null));
+                return;
+            }
+            if (i26 == 10) {
+                xr5Var.setText(xo6.M0(2131746370, null));
+                return;
+            }
+            if (i26 == 11) {
+                xr5Var.setText(xo6.M0(2131746417, null));
+                return;
+            } else if (i26 == 12) {
+                xr5Var.setText(xo6.M0(2131746388, null));
+                return;
+            } else {
+                xr5Var.setText(xo6.M0(2131748648, null));
+                return;
+            }
+        }
+        if (i15 != 3) {
+            if (i15 != 8) {
+                if (i15 == 9) {
+                    n6b n6bVar = (n6b) vp9Var.a;
+                    i14 = this.d.priceRow;
+                    if (i == i14) {
+                        int[] a = n6b.a(new int[]{1, 10, 50, 100, j38.d3, j38.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, (int) this.d.getMessagesController().r4.W1.f());
+                        xc8 xc8Var = new xc8(this, (byte) 20);
+                        m6b m6bVar = new m6b();
+                        m6bVar.c = a;
+                        m6bVar.d = (byte) 20;
+                        m6bVar.e = xc8Var;
+                        PrivacyControlActivity privacyControlActivity9 = this.d;
+                        n6bVar.d((int) Utilities.k(privacyControlActivity9.Q, privacyControlActivity9.getMessagesController().r4.W1.f(), 1L), m6bVar, new q49(this, r14 ? (byte) 1 : (byte) 0));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            g5c g5cVar = (g5c) vp9Var.a;
+            g5cVar.setCheckBoxIcon(0);
+            i12 = this.d.readRow;
+            if (i == i12) {
+                g5cVar.f(xo6.M0(2131748952, null), this.d.G0, false);
+                return;
+            }
+            i13 = this.d.showGiftIconRow;
+            if (i == i13) {
+                g5cVar.f(xo6.M0(2131746390, null), this.d.I0, false);
+                return;
+            }
+            PrivacyControlActivity privacyControlActivity10 = this.d;
+            if (i == privacyControlActivity10.q0) {
+                g5cVar.f(xo6.M0(2131746381, null), this.d.K0, true);
+                if (!this.d.getUserConfig().p() && this.d.K0) {
+                    i16 = R.drawable.permission_locked;
+                }
+                g5cVar.setCheckBoxIcon(i16);
+                return;
+            }
+            if (i == privacyControlActivity10.r0) {
+                g5cVar.f(xo6.M0(2131746384, null), this.d.M0, true);
+                if (!this.d.getUserConfig().p() && this.d.M0) {
+                    i17 = R.drawable.permission_locked;
+                }
+                g5cVar.setCheckBoxIcon(i17);
+                return;
+            }
+            if (i == privacyControlActivity10.s0) {
+                g5cVar.f(xo6.M0(2131746382, null), this.d.O0, true);
+                if (!this.d.getUserConfig().p() && this.d.O0) {
+                    i18 = R.drawable.permission_locked;
+                }
+                g5cVar.setCheckBoxIcon(i18);
+                return;
+            }
+            if (i == privacyControlActivity10.t0) {
+                g5cVar.f(xo6.M0(2131746387, null), this.d.Q0, true);
+                if (!this.d.getUserConfig().p() && this.d.Q0) {
+                    i19 = R.drawable.permission_locked;
+                }
+                g5cVar.setCheckBoxIcon(i19);
+                return;
+            }
+            if (i == privacyControlActivity10.u0) {
+                g5cVar.f(xo6.M0(2131746383, null), this.d.S0, false);
+                if (!this.d.getUserConfig().p() && this.d.S0) {
+                    i20 = R.drawable.permission_locked;
+                }
+                g5cVar.setCheckBoxIcon(i20);
+                return;
+            }
+            return;
+        }
+        ck9 ck9Var = (ck9) vp9Var.a;
+        ck9Var.setRadioIcon(null);
+        i5 = this.d.everybodyRow;
+        if (i != i5) {
+            PrivacyControlActivity privacyControlActivity11 = this.d;
+            if (i != privacyControlActivity11.T) {
+                i11 = privacyControlActivity11.nobodyRow;
+                if (i != i11) {
+                    PrivacyControlActivity privacyControlActivity12 = this.d;
+                    if (i != privacyControlActivity12.l0) {
+                        if (i == privacyControlActivity12.c0) {
+                            ck9Var.c(xo6.M0(2131748665, null), this.d.O == 1, false);
+                        } else if (i == privacyControlActivity12.b0) {
+                            ck9Var.c(xo6.M0(2131748655, null), this.d.O == 0, true);
+                        }
+                        if (this.d.H != 12) {
+                            ck9Var.b(null, !r0.G0());
+                            return;
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+        i6 = this.d.everybodyRow;
+        PrivacyControlActivity privacyControlActivity13 = this.d;
+        if (i == i6) {
+            if (privacyControlActivity13.H == 3) {
+                ck9Var.c(xo6.M0(2131747315, null), this.d.N == 0, true);
+            } else {
+                ck9Var.c(xo6.M0(2131748655, null), this.d.N == 0, true);
+            }
+        } else if (i == privacyControlActivity13.T) {
+            if (privacyControlActivity13.H != 8 || privacyControlActivity13.getUserConfig().p()) {
+                PrivacyControlActivity privacyControlActivity14 = this.d;
+                if (privacyControlActivity14.H == 10) {
+                    if (!privacyControlActivity14.getMessagesController().r4.C2.f) {
+                    }
+                }
+                i7 = this.d.H;
+                if (i7 != 3) {
+                    String M02 = xo6.M0(2131747320, null);
+                    PrivacyControlActivity privacyControlActivity15 = this.d;
+                    boolean z = privacyControlActivity15.N == 2;
+                    i10 = privacyControlActivity15.nobodyRow;
+                    ck9Var.c(M02, z, (i10 == -1 && this.d.l0 == -1) ? false : true);
+                } else if (i7 == 10) {
+                    String M03 = xo6.M0(2131746372, null);
+                    PrivacyControlActivity privacyControlActivity16 = this.d;
+                    boolean z2 = privacyControlActivity16.N == 2;
+                    i9 = privacyControlActivity16.nobodyRow;
+                    ck9Var.c(M03, z2, (i9 == -1 && this.d.l0 == -1) ? false : true);
+                } else {
+                    String M04 = xo6.M0(2131748665, null);
+                    PrivacyControlActivity privacyControlActivity17 = this.d;
+                    boolean z3 = privacyControlActivity17.N == 2;
+                    i8 = privacyControlActivity17.nobodyRow;
+                    ck9Var.c(M04, z3, (i8 == -1 && this.d.l0 == -1) ? false : true);
+                }
+            }
+            ck9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
+            i7 = this.d.H;
+            if (i7 != 3) {
+            }
+        } else {
+            int i27 = privacyControlActivity13.l0;
+            int i28 = privacyControlActivity13.H;
+            if (i == i27) {
+                if (i28 == 10 && !privacyControlActivity13.getUserConfig().p()) {
+                    ck9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
+                }
+                ck9Var.c(xo6.M0(2131746314, null), this.d.N == 3, false);
+            } else {
+                if (i28 != 8 || privacyControlActivity13.getUserConfig().p()) {
+                    PrivacyControlActivity privacyControlActivity18 = this.d;
+                    if (privacyControlActivity18.H == 10) {
+                        if (!privacyControlActivity18.getMessagesController().r4.C2.f) {
+                        }
+                    }
+                    if (this.d.H != 3) {
+                        ck9Var.c(xo6.M0(2131747313, null), this.d.N == 1, false);
+                    } else {
+                        ck9Var.c(xo6.M0(2131748652, null), this.d.N == 1, false);
+                    }
+                }
+                ck9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
+                if (this.d.H != 3) {
+                }
+            }
+        }
+        if (this.d.H != 12) {
+        }
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        int i2;
+        int i3;
+        h8c h8cVar;
+        h8c h8cVar2;
+        h8c h8cVar3;
+        View view;
+        Context context = this.c;
+        PrivacyControlActivity privacyControlActivity = this.d;
+        switch (i) {
+            case 0:
+                b7c b7cVar = new b7c(context);
+                b7cVar.setCanDisable(true);
+                view = b7cVar;
+                break;
+            case 1:
+                view = new s5c(context);
+                break;
+            case 2:
+                view = new xr5(context);
+                break;
+            case 3:
+                view = new ck9(context, null);
+                break;
+            case 4:
+                view = privacyControlActivity.d;
+                break;
+            case 5:
+            default:
+                view = new qva(context, (dg9) null);
+                break;
+            case 6:
+                c5c c5cVar = new c5c(privacyControlActivity.getParentActivity());
+                privacyControlActivity.z0 = c5cVar;
+                if (privacyControlActivity.C0 == null) {
+                    c5cVar.o(R.drawable.msg_addphoto, xo6.a0(null, null, 2131745070, new Object[0]), false);
+                } else {
+                    c5cVar.o(R.drawable.msg_addphoto, xo6.a0("UpdatePhotoForRest", null, 2131743263, new Object[0]), true);
+                }
+                privacyControlActivity.z0.setBackgroundDrawable(l8c.L0(false));
+                privacyControlActivity.z0.g(l8c.p6, l8c.o6);
+                privacyControlActivity.y0 = new vj9(R.raw.camera_outline, cn.M(50.0f), cn.M(50.0f), false, null);
+                privacyControlActivity.z0.e.setTranslationX(-cn.M(8.0f));
+                privacyControlActivity.z0.e.setAnimation(privacyControlActivity.y0);
+                view = privacyControlActivity.z0;
+                break;
+            case 7:
+                privacyControlActivity.A0 = new yg0(privacyControlActivity.getParentActivity());
+                privacyControlActivity.B0 = new zy2(this, privacyControlActivity.getParentActivity());
+                TLRPC.PhotoSize photoSize = privacyControlActivity.C0;
+                if (photoSize != null) {
+                    TLRPC.Photo photo = privacyControlActivity.D0;
+                    yg0 yg0Var = privacyControlActivity.A0;
+                    if (photo != null) {
+                        xz5 i4 = xz5.i(photoSize, photo);
+                        i3 = ((e) privacyControlActivity).currentAccount;
+                        yg0Var.m(i4, "50_50", null, hwc.h(i3).f());
+                    } else {
+                        xz5 e = xz5.e(photoSize.location);
+                        i2 = ((e) privacyControlActivity).currentAccount;
+                        yg0Var.m(e, "50_50", null, hwc.h(i2).f());
+                    }
+                }
+                privacyControlActivity.B0.addView(privacyControlActivity.A0, mgf.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                privacyControlActivity.B0.k(xo6.M0(2131745850, null), false);
+                privacyControlActivity.B0.getImageView().setVisibility(0);
+                privacyControlActivity.B0.setBackgroundDrawable(l8c.L0(false));
+                zy2 zy2Var = privacyControlActivity.B0;
+                int i5 = l8c.j7;
+                zy2Var.g(i5, i5);
+                view = privacyControlActivity.B0;
+                break;
+            case 8:
+                h8cVar = ((e) privacyControlActivity).resourceProvider;
+                view = new g5c(context, h8cVar);
+                break;
+            case 9:
+                h8cVar2 = ((e) privacyControlActivity).resourceProvider;
+                view = new n6b(context, h8cVar2);
+                break;
+            case 10:
+                FrameLayout frameLayout = new FrameLayout(context);
+                h8cVar3 = ((e) privacyControlActivity).resourceProvider;
+                f81 f81Var = new f81(h8cVar3, context, true);
+                f81Var.setRoundRadius(24);
+                pr2 pr2Var = new pr2(R.drawable.msg_mini_lock3, 0);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xo6.M0(2131746315, null));
+                spannableStringBuilder.append((CharSequence) " l");
+                spannableStringBuilder.setSpan(pr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                f81Var.i(spannableStringBuilder, false, true);
+                f81Var.setOnClickListener(new h29(this, (byte) 5));
+                frameLayout.addView(f81Var, mgf.d(-1, 48.0f, j38.D1, 18.0f, 0.0f, 18.0f, 16.0f));
+                view = frameLayout;
+                break;
+        }
+        return new eo9(view);
+    }
+}

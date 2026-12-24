@@ -1,21 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class lq4 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class lq4 extends oz2 {
-    public kq4 a;
-    public fz8 b;
-    public e21 c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public int f;
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= TLObject.FLAG_31;
-        return m0f.a(null, null, false, this);
+    public lq4(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 }

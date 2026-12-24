@@ -1,30 +1,13 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class fx8 {
-    public static final fx8 a;
-    public static final fx8 b;
-    public static final fx8 c;
-    public static final /* synthetic */ fx8[] d;
+    public final long a;
+    public final long b;
 
-    static {
-        fx8 fx8Var = new fx8("DEFAULT", 0);
-        a = fx8Var;
-        fx8 fx8Var2 = new fx8("VERY_LOW", 1);
-        b = fx8Var2;
-        fx8 fx8Var3 = new fx8("HIGHEST", 2);
-        c = fx8Var3;
-        d = new fx8[]{fx8Var, fx8Var2, fx8Var3};
-    }
-
-    public static fx8 valueOf(String str) {
-        return (fx8) Enum.valueOf(fx8.class, str);
-    }
-
-    public static fx8[] values() {
-        return (fx8[]) d.clone();
+    public fx8(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

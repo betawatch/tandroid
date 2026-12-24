@@ -1,33 +1,41 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class z27 extends cj9 {
-    public s37 A;
-    public final /* synthetic */ e37 B;
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final float z;
+public final /* synthetic */ class z27 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x57 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z27(e37 e37Var, View view) {
-        super(view);
-        this.B = e37Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
-        g37 g37Var = e37Var.x;
-        this.z = e8f.c(g37Var.E);
-        e8f.i(g37Var.E, progressBar);
+    public /* synthetic */ z27(x57 x57Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = document;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    x57Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                }
+            default:
+                try {
+                    x57Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

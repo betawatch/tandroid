@@ -1,36 +1,38 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class eba {
+    public final long a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class eba extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ jca c;
-
-    public eba(jca jcaVar, Integer num) {
-        this.c = jcaVar;
-        this.b = num;
+    public eba(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        jca jcaVar = this.c;
-        byte b = jcaVar.e1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + bm.M(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean l = jcaVar.l();
-        Rect rect = this.a;
-        if (l) {
-            rect.set((int) ((width - (jcaVar.b1 * width)) + view.getPaddingLeft()), (int) ho4.z(1.0f, jcaVar.c1, bm.M(b), ho4.z(1.0f, jcaVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * jcaVar.b1) + view.getPaddingLeft() + width), (int) ho4.z(1.0f, jcaVar.c1, bm.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (jcaVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * jcaVar.b1) + view.getPaddingLeft() + width), (int) ((height * jcaVar.c1) + view.getPaddingTop()));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        outline.setRoundRect(rect, bm.M(12.0f));
+        if (obj == null || eba.class != obj.getClass()) {
+            return false;
+        }
+        eba ebaVar = (eba) obj;
+        return this.a == ebaVar.a && this.c == ebaVar.c && this.b == ebaVar.b;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.c;
+        return i + ((int) (j3 ^ (j3 >>> 32)));
+    }
+
+    public final String toString() {
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

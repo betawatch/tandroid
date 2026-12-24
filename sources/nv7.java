@@ -1,47 +1,48 @@
 // default package
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nv7 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rv7 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nv7 extends j76 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
 
-    public /* synthetic */ nv7(rv7 rv7Var, byte b) {
-        this.a = b;
-        this.b = rv7Var;
+    public nv7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        rv7 rv7Var = this.b;
-        switch (b) {
-            case 0:
-                rv7Var.f0((HashSet) obj);
-                break;
-            case 1:
-                rv7Var.l0((String) obj);
-                break;
-            case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = rv7Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
-                }
-                rv7Var.d0();
-                break;
-            case 3:
-                rv7Var.g0((String) obj);
-                break;
-            case 4:
-                rv7Var.h0((String) obj);
-                break;
-            default:
-                rv7Var.f = true;
-                rv7Var.I = ((Integer) obj).intValue();
-                break;
+    @Override // j76
+    public final String toString() {
+        return j76.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+    }
+
+    public final nv7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            nv7 nv7Var = (nv7) arrayList.get(i2);
+            if (nv7Var.b == i) {
+                return nv7Var;
+            }
         }
+        return null;
+    }
+
+    public final ov7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ov7 ov7Var = (ov7) arrayList.get(i2);
+            if (ov7Var.b == i) {
+                return ov7Var;
+            }
+        }
+        return null;
     }
 }

@@ -1,42 +1,45 @@
 // default package
 
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_getCustomEmojiDocuments;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kn implements Comparator {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kn implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Spanned b;
+    public final /* synthetic */ nn b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ HashSet d;
 
-    public /* synthetic */ kn(Spanned spanned, byte b) {
+    public /* synthetic */ kn(nn nnVar, ArrayList arrayList, HashSet hashSet, byte b) {
         this.a = b;
-        this.b = spanned;
+        this.b = nnVar;
+        this.c = arrayList;
+        this.d = hashSet;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Spanned spanned = this.b;
+        HashSet hashSet = this.d;
+        ArrayList arrayList = this.c;
+        nn nnVar = this.b;
         switch (b) {
             case 0:
-                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
-            case 1:
-                spanStart = spanned.getSpanStart((tm2) obj2);
-                spanStart2 = spanned.getSpanStart((tm2) obj);
-                break;
-            case 2:
-                spanStart = spanned.getSpanStart((vyb) obj2);
-                spanStart2 = spanned.getSpanStart((vyb) obj);
+                cn.g3(new kn(nnVar, arrayList, hashSet, (byte) 1));
                 break;
             default:
-                spanStart = spanned.getSpanStart((zu9) obj2);
-                spanStart2 = spanned.getSpanStart((zu9) obj);
+                nnVar.d(arrayList);
+                if (!hashSet.isEmpty()) {
+                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
+                    TLMethod_messages_getCustomEmojiDocuments tLMethod_messages_getCustomEmojiDocuments = new TLMethod_messages_getCustomEmojiDocuments();
+                    tLMethod_messages_getCustomEmojiDocuments.document_id = arrayList2;
+                    ConnectionsManager.getInstance(nnVar.e).sendRequest(tLMethod_messages_getCustomEmojiDocuments, new ln(nnVar, arrayList2, (byte) 0));
+                    break;
+                }
                 break;
         }
-        return spanStart - spanStart2;
     }
 }

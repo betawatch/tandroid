@@ -1,47 +1,70 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.widget.ProgressBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class aif extends t43 {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ aif(byte b) {
-        super((byte) 4);
-        this.b = b;
+public abstract class aif {
+    public static ContextThemeWrapper a(Context context, boolean z) {
+        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
+        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
     }
 
-    @Override // t43
-    public final Object a(Object obj) {
-        switch (this.b) {
-            case 0:
-                kff kffVar = (kff) obj;
-                eo7 c = eo7.c();
-                return new wgf(c.b(), (pua) c.a(pua.class), new cgf(eo7.c().b(), kffVar), kffVar.a);
-            case 1:
-                eo7 c2 = eo7.c();
-                return new ikf(c2.b(), (pua) c2.a(pua.class), new zjf(eo7.c().b(), (njf) obj));
-            case 2:
-                eo7 c3 = eo7.c();
-                return new dnf(c3.b(), (pua) c3.a(pua.class), new rmf(eo7.c().b(), (kmf) obj));
-            case 3:
-                eo7 c4 = eo7.c();
-                Context b = eo7.c().b();
-                ArrayList arrayList = new ArrayList();
-                ((mvf) obj).getClass();
-                wrd wrdVar = new wrd();
-                z61 z61Var = z61.e;
-                iic.b(b);
-                iic.a().c(z61Var);
-                z61.d.contains(new m64("json"));
-                arrayList.add(wrdVar);
-                return new jwf(c4.b(), (pua) c4.a(pua.class));
-            default:
-                eo7 c5 = eo7.c();
-                return new uxf(c5.b(), (pua) c5.a(pua.class), new pxf(eo7.c().b(), (ixf) obj));
+    public static int b(Context context) {
+        return or2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
+    }
+
+    public static float c(Context context) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
+            return typedValue.getFloat();
+        }
+        return 0.5f;
+    }
+
+    public static Drawable d(Context context, int i) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
+        Drawable a = kfe.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        if (h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+        }
+        obtainStyledAttributes.recycle();
+        return a;
+    }
+
+    public static int e(Context context) {
+        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
+    }
+
+    public static int f(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(i, typedValue, true);
+        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
+    }
+
+    public static int g(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
+            return typedValue.resourceId;
+        }
+        return 0;
+    }
+
+    public static boolean h(Context context) {
+        TypedValue typedValue = new TypedValue();
+        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
+    }
+
+    public static void i(Context context, ProgressBar progressBar) {
+        if (progressBar.isIndeterminate()) {
+            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
         }
     }
 }

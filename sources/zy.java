@@ -1,35 +1,10 @@
 // default package
 
-import android.os.Build;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class zy extends jhd {
-    public final /* synthetic */ byte J;
-    public final /* synthetic */ Object K;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zy(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
-    }
-
-    @Override // jhd
-    public final bhd b(bhd bhdVar) {
-        byte b = this.J;
-        Object obj = this.K;
-        switch (b) {
-            case 0:
-                if (bhdVar == null || ((hz) obj).i(bhdVar)) {
-                    return bhdVar;
-                }
-                int i = Build.VERSION.SDK_INT;
-                rgd qgdVar = i >= 34 ? new qgd(bhdVar) : i >= 30 ? new pgd(bhdVar) : i >= 29 ? new ogd(bhdVar) : new ngd(bhdVar);
-                qgdVar.c(8, hx5.e);
-                return qgdVar.b();
-            default:
-                return ((zv1) obj).P6(bhdVar);
-        }
-    }
+public final class zy extends TL_iv.PageBlock {
+    public TL_iv.pageBlockRelatedArticles a;
+    public int b;
 }

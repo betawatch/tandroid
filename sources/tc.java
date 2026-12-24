@@ -1,28 +1,33 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tc implements Executor {
+public final /* synthetic */ class tc implements hl6, ny2 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
 
-    public /* synthetic */ tc(byte b) {
+    public /* synthetic */ tc(float f, byte b) {
         this.a = b;
+        this.b = f;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                bm.g3(runnable);
+    @Override // ny2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        px8 px8Var = (px8) obj;
+        switch (b) {
+            case 3:
+                px8Var.e(f);
                 break;
-            case 1:
-                runnable.run();
+            default:
+                px8Var.R(f);
                 break;
         }
     }
 
-    private final void a(Runnable runnable) {
+    @Override // hl6
+    public final void invoke(Object obj) {
+        ((cx8) obj).r(this.b);
     }
 }

@@ -1,119 +1,71 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xsa extends ai9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public int e;
-    public final /* synthetic */ kua f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class xsa {
+    public static final sr6 c = new sr6("SessionManager", null);
+    public final h3e a;
+    public final Context b;
 
-    public xsa(kua kuaVar, Context context) {
-        this.f = kuaVar;
-        this.c = context;
-        E(false);
+    public xsa(h3e h3eVar, Context context) {
+        this.a = h3eVar;
+        this.b = context;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return true;
-    }
-
-    public final void E(boolean z) {
-        kua kuaVar = this.f;
-        long j = kuaVar.Z0;
-        e eVar = kuaVar.h1;
-        if (eVar != null) {
-            if (qi3.y(j)) {
-                TLRPC.Chat M0 = pk7.u1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
-                if (M0 == null || !bf2.V(M0)) {
-                    return;
-                }
-            } else if (pk7.u1(eVar.getCurrentAccount()).Z1(Long.valueOf(j)) == null) {
-                return;
-            }
-            qj7 L0 = pk7.u1(eVar.getCurrentAccount()).L0(j);
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            int i = 0;
-            if (L0 != null) {
-                ArrayList arrayList2 = L0.b;
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    TLObject tLObject = (TLObject) arrayList2.get(i2);
-                    if ((tLObject instanceof TLRPC.Chat) && bf2.r0((TLRPC.Chat) tLObject)) {
-                        arrayList.add(tLObject);
-                    } else {
-                        arrayList.add(tLObject);
-                    }
-                }
-            }
-            if (!arrayList.isEmpty() && !znc.h(eVar.getCurrentAccount()).p()) {
-                i = L0.c;
-            }
-            this.e = i;
-            if (z) {
-                f();
-            }
+    public final void a(ysa ysaVar) {
+        zkf.e("Must be called from the main thread.");
+        try {
+            h3e h3eVar = this.a;
+            a6e a6eVar = new a6e(ysaVar);
+            Parcel R = h3eVar.R();
+            a9e.d(R, a6eVar);
+            h3eVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", h3e.class.getSimpleName());
         }
     }
 
-    @Override // gi9
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        d69 d69Var;
-        int i2 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i2 == 17) {
-            if (!(view instanceof d69)) {
-                return;
-            } else {
-                d69Var = (d69) view;
-            }
-        } else if (i2 != 18) {
-            d69Var = null;
-        } else if (!(view instanceof ita)) {
-            return;
-        } else {
-            d69Var = ((ita) view).b;
-        }
-        d69 d69Var2 = d69Var;
-        if (d69Var2 != null) {
-            ArrayList arrayList = this.d;
-            d69Var2.x(arrayList.get(i), null, null, null, false, false);
-            d69Var2.M = i != arrayList.size() - 1;
+    public final void b(boolean z) {
+        sr6 sr6Var = c;
+        zkf.e("Must be called from the main thread.");
+        try {
+            Log.i(sr6Var.a, sr6Var.d("End session for %s", this.b.getPackageName()));
+            h3e h3eVar = this.a;
+            Parcel R = h3eVar.R();
+            int i = a9e.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            h3eVar.V(R, 6);
+        } catch (RemoteException e) {
+            sr6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", h3e.class.getSimpleName());
         }
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        View view;
-        kua kuaVar = this.f;
-        if (i == 18) {
-            e eVar = kuaVar.h1;
-            view = new ita(eVar == null ? znc.t0 : eVar.getCurrentAccount(), this.c, kuaVar.Z0 > 0, kuaVar.r1, new jha(this, (byte) 8));
-        } else {
-            d69 d69Var = new d69(this.c, kuaVar.r1);
-            d69Var.F0 = true;
-            view = d69Var;
+    public final rg1 c() {
+        zkf.e("Must be called from the main thread.");
+        rra d = d();
+        if (d == null || !(d instanceof rg1)) {
+            return null;
         }
-        view.setLayoutParams(new oi9(-1, -2));
-        return new lh9(view);
+        return (rg1) d;
+    }
+
+    public final rra d() {
+        zkf.e("Must be called from the main thread.");
+        try {
+            h3e h3eVar = this.a;
+            Parcel T = h3eVar.T(h3eVar.R(), 1);
+            lx5 T2 = a78.T(T.readStrongBinder());
+            T.recycle();
+            return (rra) a78.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", h3e.class.getSimpleName());
+            return null;
+        }
     }
 }

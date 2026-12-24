@@ -1,28 +1,9 @@
 // default package
 
-import android.view.View;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class jg6 extends qe3 {
-    public final /* synthetic */ kf8 F;
-
-    public jg6(kf8 kf8Var) {
-        this.F = kf8Var;
-    }
-
-    @Override // qe3
-    public final float A(View view) {
-        return 0.5f;
-    }
-
-    @Override // qe3
-    public final void M() {
-        this.F.c.invalidate();
-    }
-
-    @Override // qe3
-    public final void P(cj9 cj9Var) {
-        this.F.c.invalidate();
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class jg6 {
+    public static final AtomicBoolean a = new AtomicBoolean(false);
 }

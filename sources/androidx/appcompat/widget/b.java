@@ -5,7 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class b implements View.OnKeyListener {
     public final /* synthetic */ SearchView a;
@@ -18,15 +18,15 @@ public final class b implements View.OnKeyListener {
     public final boolean onKey(View view, int i, KeyEvent keyEvent) {
         int i2;
         SearchView searchView = this.a;
-        SearchView.SearchAutoComplete searchAutoComplete = searchView.G;
-        if (searchView.s0 != null) {
+        SearchView.SearchAutoComplete searchAutoComplete = searchView.J;
+        if (searchView.v0 != null) {
             if (!searchAutoComplete.isPopupShowing() || searchAutoComplete.getListSelection() == -1) {
                 if (TextUtils.getTrimmedLength(searchAutoComplete.getText()) != 0 && keyEvent.hasNoModifiers() && keyEvent.getAction() == 1 && i == 66) {
                     view.cancelLongPress();
                     searchView.getContext().startActivity(searchView.i("android.intent.action.SEARCH", null, null, searchAutoComplete.getText().toString()));
                     return true;
                 }
-            } else if (searchView.s0 != null && searchView.i0 != null && keyEvent.getAction() == 0 && keyEvent.hasNoModifiers()) {
+            } else if (searchView.v0 != null && searchView.l0 != null && keyEvent.getAction() == 0 && keyEvent.hasNoModifiers()) {
                 if (i == 66 || i == 84 || i == 61) {
                     searchView.m(searchAutoComplete.getListSelection());
                     return true;

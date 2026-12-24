@@ -1,47 +1,103 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_getEmojiGroups;
-import org.telegram.tlgen.TLMethod_messages_getEmojiProfilePhotoGroups;
-import org.telegram.tlgen.TLMethod_messages_getEmojiStatusGroups;
-import org.telegram.tlgen.TLMethod_messages_getEmojiStickerGroups;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class leb extends k81 {
-    @Override // k81
-    public final void e(int i, Object obj, vpc vpcVar) {
-        en7.a0(i).a.b(new b29(i, obj, vpcVar, (byte) 19));
+public final class leb extends View implements e8c {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
+
+    public leb(Context context, TLObject tLObject, TLObject tLObject2) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        m9c m9cVar = n9c.a;
+        le0 le0Var = new le0((h8c) null);
+        le0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.p0(cn.M(30.0f));
+        imageReceiver.T(tLObject, le0Var, null);
+        le0 le0Var2 = new le0((h8c) null);
+        le0Var2.k(tLObject2);
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.b = imageReceiver2;
+        imageReceiver2.p0(cn.M(30.0f));
+        imageReceiver2.T(tLObject2, le0Var2, null);
+        paint.setColor(l8c.v0(null, l8c.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(cn.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -cn.M(8.0f));
+        path.lineTo(cn.M(6.166f), 0.0f);
+        path.lineTo(0.0f, cn.M(8.0f));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // k81
-    public final void f(int i, Object obj, long j, j81 j81Var) {
-        TLMethod_messages_getEmojiGroups tLMethod_messages_getEmojiGroups;
-        Integer num = (Integer) obj;
-        byte b = 2;
-        if (num.intValue() == 1) {
-            TLMethod_messages_getEmojiStatusGroups tLMethod_messages_getEmojiStatusGroups = new TLMethod_messages_getEmojiStatusGroups();
-            tLMethod_messages_getEmojiStatusGroups.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiStatusGroups;
-        } else if (num.intValue() == 2) {
-            TLMethod_messages_getEmojiProfilePhotoGroups tLMethod_messages_getEmojiProfilePhotoGroups = new TLMethod_messages_getEmojiProfilePhotoGroups();
-            tLMethod_messages_getEmojiProfilePhotoGroups.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiProfilePhotoGroups;
-        } else if (num.intValue() == 3) {
-            TLMethod_messages_getEmojiStickerGroups tLMethod_messages_getEmojiStickerGroups = new TLMethod_messages_getEmojiStickerGroups();
-            tLMethod_messages_getEmojiStickerGroups.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiStickerGroups;
-        } else {
-            TLMethod_messages_getEmojiGroups tLMethod_messages_getEmojiGroups2 = new TLMethod_messages_getEmojiGroups();
-            tLMethod_messages_getEmojiGroups2.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiGroups2;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (cn.M(156.0f) / 2);
+        float height = (getHeight() / 2) - cn.M(30.0f);
+        float M = cn.M(60.0f);
+        float M2 = cn.M(60.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(width, height, M, M2);
+        imageReceiver.g(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (cn.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = cn.M(96.0f) + width;
+        float M4 = cn.M(60.0f);
+        float M5 = cn.M(60.0f);
+        ImageReceiver imageReceiver2 = this.b;
+        imageReceiver2.h0(M3, height, M4, M5);
+        imageReceiver2.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            this.d.setColor(l8c.v0(null, l8c.y6, false));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getEmojiGroups, new lj7(j81Var, b));
     }
 
-    @Override // k81
-    public final void g(int i, Object obj, Object obj2) {
-        en7.a0(i).a.b(new b29(i, obj2, obj, (byte) 20));
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,59 +1,18 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class ohf {
-    public static boolean a(int i, byte[] bArr) {
-        return ((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0;
-    }
-
-    public static int b(byte[] bArr, int[] iArr) {
-        int i = 0;
-        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
-            int i2 = 271;
-            int i3 = 0;
-            while (i < 4) {
-                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
-                i++;
-                i2++;
-            }
-            int i4 = i2 + (i3 << 3);
-            int i5 = i4 + 1;
-            if (a(i4, bArr)) {
-                int i6 = i4 + 2;
-                if (a(i5, bArr)) {
-                    i5 = i6;
-                } else {
-                    int i7 = i4 + 3;
-                    if (a(i6, bArr)) {
-                        i7 = i4 + 8;
-                    }
-                    int i8 = i7 + 1;
-                    if (a(i7, bArr)) {
-                        i8 = i7 + 3;
-                    }
-                    i5 = i8 + 3;
-                }
-            }
-            if (a(i5, bArr) && iArr.length > 0) {
-                return iArr[iArr.length - 1];
-            }
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
         }
-        return -1;
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    public static void c(int i, byte[] bArr) {
-        int i2 = i / 8;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
-    }
-
-    public static long d(int i, ByteBuffer byteBuffer) {
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (byteBuffer.get() & 255);
+    public static void b(boolean z) {
+        if (!z) {
+            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
         }
-        return j;
     }
 }

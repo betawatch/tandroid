@@ -1,38 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class nuf extends xxf {
-    private static final nuf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+public abstract class nuf {
+    public static krf a;
 
-    static {
-        nuf nufVar = new nuf();
-        zzb = nufVar;
-        xxf.e(nuf.class, nufVar);
+    public static synchronized ttf a(xsf xsfVar) {
+        ttf ttfVar;
+        synchronized (nuf.class) {
+            krf krfVar = a;
+            if (krfVar == null) {
+                krfVar = new krf((byte) 1);
+                a = krfVar;
+            }
+            ttfVar = (ttf) krfVar.c(xsfVar);
+        }
+        return ttfVar;
     }
 
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static boolean b(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", rof.E, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new nuf();
-        }
-        if (i2 == 4) {
-            return new yrf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return true;
     }
 }

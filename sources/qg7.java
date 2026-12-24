@@ -1,161 +1,151 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
+public final class qg7 implements ne4 {
+    public final ne4 a;
+    public final rmc b;
 
-    public /* synthetic */ qg7(pk7 pk7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = arrayList;
+    public qg7(ne4 ne4Var, rmc rmcVar) {
+        this.a = ne4Var;
+        this.b = rmcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                long j = this.c;
-                long j2 = this.d;
-                int i = this.e;
-                if (j != 0) {
-                    int C = pk7Var.getMessagesController().j4.C(i, j2, j, true);
-                    if (C >= 0) {
-                        pk7Var.getMessagesStorage().n2(C, j2, j, true);
-                        pk7Var.getNotificationCenter().k(xw7.h5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(C), arrayList);
-                        break;
-                    }
-                } else {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) pk7Var.T.f(j2);
-                    if (dialog != null) {
-                        int i2 = dialog.unread_poll_votes_count + i;
-                        dialog.unread_poll_votes_count = i2;
-                        if (i2 < 0) {
-                            dialog.unread_poll_votes_count = 0;
-                        }
-                        pk7Var.getMessagesStorage().n2(dialog.unread_poll_votes_count, j2, 0L, false);
-                        pk7Var.getNotificationCenter().k(xw7.h5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
-                        break;
-                    } else {
-                        pk7Var.getMessagesStorage().V1(j2, i, true, false);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                long j3 = this.c;
-                long j4 = this.d;
-                int i3 = this.e;
-                if (j3 != 0) {
-                    int D = pk7Var.getMessagesController().j4.D(i3, j4, j3, true);
-                    if (D >= 0) {
-                        pk7Var.getMessagesStorage().o2(D, j4, j3, true);
-                        if (pk7Var.w2(j4) || pk7Var.C2(j4) || j4 > 0) {
-                            pk7Var.getNotificationCenter().k(xw7.g5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(D), arrayList);
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) pk7Var.T.f(j4);
-                    if (dialog2 != null) {
-                        int i4 = dialog2.unread_reactions_count + i3;
-                        dialog2.unread_reactions_count = i4;
-                        if (i4 < 0) {
-                            dialog2.unread_reactions_count = 0;
-                        }
-                        pk7Var.getMessagesStorage().o2(dialog2.unread_reactions_count, j4, 0L, false);
-                        if (pk7Var.w2(j4) || pk7Var.C2(j4) || j4 > 0) {
-                            pk7Var.getNotificationCenter().k(xw7.g5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                            break;
-                        }
-                    } else {
-                        pk7Var.getMessagesStorage().V1(j4, i3, true, true);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                kp6 kp6Var = pk7Var.T;
-                long j5 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) kp6Var.f(j5);
-                int i5 = this.e;
-                if (dialog3 != null) {
-                    dialog3.unread_reactions_count = i5;
-                    en7 messagesStorage = pk7Var.getMessagesStorage();
-                    long j6 = this.d;
-                    messagesStorage.o2(i5, j5, j6, false);
-                    pk7Var.getNotificationCenter().k(xw7.g5, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i5), arrayList);
-                    break;
-                } else {
-                    pk7Var.getMessagesStorage().V1(j5, i5, false, true);
-                    break;
-                }
-            case 3:
-                sbc sbcVar = pk7Var.getMessagesController().j4;
-                int i6 = this.e;
-                long j7 = this.c;
-                long j8 = this.d;
-                sbcVar.D(i6, j7, j8, false);
-                pk7Var.getMessagesStorage().o2(i6, j7, j8, false);
-                pk7Var.getNotificationCenter().k(xw7.g5, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i6), arrayList);
-                break;
-            case 4:
-                kp6 kp6Var2 = pk7Var.T;
-                long j9 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) kp6Var2.f(j9);
-                int i7 = this.e;
-                if (dialog4 != null) {
-                    dialog4.unread_poll_votes_count = i7;
-                    en7 messagesStorage2 = pk7Var.getMessagesStorage();
-                    long j10 = this.d;
-                    messagesStorage2.n2(i7, j9, j10, false);
-                    pk7Var.getNotificationCenter().k(xw7.h5, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i7), arrayList);
-                    break;
-                } else {
-                    pk7Var.getMessagesStorage().V1(j9, i7, false, false);
-                    break;
-                }
-            case 5:
-                sbc sbcVar2 = pk7Var.getMessagesController().j4;
-                int i8 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                sbcVar2.C(i8, j11, j12, false);
-                pk7Var.getMessagesStorage().n2(i8, j11, j12, false);
-                pk7Var.getNotificationCenter().k(xw7.h5, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i8), arrayList);
-                break;
-            default:
-                sbc sbcVar3 = pk7Var.getMessagesController().j4;
-                int i9 = this.e;
-                long j13 = this.c;
-                long j14 = this.d;
-                sbcVar3.D(i9, j13, j14, false);
-                pk7Var.getMessagesStorage().o2(i9, j13, j14, false);
-                pk7Var.getNotificationCenter().k(xw7.g5, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i9), arrayList);
-                break;
+    @Override // ne4
+    public final boolean a(int i, long j) {
+        return this.a.a(i, j);
+    }
+
+    @Override // ne4
+    public final void b(long j, long j2, long j3, List list, h07[] h07VarArr) {
+        this.a.b(j, j2, j3, list, h07VarArr);
+    }
+
+    @Override // ne4
+    public final rmc c() {
+        return this.b;
+    }
+
+    @Override // ne4
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override // ne4
+    public final int e(ix4 ix4Var) {
+        return this.a.u(this.b.a(ix4Var));
+    }
+
+    @Override // ne4
+    public final void enable() {
+        this.a.enable();
+    }
+
+    public final boolean equals(Object obj) {
+        if (v(obj) && (obj instanceof qg7)) {
+            return this.b.equals(((qg7) obj).b);
         }
+        return false;
     }
 
-    public /* synthetic */ qg7(pk7 pk7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
+    @Override // ne4
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override // ne4
+    public final boolean g(long j, hm2 hm2Var, List list) {
+        return this.a.g(j, hm2Var, list);
+    }
+
+    @Override // ne4
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    @Override // ne4
+    public final ix4 i(int i) {
+        return this.b.d[this.a.j(i)];
+    }
+
+    @Override // ne4
+    public final int j(int i) {
+        return this.a.j(i);
+    }
+
+    @Override // ne4
+    public final int k(long j, List list) {
+        return this.a.k(j, list);
+    }
+
+    @Override // ne4
+    public final void l() {
+        this.a.l();
+    }
+
+    @Override // ne4
+    public final int length() {
+        return this.a.length();
+    }
+
+    @Override // ne4
+    public final int m() {
+        return this.a.m();
+    }
+
+    @Override // ne4
+    public final ix4 n() {
+        return this.b.d[this.a.m()];
+    }
+
+    @Override // ne4
+    public final int o() {
+        return this.a.o();
+    }
+
+    @Override // ne4
+    public final boolean p(int i, long j) {
+        return this.a.p(i, j);
+    }
+
+    @Override // ne4
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override // ne4
+    public final Object r() {
+        return this.a.r();
+    }
+
+    @Override // ne4
+    public final void s() {
+        this.a.s();
+    }
+
+    @Override // ne4
+    public final void t() {
+        this.a.t();
+    }
+
+    @Override // ne4
+    public final int u(int i) {
+        return this.a.u(i);
+    }
+
+    public final boolean v(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof qg7) {
+            return this.a.equals(((qg7) obj).a);
+        }
+        return false;
     }
 }

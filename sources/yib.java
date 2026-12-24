@@ -1,43 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class yib implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zib b;
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ yib(zib zibVar, byte b) {
-        this.a = b;
-        this.b = zibVar;
+    public /* synthetic */ yib(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        zib zibVar = this.b;
-        switch (b) {
-            case 0:
-                ajb ajbVar = zibVar.v;
-                ajbVar.s = 0;
-                ajbVar.requestLayout();
-                bjb bjbVar = ajbVar.L;
-                bjbVar.L(bjbVar.getWidth(), bjbVar.getHeight());
-                bjbVar.requestLayout();
-                break;
-            case 1:
-                ajb ajbVar2 = zibVar.v;
-                ajbVar2.s = 0;
-                ajbVar2.requestLayout();
-                bjb bjbVar2 = ajbVar2.L;
-                bjbVar2.L(bjbVar2.getWidth(), bjbVar2.getHeight());
-                bjbVar2.requestLayout();
-                break;
-            case 2:
-                zibVar.v.post(new yib(zibVar, (byte) 3));
-                break;
-            default:
-                zibVar.v.y = true;
-                break;
+        long j = this.a;
+        int i = this.b;
+        int i2 = this.c;
+        if (j != 0) {
+            gw0.g(i).p(i2, j);
+        } else {
+            ygb.v(i, this.d).W(i2);
         }
     }
 }

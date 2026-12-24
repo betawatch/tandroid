@@ -1,121 +1,101 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zta {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public boolean s;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final ui9 t = new ui9();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zta extends cua {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ n16 c;
+    public final /* synthetic */ n16 d;
 
-    public final boolean a(fc7 fc7Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int i1 = fc7Var.i1();
-        String str = fc7Var.Y;
-        if (sparseArray.indexOfKey(i1) >= 0) {
-            return false;
-        }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
-            } else {
-                arrayList2.add(str);
-            }
-        }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, fc7Var);
-            arrayList3.add(0, fc7Var);
-        } else {
-            arrayList.add(fc7Var);
-            arrayList3.add(fc7Var);
-        }
-        sparseArrayArr[i].put(fc7Var.i1(), fc7Var);
-        int[] iArr = this.j;
-        if (z2) {
-            iArr[i] = Math.max(fc7Var.i1(), iArr[i]);
-            this.k = Math.min(fc7Var.i1(), this.k);
-        } else if (fc7Var.i1() > 0) {
-            iArr[i] = Math.min(fc7Var.i1(), iArr[i]);
-            this.k = Math.max(fc7Var.i1(), this.k);
-        }
-        if (!this.r && fc7.V4(fc7Var.k)) {
-            this.r = true;
-        }
-        if (!this.s && fc7.b4(fc7Var.k)) {
-            this.s = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zta(n16 n16Var, n16 n16Var2, byte b) {
+        super((byte) 1);
+        this.b = b;
+        this.c = n16Var;
+        this.d = n16Var2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.b;
+        n16 n16Var = this.d;
+        n16 n16Var2 = this.c;
+        switch (b) {
+            case 0:
+                if (n16Var2.contains(obj) && n16Var.contains(obj)) {
+                    break;
+                }
+                break;
+            default:
+                if (n16Var2.contains(obj) && !((a6b) n16Var).d.equals(obj)) {
+                    break;
+                }
+                break;
         }
         return true;
     }
 
-    public final fc7 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        fc7 fc7Var = (fc7) sparseArrayArr[i2].get(i);
-        if (fc7Var == null) {
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        switch (this.b) {
+            case 0:
+                return this.c.containsAll(collection) && this.d.containsAll(collection);
+            default:
+                return super.containsAll(collection);
         }
-        String str = fc7Var.Y;
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            return null;
-        }
-        arrayList.remove(fc7Var);
-        this.a.remove(fc7Var);
-        sparseArrayArr[i2].remove(fc7Var.i1());
-        if (arrayList.isEmpty()) {
-            hashMap.remove(str);
-            this.c.remove(str);
-        }
-        int[] iArr = this.f;
-        int i3 = iArr[i2] - 1;
-        iArr[i2] = i3;
-        if (i3 < 0) {
-            iArr[i2] = 0;
-        }
-        return fc7Var;
     }
 
-    public final int c() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        byte b = this.b;
+        n16 n16Var = this.c;
+        n16 n16Var2 = this.d;
+        switch (b) {
+            case 0:
+                return Collections.disjoint(n16Var2, n16Var);
+            default:
+                return ((a6b) n16Var2).containsAll(n16Var);
+        }
     }
 
-    public final void d(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        fc7 fc7Var = (fc7) sparseArrayArr[i].get(i2);
-        if (fc7Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, fc7Var);
-            fc7Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        switch (this.b) {
+            case 0:
+                return new o76(this);
+            default:
+                return new o76(this, (byte) 0);
         }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.b;
+        n16 n16Var = this.d;
+        n16 n16Var2 = this.c;
+        int i = 0;
+        switch (b) {
+            case 0:
+                Iterator it = n16Var2.iterator();
+                while (it.hasNext()) {
+                    if (n16Var.contains(it.next())) {
+                        i++;
+                    }
+                }
+                break;
+            default:
+                Iterator it2 = n16Var2.iterator();
+                while (it2.hasNext()) {
+                    if (!((a6b) n16Var).d.equals(it2.next())) {
+                        i++;
+                    }
+                }
+                break;
+        }
+        return i;
     }
 }

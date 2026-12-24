@@ -1,25 +1,30 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ty4 implements vy4 {
-    public final /* synthetic */ WeakReference a;
-    public final /* synthetic */ uy4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ty4 implements kl3 {
+    public final b6 a;
+    public final km5 b;
 
-    public ty4(WeakReference weakReference, uy4 uy4Var) {
-        this.a = weakReference;
-        this.b = uy4Var;
+    public ty4(b6 b6Var, GroupCallMessage groupCallMessage) {
+        km5 km5Var = new km5(b6Var.getContext());
+        this.b = km5Var;
+        km5Var.setBackgroundColor(or2.p(-16777216, 34));
+        e9b e9bVar = km5Var.w;
+        e9bVar.setMaxLines(1);
+        e9bVar.setSingleLine(true);
+        e9bVar.setEllipsize(TextUtils.TruncateAt.END);
+        km5Var.set(groupCallMessage);
+        km5Var.setAlpha(0.0f);
+        this.a = b6Var;
+        b6Var.addView(km5Var);
     }
 
-    @Override // vy4
-    public final void a(sy4 sy4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            wy4.a().c(this);
-        } else {
-            this.b.c(obj, sy4Var, iArr);
-        }
+    @Override // kl3
+    public final void a() {
+        this.a.removeView(this.b);
     }
 }

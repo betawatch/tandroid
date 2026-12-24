@@ -1,64 +1,14 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ojd extends k65 {
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = xjd.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof zjd ? (zjd) queryLocalInterface : new vjd(iBinder);
-    }
-
-    @Override // rh0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
-        }
-        super.e(str, fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // rh0
-    public final vb4[] f() {
-        return axd.b;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // rh0
-    public final void j(tp5 tp5Var, Set set) {
-        if (set != null) {
-            super.j(tp5Var, set);
-        }
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ojd {
+    public Bitmap a;
+    public Bitmap b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean f;
 }

@@ -1,43 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class otc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zob b;
-    public final /* synthetic */ fc3 c;
+import android.text.TextPaint;
 
-    public /* synthetic */ otc(zob zobVar, fc3 fc3Var, byte b) {
-        this.a = b;
-        this.b = zobVar;
-        this.c = fc3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class otc extends ltc {
+    public final int e;
+    public final c7c f;
+
+    public otc(String str, int i, c7c c7cVar) {
+        super(str, (c7c) null);
+        this.e = i;
+        this.f = c7cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zob zobVar = this.b;
-                fc3 fc3Var = this.c;
-                qtc qtcVar = (qtc) zobVar.c;
-                String str = spc.a;
-                uc3 uc3Var = ((j94) qtcVar).a.s;
-                ok U = uc3Var.U();
-                uc3Var.V(U, 1015, new qc3(U, fc3Var, (byte) 24));
-                break;
-            default:
-                zob zobVar2 = this.b;
-                fc3 fc3Var2 = this.c;
-                synchronized (fc3Var2) {
-                }
-                qtc qtcVar2 = (qtc) zobVar2.c;
-                String str2 = spc.a;
-                o94 o94Var = ((j94) qtcVar2).a;
-                uc3 uc3Var2 = o94Var.s;
-                ok R = uc3Var2.R((f77) uc3Var2.d.e);
-                uc3Var2.V(R, 1020, new uv2(R, fc3Var2, (byte) 17));
-                o94Var.S = null;
-                break;
+    @Override // ltc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(l8c.v0(null, l8c.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(l8c.v0(null, l8c.Sc, false));
+        } else {
+            textPaint.setColor(l8c.v0(null, l8c.Rc, false));
+        }
+        c7c c7cVar = this.f;
+        if (c7cVar != null) {
+            c7cVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
         }
     }
 }

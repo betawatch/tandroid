@@ -1,104 +1,65 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.text.SpannableStringBuilder;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cs0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u22 b;
+public final class cs0 extends to9 {
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public /* synthetic */ cs0(u22 u22Var, byte b) {
-        this.a = b;
-        this.b = u22Var;
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        i22 i22Var;
-        q72 q72Var;
-        byte b = this.a;
-        boolean z = false;
-        u22 u22Var = this.b;
-        switch (b) {
-            case 0:
-                u22Var.hide();
-                break;
-            case 1:
-                nx3 nx3Var = u22Var.h1 ? u22Var.Y1 : u22Var.N1;
-                u22Var.Z0(nx3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(nx3Var.getText().toString().trim()));
-                break;
-            case 2:
-                u22Var.s1(false);
-                break;
-            case 3:
-                u22Var.s1(true);
-                break;
-            case 4:
-                u22Var.s3 = false;
-                u22Var.i1();
-                break;
-            case 5:
-                u22Var.y = null;
-                u22Var.E = (byte) 0;
-                u22Var.d();
-                break;
-            case 6:
-                u22 u22Var2 = this.b;
-                py1 py1Var = u22Var2.m1;
-                long i = py1Var != null ? py1Var.i() : 0L;
-                w12 w12Var = u22Var2.R1;
-                u22Var2.W1 = i;
-                w12Var.setEffect(i);
-                i22 i22Var2 = u22Var2.H1;
-                if (i22Var2 == u22Var2.p1 || i22Var2 == u22Var2.w1) {
-                    z = u22Var2.R0(false, 0, 0, i, u22Var2.w0());
-                } else if (!i22Var2.W(false, 0, 0, i, u22Var2.w0())) {
-                    u22Var2.dismiss();
+    public final void E(mv6 mv6Var) {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList3.clear();
+        for (int i = 0; i < mv6Var.m(); i++) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) mv6Var.n(i);
+            for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
+                TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
+                if (botCommand != null && botCommand.command != null) {
+                    arrayList.add("/" + botCommand.command);
+                    arrayList2.add(botCommand.description);
+                    arrayList3.add(Boolean.valueOf(botCommand.ephemeral));
                 }
-                py1 py1Var2 = u22Var2.m1;
-                if (py1Var2 != null) {
-                    py1Var2.f(!z);
-                    u22Var2.m1 = null;
-                    break;
-                }
-                break;
-            case 7:
-                u22Var.z2 = null;
-                i22 i22Var3 = u22Var.H1;
-                if (i22Var3 != u22Var.p1 && (i22Var = u22Var.I1) != (q72Var = u22Var.w1) && i22Var3 != i22Var && i22Var3 != q72Var) {
-                    u22Var.d.removeView(i22Var3);
-                }
-                u22Var.H1.setVisibility(8);
-                u22Var.H1.C();
-                u22Var.I1.U();
-                i22 i22Var4 = u22Var.I1;
-                u22Var.H1 = i22Var4;
-                u22Var.I1 = null;
-                int[] iArr = u22Var.f3.b;
-                iArr[0] = iArr[1];
-                if (u22Var.A3 == null && u22Var.z3 != u22.j1(i22Var4)) {
-                    u22Var.B(u22Var.H1);
-                }
-                u22Var.M0();
-                u22Var.p1(u22Var.H1);
-                u22Var.T0(u22Var.h1, false);
-                u22Var.E(true);
-                u22Var.U();
-                u22Var.Y3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                u22Var.q1(u22Var.H1, 0);
-                break;
-            default:
-                u22Var.V(true);
-                e eVar = u22Var.k1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
+            }
         }
+        f();
+    }
+
+    @Override // zo9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        bs0 bs0Var = (bs0) vp9Var.a;
+        String str = (String) this.c.get(i);
+        if (((Boolean) this.e.get(i)).booleanValue()) {
+            pr2 pr2Var = new pr2(R.drawable.mini_ephemeral_hidden_14, 0);
+            pr2Var.a(l8c.u6);
+            pr2Var.n = 1;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            spannableStringBuilder.append((CharSequence) " *");
+            spannableStringBuilder.setSpan(pr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            bs0Var.a.setText(spannableStringBuilder);
+        } else {
+            bs0Var.a.setText(str);
+        }
+        bs0Var.b.setText((CharSequence) this.d.get(i));
+        bs0Var.c = str;
     }
 }

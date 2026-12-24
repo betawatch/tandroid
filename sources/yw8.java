@@ -1,146 +1,192 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import android.view.Surface;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class yw8 extends FrameLayout {
-    public View a;
-    public ArrayList b;
-    public xw8 c;
-    public String d;
-    public boolean e;
-    public cqc f;
-    public boolean h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yw8 implements n1d {
+    public static final oc B = new oc(2);
+    public int A;
+    public final Context a;
+    public final ex7 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final ek3 e;
+    public final tw8 f;
+    public final f1c g;
+    public final CopyOnWriteArraySet h;
+    public final long i;
+    public final g1d j;
+    public js k = new js();
+    public ix4 l;
+    public final wuf m;
+    public final zq9 n;
+    public h1c o;
+    public o1d p;
+    public u0d q;
+    public long r;
+    public int s;
+    public Pair t;
+    public int u;
+    public byte v;
+    public long w;
+    public long x;
+    public boolean y;
+    public int z;
 
-    public final void a(int i, int i2, String str) {
-        ww8 ww8Var = new ww8(this, getContext(), i, i2);
-        ww8Var.setContentDescription(str);
-        this.b.add(ww8Var);
-        addView(ww8Var);
+    public yw8(kt3 kt3Var) {
+        this.a = (Context) kt3Var.d;
+        ex7 ex7Var = (ex7) kt3Var.f;
+        ex7Var.getClass();
+        this.b = ex7Var;
+        this.c = new SparseArray();
+        bw4 bw4Var = b16.b;
+        this.n = zq9.e;
+        this.m = wuf.e;
+        this.d = kt3Var.a;
+        f1c f1cVar = (f1c) kt3Var.g;
+        this.g = f1cVar;
+        long j = kt3Var.c;
+        this.i = j != -9223372036854775807L ? -j : -9223372036854775807L;
+        g1d g1dVar = (g1d) kt3Var.h;
+        this.j = g1dVar;
+        this.e = new ek3((f1d) kt3Var.e, g1dVar, f1cVar);
+        this.f = new tw8(this);
+        this.h = new CopyOnWriteArraySet();
+        this.l = new ix4(new hx4());
+        this.r = -9223372036854775807L;
+        this.w = -9223372036854775807L;
+        this.x = -9223372036854775807L;
+        this.z = -1;
+        this.v = (byte) 0;
     }
 
-    public final void b(boolean z, boolean z2) {
-        if (this.r == z) {
+    @Override // n1d
+    public final void a(long j) {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            ((vw8) it.next()).getClass();
+        }
+    }
+
+    public final void b(boolean z) {
+        js jsVar;
+        if (this.v == 1) {
+            this.u++;
+            this.e.n(z);
+            while (true) {
+                int u = this.k.u();
+                jsVar = this.k;
+                if (u <= 1) {
+                    break;
+                } else {
+                    jsVar.m();
+                }
+            }
+            if (jsVar.u() == 1) {
+                xw8 xw8Var = (xw8) this.k.m();
+                xw8Var.getClass();
+                this.r = xw8Var.a;
+                this.s = xw8Var.b;
+                e();
+            }
+            this.w = -9223372036854775807L;
+            if (z) {
+                this.x = -9223372036854775807L;
+                this.y = false;
+            }
+            h1c h1cVar = this.o;
+            h1cVar.getClass();
+            h1cVar.f(new aq8(this, (byte) 18));
+        }
+    }
+
+    @Override // n1d
+    public final void c(v0d v0dVar) {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            vw8 vw8Var = (vw8) it.next();
+            vw8Var.i.execute(new r98((Object) vw8Var, (Object) vw8Var.h, (Object) v0dVar, (byte) 19));
+        }
+    }
+
+    public final void d(Surface surface, int i, int i2) {
+        o1d o1dVar = this.p;
+        if (o1dVar == null) {
             return;
         }
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.r = z;
-        if (!z2) {
-            this.n = z ? 1.0f : 0.0f;
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new hg6(this, (byte) 23));
-        boolean z3 = this.r;
-        ValueAnimator valueAnimator2 = this.s;
-        if (z3) {
-            valueAnimator2.setDuration(450L);
-            this.s.setInterpolator(new LinearInterpolator());
+        ek3 ek3Var = this.e;
+        if (surface != null) {
+            o1dVar.p(new f0c(surface, i, i2, 0, false));
+            ek3Var.f(surface, new d6b(i, i2));
         } else {
-            valueAnimator2.setDuration(350L);
-            this.s.setInterpolator(a73.h);
-        }
-        this.s.start();
-    }
-
-    public final boolean c() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                break;
-            }
-            ww8 ww8Var = (ww8) arrayList.get(i);
-            if (ww8Var.a != 4) {
-                i++;
-            } else if (ww8Var.getVisibility() == 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void d(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ww8 ww8Var = (ww8) arrayList.get(i2);
-            if (ww8Var.a == i) {
-                ww8Var.setVisibility(z ? 0 : 8);
-            }
+            o1dVar.p(null);
+            ek3Var.l();
         }
     }
 
     public final void e() {
-        View view = this.a;
-        view.setAlpha(this.n);
-        view.setTranslationY((1.0f - this.n) * bm.M(16.0f));
-        for (int i = 1; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            float f = this.n;
-            if (this.r) {
-                f = a73.h.getInterpolation(bm.s(f, i - 1, getChildCount() - 1, 3.0f));
+        ix4 ix4Var = this.l;
+        long j = this.r;
+        int i = this.s;
+        bw4 bw4Var = b16.b;
+        this.e.v(i, j, ix4Var, zq9.e);
+    }
+
+    @Override // n1d
+    public final void g(int i, int i2) {
+        hx4 a = this.l.a();
+        a.z = i;
+        a.A = i2;
+        this.l = new ix4(a);
+        e();
+    }
+
+    @Override // n1d
+    public final void i(long j, boolean z) {
+        if (this.u <= 0) {
+            Iterator it = this.h.iterator();
+            while (it.hasNext()) {
+                vw8 vw8Var = (vw8) it.next();
+                vw8Var.i.execute(new uw8(vw8Var.h, (byte) 0));
             }
-            childAt.setAlpha(f);
-            childAt.setTranslationY((1.0f - f) * bm.M(24.0f));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ArrayList arrayList = this.b;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        this.a.layout(0, 0, i5, i6);
-        xw8 xw8Var = this.c;
-        xw8Var.layout(i5 - xw8Var.getMeasuredWidth(), (i6 - this.c.getMeasuredHeight()) / 2, i5, (this.c.getMeasuredHeight() + i6) / 2);
-        int M = (i5 - bm.M(32.33f)) - this.c.getMeasuredWidth();
-        int i7 = 0;
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            if (((ww8) arrayList.get(i8)).getVisibility() == 0) {
-                i7++;
+            if (z) {
+                u0d u0dVar = this.q;
+                if (u0dVar != null) {
+                    u0dVar.a(j, -9223372036854775807L, this.l, null);
+                    return;
+                }
+                return;
             }
-        }
-        int min = Math.min(bm.M(c() ? 20.0f : 30.0f), i7 < 2 ? 0 : (M - (bm.M(40.0f) * i7)) / (i7 - 1));
-        int E = vu8.E(40.0f, i6, 2);
-        int M2 = (bm.M(40.0f) + i6) / 2;
-        int M3 = bm.M(12.33f) + (!c() ? ((M - (bm.M(40.0f) * i7)) - ((i7 - 1) * min)) / 2 : 0);
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            if (((ww8) arrayList.get(i9)).getVisibility() == 0) {
-                ((ww8) arrayList.get(i9)).layout(M3, E, bm.M(40.0f) + M3, M2);
-                M3 = nu9.w(40.0f, min, M3);
+            this.w = j;
+            xw8 xw8Var = (xw8) this.k.n(j);
+            if (xw8Var != null) {
+                this.r = xw8Var.a;
+                this.s = xw8Var.b;
+                e();
             }
+            tw8 tw8Var = this.f;
+            ek3 ek3Var = this.e;
+            ek3Var.g(j, tw8Var);
+            long j2 = this.x;
+            if (j2 == -9223372036854775807L || j < j2) {
+                return;
+            }
+            ek3Var.b();
+            this.y = true;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), TLObject.FLAG_30));
-    }
-
-    public void setOnClickListener(cqc cqcVar) {
-        this.f = cqcVar;
-    }
-
-    public void setShareEnabled(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            xw8 xw8Var = this.c;
-            xw8Var.s = z;
-            xw8Var.invalidate();
-        }
+    @Override // n1d
+    public final void k(float f) {
+        hx4 a = this.l.a();
+        a.a(f);
+        this.l = new ix4(a);
+        e();
     }
 }

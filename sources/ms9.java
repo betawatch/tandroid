@@ -1,50 +1,174 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ms9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ht9 b;
-    public final /* synthetic */ vl0 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ms9 extends Drawable {
+    public final wp3 e;
+    public final wp3 f;
+    public float h;
+    public float i;
+    public final Rect a = new Rect();
+    public final m93 b = zz3.b;
+    public final int c = cn.M(24.0f);
+    public final int d = cn.M(24.0f);
+    public long g = -1;
 
-    public /* synthetic */ ms9(ht9 ht9Var, vl0 vl0Var, byte b) {
-        this.a = b;
-        this.b = ht9Var;
-        this.c = vl0Var;
+    public ms9() {
+        wp3 wp3Var = new wp3((byte) 2);
+        this.e = wp3Var;
+        wp3Var.b.setColor(-2130706433);
+        wp3 wp3Var2 = new wp3((byte) 2);
+        this.f = wp3Var2;
+        wp3Var2.b.setColor(-2130706433);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vl0 vl0Var = this.c;
-        ht9 ht9Var = this.b;
-        switch (b) {
-            case 0:
-                View K1 = ht9Var.K1(vl0Var);
-                if (K1 instanceof dx9) {
-                    dx9 dx9Var = (dx9) K1;
-                    dx9Var.A();
-                    dx9Var.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 1:
-                ht9Var.h3(vl0Var);
-                break;
-            case 2:
-                ht9Var.h3(vl0Var);
-                break;
-            case 3:
-                ht9Var.i3(vl0Var);
-                break;
-            case 4:
-                ht9Var.h3(vl0Var);
-                break;
-            default:
-                ht9Var.h3(vl0Var);
-                break;
+    public final void a(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (cn.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (cn.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (cn.M(4.0f) * this.i));
+        wp3 wp3Var = this.f;
+        wp3Var.setBounds(rect);
+        wp3Var.draw(canvas);
+        int M3 = cn.M(12.0f);
+        rect.right = M3;
+        rect.left = M3;
+        int M4 = cn.M(8.0f);
+        rect.bottom = M4;
+        rect.top = M4;
+        rect.inset(-cn.M(cn.Y1(interpolation, 10, 11)), -cn.M(cn.Y1(interpolation, 2, 3)));
+        wp3 wp3Var2 = this.e;
+        wp3Var2.setBounds(rect);
+        wp3Var2.setAlpha(cn.Y1(interpolation, 128, j38.d4));
+        wp3Var2.draw(canvas);
+    }
+
+    public final void b(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (cn.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (cn.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (cn.M(4.0f) * this.i));
+        rect.offset(0, cn.M(cn.Y1(interpolation, 0, -8)));
+        wp3 wp3Var = this.f;
+        wp3Var.setBounds(rect);
+        wp3Var.draw(canvas);
+        rect.left = (int) (cn.O(cn.Y1(interpolation, 1, 2)) * this.h);
+        int O = (int) (cn.O(cn.Y1(interpolation, 5, 6)) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (cn.O(cn.Y1(interpolation, 6, 4)) * this.i));
+        rect.offset(0, cn.M(cn.Y1(interpolation, 0, 8)));
+        wp3 wp3Var2 = this.e;
+        wp3Var2.setBounds(rect);
+        wp3Var2.setAlpha(j38.d4);
+        wp3Var2.draw(canvas);
+    }
+
+    public final void c(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (cn.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (cn.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (cn.M(4.0f) * this.i));
+        rect.offset(0, cn.M(-8.0f));
+        wp3 wp3Var = this.f;
+        wp3Var.setBounds(rect);
+        wp3Var.draw(canvas);
+        rect.left = (int) (cn.O(2.0f) * this.h);
+        int O = (int) (cn.O(6.0f) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (cn.O(4.0f) * this.i));
+        rect.offset(0, cn.M(8.0f));
+        wp3 wp3Var2 = this.e;
+        wp3Var2.setBounds(rect);
+        wp3Var2.setAlpha(cn.Y1(interpolation, j38.d4, 128));
+        wp3Var2.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.g <= 0) {
+            a(canvas, 0.0f);
+            return;
         }
+        int currentTimeMillis = (int) (System.currentTimeMillis() - this.g);
+        int i = currentTimeMillis - 300;
+        if (i < 0) {
+            a(canvas, 0.0f);
+        } else if (i < 150) {
+            a(canvas, i / 150.0f);
+        } else {
+            int i2 = currentTimeMillis - 750;
+            if (i2 < 0) {
+                a(canvas, 1.0f);
+            } else if (i2 < 200) {
+                b(canvas, i2 / 200.0f);
+            } else {
+                int i3 = currentTimeMillis - 1250;
+                if (i3 < 0) {
+                    b(canvas, 1.0f);
+                } else if (i3 < 150) {
+                    c(canvas, i3 / 150.0f);
+                } else {
+                    c(canvas, 1.0f);
+                    if (currentTimeMillis - 1400 >= 100) {
+                        this.g = System.currentTimeMillis();
+                    }
+                }
+            }
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.h = rect.width() / this.c;
+        this.i = rect.height() / this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.e.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

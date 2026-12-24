@@ -1,100 +1,38 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ig9 extends sz0 {
-    public final ArrayList O1;
-    public final ArrayList P1;
-    public final TLRPC.Chat Q1;
-    public final o75 R1;
-    public hg9 S1;
-    public dg9 T1;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ig9 {
+    public static final ig9 a;
+    public static final /* synthetic */ ig9[] b;
 
-    public ig9(e eVar, TL_stories.TL_premium_myBoosts tL_premium_myBoosts, TLRPC.Chat chat) {
-        super(eVar, false);
-        this.O1 = new ArrayList();
-        this.P1 = new ArrayList();
-        this.q1 = 0.3f;
-        this.Q1 = chat;
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
-            TLRPC.Peer peer = tL_myBoost2.peer;
-            if (peer != null && qi3.n(peer) != (-chat.id)) {
-                this.P1.add(tL_myBoost2);
-            }
-        }
-        is0 is0Var = new is0(getContext(), this.H0, this.j1);
-        is0Var.setClickable(true);
-        is0Var.setOrientation(1);
-        is0Var.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        r1c.h(p0c.b5, this.H0, is0Var);
-        o75 o75Var = new o75(getContext(), this.H0);
-        this.R1 = o75Var;
-        o75Var.k();
-        o75Var.setCounterColor(-6785796);
-        o75Var.setOnClickListener(new b09(this, chat, (byte) 6));
-        is0Var.addView(o75Var, o6f.r(-1, 48, 87));
-        ViewGroup viewGroup = this.b;
-        int i2 = this.s0;
-        viewGroup.addView(is0Var, o6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        bi9 bi9Var = this.j1;
-        int i3 = this.s0;
-        bi9Var.setPadding(i3, 0, i3, bm.M(64.0f));
-        this.j1.setOnItemClickListener(new l0(this, chat, (byte) 20));
-        F();
-        S0();
-        U0(false);
-        b41.a(this.c, new cg9());
+    static {
+        ig9 ig9Var = new ig9("DEFAULT", 0);
+        a = ig9Var;
+        ig9 ig9Var2 = new ig9("UNMETERED_ONLY", 1);
+        ig9 ig9Var3 = new ig9("UNMETERED_OR_DAILY", 2);
+        ig9 ig9Var4 = new ig9("FAST_IF_RADIO_AWAKE", 3);
+        ig9 ig9Var5 = new ig9("NEVER", 4);
+        ig9 ig9Var6 = new ig9("UNRECOGNIZED", 5);
+        b = new ig9[]{ig9Var, ig9Var2, ig9Var3, ig9Var4, ig9Var5, ig9Var6};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, ig9Var);
+        sparseArray.put(1, ig9Var2);
+        sparseArray.put(2, ig9Var3);
+        sparseArray.put(3, ig9Var4);
+        sparseArray.put(4, ig9Var5);
+        sparseArray.put(-1, ig9Var6);
     }
 
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        return new eg9(this);
+    public static ig9 valueOf(String str) {
+        return (ig9) Enum.valueOf(ig9.class, str);
     }
 
-    @Override // sz0
-    public final CharSequence F0() {
-        return wi6.M0(2131753308, null);
-    }
-
-    public final void U0(boolean z) {
-        o75 o75Var = this.R1;
-        o75Var.setShowZero(false);
-        ArrayList arrayList = this.O1;
-        if (arrayList.size() > 1) {
-            o75Var.i(wi6.M0(2131753303, null), z, true);
-        } else {
-            o75Var.i(wi6.M0(2131753308, null), z, true);
-        }
-        o75Var.c(arrayList.size(), z);
-        o75Var.setEnabled(arrayList.size() > 0);
-    }
-
-    @Override // ry0
-    public final void i0() {
-        this.T1.start();
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = new dg9(this);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.T1.cancel();
+    public static ig9[] values() {
+        return (ig9[]) b.clone();
     }
 }

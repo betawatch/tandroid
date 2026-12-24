@@ -1,23 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b66 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n7 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class b66 extends c4 {
-    public static final Parcelable.Creator<b66> CREATOR = new uhe((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+    public /* synthetic */ b66(n7 n7Var, byte b) {
+        this.a = b;
+        this.b = n7Var;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.p(parcel, 4, this.c);
-        vcf.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n7 n7Var = this.b;
+        switch (b) {
+            case 0:
+                cn.I3(n7Var);
+                break;
+            case 1:
+                cn.I3(n7Var);
+                break;
+            case 2:
+                cn.I3(n7Var);
+                break;
+            default:
+                cn.I3(n7Var);
+                break;
+        }
     }
 }

@@ -1,204 +1,168 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class qxd {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            jwd jwdVar = jwd.c;
-            sb.append(ykf.a(new jwd(((String) obj).getBytes(k2e.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof jwd) {
-            sb.append(": \"");
-            sb.append(ykf.a((jwd) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof b2e) {
-            sb.append(" {");
-            b((b2e) obj, sb, i + 2);
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        } else {
-            if (!(obj instanceof Map.Entry)) {
-                sb.append(": ");
-                sb.append(obj.toString());
-                return;
-            }
-            sb.append(" {");
-            Map.Entry entry = (Map.Entry) obj;
-            int i4 = i + 2;
-            a(sb, i4, "key", entry.getKey());
-            a(sb, i4, "value", entry.getValue());
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        }
-        sb.append("}");
+public final class qxd extends xrd {
+    public final /* synthetic */ byte b = 0;
+    public final Object c;
+
+    public qxd(lo4 lo4Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = lo4Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
-    
-        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
-    
-        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
-    
-        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
-    
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(b2e b2eVar, StringBuilder sb, int i) {
-        Object b;
-        String c;
-        boolean equals;
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        TreeSet treeSet = new TreeSet();
-        for (Method method : b2eVar.getClass().getDeclaredMethods()) {
-            hashMap2.put(method.getName(), method);
-            if (method.getParameterTypes().length == 0) {
-                hashMap.put(method.getName(), method);
-                if (method.getName().startsWith("get")) {
-                    treeSet.add(method.getName());
-                }
-            }
-        }
-        Iterator it = treeSet.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            Object obj = "";
-            String replaceFirst = str.replaceFirst("get", "");
-            boolean z = true;
-            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
-                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String l = xu2.l(4, 1, replaceFirst);
-                String concat = l.length() != 0 ? valueOf.concat(l) : new String(valueOf);
-                Method method2 = (Method) hashMap.get(str);
-                if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    c = c(concat);
-                    b = b2e.b(method2, b2eVar, new Object[0]);
-                    a(sb, i, c, b);
-                }
-            }
-            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
-                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String l2 = xu2.l(3, 1, replaceFirst);
-                String concat2 = l2.length() != 0 ? valueOf2.concat(l2) : new String(valueOf2);
-                Method method3 = (Method) hashMap.get(str);
-                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    a(sb, i, c(concat2), b2e.b(method3, b2eVar, new Object[0]));
-                }
-            }
-            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
-                if (replaceFirst.endsWith("Bytes")) {
-                    String l3 = xu2.l(5, 0, replaceFirst);
-                    if (!hashMap.containsKey(l3.length() != 0 ? "get".concat(l3) : new String("get"))) {
+    @Override // xrd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        gyd gydVar = null;
+        qye qyeVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    IBinder readStrongBinder = parcel.readStrongBinder();
+                    if (readStrongBinder != null) {
+                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                        gydVar = queryLocalInterface instanceof gyd ? (gyd) queryLocalInterface : new dag(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
                     }
+                    j9e.a(parcel);
+                    cz6 cz6Var = new cz6(gydVar);
+                    HashMap hashMap = ((sc5) ((g75) obj).b).b;
+                    if (((rc5) hashMap.get(cz6Var)) == null) {
+                        hashMap.put(cz6Var, new rc5(cz6Var));
+                    }
+                    parcel2.writeNoException();
+                    parcel2.writeInt(1);
+                    break;
                 }
-                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String substring = replaceFirst.substring(1);
-                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
-                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
-                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
-                if (method4 != null) {
-                    b = b2e.b(method4, b2eVar, new Object[0]);
-                    if (method5 == null) {
-                        if (!(b instanceof Boolean)) {
-                            if (!(b instanceof Integer)) {
-                                if (!(b instanceof Float)) {
-                                    if (!(b instanceof Double)) {
-                                        if (!(b instanceof String)) {
-                                            if (b instanceof jwd) {
-                                                obj = jwd.c;
-                                            } else {
-                                                equals = !(b instanceof msd) ? false : false;
-                                            }
-                                        }
-                                        equals = b.equals(obj);
-                                    }
-                                }
-                            }
+                break;
+            case 1:
+                lo4 lo4Var = (lo4) obj;
+                if (i == 1) {
+                    ((bm2) lo4Var.b).P();
+                } else if (i == 2) {
+                    ((bm2) lo4Var.b).P();
+                }
+                parcel2.writeNoException();
+                break;
+            case 2:
+                if (i == 1) {
+                    IBinder readStrongBinder2 = parcel.readStrongBinder();
+                    if (readStrongBinder2 != null) {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                        qyeVar = queryLocalInterface2 instanceof qye ? (qye) queryLocalInterface2 : new qye(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                    j9e.a(parcel);
+                    uc5 uc5Var = (uc5) obj;
+                    ct4 ct4Var = new ct4(qyeVar);
+                    rq2 rq2Var = uc5Var.a;
+                    oy2 oy2Var = uc5Var.b;
+                    sc5 sc5Var = new sc5();
+                    sc5Var.b = new HashMap();
+                    sc5Var.c = new HashMap();
+                    sc5Var.a = ct4Var;
+                    oy2Var.accept(sc5Var);
+                    rq2Var.k((wga) rq2Var.b);
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 1) {
+                    lx5 T = a78.T(parcel.readStrongBinder());
+                    j9e.a(parcel);
+                    ((b82) ((g75) obj).b).accept((Location) a78.U(T));
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 4:
+                if (i == 1) {
+                    ((v72) ((g75) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 5:
+                if (i == 1) {
+                    int readInt = parcel.readInt();
+                    j9e.a(parcel);
+                    mw5 mw5Var = (mw5) ((g75) obj).b;
+                    if (readInt != 2) {
+                        i2 = 3;
+                        if (readInt != 3) {
+                            i2 = 1;
                         }
-                        if (equals) {
-                            z = false;
-                        }
-                    } else {
-                        z = ((Boolean) b2e.b(method5, b2eVar, new Object[0])).booleanValue();
                     }
-                    if (z) {
-                        c = c(concat3);
-                        a(sb, i, c, b);
-                    }
+                    mw5Var.c(i2);
+                    parcel2.writeNoException();
+                    break;
                 }
-            }
+                break;
+            case 6:
+                if (i == 1) {
+                    ((np6) ((g75) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    ((v72) ((g75) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
         }
-        hhe hheVar = b2eVar.zzjp;
-        if (hheVar != null) {
-            for (int i2 = 0; i2 < hheVar.a; i2++) {
-                a(sb, i, String.valueOf(hheVar.b[i2] >>> 3), hheVar.c[i2]);
-            }
-        }
+        return true;
     }
 
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(g75 g75Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = g75Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(g75 g75Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = g75Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(g75 g75Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = g75Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(g75 g75Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = g75Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(g75 g75Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = g75Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(g75 g75Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = g75Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxd(uc5 uc5Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = uc5Var;
     }
 }

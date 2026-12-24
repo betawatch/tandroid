@@ -3,19 +3,31 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class g0e {
-    public static final /* synthetic */ int a = 0;
+public final class g0e extends c4 {
+    public static final Parcelable.Creator<g0e> CREATOR = new sxd(20);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    static {
-        g0e.class.getClassLoader();
+    public g0e(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        umf.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        umf.s(parcel, r);
     }
 }

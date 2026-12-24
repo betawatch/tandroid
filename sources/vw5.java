@@ -1,30 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xw5 b;
-    public final /* synthetic */ rb8 c;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-    public /* synthetic */ vw5(xw5 xw5Var, rb8 rb8Var, byte b) {
-        this.a = b;
-        this.b = xw5Var;
-        this.c = rb8Var;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface vw5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rb8 rb8Var = this.c;
-        xw5 xw5Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new vw5(xw5Var, rb8Var, (byte) 1));
-                break;
-            default:
-                xw5Var.i = rb8Var.a;
-                break;
-        }
-    }
+    void g(int i);
+
+    void i(int i);
 }

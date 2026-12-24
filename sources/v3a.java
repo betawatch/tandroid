@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+import org.telegram.tgnet.tl.TL_iv;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public final class v3a {
-    public final long a;
-    public final long b;
-    public final long c;
+    public final TL_iv.PageBlock a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
 
-    public v3a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public v3a(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        this.a = pageBlock;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || v3a.class != obj.getClass()) {
-            return false;
-        }
-        v3a v3aVar = (v3a) obj;
-        return this.a == v3aVar.a && this.c == v3aVar.c && this.b == v3aVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    public v3a(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, false, false);
     }
 }

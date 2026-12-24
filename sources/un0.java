@@ -1,38 +1,146 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class un0 implements cqc {
+public final class un0 extends Drawable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ r11 c;
+    public final Drawable b;
+    public int c;
+    public int d;
 
-    public /* synthetic */ un0(AtomicBoolean atomicBoolean, r11 r11Var, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = r11Var;
+    public un0() {
+        this.a = (byte) 1;
+        this.d = j38.d4;
+        this.b = y50.e(a.b, R.drawable.settings_arrow);
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
         byte b = this.a;
-        r11 r11Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        Drawable drawable = this.b;
         switch (b) {
             case 0:
-                if (!atomicBoolean.get()) {
-                    r11Var.b();
-                    break;
-                }
+                drawable.draw(canvas);
                 break;
             default:
-                if (!atomicBoolean.get() && r11Var != null) {
-                    r11Var.b();
-                    break;
+                float exactCenterX = getBounds().exactCenterX();
+                float exactCenterY = getBounds().exactCenterY();
+                int v0 = l8c.v0(null, l8c.A6, false);
+                int v02 = l8c.v0(null, l8c.X5, false);
+                if (this.c != v02) {
+                    this.c = v02;
+                    drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
                 }
+                canvas.drawCircle(exactCenterX, exactCenterY, cn.M(7.6666665f), l8c.k0(or2.p(v02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, cn.M(6.6666665f), l8c.k0(or2.p(v0, this.d)));
+                yx3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.translate(0.0f, cn.M(0.66f));
+                canvas.save();
+                canvas.rotate(90.0f, exactCenterX, exactCenterY);
+                yx3.b(canvas, drawable, 0.8f);
+                canvas.restore();
                 break;
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        switch (this.a) {
+            case 0:
+                return this.b.getAlpha();
+            default:
+                return this.d;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return cn.M(13.333333f);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return cn.M(13.333333f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return this.b.getOpacity();
+            default:
+                return -3;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 0:
+                super.onBoundsChange(rect);
+                int width = rect.width();
+                int i = this.c;
+                int i2 = (width - i) / 2;
+                int height = rect.height();
+                int i3 = this.d;
+                int i4 = (height - i3) / 2;
+                this.b.setBounds(i2, i4, i + i2, i3 + i4);
+                break;
+            default:
+                super.onBoundsChange(rect);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Drawable drawable = this.b;
+        switch (b) {
+            case 0:
+                drawable.setAlpha(i);
+                break;
+            default:
+                this.d = i;
+                drawable.setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public un0(int i, int i2, Drawable drawable) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = drawable;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
     }
 }

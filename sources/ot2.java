@@ -1,141 +1,69 @@
 // default package
 
-import j$.util.Objects;
-import java.io.IOException;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ot2 implements j77, ou3 {
-    public final Integer a;
-    public kq b;
-    public nu3 c;
-    public final /* synthetic */ qt2 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class ot2 extends FrameLayout {
+    public a a;
+    public final p22 b;
+    public final FrameLayout c;
+    public yuc d;
+    public boolean e;
+    public final /* synthetic */ qt2 f;
 
-    public ot2(qt2 qt2Var, Integer num) {
-        this.d = qt2Var;
-        this.b = qt2Var.b(null);
-        this.c = new nu3(qt2Var.d.c, 0, null);
-        this.a = num;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ot2(qt2 qt2Var, Context context) {
+        super(context);
+        this.f = qt2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, mgf.e(-1, -1, j38.D1));
+        p22 p22Var = new p22(getContext());
+        this.b = p22Var;
+        p22Var.setupColorKey(l8c.U6);
+        p22Var.setFadeZoneBottom(cn.M(72.0f) + cn.n);
+        p22Var.setFadeHeightBottom(cn.M(24.0f));
+        p22Var.setFadeZoneTop(cn.M(64.0f) + cn.m);
+        p22Var.a.b(-cn.M(20.0f), false);
+        frameLayout.addView(p22Var, mgf.g());
     }
 
-    @Override // ou3
-    public final void I(int i, f77 f77Var) {
-        if (b(i, f77Var)) {
-            this.c.e();
-        }
+    public final void a() {
+        this.d.l(new bt2(this, (byte) 2));
+        nt2 nt2Var = new nt2(this);
+        nt2Var.n(350L);
+        nt2Var.o(m93.h);
+        nt2Var.C = false;
+        nt2Var.m = false;
+        this.d.setItemAnimator(nt2Var);
     }
 
-    @Override // ou3
-    public final void N(int i, f77 f77Var, bm2 bm2Var) {
-        if (b(i, f77Var)) {
-            this.c.a(bm2Var);
-        }
-    }
-
-    @Override // j77
-    public final void O(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, int i2) {
-        if (b(i, f77Var)) {
-            kq kqVar = this.b;
-            kqVar.g(new ao((Object) kqVar, (Object) qh6Var, (Object) c(t07Var, f77Var), i2, (byte) 5));
-        }
-    }
-
-    @Override // ou3
-    public final void a(int i, f77 f77Var, Exception exc) {
-        if (b(i, f77Var)) {
-            this.c.d(exc);
-        }
-    }
-
-    public final boolean b(int i, f77 f77Var) {
-        f77 f77Var2;
-        Integer num = this.a;
-        qt2 qt2Var = this.d;
-        if (f77Var != null) {
-            f77Var2 = qt2Var.u(num, f77Var);
-            if (f77Var2 == null) {
-                return false;
+    public float b() {
+        float f = cn.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            vp9 W = this.d.W(childAt);
+            if (W != null) {
+                htc G = this.d.j3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+                }
             }
-        } else {
-            f77Var2 = null;
         }
-        int w = qt2Var.w(i, num);
-        kq kqVar = this.b;
-        if (kqVar.b != w || !Objects.equals((f77) kqVar.c, f77Var2)) {
-            this.b = new kq(qt2Var.c.d, w, (Object) f77Var2, (byte) 10);
-        }
-        nu3 nu3Var = this.c;
-        if (nu3Var.a == w && Objects.equals(nu3Var.b, f77Var2)) {
-            return true;
-        }
-        this.c = new nu3(qt2Var.d.c, w, f77Var2);
-        return true;
+        return f;
     }
 
-    public final t07 c(t07 t07Var, f77 f77Var) {
-        long j = t07Var.f;
-        qt2 qt2Var = this.d;
-        Integer num = this.a;
-        long v = qt2Var.v(j, num);
-        long j2 = t07Var.g;
-        long v2 = qt2Var.v(j2, num);
-        return (v == j && v2 == j2) ? t07Var : new t07(t07Var.a, t07Var.b, t07Var.c, t07Var.d, t07Var.e, v, v2);
-    }
-
-    @Override // j77
-    public final void j(int i, f77 f77Var, t07 t07Var) {
-        if (b(i, f77Var)) {
-            kq kqVar = this.b;
-            kqVar.g(new yo6(kqVar, c(t07Var, f77Var), (byte) 9));
-        }
-    }
-
-    @Override // j77
-    public final void k(int i, f77 f77Var, t07 t07Var) {
-        if (b(i, f77Var)) {
-            kq kqVar = this.b;
-            t07 c = c(t07Var, f77Var);
-            f77 f77Var2 = (f77) kqVar.c;
-            f77Var2.getClass();
-            kqVar.g(new tw2((Object) kqVar, (Object) f77Var2, (Object) c, (byte) 18));
-        }
-    }
-
-    @Override // ou3
-    public final void n(int i, f77 f77Var, int i2) {
-        if (b(i, f77Var)) {
-            this.c.c(i2);
-        }
-    }
-
-    @Override // j77
-    public final void s(int i, f77 f77Var, qh6 qh6Var, t07 t07Var) {
-        if (b(i, f77Var)) {
-            kq kqVar = this.b;
-            kqVar.g(new h77(kqVar, qh6Var, c(t07Var, f77Var), (byte) 1));
-        }
-    }
-
-    @Override // j77
-    public final void u(int i, f77 f77Var, qh6 qh6Var, t07 t07Var) {
-        if (b(i, f77Var)) {
-            kq kqVar = this.b;
-            kqVar.g(new h77(kqVar, qh6Var, c(t07Var, f77Var), (byte) 0));
-        }
-    }
-
-    @Override // j77
-    public final void w(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, IOException iOException, boolean z) {
-        if (b(i, f77Var)) {
-            kq kqVar = this.b;
-            kqVar.g(new mg(kqVar, qh6Var, c(t07Var, f77Var), iOException, z));
-        }
-    }
-
-    @Override // ou3
-    public final void y(int i, f77 f77Var) {
-        if (b(i, f77Var)) {
-            this.c.b();
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(cn.m, b));
         }
     }
 }

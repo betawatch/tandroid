@@ -1,26 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class r84 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public r84(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class r84 extends gtc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        gtc.h(new r84());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public r84(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    public static htc i(TLRPC.StickerSetCovered stickerSetCovered, i84 i84Var, boolean z) {
+        htc M = htc.M(r84.class);
+        long j = stickerSetCovered.set.id;
+        long j2 = 1 + j;
+        M.d = (int) (j2 ^ (j2 >>> 32));
+        M.C = j;
+        M.H = stickerSetCovered;
+        M.I = i84Var;
+        M.e = z;
+        return M;
+    }
+
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        yx4 yx4Var = (yx4) view;
+        Object obj = htcVar.H;
+        if (obj instanceof TLRPC.TL_messages_stickerSet) {
+            yx4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
+        } else if (obj instanceof TLRPC.StickerSetCovered) {
+            TLRPC.Document document = ((i84) htcVar.I).e;
+            yx4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
+            yx4Var.c.d(document, null, null, null, false, false);
+        }
+        yx4Var.a(htcVar.e, false);
+    }
+
+    @Override // gtc
+    public final boolean c(htc htcVar, htc htcVar2) {
+        return htcVar.C == htcVar2.C && htcVar.e == htcVar2.e;
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        yx4 yx4Var = new yx4(context, h8cVar);
+        yx4Var.setLayoutParams(new hp9(cn.M(64.0f), -1));
+        return yx4Var;
+    }
+
+    @Override // gtc
+    public final boolean e(htc htcVar, htc htcVar2) {
+        return htcVar.C == htcVar2.C;
     }
 }

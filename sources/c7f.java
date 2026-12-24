@@ -1,133 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class c7f {
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0076 A[RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        if (charSequence.charAt(i) == '<') {
-            while (true) {
-                i++;
-                if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == '<') {
-                    break;
-                }
-                if (charAt == '>') {
-                    return i + 1;
-                }
-                if (charAt == '\\') {
-                    int i2 = i + 1;
-                    if (aaf.a(i2, charSequence)) {
-                        i = i2;
-                    }
-                }
-            }
-            return -1;
-        }
-        int i3 = 0;
-        int i4 = i;
-        while (i4 < charSequence.length()) {
-            char charAt2 = charSequence.charAt(i4);
-            if (charAt2 == 0 || charAt2 == ' ') {
-                if (i4 != i) {
-                    return i4;
-                }
-                return -1;
-            }
-            if (charAt2 == '\\') {
-                int i5 = i4 + 1;
-                if (aaf.a(i5, charSequence)) {
-                    i4 = i5;
-                }
-            } else if (charAt2 == '(') {
-                i3++;
-                if (i3 > 32) {
-                    return -1;
-                }
-            } else if (charAt2 != ')') {
-                if (Character.isISOControl(charAt2)) {
-                    if (i4 != i) {
-                    }
-                }
-            } else {
-                if (i3 == 0) {
-                    return i4;
-                }
-                i3--;
-            }
-            i4++;
-        }
-        return charSequence.length();
+public abstract class c7f extends AbstractList implements yhf {
+    public boolean a = true;
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case xw7.b1 /* 91 */:
-                    return -1;
-                case xw7.c1 /* 92 */:
-                    int i2 = i + 1;
-                    if (!aaf.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
-                    }
-                case xw7.d1 /* 93 */:
-                    return i;
-            }
-            i++;
-        }
-        return charSequence.length();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
-                }
-                c = ')';
-            }
-        }
-        int d = d(charSequence, i + 1, c);
-        if (d != -1 && d < charSequence.length() && charSequence.charAt(d) == c) {
-            return d + 1;
-        }
-        return -1;
+        uod.b();
     }
 
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (aaf.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
-                }
-            }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return charSequence.length();
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // yhf
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override // yhf
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 }

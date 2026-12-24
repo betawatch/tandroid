@@ -1,60 +1,78 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ListIterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kf6 extends wfc implements ListIterator {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ AbstractList c;
+public final class kf6 extends c4 {
+    public static final Parcelable.Creator<kf6> CREATOR = new d2e((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final h83 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kf6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
-    }
-
-    @Override // wfc
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((lf6) abstractList).b.apply(obj);
-            default:
-                return ((mf6) abstractList).b.apply(obj);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public kf6() {
+        this(false, r1.toString(), false, null);
+        Locale locale = Locale.getDefault();
+        Pattern pattern = vg1.a;
+        StringBuilder sb = new StringBuilder(20);
+        sb.append(locale.getLanguage());
+        String country = locale.getCountry();
+        if (!TextUtils.isEmpty(country)) {
+            sb.append('-');
+            sb.append(country);
+        }
+        String variant = locale.getVariant();
+        if (!TextUtils.isEmpty(variant)) {
+            sb.append('-');
+            sb.append(variant);
         }
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof kf6)) {
+            return false;
+        }
+        kf6 kf6Var = (kf6) obj;
+        return this.a == kf6Var.a && vg1.d(this.b, kf6Var.b) && this.c == kf6Var.c && vg1.d(this.d, kf6Var.d);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        umf.l(parcel, 3, this.b);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        umf.k(parcel, 5, this.d, i);
+        umf.s(parcel, r);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public kf6(boolean z, String str, boolean z2, h83 h83Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = h83Var;
     }
 }

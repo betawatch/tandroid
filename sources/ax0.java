@@ -1,137 +1,155 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Paint;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_prolongWebView;
+import org.telegram.tlgen.TLMethod_messages_checkChatInvite;
+import org.telegram.tlgen.TLMethod_stickers_addStickerToSet;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ax0 implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ax0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ by0 b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ax0(by0 by0Var, byte b) {
-        this.a = b;
-        this.b = by0Var;
+    public /* synthetic */ ax0(f81 f81Var, i01[] i01VarArr, int i, TLObject tLObject, String str) {
+        this.a = (byte) 12;
+        this.c = f81Var;
+        this.e = i01VarArr;
+        this.b = i;
+        this.f = tLObject;
+        this.d = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        by0 by0Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.f;
+        Object obj4 = this.c;
         switch (b) {
             case 0:
-                by0Var.q();
+                cn.g3(new rv((my0) obj4, (String) obj, tLObject, tL_error, this.b, (hy0) obj2, (jy0) obj3));
                 break;
             case 1:
-                if (!by0Var.e0 && by0Var.L != 0) {
-                    TLMethod_messages_prolongWebView tLMethod_messages_prolongWebView = new TLMethod_messages_prolongWebView();
-                    tLMethod_messages_prolongWebView.bot = pk7.u1(by0Var.I).q1(by0Var.J);
-                    tLMethod_messages_prolongWebView.peer = pk7.u1(by0Var.I).l1(by0Var.K);
-                    tLMethod_messages_prolongWebView.query_id = by0Var.L;
-                    tLMethod_messages_prolongWebView.silent = false;
-                    if (by0Var.M != 0) {
-                        pia.B(by0Var.I);
-                        int i = by0Var.M;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (by0Var.N != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = pk7.u1(by0Var.I).l1(by0Var.N);
-                            tLMethod_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                    } else if (by0Var.N != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = pk7.u1(by0Var.I).l1(by0Var.N);
-                    }
-                    ConnectionsManager.getInstance(by0Var.I).sendRequest(tLMethod_messages_prolongWebView, new xw0(by0Var, r2));
-                    break;
-                }
+                cn.g3(new pg(tLObject, this.b, (ef) obj4, (Context) obj, (h8c) obj2, (to5) obj3));
                 break;
             case 2:
-                by0Var.I();
+                cn.g3(new pg(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
                 break;
             case 3:
-                by0Var.x.requestLayout();
+                cn.g3(new rv(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (jr1) obj3));
                 break;
             case 4:
-                if (!by0Var.E.A()) {
-                    by0Var.v();
-                    break;
-                }
+                cn.g3(new rv((ef) obj4, (l31) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
                 break;
             case 5:
-                by0Var.z0 = true;
-                by0Var.m(true);
+                String str = LaunchActivity.J1;
+                cn.g3(new rv((f38) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 11));
                 break;
             case 6:
-                by0Var.w();
+                String str2 = LaunchActivity.J1;
+                cn.g3(new rv((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (pc6) obj3, this.b, (String) obj));
                 break;
             case 7:
-                sx0 sx0Var = by0Var.x;
-                float swipeOffsetY = sx0Var.getSwipeOffsetY();
-                Paint paint = by0Var.Q;
-                if (swipeOffsetY > 0.0f) {
-                    paint.setAlpha((int) ((1.0f - u7f.a(sx0Var.getSwipeOffsetY() / sx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
-                } else {
-                    paint.setAlpha(64);
-                }
-                by0Var.f.invalidate();
-                by0Var.E.l(false, false);
-                if (by0Var.d != null) {
-                    float f = (1.0f - (Math.min(sx0Var.getTopActionBarOffsetY(), sx0Var.getTranslationY() - sx0Var.getTopActionBarOffsetY()) / sx0Var.getTopActionBarOffsetY()) <= 0.5f ? (byte) 0 : (byte) 1) * 100.0f;
-                    l1b l1bVar = by0Var.d;
-                    m1b m1bVar = l1bVar.m;
-                    if (((float) m1bVar.i) != f) {
-                        m1bVar.i = f;
-                        l1bVar.h();
-                    }
-                }
-                if (by0Var.f0) {
-                    int i2 = by0Var.n.bottom;
-                } else {
-                    sx0Var.getSwipeOffsetY();
-                }
-                System.currentTimeMillis();
+                String str3 = LaunchActivity.J1;
+                cn.g3(new rv((LaunchActivity) obj4, tL_error, tLObject, this.b, (ef) obj2, (pc6) obj3, (String) obj));
                 break;
             case 8:
-                by0Var.E.l(true, false);
+                cn.g3(new rv((ye7) obj4, this.b, (ArrayList) obj, (mv6) obj2, tL_error, tLObject, (pq7) obj3));
                 break;
             case 9:
-                Activity activity = by0Var.m0;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).u0(zv1.fa(by0Var.J));
-                }
-                by0Var.m(true);
+                cn.g3(new pg((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 9));
                 break;
             case 10:
-                tx0 tx0Var = by0Var.E;
-                tx0Var.getClass();
-                tx0Var.Q = System.currentTimeMillis();
-                tx0Var.v("settings_button_pressed", null);
+                cn.g3(new pg(obj4, obj, this.b, (Object) tLObject, obj2, obj3, (byte) 10));
                 break;
             case 11:
-                uz6.e0(by0Var.I).A0(by0Var.J, uz6.f2 ? 1 : 0, null);
+                cn.g3(new pg((f81) obj4, tLObject, (i01[]) obj, (h8c) obj2, this.b, (TLMethod_messages_checkChatInvite) obj3));
                 break;
             case 12:
-                s11.u(by0Var.getContext(), wi6.M0(2131752868, null));
+                cn.g3(new fl7(obj4, obj2, this.b, obj3, obj, (byte) 29));
                 break;
             case 13:
-                mm9.A0(by0Var.I, by0Var.getContext(), new j41(u21.a(by0Var.getContext()), by0Var.G), by0Var.J);
-                break;
-            case 14:
-                by0.l(by0Var.I, by0Var.J, new ax0(by0Var, (byte) 15));
-                break;
-            case 15:
-                by0Var.m(false);
+                cn.g3(new rv((ef) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLMethod_stickers_addStickerToSet) obj3));
                 break;
             default:
-                by0Var.m(false);
+                cn.g3(new pg((trb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 break;
         }
+    }
+
+    public /* synthetic */ ax0(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public /* synthetic */ ax0(f81 f81Var, i01[] i01VarArr, h8c h8cVar, int i, TLMethod_messages_checkChatInvite tLMethod_messages_checkChatInvite) {
+        this.a = (byte) 11;
+        this.c = f81Var;
+        this.d = i01VarArr;
+        this.e = h8cVar;
+        this.b = i;
+        this.f = tLMethod_messages_checkChatInvite;
+    }
+
+    public /* synthetic */ ax0(trb trbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+        this.a = (byte) 14;
+        this.c = trbVar;
+        this.d = obj;
+        this.e = arrayList;
+        this.f = zArr;
+        this.b = i;
+    }
+
+    public /* synthetic */ ax0(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.f = obj3;
+    }
+
+    public /* synthetic */ ax0(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public /* synthetic */ ax0(LaunchActivity launchActivity, int i, ef efVar, pc6 pc6Var, String str) {
+        this.a = (byte) 7;
+        this.c = launchActivity;
+        this.b = i;
+        this.e = efVar;
+        this.f = pc6Var;
+        this.d = str;
+    }
+
+    public /* synthetic */ ax0(LaunchActivity launchActivity, Object obj, Object obj2, int i, String str, byte b) {
+        this.a = b;
+        this.c = launchActivity;
+        this.e = obj;
+        this.f = obj2;
+        this.b = i;
+        this.d = str;
     }
 }

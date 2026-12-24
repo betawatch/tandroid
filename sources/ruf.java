@@ -1,22 +1,12 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ruf {
-    public static final ruf d = new ruf();
-    public final Runnable a;
-    public final Executor b;
-    public ruf c;
-
-    public ruf() {
-        this.a = null;
-        this.b = null;
-    }
-
-    public ruf(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+public abstract class ruf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

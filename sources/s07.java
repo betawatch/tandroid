@@ -1,52 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class s07 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final ql6 e = new ql6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<s07> CREATOR = new nzd((byte) 1);
+public final /* synthetic */ class s07 implements w07 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ ix4 c;
 
-    public s07(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
+    public /* synthetic */ s07(Context context, ix4 ix4Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = ix4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // w07
+    public final int a(Object obj) {
+        byte b = this.a;
+        ix4 ix4Var = this.c;
+        Context context = this.b;
+        o07 o07Var = (o07) obj;
+        switch (b) {
+            case 0:
+                String str = o07Var.b;
+                return ((str.equals(ix4Var.t) || str.equals(x07.c(ix4Var))) && o07Var.c(context, ix4Var, false) && o07Var.d(ix4Var)) ? 1 : 0;
+            default:
+                return o07Var.e(context, ix4Var) ? 1 : 0;
         }
-        if (!(obj instanceof s07)) {
-            return false;
-        }
-        s07 s07Var = (s07) obj;
-        return this.a == s07Var.a && this.b == s07Var.b && this.c == s07Var.c && this.d == s07Var.d;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        vcf.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        vcf.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        vcf.s(parcel, r);
     }
 }

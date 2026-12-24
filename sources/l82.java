@@ -1,58 +1,71 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class l82 implements TextWatcher {
-    public final /* synthetic */ k82 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ o82 c;
+public final /* synthetic */ class l82 implements cl, ko9, trd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    public l82(o82 o82Var, k82 k82Var, int i) {
-        this.c = o82Var;
-        this.a = k82Var;
-        this.b = i;
+    public /* synthetic */ l82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        q82 q82Var = (q82) this.c.e;
-        k82 k82Var = this.a;
-        if (k82Var.getTag() != null) {
-            return;
+    @Override // cl
+    public final void B(int i, int i2, boolean z) {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
+            case 0:
+                boolean z2 = ChatAttachAlertPhotoLayout.T1;
+                a52 a52Var = chatAttachAlertPhotoLayout.d;
+                a52Var.C();
+                a52Var.g3.J0(7, false, z, i, 0, 0L, a52Var.w0(), false, 0L);
+                break;
+            default:
+                boolean z3 = ChatAttachAlertPhotoLayout.T1;
+                a52 a52Var2 = chatAttachAlertPhotoLayout.d;
+                a52Var2.C();
+                a52Var2.g3.J0(4, true, z, i, 0, 0L, a52Var2.w0(), false, 0L);
+                break;
         }
-        int i = this.b;
-        int i2 = i == 11 ? q82Var.z0 : q82Var.y0;
-        cj9 N = q82Var.L.N(i2);
-        if (N != null && q82Var.O != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
+    }
+
+    @Override // trd
+    public final void b(float f) {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        i92 i92Var = chatAttachAlertPhotoLayout.h0;
+        if (i92Var != null) {
+            chatAttachAlertPhotoLayout.Q0 = f;
+            i92Var.setZoom(f);
+        }
+        chatAttachAlertPhotoLayout.S0(true);
+    }
+
+    @Override // ko9
+    public final boolean d(int i, View view) {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        a52 a52Var = chatAttachAlertPhotoLayout.d;
+        if (!a52Var.f2) {
+            if (i == 0 && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
+                u42 u42Var = a52Var.g3;
+                if (u42Var != null) {
+                    u42Var.J0(0, false, true, 0, 0, 0L, a52Var.w0(), false, 0L);
+                }
+                return true;
             }
-            sy3.l(editable, k82Var.getEditField().getPaint().getFontMetricsInt(), false);
-            q82Var.O.setDirection(1);
-            q82Var.O.setDelegate(k82Var);
-            q82Var.O.setTranslationY(N.a.getY());
-            q82Var.O.e();
+            if (view instanceof yo8) {
+                zp9 zp9Var = chatAttachAlertPhotoLayout.a0;
+                boolean z2 = !((yo8) view).d();
+                chatAttachAlertPhotoLayout.c0 = z2;
+                zp9Var.d(i, view, z2);
+            }
         }
-        if (i == 11) {
-            q82Var.d0 = editable;
-        } else {
-            q82Var.c0 = editable;
-        }
-        if (N != null) {
-            q82Var.x0(i2, N.a);
-        }
-        q82Var.h0();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return false;
     }
 }

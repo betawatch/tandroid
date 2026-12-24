@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class zxe implements m08 {
-    public static final zxe a = new zxe();
+public abstract class zxe {
+    public static final Object a;
 
     static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

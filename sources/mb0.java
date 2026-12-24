@@ -1,74 +1,83 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class mb0 extends ml6 {
-    public final long a;
-    public final long b;
-    public final i90 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+public final class mb0 implements nz {
+    public byte a;
+    public long b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
 
-    public mb0(long j, long j2, i90 i90Var, Integer num, String str, ArrayList arrayList) {
-        q99 q99Var = q99.a;
-        this.a = j;
-        this.b = j2;
-        this.c = i90Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public final nb0 a() {
+        String str;
+        pb0 pb0Var;
+        zb0 zb0Var;
+        if (this.a == 1 && (str = (String) this.c) != null && (pb0Var = (pb0) this.d) != null && (zb0Var = (zb0) this.e) != null) {
+            return new nb0(this.b, str, pb0Var, zb0Var, (ac0) this.f, (ec0) this.g);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((this.a & 1) == 0) {
+            sb.append(" timestamp");
+        }
+        if (((String) this.c) == null) {
+            sb.append(" type");
+        }
+        if (((pb0) this.d) == null) {
+            sb.append(" app");
+        }
+        if (((zb0) this.e) == null) {
+            sb.append(" device");
+        }
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // nz
+    public final int b(z50 z50Var) {
+        if (this.a == 2) {
+            long j = this.b / 1000;
+            z50Var.a = ayc.b0(Math.min(((ae4) this.f).k(), j), j);
         }
-        if (!(obj instanceof ml6)) {
-            return false;
-        }
-        mb0 mb0Var = (mb0) ((ml6) obj);
-        if (this.a != mb0Var.a || this.b != mb0Var.b || !this.c.equals(mb0Var.c)) {
-            return false;
-        }
-        Integer num = mb0Var.d;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
-            }
-        } else if (!num2.equals(num)) {
-            return false;
-        }
-        String str = mb0Var.e;
-        String str2 = this.e;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (!this.f.equals(mb0Var.f)) {
-            return false;
-        }
-        Object obj2 = q99.a;
-        return obj2.equals(obj2);
+        return this.a;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        Integer num = this.d;
-        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        String str = this.e;
-        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ q99.a.hashCode();
+    @Override // nz
+    public final f16 e() {
+        lr lrVar = new lr(4);
+        bb7 bb7Var = (bb7) this.e;
+        String str = (String) bb7Var.c;
+        if (str != null) {
+            lrVar.x(1, str);
+        }
+        String str2 = (String) bb7Var.d;
+        if (str2 != null) {
+            lrVar.x(2, str2);
+        }
+        return lrVar.e(true);
     }
 
-    public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + q99.a + "}";
+    @Override // nz
+    public final void release() {
+        ((ae4) this.f).h1();
+        this.a = (byte) 0;
+    }
+
+    @Override // nz
+    public final void start() {
+        ae4 ae4Var = (ae4) this.f;
+        nj0 d = ((di3) this.g).d(((q14) this.d).a);
+        ae4Var.B1();
+        List singletonList = Collections.singletonList(d);
+        ae4Var.B1();
+        ae4Var.B1();
+        ae4Var.p1(-1, -9223372036854775807L, singletonList, true);
+        ae4Var.d();
+        this.a = (byte) 1;
     }
 }

@@ -1,171 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class fwd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0146 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static lza a(ab4 ab4Var, boolean z) {
-        lza lzaVar;
-        boolean z2;
-        int i;
-        long j;
-        int i2;
-        int i3;
-        long j2;
-        boolean z3;
-        int[] iArr;
-        long length = ab4Var.getLength();
-        long j3 = -1;
-        long j4 = 4096;
-        if (length != -1 && length <= 4096) {
-            j4 = length;
-        }
-        int i4 = (int) j4;
-        m88 m88Var = new m88(64);
-        int i5 = 0;
-        int i6 = 0;
-        boolean z4 = false;
-        while (i6 < i4) {
-            m88Var.K(8);
-            if (!ab4Var.d(m88Var.a, i5, 8, true)) {
-                break;
-            }
-            long C = m88Var.C();
-            int m = m88Var.m();
-            if (C == 1) {
-                ab4Var.b(8, 8, m88Var.a);
-                i2 = 16;
-                m88Var.M(16);
-                i = i6;
-                j = m88Var.u();
-            } else {
-                if (C == 0) {
-                    long length2 = ab4Var.getLength();
-                    if (length2 != j3) {
-                        C = (length2 - ab4Var.e()) + 8;
-                    }
-                }
-                i = i6;
-                j = C;
-                i2 = 8;
-            }
-            long j5 = i2;
-            if (j < j5) {
-                lzaVar = null;
-                if (m != 1718773093 || i2 != 8) {
-                    return new uy(m, j, i2);
-                }
-                j = j5;
-            } else {
-                lzaVar = null;
-            }
-            int i7 = i + i2;
-            if (m == 1836019574 || m == 1970628964) {
-                i4 += (int) j;
-                i3 = m;
-                if (length != -1 && i4 > length) {
-                    i4 = (int) length;
-                }
-                if (i3 == 1836019574) {
-                    i6 = i7;
-                    j3 = -1;
-                    i5 = 0;
-                }
-            } else {
-                i3 = m;
-            }
-            if (i3 != 1953653099 && i3 != 1835297121 && i3 != 1835626086) {
-                if (i3 == 1836019558 || i3 == 1836475768) {
-                    z2 = true;
-                    break;
-                }
-                if (i3 == 1835295092) {
-                    z4 = true;
-                }
-                if (i3 == 1937007212 && j > 1000000) {
-                    break;
-                }
-                j2 = length;
-                if ((i7 + j) - j5 >= i4) {
-                    break;
-                }
-                int i8 = (int) (j - j5);
-                i6 = i7 + i8;
-                if (i3 == 1718909296) {
-                    if (i8 < 8) {
-                        return new uy(i3, i8, 8);
-                    }
-                    m88Var.K(i8);
-                    int i9 = 0;
-                    ab4Var.b(0, i8, m88Var.a);
-                    int m2 = m88Var.m();
-                    int i10 = m2 >>> 8;
-                    int[] iArr2 = a;
-                    if (i10 != 3368816) {
-                        for (int i11 = 0; i11 < 29; i11++) {
-                            if (iArr2[i11] != m2) {
-                            }
-                        }
-                        m88Var.O(4);
-                        int a2 = m88Var.a() / 4;
-                        if (!z4 || a2 <= 0) {
-                            z3 = z4;
-                            iArr = lzaVar;
-                        } else {
-                            int[] iArr3 = new int[a2];
-                            int i12 = 0;
-                            while (i12 < a2) {
-                                int m3 = m88Var.m();
-                                iArr3[i12] = m3;
-                                if ((m3 >>> 8) != 3368816) {
-                                    for (int i13 = i9; i13 < 29; i13++) {
-                                        if (iArr2[i13] != m3) {
-                                        }
-                                    }
-                                    i12++;
-                                    i9 = 0;
-                                }
-                                iArr = iArr3;
-                                z3 = true;
-                                break;
-                            }
-                            iArr = iArr3;
-                            z3 = z4;
-                        }
-                        if (z3) {
-                            return new qd(iArr, m2);
-                        }
-                        z4 = z3;
-                    }
-                    z4 = true;
-                    m88Var.O(4);
-                    int a22 = m88Var.a() / 4;
-                    if (z4) {
-                    }
-                    z3 = z4;
-                    iArr = lzaVar;
-                    if (z3) {
-                    }
-                } else if (i8 != 0) {
-                    ab4Var.f(i8);
-                }
-            } else {
-                j2 = length;
-                i6 = i7;
-            }
-            length = j2;
-            j3 = -1;
-            i5 = 0;
-        }
-        lzaVar = null;
-        z2 = false;
-        return !z4 ? rof.d : z != z2 ? z2 ? fw5.c : fw5.d : lzaVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class fwd extends c4 {
+    public static final Parcelable.Creator<fwd> CREATOR = new vtd((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
+
+    public fwd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 2, this.b, i);
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        umf.k(parcel, 4, this.d, i);
+        umf.s(parcel, r);
     }
 }

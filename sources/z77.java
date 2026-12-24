@@ -1,255 +1,300 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.webrtc.MediaStreamTrack;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.method.LinkMovementMethod;
+import android.view.ContextThemeWrapper;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class z77 {
-    public static final mv5 f;
-    public static final hl1 g;
-    public static final HashMap h;
-    public static final z77 i;
-    public static final zd3 j;
-    public final String a;
-    public final String b;
-    public final mv5 c;
-    public String d;
-    public int e;
+public final class z77 extends er {
+    public TextView H;
+    public LinearLayout I;
+    public Button J;
+    public ProgressBar K;
+    public ListView L;
+    public x77 M;
+    public final vl N;
+    public boolean O;
+    public long P;
+    public final c1 Q;
+    public final v97 f;
+    public final w77 h;
+    public n97 n;
+    public ArrayList r;
+    public TextView s;
+    public TextView w;
+    public RelativeLayout x;
+    public TextView y;
 
-    static {
-        mv5 mv5Var;
-        String c = b6e.c(StandardCharsets.UTF_8.name());
-        uae.a("charset", c);
-        ur2 b = ur2.b();
-        ev5 ev5Var = (ev5) b.get("charset");
-        if (ev5Var == null) {
-            jv5 jv5Var = lv5.b;
-            uae.b(4, "expectedSize");
-            ev5Var = new iv5(4);
-            b.put("charset", ev5Var);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public z77(Context context) {
+        super(r3, r1 == 0 ? aif.e(r3) : r1);
+        byte b = 0;
+        ContextThemeWrapper a = aif.a(context, false);
+        int g = aif.g(a, R.attr.mediaRouteTheme);
+        this.n = n97.c;
+        this.Q = new c1(this, (byte) 7);
+        this.f = v97.d(getContext());
+        this.h = new w77(this, b);
+        this.N = new vl(this, (byte) 8);
+    }
+
+    @Override // er, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        try {
+            getContext().unregisterReceiver(this.N);
+        } catch (IllegalArgumentException unused) {
         }
-        ev5Var.a(c);
-        Collection entrySet = b.entrySet();
-        if (((AbstractCollection) entrySet).isEmpty()) {
-            mv5Var = u54.h;
+        super.dismiss();
+    }
+
+    public final void e(List list) {
+        this.P = SystemClock.uptimeMillis();
+        this.r.clear();
+        this.r.addAll(list);
+        this.M.notifyDataSetChanged();
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(3);
+        c1Var.removeMessages(2);
+        if (!list.isEmpty()) {
+            i(1);
         } else {
-            rr2 rr2Var = (rr2) entrySet;
-            kq kqVar = new kq(rr2Var.b.size());
-            Iterator it = rr2Var.iterator();
-            int i2 = 0;
-            while (it.hasNext()) {
-                Map.Entry entry = (Map.Entry) it.next();
-                Object key = entry.getKey();
-                gk9 f2 = ((iv5) entry.getValue()).f();
-                kqVar.x(key, f2);
-                i2 += f2.d;
+            i(0);
+            c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
+        }
+    }
+
+    public final void f() {
+        if (this.O) {
+            this.f.getClass();
+            v97.b();
+            ArrayList arrayList = new ArrayList(v97.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                t97 t97Var = (t97) arrayList.get(i);
+                if (t97Var.d() || !t97Var.g || !t97Var.h(this.n)) {
+                    arrayList.remove(i);
+                }
+                size = i;
             }
-            mv5Var = new mv5(kqVar.d(true), i2);
+            Collections.sort(arrayList, y77.b);
+            if (SystemClock.uptimeMillis() - this.P >= 300) {
+                e(arrayList);
+                return;
+            }
+            c1 c1Var = this.Q;
+            c1Var.removeMessages(1);
+            c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.P + 300);
         }
-        f = mv5Var;
-        il1 il1Var = il1.d;
-        il1 il1Var2 = il1.e;
-        il1Var2.getClass();
-        nl1 nl1Var = new nl1(il1Var2);
-        il1Var.getClass();
-        g = new hl1(new hl1(new hl1(il1Var, nl1Var), new ll1(' ', (byte) 1)), ol1.a("()<>@,;:\\\"/[]?=").c());
-        ol1.a("\"\\\r").c().getClass();
-        ol1.a(" \t\r\n");
-        h = new HashMap();
-        a("*", "*");
-        a("text", "*");
-        a("image", "*");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "*");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "*");
-        a("application", "*");
-        a("font", "*");
-        b("text", "cache-manifest");
-        b("text", "css");
-        b("text", "csv");
-        b("text", "html");
-        b("text", "calendar");
-        b("text", "markdown");
-        b("text", "plain");
-        b("text", "javascript");
-        b("text", "tab-separated-values");
-        b("text", "vcard");
-        b("text", "vnd.wap.wml");
-        b("text", "xml");
-        b("text", "vtt");
-        a("image", "bmp");
-        a("image", "x-canon-crw");
-        a("image", "gif");
-        a("image", "vnd.microsoft.icon");
-        a("image", "jpeg");
-        a("image", "png");
-        a("image", "vnd.adobe.photoshop");
-        b("image", "svg+xml");
-        a("image", "tiff");
-        a("image", "webp");
-        a("image", "heif");
-        a("image", "jp2");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "mp4");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "mpeg");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "ogg");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "webm");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "l16");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "l24");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "basic");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "aac");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vorbis");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "x-ms-wma");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "x-ms-wax");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vnd.rn-realaudio");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vnd.wave");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "mp4");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "mpeg");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "ogg");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "quicktime");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "webm");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "x-ms-wmv");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "x-flv");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "3gpp");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "3gpp2");
-        b("application", "xml");
-        b("application", "atom+xml");
-        a("application", "x-bzip2");
-        b("application", "dart");
-        a("application", "vnd.apple.pkpass");
-        a("application", "vnd.ms-fontobject");
-        a("application", "epub+zip");
-        a("application", "x-www-form-urlencoded");
-        a("application", "pkcs12");
-        a("application", "binary");
-        a("application", "geo+json");
-        a("application", "x-gzip");
-        a("application", "hal+json");
-        b("application", "javascript");
-        a("application", "jose");
-        a("application", "jose+json");
-        i = b("application", "json");
-        a("application", "jwt");
-        b("application", "manifest+json");
-        a("application", "vnd.google-earth.kml+xml");
-        a("application", "vnd.google-earth.kmz");
-        a("application", "mbox");
-        a("application", "x-apple-aspen-config");
-        a("application", "vnd.ms-excel");
-        a("application", "vnd.ms-outlook");
-        a("application", "vnd.ms-powerpoint");
-        a("application", "msword");
-        a("application", "dash+xml");
-        a("application", "wasm");
-        a("application", "x-nacl");
-        a("application", "x-pnacl");
-        a("application", "octet-stream");
-        a("application", "ogg");
-        a("application", "vnd.openxmlformats-officedocument.wordprocessingml.document");
-        a("application", "vnd.openxmlformats-officedocument.presentationml.presentation");
-        a("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        a("application", "vnd.oasis.opendocument.graphics");
-        a("application", "vnd.oasis.opendocument.presentation");
-        a("application", "vnd.oasis.opendocument.spreadsheet");
-        a("application", "vnd.oasis.opendocument.text");
-        b("application", "opensearchdescription+xml");
-        a("application", "pdf");
-        a("application", "postscript");
-        a("application", "protobuf");
-        b("application", "rdf+xml");
-        b("application", "rtf");
-        a("application", "font-sfnt");
-        a("application", "x-shockwave-flash");
-        a("application", "vnd.sketchup.skp");
-        b("application", "soap+xml");
-        a("application", "x-tar");
-        a("application", "font-woff");
-        a("application", "font-woff2");
-        b("application", "xhtml+xml");
-        b("application", "xrd+xml");
-        a("application", "zip");
-        a("font", "collection");
-        a("font", "otf");
-        a("font", "sfnt");
-        a("font", "ttf");
-        a("font", "woff");
-        a("font", "woff2");
-        j = new zd3(new o36("; "));
     }
 
-    public z77(String str, String str2, mv5 mv5Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = mv5Var;
-    }
-
-    public static void a(String str, String str2) {
-        z77 z77Var = new z77(str, str2, u54.h);
-        h.put(z77Var, z77Var);
-    }
-
-    public static z77 b(String str, String str2) {
-        z77 z77Var = new z77(str, str2, f);
-        h.put(z77Var, z77Var);
-        StandardCharsets.UTF_8.getClass();
-        return z77Var;
-    }
-
-    public final qs6 c() {
-        return new qs6(this.c.a(), new pr4((Object) new v41((byte) 13), (byte) 14));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void h(n97 n97Var) {
+        if (n97Var == null) {
+            wo6.j("selector must not be null");
+            return;
         }
-        if (!(obj instanceof z77)) {
-            return false;
+        if (this.n.equals(n97Var)) {
+            return;
         }
-        z77 z77Var = (z77) obj;
-        return this.a.equals(z77Var.a) && this.b.equals(z77Var.b) && c().equals(z77Var.c());
+        this.n = n97Var;
+        if (this.O) {
+            v97 v97Var = this.f;
+            w77 w77Var = this.h;
+            v97Var.h(w77Var);
+            v97Var.a(n97Var, w77Var, 1);
+        }
+        f();
     }
 
-    public final int hashCode() {
-        int i2 = this.e;
-        if (i2 != 0) {
-            return i2;
+    public final void i(int i) {
+        if (i == 0) {
+            setTitle(R.string.mr_chooser_title);
+            this.L.setVisibility(8);
+            this.w.setVisibility(0);
+            this.K.setVisibility(0);
+            this.I.setVisibility(8);
+            this.J.setVisibility(8);
+            this.H.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
         }
-        int hashCode = Arrays.hashCode(new Object[]{this.a, this.b, c()});
-        this.e = hashCode;
-        return hashCode;
+        if (i == 1) {
+            setTitle(R.string.mr_chooser_title);
+            this.L.setVisibility(0);
+            this.w.setVisibility(8);
+            this.K.setVisibility(8);
+            this.I.setVisibility(8);
+            this.J.setVisibility(8);
+            this.H.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        if (i == 2) {
+            setTitle(R.string.mr_chooser_title);
+            this.L.setVisibility(8);
+            this.w.setVisibility(8);
+            this.K.setVisibility(0);
+            this.I.setVisibility(8);
+            this.J.setVisibility(8);
+            this.H.setVisibility(4);
+            this.x.setVisibility(0);
+            return;
+        }
+        if (i != 3) {
+            return;
+        }
+        setTitle(R.string.mr_chooser_zero_routes_found_title);
+        this.L.setVisibility(8);
+        this.w.setVisibility(8);
+        this.K.setVisibility(8);
+        this.I.setVisibility(0);
+        this.J.setVisibility(0);
+        this.H.setVisibility(0);
+        this.x.setVisibility(0);
     }
 
-    public final String toString() {
-        String str = this.d;
-        if (str != null) {
-            return str;
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O = true;
+        this.f.a(this.n, this.h, 1);
+        f();
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(2);
+        c1Var.removeMessages(3);
+        c1Var.removeMessages(1);
+        c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
+    }
+
+    @Override // er, kv2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        String string;
+        boolean z;
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_chooser_dialog);
+        this.r = new ArrayList();
+        this.M = new x77(getContext(), this.r);
+        this.s = (TextView) findViewById(R.id.mr_chooser_title);
+        this.w = (TextView) findViewById(R.id.mr_chooser_searching);
+        this.x = (RelativeLayout) findViewById(R.id.mr_chooser_wifi_warning_container);
+        this.y = (TextView) findViewById(R.id.mr_chooser_wifi_warning_description);
+        this.H = (TextView) findViewById(R.id.mr_chooser_wifi_learn_more);
+        this.I = (LinearLayout) findViewById(R.id.mr_chooser_ok_button_container);
+        this.J = (Button) findViewById(R.id.mr_chooser_ok_button);
+        this.K = (ProgressBar) findViewById(R.id.mr_chooser_search_progress_bar);
+        Context context = getContext();
+        Boolean bool = e7f.a;
+        boolean z2 = false;
+        byte b = 1;
+        if (bool == null) {
+            if (!e7f.c(context)) {
+                PackageManager packageManager = context.getPackageManager();
+                Boolean bool2 = e7f.e;
+                if (bool2 == null) {
+                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                    e7f.e = bool2;
+                }
+                if (!bool2.booleanValue() && !e7f.a(context) && !e7f.d(context)) {
+                    z = true;
+                    bool = Boolean.valueOf(z);
+                    e7f.a = bool;
+                }
+            }
+            z = false;
+            bool = Boolean.valueOf(z);
+            e7f.a = bool;
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('/');
-        sb.append(this.b);
-        mv5 mv5Var = this.c;
-        if (mv5Var.f != 0) {
-            sb.append("; ");
-            Collection g2 = new xq7(mv5Var, new pr4((Object) new v41((byte) 12), (byte) 14)).g();
-            zd3 zd3Var = j;
-            zd3Var.getClass();
-            try {
-                zd3Var.A0(sb, g2.iterator());
-            } catch (IOException e) {
-                o67.b(e);
-                return null;
+        if (!bool.booleanValue()) {
+            Boolean bool3 = e7f.c;
+            if (bool3 == null) {
+                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
+                    z2 = true;
+                }
+                bool3 = Boolean.valueOf(z2);
+                e7f.c = bool3;
+            }
+            if (!bool3.booleanValue()) {
+                if (e7f.c(context) || e7f.b(context.getResources())) {
+                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tablet);
+                } else if (e7f.d(context)) {
+                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tv);
+                } else {
+                    PackageManager packageManager2 = context.getPackageManager();
+                    Boolean bool4 = e7f.e;
+                    if (bool4 == null) {
+                        bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
+                        e7f.e = bool4;
+                    }
+                    string = bool4.booleanValue() ? context.getString(R.string.mr_chooser_wifi_warning_description_watch) : e7f.a(context) ? context.getString(R.string.mr_chooser_wifi_warning_description_car) : context.getString(R.string.mr_chooser_wifi_warning_description_unknown);
+                }
+                this.y.setText(string);
+                this.H.setMovementMethod(LinkMovementMethod.getInstance());
+                this.J.setOnClickListener(new jx6(this, b));
+                ListView listView = (ListView) findViewById(R.id.mr_chooser_list);
+                this.L = listView;
+                listView.setAdapter((ListAdapter) this.M);
+                this.L.setOnItemClickListener(this.M);
+                this.L.setEmptyView(findViewById(android.R.id.empty));
+                getWindow().setLayout(zhf.a(getContext()), -2);
+                getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
             }
         }
-        String sb2 = sb.toString();
-        this.d = sb2;
-        return sb2;
+        string = context.getString(R.string.mr_chooser_wifi_warning_description_phone);
+        this.y.setText(string);
+        this.H.setMovementMethod(LinkMovementMethod.getInstance());
+        this.J.setOnClickListener(new jx6(this, b));
+        ListView listView2 = (ListView) findViewById(R.id.mr_chooser_list);
+        this.L = listView2;
+        listView2.setAdapter((ListAdapter) this.M);
+        this.L.setOnItemClickListener(this.M);
+        this.L.setEmptyView(findViewById(android.R.id.empty));
+        getWindow().setLayout(zhf.a(getContext()), -2);
+        getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        this.O = false;
+        this.f.h(this.h);
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(1);
+        c1Var.removeMessages(2);
+        c1Var.removeMessages(3);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // er, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        this.s.setText(charSequence);
+    }
+
+    @Override // er, android.app.Dialog
+    public final void setTitle(int i) {
+        this.s.setText(i);
     }
 }

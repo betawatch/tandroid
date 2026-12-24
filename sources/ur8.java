@@ -1,56 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ur8 extends mr8 {
-    public final fc7 b;
-    public final RadialProgress2 c;
+public final /* synthetic */ class ur8 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ds8 b;
 
-    public ur8(fc7 fc7Var) {
-        this.b = fc7Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document I0 = fc7Var.I0();
-        if (fc7.g3(I0)) {
-            TLRPC.PhotoSize y = uf4.y(I0.thumbs, bm.M(22.0f), true, null, false);
-            radialProgress2.i(uf4.y(I0.thumbs, bm.M(44.0f), true, y, true), y, I0, fc7Var);
-        } else {
-            String u0 = fc7.u0(I0, true);
-            if (TextUtils.isEmpty(u0)) {
-                radialProgress2.h(null, null, null);
-            } else {
-                radialProgress2.g(u0);
-            }
+    public /* synthetic */ ur8(ds8 ds8Var, byte b) {
+        this.a = b;
+        this.b = ds8Var;
+    }
+
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ds8 ds8Var = this.b;
+        switch (b) {
+            case 0:
+                new d61(ds8Var.b.i0, null).m(c61.r, 1, -115203550, -1, null).j();
+                break;
+            default:
+                new d61(ds8Var.b.i0, null).m(c61.r, 1, -115203550, -1, null).j();
+                break;
         }
-        radialProgress2.f(p0c.Te, p0c.Ue, p0c.fd, p0c.gd);
-    }
-
-    @Override // mr8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.l(view);
-        radialProgress2.d();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override // mr8
-    public final void b() {
-        super.b();
-        this.c.e();
-    }
-
-    @Override // mr8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.o(0, 0, i, i2);
-        radialProgress2.draw(canvas);
     }
 }

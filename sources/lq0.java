@@ -1,246 +1,178 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_channels_convertToGigagroup;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class lq0 extends View implements h0c {
-    public final tx9 E;
-    public boolean F;
-    public int G;
-    public cd9 H;
-    public int I;
-    public int J;
-    public final RectF a;
-    public final Paint b;
-    public final TextPaint c;
-    public final iq0 d;
-    public final cd9 e;
-    public boolean f;
-    public float h;
-    public String n;
-    public StaticLayout r;
-    public float s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+public final /* synthetic */ class lq0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public lq0(Context context) {
-        super(context);
-        this.a = new RectF();
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        iq0 iq0Var = new iq0(this);
-        this.d = iq0Var;
-        cd9 cd9Var = new cd9(R.raw.bot_webview_sheet_to_cross, bm.M(20.0f), bm.M(20.0f));
-        this.e = cd9Var;
-        this.n = wi6.M0(2131752866, null);
-        this.F = true;
-        updateColors();
-        iq0Var.n = true;
-        iq0Var.h = false;
-        iq0Var.a(false, 0.0f);
-        iq0Var.setCallback(this);
-        textPaint.setTypeface(bm.o());
-        iq0Var.a.setStrokeCap(Paint.Cap.ROUND);
-        iq0Var.l = true;
-        int M = bm.M(16.0f);
-        int v0 = p0c.v0(null, p0c.zi, false);
-        this.G = v0;
-        tx9 h0 = p0c.h0(M, M, M, M, 0, v0, v0);
-        this.E = h0;
-        h0.setCallback(this);
-        cd9Var.setCallback(this);
-        cd9Var.N(this);
-        setContentDescription(wi6.M0(2131754913, "AccDescrBotMenu"));
+    public /* synthetic */ lq0(b69 b69Var, bl0 bl0Var, dyc dycVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, byte b) {
+        this.a = b;
+        this.e = b69Var;
+        this.c = bl0Var;
+        this.f = dycVar;
+        this.d = activity;
+        this.g = inputStorePaymentPurpose;
+        this.b = list;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.Of));
-        hashSet.add(Integer.valueOf(p0c.Qf));
-        hashSet.add(Integer.valueOf(p0c.zi));
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        if (this.r != null) {
-            boolean z2 = this.f;
-            float f = this.h;
-            if (z2) {
-                if (f != 1.0f) {
-                    float f2 = f + 0.10666667f;
-                    this.h = f2;
-                    if (f2 > 1.0f) {
-                        this.h = 1.0f;
-                    } else {
-                        invalidate();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.c;
+        Object obj5 = this.b;
+        Object obj6 = this.e;
+        switch (b) {
+            case 0:
+                cn.g3(new mq0((Object) tL_error, obj6, (Object) tLObject, obj5, obj4, obj3, obj2, obj, (byte) 0));
+                break;
+            case 1:
+                cn.g3(new mq0((Object) tL_error, obj6, (Object) tLObject, obj5, obj4, obj3, obj2, obj, (byte) 1));
+                break;
+            case 2:
+                cn.g3(new mq0(obj6, tL_error, tLObject, obj5, obj4, obj3, obj2, obj, (byte) 7));
+                break;
+            case 3:
+                pq7 pq7Var = (pq7) obj6;
+                Activity activity = (Activity) obj5;
+                ef efVar = (ef) obj4;
+                vs7 vs7Var = (vs7) obj3;
+                e eVar = (e) obj2;
+                TLMethod_channels_convertToGigagroup tLMethod_channels_convertToGigagroup = (TLMethod_channels_convertToGigagroup) obj;
+                pq7Var.getClass();
+                if (tL_error != null) {
+                    cn.g3(new lo7((Object) pq7Var, (Object) vs7Var, (Object) activity, (Object) efVar, (Object) tL_error, (Object) eVar, (Object) tLMethod_channels_convertToGigagroup, (byte) 1));
+                    break;
+                } else {
+                    if (activity != null) {
+                        cn.g3(new bp7(activity, efVar, (byte) 0));
                     }
-                    z = true;
+                    pq7Var.d4((TLRPC.Updates) tLObject, false);
+                    cn.g3(new qg(vs7Var, (byte) 2));
+                    break;
                 }
-                z = false;
-            } else {
-                if (f != 0.0f) {
-                    float f3 = f - 0.10666667f;
-                    this.h = f3;
-                    if (f3 < 0.0f) {
-                        this.h = 0.0f;
+            case 4:
+                r18 r18Var = (r18) obj6;
+                r18Var.getClass();
+                cn.g3(new mq0((Object) r18Var, tL_error, (TLObject) obj5, (Object) tLObject, obj4, obj3, obj2, obj, (byte) 9));
+                break;
+            case 5:
+                cn.g3(new mq0(tLObject, (b69) obj6, (bl0) obj4, (dyc) obj3, (Activity) obj2, (TLRPC.InputStorePaymentPurpose) obj, (List) obj5, tL_error, (byte) 10));
+                break;
+            case 6:
+                cn.g3(new mq0(tLObject, (b69) obj6, (bl0) obj4, (dyc) obj3, (Activity) obj2, (TLRPC.InputStorePaymentPurpose) obj, (List) obj5, tL_error, (byte) 11));
+                break;
+            case 7:
+                final hqc hqcVar = (hqc) obj6;
+                final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
+                final String str = (String) obj4;
+                final fqc fqcVar = (fqc) obj3;
+                final jv jvVar = (jv) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                hqcVar.getClass();
+                if (!(tLObject instanceof TLRPC.TL_messages_translateResult)) {
+                    final byte b2 = 1;
+                    cn.g3(new Runnable() { // from class: ppc
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            jv jvVar2 = jvVar;
+                            fqc fqcVar2 = fqcVar;
+                            String str2 = str;
+                            TL_stories.StoryItem storyItem2 = storyItem;
+                            hqc hqcVar2 = hqcVar;
+                            hqcVar2.getClass();
+                            switch (b3) {
+                                case 0:
+                                    storyItem2.translatedLng = str2;
+                                    storyItem2.translatedText = null;
+                                    hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                    hqcVar2.O.remove(fqcVar2);
+                                    jvVar2.run();
+                                    break;
+                                default:
+                                    storyItem2.translatedLng = str2;
+                                    storyItem2.translatedText = null;
+                                    hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                    hqcVar2.O.remove(fqcVar2);
+                                    jvVar2.run();
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                } else {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
+                    if (arrayList.size() > 0) {
+                        cn.g3(new lo7((Object) hqcVar, (Object) storyItem, (Object) str, (Object) tL_textWithEntities, (Object) arrayList.get(0), (Object) fqcVar, (Object) jvVar, (byte) 21));
+                        break;
                     } else {
-                        invalidate();
+                        final byte b3 = 0;
+                        cn.g3(new Runnable() { // from class: ppc
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b32 = b3;
+                                jv jvVar2 = jvVar;
+                                fqc fqcVar2 = fqcVar;
+                                String str2 = str;
+                                TL_stories.StoryItem storyItem2 = storyItem;
+                                hqc hqcVar2 = hqcVar;
+                                hqcVar2.getClass();
+                                switch (b32) {
+                                    case 0:
+                                        storyItem2.translatedLng = str2;
+                                        storyItem2.translatedText = null;
+                                        hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                        hqcVar2.O.remove(fqcVar2);
+                                        jvVar2.run();
+                                        break;
+                                    default:
+                                        storyItem2.translatedLng = str2;
+                                        storyItem2.translatedText = null;
+                                        hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                        hqcVar2.O.remove(fqcVar2);
+                                        jvVar2.run();
+                                        break;
+                                }
+                            }
+                        });
+                        break;
                     }
-                    z = true;
                 }
-                z = false;
-            }
-            float interpolation = a73.f.getInterpolation(this.h);
-            if (z && interpolation > 0.0f) {
-                this.c.setAlpha((int) (255.0f * interpolation));
-            }
-            if (this.F) {
-                this.a.set(0.0f, 0.0f, nu9.v(this.s, bm.M(4.0f), interpolation, bm.M(40.0f)), getMeasuredHeight());
-                canvas.drawRoundRect(this.a, bm.M(16.0f), bm.M(16.0f), this.b);
-                int v0 = p0c.v0(null, p0c.zi, false);
-                if (v0 != this.G) {
-                    tx9 tx9Var = this.E;
-                    this.G = v0;
-                    p0c.F1(tx9Var, v0, true);
-                }
-                tx9 tx9Var2 = this.E;
-                RectF rectF = this.a;
-                tx9Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                this.E.draw(canvas);
-            }
-            if (this.x) {
-                canvas.save();
-                canvas.translate(bm.M(9.5f), bm.M(6.0f));
-                cd9 cd9Var = this.e;
-                cd9Var.setBounds(0, 0, cd9Var.b, cd9Var.c);
-                cd9Var.draw(canvas);
-                canvas.restore();
-                if (cd9Var.j0) {
-                    invalidate();
-                }
-            } else {
-                canvas.save();
-                canvas.translate(bm.M(8.0f), bm.M(4.0f));
-                this.d.draw(canvas);
-                canvas.restore();
-            }
-            if (interpolation > 0.0f) {
-                canvas.save();
-                canvas.translate(bm.M(34.0f), (getMeasuredHeight() - this.r.getHeight()) / 2.0f);
-                this.r.draw(canvas);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.E.setState(getDrawableState());
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.E.jumpToCurrentState();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i2) + View.MeasureSpec.getSize(i)) << 16;
-        if (this.J != size || this.r == null) {
-            this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            float M = bm.M(15.0f);
-            TextPaint textPaint = this.c;
-            textPaint.setTextSize(M);
-            this.J = size;
-            int i3 = (int) (bm.q.x * 0.6f);
-            StaticLayout c = gcb.c(sy3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0), textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
-            this.r = c;
-            this.s = c.getLineCount() > 0 ? this.r.getLineWidth(0) : 0.0f;
-        }
-        int M2 = bm.M(40.0f);
-        if (this.f) {
-            M2 = nu9.w(4.0f, (int) this.s, M2);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
-    }
-
-    public void setDrawBackgroundDrawable(boolean z) {
-        this.F = z;
-        invalidate();
-    }
-
-    public void setOpened(boolean z) {
-        if (this.w != z) {
-            this.w = z;
-        }
-        if (!this.x) {
-            this.d.a(true, z ? 1.0f : 0.0f);
-            return;
-        }
-        if (this.y != z) {
-            cd9 cd9Var = this.e;
-            cd9Var.stop();
-            cd9Var.h = true;
-            cd9Var.L(z ? cd9Var.e[0] : 1);
-            cd9Var.start();
-            this.y = z;
+            default:
+                cn.g3(new mq0((UserInfoActivity) obj6, tL_error, (TLMethod) obj5, (TL_account.TL_birthday) obj4, (TLRPC.UserFull) obj3, tLObject, (int[]) obj2, (ArrayList) obj));
+                break;
         }
     }
 
-    public void setWebView(boolean z) {
-        this.x = z;
-        invalidate();
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        TextPaint textPaint = this.c;
-        try {
-            this.b.setColor(p0c.v0(null, p0c.Of, false));
-            int v0 = p0c.v0(null, p0c.Qf, false);
-            iq0 iq0Var = this.d;
-            iq0Var.k = v0;
-            iq0Var.j = v0;
-            cd9 cd9Var = this.e;
-            if (cd9Var != null && (cd9Var != this.H || v0 != this.I)) {
-                this.H = cd9Var;
-                this.I = v0;
-                cd9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            int alpha = textPaint.getAlpha();
-            textPaint.setColor(v0);
-            if (alpha != 255) {
-                textPaint.setAlpha(alpha);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || this.E == drawable;
+    public /* synthetic */ lq0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = obj2;
+        this.c = obj3;
+        this.f = obj4;
+        this.d = obj5;
+        this.g = obj6;
     }
 }

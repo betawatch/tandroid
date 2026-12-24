@@ -8,11 +8,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public class TL_payments {
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static abstract class StarGiftActiveAuctions extends TLObject {
         public static StarGiftActiveAuctions TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (StarGiftActiveAuctions) TLObject.TLdeserialize(StarGiftActiveAuctions.class, fromConstructor(i), inputSerializedData, i, z);
@@ -29,7 +29,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_StarGiftAuctionAcquiredGifts extends TLObject {
         public static final int constructor = 2103169520;
         public ArrayList<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts = new ArrayList<>();
@@ -42,9 +42,9 @@ public class TL_payments {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.gifts = Vector.deserialize(inputSerializedData, new aub((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new x1c((byte) 8), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -56,7 +56,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_StarGiftAuctionState extends TLObject {
         public static final int constructor = 1798960364;
         public ArrayList<TLRPC.Chat> chats;
@@ -76,8 +76,8 @@ public class TL_payments {
             this.state = TL_stars.StarGiftAuctionState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.user_state = TL_stars.TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.timeout = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -92,7 +92,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_starGiftActiveAuctions extends StarGiftActiveAuctions {
         public static final int constructor = -1359565892;
         public ArrayList<TL_stars.TL_StarGiftActiveAuctionState> auctions = new ArrayList<>();
@@ -101,9 +101,9 @@ public class TL_payments {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.auctions = Vector.deserialize(inputSerializedData, new aub((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.auctions = Vector.deserialize(inputSerializedData, new x1c((byte) 9), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -115,7 +115,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class connectedBotStarRef extends TLObject {
         public static final int constructor = 429997937;
         public long bot_id;
@@ -166,7 +166,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class connectedStarRefBots extends TLObject {
         public static final int constructor = -1730811363;
         public int count;
@@ -180,8 +180,8 @@ public class TL_payments {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.connected_bots = Vector.deserialize(inputSerializedData, new bub((byte) 0), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.connected_bots = Vector.deserialize(inputSerializedData, new x1c((byte) 10), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -193,7 +193,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class starRefProgram extends TLObject {
         public static final int constructor = -586389774;
         public long bot_id;
@@ -241,7 +241,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class suggestedStarRefBots extends TLObject {
         public static final int constructor = -1261053863;
         public int count;
@@ -258,8 +258,8 @@ public class TL_payments {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.suggested_bots = Vector.deserialize(inputSerializedData, new bub((byte) 1), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.suggested_bots = Vector.deserialize(inputSerializedData, new x1c((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -278,7 +278,7 @@ public class TL_payments {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_starGiftActiveAuctionsNotModified extends StarGiftActiveAuctions {
         public static final int constructor = -617358640;
 

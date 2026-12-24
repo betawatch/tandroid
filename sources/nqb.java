@@ -1,121 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nqb extends p97 implements SubMenu {
-    public final t97 A;
-    public final p97 z;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class nqb extends FrameLayout {
+    public jn8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final /* synthetic */ bwb e;
 
-    public nqb(Context context, p97 p97Var, t97 t97Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nqb(bwb bwbVar, Context context) {
         super(context);
-        this.z = p97Var;
-        this.A = t97Var;
+        this.e = bwbVar;
     }
 
-    @Override // p97
-    public final boolean d(t97 t97Var) {
-        return this.z.d(t97Var);
-    }
-
-    @Override // p97
-    public final boolean e(p97 p97Var, MenuItem menuItem) {
-        return super.e(p97Var, menuItem) || this.z.e(p97Var, menuItem);
-    }
-
-    @Override // p97
-    public final boolean f(t97 t97Var) {
-        return this.z.f(t97Var);
-    }
-
-    @Override // android.view.SubMenu
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override // p97
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
         }
-        return nu9.k(i, "android:menu:actionviewstates:");
     }
 
-    @Override // p97
-    public final p97 k() {
-        return this.z.k();
-    }
-
-    @Override // p97
-    public final boolean m() {
-        return this.z.m();
-    }
-
-    @Override // p97
-    public final boolean n() {
-        return this.z.n();
-    }
-
-    @Override // p97
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override // p97, android.view.Menu
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override // p97, android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            super.dispatchDraw(canvas);
+        }
     }
 }

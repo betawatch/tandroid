@@ -1,171 +1,81 @@
 // default package
 
-import android.app.Dialog;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
 import android.content.Context;
-import android.content.ContextWrapper;
+import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class o48 extends Dialog implements pr5 {
-    public final ActionBarLayout a;
-    public final FrameLayout b;
-    public final n98 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class o48 {
+    public static String d;
+    public static n48 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
     public o48(Context context) {
-        super(context, R.style.TransparentDialog);
-        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
-        this.a = actionBarLayout;
-        actionBarLayout.setFragmentStack(new ArrayList());
-        qr5 qr5Var = new qr5(new vv0(this, (byte) 7));
-        qr5Var.c = true;
-        actionBarLayout.Q(qr5Var);
-        actionBarLayout.setDelegate(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
-        if (bm.S1() && !bm.E && !bm.R1()) {
-            frameLayout.setBackgroundColor(-1728053248);
-            frameLayout.setOnClickListener(new v17(this, (byte) 6));
-            actionBarLayout.setRemoveActionBarExtraHeight(true);
-            on9.b(actionBarLayout.getView());
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
+    }
+
+    public static o48 c(Context context) {
+        return new o48(context);
+    }
+
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return gk0.a(this.b);
         }
-        n98 n98Var = new n98(context);
-        this.c = n98Var;
-        frameLayout.addView(n98Var, o6f.c(-1.0f, -1));
-        setContentView(frameLayout);
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
     }
 
-    public final void c(e eVar) {
-        this.a.S(eVar, (!bm.S1() || bm.E || bm.R1()) ? false : true);
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
     }
 
-    @Override // pr5
-    public final void e(int[] iArr) {
-        if (!bm.S1() || bm.E || bm.R1()) {
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
+            this.b.notify(str, i, notification);
             return;
         }
-        iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(530.0f), View.MeasureSpec.getSize(iArr[0])), TLObject.FLAG_30);
-        iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(528.0f), View.MeasureSpec.getSize(iArr[1])), TLObject.FLAG_30);
-    }
-
-    @Override // pr5
-    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
-        return true;
-    }
-
-    @Override // pr5
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // pr5
-    public final boolean k(ActionBarLayout actionBarLayout) {
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
-        }
-        return true;
-    }
-
-    @Override // pr5
-    public final boolean l(ActionBarLayout actionBarLayout, qr5 qr5Var) {
-        e eVar = qr5Var.a;
-        return true;
-    }
-
-    @Override // android.app.Dialog
-    public final void onBackPressed() {
-        if (this.c.getVisibility() == 0) {
-            if (getOwnerActivity() != null) {
-                getOwnerActivity().finish();
+        k48 k48Var = new k48(this.a.getPackageName(), i, str, notification);
+        synchronized (f) {
+            n48 n48Var = g;
+            if (n48Var == null) {
+                n48Var = new n48(this.a.getApplicationContext());
+                g = n48Var;
             }
-        } else {
-            ActionBarLayout actionBarLayout = this.a;
-            actionBarLayout.F();
-            if (actionBarLayout.getFragmentStack().size() <= 1) {
-                dismiss();
-            }
+            n48Var.b.obtainMessage(0, k48Var).sendToTarget();
         }
-    }
-
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        if (i >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        boolean S1 = bm.S1();
-        FrameLayout frameLayout = this.b;
-        if (!S1 || bm.E || bm.R1()) {
-            frameLayout.setSystemUiVisibility(1792);
-        } else {
-            frameLayout.setSystemUiVisibility(1280);
-            frameLayout.setOnApplyWindowInsetsListener(new tt((byte) 2));
-        }
-        if (i >= 26) {
-            bm.m3(this, fp2.h(p0c.v0(null, p0c.X5, true)) >= 0.9d);
-        }
-    }
-
-    @Override // android.app.Dialog
-    public final void onStart() {
-        super.onStart();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.add(this.c);
-        }
-    }
-
-    @Override // android.app.Dialog
-    public final void onStop() {
-        super.onStop();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.remove(this.c);
-        }
-    }
-
-    @Override // pr5
-    public final void a(float f) {
-    }
-
-    @Override // pr5
-    public final void b(ActionBarLayout actionBarLayout, boolean z) {
+        this.b.cancel(str, i);
     }
 }

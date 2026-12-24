@@ -1,38 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum j9c extends t9c {
-    public j9c() {
-        super("BeforeDoctypeSystemIdentifier", 61);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class j9c {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            d7cVar.c = t9c.A0;
-            return;
-        }
-        if (d == '\'') {
-            d7cVar.c = t9c.B0;
-            return;
-        }
-        o7c o7cVar = t9c.a;
-        if (d == '>') {
-            d7cVar.m(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
-        } else if (d != 65535) {
-            d7cVar.m(this);
-            d7cVar.c = t9c.D0;
-        } else {
-            d7cVar.l(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public j9c(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

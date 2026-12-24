@@ -1,35 +1,28 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wa2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eb2 b;
+public final class wa2 extends ei6 {
+    public final /* synthetic */ c62 r;
 
-    public /* synthetic */ wa2(eb2 eb2Var, byte b) {
-        this.a = b;
-        this.b = eb2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wa2(c62 c62Var, Context context) {
+        super(context);
+        this.r = c62Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new op1(eb2Var, tL_error, tLObject, (byte) 14));
-                break;
-            case 1:
-                bm.g3(new ya2(eb2Var, (byte) 2));
-                break;
-            default:
-                eb2Var.getClass();
-                bm.g3(new ya2(eb2Var, (byte) 3));
-                break;
-        }
+    @Override // ei6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        ab2 ab2Var = (ab2) this.r.V;
+        return dg9.f(8.0f, ab2Var.O.getPaddingTop() - ab2Var.d.W.c, k);
+    }
+
+    @Override // ei6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

@@ -1,17 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class eoa {
-    public double a;
-    public double b;
+import org.telegram.tgnet.TLRPC;
 
-    public eoa(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class eoa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqa b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ eoa(eqa eqaVar, TLRPC.Message message, int i, byte b) {
+        this.a = b;
+        this.b = eqaVar;
+        this.c = message;
+        this.d = i;
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        eqa eqaVar = this.b;
+        switch (b) {
+            case 0:
+                message.send_state = 2;
+                eqaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                eqaVar.c0(message.id);
+                eqaVar.h0(message.id, i != 0);
+                break;
+            default:
+                message.send_state = 0;
+                eqaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                break;
+        }
     }
 }

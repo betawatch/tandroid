@@ -1,59 +1,50 @@
 // default package
 
+import android.text.TextPaint;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ih2 extends ea2 {
-    public q6b E0;
-
-    @Override // ea2, im1
+public final class ih2 extends ic2 {
+    @Override // ic2, jc2, fo1
     public ImageReceiver getAvatarImage() {
         return null;
     }
 
-    @Override // ea2, im1, mr5
+    @Override // ic2, jc2, fo1, ax5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
-    @Override // ea2, im1
-    public xb7 getCurrentPosition() {
+    @Override // ic2, jc2, fo1
+    public xh7 getCurrentPosition() {
         return null;
     }
 
-    @Override // im1
-    public ac2 getItemType() {
-        return ac2.H;
+    @Override // fo1
+    public fe2 getItemType() {
+        return fe2.I;
     }
 
-    @Override // ea2, im1
+    @Override // ic2, jc2, fo1
     public int getLayoutHeight() {
         return getMeasuredHeight();
     }
 
-    @Override // ea2, im1, mr5
+    @Override // ic2, jc2, fo1, ax5
     public float getSlidingOffsetX() {
         return 0.0f;
     }
 
-    @Override // ea2
-    public final q8 j0(fc7 fc7Var, boolean z) {
-        q6b q6bVar = this.E0;
-        if (q6bVar == null) {
-            q6bVar = new q6b(getCurrentAccount(), getResourcesProvider(), this);
-            this.E0 = q6bVar;
-        }
-        q6bVar.a(fc7Var, !z);
-        return this.E0;
+    @Override // fo1
+    public TextPaint getTextLayoutPaint() {
+        int i;
+        fi7 messageObject = getMessageObject();
+        return (this.i0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) ? (TextPaint) Q("paintChatActionText3") : super.getTextLayoutPaint();
     }
 
-    @Override // ea2, im1
-    public final void u(fc7 fc7Var, boolean z, boolean z2) {
-        q6b q6bVar;
-        if (!z && (q6bVar = this.E0) != null) {
-            q6bVar.a(null, false);
-        }
-        super.u(fc7Var, z, z2);
+    @Override // ic2
+    public final y71 k0() {
+        return new g78(this, getCurrentAccount(), getResourcesProvider());
     }
 }

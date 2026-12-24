@@ -1,42 +1,35 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ck7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
+public final /* synthetic */ class ck7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk7 b;
 
-    public ck7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    public /* synthetic */ ck7(dk7 dk7Var, byte b) {
+        this.a = b;
+        this.b = dk7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ck7) {
-            return this.a.equals(((ck7) obj).a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dk7 dk7Var = this.b;
+        switch (b) {
+            case 0:
+                dk7Var.W = null;
+                if (g41.a) {
+                    tk4.b("chatItemAnimator enable notifications");
+                    break;
+                }
+                break;
+            default:
+                dk7Var.W = null;
+                if (g41.a) {
+                    tk4.b("chatItemAnimator enable notifications");
+                    break;
+                }
+                break;
         }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        serializedData.writeInt32(strArr != null ? strArr.length : 0);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
     }
 }

@@ -1,68 +1,68 @@
 // default package
 
-import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yd3 implements vwc {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yd3 implements fo9, we {
+    public final /* synthetic */ ce3 a;
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
+    public /* synthetic */ yd3(ce3 ce3Var) {
+        this.a = ce3Var;
+    }
+
+    @Override // fo9
+    public final int run() {
+        ce3 ce3Var = this.a;
+        ArrayList arrayList = ce3Var.n3;
+        int i = 0;
         while (true) {
-            if (i2 >= 7) {
-                i2 = -1;
+            if (i >= arrayList.size()) {
+                i = -1;
                 break;
-            } else if (d[i2] == i) {
-                break;
-            } else {
-                i2++;
             }
+            if (((xd3) arrayList.get(i)).a == 5) {
+                break;
+            }
+            i++;
         }
-        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
-            return;
+        if (i < 0) {
+            return -1;
         }
-        arrayList.add(Integer.valueOf(i));
+        ce3Var.k3.g1(i, cn.M(60.0f));
+        return i;
     }
 
-    @Override // vwc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // vwc
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
-    }
-
-    @Override // vwc
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // we
+    public final void y(ef efVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        ce3 ce3Var = this.a;
+        fe3 fe3Var = ce3Var.z3;
+        ArrayList arrayList = ce3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            be3[] be3VarArr = ce3Var.r3;
+            if (i5 >= be3VarArr.length) {
+                i2 = ((e) fe3Var).currentAccount;
+                plb.c(i2).l(0);
+                i3 = ((e) fe3Var).currentAccount;
+                plb.c(i3).l(1);
+                i4 = ((e) fe3Var).currentAccount;
+                plb.c(i4).l(2);
+                ce3Var.i3 = true;
+                ce3Var.K1();
+                ce3Var.L1(true);
+                return;
+            }
+            be3 be3Var = be3VarArr[i5];
+            if (be3Var.c > 0) {
+                arrayList.add(Integer.valueOf(be3Var.d));
+            }
+            i5++;
         }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
-    }
-
-    public final is4 e(is4 is4Var) {
-        if (!this.a || !((gxf) this.c).g(is4Var)) {
-            return is4Var;
-        }
-        hs4 a = is4Var.a();
-        String str = is4Var.l;
-        a.s = yn7.n("application/x-media3-cues");
-        a.T = ((gxf) this.c).y(is4Var);
-        StringBuilder sb = new StringBuilder();
-        sb.append(is4Var.t);
-        sb.append(str != null ? " ".concat(str) : "");
-        a.k = sb.toString();
-        a.x = Long.MAX_VALUE;
-        return new is4(a);
     }
 }

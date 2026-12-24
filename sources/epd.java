@@ -1,32 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class epd extends c4 {
-    public static final Parcelable.Creator<epd> CREATOR = new ynd((byte) 14);
-    public final boolean a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class epd implements gx4 {
+    public final /* synthetic */ Context a;
 
-    public epd(boolean z) {
-        this.a = z;
+    public epd(Context context) {
+        this.a = context;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof epd) && this.a == ((epd) obj).a;
+    @Override // gx4
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+    @Override // gx4
+    public final void b() {
+        Utilities.e.b(new bj1(this.a, (byte) 29));
     }
 }

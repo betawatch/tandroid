@@ -1,47 +1,30 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 o74, still in use, count: 1, list:
-  (r4v1 o74) from 0x0033: FILLED_NEW_ARRAY (r1v1 o74), (r0v0 o74), (r5v1 o74), (r4v1 o74) A[WRAPPED] (LINE:52) elemType: o74
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class o74 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
+import android.content.Context;
 
-    public static final o74[] e;
-    public final byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class o74 extends ei6 {
+    public final /* synthetic */ int r;
 
-    static {
-        o74 o74Var = b;
-        o74 o74Var2 = c;
-        o74 o74Var3 = d;
-        e = new o74[]{o74Var2, o74Var, o74Var3, r4};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o74(Context context, int i) {
+        super(context);
+        this.r = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public o74(int i) {
-        this.a = i;
+    @Override // ei6
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
     }
 
-    public static o74 valueOf(String str) {
-        return (o74) Enum.valueOf(o74.class, str);
+    @Override // ei6
+    public final int m(int i) {
+        return super.m(i) << 4;
     }
 
-    public static o74[] values() {
-        return (o74[]) f.clone();
+    @Override // ei6
+    public final int p() {
+        return -1;
     }
 }

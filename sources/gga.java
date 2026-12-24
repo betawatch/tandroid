@@ -1,34 +1,63 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gga implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gga extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pia b;
-    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+    public final /* synthetic */ jt8 b;
 
-    public /* synthetic */ gga(pia piaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public /* synthetic */ gga(jt8 jt8Var, byte b) {
         this.a = b;
-        this.b = piaVar;
-        this.c = tL_updateNewMessage;
+        this.b = jt8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        pia piaVar = this.b;
+        jt8 jt8Var = this.b;
         switch (b) {
             case 0:
-                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                break;
-            case 1:
-                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) jt8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                gt8 gt8Var = secretMediaViewer.c0;
+                gt8Var.o0 = false;
+                if (gt8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) gt8Var.r0.getLayoutParams()).topMargin = gt8Var.p0;
+                    gt8Var.p0 = -1;
+                    gt8Var.requestLayout();
+                    break;
+                }
                 break;
             default:
-                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                ((SecretMediaViewer) jt8Var.b).b0.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                gt8 gt8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = gt8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(gt8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

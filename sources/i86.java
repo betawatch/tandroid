@@ -1,45 +1,47 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i86 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class i86 extends CancellationException {
+    public final transient h86 a;
 
-    public /* synthetic */ i86(int i, long j, cqc cqcVar, boolean z) {
-        this.b = z;
-        this.c = i;
-        this.d = j;
-        this.e = cqcVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                bm.g3(new kq3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
-                break;
-            default:
-                bm.g3(new kq3(tL_error, this.b, this.c, this.d, (cqc) obj));
-                break;
+    public i86(String str, Throwable th, h86 h86Var) {
+        super(str);
+        this.a = h86Var;
+        if (th != null) {
+            initCause(th);
         }
     }
 
-    public /* synthetic */ i86(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof i86)) {
+            return false;
+        }
+        i86 i86Var = (i86) obj;
+        return q46.a(i86Var.getMessage(), getMessage()) && q46.a(i86Var.a, this.a) && q46.a(i86Var.getCause(), getCause());
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

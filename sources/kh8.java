@@ -1,201 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class kh8 implements mjc {
-    public final dy3 a;
-    public final jf1 b = new jf1(10, new byte[10]);
-    public byte c = 0;
-    public int d;
-    public w5c e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public kh8(dy3 dy3Var) {
-        this.a = dy3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kh8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mh8 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
+
+    public /* synthetic */ kh8(mh8 mh8Var, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 0;
+        this.b = mh8Var;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    @Override // mjc
-    public final void a(int i, m88 m88Var) {
-        int i2;
-        byte b;
-        long j;
-        this.e.getClass();
-        int i3 = i & 1;
-        int i4 = -1;
-        byte b2 = 2;
-        int i5 = 0;
-        byte b3 = 3;
-        dy3 dy3Var = this.a;
-        if (i3 != 0) {
-            byte b4 = this.c;
-            if (b4 != 0 && b4 != 1) {
-                if (b4 == 2) {
-                    rtd.f("PesReader", "Unexpected start indicator reading extended header");
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                mh8 mh8Var = this.b;
+                TLObject tLObject = this.d;
+                TLRPC.TL_error tL_error = this.c;
+                wh8 wh8Var = mh8Var.e;
+                if (tLObject instanceof Vector) {
+                    wh8Var.H = new TL_account.authorizationForm();
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    for (int i = 0; i < size; i++) {
+                        wh8Var.H.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
+                    }
+                    mh8Var.a();
+                    break;
                 } else {
-                    if (b4 != 3) {
-                        cub.a();
-                        return;
-                    }
-                    if (this.j != -1) {
-                        rtd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
-                    }
-                    dy3Var.e();
-                }
-            }
-            if (m88Var.c == 0) {
-                dy3Var.f();
-            }
-            this.c = (byte) 1;
-            this.d = 0;
-        }
-        int i6 = i;
-        while (m88Var.a() > 0) {
-            byte b5 = this.c;
-            if (b5 != 0) {
-                jf1 jf1Var = this.b;
-                if (b5 == 1) {
-                    b = b3;
-                    if (b(m88Var, jf1Var.b, 9)) {
-                        this.c = e() ? (byte) 2 : (byte) 0;
-                        i2 = 0;
-                        this.d = 0;
+                    if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
+                        el.u0(wh8Var.getParentActivity(), xo6.M0(2131743266, null), true);
                     } else {
-                        i2 = 0;
+                        wh8Var.X1(xo6.M0(R.string.AppName, null), tL_error.text);
                     }
-                } else if (b5 == b2) {
-                    if (b(m88Var, jf1Var.b, Math.min(10, this.i)) && b(m88Var, null, this.i)) {
-                        jf1Var.l(i5);
-                        if (this.f) {
-                            jf1Var.n(4);
-                            jf1Var.n(1);
-                            jf1Var.n(1);
-                            long f = (jf1Var.f(b3) << 30) | (jf1Var.f(15) << 15) | jf1Var.f(15);
-                            jf1Var.n(1);
-                            if (!this.h && this.g) {
-                                jf1Var.n(4);
-                                jf1Var.n(1);
-                                jf1Var.n(1);
-                                jf1Var.n(1);
-                                this.e.b((jf1Var.f(b3) << 30) | (jf1Var.f(15) << 15) | jf1Var.f(15));
-                                this.h = true;
-                            }
-                            j = this.e.b(f);
-                        } else {
-                            j = -9223372036854775807L;
-                        }
-                        i6 |= this.k ? 4 : 0;
-                        dy3Var.g(i6, j);
-                        this.c = (byte) 3;
-                        this.d = 0;
-                        b3 = 3;
-                        i4 = -1;
-                        b2 = 2;
-                        i5 = 0;
-                    } else {
-                        b = b3;
-                        i2 = i5;
-                    }
-                } else {
-                    if (b5 != b3) {
-                        cub.a();
-                        return;
-                    }
-                    int a = m88Var.a();
-                    int i7 = this.j;
-                    int i8 = i7 == i4 ? i5 : a - i7;
-                    if (i8 > 0) {
-                        a -= i8;
-                        m88Var.M(m88Var.b + a);
-                    }
-                    dy3Var.b(m88Var);
-                    int i9 = this.j;
-                    if (i9 != i4) {
-                        int i10 = i9 - a;
-                        this.j = i10;
-                        if (i10 == 0) {
-                            dy3Var.e();
-                            this.c = (byte) 1;
-                            this.d = i5;
-                        }
-                    }
-                    i2 = i5;
-                    b = b3;
+                    wh8Var.Y1(true, false);
+                    break;
                 }
-            } else {
-                i2 = i5;
-                b = b3;
-                m88Var.O(m88Var.a());
-            }
-            b3 = b;
-            i5 = i2;
-            i4 = -1;
-            b2 = 2;
+            case 1:
+                mh8 mh8Var2 = this.b;
+                TLRPC.TL_error tL_error2 = this.c;
+                TLObject tLObject2 = this.d;
+                if (tL_error2 == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject2;
+                    mh8Var2.e.N = password;
+                    TwoStepVerificationActivity.m0(password);
+                    mh8Var2.b();
+                    break;
+                }
+                break;
+            default:
+                mh8 mh8Var3 = this.b;
+                TLRPC.TL_error tL_error3 = this.c;
+                TLObject tLObject3 = this.d;
+                if (tL_error3 == null) {
+                    TL_account.Password password2 = (TL_account.Password) tLObject3;
+                    mh8Var3.e.N = password2;
+                    TwoStepVerificationActivity.m0(password2);
+                    Utilities.e.b(new r98((Object) mh8Var3, (Object) mh8Var3.b, (Object) mh8Var3.d, (byte) 4));
+                    break;
+                }
+                break;
         }
     }
 
-    public final boolean b(m88 m88Var, byte[] bArr, int i) {
-        int min = Math.min(m88Var.a(), i - this.d);
-        if (min <= 0) {
-            return true;
-        }
-        if (bArr == null) {
-            m88Var.O(min);
-        } else {
-            m88Var.k(this.d, min, bArr);
-        }
-        int i2 = this.d + min;
-        this.d = i2;
-        return i2 == i;
-    }
-
-    @Override // mjc
-    public final void c(w5c w5cVar, bb4 bb4Var, ljc ljcVar) {
-        this.e = w5cVar;
-        this.a.h(bb4Var, ljcVar);
-    }
-
-    @Override // mjc
-    public final void d() {
-        this.c = (byte) 0;
-        this.d = 0;
-        this.h = false;
-        this.a.d();
-    }
-
-    public final boolean e() {
-        jf1 jf1Var = this.b;
-        jf1Var.l(0);
-        int f = jf1Var.f(24);
-        if (f != 1) {
-            vu8.q(f, "Unexpected start code prefix: ", "PesReader");
-            this.j = -1;
-            return false;
-        }
-        jf1Var.n(8);
-        int f2 = jf1Var.f(16);
-        jf1Var.n(5);
-        this.k = jf1Var.e();
-        jf1Var.n(2);
-        this.f = jf1Var.e();
-        this.g = jf1Var.e();
-        jf1Var.n(6);
-        int f3 = jf1Var.f(8);
-        this.i = f3;
-        if (f2 == 0) {
-            this.j = -1;
-            return true;
-        }
-        int i = (f2 - 3) - f3;
-        this.j = i;
-        if (i < 0) {
-            rtd.f("PesReader", "Found negative packet payload size: " + this.j);
-            this.j = -1;
-        }
-        return true;
+    public /* synthetic */ kh8(mh8 mh8Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = mh8Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

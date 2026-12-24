@@ -1,77 +1,157 @@
 // default package
 
 import android.content.Context;
+import android.text.SpannableString;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class du9 extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class du9 extends FrameLayout implements f38, s4b {
+    public final int a;
+    public final LinearLayout b;
+    public final kp c;
+    public final kp d;
+    public final pr2[] e;
+    public final pr2[] f;
+    public SpannableString h;
+    public long n;
+    public long r;
+    public long s;
+    public boolean w;
 
-    static {
-        xkc.h(new du9());
+    public du9(int i, h8c h8cVar, Context context) {
+        super(context);
+        this.e = new pr2[1];
+        this.f = new pr2[1];
+        this.n = -1L;
+        this.a = i;
+        int M = cn.M(6.0f);
+        setPadding(M, M, M, M);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(21);
+        linearLayout.setPadding(cn.M(13.0f), 0, cn.M(14.0f), 0);
+        addView(linearLayout, mgf.c(-1.0f, -2));
+        kp a = a(context, h8cVar);
+        this.c = a;
+        linearLayout.addView(a, mgf.r(-2, 18, 5));
+        kp a2 = a(context, h8cVar);
+        this.d = a2;
+        linearLayout.addView(a2, mgf.r(-2, 18, 5));
+        b(false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
-    
-        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
-     */
-    @Override // xkc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        eu9 eu9Var = (eu9) view;
-        vl0 vl0Var = (vl0) ykcVar.H;
-        at9 at9Var = (at9) ykcVar.I;
-        ArrayList arrayList = eu9Var.E;
-        eu9Var.a = vl0Var;
-        eu9Var.O = at9Var;
-        eu9Var.c(vl0Var);
-        if (vl0Var != null) {
-            vl0 vl0Var2 = eu9Var.a;
-            if (vl0Var2 != null) {
-                TL_iv.PageBlock pageBlock = vl0Var2.b;
-                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
+    public static kp a(Context context, h8c h8cVar) {
+        kp kpVar = new kp(context, false, true, false);
+        kpVar.n = true;
+        kpVar.setOnWidthUpdatedListener(new bp(kpVar, (byte) 1));
+        kpVar.setTypeface(cn.o());
+        kpVar.setTextSize(cn.M(14.0f));
+        kpVar.setGravity(5);
+        n9c.U(kpVar, l8c.A6, h8cVar);
+        return kpVar;
+    }
+
+    public final void b(boolean z) {
+        ygb ygbVar;
+        jl jlVar;
+        boolean z2;
+        boolean z3;
+        int i = this.a;
+        ygb v = ygb.v(i, false);
+        ygb v2 = ygb.v(i, true);
+        long j = v.m().amount;
+        jl p = v2.p();
+        if (ud5.c(i)) {
+            ygbVar = v2;
+            jlVar = jl.j(Math.max(0L, c.F(i).C()) + p.b, kl.b);
+        } else {
+            ygbVar = v2;
+            jlVar = p;
+        }
+        boolean z4 = v.e;
+        kp kpVar = this.d;
+        kp kpVar2 = this.c;
+        if (z4 && ygbVar.e) {
+            this.r = Math.max(0L, p.b);
+            this.s = ud5.c(i) ? Math.max(0L, c.F(i).C()) : 0L;
+            kpVar2.c(djb.j1(false, "⭐️".concat(xo6.E(j, ' ')), 0.7f, this.e), z, true);
+            if (jlVar.l()) {
+                kpVar.setVisibility(8);
+            } else {
+                kpVar.setVisibility(0);
+                String concat = "⭐️".concat(jlVar.o(2).d());
+                pr2[] pr2VarArr = this.f;
+                kpVar.c(djb.j1(true, concat, 0.7f, pr2VarArr), z, true);
+                pr2 pr2Var = pr2VarArr[0];
+                if (pr2Var != null) {
+                    pr2Var.a(l8c.Rl);
                 }
             }
-            if (vl0Var.g == null) {
-                vl0Var.g = new a87();
-            }
+            this.n = j;
+            return;
         }
-        eu9Var.p();
-        eu9Var.w.b();
-        if (eu9Var.a0 >= arrayList.size()) {
-            eu9Var.a0 = Math.max(0, arrayList.size() - 1);
+        if (this.h == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.h = spannableString;
+            z2 = false;
+            z3 = true;
+            spannableString.setSpan(new go6(cn.M(48.0f), kpVar2), 0, 1, 33);
+        } else {
+            z2 = false;
+            z3 = true;
         }
-        eu9Var.b0 = 0.0f;
-        eu9Var.V.f(true, eu9Var.n() ? 1.0f : 0.0f);
-        eu9Var.q(false);
-        eu9Var.requestLayout();
-        eu9Var.invalidate();
+        kpVar2.c(this.h, z2, z3);
+        kpVar.setVisibility(8);
+        this.n = -1L;
+        this.s = 0L;
+        this.r = 0L;
     }
 
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.E3 || i == j38.i4) {
+            b(true);
+        }
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        eu9 eu9Var = new eu9(context, k0cVar);
-        eu9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
-        return eu9Var;
+    public View getContent() {
+        return this.b;
     }
 
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
+        int i = this.a;
+        j38.f(i).a(this, j38.E3);
+        j38.f(i).a(this, j38.i4);
+        if (ud5.c(i) && c.F(i).A() == null) {
+            c.F(i).O();
+        }
     }
 
-    @Override // xkc
-    public final boolean f() {
-        return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        j38.f(i).n(this, j38.E3);
+        j38.f(i).n(this, j38.i4);
+    }
+
+    public void setSearchCloseMorph(float f) {
+        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
+        boolean z = f > 0.0f;
+        if (this.w == z || getBackground() == null) {
+            return;
+        }
+        this.w = z;
+        getBackground().setAlpha(z ? 0 : j38.d4);
+        invalidate();
     }
 }

@@ -1,125 +1,156 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m05 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cd9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class m05 {
+    public final vmc a;
+    public wmc d;
+    public li3 e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public ix4 l;
+    public ix4 m;
+    public boolean n;
+    public final qmc b = new qmc();
+    public final ye8 c = new ye8();
+    public final ye8 j = new ye8(1);
+    public final ye8 k = new ye8();
 
-    public /* synthetic */ m05(cd9 cd9Var, byte b) {
-        this.a = b;
-        this.b = cd9Var;
+    public m05(vmc vmcVar, wmc wmcVar, li3 li3Var, ix4 ix4Var) {
+        this.a = vmcVar;
+        this.d = wmcVar;
+        this.e = li3Var;
+        this.m = ix4Var;
+        if (wsc.f(ix4Var.t)) {
+            this.l = ix4Var;
+        }
+        this.d = wmcVar;
+        this.e = li3Var;
+        if (this.l == null) {
+            vmcVar.g(this.m);
+        }
+        e();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        Bitmap createBitmap;
-        boolean z;
-        byte b = this.a;
-        byte b2 = 1;
-        cd9 cd9Var = this.b;
-        switch (b) {
-            case 0:
-                cd9Var.D(false);
-                break;
-            case 1:
-                cd9Var.getClass();
-                try {
-                    nl0 nl0Var = cd9Var.A0;
-                    if (nl0Var != null) {
-                        nl0Var.c();
-                    }
-                } catch (Throwable unused) {
-                }
-                bm.g3(cd9Var.y0);
-                break;
-            case 2:
-                cd9Var.Q = null;
-                cd9Var.l();
-                break;
-            case 3:
-                cd9Var.Y = true;
-                if ((!cd9Var.j0 && cd9Var.X) || (cd9Var.R == null && cd9Var.S != null)) {
-                    cd9Var.t();
-                }
-                cd9Var.l();
-                break;
-            case 4:
-                if (!cd9Var.k0 && !cd9Var.W && cd9Var.f() && cd9Var.P == null) {
-                    cd9Var.w0 = true;
-                    if (cd9.S0 == null) {
-                        cd9.k();
-                    }
-                    nl0.A++;
-                    xr3 xr3Var = cd9.S0;
-                    m05 m05Var = new m05(cd9Var, b2);
-                    cd9Var.P = m05Var;
-                    xr3Var.postRunnable(m05Var);
-                    break;
-                }
-                break;
-            case 5:
-                if (cd9Var.P != null) {
-                    nl0.d();
-                    cd9Var.P = null;
-                }
-                cd9Var.w0 = false;
-                cd9Var.l();
-                Runnable runnable = cd9Var.z0;
-                if (runnable != null) {
-                    runnable.run();
-                    cd9Var.z0 = null;
-                    break;
-                }
-                break;
-            case 6:
-                try {
-                    i = cd9Var.e();
-                    if (i == 1) {
-                        if (cd9Var.T != null) {
-                            createBitmap = cd9Var.T;
-                            z = true;
-                        } else {
-                            createBitmap = Bitmap.createBitmap(cd9Var.b, cd9Var.c, cd9Var.H ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
-                            cd9Var.T = createBitmap;
-                            z = false;
-                        }
-                        int x = cd9Var.x(createBitmap, z);
-                        if (x == 1) {
-                            cd9Var.S = createBitmap;
-                            cd9Var.d();
-                        }
-                        i = x;
-                    }
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    i = 2;
-                }
-                if (i == 1) {
-                    cd9Var.F0 = 0;
-                    bm.g3(cd9Var.v0);
-                } else if (i == 2) {
-                    bm.h3(cd9Var.u0, cd9Var.F0);
-                    cd9Var.F0 = Math.min((Math.max(cd9Var.F0, 2) * 3) / 2, 2000);
-                } else if (i == 3) {
-                    bm.g3(cd9Var.u0);
-                }
-                CountDownLatch countDownLatch = cd9Var.V;
-                if (countDownLatch != null) {
-                    countDownLatch.countDown();
-                    break;
-                }
-                break;
-            case 7:
-                cd9Var.h();
-                break;
-            default:
-                cd9Var.start();
-                break;
+    public final int a() {
+        int i = !this.n ? this.d.g[this.f] : this.b.j[this.f] ? 1 : 0;
+        return b() != null ? i | TLObject.FLAG_30 : i;
+    }
+
+    public final pmc b() {
+        if (this.n) {
+            qmc qmcVar = this.b;
+            li3 li3Var = qmcVar.a;
+            String str = ayc.a;
+            int i = li3Var.a;
+            pmc pmcVar = qmcVar.m;
+            if (pmcVar == null) {
+                pmc[] pmcVarArr = this.d.a.n;
+                pmcVar = pmcVarArr == null ? null : pmcVarArr[i];
+            }
+            if (pmcVar != null && pmcVar.a) {
+                return pmcVar;
+            }
         }
+        return null;
+    }
+
+    public final boolean c() {
+        this.f++;
+        if (!this.n) {
+            return false;
+        }
+        int i = this.g + 1;
+        this.g = i;
+        int[] iArr = this.b.g;
+        int i2 = this.h;
+        if (i != iArr[i2]) {
+            return true;
+        }
+        this.h = i2 + 1;
+        this.g = 0;
+        return false;
+    }
+
+    public final int d(int i, int i2) {
+        ye8 ye8Var;
+        pmc b = b();
+        if (b == null) {
+            return 0;
+        }
+        int i3 = b.d;
+        qmc qmcVar = this.b;
+        if (i3 != 0) {
+            ye8Var = qmcVar.n;
+        } else {
+            byte[] bArr = b.e;
+            String str = ayc.a;
+            int length = bArr.length;
+            ye8 ye8Var2 = this.k;
+            ye8Var2.L(length, bArr);
+            i3 = bArr.length;
+            ye8Var = ye8Var2;
+        }
+        boolean z = qmcVar.k && qmcVar.l[this.f];
+        boolean z2 = z || i2 != 0;
+        ye8 ye8Var3 = this.j;
+        ye8Var3.a[0] = (byte) ((z2 ? 128 : 0) | i3);
+        ye8Var3.N(0);
+        vmc vmcVar = this.a;
+        vmcVar.b(ye8Var3, 1, 1);
+        vmcVar.b(ye8Var, i3, 1);
+        if (!z2) {
+            return i3 + 1;
+        }
+        ye8 ye8Var4 = this.c;
+        if (!z) {
+            ye8Var4.K(8);
+            byte[] bArr2 = ye8Var4.a;
+            bArr2[0] = 0;
+            bArr2[1] = 1;
+            bArr2[2] = 0;
+            bArr2[3] = (byte) (i2 & j38.d4);
+            bArr2[4] = (byte) ((i >> 24) & j38.d4);
+            bArr2[5] = (byte) ((i >> 16) & j38.d4);
+            bArr2[6] = (byte) ((i >> 8) & j38.d4);
+            bArr2[7] = (byte) (i & j38.d4);
+            vmcVar.b(ye8Var4, 8, 1);
+            return i3 + 9;
+        }
+        ye8 ye8Var5 = qmcVar.n;
+        int H = ye8Var5.H();
+        ye8Var5.O(-2);
+        int i4 = (H * 6) + 2;
+        if (i2 != 0) {
+            ye8Var4.K(i4);
+            byte[] bArr3 = ye8Var4.a;
+            ye8Var5.k(0, i4, bArr3);
+            int i5 = (((bArr3[2] & 255) << 8) | (bArr3[3] & 255)) + i2;
+            bArr3[2] = (byte) ((i5 >> 8) & j38.d4);
+            bArr3[3] = (byte) (i5 & j38.d4);
+        } else {
+            ye8Var4 = ye8Var5;
+        }
+        vmcVar.b(ye8Var4, i4, 1);
+        return i3 + 1 + i4;
+    }
+
+    public final void e() {
+        qmc qmcVar = this.b;
+        qmcVar.d = 0;
+        qmcVar.p = 0L;
+        qmcVar.q = false;
+        qmcVar.k = false;
+        qmcVar.o = false;
+        qmcVar.m = null;
+        this.f = 0;
+        this.h = 0;
+        this.g = 0;
+        this.i = 0;
+        this.n = false;
     }
 }

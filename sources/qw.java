@@ -1,68 +1,104 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import android.view.MotionEvent;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.webkit.WebChromeClient;
+import android.widget.FrameLayout;
+import org.telegram.ui.j;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qw extends HorizontalScrollView {
-    public final /* synthetic */ up5 a;
-    public final /* synthetic */ rw b;
+public final class qw extends WebChromeClient {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qw(rw rwVar, Activity activity, up5 up5Var) {
-        super(activity);
-        this.b = rwVar;
-        this.a = up5Var;
+    public /* synthetic */ qw(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
-        this.b.e.getMeasuredWidth();
-        getMeasuredWidth();
-        Typeface typeface = bm.a;
-        return onInterceptTouchEvent;
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ovb ovbVar = this.b.e;
-        ovbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ovbVar.getMeasuredHeight());
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        up5 up5Var = this.a;
-        if (up5Var.d != null) {
-            up5Var.d = null;
-            up5Var.f = null;
+    @Override // android.webkit.WebChromeClient
+    public final void onHideCustomView() {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                super.onHideCustomView();
+                o oVar = ((j) callback).y;
+                if (oVar.S != null) {
+                    oVar.T.setVisibility(4);
+                    oVar.T.removeView(oVar.S);
+                    WebChromeClient.CustomViewCallback customViewCallback = oVar.W;
+                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
+                        oVar.W.onCustomViewHidden();
+                    }
+                    oVar.S = null;
+                    break;
+                }
+                break;
+            default:
+                super.onHideCustomView();
+                n24 n24Var = (n24) callback;
+                FrameLayout frameLayout = n24Var.n1;
+                if (n24Var.m1 != null) {
+                    n24Var.b.setVisibility(0);
+                    frameLayout.setVisibility(4);
+                    frameLayout.removeView(n24Var.m1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = n24Var.o1;
+                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
+                        n24Var.o1.onCustomViewHidden();
+                    }
+                    n24Var.m1 = null;
+                    break;
+                }
+                break;
         }
-        this.b.a();
-        qyb qybVar = ((o) up5Var).Q0;
-        if (qybVar == null || !qybVar.w()) {
-            return;
-        }
-        qybVar.v();
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - bm.M(36.0f)) {
-            return false;
+    @Override // android.webkit.WebChromeClient
+    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                o oVar = ((j) callback).y;
+                if (oVar.S == null) {
+                    oVar.S = view;
+                    oVar.W = customViewCallback;
+                    cn.h3(new b1(this, (byte) 24), 100L);
+                    break;
+                } else {
+                    customViewCallback.onCustomViewHidden();
+                    break;
+                }
+            default:
+                n24 n24Var = (n24) callback;
+                FrameLayout frameLayout = n24Var.n1;
+                if (n24Var.m1 == null && !n24Var.D0()) {
+                    n24Var.B0();
+                    n24Var.m1 = view;
+                    n24Var.b.setVisibility(4);
+                    frameLayout.setVisibility(0);
+                    frameLayout.addView(view, mgf.c(-1.0f, -1));
+                    n24Var.o1 = customViewCallback;
+                    break;
+                } else {
+                    customViewCallback.onCustomViewHidden();
+                    break;
+                }
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        o.R(this.a);
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
+    @Override // android.webkit.WebChromeClient
+    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
+        switch (this.a) {
+            case 0:
+                onShowCustomView(view, customViewCallback);
+                break;
+            default:
+                onShowCustomView(view, customViewCallback);
+                break;
+        }
     }
 }

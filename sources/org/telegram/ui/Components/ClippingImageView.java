@@ -13,23 +13,23 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public class ClippingImageView extends View {
-    public static final float[] R = new float[8];
-    public final int[] E;
-    public BitmapShader F;
-    public final Paint G;
-    public final RectF H;
-    public final RectF I;
-    public final Matrix J;
-    private Path K;
-    public boolean L;
-    public float M;
-    public boolean N;
-    public float[][] O;
+    public static final float[] U = new float[8];
+    public final int[] H;
+    public BitmapShader I;
+    public final Paint J;
+    public final RectF K;
+    public final RectF L;
+    public final Matrix M;
+    private Path N;
+    public boolean O;
     public float P;
-    public float Q;
+    public boolean Q;
+    public float[][] R;
+    public float S;
+    public float T;
     public int a;
     public int b;
     public int c;
@@ -40,38 +40,38 @@ public class ClippingImageView extends View {
     public int n;
     public final RectF r;
     public final Paint s;
-    public iu5 w;
+    public zz5 w;
     public final Matrix x;
     public boolean y;
 
     public ClippingImageView(Context context) {
         super(context);
-        this.E = new int[4];
-        this.K = new Path();
+        this.H = new int[4];
+        this.N = new Path();
         Paint paint = new Paint(2);
         this.s = paint;
         paint.setFilterBitmap(true);
         this.x = new Matrix();
         this.r = new RectF();
-        this.I = new RectF();
-        this.G = new Paint(3);
-        this.H = new RectF();
-        this.J = new Matrix();
+        this.L = new RectF();
+        this.J = new Paint(3);
+        this.K = new RectF();
+        this.M = new Matrix();
     }
 
     public float getAnimationProgress() {
-        return this.M;
+        return this.P;
     }
 
     public Bitmap getBitmap() {
-        iu5 iu5Var = this.w;
-        if (iu5Var != null) {
-            return iu5Var.c;
+        zz5 zz5Var = this.w;
+        if (zz5Var != null) {
+            return zz5Var.c;
         }
         return null;
     }
 
-    public iu5 getBitmapHolder() {
+    public zz5 getBitmapHolder() {
         return this.w;
     }
 
@@ -110,41 +110,41 @@ public class ClippingImageView extends View {
     }
 
     public int[] getRadius() {
-        return this.E;
+        return this.H;
     }
 
     @Override // android.view.View
     public float getTranslationY() {
-        return super.getTranslationY() - this.P;
+        return super.getTranslationY() - this.S;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        iu5 iu5Var;
+        zz5 zz5Var;
         Bitmap bitmap;
         float height;
         float width;
         float height2;
         boolean z;
         float[] fArr;
-        if (getVisibility() != 0 || (iu5Var = this.w) == null || (bitmap = iu5Var.c) == null || bitmap.isRecycled()) {
+        if (getVisibility() != 0 || (zz5Var = this.w) == null || (bitmap = zz5Var.c) == null || bitmap.isRecycled()) {
             return;
         }
         float scaleY = getScaleY();
         canvas.save();
         boolean z2 = this.y;
-        RectF rectF = this.I;
+        RectF rectF = this.L;
         if (z2) {
-            Matrix matrix = this.J;
+            Matrix matrix = this.M;
             matrix.reset();
-            RectF rectF2 = this.H;
+            RectF rectF2 = this.K;
             rectF2.set(this.n / scaleY, this.h / scaleY, getWidth() - (this.n / scaleY), getHeight() - (this.h / scaleY));
             Bitmap bitmap2 = this.w.c;
             int i = 0;
             rectF.set(0.0f, 0.0f, bitmap2 != null ? bitmap2.getWidth() : 0, this.w.c != null ? r14.getHeight() : 0);
             int i2 = this.e;
             int i3 = this.f;
-            Typeface typeface = bm.a;
+            Typeface typeface = cn.a;
             if (i2 == 90 || i2 == 270) {
                 height = rectF2.height() / rectF.width();
                 width = rectF2.width();
@@ -194,12 +194,12 @@ public class ClippingImageView extends View {
                 rectF.height();
             }
             matrix.preScale(height, height);
-            this.F.setLocalMatrix(matrix);
+            this.I.setLocalMatrix(matrix);
             canvas.clipRect(this.b / scaleY, this.d / scaleY, getWidth() - (this.c / scaleY), getHeight() - (this.a / scaleY));
             while (true) {
-                int[] iArr = this.E;
+                int[] iArr = this.H;
                 int length = iArr.length;
-                fArr = R;
+                fArr = U;
                 if (i >= length) {
                     break;
                 }
@@ -209,10 +209,10 @@ public class ClippingImageView extends View {
                 fArr[i4 + 1] = f2;
                 i++;
             }
-            this.K.reset();
-            this.K.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            this.K.close();
-            canvas.drawPath(this.K, this.G);
+            this.N.reset();
+            this.N.addRoundRect(rectF2, fArr, Path.Direction.CW);
+            this.N.close();
+            canvas.drawPath(this.N, this.J);
         } else {
             int i5 = this.e;
             RectF rectF3 = this.r;
@@ -253,69 +253,69 @@ public class ClippingImageView extends View {
             try {
                 canvas.drawBitmap(this.w.c, matrix2, this.s);
             } catch (Exception e) {
-                zf4.g(e, true);
+                tk4.g(e, true);
             }
         }
         canvas.restore();
     }
 
     public void setAdditionalTranslationX(float f) {
-        this.Q = f;
+        this.T = f;
     }
 
     public void setAdditionalTranslationY(float f) {
-        this.P = f;
+        this.S = f;
     }
 
     public void setAnimationProgress(float f) {
         float[][] fArr;
-        this.M = f;
-        float[][] fArr2 = this.O;
+        this.P = f;
+        float[][] fArr2 = this.R;
         float f2 = fArr2[0][0];
         setScaleX(((fArr2[1][0] - f2) * f) + f2);
-        float[][] fArr3 = this.O;
+        float[][] fArr3 = this.R;
         float f3 = fArr3[0][1];
-        setScaleY(((fArr3[1][1] - f3) * this.M) + f3);
-        float[][] fArr4 = this.O;
+        setScaleY(((fArr3[1][1] - f3) * this.P) + f3);
+        float[][] fArr4 = this.R;
         float f4 = fArr4[0][2];
-        float f5 = this.Q;
-        setTranslationX(((((fArr4[1][2] + f5) - f4) - f5) * this.M) + f4 + f5);
-        float[][] fArr5 = this.O;
+        float f5 = this.T;
+        setTranslationX(((((fArr4[1][2] + f5) - f4) - f5) * this.P) + f4 + f5);
+        float[][] fArr5 = this.R;
         float f6 = fArr5[0][3];
-        setTranslationY(((fArr5[1][3] - f6) * this.M) + f6);
-        float[][] fArr6 = this.O;
+        setTranslationY(((fArr5[1][3] - f6) * this.P) + f6);
+        float[][] fArr6 = this.R;
         float f7 = fArr6[0][4];
-        setClipHorizontal((int) (((fArr6[1][4] - f7) * this.M) + f7));
-        float[][] fArr7 = this.O;
+        setClipHorizontal((int) (((fArr6[1][4] - f7) * this.P) + f7));
+        float[][] fArr7 = this.R;
         float f8 = fArr7[0][5];
-        setClipTop((int) (((fArr7[1][5] - f8) * this.M) + f8));
-        float[][] fArr8 = this.O;
+        setClipTop((int) (((fArr7[1][5] - f8) * this.P) + f8));
+        float[][] fArr8 = this.R;
         float f9 = fArr8[0][6];
-        setClipBottom((int) (((fArr8[1][6] - f9) * this.M) + f9));
+        setClipBottom((int) (((fArr8[1][6] - f9) * this.P) + f9));
         int i = 0;
         while (true) {
-            int[] iArr = this.E;
+            int[] iArr = this.H;
             int length = iArr.length;
-            fArr = this.O;
+            fArr = this.R;
             if (i >= length) {
                 break;
             }
             int i2 = i + 7;
             float f10 = fArr[0][i2];
-            iArr[i] = (int) (((fArr[1][i2] - f10) * this.M) + f10);
+            iArr[i] = (int) (((fArr[1][i2] - f10) * this.P) + f10);
             setRadius(iArr);
             i++;
         }
         float[] fArr9 = fArr[0];
         if (fArr9.length > 11) {
             float f11 = fArr9[11];
-            setImageY((int) (((fArr[1][11] - f11) * this.M) + f11));
-            float[][] fArr10 = this.O;
+            setImageY((int) (((fArr[1][11] - f11) * this.P) + f11));
+            float[][] fArr10 = this.R;
             float f12 = fArr10[0][12];
-            setImageX((int) (((fArr10[1][12] - f12) * this.M) + f12));
+            setImageX((int) (((fArr10[1][12] - f12) * this.P) + f12));
         }
-        if (this.N) {
-            if (!this.L) {
+        if (this.Q) {
+            if (!this.O) {
                 f = 1.0f - f;
             }
             setAlpha(f);
@@ -355,25 +355,25 @@ public class ClippingImageView extends View {
         invalidate();
     }
 
-    public void setImageBitmap(iu5 iu5Var) {
+    public void setImageBitmap(zz5 zz5Var) {
         Bitmap bitmap;
         Bitmap bitmap2;
-        iu5 iu5Var2 = this.w;
-        if (iu5Var2 != null) {
-            iu5Var2.a();
-            this.F = null;
+        zz5 zz5Var2 = this.w;
+        if (zz5Var2 != null) {
+            zz5Var2.a();
+            this.I = null;
         }
-        if (iu5Var != null && ((bitmap2 = iu5Var.c) == null || bitmap2.isRecycled())) {
-            iu5Var = null;
+        if (zz5Var != null && ((bitmap2 = zz5Var.c) == null || bitmap2.isRecycled())) {
+            zz5Var = null;
         }
-        this.w = iu5Var;
-        if (iu5Var != null && (bitmap = iu5Var.c) != null) {
-            this.I.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, iu5Var.c != null ? r4.getHeight() : 0);
+        this.w = zz5Var;
+        if (zz5Var != null && (bitmap = zz5Var.c) != null) {
+            this.L.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, zz5Var.c != null ? r4.getHeight() : 0);
             Bitmap bitmap3 = this.w.c;
             Shader.TileMode tileMode = Shader.TileMode.CLAMP;
             BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
-            this.F = bitmapShader;
-            this.G.setShader(bitmapShader);
+            this.I = bitmapShader;
+            this.J.setShader(bitmapShader);
         }
         invalidate();
     }
@@ -392,7 +392,7 @@ public class ClippingImageView extends View {
     }
 
     public void setRadius(int[] iArr) {
-        int[] iArr2 = this.E;
+        int[] iArr2 = this.H;
         if (iArr == null) {
             this.y = false;
             Arrays.fill(iArr2, 0);
@@ -410,6 +410,6 @@ public class ClippingImageView extends View {
 
     @Override // android.view.View
     public void setTranslationY(float f) {
-        super.setTranslationY(f + this.P);
+        super.setTranslationY(f + this.S);
     }
 }

@@ -1,63 +1,44 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public class qm2 extends SpannableString {
-    public static final /* synthetic */ int b = 0;
-    public volatile boolean a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class qm2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public qm2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
+    public /* synthetic */ qm2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(int i, int i2, Class cls) {
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanEnd(Object obj) {
-        if (this.a) {
-            return super.getSpanEnd(obj);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                um2 um2Var = (um2) obj2;
+                sm2 sm2Var = (sm2) obj;
+                um2.b(floatValue, sm2Var);
+                um2Var.a(floatValue, sm2Var, false);
+                um2Var.invalidateSelf();
+                break;
+            case 1:
+                lnb lnbVar = (lnb) obj2;
+                lnbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lnbVar.invalidate();
+                ((bda) obj).invalidate();
+                break;
+            default:
+                ((z5d) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        return -1;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanFlags(Object obj) {
-        if (this.a) {
-            return super.getSpanFlags(obj);
-        }
-        return 0;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanStart(Object obj) {
-        if (this.a) {
-            return super.getSpanStart(obj);
-        }
-        return -1;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public Object[] getSpans(int i, int i2, Class cls) {
-        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

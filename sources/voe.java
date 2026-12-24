@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class voe implements m08 {
+public final class voe implements y68 {
     public static final voe a = new voe();
-    public static final pe4 b = new pe4("imageFormat", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("originalImageSize", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("compressedImageSize", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 e = new pe4("isOdmlImage", o40.o(m0c.q(q3e.class, new i2e(4))));
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        w9f w9fVar = (w9f) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, w9fVar.a);
-        n08Var.a(c, w9fVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, null);
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

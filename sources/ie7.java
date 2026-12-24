@@ -3,92 +3,51 @@
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_payments_saveStarGift;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ie7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pe7 b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ie7(pe7 pe7Var, byte b) {
-        this.a = b;
-        this.b = pe7Var;
+    public /* synthetic */ ie7(qe7 qe7Var, boolean z, he7 he7Var, String str, boolean z2) {
+        this.d = qe7Var;
+        this.b = z;
+        this.e = he7Var;
+        this.f = str;
+        this.c = z2;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        final pe7 pe7Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                bm.g3(new Runnable() { // from class: he7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pe7 pe7Var2 = pe7Var;
-                        switch (b3) {
-                            case 0:
-                                pe7Var2.g0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                pe7Var2.e0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                pe7Var2.f0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b3 = 1;
-                bm.g3(new Runnable() { // from class: he7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pe7 pe7Var2 = pe7Var;
-                        switch (b32) {
-                            case 0:
-                                pe7Var2.g0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                pe7Var2.e0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                pe7Var2.f0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                qe7 qe7Var = (qe7) obj3;
+                qe7Var.getClass();
+                cn.g3(new n47(qe7Var, this.b, (he7) obj2, (String) obj, tL_error, tLObject, this.c));
                 break;
             default:
-                final byte b4 = 2;
-                bm.g3(new Runnable() { // from class: he7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pe7 pe7Var2 = pe7Var;
-                        switch (b32) {
-                            case 0:
-                                pe7Var2.g0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                pe7Var2.e0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                pe7Var2.f0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                meb mebVar = (meb) obj3;
+                mebVar.getClass();
+                cn.g3(new n47(mebVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TLMethod_payments_saveStarGift) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ ie7(meb mebVar, boolean z, TLRPC.Document document, boolean z2, TLMethod_payments_saveStarGift tLMethod_payments_saveStarGift) {
+        this.d = mebVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = tLMethod_payments_saveStarGift;
     }
 }

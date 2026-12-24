@@ -1,71 +1,122 @@
 // default package
 
-import java.util.Iterator;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class d3a extends g3a implements Iterator {
-    public e3a a;
-    public e3a b;
-    public final /* synthetic */ byte c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class d3a implements ox9 {
+    public final /* synthetic */ m3a a;
+    public final /* synthetic */ j3a b;
 
-    public d3a(e3a e3aVar, e3a e3aVar2, byte b) {
-        this.c = b;
-        this.a = e3aVar2;
-        this.b = e3aVar;
+    public d3a(j3a j3aVar, m3a m3aVar) {
+        this.b = j3aVar;
+        this.a = m3aVar;
     }
 
-    @Override // g3a
-    public final void a(e3a e3aVar) {
-        e3a e3aVar2;
-        e3a e3aVar3 = this.a;
-        e3a e3aVar4 = null;
-        if (e3aVar3 == e3aVar && e3aVar == this.b) {
-            this.b = null;
-            this.a = null;
-            e3aVar3 = null;
+    @Override // ox9
+    public final boolean L(px9 px9Var) {
+        return false;
+    }
+
+    @Override // ox9
+    public final boolean N1(boolean z) {
+        return this.b.u(this.a, z);
+    }
+
+    @Override // ox9
+    public final void Y0(CharSequence charSequence) {
+        jz9 jz9Var = this.b.I;
+        if (jz9Var == null || charSequence == null || charSequence.length() <= 0) {
+            return;
         }
-        e3a e3aVar5 = e3aVar3;
-        if (e3aVar3 == e3aVar) {
-            switch (this.c) {
-                case 0:
-                    e3aVar2 = e3aVar3.d;
-                    break;
-                default:
-                    e3aVar2 = e3aVar3.c;
-                    break;
-            }
-            e3aVar5 = e3aVar2;
-            this.a = e3aVar5;
-        }
-        e3a e3aVar6 = this.b;
-        if (e3aVar6 == e3aVar) {
-            if (e3aVar6 != e3aVar5 && e3aVar5 != null) {
-                e3aVar4 = b(e3aVar6);
-            }
-            this.b = e3aVar4;
+        jz9Var.a.C4(charSequence.toString());
+    }
+
+    @Override // ox9
+    public final void a(px9 px9Var) {
+        jz9 jz9Var = this.b.I;
+        if (jz9Var != null) {
+            b0a b0aVar = jz9Var.a;
+            b0aVar.q4(px9Var);
+            b0aVar.s3.B(px9Var, true);
         }
     }
 
-    public final e3a b(e3a e3aVar) {
-        switch (this.c) {
-            case 0:
-                return e3aVar.c;
-            default:
-                return e3aVar.d;
+    @Override // ox9
+    public final boolean g() {
+        j3a j3aVar = this.b;
+        jz9 jz9Var = j3aVar.I;
+        if (jz9Var == null || j3aVar.a == null) {
+            return false;
+        }
+        return jz9Var.a.d5();
+    }
+
+    @Override // ox9
+    public final void t(int i, int i2) {
+        py9 py9Var;
+        j3a j3aVar = this.b;
+        jz9 jz9Var = j3aVar.I;
+        if (jz9Var == null || j3aVar.a == null || (py9Var = jz9Var.a.U3) == null) {
+            return;
+        }
+        py9Var.f(i, i2);
+    }
+
+    @Override // ox9
+    public final boolean v0(px9 px9Var) {
+        return false;
+    }
+
+    @Override // ox9
+    public final void v1(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            l3c.d(pagetablecell, editable);
+        }
+        j3a j3aVar = this.b;
+        j3aVar.w.requestLayout();
+        jz9 jz9Var = j3aVar.I;
+        if (jz9Var == null || j3aVar.a == null) {
+            return;
+        }
+        jz9Var.a();
+    }
+
+    @Override // ox9
+    public final void x(final px9 px9Var, final int i, final int i2) {
+        jz9 jz9Var;
+        final m6c textSelectionHelper;
+        final int l;
+        j3a j3aVar = this.b;
+        if (j3aVar.K || i == i2 || (jz9Var = j3aVar.I) == null || (textSelectionHelper = jz9Var.a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        if (!(textSelectionHelper.w() && textSelectionHelper.W == j3aVar) && (l = j3aVar.l(this.a.b)) >= 0) {
+            j3aVar.post(new Runnable() { // from class: c3a
+                @Override // java.lang.Runnable
+                public final void run() {
+                    j3a j3aVar2 = d3a.this.b;
+                    px9 px9Var2 = px9Var;
+                    int length = px9Var2.length();
+                    int i3 = i2;
+                    if (length < i3 || px9Var2.getSelectionStart() == px9Var2.getSelectionEnd() || !textSelectionHelper.i0(j3aVar2, l, i, i3)) {
+                        return;
+                    }
+                    j3aVar2.K = true;
+                    px9Var2.setSelection(i3);
+                    j3aVar2.K = false;
+                }
+            });
         }
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != null;
+    @Override // ox9
+    public final void w0() {
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        e3a e3aVar = this.b;
-        e3a e3aVar2 = this.a;
-        this.b = (e3aVar == e3aVar2 || e3aVar2 == null) ? null : b(e3aVar);
-        return e3aVar;
+    @Override // ox9
+    public final void F1(px9 px9Var) {
     }
 }

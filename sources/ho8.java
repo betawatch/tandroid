@@ -1,24 +1,18 @@
 // default package
 
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ho8 extends u96 {
-    public TextView N;
-    public TextView O;
+public final class ho8 extends d6 {
+    public final /* synthetic */ mo8 a;
 
-    @Override // u96
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        r1c.X(textView, p0c.d5, null);
+    public ho8(mo8 mo8Var) {
+        this.a = mo8Var;
     }
 
-    @Override // u96
-    public void setSize(int i) {
+    @Override // d6
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.dismiss();
+        }
     }
 }

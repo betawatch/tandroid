@@ -1,6 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.net.Uri;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.MulticastSocket;
+import java.net.SocketTimeoutException;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface qtc {
+public final class qtc extends mi0 {
+    public final byte[] a;
+    public final DatagramPacket b;
+    public Uri c;
+    public DatagramSocket d;
+    public MulticastSocket e;
+    public InetAddress f;
+    public boolean h;
+    public int n;
+
+    public qtc() {
+        super(true);
+        byte[] bArr = new byte[2000];
+        this.a = bArr;
+        this.b = new DatagramPacket(bArr, 0, 2000);
+    }
+
+    @Override // mc3
+    public final void close() {
+        this.c = null;
+        MulticastSocket multicastSocket = this.e;
+        if (multicastSocket != null) {
+            try {
+                InetAddress inetAddress = this.f;
+                inetAddress.getClass();
+                multicastSocket.leaveGroup(inetAddress);
+            } catch (IOException unused) {
+            }
+            this.e = null;
+        }
+        DatagramSocket datagramSocket = this.d;
+        if (datagramSocket != null) {
+            datagramSocket.close();
+            this.d = null;
+        }
+        this.f = null;
+        this.n = 0;
+        if (this.h) {
+            this.h = false;
+            transferEnded();
+        }
+    }
+
+    @Override // mc3
+    public final Uri getUri() {
+        return this.c;
+    }
+
+    @Override // mc3
+    public final long open(sc3 sc3Var) {
+        Uri uri = sc3Var.a;
+        this.c = uri;
+        String host = uri.getHost();
+        host.getClass();
+        int port = this.c.getPort();
+        transferInitializing(sc3Var);
+        try {
+            this.f = InetAddress.getByName(host);
+            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
+            if (this.f.isMulticastAddress()) {
+                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
+                this.e = multicastSocket;
+                multicastSocket.joinGroup(this.f);
+                this.d = this.e;
+            } else {
+                this.d = new DatagramSocket(inetSocketAddress);
+            }
+            this.d.setSoTimeout(8000);
+            this.h = true;
+            transferStarted(sc3Var);
+            return -1L;
+        } catch (IOException e) {
+            throw new ptc(e, 2001);
+        } catch (SecurityException e2) {
+            throw new ptc(e2, 2006);
+        }
+    }
+
+    @Override // ec3
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.n;
+        DatagramPacket datagramPacket = this.b;
+        if (i3 == 0) {
+            try {
+                DatagramSocket datagramSocket = this.d;
+                datagramSocket.getClass();
+                datagramSocket.receive(datagramPacket);
+                int length = datagramPacket.getLength();
+                this.n = length;
+                bytesTransferred(length);
+            } catch (SocketTimeoutException e) {
+                throw new ptc(e, 2002);
+            } catch (IOException e2) {
+                throw new ptc(e2, 2001);
+            }
+        }
+        int length2 = datagramPacket.getLength();
+        int i4 = this.n;
+        int min = Math.min(i4, i2);
+        System.arraycopy(this.a, length2 - i4, bArr, i, min);
+        this.n -= min;
+        return min;
+    }
 }

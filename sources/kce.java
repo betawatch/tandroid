@@ -1,25 +1,90 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kce {
-    public static final kce b;
-    public static final kce c;
-    public final CancellationException a;
+public final class kce extends fuf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
     static {
-        if (bof.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new kce(null);
-            b = new kce(null);
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 2));
+            }
+            try {
+                c = unsafe.objectFieldOffset(rce.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(rce.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(rce.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(lce.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(lce.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                w5c.m(e2);
+            }
+        } catch (PrivilegedActionException e3) {
+            w5c.i("Could not initialize intrinsics", e3.getCause());
         }
     }
 
-    public kce(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override // fuf
+    public final dce a(jhe jheVar) {
+        dce dceVar;
+        dce dceVar2 = dce.d;
+        do {
+            dceVar = jheVar.b;
+            if (dceVar2 == dceVar) {
+                break;
+            }
+        } while (!e(jheVar, dceVar, dceVar2));
+        return dceVar;
+    }
+
+    @Override // fuf
+    public final lce b(jhe jheVar) {
+        lce lceVar;
+        lce lceVar2 = lce.c;
+        do {
+            lceVar = jheVar.c;
+            if (lceVar2 == lceVar) {
+                break;
+            }
+        } while (!g(jheVar, lceVar, lceVar2));
+        return lceVar;
+    }
+
+    @Override // fuf
+    public final void c(lce lceVar, lce lceVar2) {
+        a.putObject(lceVar, f, lceVar2);
+    }
+
+    @Override // fuf
+    public final void d(lce lceVar, Thread thread) {
+        a.putObject(lceVar, e, thread);
+    }
+
+    @Override // fuf
+    public final boolean e(jhe jheVar, dce dceVar, dce dceVar2) {
+        return iuf.a(a, jheVar, b, dceVar, dceVar2);
+    }
+
+    @Override // fuf
+    public final boolean f(rce rceVar, Object obj, Object obj2) {
+        return iuf.a(a, rceVar, d, obj, obj2);
+    }
+
+    @Override // fuf
+    public final boolean g(rce rceVar, lce lceVar, lce lceVar2) {
+        return iuf.a(a, rceVar, c, lceVar, lceVar2);
     }
 }

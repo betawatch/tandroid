@@ -1,67 +1,56 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
+import android.util.Log;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class rod extends c4 {
-    public static final Parcelable.Creator<rod> CREATOR = new ynd(10);
-    public double a;
-    public boolean b;
-    public int c;
-    public vs d;
-    public int e;
-    public htd f;
-    public double h;
+public final /* synthetic */ class rod implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rod)) {
-            return false;
-        }
-        rod rodVar = (rod) obj;
-        if (this.a == rodVar.a && this.b == rodVar.b && this.c == rodVar.c && af1.d(this.d, rodVar.d) && this.e == rodVar.e) {
-            htd htdVar = this.f;
-            if (af1.d(htdVar, htdVar) && this.h == rodVar.h) {
-                return true;
-            }
-        }
-        return false;
+    public /* synthetic */ rod(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        double d = this.a;
-        vcf.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        vcf.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        vcf.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        vcf.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        vcf.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        vcf.s(parcel, r);
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x005f, code lost:
+    
+        if (r1.l != false) goto L23;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                sod sodVar = (sod) obj;
+                synchronized (sodVar.H.a) {
+                    if (!sodVar.n && sodVar.e <= 0) {
+                        if (sodVar.H.s() <= 1) {
+                            x xVar = sodVar.H;
+                            if (xVar.k) {
+                                break;
+                            }
+                        }
+                        sodVar.H.p(sodVar);
+                        sodVar.H.w();
+                        return;
+                    }
+                    return;
+                }
+            case 1:
+                hrd hrdVar = (hrd) obj;
+                Log.w("FirebaseMessaging", "Service took too long to process intent: " + hrdVar.a.getAction() + " finishing.");
+                hrdVar.b.trySetResult(null);
+                return;
+            default:
+                omd omdVar = (omd) obj;
+                ((daa) omdVar.e).i(new red(omdVar, (byte) 11));
+                return;
+        }
     }
 }

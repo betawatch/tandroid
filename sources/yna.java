@@ -1,68 +1,40 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class yna {
-    public static final Matrix e = new Matrix();
-    public static final float[] f = new float[4];
-    public final Shader.TileMode a;
-    public WeakReference b;
-    public boolean c;
-    public BitmapShader d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yna implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqa b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+    public final /* synthetic */ long d;
 
-    public yna(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public /* synthetic */ yna(eqa eqaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
+        this.a = b;
+        this.b = eqaVar;
+        this.c = tL_updateNewChannelMessage;
+        this.d = j;
     }
 
-    public static boolean a(float f2) {
-        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
-    }
-
-    public static void d(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = e;
-        matrix.invert(matrix2);
-        float[] fArr2 = f;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void b(boolean z) {
-        if (this.c != z) {
-            this.c = z;
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
-                return;
-            }
-            bitmapShader.setFilterMode(z ? 1 : 2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        eqa eqaVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
+                eqaVar.getMessagesStorage().i2(-j, arrayList, true, -1, 0, false, null);
+                break;
+            default:
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
+                eqaVar.getMessagesStorage().i2(-j, arrayList2, true, -1, 0, false, null);
+                break;
         }
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        WeakReference weakReference;
-        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
-            return false;
-        }
-        this.b = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        if (Build.VERSION.SDK_INT >= 33) {
-            bitmapShader.setFilterMode(this.c ? 1 : 2);
-        }
-        return true;
     }
 }

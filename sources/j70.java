@@ -1,32 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class j70 implements m08 {
-    public static final j70 a = new j70();
-    public static final pe4 b = pe4.c("arch");
-    public static final pe4 c = pe4.c("model");
-    public static final pe4 d = pe4.c("cores");
-    public static final pe4 e = pe4.c("ram");
-    public static final pe4 f = pe4.c("diskSpace");
-    public static final pe4 g = pe4.c("simulator");
-    public static final pe4 h = pe4.c("state");
-    public static final pe4 i = pe4.c("manufacturer");
-    public static final pe4 j = pe4.c("modelClass");
-
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        y13 y13Var = (y13) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.e(b, ((aa0) y13Var).a);
-        aa0 aa0Var = (aa0) y13Var;
-        n08Var.a(c, aa0Var.b);
-        n08Var.e(d, aa0Var.c);
-        n08Var.g(e, aa0Var.d);
-        n08Var.g(f, aa0Var.e);
-        n08Var.d(g, aa0Var.f);
-        n08Var.e(h, aa0Var.g);
-        n08Var.a(i, aa0Var.h);
-        n08Var.a(j, aa0Var.i);
-    }
+public abstract class j70 {
+    public static final bq a = new bq("Auth.GOOGLE_SIGN_IN_API", new n46((byte) 9), new zp());
 }

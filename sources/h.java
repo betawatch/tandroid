@@ -1,127 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements cqc {
+public final /* synthetic */ class h implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b1 b;
+    public final /* synthetic */ d61 b;
 
-    public /* synthetic */ h(b1 b1Var, byte b) {
+    public /* synthetic */ h(d61 d61Var, byte b) {
         this.a = b;
-        this.b = b1Var;
+        this.b = d61Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = 0;
-        b1 b1Var = this.b;
-        byte b2 = 1;
+        d61 d61Var = this.b;
         switch (b) {
             case 0:
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                a1 a1Var = b1Var.q2;
-                in5 in5Var = b1Var.u2;
-                if (in5Var != null) {
-                    in5Var.f(true);
-                }
-                if (!(aiComposeTone instanceof u0)) {
-                    if (aiComposeTone != null) {
-                        if (a1Var.getSelectedTone() != aiComposeTone) {
-                            a1Var.d(aiComposeTone, true);
-                            b1Var.h1();
-                            b1Var.M2.O(true);
-                            break;
-                        } else {
-                            if (b1Var.T2 || b1Var.T1) {
-                                b1Var.W0();
-                            }
-                            a1Var.c(-1, true);
-                            b1Var.T1 = false;
-                            b1Var.U1 = null;
-                            b1Var.V1 = null;
-                            b1Var.U2[1] = null;
-                            if (b1Var.d1() && qc.b(b1Var.a, b1Var.c2) != null) {
-                                qc.e(b1Var.a, b1Var.c2, null);
-                                gx1 gx1Var = b1Var.P2;
-                                if (gx1Var != null) {
-                                    gx1Var.run();
-                                }
-                            }
-                            b1Var.p1(true);
-                            b1Var.h1();
-                            b1Var.M2.O(true);
-                            break;
-                        }
-                    } else {
-                        ArrayList arrayList = b1Var.n2.b;
-                        int i2 = 0;
-                        while (i < arrayList.size()) {
-                            if (arrayList.get(i) instanceof TL_aicompose.TL_aiComposeTone) {
-                                i2++;
-                            }
-                            i++;
-                        }
-                        int i3 = i2 + 1;
-                        boolean p = znc.h(b1Var.a).p();
-                        int i4 = b1Var.a;
-                        if (i3 <= (p ? pk7.u1(i4).n4.l0.f() : pk7.u1(i4).n4.k0.f())) {
-                            s0 s0Var = new s0(b1Var.getContext(), b1Var.H0);
-                            s0Var.b2 = new h(b1Var, b2);
-                            s0Var.show();
-                            break;
-                        } else {
-                            b1.n1(new j41(b1Var.z2, b1Var.H0), b1Var.a);
-                            break;
-                        }
-                    }
-                } else {
-                    a1Var.d(aiComposeTone, true);
-                    b1Var.M2.O(true);
-                    bm.h3(new a(b1Var, (byte) 3), 150L);
-                    break;
-                }
-                break;
-            case 1:
-                TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
-                b1Var.n2.b.add(0, aiComposeTone2);
-                b1Var.r1();
-                new j41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, wi6.a0(null, null, 2131754953, aiComposeTone2.title), wi6.M0(2131754954, null)).j();
-                break;
-            case 2:
-                TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
-                if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    uc ucVar = b1Var.n2;
-                    TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = ucVar.b;
-                    while (true) {
-                        if (i < arrayList2.size()) {
-                            if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
-                                arrayList2.set(i, tL_aiComposeTone);
-                                ucVar.c();
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                b1Var.r1();
+                new z19(42, d61Var.c, d61Var.X()).show();
                 break;
             default:
-                int intValue = ((Integer) obj).intValue();
-                a1 a1Var2 = b1Var.p2;
-                if (a1Var2.getSelectedTab() != intValue) {
-                    in5 in5Var2 = b1Var.u2;
-                    if (in5Var2 != null) {
-                        in5Var2.f(true);
+                if (LaunchActivity.T() != null) {
+                    if (d61Var == null) {
+                        d61Var = d61.b0(LaunchActivity.T());
                     }
-                    a1Var2.c(intValue, true);
-                    b1Var.h1();
-                    b1Var.M2.O(true);
-                    break;
+                    if (d61Var != null) {
+                        w51 I = d61Var.I(R.raw.msg_antispam, xo6.M0(2131745781, null), xo6.M0(2131745744, null));
+                        I.j = 5000;
+                        I.j();
+                        break;
+                    }
                 }
                 break;
         }

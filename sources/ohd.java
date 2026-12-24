@@ -1,66 +1,115 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF2' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class ohd {
-    public static final khd c;
-    public static final lhd d;
-    public static final mhd e;
-    public static final /* synthetic */ ohd[] f;
-    public final phd a;
-    public final byte b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    ohd EF0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ohd extends EditTextBoldCursor {
+    public final io Q1;
+    public final io R1;
+    public float S1;
+    public float T1;
+    public final /* synthetic */ shd U1;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    ohd EF1;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    ohd EF2;
-
-    static {
-        ohd ohdVar = new ohd("DOUBLE", 0, phd.d, 1);
-        ohd ohdVar2 = new ohd("FLOAT", 1, phd.c, 5);
-        phd phdVar = phd.b;
-        ohd ohdVar3 = new ohd("INT64", 2, phdVar, 0);
-        ohd ohdVar4 = new ohd("UINT64", 3, phdVar, 0);
-        phd phdVar2 = phd.a;
-        ohd ohdVar5 = new ohd("INT32", 4, phdVar2, 0);
-        ohd ohdVar6 = new ohd("FIXED64", 5, phdVar, 1);
-        ohd ohdVar7 = new ohd("FIXED32", 6, phdVar2, 5);
-        ohd ohdVar8 = new ohd("BOOL", 7, phd.e, 0);
-        khd khdVar = new khd("STRING", 8, phd.f, 2);
-        c = khdVar;
-        phd phdVar3 = phd.r;
-        lhd lhdVar = new lhd("GROUP", 9, phdVar3, 3);
-        d = lhdVar;
-        mhd mhdVar = new mhd("MESSAGE", 10, phdVar3, 2);
-        e = mhdVar;
-        f = new ohd[]{ohdVar, ohdVar2, ohdVar3, ohdVar4, ohdVar5, ohdVar6, ohdVar7, ohdVar8, khdVar, lhdVar, mhdVar, new nhd("BYTES", 11, phd.h, 2), new ohd("UINT32", 12, phdVar2, 0), new ohd("ENUM", 13, phd.n, 0), new ohd("SFIXED32", 14, phdVar2, 5), new ohd("SFIXED64", 15, phdVar, 1), new ohd("SINT32", 16, phdVar2, 0), new ohd("SINT64", 17, phdVar, 0)};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ohd(shd shdVar, Context context) {
+        super(context);
+        this.U1 = shdVar;
+        this.Q1 = new io(180L, this, m93.h);
+        this.R1 = new io(320L, this, shd.W);
+        this.S1 = 1.0f;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ohd(String str, int i, phd phdVar, int i2) {
-        this.a = phdVar;
-        this.b = i2;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(cn.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.T1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
+        }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
     }
 
-    public static ohd valueOf(String str) {
-        return (ohd) Enum.valueOf(ohd.class, str);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, x04, android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float lineLeft;
+        int size;
+        Editable text = getText();
+        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
+        int i = 0;
+        this.S1 = this.Q1.f(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
+        this.T1 = this.R1.e(length() == 0);
+        super.onDraw(canvas);
+        shd shdVar = this.U1;
+        if (shdVar.M >= 1.0f) {
+            return;
+        }
+        TextPaint paint = getPaint();
+        float textSize = paint.getTextSize();
+        float compoundPaddingLeft = getCompoundPaddingLeft();
+        if (length() != 0) {
+            if (getLayout() != null) {
+                lineLeft = getLayout().getLineLeft(0);
+            }
+            float f = compoundPaddingLeft;
+            int baseline = getBaseline();
+            ArrayList arrayList = shdVar.P;
+            size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                qhd qhdVar = (qhd) obj;
+                paint.setTextSize(qhdVar.b ? (28.0f * textSize) / 44.0f : textSize);
+                qhdVar.c.b(canvas, paint, qhdVar.a, f, baseline);
+            }
+            paint.setTextSize(textSize);
+        }
+        lineLeft = getScrollX() + shdVar.R;
+        compoundPaddingLeft += lineLeft;
+        float f2 = compoundPaddingLeft;
+        int baseline2 = getBaseline();
+        ArrayList arrayList2 = shdVar.P;
+        size = arrayList2.size();
+        while (i < size) {
+        }
+        paint.setTextSize(textSize);
     }
 
-    public static ohd[] values() {
-        return (ohd[]) f.clone();
+    @Override // x04, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.U1.b();
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.U1.b();
+            this.R1.a(length() == 0);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

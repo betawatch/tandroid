@@ -1,176 +1,299 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import android.view.KeyEvent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class s12 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public boolean c;
-    public final /* synthetic */ KeyEvent.Callback d;
+public final class s12 implements cu8 {
+    public boolean a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ a27 d;
+    public final /* synthetic */ u12 e;
 
-    public /* synthetic */ s12(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.d = callback;
+    public s12(u12 u12Var, Object obj, Object obj2, a27 a27Var) {
+        this.e = u12Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = a27Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        int i;
-        byte b = this.a;
-        boolean z2 = false;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                u22 u22Var = (u22) callback;
-                k0c k0cVar = u22Var.a;
-                jo joVar = u22Var.B0;
-                r12 r12Var = u22Var.N1;
-                jo joVar2 = u22Var.A0;
-                if (this.c != TextUtils.isEmpty(editable)) {
-                    i22 i22Var = u22Var.H1;
-                    if (i22Var != null) {
-                        i22Var.P(i22Var.getSelectedItemsCount());
-                    }
-                    this.c = !this.c;
-                }
-                if (this.b) {
-                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                        editable.removeSpan(imageSpan);
-                    }
-                    sy3.l(editable, r12Var.getEditText().getPaint().getFontMetricsInt(), false);
-                    this.b = false;
-                }
-                int codePointCount = Character.codePointCount(editable, 0, editable.length());
-                u22Var.M0 = codePointCount;
-                u22Var.v0.a(codePointCount > 0, true);
-                int i2 = u22Var.L0;
-                if (i2 <= 0 || (i = i2 - u22Var.M0) > 100) {
-                    joVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new l91((Object) this, (byte) 13));
-                    joVar.setAlpha(0.0f);
-                    z = true;
-                } else {
-                    if (i < -9999) {
-                        i = -9999;
-                    }
-                    long j = i;
-                    joVar2.c(wi6.E(j, ','), joVar2.getVisibility() == 0, true);
-                    if (joVar2.getVisibility() != 0) {
-                        joVar2.setVisibility(0);
-                        joVar2.setAlpha(0.0f);
-                        joVar2.setScaleX(0.5f);
-                        joVar2.setScaleY(0.5f);
-                    }
-                    joVar2.animate().setListener(null).cancel();
-                    joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-                    if (i < 0) {
-                        r1c.U(joVar2, p0c.j7, k0cVar);
-                        z = false;
-                    } else {
-                        r1c.U(joVar2, p0c.s6, k0cVar);
-                        z = true;
-                    }
-                    joVar.c(wi6.E(j, ','), false, true);
-                    joVar.setAlpha(1.0f);
-                }
-                if (u22Var.d2 != z) {
-                    u22Var.d2 = z;
-                    u22Var.R1.invalidate();
-                }
-                if (!u22Var.h1) {
-                    if (r12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(r12Var.getText().toString().trim())) {
-                        z2 = true;
-                    }
-                    u22Var.Z0(z2);
-                }
-                u22Var.O(true);
-                return;
-            default:
-                d8d d8dVar = (d8d) callback;
-                if (!this.b) {
-                    d8dVar.f(editable);
-                    return;
-                }
-                this.b = false;
-                this.c = true;
-                try {
-                    editable.append('.');
-                    this.c = false;
-                    d8dVar.c.setSelection(editable.length());
-                    return;
-                } catch (Throwable th) {
-                    this.c = false;
-                    throw th;
-                }
+    @Override // cu8
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override // cu8
+    public final int D(int i, n0d n0dVar) {
+        return 0;
+    }
+
+    @Override // cu8
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override // cu8
+    public final int G() {
+        return 0;
+    }
+
+    @Override // cu8
+    public final boolean H() {
+        return true;
+    }
+
+    @Override // cu8
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // cu8
+    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override // cu8
+    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // cu8
+    public final boolean N() {
+        return true;
+    }
+
+    @Override // cu8
+    public final boolean O() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean P() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // cu8
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override // cu8
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override // cu8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // cu8
+    public final fi7 V() {
+        return null;
+    }
+
+    @Override // cu8
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // cu8
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // cu8
+    public final String c0() {
+        return "";
+    }
+
+    @Override // cu8
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override // cu8
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // cu8
+    public final void e() {
+        ne1 ne1Var;
+        xe1 d0 = PhotoViewer.r0().d0();
+        if (d0 == null || (ne1Var = d0.f) == null) {
+            return;
+        }
+        a14 a14Var = ne1Var.a;
+        a14Var.requestFocus();
+        f14 f14Var = ne1Var.T;
+        if (f14Var != null) {
+            ((a52) ((fxd) f14Var).b).v(a14Var);
+        } else {
+            cn.I3(a14Var);
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                d8d d8dVar = (d8d) this.d;
-                z7d z7dVar = d8dVar.c;
-                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && z7dVar.getLayout() != null) {
-                    d8dVar.O = z7dVar.getLayout().getLineLeft(0) - z7dVar.getScrollX();
-                    break;
-                }
-                break;
-        }
+    @Override // cu8
+    public final boolean h() {
+        return false;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                u22 u22Var = (u22) callback;
-                if (i3 - i2 >= 1) {
-                    this.b = true;
-                }
-                if (u22Var.G4 == null) {
-                    u22Var.T();
-                }
-                if (u22Var.G4.getAdapter() != null) {
-                    u22Var.G4.setReversed(false);
-                    u22Var.G4.getAdapter().U(charSequence, u22Var.N1.getEditText().getSelectionStart(), null, false, false);
-                    u22Var.l1();
-                    break;
-                }
-                break;
-            default:
-                this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
-                d8d d8dVar = (d8d) callback;
-                if (!d8dVar.S && !this.c) {
-                    if (i2 != 0 || i3 != 0) {
-                        y5d y5dVar = d8dVar.d;
-                        boolean z = i3 > 0 && i3 >= i2;
-                        if (y5dVar.y && y5dVar.r && y5dVar.E == -1) {
-                            fd9 fd9Var = y5dVar.h;
-                            if (fd9Var == null) {
-                                y5dVar.e0 = m0c.f(y5dVar.e0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
-                                break;
-                            } else if (!fd9Var.b()) {
-                                y5dVar.h.setProgress(0.0f);
-                                y5dVar.h.d();
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-        }
+    @Override // cu8
+    public final boolean i() {
+        return false;
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // cu8
+    public final zz5 k(int i) {
+        return null;
+    }
+
+    @Override // cu8
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // cu8
+    public final boolean o() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean p() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean q() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean s() {
+        return true;
+    }
+
+    @Override // cu8
+    public final boolean t() {
+        return false;
+    }
+
+    @Override // cu8
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override // cu8
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // cu8
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override // cu8
+    public final int x() {
+        return 0;
+    }
+
+    @Override // cu8
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // cu8
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override // cu8
+    public final void C() {
+    }
+
+    @Override // cu8
+    public final void F() {
+    }
+
+    @Override // cu8
+    public final void I() {
+    }
+
+    @Override // cu8
+    public final void W() {
+    }
+
+    @Override // cu8
+    public final void j() {
+    }
+
+    @Override // cu8
+    public final void m() {
+    }
+
+    @Override // cu8
+    public final void n() {
+    }
+
+    @Override // cu8
+    public final void r() {
+    }
+
+    @Override // cu8
+    public final void A(int i) {
+    }
+
+    @Override // cu8
+    public final void X(int i) {
+    }
+
+    @Override // cu8
+    public final void Y(yx1 yx1Var) {
+    }
+
+    @Override // cu8
+    public final void Z(int i) {
+    }
+
+    @Override // cu8
+    public final void b0(int i) {
+    }
+
+    @Override // cu8
+    public final void c(n0d n0dVar) {
+    }
+
+    @Override // cu8
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override // cu8
+    public final void g(String str, String str2, boolean z) {
     }
 }

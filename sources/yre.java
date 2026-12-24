@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class yre {
-    public static yz2 a(yz2 yz2Var, zz2 zz2Var) {
-        zz2Var.getClass();
-        if (ry5.a(yz2Var.getKey(), zz2Var)) {
-            return yz2Var;
+public final class yre implements y68 {
+    public static final yre a = new yre();
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static a03 b(yz2 yz2Var, zz2 zz2Var) {
-        zz2Var.getClass();
-        return ry5.a(yz2Var.getKey(), zz2Var) ? t54.a : yz2Var;
-    }
-
-    public static a03 c(yz2 yz2Var, a03 a03Var) {
-        a03Var.getClass();
-        return a03Var == t54.a ? yz2Var : (a03) a03Var.fold(yz2Var, new hp2((byte) 1));
+        throw null;
     }
 }

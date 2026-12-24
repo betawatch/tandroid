@@ -1,32 +1,36 @@
 // default package
 
 import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class tr8 extends mr8 {
-    public final TLRPC.MessageMedia b;
+public final class tr8 implements cb5, jo0 {
+    public final xo0 a;
+    public final /* synthetic */ PhotoViewer b;
 
-    public tr8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.o0(bm.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
-        }
-        int min = Math.min(2, (int) Math.ceil(bm.p));
-        int i = vbd.i;
-        imageReceiver.Y(gu5.p(vbd.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+    public tr8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new xo0(photoViewer.f0, photoViewer.i0, 0, false);
     }
 
-    @Override // mr8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.g0(0.0f, 0.0f, i, i2);
-        imageReceiver.g(canvas);
+    @Override // jo0
+    public final io0 b() {
+        io0 io0Var = new io0(this, this, this);
+        this.b.d0.add(io0Var);
+        return io0Var;
+    }
+
+    @Override // cb5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override // jo0
+    public final void c(io0 io0Var) {
     }
 }

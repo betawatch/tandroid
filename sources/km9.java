@@ -1,26 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class km9 extends bx3 {
-    public final /* synthetic */ lm9 F;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public km9(lm9 lm9Var, Context context, k0c k0cVar) {
-        super(context, "", true, false, 1024, k0cVar);
-        this.F = lm9Var;
-    }
-
-    @Override // bx3
-    public final void b(Editable editable) {
-        lm9 lm9Var = this.F;
-        l61 l61Var = lm9Var.s;
-        if (l61Var != null) {
-            l61Var.setEnabled(lm9Var.d.optional || !TextUtils.isEmpty(lm9Var.n.getText()));
-        }
-    }
+public final class km9 {
+    public ImageReceiver a;
+    public int b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public boolean k;
+    public float l;
 }

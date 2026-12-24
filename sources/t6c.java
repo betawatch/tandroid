@@ -1,23 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class t6c extends j16 {
-    public final StringBuilder e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface t6c {
+    int getBottom();
 
-    public t6c() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
-    }
+    int getTop();
 
-    @Override // j16
-    public final j16 s() {
-        j16.t(this.e);
-        return this;
-    }
+    float getX();
 
-    @Override // j16
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
-    }
+    float getY();
+
+    void invalidate();
 }

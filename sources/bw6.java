@@ -1,68 +1,10 @@
 // default package
 
 import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bw6 extends pv6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
-
-    @Override // pv6
-    public final String a() {
-        if (this.L != null) {
-            uf4.I(znc.t0);
-            return uf4.M(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return fu5.w(this.C).getAbsolutePath();
-        }
-        uf4.I(znc.t0);
-        return uf4.M(this.J, null, true, true).getAbsolutePath();
-    }
-
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final bw6 clone() {
-        bw6 bw6Var = new bw6();
-        bw6Var.B = this.B;
-        bw6Var.C = this.C;
-        bw6Var.D = this.D;
-        bw6Var.E = this.E;
-        bw6Var.F = this.F;
-        bw6Var.G = this.G;
-        bw6Var.H = this.H;
-        bw6Var.I = this.I;
-        bw6Var.J = this.J;
-        bw6Var.K = this.K;
-        bw6Var.L = this.L;
-        bw6Var.M = this.M;
-        bw6Var.N = this.N;
-        bw6Var.O = this.O;
-        return bw6Var;
-    }
-
-    public final String g() {
-        if (this.L != null) {
-            uf4.I(znc.t0);
-            return uf4.M(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return this.C;
-        }
-        uf4.I(znc.t0);
-        return uf4.M(this.J, null, true, true).getAbsolutePath();
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bw6 {
+    public String a;
+    public final HashMap b = new HashMap();
 }

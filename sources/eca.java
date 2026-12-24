@@ -1,59 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class eca extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ dca b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ dca e;
-    public final /* synthetic */ fca f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class eca extends gca {
+    public final /* synthetic */ TLRPC.User b;
 
-    public eca(fca fcaVar, boolean z, dca dcaVar, boolean[] zArr, boolean z2, dca dcaVar2) {
-        this.f = fcaVar;
-        this.a = z;
-        this.b = dcaVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = dcaVar2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eca(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        dca dcaVar;
-        fca fcaVar = this.f;
-        bm6 bm6Var = fcaVar.s;
-        boolean z = this.a;
-        float f = z ? 1.0f : 0.0f;
-        fcaVar.J = f;
-        bm.a2(fcaVar.c, fcaVar.d, f, fcaVar.e);
-        bm6Var.invalidate();
-        if (!z) {
-            fcaVar.w.setAlpha(fcaVar.J);
+    @Override // gca
+    public final String b() {
+        return uwc.r(this.b);
+    }
+
+    @Override // gca
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id != hwc.h(hwc.w0).e()) {
+            eVar.presentFragment(ProfileActivity.m3(user.id));
+            return;
         }
-        if (fcaVar.J < 0.5f && !z && (dcaVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                dcaVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                fcaVar.a.b = false;
-                fcaVar.Q.i0.invalidate();
-            }
-            xw7.e().k(xw7.m1, 4);
-        }
-        fcaVar.L = null;
-        bm6Var.invalidate();
-        dca dcaVar2 = this.e;
-        if (dcaVar2 != null) {
-            dcaVar2.run();
-        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        bundle.putBoolean("my_profile", true);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    @Override // gca
+    public final void d(ImageReceiver imageReceiver) {
+        le0 le0Var = new le0((h8c) null);
+        TLRPC.User user = this.b;
+        le0Var.q(user);
+        imageReceiver.T(user, le0Var, null);
     }
 }

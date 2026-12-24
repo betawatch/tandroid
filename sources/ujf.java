@@ -1,88 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class ujf {
-    public static final ekf a;
-
-    static {
-        a = (mjf.e && mjf.d && !lxe.a()) ? new ekf((byte) 1) : new ekf((byte) 0);
-    }
-
-    public static int a(String str) {
-        int length = str.length();
+    public static int a(ByteBuffer byteBuffer) {
         int i = 0;
-        int i2 = 0;
-        while (i2 < length && str.charAt(i2) < 128) {
-            i2++;
-        }
-        int i3 = length;
-        while (true) {
-            if (i2 >= length) {
-                break;
-            }
-            char charAt = str.charAt(i2);
-            if (charAt < 2048) {
-                i3 += (127 - charAt) >>> 31;
-                i2++;
-            } else {
-                int length2 = str.length();
-                while (i2 < length2) {
-                    char charAt2 = str.charAt(i2);
-                    if (charAt2 < 2048) {
-                        i += (127 - charAt2) >>> 31;
-                    } else {
-                        i += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i2) < 65536) {
-                                throw new ckf(i2, length2);
-                            }
-                            i2++;
-                        }
-                    }
-                    i2++;
-                }
-                i3 += i;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
             }
         }
-        if (i3 >= length) {
-            return i3;
-        }
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("UTF-8 length does not fit in int: ");
-        sb.append(i3 + 4294967296L);
-        throw new IllegalArgumentException(sb.toString());
+        return i;
     }
 
-    public static int b(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
+                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + a);
+                arrayList.add(new d78(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
+            } catch (BufferUnderflowException unused) {
             }
-            return i4;
         }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                ad5.h();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
+        return arrayList;
     }
 }

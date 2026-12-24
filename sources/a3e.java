@@ -1,13 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class a3e {
-    public static final a3e c = new a3e();
-    public volatile Thread a;
-    public volatile a3e b;
+import android.os.IInterface;
 
-    public a3e() {
-        g3e.h.d(this, Thread.currentThread());
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface a3e extends IInterface {
 }

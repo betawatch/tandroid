@@ -1,43 +1,21 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface uza {
-    void a(int i, ByteBuffer byteBuffer);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class uza extends omb {
+    public final /* synthetic */ a2b O;
 
-    void b(int i, ByteBuffer byteBuffer);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uza(a2b a2bVar, Context context, sza szaVar, h8c h8cVar) {
+        super(context, szaVar, 1, h8cVar);
+        this.O = a2bVar;
+    }
 
-    void c(int i, int i2);
-
-    void d(int i, int i2);
-
-    int e(int i, int i2, int i3);
-
-    void f();
-
-    void flush();
-
-    Object g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override // omb
+    public final void a() {
+        invalidate();
+        this.O.Q0();
+    }
 }

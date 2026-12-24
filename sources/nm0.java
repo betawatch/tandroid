@@ -1,78 +1,132 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nm0 extends r7e {
-    public NinePatchDrawable d;
-    public long e;
-    public final /* synthetic */ qm0 g;
-    public final erb a = new erb();
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class nm0 {
+    public final byte[] a;
+    public int b;
+    public int c;
 
-    public nm0(qm0 qm0Var) {
-        this.g = qm0Var;
+    public nm0(byte[] bArr, int i, int i2) {
+        this.a = bArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // r7e
-    public final void b(Canvas canvas, p55 p55Var) {
-        p55 w = qm0.w(p55Var);
-        qm0 qm0Var = this.g;
-        c(canvas, fp2.l(qm0Var.y, (Color.alpha(qm0Var.y) == 255 || !(w instanceof u55)) ? 0 : ((u55) w).b));
+    public final int a() {
+        return ((this.a.length - this.b) << 3) - this.c;
     }
 
-    public final void c(Canvas canvas, int i) {
-        qm0 qm0Var = this.g;
-        pm0 pm0Var = qm0Var.S;
-        if (Color.alpha(i) == 0 && Color.alpha(qm0Var.x) == 0) {
-            return;
+    public final int b() {
+        int i = this.b;
+        byte[] bArr = this.a;
+        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.b = i + 4;
+        return i2;
+    }
+
+    public final int[] c() {
+        int g = (int) g();
+        int i = this.b + g;
+        int[] iArr = new int[Math.max(4, g)];
+        int i2 = 0;
+        while (this.b < i) {
+            iArr[i2] = (int) g();
+            i2++;
         }
-        if (pm0Var.e()) {
-            float f = qm0Var.c / 255.0f;
-            int p1 = p0c.p1(f, i);
-            Paint paint = this.b;
-            paint.setColor(p1);
-            int p12 = p0c.p1(f * qm0Var.X, qm0Var.x);
-            if (Color.alpha(p12) != 0) {
-                paint.setShadowLayer(qm0Var.V, 0.0f, qm0Var.W, p12);
-            } else {
-                paint.clearShadowLayer();
+        int[] iArr2 = new int[i2];
+        System.arraycopy(iArr, 0, iArr2, 0, i2);
+        return iArr2;
+    }
+
+    public final int d(int i) {
+        int i2 = 0;
+        if (i < 1 || i > 32 || i > a()) {
+            wo6.j(String.valueOf(i));
+            return 0;
+        }
+        int i3 = this.c;
+        byte[] bArr = this.a;
+        if (i3 > 0) {
+            int i4 = 8 - i3;
+            int min = Math.min(i, i4);
+            int i5 = i4 - min;
+            int i6 = (j38.d4 >> (8 - min)) << i5;
+            int i7 = this.b;
+            int i8 = (bArr[i7] & i6) >> i5;
+            i -= min;
+            int i9 = this.c + min;
+            this.c = i9;
+            if (i9 == 8) {
+                this.c = 0;
+                this.b = i7 + 1;
             }
-            canvas.drawPath(pm0Var.k, paint);
+            i2 = i8;
+        }
+        if (i <= 0) {
+            return i2;
+        }
+        while (i >= 8) {
+            int i10 = this.b;
+            i2 = (i2 << 8) | (bArr[i10] & 255);
+            this.b = i10 + 1;
+            i -= 8;
+        }
+        if (i <= 0) {
+            return i2;
+        }
+        int i11 = 8 - i;
+        int i12 = (i2 << i) | ((bArr[this.b] & ((j38.d4 >> i11) << i11)) >> i11);
+        this.c += i;
+        return i12;
+    }
+
+    public final void e(int i) {
+        if (i == 0) {
+            g();
             return;
         }
-        erb erbVar = this.a;
-        erbVar.a = 0L;
-        erbVar.b = false;
-        erbVar.a(i);
-        erbVar.a(qm0Var.x);
-        for (float f2 : pm0Var.b) {
-            erbVar.c(f2);
+        if (i == 1) {
+            this.b += 8;
+            return;
         }
-        erbVar.c(qm0Var.V);
-        erbVar.c(0.0f);
-        erbVar.c(qm0Var.W);
-        long j = erbVar.b ? -1L : erbVar.a;
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            NinePatchDrawable b = f9f.b(this.f, i, pm0Var.b, qm0Var.V, qm0Var.x, qm0Var.W, Color.alpha(i) == 255 ? i : 1);
-            this.d = b;
-            b.getPadding(rect);
+        if (i == 2) {
+            this.b += (int) g();
+        } else if (i == 5) {
+            this.b += 4;
+        } else {
+            wo6.o(dg9.m(i, "wire type "));
         }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = pm0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(qm0Var.c);
-        ninePatchDrawable2.draw(canvas);
+    }
+
+    public final String f() {
+        int g = (int) g();
+        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
+        this.b += g;
+        return str;
+    }
+
+    public final long g() {
+        int i = 0;
+        long j = 0;
+        while (true) {
+            int i2 = this.b;
+            if (i2 >= this.c) {
+                wo6.o("truncated varint");
+                return 0L;
+            }
+            this.b = i2 + 1;
+            j |= (r5 & Byte.MAX_VALUE) << i;
+            if ((this.a[i2] & 128) == 0) {
+                return j;
+            }
+            i += 7;
+        }
+    }
+
+    public nm0(byte[] bArr) {
+        this.a = bArr;
     }
 }

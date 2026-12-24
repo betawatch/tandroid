@@ -1,51 +1,67 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class h13 {
-    public final f93 a;
-    public final b57 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class h13 implements View.OnClickListener {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ l13 c;
 
-    public h13(f93 f93Var, eh4 eh4Var) {
-        this.a = f93Var;
-        this.b = new b57(eh4Var);
+    public h13(l13 l13Var, ArrayList arrayList, boolean z) {
+        this.c = l13Var;
+        this.a = arrayList;
+        this.b = z;
     }
 
-    public final String a(String str) {
-        String substring;
-        b57 b57Var = this.b;
-        synchronized (b57Var) {
-            if (Objects.equals((String) b57Var.c, str)) {
-                return (String) b57Var.d;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        p13 p13Var = this.c.a;
+        if (p13Var.w != null) {
+            int intValue = ((Integer) view.getTag()).intValue();
+            ArrayList arrayList = this.a;
+            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
+                n13 n13Var = p13Var.l;
+                if (n13Var != null) {
+                    TLRPC.Document document = p13Var.W;
+                    String str = p13Var.Y;
+                    boolean z = true;
+                    Object obj = p13Var.b0;
+                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
+                        z = false;
+                    }
+                    n13Var.p(document, str, obj, z, 0, 0);
+                }
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
+                n13 n13Var2 = p13Var.l;
+                if (n13Var2 != null) {
+                    n13Var2.T(p13Var.a0, p13Var.i);
+                }
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
+                x57.e0(p13Var.r).d(2, p13Var.b0, p13Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
+                TLRPC.Document document2 = p13Var.W;
+                Object obj2 = p13Var.b0;
+                String str2 = p13Var.Y;
+                n13 n13Var3 = p13Var.l;
+                if (n13Var3 == null) {
+                    return;
+                } else {
+                    el.J(p13Var.w, n13Var3.a(), new ov((Object) n13Var3, (Object) document2, obj2, str2, (byte) 8));
+                }
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
+                x57.e0(p13Var.r).d(0, p13Var.b0, p13Var.W, (int) (System.currentTimeMillis() / 1000), true);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
+                p13Var.l.O(p13Var.X);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
+                p13Var.l.r(p13Var.W);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
+                p13Var.l.H(p13Var.W);
             }
-            eh4 eh4Var = (eh4) b57Var.b;
-            g13 g13Var = b57.n;
-            File file = new File((File) eh4Var.d, str);
-            file.mkdirs();
-            List e = eh4.e(file.listFiles(g13Var));
-            if (e.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(e, b57.r)).getName().substring(4);
-            }
-            return substring;
-        }
-    }
-
-    public final void b(String str) {
-        b57 b57Var = this.b;
-        synchronized (b57Var) {
-            if (!Objects.equals((String) b57Var.c, str)) {
-                b57.f0((eh4) b57Var.b, str, (String) b57Var.d);
-                b57Var.c = str;
-            }
+            p13Var.d();
         }
     }
 }

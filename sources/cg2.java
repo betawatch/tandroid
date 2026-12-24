@@ -1,50 +1,71 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cg2 extends hf9 {
-    public float n1;
-    public long o1;
+public final class cg2 {
+    public StaticLayout A;
+    public yn B;
+    public int C;
+    public int D;
+    public final /* synthetic */ eg2 E;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public int f;
+    public float g;
+    public float h;
+    public boolean i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public boolean o;
+    public StaticLayout p;
+    public z4c q;
+    public yn r;
+    public TLRPC.PollAnswer s;
+    public TLRPC.TodoItem t;
+    public boolean u;
+    public int v;
+    public l4a w;
+    public ly8 x;
+    public le0 y;
+    public ImageReceiver z;
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
-        this.o1 = System.currentTimeMillis();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.n1;
-            if (f != 0.0f) {
-                this.n1 = xr1.w(min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.n1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
+    public cg2(eg2 eg2Var) {
+        this.E = eg2Var;
+    }
+
+    public final void a() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.H();
         }
-        if (isEnabled()) {
-            float f2 = this.n1;
-            if (f2 != 1.0f) {
-                this.n1 = j47.w(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
+        ly8 ly8Var = this.x;
+        if (ly8Var != null) {
+            ly8Var.b.a();
+            ly8Var.c.H();
+            ly8Var.I.d();
         }
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i != 8 || this.n1 == 0.0f) {
-            return;
+    public final void b() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.J();
         }
-        this.n1 = 0.0f;
+        ly8 ly8Var = this.x;
+        if (ly8Var != null) {
+            ly8Var.b.b();
+            ly8Var.c.J();
+            ly8Var.I.e();
+        }
     }
 }

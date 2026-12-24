@@ -1,26 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class mc extends hc {
-    public int n;
-    public int r;
-    public boolean s;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class mc extends FrameLayout {
+    public View[] a;
+    public boolean b;
+    public float c;
+    public ValueAnimator d;
 
-    @Override // bad
-    public final void D0(Canvas canvas, p9d p9dVar) {
-        d(p9dVar);
-        int e = p9dVar.e();
-        if (!this.s || this.n != p9dVar.j || this.r != e) {
-            this.s = true;
-            int i = p9dVar.j;
-            this.n = i;
-            this.r = e;
-            this.b.setColorUniform("colorGradient", i);
-            this.b.setColorUniform("colorSoftLight", e);
+    public final void a() {
+        View[] viewArr = this.a;
+        float measuredWidth = getMeasuredWidth() > 0 ? getMeasuredWidth() : cn.q.x;
+        float f = xo6.a0 ? -1.0f : 1.0f;
+        View view = viewArr[0];
+        if (view != null) {
+            view.setTranslationX((-this.c) * measuredWidth * f);
+            viewArr[0].setVisibility(this.c < 1.0f ? 0 : 8);
         }
-        a(canvas, p9dVar);
+        View view2 = viewArr[1];
+        if (view2 != null) {
+            view2.setTranslationX((1.0f - this.c) * measuredWidth * f);
+            viewArr[1].setVisibility(this.c <= 0.0f ? 8 : 0);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i, boolean z) {
+        this.b = i;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.d = null;
+        }
+        if (!z) {
+            this.c = i;
+            a();
+            requestLayout();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, i);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 5));
+        this.d.addListener(new g0(this, (byte) 6));
+        this.d.setDuration(320L);
+        this.d.setInterpolator(m93.h);
+        this.d.start();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        View[] viewArr = this.a;
+        int i4 = 0;
+        View view = viewArr[0];
+        if (view == null || view.getVisibility() != 0) {
+            i3 = 0;
+        } else {
+            viewArr[0].measure(i, 0);
+            i3 = viewArr[0].getMeasuredHeight();
+        }
+        View view2 = viewArr[1];
+        if (view2 != null && view2.getVisibility() == 0) {
+            viewArr[1].measure(i, 0);
+            i4 = viewArr[1].getMeasuredHeight();
+        }
+        float f = this.c;
+        if (f > 0.0f) {
+            i3 = f >= 1.0f ? i4 : cn.Y1(f, i3, i4);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

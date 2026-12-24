@@ -1,98 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ju0 implements RequestDelegate {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ju0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pu0 b;
+    public final /* synthetic */ nu0 b;
+    public final /* synthetic */ AnimatorSet c;
 
-    public /* synthetic */ ju0(pu0 pu0Var, byte b) {
+    public /* synthetic */ ju0(nu0 nu0Var, AnimatorSet animatorSet, byte b) {
         this.a = b;
-        this.b = pu0Var;
+        this.b = nu0Var;
+        this.c = animatorSet;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final pu0 pu0Var = this.b;
+        AnimatorSet animatorSet = this.c;
+        nu0 nu0Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 1;
-                bm.g3(new Runnable() { // from class: hu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        pu0 pu0Var2 = pu0Var;
-                        switch (b3) {
-                            case 0:
-                                pu0Var2.j = new ArrayList();
-                                pu0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        pu0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    pk7.u1(pu0Var2.a).m4(pu0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = pu0Var2.a;
-                                pu0Var2.l = new ArrayList();
-                                pu0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    pk7.u1(i2).f4(messages_chats.chats, false);
-                                    pu0Var2.l.addAll(messages_chats.chats);
-                                }
-                                xw7.f(i2).k(xw7.T3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
+                nu0Var.c.postOnAnimation(new ju0(nu0Var, animatorSet, (byte) 1));
                 break;
             default:
-                final byte b3 = 0;
-                bm.g3(new Runnable() { // from class: hu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        pu0 pu0Var2 = pu0Var;
-                        switch (b32) {
-                            case 0:
-                                pu0Var2.j = new ArrayList();
-                                pu0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        pu0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    pk7.u1(pu0Var2.a).m4(pu0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = pu0Var2.a;
-                                pu0Var2.l = new ArrayList();
-                                pu0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    pk7.u1(i2).f4(messages_chats.chats, false);
-                                    pu0Var2.l.addAll(messages_chats.chats);
-                                }
-                                xw7.f(i2).k(xw7.T3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
+                if (nu0Var.y == animatorSet) {
+                    animatorSet.start();
+                    break;
+                }
                 break;
         }
     }

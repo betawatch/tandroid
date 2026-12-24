@@ -1,55 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.content.ClipData;
-import android.os.Build;
-import android.text.Selection;
-import android.text.Spannable;
-import android.view.DragEvent;
-import android.view.View;
-import android.widget.TextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class qq {
-    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        ky2 ky2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
-        textView.beginBatchEdit();
-        try {
-            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
-            ClipData clipData = dragEvent.getClipData();
-            if (Build.VERSION.SDK_INT >= 31) {
-                ky2Var = new jy2(clipData, 3);
-            } else {
-                ly2 ly2Var = new ly2();
-                ly2Var.b = clipData;
-                ly2Var.c = (byte) 3;
-                ky2Var = ly2Var;
+    public static final int a = -100;
+    public static final tu b = new tu(0);
+    public static final Object c = new Object();
+
+    public static void b(cr crVar) {
+        synchronized (c) {
+            tu tuVar = b;
+            tuVar.getClass();
+            ou ouVar = new ou(tuVar);
+            while (ouVar.hasNext()) {
+                qq qqVar = (qq) ((WeakReference) ouVar.next()).get();
+                if (qqVar == crVar || qqVar == null) {
+                    ouVar.remove();
+                }
             }
-            cvc.j(textView, ky2Var.build());
-            textView.endBatchEdit();
-            return true;
-        } catch (Throwable th) {
-            textView.endBatchEdit();
-            throw th;
         }
     }
 
-    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        ky2 ky2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        ClipData clipData = dragEvent.getClipData();
-        if (Build.VERSION.SDK_INT >= 31) {
-            ky2Var = new jy2(clipData, 3);
-        } else {
-            ly2 ly2Var = new ly2();
-            ly2Var.b = clipData;
-            ly2Var.c = (byte) 3;
-            ky2Var = ly2Var;
-        }
-        cvc.j(view, ky2Var.build());
-        return true;
-    }
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

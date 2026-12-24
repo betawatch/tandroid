@@ -1,44 +1,56 @@
 // default package
 
-import android.animation.TypeEvaluator;
+import java.util.ArrayList;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class uo implements TypeEvaluator {
-    public yb8[] a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class uo extends rt4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // android.animation.TypeEvaluator
-    public final Object evaluate(float f, Object obj, Object obj2) {
-        yb8[] yb8VarArr = (yb8[]) obj;
-        yb8[] yb8VarArr2 = (yb8[]) obj2;
-        if (!daf.a(yb8VarArr, yb8VarArr2)) {
-            vi6.i("Can't interpolate between two incompatible pathData");
-            return null;
-        }
-        if (!daf.a(this.a, yb8VarArr)) {
-            this.a = daf.e(yb8VarArr);
-        }
-        int i = 0;
-        while (true) {
-            int length = yb8VarArr.length;
-            yb8[] yb8VarArr3 = this.a;
-            if (i >= length) {
-                return yb8VarArr3;
-            }
-            yb8 yb8Var = yb8VarArr3[i];
-            yb8 yb8Var2 = yb8VarArr[i];
-            yb8 yb8Var3 = yb8VarArr2[i];
-            yb8Var.getClass();
-            yb8Var.a = yb8Var2.a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = yb8Var2.b;
-                if (i2 < fArr.length) {
-                    yb8Var.b[i2] = (yb8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
-                    i2++;
+    public /* synthetic */ uo(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // rt4
+    public final float a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).a2;
+                if (intValue < arrayList.size()) {
+                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
                 }
-            }
-            i++;
+                return 0.0f;
+            default:
+                return ((tt4) obj2).a;
+        }
+    }
+
+    @Override // rt4
+    public final void b(Object obj, float f) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
+                ArrayList arrayList = animatedPhoneNumberEditText.a2;
+                if (intValue < arrayList.size()) {
+                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
+                    animatedPhoneNumberEditText.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((tt4) obj2).a = f;
+                break;
         }
     }
 }

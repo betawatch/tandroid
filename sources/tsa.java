@@ -1,27 +1,24 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tsa extends hua {
-    public final /* synthetic */ kua H;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class tsa extends y13 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ usa b;
+    public int c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tsa(kua kuaVar, Context context) {
-        super(kuaVar, context, 0, false);
-        this.H = kuaVar;
+    public tsa(usa usaVar, y13 y13Var) {
+        super(y13Var);
+        this.b = usaVar;
     }
 
-    @Override // hua, gi9
-    public final void f() {
-        super.f();
-        kua kuaVar = this.H;
-        gta Q = kuaVar.Q(8);
-        if (Q != null) {
-            dsa dsaVar = Q.r;
-            rhb rhbVar = this.s;
-            dsaVar.e(rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0)), true);
-        }
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

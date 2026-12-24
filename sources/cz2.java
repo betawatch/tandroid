@@ -1,66 +1,33 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cz2 extends ai9 {
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ fz2 d;
+public final /* synthetic */ class cz2 implements xs7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ContactsActivity b;
 
-    public cz2(fz2 fz2Var, ArrayList arrayList) {
-        this.d = fz2Var;
-        this.c = arrayList;
+    public /* synthetic */ cz2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return true;
-    }
-
-    @Override // gi9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        ez2 ez2Var = (ez2) cj9Var.a;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.c.get(i);
-        mf0 mf0Var = ez2Var.a;
-        ez2Var.d = stickerSetCovered;
-        boolean z = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
-        xxa xxaVar = ez2Var.b;
-        if (z) {
-            xxaVar.l(wi6.M0(2131747924, null), false);
-            mf0Var.setImageResource(R.drawable.msg_addbot);
-            return;
+    @Override // xs7
+    public final void a(int i) {
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.b0 = i != 0;
+                if (i != 0) {
+                    contactsActivity.i0(false);
+                    break;
+                }
+                break;
+            default:
+                contactsActivity.p0(i);
+                break;
         }
-        xxaVar.l(stickerSetCovered.set.title, false);
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null) {
-            mf0Var.k(null, null, null, null, null, 0);
-            return;
-        }
-        TLRPC.PhotoSize y = uf4.y(document.thumbs, 90, false, null, false);
-        tsb f = os3.f(stickerSetCovered.cover, p0c.U6, 1.0f, ez2Var.c);
-        TLRPC.Document document2 = stickerSetCovered.cover;
-        if (f == null) {
-            mf0Var.o(gu5.c(y, document2), null, "webp", null, stickerSetCovered);
-        } else if (y != null) {
-            mf0Var.o(gu5.c(y, document2), null, "webp", f, stickerSetCovered);
-        } else {
-            mf0Var.o(gu5.b(document2), null, "webp", f, stickerSetCovered);
-        }
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        ez2 ez2Var = new ez2(viewGroup.getContext(), this.d.c0);
-        ez2Var.setLayoutParams(new oi9(-2, bm.M(48.0f)));
-        return new lh9(ez2Var);
     }
 }

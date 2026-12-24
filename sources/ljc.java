@@ -1,39 +1,36 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ljc {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+public final class ljc implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ qjc c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ljc(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? xr1.q(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
+    public ljc(qjc qjcVar, long j, int i) {
+        this.c = qjcVar;
+        this.a = j;
+        this.b = i;
     }
 
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            qjc qjcVar = this.c;
+            pq7 messagesController = qjcVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.a4(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                qjcVar.d(this.b, i3, j);
+            }
         }
-        cub.b("generateNewId() must be called before retrieving ids.");
-    }
-
-    public ljc(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
     }
 }

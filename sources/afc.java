@@ -1,133 +1,48 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class afc {
-    public boolean A;
-    public gk9 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public gk9 m;
-    public gk9 n;
-    public gk9 o;
-    public int p;
-    public gk9 q;
-    public gk9 r;
-    public int s;
-    public int t;
-    public int u;
-    public gk9 v;
-    public zec w;
-    public boolean x;
-    public gk9 y;
-    public int z;
-    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public boolean k = true;
-    public boolean l = true;
+public final class afc extends c4 {
+    public static final Parcelable.Creator<afc> CREATOR = new d2e(9);
+    public final yec a;
+    public final String b;
 
-    public afc() {
-        jv5 jv5Var = lv5.b;
-        gk9 gk9Var = gk9.e;
-        this.m = gk9Var;
-        this.n = gk9Var;
-        this.o = gk9Var;
-        this.p = 0;
-        this.q = gk9Var;
-        this.r = gk9Var;
-        this.s = 0;
-        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.v = gk9Var;
-        this.w = zec.d;
-        this.x = false;
-        this.y = gk9Var;
-        this.z = 0;
-        this.A = true;
-        this.B = gk9Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
+    static {
+        new afc("supported", null);
+        new afc("not-supported", null);
     }
 
-    public static gk9 e(String[] strArr) {
-        iv5 p = lv5.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(spc.U(str));
+    public afc(String str, String str2) {
+        zkf.h(str);
+        try {
+            this.a = yec.a(str);
+            this.b = str2;
+        } catch (zec e) {
+            throw new IllegalArgumentException(e);
         }
-        return p.f();
     }
 
-    public void a(yec yecVar) {
-        this.H.put(yecVar.a, yecVar);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof afc)) {
+            return false;
+        }
+        afc afcVar = (afc) obj;
+        return stf.a(this.a, afcVar.a) && stf.a(this.b, afcVar.b);
     }
 
-    public bfc b() {
-        return new bfc(this);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    public afc c() {
-        this.H.clear();
-        return this;
-    }
-
-    public final void d(bfc bfcVar) {
-        this.a = bfcVar.a;
-        this.b = bfcVar.b;
-        this.c = bfcVar.c;
-        this.d = bfcVar.d;
-        this.e = bfcVar.e;
-        this.f = bfcVar.f;
-        this.g = bfcVar.g;
-        this.h = bfcVar.h;
-        this.i = bfcVar.i;
-        this.j = bfcVar.j;
-        this.k = bfcVar.k;
-        this.l = bfcVar.l;
-        this.n = bfcVar.n;
-        this.m = bfcVar.m;
-        this.o = bfcVar.o;
-        this.p = bfcVar.p;
-        this.q = bfcVar.q;
-        this.s = bfcVar.s;
-        this.r = bfcVar.r;
-        this.t = bfcVar.t;
-        this.u = bfcVar.u;
-        this.v = bfcVar.v;
-        this.w = bfcVar.w;
-        this.x = bfcVar.x;
-        this.y = bfcVar.y;
-        this.z = bfcVar.A;
-        this.A = bfcVar.B;
-        this.B = bfcVar.z;
-        this.C = bfcVar.C;
-        this.D = bfcVar.D;
-        this.E = bfcVar.E;
-        this.F = bfcVar.F;
-        this.G = bfcVar.G;
-        this.I = new HashSet(bfcVar.I);
-        this.H = new HashMap(bfcVar.H);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a.a);
+        umf.l(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

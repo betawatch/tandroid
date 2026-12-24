@@ -1,50 +1,46 @@
 // default package
 
-import android.text.TextPaint;
-import org.telegram.messenger.ImageReceiver;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cf2 extends da2 {
-    @Override // da2, ea2, im1
-    public ImageReceiver getAvatarImage() {
-        return null;
+public final class cf2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ gf2 c;
+    public final /* synthetic */ View d;
+
+    public /* synthetic */ cf2(gf2 gf2Var, View view, float f, byte b) {
+        this.a = b;
+        this.c = gf2Var;
+        this.d = view;
+        this.b = f;
     }
 
-    @Override // da2, ea2, im1, mr5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // da2, ea2, im1
-    public xb7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // im1
-    public ac2 getItemType() {
-        return ac2.F;
-    }
-
-    @Override // da2, ea2, im1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // da2, ea2, im1, mr5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // im1
-    public TextPaint getTextLayoutPaint() {
-        int i;
-        fc7 messageObject = getMessageObject();
-        return (this.f0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) ? (TextPaint) T("paintChatActionText3") : super.getTextLayoutPaint();
-    }
-
-    @Override // da2
-    public final e61 l0() {
-        return new u08(this, getCurrentAccount(), getResourcesProvider());
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        View view = this.d;
+        gf2 gf2Var = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight = gf2Var.G.getMeasuredHeight();
+                yx1 yx1Var = gf2Var.F;
+                dt0 dt0Var = (dt0) view;
+                float measuredHeight2 = ((((measuredHeight - yx1Var.X9) - yx1Var.jb) / 2.0f) - (dt0Var.getMeasuredHeight() / 2.0f)) + yx1Var.X9;
+                dt0Var.setTranslationY(((((float) dt0Var.getTop()) > measuredHeight2 ? measuredHeight2 - dt0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight3 = gf2Var.G.getMeasuredHeight();
+                yx1 yx1Var2 = gf2Var.F;
+                pwc pwcVar = (pwc) view;
+                float measuredHeight4 = ((((measuredHeight3 - yx1Var2.X9) - yx1Var2.jb) / 2.0f) - (pwcVar.getMeasuredHeight() / 2.0f)) + yx1Var2.X9;
+                pwcVar.setTranslationY(((((float) pwcVar.getTop()) > measuredHeight4 ? measuredHeight4 - pwcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
+                break;
+        }
     }
 }

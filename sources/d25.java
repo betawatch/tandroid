@@ -1,46 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d25 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k25 b;
-
-    public /* synthetic */ d25(k25 k25Var, byte b) {
-        this.a = b;
-        this.b = k25Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k25 k25Var = this.b;
-        switch (b) {
-            case 0:
-                jhd jhdVar = k25Var.m1;
-                zb2 zb2Var = k25Var.l1;
-                if (zb2Var != null) {
-                    zb2Var.d();
-                }
-                i25 i25Var = k25Var.x1;
-                if (i25Var != null) {
-                    i25Var.setTranslationY(-jhdVar.d());
-                }
-                jo joVar = k25Var.r1;
-                if (joVar != null) {
-                    joVar.setTranslationY(-jhdVar.d());
-                }
-                k25Var.z0();
-                break;
-            case 1:
-                k25Var.x1.performClick();
-                break;
-            case 2:
-                k25Var.n1.p1();
-                break;
-            default:
-                k25Var.dismiss();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface d25 extends iv4 {
+    iv4 l(int i, y31 y31Var);
 }

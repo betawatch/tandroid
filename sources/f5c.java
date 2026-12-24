@@ -1,47 +1,219 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public interface f5c {
-    void C(float f);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Switch;
 
-    void E(boolean z);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class f5c extends FrameLayout {
+    public int a;
+    public final TextView b;
+    public final TextView c;
+    public final Switch d;
+    public boolean e;
+    public LinearLayout f;
+    public kp h;
+    public View n;
+    public na2 r;
 
-    void H(float f, int i);
+    public f5c(Context context) {
+        super(context);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        n9c.X(textView, l8c.A6, null);
+        j19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((xo6.a0 ? 5 : 3) | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = xo6.a0;
+        addView(textView, mgf.d(-2, -1.0f, (z ? 5 : 3) | 48, z ? 64.0f : 21.0f, 0.0f, z ? 21.0f : 64.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        n9c.X(textView2, l8c.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(xo6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = xo6.a0;
+        addView(textView2, mgf.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 64.0f : 21.0f, 35.0f, z2 ? 21.0f : 64.0f, 0.0f));
+        Switch r2 = new Switch(context, null);
+        this.d = r2;
+        r2.setDrawIconType(1);
+        addView(r2, mgf.d(37, 40.0f, (xo6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+    }
 
-    void I(float f);
+    public final void a(Runnable runnable, String str, boolean z) {
+        if (this.f == null) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            kp kpVar = new kp(getContext(), false, true, true);
+            this.h = kpVar;
+            kpVar.setTextSize(cn.M(14.0f));
+            this.h.getDrawable().K = true;
+            kp kpVar2 = this.h;
+            int i = l8c.A6;
+            n9c.U(kpVar2, i, null);
+            this.h.setTypeface(cn.o());
+            this.h.b(0.4f, 320L, m93.h);
+            this.f.addView(this.h, mgf.c(20.0f, -2));
+            this.n = new View(getContext());
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+            n9c.x(this, mutate, i, null, PorterDuff.Mode.MULTIPLY);
+            this.n.setBackground(mutate);
+            this.f.addView(this.n, mgf.r(16, 16, 16));
+            this.f.setClipChildren(false);
+            setClipChildren(false);
+            addView(this.f, mgf.e(-2, -2, 16));
+            na2 na2Var = new na2(getContext(), (byte) 27);
+            this.r = na2Var;
+            na2Var.setBackground(l8c.d0(l8c.v0(null, l8c.c6, false), 2, -1));
+            addView(this.r, mgf.e(76, -1, xo6.a0 ? 3 : 5));
+        }
+        this.h.setText(str);
+        this.n.animate().cancel();
+        this.n.animate().rotation(z ? 0.0f : 180.0f).setDuration(340L).setInterpolator(m93.h).start();
+        this.r.setOnClickListener(new qr3(runnable, (byte) 12));
+    }
 
-    void O(long j);
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        Switch r0 = this.d;
+        TextView textView = this.c;
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.clearAnimation();
+            textView.clearAnimation();
+            r0.clearAnimation();
+            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
+            textView.animate().alpha(z ? 1.0f : 0.5f).start();
+            r0.animate().alpha(z ? 1.0f : 0.5f).start();
+            return;
+        }
+        if (z) {
+            textView2.setAlpha(1.0f);
+            textView.setAlpha(1.0f);
+            r0.setAlpha(1.0f);
+        } else {
+            r0.setAlpha(0.5f);
+            textView2.setAlpha(0.5f);
+            textView.setAlpha(0.5f);
+        }
+    }
 
-    void P(boolean z);
+    public final void c(String str, boolean z, boolean z2) {
+        d(str, z, z2, false);
+    }
 
-    void T(float f, int i);
+    public final void d(String str, boolean z, boolean z2, boolean z3) {
+        TextView textView = this.b;
+        textView.setText(str);
+        this.d.c(z, z3);
+        this.e = z2;
+        this.c.setVisibility(8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -1;
+        layoutParams.topMargin = 0;
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
+    }
 
-    void V(float f);
+    public Switch getCheckBox() {
+        return this.d;
+    }
 
-    void Y(float f);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(xo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, l8c.h0);
+        }
+    }
 
-    void a0(float f, int i);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
+    }
 
-    void b(int i);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        LinearLayout linearLayout = this.f;
+        if (linearLayout != null) {
+            boolean z2 = xo6.a0;
+            TextView textView = this.b;
+            if (z2) {
+                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - cn.M(8.0f));
+            } else {
+                linearLayout.setTranslationX(cn.M(8.0f) + textView.getRight());
+            }
+        }
+    }
 
-    void b0(float f);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(this.c.getVisibility() == 0 ? 64.0f : 50.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
+    }
 
-    void c0();
+    public void setChecked(boolean z) {
+        this.d.c(z, true);
+    }
 
-    void f(float f);
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        TextView textView = this.b;
+        textView.clearAnimation();
+        TextView textView2 = this.c;
+        textView2.clearAnimation();
+        Switch r2 = this.d;
+        r2.clearAnimation();
+        if (z) {
+            textView.setAlpha(1.0f);
+            textView2.setAlpha(1.0f);
+            r2.setAlpha(1.0f);
+            kp kpVar = this.h;
+            if (kpVar != null) {
+                kpVar.setAlpha(1.0f);
+            }
+            View view = this.n;
+            if (view != null) {
+                view.setAlpha(1.0f);
+                return;
+            }
+            return;
+        }
+        r2.setAlpha(0.5f);
+        textView.setAlpha(0.5f);
+        textView2.setAlpha(0.5f);
+        kp kpVar2 = this.h;
+        if (kpVar2 != null) {
+            kpVar2.setAlpha(0.6f);
+        }
+        View view2 = this.n;
+        if (view2 != null) {
+            view2.setAlpha(0.6f);
+        }
+    }
 
-    void g0(float f);
-
-    void h0(int i, long j);
-
-    void i0(long j);
-
-    void k(float f);
-
-    void p(long j, boolean z);
-
-    void t();
-
-    void v(boolean z, float f);
+    public void setIcon(int i) {
+        this.d.setIcon(i);
+    }
 }

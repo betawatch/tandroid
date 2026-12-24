@@ -1,20 +1,32 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class an5 extends tbb {
-    public final /* synthetic */ cqc[] n0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class an5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fn5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public an5(Context context, n83 n83Var, cqc[] cqcVarArr) {
-        super(context, n83Var);
-        this.n0 = cqcVarArr;
+    public /* synthetic */ an5(fn5 fn5Var, byte b) {
+        this.a = b;
+        this.b = fn5Var;
     }
 
-    @Override // tbb
-    public final void e(int i) {
-        this.n0[0].a(Integer.valueOf(i));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fn5 fn5Var = this.b;
+        switch (b) {
+            case 0:
+                fn5Var.b.setVisibility(8);
+                fn5Var.I = false;
+                fn5Var.J = 0.0f;
+                break;
+            default:
+                fn5Var.e.setVisibility(8);
+                break;
+        }
     }
 }

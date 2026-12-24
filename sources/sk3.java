@@ -1,109 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class sk3 extends ym3 {
-    public final /* synthetic */ nm3 c0;
-    public final /* synthetic */ om3 d0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class sk3 extends j5b implements qyb {
+    public final String r;
+    public final azb s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sk3(om3 om3Var, om3 om3Var2, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType, nm3 nm3Var) {
-        super(om3Var2, context, i, i2, z, arrayList, i3, requestPeerType);
-        this.d0 = om3Var;
-        this.c0 = nm3Var;
+    public sk3(String str, azb azbVar) {
+        super(new vyb[2], new wyb[2]);
+        this.r = str;
+        q(1024);
+        this.s = azbVar;
     }
 
-    @Override // ym3
-    public final void K() {
-        this.d0.presentFragment(new bt());
+    @Override // j5b
+    public final bf3 f() {
+        return new vyb();
     }
 
-    @Override // ym3
-    public final void L() {
-        om3 om3Var = this.d0;
-        de deVar = new de(3, null, om3Var.getParentActivity());
-        TLRPC.RequestPeerType requestPeerType = om3Var.H;
-        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
-            Bundle j = j47.j(0, "step");
-            Boolean bool = om3Var.H.has_username;
-            if (bool != null) {
-                j.putBoolean("forcePublic", bool.booleanValue());
-            }
-            pj1 pj1Var = new pj1(j);
-            pj1Var.u0 = new p((Object) om3Var, (Object) pj1Var, (Object) deVar, (byte) 8);
-            om3Var.presentFragment(pj1Var);
-            return;
-        }
-        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
-            Bundle bundle = new Bundle();
-            Boolean bool2 = om3Var.H.bot_participant;
-            bundle.putLongArray("result", (bool2 == null || !bool2.booleanValue()) ? new long[]{om3Var.getUserConfig().e()} : new long[]{om3Var.getUserConfig().e(), om3Var.I});
-            Boolean bool3 = om3Var.H.forum;
-            bundle.putInt("chatType", (bool3 == null || !bool3.booleanValue()) ? 4 : 5);
-            bundle.putBoolean("canToggleTopics", false);
-            uj5 uj5Var = new uj5(bundle);
-            uj5Var.X = new kl3(om3Var, deVar);
-            om3Var.presentFragment(uj5Var);
-        }
+    @Override // j5b
+    public final df3 g() {
+        return new o5b(this);
     }
 
-    @Override // ym3
-    public final void M(TLRPC.User user) {
-        int i;
-        i = ((e) this.d0).currentAccount;
-        pk7.u1(i).J3(null, user, null, 0, null, false, false);
+    @Override // we3
+    public final String getName() {
+        return this.r;
     }
 
-    @Override // ym3
-    public final boolean O() {
-        return this.d0.T0 == 0;
+    @Override // j5b
+    public final ze3 h(Throwable th) {
+        return new ryb("Unexpected decode error", th);
     }
 
-    @Override // ym3, gi9
-    public final void f() {
-        b();
-        int i = nm3.M;
+    @Override // j5b
+    public final ze3 i(bf3 bf3Var, df3 df3Var, boolean z) {
+        vyb vybVar = (vyb) bf3Var;
+        wyb wybVar = (wyb) df3Var;
         try {
-            super.f();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-        om3 om3Var = this.d0;
-        if (om3Var.T0 == 15) {
-            om3Var.k0.setVisibility(this.V ? 8 : 0);
-        }
-    }
-
-    @Override // ym3, ei3
-    public final void o(ii3 ii3Var) {
-        int i;
-        if (ii3Var.getMessage() != null) {
-            om3 om3Var = this.d0;
-            sbc sbcVar = om3Var.getMessagesController().j4;
-            long j = -ii3Var.getDialogId();
-            i = ((e) om3Var).currentAccount;
-            TLRPC.TL_forumTopic g = sbcVar.g(j, fc7.f2(i, ii3Var.getMessage().k, true, false));
-            if (g != null) {
-                if (om3Var.n2) {
-                    om3Var.k3(ii3Var.getDialogId(), g.id, false, null);
-                } else {
-                    ps4.m(om3Var, -ii3Var.getDialogId(), g, 0);
-                }
+            ByteBuffer byteBuffer = vybVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            azb azbVar = this.s;
+            if (z) {
+                azbVar.reset();
             }
+            pyb j = azbVar.j(0, limit, array);
+            long j2 = vybVar.e;
+            long j3 = vybVar.r;
+            wybVar.timeUs = j2;
+            wybVar.a = j;
+            if (j3 != Long.MAX_VALUE) {
+                j2 = j3;
+            }
+            wybVar.b = j2;
+            wybVar.shouldBeSkipped = false;
+            return null;
+        } catch (ryb e) {
+            return e;
         }
     }
 
-    @Override // ym3, ei3
-    public final void v(ii3 ii3Var) {
-        nm3 nm3Var = this.c0;
-        nm3Var.a.getClass();
-        this.d0.E4(ii3Var, RecyclerView.U(ii3Var), 0.0f, nm3Var.d);
+    @Override // qyb
+    public final void b(long j) {
     }
 }

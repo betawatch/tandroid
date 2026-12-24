@@ -1,59 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum g8c extends t9c {
-    public g8c() {
-        super("AfterAttributeName", 35);
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class g8c {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public k8c p;
+    public j8c q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
+
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        ejd.e(this.a).delete();
+        ejd.e(this.b).delete();
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        f8c f8cVar = t9c.Y;
-        if (d == 0) {
-            d7cVar.m(this);
-            d7cVar.i.u((char) 65533);
-            d7cVar.c = f8cVar;
-            return;
+    public final String b() {
+        j8c j8cVar = this.q;
+        k8c k8cVar = this.p;
+        if (j8cVar == null) {
+            return y50.k(new StringBuilder(), k8cVar.a, "_owp");
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    d7cVar.c = t9c.f0;
-                    return;
-                }
-                o7c o7cVar = t9c.a;
-                if (d == 65535) {
-                    d7cVar.l(this);
-                    d7cVar.c = o7cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case xw7.w0 /* 60 */:
-                        break;
-                    case xw7.x0 /* 61 */:
-                        d7cVar.c = t9c.a0;
-                        break;
-                    case xw7.y0 /* 62 */:
-                        d7cVar.k();
-                        d7cVar.c = o7cVar;
-                        break;
-                    default:
-                        d7cVar.i.A();
-                        rl1Var.q();
-                        d7cVar.c = f8cVar;
-                        break;
-                }
-                return;
+        StringBuilder sb = new StringBuilder();
+        sb.append(k8cVar.a);
+        sb.append("_");
+        return xyb.i(sb, this.q.a, "_owp");
+    }
+
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
             }
-            d7cVar.m(this);
-            d7cVar.i.A();
-            d7cVar.i.u(d);
-            d7cVar.c = f8cVar;
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            tk4.g(th, true);
         }
     }
 }

@@ -1,51 +1,38 @@
 // default package
 
-import java.util.UUID;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q74 implements ku3 {
-    public final ju3 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class q74 extends FrameLayout {
+    public final /* synthetic */ p94 a;
 
-    public q74(ju3 ju3Var) {
-        this.a = ju3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q74(p94 p94Var, Context context) {
+        super(context);
+        this.a = p94Var;
     }
 
-    @Override // ku3
-    public final UUID a() {
-        return x61.b;
-    }
-
-    @Override // ku3
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // ku3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // ku3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // ku3
-    public final ju3 g() {
-        return this.a;
-    }
-
-    @Override // ku3
-    public final uv4 h() {
-        return null;
-    }
-
-    @Override // ku3
-    public final void c(nu3 nu3Var) {
-    }
-
-    @Override // ku3
-    public final void d(nu3 nu3Var) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        p94 p94Var = this.a;
+        v74 v74Var = p94Var.M;
+        r64 r64Var = p94Var.c0;
+        c84 c84Var = p94Var.T;
+        if (view != c84Var && view != r64Var) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        float y = v74Var.getY() + v74Var.getMeasuredHeight() + 1.0f;
+        if (view == c84Var && r64Var != null) {
+            y = Math.max(y, r64Var.getY() + r64Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (cn.M(16.0f) * p94Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

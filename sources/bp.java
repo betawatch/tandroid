@@ -1,40 +1,33 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bp implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kp b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class bp extends Exception {
-
-    @Deprecated
-    protected final Status mStatus;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bp(Status status) {
-        super(r4.toString());
-        int i = status.a;
-        String str = status.b;
-        str = str == null ? "" : str;
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 2 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(": ");
-        sb.append(str);
-        this.mStatus = status;
+    public /* synthetic */ bp(kp kpVar, byte b) {
+        this.a = b;
+        this.b = kpVar;
     }
 
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kp kpVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = kpVar.f;
+                if (charSequence != null) {
+                    kpVar.c(charSequence, kpVar.h, true);
+                    kpVar.f = null;
+                    kpVar.h = false;
+                    break;
+                }
+                break;
+            default:
+                kpVar.requestLayout();
+                break;
+        }
     }
 }

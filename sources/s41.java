@@ -1,68 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class s41 implements wec {
-    public final int a;
-    public final is4 b;
-    public final sr3 c = new sr3();
-    public is4 d;
-    public wec e;
-    public long f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface s41 {
+    boolean a();
 
-    public s41(int i, int i2, is4 is4Var) {
-        this.a = i2;
-        this.b = is4Var;
-    }
+    void b(float f);
 
-    @Override // wec
-    public final void a(long j, int i, int i2, int i3, vec vecVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
-        }
-        wec wecVar = this.e;
-        String str = spc.a;
-        wecVar.a(j, i, i2, i3, vecVar);
-    }
+    void c(w51 w51Var);
 
-    @Override // wec
-    public final void b(m88 m88Var, int i, int i2) {
-        wec wecVar = this.e;
-        String str = spc.a;
-        wecVar.e(i, m88Var);
-    }
+    boolean d();
 
-    @Override // wec
-    public final int c(p93 p93Var, int i, boolean z) {
-        wec wecVar = this.e;
-        String str = spc.a;
-        return wecVar.f(p93Var, i, z);
-    }
+    int e(int i);
 
-    @Override // wec
-    public final /* synthetic */ void e(int i, m88 m88Var) {
-        m0c.b(this, m88Var, i);
-    }
+    boolean f(int i);
 
-    @Override // wec
-    public final int f(p93 p93Var, int i, boolean z) {
-        return c(p93Var, i, z);
-    }
+    void g(w51 w51Var);
 
-    @Override // wec
-    public final void g(is4 is4Var) {
-        is4 is4Var2 = this.b;
-        if (is4Var2 != null) {
-            is4Var = is4Var.d(is4Var2);
-        }
-        this.d = is4Var;
-        wec wecVar = this.e;
-        String str = spc.a;
-        wecVar.g(is4Var);
-    }
-
-    @Override // wec
-    public final void d(long j) {
-    }
+    int h(int i);
 }

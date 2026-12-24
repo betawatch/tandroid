@@ -1,12 +1,11 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
+import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j implements TextView.OnEditorActionListener {
+public final /* synthetic */ class j implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ EditTextBoldCursor b;
 
@@ -15,24 +14,24 @@ public final /* synthetic */ class j implements TextView.OnEditorActionListener 
         this.b = editTextBoldCursor;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                if (i == 3) {
-                    bm.x1(editTextBoldCursor);
-                    break;
-                }
+                editTextBoldCursor.setText("");
+                break;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                cn.I3(editTextBoldCursor);
+                break;
+            case 2:
+                editTextBoldCursor.setText("");
                 break;
             default:
-                if (i == 3) {
-                    bm.x1(editTextBoldCursor);
-                    break;
-                }
+                editTextBoldCursor.setText("");
                 break;
         }
-        return true;
     }
 }

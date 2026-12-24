@@ -1,58 +1,9 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.text.style.ClickableSpan;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class uj6 implements ata {
-    public final /* synthetic */ ck6 a;
-
-    public uj6(ck6 ck6Var) {
-        this.a = ck6Var;
-    }
-
-    @Override // ata
-    public final void V() {
-        ck6 ck6Var = this.a;
-        vj6 vj6Var = ck6Var.R0;
-        int X = vj6Var == null ? 0 : vj6Var.X(8);
-        ck6Var.S0.setText(wi6.G(X, "LocationStories", new Object[0]));
-        sj6 sj6Var = ck6Var.Q;
-        boolean z = X > 0;
-        if (sj6Var.a0 != z) {
-            sj6Var.a0 = z;
-            sj6Var.f();
-            ck6Var.R.C0(0, bm.M(200.0f), null);
-        }
-    }
-
-    @Override // ata
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // ata
-    public final bi9 e() {
-        return this.a.R;
-    }
-
-    @Override // ata
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override // ata
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // ata
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // ata
-    public final void J() {
-    }
+public interface uj6 {
+    void a(ClickableSpan clickableSpan);
 }

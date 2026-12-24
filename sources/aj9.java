@@ -1,6 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class aj9 {
+import android.view.animation.Interpolator;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class aj9 implements Interpolator {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Interpolator d;
+
+    public /* synthetic */ aj9(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
+    }
+
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        return z ? 1.0f - interpolator.getInterpolation(1.0f - qhf.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(qhf.a(f4, 0.0f, 1.0f));
+    }
 }

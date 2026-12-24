@@ -1,49 +1,23 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class am6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nn6 b;
+public final class am6 {
+    public final ck5 a;
+    public boolean c;
+    public volatile boolean d;
+    public Thread e;
+    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
+    public long f = 1;
 
-    public /* synthetic */ am6(nn6 nn6Var, byte b) {
-        this.a = b;
-        this.b = nn6Var;
+    public am6(ck5 ck5Var) {
+        this.a = ck5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nn6 nn6Var = this.b;
-        switch (b) {
-            case 0:
-                nn6Var.O.m();
-                break;
-            case 1:
-                nn6Var.P = null;
-                nn6Var.Q = null;
-                nn6Var.o(true);
-                nn6Var.e.n(null, null, nn6Var.f, null);
-                lj1 lj1Var = nn6Var.n;
-                cd9 cd9Var = nn6Var.L;
-                lj1Var.setAnimation(cd9Var);
-                cd9Var.I(0);
-                nn6Var.N = true;
-                break;
-            case 2:
-                nn6Var.N = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = nn6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    bm.I3(editTextBoldCursor);
-                    break;
-                }
-                break;
-        }
+    public static boolean a() {
+        return DictationAsr.a0() && pq7.f1().getBoolean("asr_live_captions", false);
     }
 }

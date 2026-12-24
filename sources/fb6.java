@@ -1,65 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fb6 extends View {
-    public final /* synthetic */ byte a = 1;
-    public final Paint b;
-    public final Drawable c;
+public final /* synthetic */ class fb6 implements m8, gyc {
+    public final /* synthetic */ zb6 a;
 
-    public fb6(Context context, Context context2) {
-        super(context);
-        this.b = new Paint(1);
-        this.c = context2.getDrawable(R.drawable.large_ads_info).mutate();
+    public /* synthetic */ fb6(zb6 zb6Var) {
+        this.a = zb6Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.b;
-        Drawable drawable = this.c;
-        switch (b) {
-            case 0:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
-                pv8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), pv8.d().e());
-                float M = bm.M(18.0f) / 2.0f;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                break;
-            default:
-                float width = getWidth();
-                float height = getHeight();
-                if (paint.getShader() == null) {
-                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
-                }
-                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
-                int min = (int) (Math.min(width, height) * 0.68f);
-                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                float f = min;
-                drawable.setBounds(((int) (width - f)) / 2, ((int) (height - f)) / 2, ((int) (width + f)) / 2, ((int) (height + f)) / 2);
-                drawable.draw(canvas);
-                break;
+    @Override // gyc
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        pb6 Y = this.a.Y(obj, document, true);
+        if (bool.booleanValue()) {
+            Y.setScale(1.5f);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb6(Context context, Paint paint, Drawable drawable) {
-        super(context);
-        this.b = paint;
-        this.c = drawable;
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        zb6 zb6Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (zb6Var = this.a).w1) != null && o8Var.isShowing()) {
+            zb6Var.w1.d(true);
+        }
     }
 }

@@ -1,36 +1,160 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public interface hs5 extends IInterface {
-    void A(long j, boolean z);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class hs5 implements tf4 {
+    public vf4 b;
+    public xg3 c;
+    public pl2 d;
+    public rv7 e;
+    public int g;
+    public long h;
+    public int i;
+    public final ye8 a = new ye8(16);
+    public long j = -1;
+    public byte f = 0;
 
-    void D(long j, float f);
+    @Override // tf4
+    public final int b(uf4 uf4Var, w41 w41Var) {
+        while (true) {
+            byte b = this.f;
+            if (b == 0) {
+                int i = this.i;
+                ye8 ye8Var = this.a;
+                if (i == 0) {
+                    if (!((xg3) uf4Var).f(ye8Var.a, 0, 8, true)) {
+                        vf4 vf4Var = this.b;
+                        vf4Var.getClass();
+                        vf4Var.a0();
+                        this.b.A1(new kf0(-9223372036854775807L));
+                        this.f = (byte) 4;
+                        return -1;
+                    }
+                    this.i = 8;
+                    ye8Var.N(0);
+                    this.h = ye8Var.C();
+                    this.g = ye8Var.m();
+                }
+                long j = this.h;
+                if (j == 1) {
+                    ((xg3) uf4Var).f(ye8Var.a, 8, 8, false);
+                    this.i += 8;
+                    j = ye8Var.G();
+                    this.h = j;
+                }
+                if (this.g == 1836086884) {
+                    long j2 = ((xg3) uf4Var).d;
+                    this.j = j2;
+                    long j3 = this.i;
+                    gv7 gv7Var = new gv7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
+                    vf4 vf4Var2 = this.b;
+                    vf4Var2.getClass();
+                    vmc n1 = vf4Var2.n1(1024, 4);
+                    hx4 hx4Var = new hx4();
+                    hx4Var.r = zt7.n("image/heic");
+                    hx4Var.l = new qt7(gv7Var);
+                    xyb.t(hx4Var, n1);
+                    this.f = (byte) 2;
+                } else {
+                    this.f = (byte) 1;
+                }
+            } else if (b == 1) {
+                ((xg3) uf4Var).i((int) (this.h - this.i), false);
+                this.i = 0;
+                this.f = (byte) 0;
+            } else {
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b == 4) {
+                            return -1;
+                        }
+                        w5c.e();
+                        return 0;
+                    }
+                    if (this.d == null || uf4Var != this.c) {
+                        xg3 xg3Var = (xg3) uf4Var;
+                        this.c = xg3Var;
+                        this.d = new pl2(xg3Var, this.j);
+                    }
+                    rv7 rv7Var = this.e;
+                    rv7Var.getClass();
+                    int b2 = rv7Var.b(this.d, w41Var);
+                    if (b2 == 1) {
+                        w41Var.a += this.j;
+                    }
+                    return b2;
+                }
+                if (this.e == null) {
+                    this.e = new rv7(yyb.E, 8);
+                }
+                pl2 pl2Var = new pl2((xg3) uf4Var, this.j);
+                this.d = pl2Var;
+                if (this.e.c(pl2Var)) {
+                    rv7 rv7Var2 = this.e;
+                    long j4 = this.j;
+                    vf4 vf4Var3 = this.b;
+                    vf4Var3.getClass();
+                    rv7Var2.f(new pl2(j4, vf4Var3, (byte) 10));
+                    this.f = (byte) 3;
+                } else {
+                    vf4 vf4Var4 = this.b;
+                    vf4Var4.getClass();
+                    vf4Var4.a0();
+                    this.b.A1(new kf0(-9223372036854775807L));
+                    this.f = (byte) 4;
+                }
+            }
+        }
+    }
 
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, js5 js5Var);
+    @Override // tf4
+    public final boolean c(uf4 uf4Var) {
+        return ucf.a((xg3) uf4Var, true);
+    }
 
-    void H(long j);
+    @Override // tf4
+    public final void d(long j, long j2) {
+        if (j != 0) {
+            if (this.f == 3) {
+                rv7 rv7Var = this.e;
+                rv7Var.getClass();
+                rv7Var.d(j, j2);
+                return;
+            }
+            return;
+        }
+        this.f = (byte) 0;
+        this.i = 0;
+        this.j = -1L;
+        if (this.e != null) {
+            this.e = null;
+        }
+    }
 
-    void K(long j, int i, float f, float f2, int i2);
+    @Override // tf4
+    public final List e() {
+        bw4 bw4Var = b16.b;
+        return zq9.e;
+    }
 
-    void L();
+    @Override // tf4
+    public final void f(vf4 vf4Var) {
+        this.b = vf4Var;
+    }
 
-    void M(long j, byte[] bArr);
+    @Override // tf4
+    public final void release() {
+        rv7 rv7Var = this.e;
+        if (rv7Var != null) {
+            rv7Var.getClass();
+            this.e = null;
+        }
+    }
 
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
-
-    void l(long j, long j2, int i, byte[] bArr);
-
-    void r(long j);
-
-    void s(long j, byte[] bArr);
-
-    void u(long j, byte[] bArr);
-
-    void v(IBinder iBinder);
-
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    @Override // tf4
+    public final tf4 a() {
+        return this;
+    }
 }

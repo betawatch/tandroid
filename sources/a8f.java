@@ -1,21 +1,19 @@
 // default package
 
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class a8f {
-    public static void a(MediaFormat mediaFormat, String str, int i) {
-        if (i != -1) {
-            mediaFormat.setInteger(str, i);
-        }
+public final class a8f implements y68 {
+    public static final a8f a = new a8f();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
     }
 
-    public static void b(MediaFormat mediaFormat, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(nu9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

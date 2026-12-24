@@ -1,50 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class i36 extends zv1 {
-    public boolean be;
-    public final /* synthetic */ boolean ce;
-    public final /* synthetic */ long de;
-    public final /* synthetic */ j36 ee;
+public final /* synthetic */ class i36 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i36(j36 j36Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.ee = j36Var;
-        this.ce = z;
-        this.de = j;
-        this.be = false;
+    public /* synthetic */ i36(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
     }
 
-    public final void Md(long j, TLRPC.Chat chat) {
-        if (bm.G1(getParentActivity())) {
-            gwb.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.ee.H0);
-        }
-    }
-
-    @Override // zv1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.be || !this.ce) {
-            return;
-        }
-        this.be = true;
-        pk7 messagesController = getMessagesController();
-        long j = this.de;
-        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-        if (bf2.h(M0)) {
-            b41 K = j41.b0(this).K(R.raw.contact_check, wi6.M0(2131748743, null), wi6.M0(2131748742, null), new bh2(this, j, M0, (byte) 25));
-            K.s = false;
-            K.k(true);
-        } else {
-            b41 Q = j41.b0(this).Q(R.raw.contact_check, 36, wi6.M0(2131748743, null));
-            Q.s = false;
-            Q.k(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        e7a e7aVar;
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                r36 r36Var = sVar.x;
+                if (sVar.o0 && sVar.getVisibility() == 0 && !sVar.O(true)) {
+                    r36Var.setAlpha(1.0f);
+                    r36Var.setScaleX(1.0f);
+                    r36Var.setScaleY(1.0f);
+                    sVar.K.setAlpha(1.0f);
+                    break;
+                }
+                break;
+            case 1:
+                e7a e7aVar2 = sVar.a0;
+                if (e7aVar2 != null && e7aVar2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = sVar.K0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        sVar.a0();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                OvershootInterpolator overshootInterpolator = s.M2;
+                sVar.Y();
+                break;
+            case 3:
+                OvershootInterpolator overshootInterpolator2 = s.M2;
+                sVar.r();
+                break;
+            default:
+                OvershootInterpolator overshootInterpolator3 = s.M2;
+                f7a f7aVar = sVar.V;
+                if (f7aVar != null && (e7aVar = sVar.a0) != null) {
+                    if (e7aVar.a != 3) {
+                        if (e7aVar.e) {
+                            f7aVar.v();
+                            break;
+                        }
+                    } else {
+                        sVar.C();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

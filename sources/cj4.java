@@ -1,90 +1,187 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.os.SystemClock;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Random;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class cj4 extends na {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class cj4 {
+    public static final Random g = new Random();
+    public final String a;
+    public final ti4 b;
+    public boolean e;
+    public final HashMap c = new HashMap();
+    public ArrayList d = new ArrayList();
+    public long f = SystemClock.uptimeMillis();
 
-    public static cj4 b(int i, String str, boolean z) {
-        cj4 cj4Var = new cj4(4, false);
-        cj4Var.k = i;
-        cj4Var.d = str;
-        cj4Var.l = z;
-        return cj4Var;
+    public cj4(hv3 hv3Var, String str, ti4 ti4Var) {
+        this.a = str;
+        this.b = ti4Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static cj4 c(int i, String str, String str2, boolean z) {
-        cj4 cj4Var = new cj4(1, false);
-        cj4Var.g = z;
-        cj4Var.d = str;
-        cj4Var.i = str2;
-        cj4Var.j = i;
-        return cj4Var;
-    }
-
-    public static cj4 d(String str) {
-        cj4 cj4Var = new cj4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        cj4Var.d = str;
-        return cj4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || cj4.class != obj.getClass()) {
-                return false;
-            }
-            cj4 cj4Var = (cj4) obj;
-            int i = this.a;
-            if (i != cj4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, cj4Var.d) || !TextUtils.equals(this.e, cj4Var.e)) {
-                    return false;
+    public final void a(bj4 bj4Var, long j) {
+        bj4Var.a(j);
+        bj4Var.f = -1L;
+        wi4 wi4Var = bj4Var.a;
+        this.c.remove(wi4Var.a());
+        yi4 yi4Var = null;
+        if (!bj4Var.h && bj4Var.d >= 300) {
+            ArrayList arrayList = new ArrayList(bj4Var.i);
+            arrayList.add(new float[]{bj4Var.l, bj4Var.m});
+            float f = bj4Var.j;
+            Collections.sort(arrayList, new d53((byte) 16));
+            int size = arrayList.size();
+            float f2 = 0.0f;
+            int i = 0;
+            float f3 = 0.0f;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                float[] fArr = (float[]) obj;
+                float max = Math.max(fArr[0], f3);
+                float min = Math.min(fArr[1], f);
+                if (min > max) {
+                    f2 = (min - max) + f2;
                 }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, cj4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != cj4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != cj4Var.h || !TextUtils.equals(this.i, cj4Var.i) || this.j != cj4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = cj4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = cj4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != cj4Var.m.peers.size()) {
-                        return false;
+                f3 = Math.max(f3, min);
+            }
+            yi4 yi4Var2 = new yi4(wi4Var.c, wi4Var.e, bj4Var.b, (int) Math.min(bj4Var.d, 300000L), (int) Math.min(bj4Var.e, 300000L), Math.round((bj4Var.j / bj4Var.k) * 1000.0f), Math.round((f2 / bj4Var.j) * 1000.0f), wi4Var.j, bj4Var.q.a);
+            yi4Var2.a = wi4Var.a;
+            yi4Var2.b = wi4Var.b;
+            yi4Var = yi4Var2;
+        }
+        if (yi4Var != null) {
+            ti4 ti4Var = this.b;
+            yi4Var.l = ui4.g(ti4Var.b);
+            ArrayList arrayList2 = ti4Var.d;
+            if (arrayList2.isEmpty()) {
+                cn.h3(ti4Var.e, 1000L);
+            }
+            arrayList2.add(yi4Var);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e != z) {
+            this.e = z;
+            if (z) {
+                this.f = SystemClock.uptimeMillis();
+                d(this.d);
+                return;
+            }
+            long uptimeMillis = SystemClock.uptimeMillis();
+            ArrayList arrayList = new ArrayList(this.c.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                a((bj4) obj, uptimeMillis);
+            }
+        }
+    }
+
+    public final void c() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        HashMap hashMap = this.c;
+        ArrayList arrayList = new ArrayList(hashMap.values());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            bj4 bj4Var = (bj4) obj;
+            boolean z = !bj4Var.h && bj4Var.f >= 0 && uptimeMillis - bj4Var.c >= 300000;
+            if (z || (bj4Var.f < 0 && uptimeMillis - bj4Var.g >= 300)) {
+                a(bj4Var, uptimeMillis);
+            }
+            if (z) {
+                ArrayList arrayList2 = this.d;
+                int size2 = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList2.get(i2);
+                    i2++;
+                    wi4 wi4Var = (wi4) obj2;
+                    if (wi4Var.a().equals(bj4Var.a.a())) {
+                        bj4Var.h = uptimeMillis - this.f > 15000;
+                        bj4Var.f = uptimeMillis;
+                        hashMap.put(wi4Var.a(), bj4Var.h ? bj4Var : new bj4(this, wi4Var, uptimeMillis));
                     }
                 }
             }
         }
-        return true;
+    }
+
+    public final void d(ArrayList arrayList) {
+        this.d = arrayList;
+        if (this.e) {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                hashSet.add(((wi4) obj).a());
+            }
+            HashMap hashMap = this.c;
+            for (bj4 bj4Var : hashMap.values()) {
+                if (bj4Var.f >= 0 && !hashSet.contains(bj4Var.a.a())) {
+                    bj4Var.a(uptimeMillis);
+                    bj4Var.f = -1L;
+                    bj4Var.g = uptimeMillis;
+                }
+            }
+            int size2 = arrayList.size();
+            while (i < size2) {
+                Object obj2 = arrayList.get(i);
+                i++;
+                wi4 wi4Var = (wi4) obj2;
+                bj4 bj4Var2 = (bj4) hashMap.get(wi4Var.a());
+                if (bj4Var2 != null && !Objects.equals(bj4Var2.a.j, wi4Var.j)) {
+                    a(bj4Var2, uptimeMillis);
+                    bj4Var2 = null;
+                }
+                if (bj4Var2 == null) {
+                    hashMap.put(wi4Var.a(), new bj4(this, wi4Var, uptimeMillis));
+                } else {
+                    if (bj4Var2.f < 0) {
+                        bj4Var2.f = uptimeMillis;
+                    }
+                    bj4Var2.b(wi4Var, uptimeMillis);
+                }
+            }
+        }
+    }
+
+    public final void e() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        HashMap hashMap = this.c;
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            ((bj4) it.next()).a(uptimeMillis);
+        }
+        this.f = uptimeMillis;
+        if (this.e) {
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                wi4 wi4Var = (wi4) obj;
+                if (hashMap.get(wi4Var.a()) != null && ((bj4) hashMap.get(wi4Var.a())).h) {
+                    hashMap.put(wi4Var.a(), new bj4(this, wi4Var, uptimeMillis));
+                }
+            }
+        }
     }
 }

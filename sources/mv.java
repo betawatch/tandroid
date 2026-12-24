@@ -1,33 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class mv extends View {
-    public final RectF a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mv implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ f38 d;
 
-    public mv(Activity activity) {
-        super(activity);
-        this.a = new RectF();
-        setImportantForAccessibility(2);
+    public /* synthetic */ mv(pq7 pq7Var, long j, int i) {
+        this.d = pq7Var;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() / 3;
-        float M = bm.M(10.0f);
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, bm.M(8.0f), measuredWidth << 1, M);
-        canvas.drawRoundRect(rectF, bm.M(1.0f), bm.M(1.0f), o.t1);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        f38 f38Var = this.d;
+        switch (b) {
+            case 0:
+                cn.g3(new ll7((o) f38Var, tLObject, this.c, this.b, (byte) 2));
+                break;
+            default:
+                pq7 pq7Var = (pq7) f38Var;
+                pq7Var.q5.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    pq7Var.d4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(18.0f));
+    public /* synthetic */ mv(o oVar, int i, long j) {
+        this.d = oVar;
+        this.c = i;
+        this.b = j;
     }
 }

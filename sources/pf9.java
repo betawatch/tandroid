@@ -1,81 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pf9 extends mf0 {
-    public boolean H;
-    public qm I;
-    public sm J;
-    public boolean K;
-    public final /* synthetic */ rf9 L;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pf9 extends c4 {
+    public static final Parcelable.Creator<pf9> CREATOR = new sxd((byte) 28);
+    public final sf9 a;
+    public final w81 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pf9(rf9 rf9Var, Context context) {
-        super(context);
-        this.L = rf9Var;
-        getImageReceiver().R(3);
-    }
-
-    @Override // mf0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.K = true;
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.f(this);
-        }
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.K = false;
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.d(this);
-        }
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.I.setAlpha(xw7.d4);
-            this.I.draw(canvas);
-            this.H = true;
-            return;
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.J.b(canvas);
-            this.H = true;
-            return;
-        }
-        if (getImageReceiver().x() != null && getImageReceiver().x().j0) {
-            this.H = true;
-        }
-        if (!this.H && getImageReceiver().x() != null && !getImageReceiver().x().j0) {
-            rf9 rf9Var = this.L;
-            if (rf9Var.a != 2 || rf9Var.z) {
-                getImageReceiver().x().J(0, false, false);
-                getImageReceiver().x().start();
-            } else {
-                getImageReceiver().x().J(getImageReceiver().x().e[0] - 1, false, false);
+    public pf9(String str, int i) {
+        zkf.h(str);
+        try {
+            this.a = sf9.a(str);
+            try {
+                this.b = w81.a(i);
+            } catch (v81 e) {
+                throw new IllegalArgumentException(e);
             }
+        } catch (rf9 e2) {
+            throw new IllegalArgumentException(e2);
         }
-        super.onDraw(canvas);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pf9)) {
+            return false;
+        }
+        pf9 pf9Var = (pf9) obj;
+        return this.a.equals(pf9Var.a) && this.b.equals(pf9Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return y50.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        this.a.getClass();
+        umf.l(parcel, 2, "public-key");
+        umf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        umf.s(parcel, r);
     }
 }

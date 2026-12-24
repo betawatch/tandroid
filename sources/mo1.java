@@ -1,60 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mo1 implements Runnable {
+public final /* synthetic */ class mo1 implements cyc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g16 b;
+    public final /* synthetic */ yx1 b;
 
-    public /* synthetic */ mo1(g16 g16Var, byte b) {
+    public /* synthetic */ mo1(yx1 yx1Var, byte b) {
         this.a = b;
-        this.b = g16Var;
+        this.b = yx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cyc
+    public final Object run() {
         byte b = this.a;
-        g16 g16Var = this.b;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                g16Var.s();
-                break;
-            case 1:
-                g16Var.s();
-                break;
-            case 2:
-                g16Var.s();
-                break;
-            case 3:
-                z06 z06Var = g16Var.m;
-                if (z06Var != null) {
-                    bm.x1(z06Var.getContentView());
-                    break;
-                }
-                break;
-            case 4:
-                z06 z06Var2 = g16Var.m;
-                if (z06Var2 != null) {
-                    bm.x1(z06Var2.getContentView());
-                    break;
-                }
-                break;
-            case 5:
-                z06 z06Var3 = g16Var.m;
-                if (z06Var3 != null) {
-                    bm.x1(z06Var3.getContentView());
-                    break;
-                }
-                break;
-            case 6:
-                g16Var.s();
-                break;
-            case 7:
-                g16Var.s();
-                break;
+                return yx1Var.getSimpleMenuOverlay();
             default:
-                g16Var.v();
-                break;
+                if (ol6.e(65536) && t7c.c()) {
+                    t7c t7cVar = yx1Var.C0;
+                    if (t7cVar == null || t7cVar.e) {
+                        if (yx1Var.getParentActivity() != null && t7c.c() && yx1Var.E0 != null && yx1Var.q1 != null) {
+                            t7c t7cVar2 = yx1Var.C0;
+                            if (t7cVar2 != null) {
+                                cn.F2(t7cVar2);
+                            }
+                            t7c t7cVar3 = new t7c(yx1Var.getParentActivity(), new dl1(yx1Var, r1, (byte) 5));
+                            yx1Var.C0 = t7cVar3;
+                            t7c[] t7cVarArr = {t7cVar3};
+                            lw1 lw1Var = yx1Var.q1;
+                            lw1Var.addView(t7cVar3, lw1Var.indexOfChild(yx1Var.E0) + 1, mgf.c(-1.0f, -1));
+                        }
+                    }
+                    return yx1Var.C0;
+                }
+                return null;
         }
     }
 }

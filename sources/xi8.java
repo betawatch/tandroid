@@ -1,94 +1,66 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class xi8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+public final /* synthetic */ class xi8 implements OnCompleteListener, we, h33 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    public xi8(db4 db4Var, Bitmap bitmap, jya jyaVar, boolean z) {
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (d66 d66Var : db4Var.b) {
-            PointF pointF5 = d66Var.a;
-            int i = d66Var.b;
-            if (i == 4) {
-                pointF = b(pointF5, bitmap, jyaVar, z);
-            } else if (i == 5) {
-                pointF3 = b(pointF5, bitmap, jyaVar, z);
-            } else if (i == 10) {
-                pointF2 = b(pointF5, bitmap, jyaVar, z);
-            } else if (i == 11) {
-                pointF4 = b(pointF5, bitmap, jyaVar, z);
-            }
+    public /* synthetic */ xi8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
+
+    @Override // h33
+    public final void n0(e33 e33Var) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 2:
+                pVar.E0 = e33Var;
+                pVar.f[4].setText(e33Var.a);
+                break;
+            default:
+                pVar.E0 = e33Var;
+                pVar.f[4].setText(e33Var.a);
+                pVar.F0 = e33Var.d;
+                break;
         }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
-            }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            double radians = (float) Math.toRadians(r0 - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 == null || pointF4 == null) {
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        if (!task.isSuccessful()) {
+            tk4.e("isReadyToPay failed", task.getException());
             return;
         }
-        if (pointF3.x < pointF4.x) {
-            PointF pointF8 = pointF4;
-            pointF4 = pointF3;
-            pointF3 = pointF8;
+        FrameLayout frameLayout = this.b.S;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(0);
         }
-        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-        this.f = pointF9;
-        float f2 = this.e * 0.7f;
-        double radians2 = (float) Math.toRadians(this.b + 90.0f);
-        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, jya jyaVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.W0(pVar.V0[0]);
+                break;
+            case 2:
+            default:
+                pVar.R0(true);
+                pVar.M0();
+                break;
+            case 3:
+                pVar.O0(true);
+                break;
         }
-        return new PointF((jyaVar.a * pointF.x) / width, (jyaVar.b * pointF.y) / height);
-    }
-
-    public final PointF a(int i) {
-        if (i == 0) {
-            return this.c;
-        }
-        if (i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.f;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.g;
     }
 }

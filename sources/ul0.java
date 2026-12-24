@@ -1,12 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ul0 extends y1 {
-    public final sl0 a = new sl0();
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 
-    @Override // y1
-    public final ql0 e() {
-        return this.a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ul0 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Handler b;
+
+    public ul0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
+                break;
+            default:
+                this.b = new Handler(Looper.getMainLooper());
+                break;
+        }
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+        }
+    }
+
+    public /* synthetic */ ul0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

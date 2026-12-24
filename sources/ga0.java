@@ -1,53 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ga0 extends z13 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public final String d;
+public final class ga0 implements y68 {
+    public static final ga0 a = new ga0();
+    public static final jj4 b = new jj4("startMs", y50.o(y50.n(fe9.class, new yz(1))));
+    public static final jj4 c = new jj4("endMs", y50.o(y50.n(fe9.class, new yz(2))));
 
-    public ga0(String str, String str2, long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof z13) {
-            ga0 ga0Var = (ga0) ((z13) obj);
-            if (this.a == ga0Var.a && this.b == ga0Var.b && this.c.equals(ga0Var.c)) {
-                String str = ga0Var.d;
-                String str2 = this.d;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        String str = this.d;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
-        sb.append(this.a);
-        sb.append(", size=");
-        sb.append(this.b);
-        sb.append(", name=");
-        sb.append(this.c);
-        sb.append(", uuid=");
-        return o40.l(sb, this.d, "}");
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        qcc qccVar = (qcc) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.g(b, qccVar.a);
+        z68Var.g(c, qccVar.b);
     }
 }

@@ -1,395 +1,281 @@
 // default package
 
-import android.security.keystore.KeyGenParameterSpec;
-import android.text.TextUtils;
-import android.util.Pair;
-import j$.util.Collection;
-import j$.util.stream.Collectors;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.security.KeyStore;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.GCMParameterSpec;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final class tu0 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public String e;
+    public final SensorManager a;
+    public Sensor b;
+    public long c;
+    public Sensor d;
+    public long e;
+    public Sensor f;
+    public Sensor g;
+    public long h;
+    public Sensor i;
+    public long j;
+    public hy0 k;
+    public boolean l;
+    public h00 m;
+    public qu0 o;
+    public qu0 q;
+    public qu0 s;
+    public final pu0 n = new pu0(this, (byte) 0);
+    public final pu0 p = new pu0(this, (byte) 1);
+    public final ru0 r = new ru0(this);
+    public final su0 t = new su0(this);
 
-    public tu0(int i, long j, long j2, boolean z) {
-        this.a = i;
-        this.b = j2;
-        this.c = j;
-        this.d = z;
+    public tu0(Context context) {
+        this.a = (SensorManager) context.getSystemService("sensor");
     }
 
-    public static File b() {
-        try {
-            File filesDir = a.b.getFilesDir();
-            if (filesDir != null) {
-                File file = new File(filesDir, "apps_storage/");
-                file.mkdirs();
-                if (filesDir.exists() || filesDir.mkdirs()) {
-                    if (filesDir.canWrite()) {
-                        return file;
-                    }
-                }
+    public static int a(long j) {
+        if (j >= 160) {
+            return 3;
+        }
+        return j >= 60 ? 2 : 1;
+    }
+
+    public final void b() {
+        if (this.l) {
+            return;
+        }
+        this.l = true;
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            Sensor sensor = this.b;
+            if (sensor != null) {
+                sensorManager.unregisterListener(this.n, sensor);
             }
-        } catch (Exception unused) {
-        }
-        return new File("");
-    }
-
-    public static SecretKey g() {
-        KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-        keyStore.load(null);
-        if (!keyStore.containsAlias("MiniAppsKey")) {
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            keyGenerator.init(new KeyGenParameterSpec.Builder("MiniAppsKey", 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(false).build());
-            keyGenerator.generateKey();
-        }
-        return (SecretKey) keyStore.getKey("MiniAppsKey", null);
-    }
-
-    public static HashMap i() {
-        HashMap hashMap = new HashMap();
-        try {
-            File file = new File(b(), "secure_config.json");
-            FileInputStream fileInputStream = new FileInputStream(file);
-            try {
-                byte[] bArr = new byte[(int) file.length()];
-                fileInputStream.read(bArr);
-                fileInputStream.close();
-                JSONObject jSONObject = new JSONObject(new String(bArr));
-                Iterator<String> keys = jSONObject.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    JSONObject jSONObject2 = jSONObject.getJSONObject(next);
-                    su0 su0Var = new su0();
-                    su0Var.a = next;
-                    su0Var.b = jSONObject2.getLong("user_id");
-                    su0Var.c = jSONObject2.getString("user_name");
-                    su0Var.d = jSONObject2.getLong("created_at");
-                    su0Var.e = jSONObject2.getLong("edited_at");
-                    hashMap.put(next, su0Var);
-                }
-                return hashMap;
-            } catch (OutOfMemoryError e) {
-                zf4.g(e, true);
-                throw new RuntimeException("QUOTA_EXCEEDED");
+            h00 h00Var = this.m;
+            if (h00Var != null) {
+                cn.r(h00Var);
+                this.m = null;
             }
-        } catch (Exception e2) {
-            zf4.g(e2, true);
-            return hashMap;
-        }
-    }
-
-    public static void k(HashMap hashMap) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            for (Map.Entry entry : hashMap.entrySet()) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("user_id", ((su0) entry.getValue()).b);
-                jSONObject2.put("user_name", ((su0) entry.getValue()).c);
-                jSONObject2.put("created_at", ((su0) entry.getValue()).d);
-                jSONObject2.put("edited_at", ((su0) entry.getValue()).e);
-                jSONObject.put((String) entry.getKey(), jSONObject2);
+            Sensor sensor2 = this.d;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(this.p, sensor2);
             }
-            File file = new File(b(), "secure_config.json");
-            byte[] bytes = jSONObject.toString().getBytes();
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            fileOutputStream.write(bytes);
-            fileOutputStream.close();
-        } catch (Exception e) {
-            zf4.g(e, true);
+            qu0 qu0Var = this.o;
+            if (qu0Var != null) {
+                cn.r(qu0Var);
+                this.o = null;
+            }
+            Sensor sensor3 = this.g;
+            ru0 ru0Var = this.r;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(ru0Var, sensor3);
+            }
+            Sensor sensor4 = this.f;
+            if (sensor4 != null) {
+                sensorManager.unregisterListener(ru0Var, sensor4);
+            }
+            qu0 qu0Var2 = this.q;
+            if (qu0Var2 != null) {
+                cn.r(qu0Var2);
+                this.q = null;
+            }
+            Sensor sensor5 = this.i;
+            if (sensor5 != null) {
+                sensorManager.unregisterListener(this.t, sensor5);
+            }
+            qu0 qu0Var3 = this.s;
+            if (qu0Var3 != null) {
+                cn.r(qu0Var3);
+                this.s = null;
+            }
         }
     }
 
-    public final byte[] a(File file) {
-        byte[] bArr;
-        FileInputStream fileInputStream = new FileInputStream(file);
-        int length = (int) file.length();
-        boolean z = this.d;
+    public final boolean c(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.b == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(1);
+            this.b = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.c = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.n, defaultSensor, a(j));
+            }
+        }
+        return true;
+    }
+
+    public final boolean d(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.d == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(4);
+            this.d = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.e = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.p, defaultSensor, a(j));
+            }
+        }
+        return true;
+    }
+
+    public final boolean e(long j, boolean z) {
+        Sensor sensor;
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        su0 su0Var = this.t;
+        ru0 ru0Var = this.r;
         if (z) {
-            int read = fileInputStream.read();
-            bArr = new byte[read];
-            length = (length - 1) - read;
-            fileInputStream.read(bArr);
+            if (this.i != null) {
+                qu0 qu0Var = this.s;
+                if (qu0Var != null) {
+                    cn.r(qu0Var);
+                    this.s = null;
+                }
+                if (!this.l && (sensor = this.i) != null) {
+                    sensorManager.unregisterListener(su0Var, sensor);
+                }
+                this.i = null;
+            }
+            if (this.f == null || this.g == null) {
+                this.g = sensorManager.getDefaultSensor(1);
+                Sensor defaultSensor = sensorManager.getDefaultSensor(2);
+                this.f = defaultSensor;
+                Sensor sensor2 = this.g;
+                if (sensor2 == null || defaultSensor == null) {
+                    return false;
+                }
+                this.h = j;
+                if (!this.l) {
+                    sensorManager.registerListener(ru0Var, sensor2, a(j));
+                    sensorManager.registerListener(ru0Var, this.f, a(j));
+                    return true;
+                }
+            }
         } else {
-            bArr = null;
-        }
-        try {
-            byte[] bArr2 = new byte[length];
-            fileInputStream.read(bArr2);
-            fileInputStream.close();
-            if (!z) {
-                return bArr2;
-            }
-            try {
-                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-                cipher.init(2, g(), new GCMParameterSpec(128, bArr));
-                return cipher.doFinal(bArr2);
-            } catch (Exception e) {
-                zf4.g(e, true);
-                this.l(file, "{}".getBytes());
-                nm4.j("UNKNOWN_ERROR");
-                return null;
-            }
-        } catch (OutOfMemoryError e2) {
-            zf4.g(e2, true);
-            nm4.j("QUOTA_EXCEEDED");
-            return null;
-        }
-    }
-
-    public final File c() {
-        long j;
-        if (this.d && TextUtils.isEmpty(this.e)) {
-            HashMap i = i();
-            Iterator it = i.entrySet().iterator();
-            while (true) {
-                boolean hasNext = it.hasNext();
-                j = this.c;
-                if (!hasNext) {
-                    break;
+            if (this.f != null || this.g != null) {
+                qu0 qu0Var2 = this.q;
+                if (qu0Var2 != null) {
+                    cn.r(qu0Var2);
+                    this.q = null;
                 }
-                Map.Entry entry = (Map.Entry) it.next();
-                if (((su0) entry.getValue()).b == j) {
-                    this.e = (String) entry.getKey();
-                    break;
-                }
-            }
-            if (TextUtils.isEmpty(this.e)) {
-                String uuid = UUID.randomUUID().toString();
-                this.e = uuid;
-                su0 su0Var = new su0();
-                su0Var.a = uuid;
-                su0Var.b = j;
-                su0Var.c = qi3.l(znc.h(this.a).f());
-                long currentTimeMillis = System.currentTimeMillis();
-                su0Var.e = currentTimeMillis;
-                su0Var.d = currentTimeMillis;
-                i.put(this.e, su0Var);
-                k(i);
-            }
-        }
-        return d(this.e);
-    }
-
-    public final File d(String str) {
-        File b = b();
-        StringBuilder sb = new StringBuilder();
-        long j = this.c;
-        boolean z = this.d;
-        Object obj = str;
-        if (!z) {
-            obj = Long.valueOf(j);
-        }
-        sb.append(obj);
-        sb.append("_");
-        long j2 = this.b;
-        sb.append(j2);
-        sb.append(z ? "_s" : "");
-        File file = new File(b, sb.toString());
-        File b2 = b();
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(j2);
-        sb2.append(z ? "_s" : "");
-        File file2 = new File(b2, sb2.toString());
-        if (!file.exists() && file2.exists()) {
-            file2.renameTo(file);
-            return file;
-        }
-        if (z) {
-            File file3 = new File(b(), j + "_" + j2 + "_s");
-            if (!file.exists() && file3.exists()) {
-                file3.renameTo(file);
-            }
-        }
-        return file;
-    }
-
-    public final JSONObject e(File file) {
-        if (!file.exists() || file.length() > 5242880) {
-            return new JSONObject();
-        }
-        try {
-            return new JSONObject(new String(a(file)));
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return new JSONObject();
-        }
-    }
-
-    public final Pair f(String str) {
-        JSONObject e = e(c());
-        String optString = e.optString(str);
-        boolean z = false;
-        if (this.d && optString == null && !e.keys().hasNext()) {
-            HashSet hashSet = new HashSet();
-            for (int i = 0; i < 4; i++) {
-                znc h = znc.h(i);
-                if (h.o()) {
-                    hashSet.add(Long.valueOf(h.e()));
-                }
-            }
-            Iterator it = ((Set) Collection.-EL.stream(i().values()).filter(new qu0(hashSet, (byte) 0)).collect(Collectors.toSet())).iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                }
-                try {
-                    File d = d(((su0) it.next()).a);
-                    if (d.exists() && e(d).has(str)) {
-                        z = true;
-                        break;
+                if (!this.l) {
+                    Sensor sensor3 = this.g;
+                    if (sensor3 != null) {
+                        sensorManager.unregisterListener(ru0Var, sensor3);
                     }
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                }
-            }
-        }
-        return new Pair(optString, Boolean.valueOf(z));
-    }
-
-    public final ArrayList h(String str) {
-        if (e(c()).keys().hasNext()) {
-            nm4.j("STORAGE_NOT_EMPTY");
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < 4; i++) {
-            znc h = znc.h(i);
-            if (h.o()) {
-                hashSet.add(Long.valueOf(h.e()));
-            }
-        }
-        for (su0 su0Var : (Set) Collection.-EL.stream(i().values()).filter(new qu0(hashSet, (byte) 1)).collect(Collectors.toSet())) {
-            try {
-                File d = d(su0Var.a);
-                if (d.exists() && e(d).has(str)) {
-                    arrayList.add(su0Var);
-                }
-            } catch (Exception e) {
-                zf4.g(e, true);
-            }
-        }
-        return arrayList;
-    }
-
-    public final void j(String str) {
-        if (e(c()).keys().hasNext()) {
-            nm4.j("STORAGE_NOT_EMPTY");
-            return;
-        }
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < 4; i++) {
-            znc h = znc.h(i);
-            if (h.o()) {
-                hashSet.add(Long.valueOf(h.e()));
-            }
-        }
-        HashMap i2 = i();
-        su0 su0Var = (su0) i2.get(str);
-        if (su0Var == null) {
-            nm4.j("STORAGE_NOT_FOUND");
-            return;
-        }
-        su0Var.b = this.c;
-        su0Var.c = qi3.l(znc.h(this.a).f());
-        su0Var.e = System.currentTimeMillis();
-        k(i2);
-        this.e = su0Var.a;
-    }
-
-    public final void l(File file, byte[] bArr) {
-        FileOutputStream fileOutputStream = new FileOutputStream(file);
-        if (this.d) {
-            try {
-                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-                cipher.init(1, g());
-                byte[] iv = cipher.getIV();
-                fileOutputStream.write(iv.length);
-                fileOutputStream.write(iv);
-                bArr = cipher.doFinal(bArr);
-            } catch (Exception e) {
-                zf4.g(e, true);
-                nm4.j("UNKNOWN_ERROR");
-                return;
-            }
-        }
-        fileOutputStream.write(bArr);
-        fileOutputStream.close();
-    }
-
-    public final void m(JSONObject jSONObject) {
-        try {
-            byte[] bytes = jSONObject.toString().getBytes();
-            if (bytes.length > 5242880) {
-                nm4.j("QUOTA_EXCEEDED");
-                return;
-            }
-            try {
-                l(c(), bytes);
-            } catch (Exception e) {
-                zf4.g(e, true);
-                nm4.j("UNKNOWN_ERROR");
-            }
-        } catch (Exception e2) {
-            zf4.g(e2, true);
-            nm4.j("UNKNOWN_ERROR");
-        } catch (OutOfMemoryError e3) {
-            zf4.g(e3, true);
-            nm4.j("QUOTA_EXCEEDED");
-        }
-    }
-
-    public final void n(String str, String str2) {
-        if (str2.length() + str.length() > 5242880) {
-            nm4.j("QUOTA_EXCEEDED");
-            return;
-        }
-        JSONObject e = e(c());
-        try {
-            e.put(str, str2);
-            int length = e.length();
-            boolean z = this.d;
-            if (length > 10 && z) {
-                nm4.j("QUOTA_EXCEEDED");
-                return;
-            }
-            m(e);
-            if (z) {
-                try {
-                    HashMap i = i();
-                    su0 su0Var = (su0) i.get(this.e);
-                    if (su0Var != null) {
-                        su0Var.e = System.currentTimeMillis();
-                        k(i);
+                    Sensor sensor4 = this.f;
+                    if (sensor4 != null) {
+                        sensorManager.unregisterListener(ru0Var, sensor4);
                     }
-                } catch (Exception unused) {
+                }
+                this.g = null;
+                this.f = null;
+            }
+            if (this.i == null) {
+                Sensor defaultSensor2 = sensorManager.getDefaultSensor(15);
+                this.i = defaultSensor2;
+                if (defaultSensor2 == null) {
+                    return false;
+                }
+                this.j = j;
+                if (!this.l) {
+                    sensorManager.registerListener(su0Var, defaultSensor2, a(j));
                 }
             }
-        } catch (Exception e2) {
-            zf4.g(e2, true);
-            nm4.j("UNKNOWN_ERROR");
         }
+        return true;
+    }
+
+    public final boolean f() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.b;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.n, sensor);
+        }
+        h00 h00Var = this.m;
+        if (h00Var != null) {
+            cn.r(h00Var);
+            this.m = null;
+        }
+        this.b = null;
+        return true;
+    }
+
+    public final boolean g() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.d;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.p, sensor);
+        }
+        qu0 qu0Var = this.o;
+        if (qu0Var != null) {
+            cn.r(qu0Var);
+            this.o = null;
+        }
+        this.d = null;
+        return true;
+    }
+
+    public final boolean h() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.g;
+        if (sensor == null && this.f == null && this.i == null) {
+            return true;
+        }
+        if (!this.l) {
+            ru0 ru0Var = this.r;
+            if (sensor != null) {
+                sensorManager.unregisterListener(ru0Var, sensor);
+            }
+            Sensor sensor2 = this.f;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(ru0Var, sensor2);
+            }
+            Sensor sensor3 = this.i;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(this.t, sensor3);
+            }
+        }
+        qu0 qu0Var = this.q;
+        if (qu0Var != null) {
+            cn.r(qu0Var);
+            this.q = null;
+        }
+        qu0 qu0Var2 = this.s;
+        if (qu0Var2 != null) {
+            cn.r(qu0Var2);
+            this.s = null;
+        }
+        this.g = null;
+        this.f = null;
+        this.i = null;
+        return true;
     }
 }

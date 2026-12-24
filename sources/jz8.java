@@ -1,112 +1,59 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jz8 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jz8 extends eg2 {
+    public final /* synthetic */ byte Ke;
+    public final /* synthetic */ int Le;
+    public final /* synthetic */ int Me;
 
-    public jz8(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.d = optString2;
-        if (TextUtils.isEmpty(optString)) {
-            vi6.i("Product id cannot be empty.");
-            throw null;
-        }
-        if (TextUtils.isEmpty(optString2)) {
-            vi6.i("Product type cannot be empty.");
-            throw null;
-        }
-        this.e = jSONObject.optString("title");
-        jSONObject.optString("name");
-        jSONObject.optString("description");
-        jSONObject.optString("packageDisplayName");
-        jSONObject.optString("iconUrl");
-        this.f = jSONObject.optString("skuDetailsToken");
-        this.g = jSONObject.optString("serializedDocid");
-        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-        if (optJSONArray != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                arrayList.add(new iz8(optJSONArray.getJSONObject(i)));
-            }
-            this.h = arrayList;
-        } else {
-            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
-        }
-        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-        ArrayList arrayList2 = new ArrayList();
-        if (optJSONArray2 != null) {
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                arrayList2.add(new gz8(optJSONArray2.getJSONObject(i2)));
-            }
-            this.i = arrayList2;
-            return;
-        }
-        if (optJSONObject == null) {
-            this.i = null;
-        } else {
-            arrayList2.add(new gz8(optJSONObject));
-            this.i = arrayList2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jz8(Context context, int i, h8c h8cVar, int i2, int i3, byte b) {
+        super(context, i, false, null, h8cVar);
+        this.Ke = b;
+        this.Le = i2;
+        this.Me = i3;
+    }
+
+    @Override // eg2
+    public final void k1(Canvas canvas) {
+        switch (this.Ke) {
+            case 0:
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.k1(canvas);
+                break;
+            default:
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.k1(canvas);
+                break;
         }
     }
 
-    public final gz8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList == null || arrayList.isEmpty()) {
-            return null;
+    @Override // eg2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.Ke) {
+            case 0:
+                setMeasuredDimension(this.Le, this.Me);
+                break;
+            default:
+                setMeasuredDimension(this.Le, this.Me);
+                break;
         }
-        return (gz8) arrayList.get(0);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof jz8) {
-            return TextUtils.equals(this.a, ((jz8) obj).a);
-        }
-        return false;
+    @Override // eg2, android.view.View
+    public final void setPressed(boolean z) {
+        byte b = this.Ke;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    private final void A4(boolean z) {
     }
 
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        j47.u(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
+    private final void z4(boolean z) {
     }
 }

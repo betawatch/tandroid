@@ -1,45 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qg implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Runnable c;
+public final /* synthetic */ class qg implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vs7 b;
 
-    public /* synthetic */ qg(Runnable runnable, boolean[] zArr) {
-        this.c = runnable;
-        this.b = zArr;
+    public /* synthetic */ qg(vs7 vs7Var, byte b) {
+        this.a = b;
+        this.b = vs7Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        boolean[] zArr = this.b;
+        vs7 vs7Var = this.b;
         switch (b) {
             case 0:
-                if (runnable != null && zArr[0]) {
-                    runnable.run();
-                    break;
-                }
+                vs7Var.p(false);
+                break;
+            case 1:
+                vs7Var.p(false);
                 break;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
+                vs7Var.p(true);
                 break;
         }
-    }
-
-    public /* synthetic */ qg(boolean[] zArr, Runnable runnable) {
-        this.b = zArr;
-        this.c = runnable;
     }
 }

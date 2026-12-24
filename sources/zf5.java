@@ -1,55 +1,445 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tlgen.TLMethod_toncenter_getStreamingUrl;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zf5 extends qe3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final /* synthetic */ jg5 L;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zf5 {
+    public final int a;
+    public final String b;
+    public final c c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public int g;
+    public int h;
+    public int j;
+    public tmd k;
+    public long l;
+    public final vf5 m;
+    public final vf5 n;
+    public final vf5 o;
+    public int i = -1;
+    public final z04 p = new z04(this, 12);
 
-    public zf5(jg5 jg5Var) {
-        this.L = jg5Var;
+    /* JADX WARN: Type inference failed for: r0v1, types: [vf5] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [vf5] */
+    /* JADX WARN: Type inference failed for: r0v3, types: [vf5] */
+    public zf5(int i, String str, c cVar) {
+        final byte b = 0;
+        this.m = new Runnable(this) { // from class: vf5
+            public final /* synthetic */ zf5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                zf5 zf5Var = this.b;
+                switch (b2) {
+                    case 0:
+                        zf5Var.e();
+                        break;
+                    case 1:
+                        if (zf5Var.d) {
+                            zf5Var.d("URL expired; renewing connection");
+                            zf5Var.a();
+                            zf5Var.e();
+                            break;
+                        }
+                        break;
+                    default:
+                        zf5Var.f("connection or subscription timed out");
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.n = new Runnable(this) { // from class: vf5
+            public final /* synthetic */ zf5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                zf5 zf5Var = this.b;
+                switch (b22) {
+                    case 0:
+                        zf5Var.e();
+                        break;
+                    case 1:
+                        if (zf5Var.d) {
+                            zf5Var.d("URL expired; renewing connection");
+                            zf5Var.a();
+                            zf5Var.e();
+                            break;
+                        }
+                        break;
+                    default:
+                        zf5Var.f("connection or subscription timed out");
+                        break;
+                }
+            }
+        };
+        final byte b3 = 2;
+        this.o = new Runnable(this) { // from class: vf5
+            public final /* synthetic */ zf5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                zf5 zf5Var = this.b;
+                switch (b22) {
+                    case 0:
+                        zf5Var.e();
+                        break;
+                    case 1:
+                        if (zf5Var.d) {
+                            zf5Var.d("URL expired; renewing connection");
+                            zf5Var.a();
+                            zf5Var.e();
+                            break;
+                        }
+                        break;
+                    default:
+                        zf5Var.f("connection or subscription timed out");
+                        break;
+                }
+            }
+        };
+        this.a = i;
+        this.b = str;
+        this.c = cVar;
     }
 
-    @Override // qe3, li9
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.F1.invalidate();
+    public static String b(umd umdVar) {
+        String str;
+        av5 av5Var;
+        switch (umdVar.a) {
+            case 1:
+                str = "NOT_IN_CREATED_STATE";
+                break;
+            case 2:
+                str = "SOCKET_INPUT_STREAM_FAILURE";
+                break;
+            case 3:
+                str = "SOCKET_OUTPUT_STREAM_FAILURE";
+                break;
+            case 4:
+                str = "OPENING_HAHDSHAKE_REQUEST_FAILURE";
+                break;
+            case 5:
+                str = "OPENING_HANDSHAKE_RESPONSE_FAILURE";
+                break;
+            case 6:
+                str = "STATUS_LINE_EMPTY";
+                break;
+            case 7:
+                str = "STATUS_LINE_BAD_FORMAT";
+                break;
+            case 8:
+                str = "NOT_SWITCHING_PROTOCOLS";
+                break;
+            case 9:
+                str = "HTTP_HEADER_FAILURE";
+                break;
+            case 10:
+                str = "NO_UPGRADE_HEADER";
+                break;
+            case 11:
+                str = "NO_WEBSOCKET_IN_UPGRADE_HEADER";
+                break;
+            case 12:
+                str = "NO_CONNECTION_HEADER";
+                break;
+            case 13:
+                str = "NO_UPGRADE_IN_CONNECTION_HEADER";
+                break;
+            case 14:
+                str = "NO_SEC_WEBSOCKET_ACCEPT_HEADER";
+                break;
+            case 15:
+                str = "UNEXPECTED_SEC_WEBSOCKET_ACCEPT_HEADER";
+                break;
+            case 16:
+                str = "EXTENSION_PARSE_ERROR";
+                break;
+            case 17:
+                str = "UNSUPPORTED_EXTENSION";
+                break;
+            case 18:
+                str = "EXTENSIONS_CONFLICT";
+                break;
+            case 19:
+                str = "UNSUPPORTED_PROTOCOL";
+                break;
+            case 20:
+                str = "INSUFFICENT_DATA";
+                break;
+            case 21:
+                str = "INVALID_PAYLOAD_LENGTH";
+                break;
+            case 22:
+                str = "TOO_LONG_PAYLOAD";
+                break;
+            case 23:
+                str = "INSUFFICIENT_MEMORY_FOR_PAYLOAD";
+                break;
+            case 24:
+                str = "INTERRUPTED_IN_READING";
+                break;
+            case 25:
+                str = "IO_ERROR_IN_READING";
+                break;
+            case 26:
+                str = "IO_ERROR_IN_WRITING";
+                break;
+            case 27:
+                str = "FLUSH_ERROR";
+                break;
+            case 28:
+                str = "NON_ZERO_RESERVED_BITS";
+                break;
+            case 29:
+                str = "UNEXPECTED_RESERVED_BIT";
+                break;
+            case j38.S /* 30 */:
+                str = "FRAME_MASKED";
+                break;
+            case 31:
+                str = "UNKNOWN_OPCODE";
+                break;
+            case 32:
+                str = "FRAGMENTED_CONTROL_FRAME";
+                break;
+            case 33:
+                str = "UNEXPECTED_CONTINUATION_FRAME";
+                break;
+            case 34:
+                str = "CONTINUATION_NOT_CLOSED";
+                break;
+            case 35:
+                str = "TOO_LONG_CONTROL_FRAME_PAYLOAD";
+                break;
+            case 36:
+                str = "MESSAGE_CONSTRUCTION_ERROR";
+                break;
+            case 37:
+                str = "TEXT_MESSAGE_CONSTRUCTION_ERROR";
+                break;
+            case 38:
+                str = "UNEXPECTED_ERROR_IN_READING_THREAD";
+                break;
+            case 39:
+                str = "UNEXPECTED_ERROR_IN_WRITING_THREAD";
+                break;
+            case 40:
+                str = "PERMESSAGE_DEFLATE_UNSUPPORTED_PARAMETER";
+                break;
+            case 41:
+                str = "PERMESSAGE_DEFLATE_INVALID_MAX_WINDOW_BITS";
+                break;
+            case 42:
+                str = "COMPRESSION_ERROR";
+                break;
+            case 43:
+                str = "DECOMPRESSION_ERROR";
+                break;
+            case 44:
+                str = "SOCKET_CONNECT_ERROR";
+                break;
+            case 45:
+                str = "PROXY_HANDSHAKE_ERROR";
+                break;
+            case 46:
+                str = "SOCKET_OVERLAY_ERROR";
+                break;
+            case 47:
+                str = "SSL_HANDSHAKE_ERROR";
+                break;
+            case 48:
+                str = "NO_MORE_FRAME";
+                break;
+            case 49:
+                str = "HOSTNAME_UNVERIFIED";
+                break;
+            default:
+                str = "null";
+                break;
+        }
+        if (!(umdVar instanceof ja8) || (av5Var = ((ja8) umdVar).b) == null) {
+            return str;
+        }
+        StringBuilder l = y50.l(str, ", HTTP ");
+        l.append(av5Var.b);
+        return l.toString();
     }
 
-    @Override // qe3, li9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
+    public final void a() {
+        StringBuilder sb = new StringBuilder("disconnecting; socket=");
+        sb.append(this.k != null);
+        sb.append(", subscribed=");
+        sb.append(this.e);
+        sb.append(", URL request=");
+        sb.append(this.i);
+        d(sb.toString());
+        this.h++;
+        this.e = false;
+        cn.r(this.m);
+        cn.r(this.n);
+        cn.r(this.o);
+        cn.r(this.p);
+        if (this.i >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.i, true);
+            this.i = -1;
         }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new kd4(this, (byte) 16));
-            this.G.addListener(new xx4(this, (byte) 6));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(a73.f);
-            this.G.start();
-            jg5 jg5Var = this.L;
-            jg5Var.F1.invalidate();
-            jg5Var.P3.invalidate();
+        tmd tmdVar = this.k;
+        this.k = null;
+        if (tmdVar != null) {
+            tmdVar.c();
         }
-        super.m();
+    }
+
+    public final boolean c(tmd tmdVar, int i) {
+        return this.d && this.k == tmdVar && this.h == i;
+    }
+
+    public final void d(String str) {
+        tk4.b("[gram-wallet-streaming] account=" + this.a + " generation=" + this.h + " " + str);
+    }
+
+    public final void e() {
+        if (this.d) {
+            cn.r(this.m);
+            final int i = this.h + 1;
+            this.h = i;
+            final long elapsedRealtime = SystemClock.elapsedRealtime();
+            d("requesting streaming URL; retry=" + this.j);
+            cn.h3(this.o, 30000L);
+            this.i = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TLMethod_toncenter_getStreamingUrl(), new oc((byte) 0), new dyc() { // from class: wf5
+                /* JADX WARN: Multi-variable type inference failed */
+                @Override // dyc
+                public final void a(Object obj, Object obj2) {
+                    zf5 zf5Var = zf5.this;
+                    int i2 = i;
+                    long j = elapsedRealtime;
+                    TL_toncenter.streamingUrl streamingurl = (TL_toncenter.streamingUrl) obj;
+                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                    if (!zf5Var.d || zf5Var.h != i2) {
+                        zf5Var.d("ignoring stale URL response; attempt=" + i2);
+                        return;
+                    }
+                    StringBuilder sb = new StringBuilder("URL response after ");
+                    sb.append(SystemClock.elapsedRealtime() - j);
+                    sb.append(" ms; errorCode=");
+                    sb.append(tL_error == null ? "none" : Integer.valueOf(tL_error.code));
+                    zf5Var.d(sb.toString());
+                    zf5Var.i = -1;
+                    cn.r(zf5Var.o);
+                    if (streamingurl == null || TextUtils.isEmpty(streamingurl.url)) {
+                        zf5Var.f("could not obtain streaming URL");
+                        return;
+                    }
+                    long currentTime = (streamingurl.expires - ConnectionsManager.getInstance(zf5Var.a).getCurrentTime()) * 1000;
+                    zf5Var.d("URL expires=" + streamingurl.expires + ", remaining=" + currentTime + " ms");
+                    if (currentTime <= 0) {
+                        zf5Var.f("received expired streaming URL");
+                        return;
+                    }
+                    cn.h3(zf5Var.n, currentTime);
+                    String str = streamingurl.url;
+                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                    zf5Var.d("opening websocket; attempt=" + i2);
+                    try {
+                        wmd wmdVar = new wmd();
+                        wmdVar.b = (short) 10000;
+                        tmd a = wmdVar.a(str);
+                        zf5Var.k = a;
+                        yf5 yf5Var = new yf5(zf5Var, i2, elapsedRealtime2);
+                        vq4 vq4Var = a.d;
+                        synchronized (((ArrayList) vq4Var.c)) {
+                            ((ArrayList) vq4Var.c).add(yf5Var);
+                            vq4Var.a = true;
+                        }
+                        cn.h3(zf5Var.o, 30000L);
+                        tmd tmdVar = zf5Var.k;
+                        tmdVar.getClass();
+                        int i3 = 0;
+                        px2 px2Var = new px2("ConnectThread", tmdVar, 3, 0 == true ? 1 : 0);
+                        vq4 vq4Var2 = tmdVar.d;
+                        if (vq4Var2 != null) {
+                            ArrayList arrayList = (ArrayList) vq4Var2.r();
+                            int size = arrayList.size();
+                            while (i3 < size) {
+                                Object obj3 = arrayList.get(i3);
+                                i3++;
+                                yf5 yf5Var2 = (yf5) obj3;
+                                try {
+                                    try {
+                                        yf5Var2.getClass();
+                                    } catch (Throwable unused) {
+                                    }
+                                } catch (Throwable unused2) {
+                                    yf5Var2.getClass();
+                                }
+                            }
+                        }
+                        px2Var.start();
+                    } catch (Exception e) {
+                        zf5Var.f("could not open websocket: ".concat(e.getClass().getSimpleName()));
+                    }
+                }
+            });
+        }
+    }
+
+    public final void f(String str) {
+        if (this.d) {
+            a();
+            int i = this.j;
+            this.j = i + 1;
+            long min = Math.min(30000L, 1000 << Math.min(i, 5)) + ((long) (Math.random() * 500.0d));
+            d(str + "; retrying in " + min + " ms");
+            cn.h3(this.m, min);
+        }
+    }
+
+    public final void g(String str) {
+        d("send -> " + str);
+        tmd tmdVar = this.k;
+        tmdVar.getClass();
+        xmd xmdVar = new xmd();
+        xmdVar.a = true;
+        xmdVar.e = 1;
+        if (str == null || str.length() == 0) {
+            xmdVar.g = null;
+        } else {
+            xmdVar.c(du7.a(str));
+        }
+        tmdVar.g(xmdVar);
+    }
+
+    public final void h() {
+        if (this.d) {
+            d("stopping");
+            this.d = false;
+            a();
+        }
     }
 }

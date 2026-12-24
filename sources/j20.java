@@ -1,70 +1,27 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.ContentResolver;
+import android.database.ContentObserver;
+import android.net.Uri;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j20 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g16 b;
-    public final /* synthetic */ g16 c;
+public final class j20 extends ContentObserver {
+    public final ContentResolver a;
+    public final Uri b;
+    public final /* synthetic */ k20 c;
 
-    public /* synthetic */ j20(g16 g16Var, g16 g16Var2, byte b) {
-        this.a = b;
-        this.b = g16Var;
-        this.c = g16Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j20(k20 k20Var, Handler handler, ContentResolver contentResolver, Uri uri) {
+        super(handler);
+        this.c = k20Var;
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g16 g16Var = this.c;
-        g16 g16Var2 = this.b;
-        switch (b) {
-            case 0:
-                g16Var2.N(g16Var);
-                break;
-            case 1:
-                g16Var2.N(g16Var);
-                break;
-            case 2:
-                g16Var2.N(g16Var);
-                break;
-            case 3:
-                g16Var2.N(g16Var);
-                break;
-            case 4:
-                g16Var2.N(g16Var);
-                break;
-            case 5:
-                g16Var2.N(g16Var);
-                break;
-            case 6:
-                g16Var2.N(g16Var);
-                break;
-            case 7:
-                g16Var2.N(g16Var);
-                break;
-            case 8:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                g16Var2.N(g16Var);
-                break;
-            case 9:
-                g16Var2.N(g16Var);
-                break;
-            case 10:
-                g16Var2.N(g16Var);
-                break;
-            case 11:
-                g16Var2.N(g16Var);
-                break;
-            case 12:
-                g16Var2.N(g16Var);
-                break;
-            default:
-                g16Var2.N(g16Var);
-                break;
-        }
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        this.c.p();
     }
 }

@@ -1,79 +1,77 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.R;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ubc implements e6, bk7, o02, l18, sh9 {
-    public final /* synthetic */ scc a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class ubc {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final int[] b = {-16842910};
+    public static final int[] c = {R.attr.state_focused};
+    public static final int[] d = {R.attr.state_pressed};
+    public static final int[] e = {R.attr.state_checked};
+    public static final int[] f = new int[0];
+    public static final int[] g = new int[1];
 
-    public /* synthetic */ ubc(scc sccVar) {
-        this.a = sccVar;
-    }
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        int i = bhdVar.a.f(519).d;
-        scc sccVar = this.a;
-        sccVar.h1 = i;
-        occ occVar = sccVar.s0;
-        if (occVar != null) {
-            occVar.setPadding(0, 0, 0, i);
-        }
-        wac wacVar = sccVar.n;
-        if (wacVar != null) {
-            ((TextView) wacVar.d).setTranslationY((-sccVar.h1) - sccVar.g1);
-        }
-        sccVar.h.setTranslationY(((-sccVar.Y0) - sccVar.h1) - sccVar.g1);
-        sccVar.D0();
-        return bhd.b;
-    }
-
-    @Override // bk7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.L0(tL_error);
-    }
-
-    @Override // e6
-    public final void c(Canvas canvas, float f, Rect rect, Paint paint) {
-        if (hqa.f()) {
-            scc sccVar = this.a;
-            if (sccVar.j1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                sccVar.j1.f(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(xw7.H2);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
-                return;
+    public static void a(Context context, View view) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(qj9.j);
+        try {
+            if (!obtainStyledAttributes.hasValue(j38.B1)) {
+                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
             }
+        } finally {
+            obtainStyledAttributes.recycle();
         }
-        canvas.drawRect(rect, paint);
     }
 
-    @Override // o02
-    public final void d(boolean z, boolean z2) {
-        scc sccVar = this.a;
-        sccVar.V0.j(sccVar.S0.b(), z, z2);
+    public static int b(Context context, int i) {
+        ColorStateList d2 = d(context, i);
+        if (d2 != null && d2.isStateful()) {
+            return d2.getColorForState(b, d2.getDefaultColor());
+        }
+        ThreadLocal threadLocal = a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
+        }
+        context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
+        float f2 = typedValue.getFloat();
+        return or2.p(c(context, i), Math.round(Color.alpha(r4) * f2));
     }
 
-    @Override // sh9
-    public final boolean f(float f, float f2, int i, View view) {
-        return this.a.K0(view, f);
+    public static int c(Context context, int i) {
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            return obtainStyledAttributes.getColor(0, 0);
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
     }
 
-    @Override // sh9
-    public final void g() {
-    }
-
-    @Override // sh9
-    public final void m(float f) {
+    public static ColorStateList d(Context context, int i) {
+        ColorStateList colorStateList;
+        int resourceId;
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = ue.g(context, resourceId)) == null) {
+                colorStateList = obtainStyledAttributes.getColorStateList(0);
+            }
+            return colorStateList;
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
     }
 }

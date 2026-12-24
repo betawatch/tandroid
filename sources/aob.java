@@ -1,171 +1,190 @@
 // default package
 
-import android.view.GestureDetector;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class aob implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ qob a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class aob extends FrameLayout {
+    public int a;
+    public final RectF b;
+    public boolean c;
+    public Boolean d;
+    public final /* synthetic */ iob e;
 
-    public aob(qob qobVar) {
-        this.a = qobVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aob(iob iobVar, Context context) {
+        super(context);
+        this.e = iobVar;
+        this.b = new RectF();
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        qob qobVar = this.a;
-        qobVar.g1 = false;
-        return !qobVar.v(qobVar.s, motionEvent.getX(), motionEvent.getY(), false);
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        qob qobVar = this.a;
-        if (qobVar.a0 != 0.0f && qobVar.u1 == null && f2 < -1000.0f && !qobVar.b0) {
-            qobVar.b0 = true;
-            try {
-                qobVar.s.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            qobVar.R();
-        }
-        if (qobVar.f0 != 0.0f) {
-            if (f2 < -1000.0f) {
-                qobVar.k(true);
-            } else if (f2 > 1000.0f) {
-                qobVar.k(false);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        iob iobVar = this.e;
+        int M = cn.M(6.0f) + (iobVar.X1 - iobVar.u0);
+        int M2 = (iobVar.X1 - iobVar.u0) - cn.M(13.0f);
+        int i2 = cn.m;
+        int i3 = M2 + i2;
+        int i4 = M + i2;
+        if (this.c) {
+            int i5 = iobVar.u0;
+            int i6 = i2 << 1;
+            if (i3 + i5 < i6) {
+                i3 -= Math.min(i2, (i6 - i3) - i5);
+                f = 1.0f - Math.min(1.0f, (r3 << 1) / cn.m);
             } else {
-                qobVar.k(qobVar.x.f > 0.5f);
+                f = 1.0f;
             }
+            int i7 = iobVar.u0;
+            int i8 = i3 + i7;
+            int i9 = cn.m;
+            i = i8 < i9 ? Math.min(i9, (i9 - i3) - i7) : 0;
+        } else {
+            i = 0;
+            f = 1.0f;
         }
-        qobVar.g1 = true;
-        return false;
+        iobVar.t0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
+        iobVar.t0.draw(canvas);
+        RectF rectF = this.b;
+        if (f != 1.0f) {
+            l8c.q0.setColor(l8c.u0(l8c.b5, iobVar.K0));
+            rectF.set(iobVar.v0, iobVar.u0 + i3, getMeasuredWidth() - iobVar.v0, cn.M(24.0f) + iobVar.u0 + i3);
+            canvas.drawRoundRect(rectF, cn.M(12.0f) * f, cn.M(12.0f) * f, l8c.q0);
+        }
+        int M3 = cn.M(36.0f);
+        rectF.set((getMeasuredWidth() - M3) / 2, i4, (getMeasuredWidth() + M3) / 2, cn.M(4.0f) + i4);
+        l8c.q0.setColor(l8c.u0(l8c.rj, iobVar.K0));
+        l8c.q0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - cn.m) / cn.M(16.0f))) * r1.getAlpha()));
+        canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), l8c.q0);
+        boolean z = i > cn.m / 2;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = cn.B(l8c.u0(l8c.b5, iobVar.K0)) > 0.721f;
+            boolean z3 = cn.B(l8c.s(l8c.u0(l8c.m8, iobVar.K0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            cn.r3(iobVar.getWindow(), z2);
+        }
+        if (i > 0) {
+            l8c.q0.setColor(l8c.u0(l8c.b5, iobVar.K0));
+            canvas.drawRect(iobVar.v0, cn.m - i, getMeasuredWidth() - iobVar.v0, cn.m, l8c.q0);
+        }
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        b41 b41Var;
-        qob qobVar = this.a;
-        if (!qobVar.k0) {
-            return false;
-        }
-        if (qobVar.m0) {
-            qobVar.a0 += f2;
-            float M = bm.M(200.0f);
-            if (qobVar.a0 > M && !qobVar.b0) {
-                qobVar.b0 = true;
-                qobVar.R();
-                try {
-                    qobVar.s.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            qobVar.e0 = Utilities.i(qobVar.a0 / M, 1.0f, 0.0f);
-            if (qobVar.o0.getCurrentPeerView() != null) {
-                qobVar.o0.getCurrentPeerView().invalidate();
-            }
-            if (qobVar.a0 < 0.0f) {
-                qobVar.a0 = 0.0f;
-                qobVar.m0 = false;
-            }
-            return true;
-        }
-        if (qobVar.d0) {
-            float f4 = qobVar.f0;
-            if (f4 <= qobVar.x.c || f2 <= 0.0f) {
-                qobVar.f0 = f4 + f2;
-            } else {
-                qobVar.f0 = (0.05f * f2) + f4;
-            }
-            eob eobVar = qobVar.s;
-            b41 b41Var2 = b41.x;
-            if (b41Var2 != null && b41Var2.h == eobVar) {
-                b41Var2.b();
-            }
-            if (qobVar.o0.getCurrentPeerView() != null) {
-                qobVar.o0.getCurrentPeerView().invalidate();
-            }
-            qobVar.w.invalidate();
-            if (qobVar.f0 < 0.0f) {
-                qobVar.f0 = 0.0f;
-                qobVar.d0 = false;
-            }
-            return true;
-        }
-        if (qobVar.W > 0.8f) {
-            float f5 = -f2;
-            if ((f5 > 0.0f && qobVar.X > 0.0f) || (f5 < 0.0f && qobVar.X < 0.0f)) {
-                f3 = 0.3f;
-                qobVar.X -= f2 * f3;
-                eob eobVar2 = qobVar.s;
-                b41Var = b41.x;
-                if (b41Var != null && b41Var.h == eobVar2) {
-                    b41Var.b();
-                }
-                qobVar.V();
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            iob iobVar = this.e;
+            if (iobVar.X1 != 0 && motionEvent.getY() < iobVar.X1) {
+                iobVar.dismiss();
                 return true;
             }
         }
-        f3 = 0.6f;
-        qobVar.X -= f2 * f3;
-        eob eobVar22 = qobVar.s;
-        b41Var = b41.x;
-        if (b41Var != null) {
-            b41Var.b();
-        }
-        qobVar.V();
-        return true;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        vg8 currentPeerView;
-        qob qobVar = this.a;
-        if (qobVar.f0 == 0.0f && qobVar.g0) {
-            if (qobVar.y || qobVar.L0 || qobVar.m1 || qobVar.i1 || qobVar.j1) {
-                gob gobVar = qobVar.o0;
-                if (gobVar != null && (currentPeerView = gobVar.getCurrentPeerView()) != null) {
-                    currentPeerView.c0();
-                }
-            } else {
-                vg8 x = qobVar.x();
-                if (x == null || !x.p1.f) {
-                    boolean z = motionEvent.getX() > ((float) qobVar.w.getMeasuredWidth()) * 0.33f;
-                    vg8 currentPeerView2 = qobVar.o0.getCurrentPeerView();
-                    if (currentPeerView2 != null && !currentPeerView2.T0(z)) {
-                        if (qobVar.o0.E(z)) {
-                            gob gobVar2 = qobVar.o0;
-                            gobVar2.M0 = true;
-                            gobVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                            uva uvaVar = gobVar2.N0;
-                            bm.r(uvaVar);
-                            bm.h3(uvaVar, 150L);
-                            return false;
-                        }
-                        if (z) {
-                            qobVar.o(true);
-                            return false;
-                        }
-                        pob pobVar = qobVar.A0;
-                        if (pobVar != null) {
-                            pobVar.loopBack();
-                            return false;
-                        }
-                    }
-                }
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.a;
+        int i6 = i3 - i;
+        iob iobVar = this.e;
+        if (i5 != i6) {
+            this.a = i6;
+            eob eobVar = iobVar.m1;
+            if (eobVar != null && iobVar.P1 != null) {
+                eobVar.f();
             }
         }
-        return false;
+        super.onLayout(z, i, i2, i3, i4);
+        iobVar.Q0();
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int max;
+        int i3;
+        int i4;
+        int size = View.MeasureSpec.getSize(i2);
+        iob iobVar = this.e;
+        ArrayList arrayList = iobVar.Q1;
+        iobVar.Z1 = true;
+        int i5 = iobVar.v0;
+        setPadding(i5, cn.m, i5, 0);
+        iobVar.Z1 = false;
+        if (iobVar.G0()) {
+            int measuredWidth = iobVar.l1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = cn.q.x;
+            }
+            iobVar.m1.d = Math.max(1, measuredWidth / cn.M(cn.S1() ? 60.0f : 45.0f));
+            int size2 = (View.MeasureSpec.getSize(i) - cn.M(36.0f)) / iobVar.m1.d;
+            iobVar.H1 = size2;
+            iobVar.I1 = size2;
+        } else {
+            iobVar.m1.d = 5;
+            iobVar.H1 = (View.MeasureSpec.getSize(i) - cn.M(36.0f)) / iobVar.m1.d;
+            iobVar.I1 = cn.M(82.0f);
+        }
+        float f = iobVar.m1.d;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) iobVar.l1.getLayoutParams();
+        if (arrayList != null) {
+            i4 = (Math.max(3, (int) Math.ceil(arrayList.size() / f)) * iobVar.I1) + cn.M(48.0f) + marginLayoutParams.bottomMargin + iobVar.u0 + cn.m;
+        } else {
+            if (iobVar.P1 != null) {
+                i3 = (iobVar.m1.n * iobVar.I1) + (iobVar.P1.size() * cn.M(60.0f)) + cn.M(8.0f) + marginLayoutParams.bottomMargin + iobVar.u0;
+                max = cn.M(24.0f);
+            } else {
+                max = (Math.max(iobVar.G0() ? 2 : 3, iobVar.L1 != null ? (int) Math.ceil(r4.documents.size() / f) : 0) * iobVar.I1) + cn.M(48.0f) + marginLayoutParams.bottomMargin + iobVar.u0;
+                i3 = cn.m;
+            }
+            i4 = i3 + max;
+        }
+        if (iobVar.G0()) {
+            i4 = (int) ((iobVar.I1 * 0.15f) + i4);
+        }
+        float f2 = size / 5.0f;
+        int i6 = ((double) i4) < ((double) f2) * 3.2d ? 0 : (int) (f2 * 2.0f);
+        if (i6 != 0 && i4 < size) {
+            i6 -= size - i4;
+        }
+        if (i6 == 0) {
+            i6 = iobVar.u0;
+        }
+        if (iobVar.P1 != null) {
+            i6 += cn.M(8.0f);
+        }
+        if (iobVar.l1.getPaddingTop() != i6) {
+            iobVar.Z1 = true;
+            iobVar.l1.setPadding(cn.M(10.0f), i6, cn.M(10.0f), cn.M(8.0f));
+            iobVar.D1.setPadding(0, i6, 0, 0);
+            iobVar.Z1 = false;
+        }
+        this.c = i4 >= size;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i4, size), TLObject.FLAG_30));
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.e.L && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.e.Z1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

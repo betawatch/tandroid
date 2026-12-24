@@ -1,156 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class rfb extends e74 {
-    public final TLRPC.Document s0;
-    public final Object t0;
-    public final int u0;
-    public boolean v0;
-    public final gn w0;
-    public final jya x0;
-    public final bm6 y0;
-    public final ImageReceiver z0;
+public final /* synthetic */ class rfb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ej2 b;
 
-    public rfb(Context context, PointF pointF, float f, float f2, jya jyaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF);
-        this.u0 = -1;
-        this.v0 = false;
-        this.z0 = new ImageReceiver(null);
-        setRotation(f);
-        setScale(f2);
-        this.s0 = document;
-        this.x0 = jyaVar;
-        this.t0 = obj;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
+    public /* synthetic */ rfb(ej2 ej2Var, byte b) {
+        this.a = b;
+        this.b = ej2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ej2 ej2Var = this.b;
+        switch (b) {
+            case 0:
+                ej2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
                 break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                TLRPC.TL_maskCoords tL_maskCoords = documentAttribute.mask_coords;
-                if (tL_maskCoords != null) {
-                    this.u0 = tL_maskCoords.n;
-                }
-            } else {
-                i++;
-            }
-        }
-        bm6 bm6Var = new bm6(this, context);
-        this.y0 = bm6Var;
-        addView(bm6Var, o6f.c(-1.0f, -1));
-        this.w0 = new gn(bm6Var, 0L, 500L, a73.h);
-        ImageReceiver imageReceiver = this.z0;
-        imageReceiver.S0 = true;
-        imageReceiver.K0 = true;
-        imageReceiver.n0(bm6Var);
-        this.z0.Z(gu5.b(document), null, gu5.c(uf4.y(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
-        this.z0.h1 = new eea(this, (byte) 19);
-        k();
-    }
-
-    @Override // e74
-    public final d74 a() {
-        se9 se9Var = new se9(this, getContext(), (byte) 2);
-        se9Var.r = new RectF();
-        return se9Var;
-    }
-
-    public int getAnchor() {
-        return this.u0;
-    }
-
-    public jya getBaseSize() {
-        return this.x0;
-    }
-
-    public long getDuration() {
-        ImageReceiver imageReceiver = this.z0;
-        cd9 x = imageReceiver.x();
-        if (x != null) {
-            return x.n();
-        }
-        if (imageReceiver.l() != null) {
-            return r2.d[4];
-        }
-        return 0L;
-    }
-
-    public Object getParentObject() {
-        return this.t0;
-    }
-
-    @Override // e74
-    public yg9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new yg9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.5f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new yg9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.s0;
-    }
-
-    @Override // e74
-    public final void k() {
-        jya jyaVar = this.x0;
-        float f = jyaVar.a / 2.0f;
-        float f2 = jyaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.z0.H();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.z0.J();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        jya jyaVar = this.x0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) jyaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) jyaVar.b, TLObject.FLAG_30));
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.v0;
-        this.v0 = z2;
-        if (!z) {
-            this.w0.g(z2, true);
-        }
-        this.y0.invalidate();
-    }
-
-    public void q(cd9 cd9Var) {
-    }
-
-    public rfb(Context context, rfb rfbVar, PointF pointF) {
-        this(context, pointF, rfbVar.getRotation(), rfbVar.getScale(), rfbVar.x0, rfbVar.s0, rfbVar.t0);
-        if (rfbVar.v0) {
-            r(false);
+            case 1:
+                ej2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                break;
+            case 2:
+                ej2Var.a(Boolean.FALSE, null);
+                break;
+            default:
+                cn.g3(new rfb(ej2Var, (byte) 2));
+                break;
         }
     }
 }

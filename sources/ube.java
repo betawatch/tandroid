@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ube implements m08 {
-    public static final ube a = new ube();
+public interface ube {
+    public static final /* synthetic */ int G = 0;
 
     static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        hbe.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", rcf.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", rcf.d, "com.android.vending.billing.ALTERNATIVE_BILLING", rcf.e}, null);
     }
 }

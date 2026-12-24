@@ -1,63 +1,56 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class vxa extends li9 {
-    public boolean m;
-    public boolean n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vxa extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public vxa() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    static {
+        gtc.h(new vxa());
     }
 
-    @Override // li9
-    public boolean a(cj9 cj9Var, mb9 mb9Var, mb9 mb9Var2) {
-        int i;
-        int i2;
-        if (mb9Var != null && ((i = mb9Var.b) != (i2 = mb9Var2.b) || mb9Var.c != mb9Var2.c || this.n)) {
-            return r(cj9Var, mb9Var, i, mb9Var.c, i2, mb9Var2.c);
+    public static htc i(r17 r17Var, lyc lycVar) {
+        htc M = htc.M(vxa.class);
+        M.H = r17Var;
+        M.I = lycVar;
+        return M;
+    }
+
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        wxa wxaVar = (wxa) view;
+        Object obj = htcVar.H;
+        if (obj instanceof fi7) {
+            wxaVar.f((fi7) obj, z);
+        } else if (obj instanceof r17) {
+            r17 r17Var = (r17) obj;
+            wxaVar.setTag(r17Var);
+            wxaVar.f(r17Var.e, z);
         }
-        p(cj9Var);
-        return true;
+        Object obj2 = htcVar.I;
+        if (obj2 instanceof lyc) {
+            wxaVar.setNeedPlayMessageListener((lyc) obj2);
+        }
+        wxaVar.e(htcVar.e, false);
     }
 
-    public abstract void p(cj9 cj9Var);
-
-    public abstract boolean q(cj9 cj9Var, cj9 cj9Var2, mb9 mb9Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(cj9 cj9Var, mb9 mb9Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(cj9 cj9Var, mb9 mb9Var);
-
-    public boolean t(cj9 cj9Var) {
-        return !this.m || cj9Var.h();
+    @Override // gtc
+    public final boolean c(htc htcVar, htc htcVar2) {
+        return htcVar.d == htcVar2.d && htcVar.H == htcVar2.H;
     }
 
-    public final void u(cj9 cj9Var) {
-        w(cj9Var);
-        d(cj9Var);
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        wxa wxaVar = new wxa(0, h8cVar, context);
+        wxaVar.setCheckForButtonPress(true);
+        return wxaVar;
     }
 
-    public final void v(cj9 cj9Var) {
-        x(cj9Var);
-        d(cj9Var);
-    }
-
-    public abstract void y();
-
-    public void w(cj9 cj9Var) {
-    }
-
-    public void x(cj9 cj9Var) {
+    @Override // gtc
+    public final boolean e(htc htcVar, htc htcVar2) {
+        return htcVar.d == htcVar2.d && htcVar.H == htcVar2.H;
     }
 }

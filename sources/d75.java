@@ -1,270 +1,137 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import com.google.android.gms.maps.model.CameraPosition;
-import com.google.android.gms.maps.model.LatLng;
-import java.util.HashMap;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class d75 {
-    public xq4 a;
-    public HashMap b;
-    public HashMap c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class d75 extends LinearLayout {
+    public final up4 a;
+    public final io0 b;
+    public final int c;
+    public final h8c d;
+    public int e;
+    public int f;
+    public final TextView h;
+    public final c75 n;
+    public boolean r;
+    public float s;
+    public ValueAnimator w;
+    public dp4 x;
 
-    public final c75 a(gm3 gm3Var) {
-        nod t0gVar;
-        xq4 xq4Var = this.a;
-        bt6 bt6Var = (bt6) gm3Var.b;
-        xq4Var.getClass();
-        try {
-            saf.i(bt6Var, "MarkerOptions must not be null.");
-            epe epeVar = (epe) xq4Var.b;
-            Parcel R = epeVar.R();
-            xzd.b(R, bt6Var);
-            Parcel Q = epeVar.Q(R, 11);
-            IBinder readStrongBinder = Q.readStrongBinder();
-            int i = a1g.b;
-            if (readStrongBinder == null) {
-                t0gVar = null;
-            } else {
-                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
-                t0gVar = queryLocalInterface instanceof nod ? (nod) queryLocalInterface : new t0g(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
-            }
-            Q.recycle();
-            at6 at6Var = t0gVar != null ? new at6(t0gVar) : null;
-            c75 c75Var = new c75(at6Var);
-            this.b.put(at6Var, c75Var);
-            return c75Var;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
-        }
+    public d75(Context context, h8c h8cVar, up4 up4Var, ko0 ko0Var, int i) {
+        super(context);
+        this.s = -1.0f;
+        this.a = up4Var;
+        this.c = i;
+        io0 c = ko0Var.c(this, fie.m(h8cVar), false);
+        c.s(cn.M(18.0f));
+        c.r(i);
+        this.b = c;
+        setOrientation(1);
+        setWillNotDraw(false);
+        setPadding(cn.M(7.0f) + i, cn.M(2.0f) + i, cn.M(7.0f) + i, cn.M(7.0f) + i);
+        setClickable(true);
+        this.d = h8cVar;
+        this.e = l8c.u0(l8c.A6, h8cVar);
+        this.f = l8c.u0(l8c.s6, h8cVar);
+        FrameLayout frameLayout = new FrameLayout(context);
+        TextView textView = new TextView(context);
+        this.h = textView;
+        ax2.t(textView, 1, 13.0f);
+        textView.setTextColor(this.f);
+        textView.setText(xo6.M0(2131745931, null));
+        frameLayout.addView(textView, mgf.d(-2, -2.0f, 19, 5.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, mgf.o(-1, 30));
+        c75 c75Var = new c75(context, (byte) 0);
+        this.n = c75Var;
+        addView(c75Var, mgf.o(-1, -2));
     }
 
-    public final void b(pq5 pq5Var) {
-        xq4 xq4Var = this.a;
-        dl0 dl0Var = ((a75) pq5Var).a;
-        xq4Var.getClass();
-        try {
-            saf.i(dl0Var, "CameraUpdate must not be null.");
-            epe epeVar = (epe) xq4Var.b;
-            xr5 xr5Var = dl0Var.a;
-            Parcel R = epeVar.R();
-            xzd.c(R, xr5Var);
-            epeVar.V(R, 5);
-        } catch (RemoteException e) {
-            hed.f(e);
-        }
+    public final LinearLayout a() {
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(cn.M(12.0f), 0, cn.M(12.0f), 0);
+        linearLayout.setBackground(b());
+        anf.b(linearLayout, 0.04f, 1.5f);
+        return linearLayout;
     }
 
-    public final void c(pq5 pq5Var) {
-        xq4 xq4Var = this.a;
-        dl0 dl0Var = ((a75) pq5Var).a;
-        xq4Var.getClass();
-        try {
-            saf.i(dl0Var, "CameraUpdate must not be null.");
-            epe epeVar = (epe) xq4Var.b;
-            xr5 xr5Var = dl0Var.a;
-            Parcel R = epeVar.R();
-            xzd.c(R, xr5Var);
-            R.writeInt(500);
-            xzd.c(R, null);
-            epeVar.V(R, 7);
-        } catch (RemoteException e) {
-            hed.f(e);
-        }
+    public final LayerDrawable b() {
+        return new LayerDrawable(new Drawable[]{l8c.Z(cn.M(14.0f), l8c.q1(0.06f, this.e)), l8c.W(l8c.q1(0.1f, this.e), cn.M(14.0f), cn.M(14.0f))});
     }
 
-    public final r15 d() {
-        xq4 xq4Var = this.a;
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            Parcel Q = epeVar.Q(epeVar.R(), 1);
-            Parcelable.Creator<CameraPosition> creator = CameraPosition.CREATOR;
-            int i = xzd.a;
-            CameraPosition createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
-            Q.recycle();
-            LatLng latLng = createFromParcel.a;
-            xq5 xq5Var = new xq5(latLng.a, latLng.b);
-            float f = createFromParcel.b;
-            r15 r15Var = new r15();
-            r15Var.b = xq5Var;
-            r15Var.a = f;
-            return r15Var;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
-        }
+    public final b75 c(String str) {
+        b75 b75Var = new b75(getContext());
+        b75Var.setTextSize(1, 14.0f);
+        b75Var.setTypeface(cn.o());
+        b75Var.setTextColor(this.e);
+        b75Var.setText(str);
+        return b75Var;
     }
 
-    public final float e() {
-        xq4 xq4Var = this.a;
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            Parcel Q = epeVar.Q(epeVar.R(), 2);
-            float readFloat = Q.readFloat();
-            Q.recycle();
-            return readFloat;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return 0.0f;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float width = getWidth();
+        float f = this.s;
+        if (f < 0.0f) {
+            f = getHeight();
         }
+        canvas.clipRect(0.0f, 0.0f, width, f);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public final float f() {
-        xq4 xq4Var = this.a;
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            Parcel Q = epeVar.Q(epeVar.R(), 3);
-            float readFloat = Q.readFloat();
-            Q.recycle();
-            return readFloat;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return 0.0f;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() != 0 || kcf.a(this, motionEvent, this.c)) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
     }
 
-    public final zd3 g() {
-        mzd mzdVar;
-        xq4 xq4Var = this.a;
-        xq4Var.getClass();
-        try {
-            k59 k59Var = (k59) xq4Var.c;
-            if (k59Var == null) {
-                epe epeVar = (epe) xq4Var.b;
-                Parcel Q = epeVar.Q(epeVar.R(), 25);
-                IBinder readStrongBinder = Q.readStrongBinder();
-                if (readStrongBinder == null) {
-                    mzdVar = null;
-                } else {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IUiSettingsDelegate");
-                    mzdVar = queryLocalInterface instanceof mzd ? (mzd) queryLocalInterface : new mzd(readStrongBinder, "com.google.android.gms.maps.internal.IUiSettingsDelegate", (byte) 6);
-                }
-                Q.recycle();
-                k59Var = new k59((Object) mzdVar, (byte) 20);
-                xq4Var.c = k59Var;
-            }
-            zd3 zd3Var = new zd3();
-            zd3Var.a = k59Var;
-            return zd3Var;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
-        }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = getWidth();
+        float f = this.s;
+        int height = f < 0.0f ? getHeight() : Math.round(f);
+        io0 io0Var = this.b;
+        io0Var.setBounds(0, 0, width, height);
+        io0Var.draw(canvas);
     }
 
-    public final void h(pq5 pq5Var) {
-        xq4 xq4Var = this.a;
-        dl0 dl0Var = ((a75) pq5Var).a;
-        xq4Var.getClass();
-        try {
-            saf.i(dl0Var, "CameraUpdate must not be null.");
-            epe epeVar = (epe) xq4Var.b;
-            xr5 xr5Var = dl0Var.a;
-            Parcel R = epeVar.R();
-            xzd.c(R, xr5Var);
-            epeVar.V(R, 4);
-        } catch (RemoteException e) {
-            hed.f(e);
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    public final void i(tq5 tq5Var) {
-        xq4 xq4Var = this.a;
-        is6 is6Var = tq5Var == null ? null : ((e75) tq5Var).a;
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            Parcel R = epeVar.R();
-            xzd.b(R, is6Var);
-            Parcel Q = epeVar.Q(R, 91);
-            Q.readInt();
-            Q.recycle();
-        } catch (RemoteException e) {
-            hed.f(e);
-        }
-    }
-
-    public final void j(int i) {
-        xq4 xq4Var = this.a;
-        if (i == 0) {
-            xq4Var.m0(1);
-        } else if (i == 1) {
-            xq4Var.m0(2);
-        } else {
-            if (i != 2) {
+        if (this.r && i4 > 0) {
+            float f = this.s;
+            if (f >= 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, i2);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new nh4((Object) this, (byte) 15));
+                this.w.setDuration(240L);
+                this.w.setInterpolator(m93.h);
+                this.w.start();
                 return;
             }
-            xq4Var.m0(4);
         }
-    }
-
-    public final void k(boolean z) {
-        xq4 xq4Var = this.a;
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            Parcel R = epeVar.R();
-            int i = xzd.a;
-            R.writeInt(z ? 1 : 0);
-            epeVar.V(R, 22);
-        } catch (RemoteException e) {
-            hed.f(e);
-        }
-    }
-
-    public final void l(yq5 yq5Var) {
-        xq4 xq4Var = this.a;
-        c45 c45Var = new c45((Object) yq5Var, (byte) 7);
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            wnd wndVar = new wnd(c45Var, 0);
-            Parcel R = epeVar.R();
-            xzd.c(R, wndVar);
-            epeVar.V(R, 96);
-        } catch (RemoteException e) {
-            hed.f(e);
-        }
-    }
-
-    public final void m(i32 i32Var) {
-        xq4 xq4Var = this.a;
-        c45 c45Var = new c45(this, i32Var);
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            wnd wndVar = new wnd(c45Var);
-            Parcel R = epeVar.R();
-            xzd.c(R, wndVar);
-            epeVar.V(R, 30);
-        } catch (RemoteException e) {
-            hed.f(e);
-        }
-    }
-
-    public final void n(int i, int i2, int i3, int i4) {
-        xq4 xq4Var = this.a;
-        xq4Var.getClass();
-        try {
-            epe epeVar = (epe) xq4Var.b;
-            Parcel R = epeVar.R();
-            R.writeInt(i);
-            R.writeInt(i2);
-            R.writeInt(i3);
-            R.writeInt(i4);
-            epeVar.V(R, 39);
-        } catch (RemoteException e) {
-            hed.f(e);
+        this.s = i2;
+        dp4 dp4Var = this.x;
+        if (dp4Var != null) {
+            dp4Var.run();
         }
     }
 }

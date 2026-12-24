@@ -1,31 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.content.Context;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class z09 extends x19 {
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        hm hmVar;
-        super.dispatchDraw(canvas);
-        qm qmVar = this.e;
-        if (qmVar == null || (hmVar = qmVar.k) == null) {
-            return;
-        }
-        hmVar.u0(false);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z09 extends dc6 implements a15 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z09(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!getImageReceiver().D()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-            return;
+    @Override // a15
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return f6f.a(context, ((String) ((of6) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
-        accessibilityNodeInfo.setText(wi6.M0(2131754793, null));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, wi6.M0(2131747410, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, wi6.M0(2131754813, null)));
     }
 }

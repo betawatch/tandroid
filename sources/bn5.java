@@ -1,20 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class bn5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, xw7.C4, 10, -2013375, -1482439, -7666429, 500, 900, xw7.d3, 7, -1214690, -1214690, -6606592, xw7.Y3, 600, xw7.f2, 4, -1926647, -1926647, -6668800, 100, xw7.W4, xw7.u1, 3, -12539616, -12539616, -15244800, 50, xw7.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+public final class bn5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fn5 b;
+
+    public /* synthetic */ bn5(fn5 fn5Var, byte b) {
+        this.a = b;
+        this.b = fn5Var;
     }
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = pk7.u1(i).W3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fn5 fn5Var = this.b;
+        switch (b) {
+            case 0:
+                fn5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fn5Var.i();
+                dn5 dn5Var = fn5Var.a;
+                if (dn5Var.getParent() != null) {
+                    fn5Var.n.updateViewLayout(dn5Var, fn5Var.s);
+                    break;
+                }
+                break;
+            default:
+                fn5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dn5 dn5Var2 = fn5Var.a;
+                if (dn5Var2.getParent() != null) {
+                    fn5Var.n.updateViewLayout(dn5Var2, fn5Var.s);
+                    break;
+                }
+                break;
         }
-        return 0;
     }
 }

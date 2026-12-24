@@ -1,37 +1,24 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tga implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pia b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ List d;
+public final class tga extends TLObject {
+    public final uga a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public /* synthetic */ tga(pia piaVar, String str, List list, byte b) {
-        this.a = b;
-        this.b = piaVar;
+    public tga(uga ugaVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = ugaVar;
+        this.b = tL_secureFile;
         this.c = str;
-        this.d = list;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        pia piaVar = this.b;
-        switch (b) {
-            case 0:
-                piaVar.r.remove(str);
-                list.remove(str);
-                break;
-            default:
-                piaVar.r.remove(str);
-                list.remove(str);
-                break;
-        }
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

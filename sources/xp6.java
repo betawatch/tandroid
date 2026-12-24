@@ -1,42 +1,36 @@
 // default package
 
-import java.io.File;
-import java.io.FileInputStream;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class xp6 extends FileInputStream {
-    public final long a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xp6 extends a2b {
+    public final /* synthetic */ eq6 n2;
 
-    public xp6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j <= 0 || skip(j) == j) {
-            return;
-        }
-        nm4.j("BoundedInputStream failed to skip");
-        throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xp6(eq6 eq6Var, Context context, s1b s1bVar, eq6 eq6Var2, wp6 wp6Var, h8c h8cVar) {
+        super(context, 0L, s1bVar, 0, null, null, null, 8, 0, eq6Var2, wp6Var, 0, h8cVar, null);
+        this.n2 = eq6Var;
     }
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
-        }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
+    @Override // a2b
+    public final boolean I() {
+        return true;
     }
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
-        }
-        return super.read();
+    @Override // a2b
+    public final int O0() {
+        return 32;
+    }
+
+    @Override // a2b
+    public final int f1() {
+        return 3;
+    }
+
+    @Override // a2b
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.n2.W0;
     }
 }

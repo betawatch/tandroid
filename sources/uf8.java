@@ -1,53 +1,46 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class uf8 implements r42 {
-    public final /* synthetic */ vg8 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class uf8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vf8 b;
 
-    public uf8(vg8 vg8Var) {
-        this.a = vg8Var;
+    public /* synthetic */ uf8(vf8 vf8Var, byte b) {
+        this.a = b;
+        this.b = vf8Var;
     }
 
-    @Override // r42
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.k0.f;
-            if (eVar.getParentActivity() == null) {
-                return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vf8 vf8Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = (AnimatorSet) vf8Var.e;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    vf8Var.e = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = (AnimatorSet) vf8Var.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    vf8Var.e = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet3 = (AnimatorSet) vf8Var.e;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    vf8Var.e = null;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // r42
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        vg8 vg8Var = this.a;
-        TL_stories.StoryItem storyItem = vg8Var.p1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
-        }
-        accountInstance = vg8Var.getAccountInstance();
-        pia.U(i, vg8Var.c1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-        vg8Var.U(j2 <= 0);
-    }
-
-    @Override // r42
-    public final void S() {
-    }
-
-    @Override // r42
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

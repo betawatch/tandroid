@@ -1,120 +1,93 @@
 // default package
 
-import java.nio.charset.Charset;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class tqe extends LinkedHashMap {
-    public static final tqe b;
-    public boolean a = true;
+public final class tqe {
+    public static final tqe e = new tqe(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public boolean d;
 
-    static {
-        tqe tqeVar = new tqe();
-        b = tqeVar;
-        tqeVar.a = false;
+    public tqe(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.d = z;
     }
 
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof f3f)) {
-                return obj.hashCode();
-            }
-            hed.b();
-            return 0;
-        }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = lme.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
+    public static tqe b() {
+        return new tqe(0, new int[8], new Object[8], true);
     }
 
-    public final void c() {
-        if (this.a) {
+    public final void a(int i, Object obj) {
+        if (!this.d) {
+            uod.b();
             return;
         }
-        hed.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
         }
-        Map map = (Map) obj;
-        if (this == map) {
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (size() != map.size()) {
+        if (obj == null || !(obj instanceof tqe)) {
             return false;
         }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
+        tqe tqeVar = (tqe) obj;
+        int i = this.a;
+        if (i == tqeVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = tqeVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = tqeVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
             }
         }
-        return true;
+        return false;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
         }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = lme.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = lme.a;
-            obj.getClass();
-            map.get(obj).getClass();
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
         }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+        return i6 + i3;
     }
 }

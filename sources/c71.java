@@ -1,67 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class c71 implements Parcelable {
-    public static final Parcelable.Creator<c71> CREATOR = new fjf(15);
-    public final ek a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class c71 extends FrameLayout {
+    public int a;
+    public final Rect b;
+    public final io c;
+    public final /* synthetic */ g71 d;
 
-    public c71(ek ekVar) {
-        this.a = ekVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c71(g71 g71Var, Context context) {
+        super(context);
+        this.d = g71Var;
+        this.a = -1;
+        this.b = new Rect();
+        this.c = new io(220L, this, m93.h);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static c71 a(int i) {
-        gd9 gd9Var;
-        if (i == -262) {
-            gd9Var = gd9.b;
-        } else {
-            gd9[] values = gd9.values();
-            int length = values.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    for (yv3 yv3Var : yv3.values()) {
-                        if (yv3Var.a == i) {
-                            gd9Var = yv3Var;
-                        }
-                    }
-                    throw new b71(ho4.n(i, "Algorithm with COSE value ", " not supported"));
-                }
-                gd9 gd9Var2 = values[i2];
-                if (gd9Var2.a == i) {
-                    gd9Var = gd9Var2;
-                    break;
-                }
-                i2++;
-            }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float width = getWidth() / 2.0f;
+        g71 g71Var = this.d;
+        float f = this.c.f(false, g71Var.n.getWidth()) / 2.0f;
+        int scaleX = (int) (width - (g71Var.n.getScaleX() * f));
+        int scaleY = (int) (((1.0f - g71Var.n.getScaleY()) * g71Var.n.getHeight()) + g71Var.n.getY());
+        int scaleX2 = (int) ((g71Var.n.getScaleX() * f) + width);
+        int y = (int) (g71Var.n.getY() + g71Var.n.getHeight());
+        Rect rect = this.b;
+        rect.set(scaleX, scaleY, scaleX2, y);
+        g71Var.r.setBounds(rect);
+        g71Var.r.draw(canvas);
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        g71 g71Var = this.d;
+        g71Var.n.measure(i, i2);
+        invalidate();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, cn.M(36.0f) + g71Var.n.getMeasuredHeight()), TLObject.FLAG_30));
+        if (this.a < 0) {
+            this.a = getMeasuredHeight();
         }
-        return new c71(gd9Var);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof c71) && this.a.a() == ((c71) obj).a.a();
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return ho4.x("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
     }
 }

@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class a extends FrameLayout {
     public final /* synthetic */ o a;
@@ -26,13 +26,13 @@ public final class a extends FrameLayout {
         int i;
         int i2;
         o oVar = this.a;
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
+        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
         if (articleViewer$WindowView == null || !(articleViewer$WindowView.e || articleViewer$WindowView.f)) {
             return super.drawChild(canvas, view, j);
         }
         int measuredWidth = getMeasuredWidth();
-        int translationX = (int) oVar.v0[0].getTranslationX();
-        m[] mVarArr = oVar.v0;
+        int translationX = (int) oVar.y0[0].getTranslationX();
+        m[] mVarArr = oVar.y0;
         if (view == mVarArr[1]) {
             i = translationX;
         } else {
@@ -44,19 +44,19 @@ public final class a extends FrameLayout {
                 boolean drawChild = super.drawChild(canvas, view, j);
                 canvas.restoreToCount(save);
                 if (translationX != 0) {
-                    m[] mVarArr2 = oVar.v0;
+                    m[] mVarArr2 = oVar.y0;
                     if (view == mVarArr2[0]) {
-                        float max = Math.max(0.0f, Math.min((measuredWidth - translationX) / bm.M(20.0f), 1.0f));
-                        Drawable drawable = oVar.n0;
+                        float max = Math.max(0.0f, Math.min((measuredWidth - translationX) / cn.M(20.0f), 1.0f));
+                        Drawable drawable = oVar.q0;
                         drawable.setBounds(translationX - drawable.getIntrinsicWidth(), view.getTop(), translationX, view.getBottom());
-                        oVar.n0.setAlpha((int) (max * 255.0f));
-                        oVar.n0.draw(canvas);
+                        oVar.q0.setAlpha((int) (max * 255.0f));
+                        oVar.q0.draw(canvas);
                         return drawChild;
                     }
                     if (view == mVarArr2[1]) {
                         float min = Math.min(0.8f, (measuredWidth - translationX) / measuredWidth);
-                        oVar.o0.setColor(((int) ((min >= 0.0f ? min : 0.0f) * 153.0f)) << 24);
-                        canvas.drawRect(i2, 0.0f, i, getHeight(), oVar.o0);
+                        oVar.r0.setColor(((int) ((min >= 0.0f ? min : 0.0f) * 153.0f)) << 24);
+                        canvas.drawRect(i2, 0.0f, i, getHeight(), oVar.r0);
                     }
                 }
                 return drawChild;

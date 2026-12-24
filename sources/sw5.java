@@ -1,56 +1,52 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class sw5 {
-    public dt6 a;
-    public jq6 b;
-    public String c;
-    public int d;
+public final class sw5 implements uw5 {
+    public IBinder a;
 
-    public final String a(Pattern pattern) {
-        dt6 dt6Var = this.a;
-        dt6Var.g = this.d;
-        String c = dt6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 
-    public jq6 b() {
-        String a = a(dc0.e);
-        String str = null;
-        byte b = 1;
-        if (a != null) {
-            String l = xu2.l(1, 1, a);
-            bt5 bt5Var = new bt5("mailto:".concat(l), str, b);
-            bt5Var.b(new exb(l));
-            return bt5Var;
+    @Override // uw5
+    public final void g(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        String a2 = a(dc0.f);
-        if (a2 == null) {
-            return null;
+    }
+
+    @Override // uw5
+    public final void i(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        String l2 = xu2.l(1, 1, a2);
-        bt5 bt5Var2 = new bt5(l2, str, b);
-        bt5Var2.b(new exb(l2));
-        return bt5Var2;
     }
 
-    public char c() {
-        return '<';
-    }
-
-    public final void d() {
-        dt6 dt6Var = this.a;
-        dt6Var.g = this.d;
-        dt6Var.c(dt6.k);
-        this.d = this.a.g;
-    }
-
-    public final exb e(String str) {
-        this.a.getClass();
-        return new exb(str);
+    @Override // uw5
+    public final void j(sw8 sw8Var) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(1);
+            sw8Var.writeToParcel(obtain, 0);
+            this.a.transact(3, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

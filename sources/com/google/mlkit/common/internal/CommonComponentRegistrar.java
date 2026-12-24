@@ -3,45 +3,45 @@ package com.google.mlkit.common.internal;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class CommonComponentRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        ns2 b = os2.b(mo7.class);
-        b.a(ih3.b(eo7.class));
-        b.f = new eod((byte) 0);
-        os2 b2 = b.b();
-        ns2 b3 = os2.b(go7.class);
-        b3.f = new rud((byte) 0);
-        os2 b4 = b3.b();
-        ns2 b5 = os2.b(vk9.class);
-        b5.a(new ih3(2, 0, uk9.class));
-        b5.f = new eod((byte) 1);
-        os2 b6 = b5.b();
-        ns2 b7 = os2.b(m84.class);
-        b7.a(new ih3(1, 1, go7.class));
-        b7.f = new wrd();
-        os2 b8 = b7.b();
-        ns2 b9 = os2.b(zk2.class);
-        b9.f = new rud((byte) 1);
-        os2 b10 = b9.b();
-        ns2 b11 = os2.b(bm2.class);
-        b11.a(ih3.b(zk2.class));
-        b11.f = new nvd();
-        os2 b12 = b11.b();
-        ns2 b13 = os2.b(gpe.class);
-        b13.a(ih3.b(eo7.class));
-        b13.f = new kpd((byte) 2);
-        os2 b14 = b13.b();
-        ns2 b15 = os2.b(uk9.class);
+        xu2 b = yu2.b(nu7.class);
+        b.a(fl3.b(fu7.class));
+        b.f = new v4d((byte) 1);
+        yu2 b2 = b.b();
+        xu2 b3 = yu2.b(hu7.class);
+        b3.f = new awd((byte) 1);
+        yu2 b4 = b3.b();
+        xu2 b5 = yu2.b(or9.class);
+        b5.a(new fl3(2, 0, nr9.class));
+        b5.f = new v4d((byte) 2);
+        yu2 b6 = b5.b();
+        xu2 b7 = yu2.b(sc4.class);
+        b7.a(new fl3(1, 1, hu7.class));
+        b7.f = new npd();
+        yu2 b8 = b7.b();
+        xu2 b9 = yu2.b(fn2.class);
+        b9.f = new awd((byte) 2);
+        yu2 b10 = b9.b();
+        xu2 b11 = yu2.b(ho2.class);
+        b11.a(fl3.b(fn2.class));
+        b11.f = new kwd((byte) 2);
+        yu2 b12 = b11.b();
+        xu2 b13 = yu2.b(sye.class);
+        b13.a(fl3.b(fu7.class));
+        b13.f = new kod((byte) 3);
+        yu2 b14 = b13.b();
+        xu2 b15 = yu2.b(nr9.class);
         b15.e = true;
-        b15.a(new ih3(1, 1, gpe.class));
-        b15.f = new und();
-        os2 b16 = b15.b();
-        gpd gpdVar = wpd.n;
-        Object[] objArr = {pua.b, b2, b4, b6, b8, b10, b12, b14, b16};
-        uif.a(9, objArr);
-        return new grd(9, objArr);
+        b15.a(new fl3(1, 1, sye.class));
+        b15.f = new oxd();
+        yu2 b16 = b15.b();
+        yyd yydVar = mzd.n;
+        Object[] objArr = {f2b.b, b2, b4, b6, b8, b10, b12, b14, b16};
+        ftf.a(9, objArr);
+        return new w0e(9, objArr);
     }
 }

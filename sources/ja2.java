@@ -1,81 +1,50 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ja2 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qa2 b;
+public final class ja2 implements w62 {
+    public final /* synthetic */ kyc a;
+    public final /* synthetic */ f71 b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ ja2(qa2 qa2Var, byte b) {
-        this.a = b;
-        this.b = qa2Var;
+    public ja2(f71 f71Var, kyc kycVar, e eVar) {
+        this.a = kycVar;
+        this.b = f71Var;
+        this.c = eVar;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        kxb kxbVar;
-        byte b = this.a;
-        qa2 qa2Var = this.b;
-        switch (b) {
-            case 0:
-                qa2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!qa2Var.I.keySet().equals(qa2Var.K.keySet())) {
-                    qa2Var.e0(false);
-                    break;
-                }
-                break;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                ia2 ia2Var = qa2Var.b0;
-                if (!qa2Var.g0()) {
-                    int editTextSelectionEnd = qa2Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qa2Var.h.getText());
-                    for (bn bnVar : (bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class)) {
-                        if (spannableStringBuilder.getSpanEnd(bnVar) == editTextSelectionEnd) {
-                            qa2Var.I.remove(Long.valueOf(bnVar.documentId));
-                            qa2Var.J.remove(Long.valueOf(bnVar.documentId));
-                            qa2Var.b.z(Long.valueOf(bnVar.documentId));
-                            if (bnVar.documentId == -1 && (kxbVar = qa2Var.r) != null) {
-                                kxbVar.setChecked(false);
-                                qa2Var.h.setMaxLength(qa2Var.O);
-                            }
-                            if (bool.booleanValue()) {
-                                qa2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                bm.r(ia2Var);
-                                bm.h3(ia2Var, 350L);
-                                break;
-                            } else {
-                                bnVar.setRemoved(new um7((Object) qa2Var, (Object) bnVar, editTextSelectionEnd, (byte) 17));
-                                qa2Var.c0(bnVar);
-                                qa2Var.e0(false);
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!qa2Var.isFinishing()) {
-                    qa2Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        qa2Var.finishFragment();
-                        break;
-                    } else {
-                        bm.h3(new dz1(qa2Var, tL_error, (byte) 21), qa2Var.X == null ? 200L : 0L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                qa2Var.V = ((Integer) obj).intValue();
-                break;
+    @Override // w62
+    public final void E() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
+    }
+
+    @Override // w62
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new dy8((String) arrayList.get(0)));
+        }
+        this.b.V(true);
+    }
+
+    @Override // w62
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new ey8((dqa) arrayList.get(0)));
+        }
+        this.b.V(true);
+    }
+
+    @Override // w62
+    public final void Y() {
     }
 }

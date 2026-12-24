@@ -1,44 +1,15 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class z7b implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vpc b;
-    public final /* synthetic */ boolean[] c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class z7b {
+    public boolean a;
 
-    public /* synthetic */ z7b(byte b, vpc vpcVar, boolean[] zArr) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = zArr;
-    }
+    public abstract void a(ViewGroup viewGroup);
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean[] zArr = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    vpcVar.a(0L, Boolean.FALSE);
-                    break;
-                }
-                break;
-            case 1:
-                if (!zArr[0]) {
-                    vpcVar.a(Boolean.FALSE, null);
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    vpcVar.a(Boolean.FALSE, null);
-                    break;
-                }
-                break;
-        }
-    }
+    public abstract void b(bg0 bg0Var, ViewGroup viewGroup);
+
+    public abstract void c(ViewGroup viewGroup);
 }

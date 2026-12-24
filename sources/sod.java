@@ -1,32 +1,112 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class sod extends c4 {
-    public static final Parcelable.Creator<sod> CREATOR = new ynd((byte) 11);
-    public final long a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class sod implements ServiceConnection, IBinder.DeathRecipient {
+    public final /* synthetic */ x H;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile vx5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final rod y = new rod(this, 0);
 
-    public sod(long j) {
-        this.a = j;
+    public sod(x xVar, int i, boolean z, boolean z2) {
+        this.H = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof sod) && this.a == ((sod) obj).a;
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.H.r(this, "died");
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        this.H.r(this, "died");
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        vcf.s(parcel, r);
+    @Override // android.content.ServiceConnection
+    public final void onNullBinding(ComponentName componentName) {
+        this.H.r(this, "no binding");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v8, types: [vx5] */
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ux5 ux5Var;
+        synchronized (this.H.a) {
+            if (this.n) {
+                return;
+            }
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof vx5)) {
+                    ux5 ux5Var2 = new ux5();
+                    ux5Var2.a = iBinder;
+                    ux5Var = ux5Var2;
+                } else {
+                    ux5Var = (vx5) queryLocalInterface;
+                }
+                try {
+                    try {
+                        ux5Var.v(o.b());
+                        this.d = ux5Var;
+                        if (g41.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            sb.append(this.b ? " (app zygote)" : "");
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                ux5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.H.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.H.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.H.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
+            }
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.H.r(this, "died");
     }
 }

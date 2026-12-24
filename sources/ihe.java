@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.io.File;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ihe implements m08 {
-    public static final ihe a = new ihe();
-
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ihe {
+    public static boolean a(File file) {
+        if (!file.isDirectory()) {
+            file.delete();
+            return true;
         }
-        throw null;
+        File[] listFiles = file.listFiles();
+        if (listFiles == null) {
+            return false;
+        }
+        boolean z = true;
+        for (File file2 : listFiles) {
+            z = a(file2) && z;
+        }
+        return z;
     }
 }

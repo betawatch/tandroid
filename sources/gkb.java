@@ -1,19 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gkb {
-    public int a;
-    public int b;
+import java.util.ArrayList;
 
-    public final int a() {
-        if (this.a != 6) {
-            return 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gkb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ llb b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ gkb(llb llbVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = llbVar;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        llb llbVar = this.b;
+        switch (b) {
+            case 0:
+                mpb mpbVar = llbVar.G0;
+                mpbVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!mpbVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!mpbVar.q(0, arrayList, z)) {
+                    llbVar.t0();
+                    llbVar.z0();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = llbVar.z0;
+                ArrayList arrayList3 = llbVar.y0;
+                llbVar.D0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        fi7 fi7Var = (fi7) arrayList.get(i3);
+                        int i4 = llbVar.w0.get(fi7Var.i1(), -1);
+                        if (i4 >= 0 && ((jlb) arrayList3.get(i4)).b() == fi7Var.i1()) {
+                            ((jlb) arrayList3.get(i4)).b = fi7Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            jlb jlbVar = (jlb) arrayList3.get(i);
+                            if (jlbVar.b == null) {
+                                llbVar.v0 = jlbVar.b();
+                            } else {
+                                arrayList2.add(jlbVar);
+                                i++;
+                            }
+                        }
+                    }
+                    llbVar.z0();
+                    llbVar.W.setItemAnimator(null);
+                    llbVar.F0.e();
+                    break;
+                }
+                break;
         }
-        int i = this.b;
-        if (i == 7) {
-            return 1;
-        }
-        return i == 6 ? 2 : 0;
     }
 }

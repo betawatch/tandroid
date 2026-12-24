@@ -1,179 +1,370 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.PointF;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pf1 extends Drawable {
-    public final /* synthetic */ byte a;
-    public float b;
-    public final Drawable c;
-    public final Object d;
+public final class pf1 extends d6c {
+    public final ArrayList G0;
+    public nrb H0;
+    public boolean I0;
+    public boolean J0;
+    public boolean K0;
+    public int L0;
+    public nf1 M0;
+    public mf1 N0;
+    public kyc O0;
+    public kyc P0;
+    public final o1 Q0;
+    public of1 R0;
+    public float S0;
 
-    public pf1(Context context, int i) {
-        this.a = (byte) 2;
-        this.b = 0.75f;
-        this.c = o40.e(context, R.drawable.filled_stream_crown);
-        dxb dxbVar = new dxb(String.valueOf(i), 8.0f, bm.r1("fonts/num.otf"));
-        this.d = dxbVar;
-        dxbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public pf1(Context context, PointF pointF, int i, s0c s0cVar) {
+        super(context, pointF, i, "", s0cVar, 3);
+        this.G0 = new ArrayList();
+        this.Q0 = new o1(this, (byte) 15);
+        this.S0 = -1.0f;
+        getEditText().setMaxLines(3);
+        getEditText().setTallFrame(true);
+        getEditText().addTextChangedListener(new d7(this, (byte) 5));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                qf1 qf1Var = (qf1) obj;
-                int i = qf1Var.e;
-                Matrix matrix = qf1Var.i;
-                qf1Var.f = getBounds().width();
-                RectF rectF = bm.P;
-                rectF.set(getBounds());
-                qf1Var.a(this.b, canvas, rectF, null);
-                tsb tsbVar = (tsb) drawable;
-                if (tsbVar != null) {
-                    tsbVar.c = qf1Var.a;
-                    int i2 = qf1Var.f;
-                    float f = (((i << 1) + i2) * qf1Var.g) - i;
-                    int i3 = (int) (i2 * 0.5f);
-                    int width = getBounds().width();
-                    float f2 = width / tsbVar.d;
-                    float height = getBounds().height() / tsbVar.e;
-                    float max = tsbVar.r ? Math.max(f2, height) : Math.min(f2, height);
-                    matrix.reset();
-                    matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - tsbVar.getBounds().left) - (i / max), 0.0f);
-                    qf1Var.b.setLocalMatrix(matrix);
-                    int i4 = i3 / 2;
-                    tsbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    tsbVar.draw(canvas);
+    public static void v(h14 h14Var, int i) {
+        if (i != 3) {
+            h14Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        } else {
+            float textSize = h14Var.getTextSize();
+            h14Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, TLObject.FLAG_31);
+        }
+    }
+
+    public float getLineWidth() {
+        return (this.L0 - getEditText().getPaddingLeft()) - getEditText().getPaddingRight();
+    }
+
+    public ArrayList<nrb> getSegments() {
+        return this.G0;
+    }
+
+    @Override // d6c
+    public float getSelectionWidth() {
+        float f = this.S0;
+        return f >= 0.0f ? f : super.getSelectionWidth();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        o1 o1Var = this.Q0;
+        removeCallbacks(o1Var);
+        postOnAnimation(o1Var);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.Q0);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // d6c
+    public final void q() {
+        if (!this.J0) {
+            this.J0 = true;
+            getEditText().setSpokenWords(null);
+            kyc kycVar = this.O0;
+            if (kycVar != null) {
+                kycVar.a(Boolean.TRUE);
+            }
+        }
+        super.q();
+    }
+
+    @Override // d6c
+    public final void r() {
+        super.r();
+        if (this.J0) {
+            this.J0 = false;
+            kyc kycVar = this.O0;
+            if (kycVar != null) {
+                kycVar.a(Boolean.FALSE);
+            }
+            z();
+        }
+    }
+
+    @Override // d6c
+    public final void s() {
+        super.s();
+        if (getEditText() != null) {
+            v(getEditText(), getType());
+        }
+    }
+
+    @Override // d6c
+    public void setBaseFontSize(int i) {
+        super.setBaseFontSize(i);
+        v(getEditText(), getType());
+    }
+
+    public void setLoading(boolean z) {
+        if (this.I0 == z) {
+            return;
+        }
+        this.I0 = z;
+        t();
+    }
+
+    @Override // d6c
+    public void setMaxWidth(int i) {
+        this.L0 = i;
+        super.setMaxWidth(i);
+    }
+
+    public void setOnEditing(kyc kycVar) {
+        this.O0 = kycVar;
+    }
+
+    public void setOnSeek(kyc kycVar) {
+        this.P0 = kycVar;
+    }
+
+    public void setPendingProvider(mf1 mf1Var) {
+        this.N0 = mf1Var;
+    }
+
+    public void setPositionProvider(nf1 nf1Var) {
+        this.M0 = nf1Var;
+    }
+
+    public void setRangeProvider(of1 of1Var) {
+        this.R0 = of1Var;
+    }
+
+    public void setSegments(ArrayList<nrb> arrayList) {
+        ArrayList<nrb> arrayList2 = this.G0;
+        if (arrayList != arrayList2) {
+            arrayList2.clear();
+            arrayList2.addAll(arrayList);
+        }
+        nrb nrbVar = this.H0;
+        if (nrbVar != null && !arrayList2.contains(nrbVar) && !this.J0) {
+            this.H0 = null;
+        }
+        z();
+    }
+
+    public void setSelectionWidth(float f) {
+        if (this.S0 == f) {
+            return;
+        }
+        this.S0 = f;
+        m();
+    }
+
+    @Override // d6c
+    public final void t() {
+        h14 editText = getEditText();
+        if (editText == null) {
+            return;
+        }
+        if (!this.I0 || editText.getText().length() > 0) {
+            editText.setHint((CharSequence) null);
+        } else {
+            editText.setHint("…");
+            editText.setHintTextColor(-1711276033);
+        }
+    }
+
+    public final void u(long j, long j2, String str, int[] iArr) {
+        nrb nrbVar = new nrb();
+        nrbVar.a = j;
+        nrbVar.b = j2;
+        nrbVar.c = str;
+        nrbVar.d = iArr;
+        nrbVar.e = true;
+        this.G0.add(nrbVar);
+    }
+
+    public final nrb w(int i) {
+        int i2;
+        nrb nrbVar = this.H0;
+        ArrayList arrayList = this.G0;
+        int indexOf = nrbVar == null ? -1 : arrayList.indexOf(nrbVar);
+        if (indexOf < 0 || (i2 = indexOf + i) < 0 || i2 >= arrayList.size()) {
+            return null;
+        }
+        nrb nrbVar2 = (nrb) arrayList.get(i2);
+        of1 of1Var = this.R0;
+        if (of1Var != null) {
+            long k0 = ((kf1) ((fxd) of1Var).b).a.k0();
+            long X = ((kf1) ((fxd) this.R0).b).a.X();
+            if (nrbVar2.b <= k0) {
+                return null;
+            }
+            if (X > k0 && nrbVar2.a >= X) {
+                return null;
+            }
+        }
+        return nrbVar2;
+    }
+
+    public final CharSequence x(int i) {
+        nrb w = this.J0 ? w(i) : null;
+        if (w == null) {
+            return null;
+        }
+        CharSequence charSequence = w.c;
+        return charSequence == null ? "" : charSequence;
+    }
+
+    public final void y(int i, int i2, ArrayList arrayList) {
+        float f;
+        float f2;
+        float f3;
+        pf1 pf1Var = this;
+        int i3 = i;
+        ArrayList arrayList2 = pf1Var.G0;
+        if (arrayList2.isEmpty() || i3 <= 0 || i2 <= 0) {
+            return;
+        }
+        h14 h14Var = new h14(pf1Var.getContext());
+        h14Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        int i4 = 0;
+        h14Var.setBackgroundColor(0);
+        h14Var.setPadding(cn.M(7.0f), cn.M(7.0f), cn.M(7.0f), cn.M(7.0f));
+        Typeface b = pf1Var.getTypeface() != null ? pf1Var.getTypeface().b() : null;
+        if (b != null) {
+            h14Var.setTypeface(b);
+        }
+        h14Var.setTextSize(0, pf1Var.getTextSize());
+        h14Var.setBreakStrategy(0);
+        if (pf1Var.getType() != 3) {
+            h14Var.setFrameColor(-16777216);
+        }
+        h14Var.setHorizontallyScrolling(false);
+        h14Var.setMaxLines(3);
+        int i5 = pf1Var.L0;
+        if (i5 > 0) {
+            h14Var.setMaxWidth(i5);
+        }
+        float f4 = 2.0f;
+        float width = (pf1Var.getWidth() / 2.0f) + pf1Var.getX();
+        float height = (pf1Var.getHeight() / 2.0f) + pf1Var.getY();
+        float scaleX = pf1Var.getScaleX();
+        int i6 = 0;
+        while (i6 < arrayList2.size()) {
+            nrb nrbVar = (nrb) arrayList2.get(i6);
+            CharSequence charSequence = nrbVar.c;
+            String charSequence2 = charSequence == null ? "" : charSequence.toString();
+            if (charSequence2.trim().isEmpty()) {
+                f = width;
+            } else {
+                f = width;
+                if (nrbVar.b > nrbVar.a) {
+                    h14Var.setText(charSequence2);
+                    int i7 = pf1Var.L0;
+                    h14Var.measure(i7 > 0 ? View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31) : i4, i4);
+                    int measuredWidth = h14Var.getMeasuredWidth() + 1;
+                    int measuredHeight = h14Var.getMeasuredHeight();
+                    if (measuredWidth > 0 && measuredHeight > 0) {
+                        l0d l0dVar = new l0d();
+                        l0dVar.a = (byte) 11;
+                        f2 = f4;
+                        f3 = height;
+                        l0dVar.V = nrbVar.a;
+                        l0dVar.W = nrbVar.b;
+                        int[] iArr = nrbVar.d;
+                        l0dVar.X = iArr == null ? null : (int[]) iArr.clone();
+                        l0dVar.j = charSequence2;
+                        l0dVar.b = (byte) pf1Var.getType();
+                        l0dVar.l = pf1Var.getSwatch().a;
+                        l0dVar.m = pf1Var.getTextSize();
+                        l0dVar.n = pf1Var.getTypeface();
+                        l0dVar.p = pf1Var.getAlign();
+                        l0dVar.q = measuredWidth;
+                        l0dVar.r = measuredHeight;
+                        float f5 = measuredWidth;
+                        float f6 = f5 * scaleX;
+                        float f7 = i3;
+                        l0dVar.f = f6 / f7;
+                        float f8 = measuredHeight;
+                        float f9 = f8 * scaleX;
+                        float f10 = i2;
+                        l0dVar.g = f9 / f10;
+                        l0dVar.c = (f - (f6 / f2)) / f7;
+                        l0dVar.d = (f3 - (f9 / f2)) / f10;
+                        l0dVar.e = (float) ((-pf1Var.getRotation()) * 0.017453292519943295d);
+                        l0dVar.y = f / f7;
+                        l0dVar.z = f3 / f10;
+                        l0dVar.w = f5 / f7;
+                        l0dVar.x = f8 / f10;
+                        l0dVar.v = scaleX;
+                        arrayList.add(l0dVar);
+                        i6++;
+                        pf1Var = this;
+                        i3 = i;
+                        f4 = f2;
+                        width = f;
+                        height = f3;
+                        i4 = 0;
+                    }
                 }
-                qf1Var.o.invalidate();
-                break;
-            case 1:
-                float f3 = getBounds().left;
-                float f4 = getBounds().top;
-                float f5 = getBounds().right;
-                float f6 = getBounds().bottom;
-                float f7 = this.b;
-                canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
-                eu3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), bm.M(36.0f), bm.M(36.0f), 17);
-                drawable.draw(canvas);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, xw7.d4, 31);
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                ((dxb) obj).c(bounds.centerX() - (((dxb) obj).c / 2.0f), bm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
-                canvas.restore();
-                break;
+            }
+            f2 = f4;
+            f3 = height;
+            i6++;
+            pf1Var = this;
+            i3 = i;
+            f4 = f2;
+            width = f;
+            height = f3;
+            i4 = 0;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 2:
-                return this.c.getAlpha();
-            default:
-                return super.getAlpha();
+    public final void z() {
+        nf1 nf1Var;
+        nrb nrbVar;
+        CharSequence charSequence;
+        if (this.J0 || (nf1Var = this.M0) == null || this.s) {
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicHeight() * this.b);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicWidth() * this.b);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return -3;
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                qf1 qf1Var = (qf1) this.d;
-                qf1Var.a.setAlpha(i);
-                qf1Var.c.setAlpha(i);
+        long j = nf1Var.get();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.G0;
+            if (i >= arrayList.size()) {
+                nrbVar = null;
                 break;
-            case 1:
+            }
+            nrbVar = (nrb) arrayList.get(i);
+            if (j >= nrbVar.a && j < nrbVar.b) {
                 break;
-            default:
-                this.c.setAlpha(i);
-                break;
+            } else {
+                i++;
+            }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.c.setColorFilter(colorFilter);
-                break;
+        mf1 mf1Var = this.N0;
+        if (mf1Var != null) {
+            setLoading(nrbVar == null && ((qrb) ((af1) mf1Var).b).m(j));
         }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    public pf1(qf1 qf1Var, tsb tsbVar) {
-        this.a = (byte) 0;
-        this.d = qf1Var;
-        this.c = tsbVar;
-    }
-
-    public pf1(Context context, float f) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
-        paint.setColor(p0c.p1(0.1552f, -16777216));
-        this.b = f;
+        if (nrbVar == null || (charSequence = nrbVar.c) == null) {
+            charSequence = "";
+        }
+        if (nrbVar != this.H0 || !TextUtils.equals(charSequence, getText())) {
+            this.H0 = nrbVar;
+            this.K0 = true;
+            setText(charSequence);
+            this.K0 = false;
+        }
+        getEditText().setSpokenWords(nrbVar != null ? nrbVar.d : null);
+        getEditText().B(j);
     }
 }

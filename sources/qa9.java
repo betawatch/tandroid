@@ -1,48 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class qa9 {
+    public double A;
+    public double B;
+    public double C;
+    public double D;
+    public double E;
+    public boolean F;
+    public double G;
+    public double H;
+    public double I;
+    public boolean K;
+    public double L;
+    public double M;
+    public boolean N;
+    public final long a;
+    public int b;
+    public final tc6 c;
+    public final byte d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public double j;
+    public double k;
+    public double l;
+    public double m;
+    public double n;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public double w;
+    public boolean x;
+    public double y;
+    public double z;
+    public double o = Double.NaN;
+    public double J = 1.0d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qa9 extends ea9 {
-    public final /* synthetic */ sa9 N;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa9(sa9 sa9Var, Activity activity, int i, pa9 pa9Var) {
-        super(activity, i, pa9Var);
-        this.N = sa9Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        sa9 sa9Var = this.N;
-        float min = Math.min(height, sa9Var.w - (getTranslationY() + getTop()));
-        n14 n14Var = sa9Var.y;
-        if (n14Var != null) {
-            n14Var.H = min;
-        }
-        sa9Var.L = min;
-        if (n14Var != null) {
-            n14Var.V = sa9Var.s - n14Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        sa9 sa9Var = this.N;
-        hb9 hb9Var = sa9Var.d;
-        if (hb9Var == null || (hb9Var.m1 <= 0.5f && hb9Var.l1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        if (motionEvent.getActionMasked() == 1) {
-            hb9 hb9Var2 = sa9Var.d;
-            hb9Var2.m1 = 0.0f;
-            hb9Var2.invalidate();
-        }
-        return true;
+    public qa9(long j, int i, double d, double d2) {
+        this.a = j;
+        this.b = i;
+        int i2 = i % 3;
+        byte b = i2 != 0 ? i2 == 1 ? (byte) 0 : (byte) 2 : (byte) 1;
+        this.d = b;
+        this.c = ra9.y[b];
+        this.e = d;
+        this.f = d2;
     }
 }

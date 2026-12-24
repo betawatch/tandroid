@@ -1,26 +1,58 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e11 implements BiFunction {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class e11 extends iz7 {
+    public final /* synthetic */ boolean g0;
+    public final /* synthetic */ k11 h0;
 
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e11(k11 k11Var, Context context, boolean z, boolean z2) {
+        super(context);
+        this.h0 = k11Var;
+        this.g0 = z;
     }
 
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        k11 k11Var = this.h0;
+        k11Var.N0(canvas, this);
+        super.dispatchDraw(canvas);
+        k11Var.M0(canvas, this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            k11 k11Var = this.h0;
+            if (y < k11Var.t0.getBounds().top) {
+                k11Var.dismiss();
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // iz7, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        k11 k11Var = this.h0;
+        k11Var.p1 = size;
+        k11Var.J0(i, i2);
+        if (this.g0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(k11Var.p1, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
     }
 }

@@ -1,53 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bb0 {
-    public static final bb0 f = new bb0(10485760, xw7.d3, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+public final class bb0 extends b43 {
+    public final String a;
+    public final String b;
 
-    public bb0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+    public bb0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof bb0) {
-            bb0 bb0Var = (bb0) obj;
-            if (this.a == bb0Var.a && this.b == bb0Var.b && this.c == bb0Var.c && this.d == bb0Var.d && this.e == bb0Var.e) {
-                return true;
-            }
+        if (!(obj instanceof b43)) {
+            return false;
         }
-        return false;
+        bb0 bb0Var = (bb0) ((b43) obj);
+        return this.a.equals(bb0Var.a) && this.b.equals(bb0Var.b);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
         sb.append(this.a);
-        sb.append(", loadBatchSize=");
-        sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
-        sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return nu9.l(sb, this.e, "}");
+        sb.append(", value=");
+        return y50.k(sb, this.b, "}");
     }
 }

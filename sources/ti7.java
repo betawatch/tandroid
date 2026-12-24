@@ -1,95 +1,45 @@
 // default package
 
 import android.content.Context;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ti7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ boolean g;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ti7 extends c8 {
+    public final /* synthetic */ byte e0;
 
-    public /* synthetic */ ti7(pk7 pk7Var, long j, int i, int i2, long j2, boolean z, ko1 ko1Var) {
-        this.b = pk7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = j2;
-        this.g = z;
-        this.h = ko1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ti7(Context context, int i, boolean z, boolean z2, h8c h8cVar, byte b) {
+        super(i, h8cVar, context, z, z2);
+        this.e0 = b;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 4;
-        Object obj = this.h;
-        Object obj2 = this.b;
-        switch (b) {
+    @Override // c8
+    public final void m() {
+        switch (this.e0) {
             case 0:
-                pk7 pk7Var = (pk7) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                long j = this.c;
-                if (j != 0) {
-                    pk7Var.getMessagesStorage().u1(j);
-                }
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    int i = tL_messages_affectedHistory.offset;
-                    long j2 = this.f;
-                    if (i > 0) {
-                        pk7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
-                    }
-                    pk7Var.Z3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
-                    en7 messagesStorage = pk7Var.getMessagesStorage();
-                    messagesStorage.a.b(new gm7(messagesStorage, j2, b2));
-                    break;
-                }
+                setBackground(null);
                 break;
-            case 1:
-                pk7 pk7Var2 = (pk7) obj2;
-                ko1 ko1Var = (ko1) obj;
-                if (tL_error != null) {
-                    bm.g3(new hb7(ko1Var, (byte) 4));
-                    break;
-                } else {
-                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    pk7Var2.Z3(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
-                    pk7Var2.getMessagesStorage().a.b(new cj7(pk7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, ko1Var));
-                    break;
-                }
             default:
-                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
+                setBackground(null);
                 break;
         }
     }
 
-    public /* synthetic */ ti7(pk7 pk7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
-        this.b = pk7Var;
-        this.c = j;
-        this.f = j2;
-        this.d = i;
-        this.e = i2;
-        this.g = z;
-        this.h = inputPeer;
-    }
-
-    public /* synthetic */ ti7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
-        this.d = i;
-        this.c = j;
-        this.f = j2;
-        this.e = i2;
-        this.g = z;
-        this.b = context;
-        this.h = str;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.e0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

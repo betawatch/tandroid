@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 final class s {
-    private final yid a;
-    private final yid b;
-    private final yid c;
-    private final yid d;
-    private final yid e;
+    private final osd a;
+    private final osd b;
+    private final osd c;
+    private final osd d;
+    private final osd e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            hed.e("instance cannot be null");
+            uod.j("instance cannot be null");
             throw null;
         }
-        x43 x43Var = new x43(context, (char) 0);
-        this.a = x43Var;
+        br4 br4Var = new br4(context);
+        this.a = br4Var;
         adVar = ac.a;
-        uid b = uid.b(adVar);
+        ksd b = ksd.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(x43Var, mVar);
+        au auVar = new au(br4Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        uid b2 = uid.b(new al(x43Var, b, auVar, mVar2));
+        ksd b2 = ksd.b(new al(br4Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = uid.b(new ab(b2));
+        this.e = ksd.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

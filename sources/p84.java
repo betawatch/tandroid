@@ -1,250 +1,335 @@
 // default package
 
-import android.util.Log;
-import java.io.ByteArrayInputStream;
-import java.io.DataInput;
-import java.io.DataInputStream;
-import java.io.EOFException;
-import java.io.InputStream;
-import java.nio.ByteOrder;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class p84 extends InputStream implements DataInput {
-    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
-    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
-    public final DataInputStream a;
-    public ByteOrder b;
-    public int c;
-    public byte[] d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class p84 extends to9 {
+    public boolean H;
+    public boolean I;
+    public final /* synthetic */ p94 J;
+    public final k84 c;
+    public long d;
+    public TLRPC.StickerSet e;
+    public ArrayList f;
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList();
+    public final ArrayList s = new ArrayList();
+    public String w;
+    public String x;
+    public o84 y;
 
-    public p84(int i, InputStream inputStream) {
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-        this.b = byteOrder;
-        DataInputStream dataInputStream = new DataInputStream(inputStream);
-        this.a = dataInputStream;
-        dataInputStream.mark(0);
-        this.c = 0;
-        this.b = byteOrder;
+    public p84(p94 p94Var, Context context) {
+        this.J = p94Var;
+        k84 k84Var = new k84(context, p94Var.g1, new pc2(this, (byte) 25), new ay3(this, (byte) 6), p94Var.d2);
+        this.c = k84Var;
+        k84Var.setPadding(cn.M(10.0f), 0, cn.M(10.0f), cn.M(5.0f));
+        k84Var.setClipToPadding(false);
+        k84Var.j3.r = false;
+        k84Var.setNestedScrollingEnabled(false);
+        k84Var.setDrawSelection(false);
+        k84Var.setOnTouchListener(new l84(this, (byte) 0));
     }
 
-    public final void a(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int i3 = i - i2;
-            DataInputStream dataInputStream = this.a;
-            int skip = (int) dataInputStream.skip(i3);
-            if (skip <= 0) {
-                if (this.d == null) {
-                    this.d = new byte[TLObject.FLAG_13];
-                }
-                skip = dataInputStream.read(this.d, 0, Math.min(TLObject.FLAG_13, i3));
-                if (skip == -1) {
-                    throw new EOFException(ho4.n(i, "Reached EOF while skipping ", " bytes."));
-                }
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        int i = vp9Var.f;
+        return i == 0 || i == 4;
+    }
+
+    public final void E(String str, boolean z) {
+        p94 p94Var = this.J;
+        c84 c84Var = p94Var.T;
+        if (TextUtils.isEmpty(str)) {
+            this.w = null;
+            zo9 adapter = c84Var.getAdapter();
+            a84 a84Var = p94Var.V;
+            if (adapter != a84Var) {
+                c84Var.setAdapter(a84Var);
+                this.H = false;
             }
-            i2 += skip;
+            this.d = 0L;
+            p94Var.b.a(false, true);
+            f();
+        } else {
+            this.w = str.toLowerCase();
         }
-        this.c += i2;
-    }
-
-    @Override // java.io.InputStream
-    public final int available() {
-        return this.a.available();
-    }
-
-    @Override // java.io.InputStream
-    public final void mark(int i) {
-        throw new UnsupportedOperationException("Mark is currently unsupported");
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        this.c++;
-        return this.a.read();
-    }
-
-    @Override // java.io.DataInput
-    public final boolean readBoolean() {
-        this.c++;
-        return this.a.readBoolean();
-    }
-
-    @Override // java.io.DataInput
-    public final byte readByte() {
-        this.c++;
-        int read = this.a.read();
-        if (read >= 0) {
-            return (byte) read;
+        o84 o84Var = this.y;
+        if (o84Var != null) {
+            cn.r(o84Var);
         }
-        throw new EOFException();
-    }
-
-    @Override // java.io.DataInput
-    public final char readChar() {
-        this.c += 2;
-        return this.a.readChar();
-    }
-
-    @Override // java.io.DataInput
-    public final double readDouble() {
-        return Double.longBitsToDouble(readLong());
-    }
-
-    @Override // java.io.DataInput
-    public final float readFloat() {
-        return Float.intBitsToFloat(readInt());
-    }
-
-    @Override // java.io.DataInput
-    public final void readFully(byte[] bArr) {
-        this.c += bArr.length;
-        this.a.readFully(bArr);
-    }
-
-    @Override // java.io.DataInput
-    public final int readInt() {
-        this.c += 4;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        if ((read | read2 | read3 | read4) < 0) {
-            throw new EOFException();
+        if (TextUtils.isEmpty(this.w)) {
+            return;
         }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        this.n.clear();
+        this.I = false;
+        p94Var.c0.d(true);
+        o84 o84Var2 = new o84(this);
+        this.y = o84Var2;
+        cn.h3(o84Var2, z ? 300L : 0L);
+    }
+
+    public final void F(Runnable runnable, ArrayList arrayList, boolean z) {
+        p94 p94Var = this.J;
+        String[] strArr = p94Var.a1;
+        String str = (strArr == null || strArr.length == 0) ? "" : strArr[0];
+        String str2 = this.w;
+        if (str2 == null) {
+            return;
         }
-        if (byteOrder == f) {
-            return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
+        x57.e0(p94Var.g1).d2(true, str, str2, new gx0((Object) this, str2, (Object) arrayList, (Object) runnable, (byte) 8), z);
+    }
+
+    @Override // zo9
+    public final int b() {
+        if (this.d != 0) {
+            return this.f.size() + 4;
         }
-        xu3.d(this.b, "Invalid byte order: ");
-        return 0;
-    }
-
-    @Override // java.io.DataInput
-    public final String readLine() {
-        Log.d("ExifInterface", "Currently unsupported");
-        return null;
-    }
-
-    @Override // java.io.DataInput
-    public final long readLong() {
-        this.c += 8;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        int read5 = dataInputStream.read();
-        int read6 = dataInputStream.read();
-        int read7 = dataInputStream.read();
-        int read8 = dataInputStream.read();
-        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) < 0) {
-            throw new EOFException();
+        ArrayList arrayList = this.h;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.s;
+        ArrayList arrayList3 = this.r;
+        if (isEmpty && arrayList3.isEmpty() && arrayList2.isEmpty() && !this.H) {
+            return this.J.getRecentEmoji().size() + 1;
         }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        int i = 2;
+        if (arrayList.isEmpty() && arrayList3.isEmpty() && arrayList2.isEmpty()) {
+            return 2;
         }
-        if (byteOrder == f) {
-            return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
+        if (!arrayList2.isEmpty()) {
+            i = 3;
+        } else if (arrayList.isEmpty()) {
+            i = 1;
         }
-        xu3.d(this.b, "Invalid byte order: ");
-        return 0L;
-    }
-
-    @Override // java.io.DataInput
-    public final short readShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) < 0) {
-            throw new EOFException();
+        int size = arrayList.size() + i;
+        if (arrayList3.isEmpty()) {
+            return size;
         }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (short) ((read2 << 8) + read);
-        }
-        if (byteOrder == f) {
-            return (short) ((read << 8) + read2);
-        }
-        xu3.d(this.b, "Invalid byte order: ");
-        return (short) 0;
+        return arrayList3.size() + size + 1;
     }
 
-    @Override // java.io.DataInput
-    public final String readUTF() {
-        this.c += 2;
-        return this.a.readUTF();
-    }
-
-    @Override // java.io.DataInput
-    public final int readUnsignedByte() {
-        this.c++;
-        return this.a.readUnsignedByte();
-    }
-
-    @Override // java.io.DataInput
-    public final int readUnsignedShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read2 << 8) + read;
-        }
-        if (byteOrder == f) {
-            return (read << 8) + read2;
-        }
-        xu3.d(this.b, "Invalid byte order: ");
-        return 0;
-    }
-
-    @Override // java.io.InputStream
-    public final void reset() {
-        throw new UnsupportedOperationException("Reset is currently unsupported");
-    }
-
-    @Override // java.io.DataInput
-    public final int skipBytes(int i) {
-        throw new UnsupportedOperationException("skipBytes is currently unsupported");
-    }
-
-    @Override // java.io.DataInput
-    public final void readFully(byte[] bArr, int i, int i2) {
-        this.c += i2;
-        this.a.readFully(bArr, i, i2);
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        this.c += read;
-        return read;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public p84(InputStream inputStream) {
-        this(0, inputStream);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0046, code lost:
+    
+        if (r7 == 2) goto L44;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x004f, code lost:
+    
+        if (r7 == 1) goto L44;
+     */
+    @Override // zo9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public p84(byte[] bArr) {
-        this(0, r0);
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    public final int d(int i) {
+        int i2 = 2;
+        if (this.d != 0) {
+            if (i != 0) {
+                if (i == 1) {
+                    return 4;
+                }
+                if (i != 2) {
+                    return i == b() - 1 ? 5 : 0;
+                }
+                return 3;
+            }
+            return 1;
+        }
+        if (i != 0) {
+            ArrayList arrayList = this.s;
+            ArrayList arrayList2 = this.r;
+            ArrayList arrayList3 = this.h;
+            if (i == 1 && this.H && arrayList3.isEmpty() && arrayList2.isEmpty() && arrayList.isEmpty()) {
+                return 2;
+            }
+            if (arrayList.isEmpty()) {
+                if (!arrayList3.isEmpty()) {
+                }
+                if (arrayList2.isEmpty()) {
+                    return 0;
+                }
+                if (!arrayList.isEmpty()) {
+                    i2 = 3;
+                } else if (arrayList3.isEmpty()) {
+                    i2 = 1;
+                }
+                if (i != arrayList3.size() + i2) {
+                    return 0;
+                }
+            } else if (i == 1) {
+                return 4;
+            }
+            return 3;
+        }
+        return 1;
+    }
+
+    @Override // zo9
+    public final void f() {
+        this.c.j3.O(false);
+        super.f();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0125  */
+    @Override // zo9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(vp9 vp9Var, int i) {
+        String str;
+        String str2;
+        TLRPC.Document document;
+        String str3;
+        String str4;
+        Long l;
+        int i2 = vp9Var.f;
+        View view = vp9Var.a;
+        ArrayList arrayList = this.s;
+        boolean z = true;
+        int i3 = 1;
+        ArrayList arrayList2 = this.h;
+        if (i2 != 0) {
+            if (i2 != 3) {
+                return;
+            }
+            knb knbVar = (knb) view;
+            if (this.d != 0) {
+                knbVar.a(0, xo6.G(this.f.size(), "EmojiCount", new Object[0]));
+                return;
+            }
+            if (!arrayList.isEmpty()) {
+                i3 = 3;
+            } else if (!arrayList2.isEmpty()) {
+                i3 = 2;
+            }
+            if (i == arrayList2.size() + i3) {
+                knbVar.a(0, xo6.M0(2131744325, null));
+                return;
+            } else {
+                knbVar.a(0, xo6.M0(2131744324, null));
+                return;
+            }
+        }
+        y84 y84Var = (y84) view;
+        y84Var.a = i;
+        y84Var.e = null;
+        int i4 = i - 1;
+        if (!arrayList.isEmpty() || this.d != 0) {
+            i4 = i - 3;
+        } else if (!arrayList2.isEmpty()) {
+            i4 = i - 2;
+        }
+        long j = this.d;
+        p94 p94Var = this.J;
+        if (j != 0) {
+            document = (TLRPC.Document) this.f.get(i4);
+            z = false;
+            str = null;
+            str2 = null;
+        } else {
+            boolean isEmpty = arrayList2.isEmpty();
+            ArrayList arrayList3 = this.r;
+            if (isEmpty && arrayList3.isEmpty() && !this.H) {
+                str = p94Var.getRecentEmoji().get(i4);
+                str2 = str;
+            } else {
+                str = i4 < arrayList2.size() ? ((t57) arrayList2.get(i4)).a : ((t57) arrayList3.get((i4 - arrayList2.size()) - 1)).a;
+                str2 = str;
+                z = false;
+            }
+            document = null;
+        }
+        if (str != null && str.startsWith("animated_")) {
+            try {
+                l = Long.valueOf(Long.parseLong(str.substring(9)));
+                str4 = null;
+                str3 = null;
+            } catch (Exception unused) {
+            }
+            if (document == null || l != null) {
+                y84Var.setPadding(cn.M(3.0f), cn.M(3.0f), cn.M(3.0f), cn.M(3.0f));
+            } else {
+                y84Var.setPadding(0, 0, 0, 0);
+            }
+            if (document == null) {
+                y84Var.a(null, z);
+                if (y84Var.getSpan() == null || y84Var.getSpan().document != document) {
+                    y84Var.b(new co(document, (Paint.FontMetricsInt) null), p94Var.c);
+                }
+            } else if (l != null) {
+                y84Var.a(null, z);
+                if (y84Var.getSpan() == null || y84Var.getSpan().getDocumentId() != l.longValue()) {
+                    y84Var.b(new co(l.longValue(), (Paint.FontMetricsInt) null), p94Var.c);
+                }
+            } else if (str3 != null) {
+                y84Var.a(u24.f(str3), z);
+                y84Var.b(null, p94Var.c);
+            } else {
+                y84Var.a(null, z);
+                y84Var.b(null, p94Var.c);
+            }
+            y84Var.setTag(str4);
+        }
+        str3 = str2;
+        str4 = str;
+        l = null;
+        if (document == null) {
+        }
+        y84Var.setPadding(cn.M(3.0f), cn.M(3.0f), cn.M(3.0f), cn.M(3.0f));
+        if (document == null) {
+        }
+        y84Var.setTag(str4);
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View view;
+        p94 p94Var = this.J;
+        h8c h8cVar = p94Var.d2;
+        if (i == 0) {
+            view = new y84(p94Var.getContext());
+        } else if (i == 1) {
+            View view2 = new View(p94Var.getContext());
+            view2.setLayoutParams(new hp9(-1, p94Var.f1));
+            view = view2;
+        } else if (i == 3) {
+            view = new knb(p94Var.getContext(), true, false, p94Var.d2, p94Var.l2);
+        } else if (i == 4) {
+            ViewGroup.LayoutParams hp9Var = new hp9(-1, cn.M(79.0f));
+            View view3 = this.c;
+            view3.setLayoutParams(hp9Var);
+            view = view3;
+        } else if (i != 5) {
+            me meVar = new me((byte) 18, p94Var.getContext(), this);
+            TextView textView = new TextView(p94Var.getContext());
+            rl4.u(16.0f, 2131747779, 1, textView, null);
+            int i2 = l8c.xf;
+            n9c.X(textView, i2, h8cVar);
+            meVar.addView(textView, mgf.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+            ImageView imageView = new ImageView(p94Var.getContext());
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.setImageResource(R.drawable.msg_emoji_question);
+            n9c.s(imageView, i2, h8cVar, PorterDuff.Mode.MULTIPLY);
+            meVar.addView(imageView, mgf.e(48, 48, 85));
+            imageView.setOnClickListener(new h6(this, (byte) 5));
+            meVar.setLayoutParams(new hp9(-1, -2));
+            view = meVar;
+        } else {
+            View view4 = new View(p94Var.getContext());
+            view4.setLayoutParams(new hp9(-1, cn.M(68.0f)));
+            view = view4;
+        }
+        return new eo9(view);
     }
 }

@@ -1,47 +1,15 @@
 // default package
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class okb implements View.OnApplyWindowInsetsListener {
-    public final /* synthetic */ pkb a;
-
-    public okb(pkb pkbVar) {
-        this.a = pkbVar;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        pkb pkbVar = this.a;
-        bm6 bm6Var = pkbVar.b;
-        Rect rect = pkbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+public final class okb extends xkb {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(l8c.v0(null, l8c.X5, false));
         }
-        bm6Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        bm6Var.requestLayout();
-        if (i5 < 30) {
-            return windowInsets.consumeSystemWindowInsets();
-        }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
+        super.onDraw(canvas);
     }
 }

@@ -1,32 +1,15 @@
 // default package
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class qhd {
+    public final String a;
+    public final boolean b;
+    public final rhd c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class qhd extends Binder {
-    public final zd3 a;
-
-    public qhd(zd3 zd3Var) {
-        this.a = zd3Var;
-    }
-
-    public final void a(rhd rhdVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
-        }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-        }
-        Intent intent = rhdVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.a;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new n13(firebaseMessagingService, intent, taskCompletionSource, (byte) 20));
-        taskCompletionSource.getTask().addOnCompleteListener(new tc((byte) 1), new oed(rhdVar, (byte) 4));
+    public qhd(shd shdVar, String str, boolean z, rhd rhdVar) {
+        this.a = str;
+        this.b = z;
+        this.c = new rhd(shdVar, rhdVar, rhdVar.a, true);
     }
 }

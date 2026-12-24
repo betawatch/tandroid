@@ -1,72 +1,39 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class g74 extends z2 implements f74, Serializable {
-    public final Enum[] a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class g74 extends ImageView {
+    public final /* synthetic */ p94 a;
 
-    public g74(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g74(p94 p94Var, Context context) {
+        super(context);
+        this.a = p94Var;
     }
 
-    @Override // z2
-    public final int c() {
-        return this.a.length;
-    }
-
-    @Override // z2, java.util.List, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return false;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        q84 q84Var;
+        int action = motionEvent.getAction();
+        p94 p94Var = this.a;
+        if (action == 0) {
+            p94Var.T1 = true;
+            p94Var.U1 = false;
+            cn.h3(new n53((Object) p94Var, j38.U5, (byte) 6), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            p94Var.T1 = false;
+            if (!p94Var.U1 && (q84Var = p94Var.x1) != null && q84Var.l()) {
+                try {
+                    p94Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
         }
-        Enum r3 = (Enum) obj;
-        int ordinal = r3.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        return ((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r3;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        xu3.e(o40.i(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override // z2, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
-            return ordinal;
-        }
-        return -1;
-    }
-
-    @Override // z2, java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
-            return ordinal;
-        }
-        return -1;
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

@@ -1,65 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class smc {
-    public static rmc a(Object obj) {
-        gz4 gz4Var = (gz4) obj;
-        rmc rmcVar = gz4Var.unknownFields;
-        if (rmcVar != rmc.f) {
-            return rmcVar;
-        }
-        rmc rmcVar2 = new rmc(0, new int[8], new Object[8], true);
-        gz4Var.unknownFields = rmcVar2;
-        return rmcVar2;
+    public static final smc d = new smc(new rmc[0]);
+    public static final String e;
+    public final int a;
+    public final zq9 b;
+    public int c;
+
+    static {
+        String str = ayc.a;
+        e = "0";
     }
 
-    public static boolean b(int i, lg0 lg0Var, Object obj) {
-        fn2 fn2Var = (fn2) lg0Var.d;
-        int i2 = lg0Var.a;
-        int i3 = i2 >>> 3;
-        int i4 = i2 & 7;
-        if (i4 == 0) {
-            lg0Var.B(0);
-            ((rmc) obj).c(i3 << 3, Long.valueOf(fn2Var.n()));
-            return true;
-        }
-        if (i4 == 1) {
-            lg0Var.B(1);
-            ((rmc) obj).c((i3 << 3) | 1, Long.valueOf(fn2Var.k()));
-            return true;
-        }
-        if (i4 == 2) {
-            ((rmc) obj).c((i3 << 3) | 2, lg0Var.h());
-            return true;
-        }
-        if (i4 != 3) {
-            if (i4 == 4) {
-                return false;
+    public smc(rmc... rmcVarArr) {
+        zq9 r = b16.r(rmcVarArr);
+        this.b = r;
+        this.a = rmcVarArr.length;
+        int i = 0;
+        while (i < r.d) {
+            int i2 = i + 1;
+            for (int i3 = i2; i3 < r.d; i3++) {
+                if (((rmc) r.get(i)).equals(r.get(i3))) {
+                    j3e.e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+                }
             }
-            if (i4 != 5) {
-                throw zy5.b();
-            }
-            lg0Var.B(5);
-            ((rmc) obj).c((i3 << 3) | 5, Integer.valueOf(fn2Var.j()));
+            i = i2;
+        }
+    }
+
+    public final rmc a(int i) {
+        return (rmc) this.b.get(i);
+    }
+
+    public final int b(rmc rmcVar) {
+        int indexOf = this.b.indexOf(rmcVar);
+        if (indexOf >= 0) {
+            return indexOf;
+        }
+        return -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        rmc rmcVar = new rmc(0, new int[8], new Object[8], true);
-        int i5 = i3 << 3;
-        int i6 = i5 | 4;
-        int i7 = i + 1;
-        if (i7 >= 100) {
-            throw new zy5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+        if (obj == null || smc.class != obj.getClass()) {
+            return false;
         }
-        while (lg0Var.c() != Integer.MAX_VALUE && b(i7, lg0Var, rmcVar)) {
+        smc smcVar = (smc) obj;
+        return this.a == smcVar.a && this.b.equals(smcVar.b);
+    }
+
+    public final int hashCode() {
+        int i = this.c;
+        if (i != 0) {
+            return i;
         }
-        if (i6 != lg0Var.a) {
-            throw new zy5("Protocol message end-group tag did not match expected tag.");
-        }
-        if (rmcVar.e) {
-            rmcVar.e = false;
-        }
-        ((rmc) obj).c(i5 | 3, rmcVar);
-        return true;
+        int hashCode = this.b.hashCode();
+        this.c = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        return this.b.toString();
     }
 }

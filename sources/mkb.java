@@ -1,46 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mkb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ pkb c;
+public final class mkb extends uo9 {
+    public int i3;
+    public final /* synthetic */ llb j3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mkb(pkb pkbVar, Context context) {
-        super(context);
-        this.c = pkbVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public mkb(llb llbVar, Context context) {
+        super(context, null);
+        this.j3 = llbVar;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
+        rkb rkbVar;
         super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
-        nkb nkbVar = this.c.f;
-        if (nkbVar != null) {
-            nkbVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
+        if (this.i3 != getMeasuredHeight() && (rkbVar = this.j3.a0) != null) {
+            rkbVar.f();
         }
+        this.i3 = getMeasuredHeight();
     }
 }

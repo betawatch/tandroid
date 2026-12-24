@@ -1,70 +1,180 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Matrix;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.WindowManager;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.installations.FirebaseInstallationsRegistrar;
+import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
+import com.google.firebase.sessions.FirebaseSessionsRegistrar;
+import java.io.IOException;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jr4 extends FrameLayout {
-    public final jo a;
-    public final jo b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jr4 implements OnFailureListener, mv2, k5b, l5b, l35, v35, l45, fb5, Continuation, jf5 {
+    public final /* synthetic */ byte a;
 
-    public jr4(Context context) {
-        super(context);
-        jo joVar = new jo(context, true, true, false);
-        this.a = joVar;
-        joVar.setTextSize(bm.M(15.0f));
-        joVar.setTypeface(bm.o());
-        int i = p0c.F6;
-        r1c.U(joVar, i, null);
-        joVar.setGravity(wi6.a0 ? 5 : 3);
-        addView(joVar, o6f.d(-1, 20.0f, (wi6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        jo joVar2 = new jo(context, true, true, true);
-        this.b = joVar2;
-        joVar2.b(0.45f, 250L, a73.h);
-        joVar2.setTextSize(bm.M(15.0f));
-        r1c.U(joVar2, i, null);
-        joVar2.setGravity(wi6.a0 ? 3 : 5);
-        addView(joVar2, o6f.d(-2, 20.0f, (wi6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = cvc.a;
-        new quc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public /* synthetic */ jr4(fr frVar) {
+        this.a = (byte) 27;
     }
 
-    public final void a(String str, Runnable runnable) {
-        boolean z = !wi6.a0;
-        jo joVar = this.b;
-        joVar.c(str, z, true);
-        joVar.setOnClickListener(new xn3(runnable, (byte) 3));
+    public static /* synthetic */ void e(Object obj, Object obj2) {
+        throw new rzb("Fragment " + obj + obj2);
     }
 
-    public final void b(String str, boolean z) {
-        boolean z2;
-        jo joVar = this.a;
-        if (z) {
-            joVar.a();
-            if (!wi6.a0) {
-                z2 = true;
-                joVar.c(str, z2, true);
-            }
+    public static /* synthetic */ void f(Object obj, Object obj2, String str) {
+        throw new IllegalStateException(str + obj + obj2);
+    }
+
+    public static /* synthetic */ void g(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
+
+    public static /* synthetic */ void h(String str) {
+        throw new RuntimeException(str);
+    }
+
+    public static /* synthetic */ void i(String str, Object obj, Object obj2, Object obj3, Object obj4) {
+        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
+    }
+
+    @Override // jf5
+    public final String a(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        long j = walletstakingprepared.value;
+        if (j <= 0 || j > 1500000000) {
+            return "WALLET_STAKING_PREPARED_MISMATCH";
         }
-        z2 = false;
-        joVar.c(str, z2, true);
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
+    @Override // l5b
+    public final void b(Object obj, float f) {
+        su4 su4Var = (su4) obj;
+        switch (this.a) {
+            case 13:
+                WindowManager.LayoutParams layoutParams = su4Var.g;
+                su4Var.F = f;
+                layoutParams.x = (int) f;
+                su4Var.v();
+                break;
+            default:
+                WindowManager.LayoutParams layoutParams2 = su4Var.g;
+                su4Var.G = f;
+                layoutParams2.y = (int) f;
+                su4Var.v();
+                break;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // v35
+    public final void c(Object obj, t35 t35Var, int[] iArr) {
+        i35.d((i35) obj, t35Var);
+    }
+
+    @Override // l35
+    public final boolean d(a27 a27Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // k5b
+    public final float get(Object obj) {
+        su4 su4Var = (su4) obj;
+        switch (this.a) {
+            case 12:
+                return su4Var.F;
+            default:
+                return su4Var.G;
+        }
+    }
+
+    @Override // l45
+    public final Object l(Object obj) {
+        q17 q17Var = i35.p0;
+        return 0;
+    }
+
+    @Override // fb5
+    public final long o() {
+        return 0L;
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        Bundle bundle = (Bundle) task.getResult(IOException.class);
+        if (bundle == null) {
+            wo6.o("SERVICE_NOT_AVAILABLE");
+            return null;
+        }
+        String string = bundle.getString("registration_id");
+        if (string != null) {
+            return string;
+        }
+        String string2 = bundle.getString("unregistered");
+        if (string2 != null) {
+            return string2;
+        }
+        String string3 = bundle.getString("error");
+        if ("RST".equals(string3)) {
+            wo6.o("INSTANCE_ID_RESET");
+            return null;
+        }
+        if (string3 != null) {
+            wo6.o(string3);
+            return null;
+        }
+        Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
+        wo6.o("SERVICE_NOT_AVAILABLE");
+        return null;
+    }
+
+    @Override // mv2
+    public final Object w(rq2 rq2Var) {
+        qr4 lambda$getComponents$0;
+        xr4 components$lambda$0;
+        es4 components$lambda$02;
+        hs4 components$lambda$1;
+        switch (this.a) {
+            case 5:
+                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(rq2Var);
+                return lambda$getComponents$0;
+            case 6:
+            case 8:
+            default:
+                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(rq2Var);
+                return components$lambda$1;
+            case 7:
+                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(rq2Var);
+                return components$lambda$0;
+            case 9:
+                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(rq2Var);
+                return components$lambda$02;
+        }
+    }
+
+    @Override // fb5
+    public final void z(int i, int i2, float f, float f2, Matrix matrix) {
+        matrix.reset();
+        if (i <= 0 || i2 <= 0 || f <= 0.0f || f2 <= 0.0f) {
+            return;
+        }
+        float f3 = i;
+        float f4 = i2;
+        float max = Math.max(f / f3, f2 / f4);
+        matrix.setScale(max, max);
+        matrix.postTranslate((f - (f3 * max)) * 0.5f, xyb.B(f4, max, f2, 0.5f));
+    }
+
+    public /* synthetic */ jr4(byte b) {
+        this.a = b;
     }
 }

@@ -1,308 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum sof implements z0e {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(11),
-    n(12),
-    r(13),
-    s(14),
-    w(21),
-    x(22),
-    y(23),
-    E(24),
-    F(xw7.W1),
-    G(xw7.X1),
-    H(xw7.Y1),
-    I(xw7.Z1),
-    J(xw7.g2),
-    K(xw7.h2),
-    L(xw7.i2),
-    M(xw7.j2),
-    N(xw7.k2),
-    O(xw7.q2),
-    P(xw7.r2),
-    Q(xw7.t2),
-    R(xw7.s2),
-    S(xw7.A2),
-    T(xw7.B2),
-    U(xw7.C2),
-    V(xw7.D2),
-    W(xw7.E2),
-    X(241),
-    Y(xw7.Q3),
-    Z(xw7.R3),
-    a0(xw7.S3),
-    b0(xw7.T3),
-    c0(xw7.U2),
-    d0(xw7.V2),
-    e0(xw7.W2),
-    f0(xw7.X2),
-    g0(xw7.h5),
-    h0(xw7.i5),
-    i0(xw7.j5),
-    j0(xw7.k5),
-    k0(xw7.l5),
-    l0(xw7.r5),
-    m0(xw7.s5),
-    n0(xw7.t5),
-    o0(xw7.u5),
-    p0(xw7.v5),
-    q0(xw7.B5),
-    r0(xw7.C5),
-    s0(xw7.D5),
-    t0(xw7.E5),
-    u0(xw7.L5),
-    v0(xw7.M5),
-    w0(xw7.N5),
-    x0(xw7.O5),
-    y0(xw7.V5),
-    z0(xw7.W5),
-    A0(xw7.X5),
-    B0(xw7.Y5),
-    C0(31),
-    D0(32),
-    E0(33),
-    F0(41),
-    G0(42),
-    H0(43),
-    I0(51),
-    J0(52),
-    K0(53),
-    L0(61),
-    M0(62),
-    N0(63),
-    O0(71),
-    P0(72),
-    Q0(73),
-    R0(81),
-    S0(82),
-    T0(83),
-    U0(91),
-    V0(92),
-    W0(93),
-    X0(xw7.v1),
-    Y0(xw7.w1),
-    Z0(xw7.x1),
-    a1(xw7.F1),
-    b1(xw7.G1),
-    c1(123),
-    d1(xw7.O1),
-    e1(xw7.P1),
-    f1(xw7.Q1),
-    g1(xw7.m1),
-    h1(xw7.n1),
-    i1(xw7.o1),
-    j1(xw7.p1),
-    k1(xw7.K2),
-    l1(xw7.L2),
-    m1(xw7.M2),
-    n1(xw7.N2),
-    o1(100),
-    p1(101),
-    q1(xw7.Z3),
-    r1(xw7.a4),
-    s1(xw7.i4),
-    t1(xw7.j4),
-    u1(xw7.d3),
-    v1(xw7.e3),
-    w1(xw7.f3),
-    x1(203),
-    y1(xw7.h3),
-    z1(xw7.i3),
-    A1(xw7.j3),
-    B1(xw7.k3),
-    C1(xw7.l3),
-    D1(xw7.m3),
-    E1(xw7.n3),
-    F1(xw7.o3),
-    G1(xw7.p3),
-    H1(xw7.q3),
-    I1(xw7.r3),
-    J1(215),
-    K1(xw7.s3),
-    L1(xw7.t3),
-    M1(xw7.u3),
-    N1(xw7.v3),
-    O1(xw7.w3),
-    P1(xw7.t4),
-    Q1(xw7.u4),
-    R1(xw7.v4),
-    S1(xw7.D4),
-    T1(xw7.N4),
-    U1(xw7.O4),
-    V1(xw7.P4),
-    W1(xw7.X4),
-    X1(xw7.Y4),
-    Y1(361),
-    Z1(371),
-    a2(381),
-    b2(391),
-    c2(401),
-    d2(402),
-    e2(403),
-    f2(404),
-    g2(405),
-    h2(411),
-    i2(412),
-    j2(413),
-    k2(414),
-    l2(415),
-    m2(421),
-    n2(422),
-    o2(423),
-    p2(424),
-    q2(441),
-    r2(461),
-    s2(462),
-    t2(463),
-    u2(464),
-    v2(431),
-    w2(432),
-    x2(442),
-    y2(443),
-    z2(471),
-    A2(472),
-    B2(473),
-    C2(474),
-    D2(475),
-    E2(451),
-    F2(452),
-    G2(453),
-    H2(454),
-    I2(481),
-    J2(482),
-    K2(483),
-    L2(484),
-    M2(491),
-    N2(492),
-    O2(501),
-    P2(502),
-    Q2(503),
-    R2(504),
-    S2(511),
-    T2(512),
-    U2(513),
-    V2(514),
-    W2(521),
-    X2(522),
-    Y2(523),
-    Z2(524),
-    a3(531),
-    b3(532),
-    c3(533),
-    d3(534),
-    e3(541),
-    f3(542),
-    g3(543),
-    h3(544),
-    i3(551),
-    j3(552),
-    k3(553),
-    l3(554),
-    m3(561),
-    n3(562),
-    o3(563),
-    p3(564),
-    q3(571),
-    r3(572),
-    s3(573),
-    t3(574),
-    u3(581),
-    v3(582),
-    w3(583),
-    x3(584),
-    y3(591),
-    z3(592),
-    A3(593),
-    B3(594),
-    C3(601),
-    D3(602),
-    E3(603),
-    F3(604),
-    G3(605),
-    H3(611),
-    I3(612),
-    J3(613),
-    K3(614),
-    L3(621),
-    M3(622),
-    N3(623),
-    O3(624),
-    P3(631),
-    Q3(632),
-    R3(633),
-    S3(634),
-    T3(641),
-    U3(642),
-    V3(643),
-    W3(644),
-    X3(651),
-    Y3(652),
-    Z3(659),
-    a4(653),
-    b4(654),
-    c4(655),
-    d4(656),
-    e4(657),
-    f4(658),
-    g4(671),
-    h4(672),
-    i4(673),
-    j4(681),
-    k4(682),
-    l4(683),
-    m4(684),
-    n4(691),
-    o4(692),
-    p4(693),
-    q4(694),
-    r4(701),
-    s4(702),
-    t4(703),
-    u4(704),
-    v4(711),
-    w4(712),
-    x4(713),
-    y4(714),
-    z4(721),
-    A4(722),
-    B4(723),
-    C4(724),
-    D4(725),
-    E4(731),
-    F4(732),
-    G4(733),
-    H4(734),
-    I4(735),
-    J4(741),
-    K4(742),
-    L4(743),
-    M4(744),
-    N4(745),
-    O4(751),
-    P4(752),
-    Q4(753),
-    R4(754),
-    S4(761),
-    T4(762),
-    U4(763),
-    V4(764);
+public final class sof {
+    public static final sof c = new sof();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final ew6 a = new ew6((byte) 1);
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    sof(int i) {
-        this.a = i;
-    }
-
-    @Override // z0e
-    public final int zza() {
-        return this.a;
+    public final kpf a(Class cls) {
+        kpf l;
+        Class cls2;
+        Charset charset = ugf.a;
+        if (cls == null) {
+            uod.j("messageType");
+            return null;
+        }
+        ConcurrentHashMap concurrentHashMap = this.b;
+        kpf kpfVar = (kpf) concurrentHashMap.get(cls);
+        if (kpfVar != null) {
+            return kpfVar;
+        }
+        Class cls3 = spf.a;
+        if (!bgf.class.isAssignableFrom(cls) && (cls2 = spf.a) != null && !cls2.isAssignableFrom(cls)) {
+            wo6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        fpf zzb = ((jlf) this.a.a).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (bgf.class.isAssignableFrom(cls)) {
+                l = new mnf(spf.d, tdf.a, zzb.a);
+            } else {
+                zrf zrfVar = spf.b;
+                kdf kdfVar = tdf.b;
+                if (kdfVar == null) {
+                    w5c.h("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                l = new mnf(zrfVar, kdfVar, zzb.a);
+            }
+        } else if (bgf.class.isAssignableFrom(cls)) {
+            l = (zzb.d & 1) == 1 ? enf.l(zzb, dof.b, njf.b, spf.d, tdf.a, imf.b) : enf.l(zzb, dof.b, njf.b, spf.d, null, imf.b);
+        } else if ((zzb.d & 1) == 1) {
+            hof hofVar = dof.a;
+            xjf xjfVar = njf.a;
+            zrf zrfVar2 = spf.b;
+            kdf kdfVar2 = tdf.b;
+            if (kdfVar2 == null) {
+                w5c.h("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            l = enf.l(zzb, hofVar, xjfVar, zrfVar2, kdfVar2, imf.a);
+        } else {
+            l = enf.l(zzb, dof.a, njf.a, spf.c, null, imf.a);
+        }
+        kpf kpfVar2 = (kpf) concurrentHashMap.putIfAbsent(cls, l);
+        return kpfVar2 != null ? kpfVar2 : l;
     }
 }

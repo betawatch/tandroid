@@ -1,55 +1,71 @@
 // default package
 
-import java.util.List;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k67 implements w67, x67 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c77 b;
-    public final /* synthetic */ int c;
+public final class k67 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final f16 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final b16 g;
+    public final byte[] h;
 
-    public /* synthetic */ k67(c77 c77Var, int i, byte b) {
-        this.a = b;
-        this.b = c77Var;
-        this.c = i;
+    static {
+        String str = ayc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    @Override // x67
-    public final void b(br8 br8Var, g47 g47Var, List list) {
-        byte b = this.a;
-        int i = this.c;
-        c77 c77Var = this.b;
-        switch (b) {
-            case 1:
-                br8Var.Z(c77Var.f(g47Var, br8Var, i), list);
-                break;
-            case 2:
-                if (list.size() != 1) {
-                    br8Var.r0(list, c77Var.f(g47Var, br8Var, i), c77Var.f(g47Var, br8Var, i + 1));
-                    break;
-                } else {
-                    br8Var.A0(c77Var.f(g47Var, br8Var, i), (p07) list.get(0));
-                    break;
-                }
-            default:
-                br8Var.Z(c77Var.f(g47Var, br8Var, i), list);
-                break;
-        }
+    public k67(j67 j67Var) {
+        alf.q((j67Var.f && j67Var.b == null) ? false : true);
+        UUID uuid = j67Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = j67Var.b;
+        this.c = j67Var.c;
+        this.d = j67Var.d;
+        this.f = j67Var.f;
+        this.e = j67Var.e;
+        this.g = j67Var.g;
+        byte[] bArr = j67Var.h;
+        this.h = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
     }
 
-    @Override // w67
-    public final void g(br8 br8Var, g47 g47Var) {
-        byte b = this.a;
-        int i = this.c;
-        c77 c77Var = this.b;
-        switch (b) {
-            case 0:
-                br8Var.W(c77Var.f(g47Var, br8Var, i));
-                break;
-            default:
-                br8Var.O(c77Var.f(g47Var, br8Var, i));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof k67)) {
+            return false;
+        }
+        k67 k67Var = (k67) obj;
+        return this.a.equals(k67Var.a) && Objects.equals(this.b, k67Var.b) && Objects.equals(this.c, k67Var.c) && this.d == k67Var.d && this.f == k67Var.f && this.e == k67Var.e && this.g.equals(k67Var.g) && Arrays.equals(this.h, k67Var.h);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        return Arrays.hashCode(this.h) + ((this.g.hashCode() + ((((((((this.c.hashCode() + ((hashCode + (uri != null ? uri.hashCode() : 0)) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

@@ -1,54 +1,81 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ry0[] b;
-    public final /* synthetic */ Context c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class m9b {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public /* synthetic */ m9b(Context context, ry0[] ry0VarArr) {
-        this.a = (byte) 0;
-        this.c = context;
-        this.b = ry0VarArr;
+    public m9b(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ry0 ry0Var;
-        e eVar;
-        byte b = this.a;
-        Context context = this.c;
-        ry0[] ry0VarArr = this.b;
-        switch (b) {
-            case 0:
-                k2b k2bVar = new k2b(context);
-                if (!bm.S1() && !bm.w1(ry0VarArr[0].f1) && (ry0Var = ry0VarArr[0]) != null && (eVar = ry0Var.f1) != null) {
-                    k2bVar.U(eVar);
-                }
-                k2bVar.show();
-                break;
-            case 1:
-                ry0VarArr[0].dismiss();
-                s11.u(context, wi6.M0(2131751991, null));
-                break;
-            case 2:
-                ry0VarArr[0].dismiss();
-                s11.w(context, wi6.M0(2131751986, null), false);
-                break;
-            default:
-                ry0VarArr[0].dismiss();
-                s11.u(context, wi6.M0(2131751983, null));
-                break;
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        ds1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            j3e.h("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
         }
     }
 
-    public /* synthetic */ m9b(ry0[] ry0VarArr, Context context, byte b) {
-        this.a = b;
-        this.b = ry0VarArr;
-        this.c = context;
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            alf.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(oef.b(((parseLong >> 24) & 255) ^ 255), oef.b(parseLong & 255), oef.b((parseLong >> 8) & 255), oef.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            j3e.h("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
+        }
     }
 }

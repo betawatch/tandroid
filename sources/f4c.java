@@ -1,55 +1,15 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class f4c extends td9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public final class f4c {
+    public ir9 a;
+    public boolean b;
+    public pg4[] c;
+    public char d;
 
-    static {
-        String str = spc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public f4c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // td9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // td9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(td9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f4c)) {
-            return false;
-        }
-        f4c f4cVar = (f4c) obj;
-        return this.c == f4cVar.c && this.b == f4cVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public f4c(boolean z) {
-        this.b = true;
-        this.c = z;
+    public final dvd a() {
+        zkf.a("execute parameter required", this.a != null);
+        return new dvd(this, this.c, this.b, this.d);
     }
 }

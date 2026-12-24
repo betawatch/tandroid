@@ -1,55 +1,125 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zvf extends c4 {
-    public static final Parcelable.Creator<zvf> CREATOR = new fjf((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+public final class zvf extends h7g {
+    private static final zvf zzb;
+    private int zzd;
+    private uyf zze;
+    private boolean zzf;
+    private long zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private g2g zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
+    private int zzq;
+    private int zzr;
+    private boolean zzs;
 
-    public zvf(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
+    static {
+        zvf zvfVar = new zvf();
+        zzb = zvfVar;
+        h7g.e(zvf.class, zvfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || zvf.class != obj.getClass()) {
-            return false;
-        }
-        zvf zvfVar = (zvf) obj;
-        if (this.a != zvfVar.a) {
-            return false;
-        }
-        Object obj2 = zvfVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
-        }
-        return true;
+    public static yvf l() {
+        return (yvf) zzb.j();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    public static yvf m(zvf zvfVar) {
+        g7g j = zzb.j();
+        h7g h7gVar = j.a;
+        if (!h7gVar.equals(zvfVar)) {
+            if (!j.b.g()) {
+                h7g h7gVar2 = (h7g) h7gVar.h(4, null);
+                c9g.c.a(h7gVar2.getClass()).c(h7gVar2, j.b);
+                j.b = h7gVar2;
+            }
+            h7g h7gVar3 = j.b;
+            c9g.c.a(h7gVar3.getClass()).c(h7gVar3, zvfVar);
+        }
+        return (yvf) j;
     }
 
-    public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
+    public static zvf n() {
+        return zzb;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.n(parcel, 2, this.b);
-        vcf.s(parcel, r);
+    public static /* synthetic */ void o(zvf zvfVar, uyf uyfVar) {
+        zvfVar.zze = uyfVar;
+        zvfVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void p(zvf zvfVar, boolean z) {
+        zvfVar.zzd |= 2;
+        zvfVar.zzf = z;
+    }
+
+    public static /* synthetic */ void q(zvf zvfVar, long j) {
+        zvfVar.zzd |= 4;
+        zvfVar.zzg = j;
+    }
+
+    public static /* synthetic */ void r(zvf zvfVar, int i) {
+        zvfVar.zzd |= 64;
+        zvfVar.zzk = i;
+    }
+
+    public static /* synthetic */ void s(zvf zvfVar, int i) {
+        zvfVar.zzd |= 128;
+        zvfVar.zzl = i;
+    }
+
+    public static /* synthetic */ void t(zvf zvfVar, int i) {
+        zvfVar.zzd |= 1024;
+        zvfVar.zzo = i;
+    }
+
+    public static /* synthetic */ void u(zvf zvfVar, boolean z) {
+        zvfVar.zzd |= 2048;
+        zvfVar.zzp = z;
+    }
+
+    public static /* synthetic */ void v(zvf zvfVar, int i) {
+        zvfVar.zzd |= TLObject.FLAG_12;
+        zvfVar.zzq = i;
+    }
+
+    public static /* synthetic */ void w(zvf zvfVar, int i) {
+        zvfVar.zzd |= TLObject.FLAG_13;
+        zvfVar.zzr = i;
+    }
+
+    public static /* synthetic */ void x(zvf zvfVar, boolean z) {
+        zvfVar.zzd |= TLObject.FLAG_14;
+        zvfVar.zzs = z;
+    }
+
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new e9g(zzb, "\u0001\u000f\u0000\u0001\u0001\u000f\u000f\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဇ\u0001\u0003စ\u0002\u0004ဆ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007င\u0006\bင\u0007\tဉ\b\n᠌\t\u000bင\n\fဇ\u000b\rင\f\u000eင\r\u000fဇ\u000e", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", cyf.n, "zzj", wuf.n, "zzk", "zzl", "zzm", "zzn", vrf.s, "zzo", "zzp", "zzq", "zzr", "zzs"});
+        }
+        if (i2 == 3) {
+            return new zvf();
+        }
+        if (i2 == 4) {
+            return new yvf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

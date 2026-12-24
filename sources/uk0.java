@@ -1,37 +1,26 @@
 // default package
 
-import android.content.DialogInterface;
-import java.lang.ref.WeakReference;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class uk0 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
+public final /* synthetic */ class uk0 implements xk0, yf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yk0 b;
 
-    public uk0(vk0 vk0Var) {
-        this.b = new WeakReference(vk0Var);
+    public /* synthetic */ uk0(yk0 yk0Var, byte b) {
+        this.a = b;
+        this.b = yk0Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
+    @Override // yf9
+    public final void a(bl0 bl0Var, List list) {
+        this.b.m(bl0Var, list, null);
+    }
+
+    @Override // xk0
+    public final void b(bl0 bl0Var, List list) {
         byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                WeakReference weakReference = (WeakReference) obj;
-                if (weakReference.get() != null) {
-                    ((vk0) weakReference.get()).e(true);
-                    break;
-                }
-                break;
-            default:
-                ((vl4) obj).D0.e(true);
-                break;
-        }
-    }
-
-    public uk0(vl4 vl4Var) {
-        this.b = vl4Var;
+        this.b.n(bl0Var, list);
     }
 }

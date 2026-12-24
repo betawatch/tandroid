@@ -1,92 +1,98 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class uu extends Drawable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Bitmap b;
-    public final /* synthetic */ Paint c;
-
-    public /* synthetic */ uu(Bitmap bitmap, Paint paint, byte b) {
-        this.a = b;
-        this.b = bitmap;
-        this.c = paint;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.c;
-        Bitmap bitmap = this.b;
-        switch (b) {
-            case 0:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
+/* loaded from: classes.dex */
+public abstract class uu extends lge {
+    public static boolean a(Object[] objArr, Object obj) {
+        int i;
+        objArr.getClass();
+        if (obj == null) {
+            int length = objArr.length;
+            i = 0;
+            while (i < length) {
+                if (objArr[i] == null) {
                     break;
                 }
-                break;
-            default:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
+                i++;
+            }
+            i = -1;
+        } else {
+            int length2 = objArr.length;
+            for (int i2 = 0; i2 < length2; i2++) {
+                if (obj.equals(objArr[i2])) {
+                    i = i2;
                     break;
                 }
-                break;
+            }
+            i = -1;
         }
+        return i >= 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
+    public static void b(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr.getClass();
+        iArr2.getClass();
+        System.arraycopy(iArr, i2, iArr2, i, i3 - i2);
+    }
+
+    public static void c(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        objArr.getClass();
+        objArr2.getClass();
+        System.arraycopy(objArr, i2, objArr2, i, i3 - i2);
+    }
+
+    public static /* synthetic */ void d(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        if ((i3 & 4) != 0) {
+            i = 0;
         }
-        return bm.M(24.0f);
+        c(0, i, i2, objArr, objArr2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
+    public static final void e(int i, int i2, Object[] objArr) {
+        objArr.getClass();
+        Arrays.fill(objArr, i, i2, (Object) null);
+    }
+
+    public static String f(Object[] objArr) {
+        objArr.getClass();
+        StringBuilder sb = new StringBuilder();
+        sb.append((CharSequence) "[");
+        int i = 0;
+        for (Object obj : objArr) {
+            i++;
+            if (i > 1) {
+                sb.append((CharSequence) ",");
+            }
+            exb.a(sb, obj, null);
         }
-        return bm.M(24.0f);
+        sb.append((CharSequence) "]");
+        return sb.toString();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
+    public static List g(long[] jArr) {
+        jArr.getClass();
+        int length = jArr.length;
+        if (length == 0) {
+            return y94.a;
+        }
+        int i = 0;
+        if (length == 1) {
+            return kq2.a(Long.valueOf(jArr[0]));
+        }
+        ArrayList arrayList = new ArrayList(jArr.length);
+        int length2 = jArr.length;
+        while (i < length2) {
+            i = ide.f(i, 1, jArr[i], arrayList);
+        }
+        return arrayList;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+    public static List h(Object[] objArr) {
+        objArr.getClass();
+        int length = objArr.length;
+        return length != 0 ? length != 1 ? new ArrayList(new ku(objArr)) : kq2.a(objArr[0]) : y94.a;
     }
 }

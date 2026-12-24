@@ -1,31 +1,15 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zud extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public final class zud {
+    public final rvd a;
+    public final int b;
+    public final bc5 c;
 
-    public zud(Object obj, m3 m3Var) {
-        super((byte) 1, false);
-        this.b = obj;
-        this.c = m3Var;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public zud(rvd rvdVar, int i, bc5 bc5Var) {
+        this.a = rvdVar;
+        this.b = i;
+        this.c = bc5Var;
     }
 }

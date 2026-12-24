@@ -1,22 +1,9 @@
 // default package
 
-import org.webrtc.RendererCommon;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yxc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ hyc a;
-
-    public yxc(hyc hycVar) {
-        this.a = hycVar;
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        bm.g3(new hsc(this, (byte) 11));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yxc extends IllegalArgumentException {
+    public yxc(int i, int i2) {
+        super(y50.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

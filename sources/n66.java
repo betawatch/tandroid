@@ -1,47 +1,21 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class n66 extends l86 {
+    public final c15 e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n66 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-
-    public /* synthetic */ n66(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public n66(c15 c15Var) {
+        this.e = c15Var;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
+    @Override // l86
+    public final boolean k() {
+        return false;
     }
 
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                return str2 != null && str2.equals(str);
-        }
+    @Override // l86
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

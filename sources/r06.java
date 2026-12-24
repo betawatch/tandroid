@@ -1,23 +1,39 @@
 // default package
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
+import java.util.Set;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class r06 {
-    public final ArrayList a;
-    public final int b;
-    public final f28 c;
-    public final b28 d;
-    public final CarText e;
+public final class r06 extends lr {
+    public final yq9 D() {
+        if (this.b == 0) {
+            return yq9.r;
+        }
+        return new yq9(this.b, (Object[]) this.c);
+    }
 
-    public r06(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    public final void E(Object obj, Object obj2) {
+        super.x(obj, obj2);
+    }
+
+    public final void F(Set set) {
+        super.y(set);
+    }
+
+    @Override // lr
+    public final f16 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override // lr
+    public final lr x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override // lr
+    public final lr y(Set set) {
+        super.y(set);
+        return this;
     }
 }

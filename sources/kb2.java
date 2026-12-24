@@ -1,44 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class kb2 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ tb2 b;
+public final /* synthetic */ class kb2 implements ViewTreeObserver.OnGlobalFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public kb2(tb2 tb2Var, Context context) {
-        this.b = tb2Var;
-        this.a = context;
+    public /* synthetic */ kb2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        tb2 tb2Var = this.b;
-        if (i == -1) {
-            tb2Var.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            gxa gxaVar = tb2Var.r;
-            if (gxaVar == null || !gxaVar.y.f) {
-                String K = bf2.K(tb2Var.Y, false);
-                if (!tb2Var.W || TextUtils.isEmpty(K)) {
-                    tb2Var.f0();
-                    return;
+    @Override // android.view.ViewTreeObserver.OnGlobalFocusChangeListener
+    public final void onGlobalFocusChanged(View view, View view2) {
+        byte b = this.a;
+        boolean z = false;
+        z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qb2) obj).x0();
+                break;
+            case 1:
+                fk7 fk7Var = (fk7) obj;
+                if (!fk7Var.w0 && (view2 instanceof EditText)) {
+                    cn.x1(fk7Var.V);
+                    cn.h3(new qj7(fk7Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
+                    break;
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tb2Var.getResourceProvider(), this.a);
-                String M0 = wi6.M0(tb2Var.b0 ? 2131748371 : 2131748369, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = bm.W2(wi6.a0(null, null, tb2Var.b0 ? 2131748372 : 2131748370, j47.o(tb2Var.getMessagesController().P2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(wi6.M0(2131751727, null), new bf1(this, (byte) 22));
-                alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-                tb2Var.showDialog(deVar);
-            }
+                break;
+            case 2:
+                ((ly9) obj).J0();
+                break;
+            case 3:
+                b0a b0aVar = (b0a) obj;
+                if (view2 != null && b0aVar.I(view2) != null) {
+                    z = true;
+                }
+                b0aVar.l3 = z;
+                if (view2 instanceof px9) {
+                    b0aVar.W3 = (px9) view2;
+                    break;
+                }
+                break;
+            default:
+                j3a j3aVar = (j3a) obj;
+                j3aVar.z();
+                l3a l3aVar = j3aVar.w;
+                if (l3aVar != null) {
+                    l3aVar.invalidate();
+                    break;
+                }
+                break;
         }
     }
 }

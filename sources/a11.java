@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class a11 {
-    public final String a;
-    public final int b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface a11 {
+    void a(boolean z);
 
-    public a11(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
-    }
+    void b(boolean z);
+
+    u01 c();
+
+    b11 d();
+
+    int e(int i);
+
+    boolean i();
+
+    boolean k(o01 o01Var);
+
+    void release();
 }

@@ -1,13 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface ll0 {
-    int a(Bitmap bitmap);
+public final class ll0 {
+    public final int a;
+    public final CharSequence b;
 
-    void b();
+    public ll0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
+    }
 
-    void c();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ll0)) {
+            return false;
+        }
+        ll0 ll0Var = (ll0) obj;
+        if (this.a != ll0Var.a) {
+            return false;
+        }
+        CharSequence charSequence = ll0Var.b;
+        CharSequence charSequence2 = this.b;
+        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
+        String charSequence4 = charSequence != null ? charSequence.toString() : null;
+        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
+    }
+
+    public final int hashCode() {
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
+    }
 }

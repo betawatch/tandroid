@@ -1,27 +1,14 @@
 // default package
 
-import android.graphics.Typeface;
+import android.view.textclassifier.TextClassificationManager;
+import android.view.textclassifier.TextClassifier;
 import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hs extends w21 {
-    public hs(LaunchActivity launchActivity, k96 k96Var) {
-        super(launchActivity, null);
-        ms msVar = new ms(getContext());
-        TextView textView = new TextView(getContext());
-        addView(msVar, o6f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        r1c.X(textView, p0c.qj, null);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, o6f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        msVar.setImageDrawable(launchActivity.getDrawable(k96Var.b));
-        msVar.setOuterPadding(bm.M(8.0f));
-        msVar.setBackgroundOuterPadding(bm.M(24.0f));
-        msVar.setForeground(k96Var.c);
-        nu9.r(null, null, 2131754223, new Object[]{wi6.M0(k96Var.d, null)}, textView);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class hs {
+    public static TextClassifier a(TextView textView) {
+        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
+        return textClassificationManager != null ? textClassificationManager.getTextClassifier() : TextClassifier.NO_OP;
     }
 }

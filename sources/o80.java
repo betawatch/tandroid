@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class o80 implements m08 {
+public final class o80 implements y68 {
     public static final o80 a = new o80();
-    public static final pe4 b = new pe4("eventsDroppedCount", o40.o(o40.n(p79.class, new ty(1))));
-    public static final pe4 c = new pe4("reason", o40.o(o40.n(p79.class, new ty(3))));
+    public static final jj4 b = jj4.c("files");
+    public static final jj4 c = jj4.c("orgId");
 
-    @Override // k64
+    @Override // na4
     public final void a(Object obj, Object obj2) {
-        ll6 ll6Var = (ll6) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.g(b, ll6Var.a);
-        n08Var.a(c, ll6Var.b);
+        d43 d43Var = (d43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((cb0) d43Var).a);
+        z68Var.a(c, ((cb0) d43Var).b);
     }
 }

@@ -1,48 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class arc extends zqc {
-    public yb8[] a;
-    public String b;
-    public int c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public arc(arc arcVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = arcVar.b;
-        this.a = daf.e(arcVar.a);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class arc extends lm4 {
+    public final /* synthetic */ jrc Y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public arc(jrc jrcVar, int i, zqc zqcVar) {
+        super(5, i, zqcVar);
+        this.Y = jrcVar;
     }
 
-    public yb8[] getPathData() {
-        return this.a;
+    @Override // lm4
+    public final boolean A1() {
+        jrc jrcVar = this.Y;
+        return jrcVar.n.getAdapter() == jrcVar.w;
     }
 
-    public String getPathName() {
-        return this.b;
+    @Override // di6
+    public final boolean X0() {
+        return xo6.a0;
     }
 
-    public void setPathData(yb8[] yb8VarArr) {
-        if (!daf.a(this.a, yb8VarArr)) {
-            this.a = daf.e(yb8VarArr);
-            return;
+    @Override // ai5, di6, gp9
+    public final int n0(int i, em2 em2Var, sp9 sp9Var) {
+        int i2;
+        View m;
+        jrc jrcVar = this.Y;
+        if (jrcVar.R) {
+            return super.n0(i, em2Var, sp9Var);
         }
-        yb8[] yb8VarArr2 = this.a;
-        for (int i = 0; i < yb8VarArr.length; i++) {
-            yb8VarArr2[i].a = yb8VarArr[i].a;
-            int i2 = 0;
+        int i3 = 0;
+        if (jrcVar.P != null) {
+            return 0;
+        }
+        if (jrcVar.Q) {
             while (true) {
-                float[] fArr = yb8VarArr[i].b;
-                if (i2 < fArr.length) {
-                    yb8VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
                 }
+                zqc zqcVar = jrcVar.n;
+                View q = q(i3);
+                zqcVar.getClass();
+                int U = RecyclerView.U(q);
+                if (U < 1) {
+                    i2 = U;
+                    break;
+                }
+                i3++;
+            }
+            if (i2 == 0 && (m = jrcVar.r.m(i2)) != null && m.getTop() - i > cn.M(58.0f)) {
+                i = m.getTop() - cn.M(58.0f);
             }
         }
+        return super.n0(i, em2Var, sp9Var);
     }
 
-    public arc() {
-        this.a = null;
-        this.c = 0;
+    @Override // ai5, di6, gp9
+    public final boolean x0() {
+        return false;
     }
 }

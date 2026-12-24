@@ -1,61 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ioa extends koa {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ hoa g;
-    public final /* synthetic */ loa h;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ioa(loa loaVar, hoa hoaVar, byte b) {
-        this.f = b;
-        this.h = loaVar;
-        this.g = hoaVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ioa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqa b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ boolean d;
+
+    public /* synthetic */ ioa(eqa eqaVar, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = eqaVar;
+        this.c = message;
+        this.d = z;
     }
 
-    @Override // koa
-    public final void a() {
-        byte b = this.f;
-        loa loaVar = this.h;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Message message = this.c;
+        eqa eqaVar = this.b;
         switch (b) {
             case 0:
-                coa coaVar = loaVar.h;
-                float f = coaVar.i;
-                float f2 = coaVar.j;
-                this.d = f;
-                this.e = f2;
+                eqaVar.c0(message.id);
+                eqaVar.h0(message.id, z);
+                break;
+            case 1:
+                eqaVar.c0(message.id);
+                eqaVar.h0(message.id, z);
                 break;
             default:
-                coa coaVar2 = loaVar.h;
-                float f3 = coaVar2.d;
-                float f4 = coaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                break;
-        }
-    }
-
-    @Override // koa
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        hoa hoaVar = this.g;
-        loa loaVar = this.h;
-        switch (b) {
-            case 0:
-                coa coaVar = loaVar.h;
-                coaVar.i = f;
-                coaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                hoaVar.a();
-                break;
-            default:
-                coa coaVar2 = loaVar.h;
-                coaVar2.d = f;
-                coaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                hoaVar.a();
+                eqaVar.f0(message, z);
                 break;
         }
     }

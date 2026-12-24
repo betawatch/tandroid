@@ -1,41 +1,172 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lvb {
-    public static final lvb e = new lvb(false, new ivb(TLObject.FLAG_31, -2147483647), ovb.U, 0.0f);
-    public final boolean a;
-    public final ivb b;
-    public final avb c;
-    public final float d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lvb extends FrameLayout {
+    public float a;
+    public float b;
+    public final Paint c;
+    public LinearGradient d;
+    public final /* synthetic */ svb e;
 
-    public lvb(boolean z, ivb ivbVar, avb avbVar, float f) {
-        this.a = z;
-        this.b = ivbVar;
-        this.c = avbVar;
-        this.d = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lvb(svb svbVar, Activity activity) {
+        super(activity);
+        this.e = svbVar;
+        this.c = new Paint(1);
     }
 
-    public final avb a(boolean z) {
-        avb avbVar = ovb.U;
-        avb avbVar2 = this.c;
-        return avbVar2 != avbVar ? avbVar2 : this.d == 0.0f ? z ? ovb.V : ovb.W : ovb.a0;
+    public static void a(View view, int i, int i2) {
+        view.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_30));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b(float f) {
+        float f2 = this.a;
+        this.b = f;
+        super.setTranslationY(f2 + f);
+    }
+
+    public final void c() {
+        if (this.e.N) {
+            setBackground(null);
+        } else {
+            setBackground(l8c.Z(cn.M(12.0f), -16777216));
         }
-        if (obj == null || lvb.class != obj.getClass()) {
-            return false;
-        }
-        lvb lvbVar = (lvb) obj;
-        return this.c.equals(lvbVar.c) && this.b.equals(lvbVar.b);
     }
 
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        svb svbVar = this.e;
+        if (view == svbVar.l0) {
+            float f = svbVar.Z ? cn.m : 0.0f;
+            LinearGradient linearGradient = this.d;
+            Paint paint = this.c;
+            if (linearGradient == null) {
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, f, 0.0f, f + cn.M(72.0f), new int[]{TLObject.FLAG_30, 0}, new float[]{f / (cn.M(72.0f) + f), 1.0f}, Shader.TileMode.CLAMP);
+                this.d = linearGradient2;
+                paint.setShader(linearGradient2);
+            }
+            paint.setAlpha(j38.d4);
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, getWidth(), cn.M(84.0f) + f);
+            canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), paint);
+        }
+        return drawChild;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.e.I;
+        if (valueAnimator == null || !valueAnimator.isRunning()) {
+            super.invalidate();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        svb svbVar = this.e;
+        int i5 = svbVar.Z ? svbVar.d0 : 0;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        svbVar.l0.layout(0, 0, svbVar.W, svbVar.X);
+        svbVar.l0.setPivotX(svbVar.W * 0.5f);
+        FrameLayout frameLayout = svbVar.m0;
+        frameLayout.layout(0, i5, svbVar.W, frameLayout.getMeasuredHeight() + i5);
+        FrameLayout frameLayout2 = svbVar.o0;
+        frameLayout2.layout(0, svbVar.X - frameLayout2.getMeasuredHeight(), svbVar.W, svbVar.X);
+        FrameLayout frameLayout3 = svbVar.q0;
+        int i6 = svbVar.X;
+        frameLayout3.layout(0, i6, svbVar.W, frameLayout3.getMeasuredHeight() + i6);
+        svbVar.p0.layout(0, 0, svbVar.W, svbVar.X);
+        x79 x79Var = svbVar.x0;
+        if (x79Var != null) {
+            x79Var.layout(0, 0, measuredWidth, measuredHeight);
+        }
+        svbVar.s.c.layout(0, 0, measuredWidth, measuredHeight);
+        pe1 pe1Var = svbVar.g1.Q;
+        if (pe1Var != null) {
+            pe1Var.layout(0, 0, svbVar.W, svbVar.X);
+            svbVar.g1.y();
+        }
+        wp8 wp8Var = svbVar.F1;
+        if (wp8Var != null) {
+            wp8Var.layout(0, 0, wp8Var.getMeasuredWidth(), svbVar.F1.getMeasuredHeight());
+        }
+        xub xubVar = svbVar.z1;
+        if (xubVar != null) {
+            xubVar.layout(0, 0, xubVar.getMeasuredWidth(), svbVar.z1.getMeasuredHeight());
+        }
+        for (int i7 = 0; i7 < getChildCount(); i7++) {
+            View childAt = getChildAt(i7);
+            if (childAt instanceof c76) {
+                childAt.layout(0, 0, measuredWidth, measuredHeight);
+            }
+        }
+        setPivotX(measuredWidth / 2.0f);
+        setPivotY((-measuredHeight) * 0.2f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        svb svbVar = this.e;
+        a(svbVar.l0, svbVar.W, svbVar.X);
+        svbVar.h();
+        a(svbVar.m0, svbVar.W, cn.M(150.0f));
+        a(svbVar.o0, svbVar.W, cn.M(220.0f));
+        a(svbVar.q0, svbVar.W, svbVar.Y);
+        a(svbVar.p0, svbVar.W, svbVar.X);
+        a(svbVar.s.c, size, size2);
+        x79 x79Var = svbVar.x0;
+        if (x79Var != null) {
+            a(x79Var, size, size2);
+        }
+        pe1 pe1Var = svbVar.g1.Q;
+        if (pe1Var != null) {
+            a(pe1Var, svbVar.W, svbVar.X);
+        }
+        wp8 wp8Var = svbVar.F1;
+        if (wp8Var != null) {
+            a(wp8Var, size, size2);
+        }
+        xub xubVar = svbVar.z1;
+        if (xubVar != null) {
+            a(xubVar, size, size2);
+        }
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt instanceof c76) {
+                a(childAt, size, size2);
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        this.a = f;
+        super.setTranslationY(this.b + f);
+        float i = Utilities.i((f / getMeasuredHeight()) * 4.0f, 1.0f, 0.0f);
+        svb svbVar = this.e;
+        svbVar.O = i;
+        svbVar.m();
+        svbVar.n.invalidate();
+        float i2 = 1.0f - (Utilities.i(getTranslationY() / cn.M(320.0f), 1.0f, 0.0f) * 0.1f);
+        setScaleX(i2);
+        setScaleY(i2);
     }
 }

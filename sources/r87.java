@@ -1,32 +1,9 @@
 // default package
 
-import java.util.ArrayList;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r87 implements rz6, iz2 {
-    public final /* synthetic */ b97 a;
-
-    public /* synthetic */ r87(b97 b97Var) {
-        this.a = b97Var;
-    }
-
-    @Override // rz6
-    public final void c(String str, ArrayList arrayList) {
-        b97 b97Var = this.a;
-        b97Var.O = arrayList;
-        b97Var.J = null;
-        b97Var.B0 = null;
-        b97Var.y = null;
-        b97Var.E = null;
-        b97Var.K = null;
-        b97Var.R = null;
-        b97Var.N = null;
-        b97Var.L = null;
-        b97Var.Q = null;
-        b97Var.f();
-        g97 g97Var = b97Var.W;
-        ArrayList arrayList2 = b97Var.O;
-        g97Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class r87 extends vp9 {
+    public TextView v;
 }

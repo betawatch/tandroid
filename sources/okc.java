@@ -1,199 +1,265 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Trace;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class okc {
-    public static final pgf a;
-    public static final up6 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class okc extends so0 {
+    public static final /* synthetic */ int r3 = 0;
+    public boolean n3;
+    public boolean o3;
+    public float p3;
+    public final /* synthetic */ qkc q3;
 
-    static {
-        dgf.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new tkc();
-        } else if (i >= 28) {
-            a = new skc();
-        } else if (i >= 26) {
-            a = new rkc();
-        } else {
-            if (i >= 24) {
-                if (qkc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new qkc();
-                }
-            }
-            a = new pkc();
-        }
-        b = new up6(16);
-        Trace.endSection();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public okc(qkc qkcVar, Context context) {
+        super(context, null);
+        this.q3 = qkcVar;
+        this.n3 = true;
+        this.j1 = true;
+        this.l3 = cn.M(200.0f);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0029, code lost:
-    
-        if (r2.equals(r7) == false) goto L13;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Typeface a(Context context, zr4 zr4Var, Resources resources, int i, String str, int i2, int i3, ir irVar) {
-        Typeface a2;
-        Typeface typeface;
-        List unmodifiableList;
-        byte b2 = 16;
-        if (zr4Var instanceof cs4) {
-            cs4 cs4Var = (cs4) zr4Var;
-            String str2 = cs4Var.e;
-            Typeface typeface2 = null;
-            byte b3 = 0;
-            if (str2 != null && !str2.isEmpty()) {
-                typeface = Typeface.create(str2, 0);
-                Typeface create = Typeface.create(Typeface.DEFAULT, 0);
-                if (typeface != null) {
-                }
+    public final void J1(boolean z, cm3 cm3Var) {
+        byte b;
+        qkc qkcVar = this.q3;
+        qkcVar.I = z;
+        if (z) {
+            qkcVar.J.g1(0, 0);
+            b = qkcVar.I ? (byte) 0 : (byte) 2;
+            qkcVar.H = b;
+            ko3 ko3Var = qkcVar.x;
+            if (ko3Var != null) {
+                ko3Var.X = b != 0;
             }
-            typeface = null;
-            if (typeface != null) {
-                new Handler(Looper.getMainLooper()).post(new yc9(irVar, typeface, b2));
-                return typeface;
+            if (cm3Var != null) {
+                cm3Var.Y();
+                cm3Var.invalidate();
             }
-            byte b4 = 1;
-            boolean z = cs4Var.d == 0;
-            int i4 = cs4Var.c;
-            Handler handler = new Handler(Looper.getMainLooper());
-            byte b5 = 13;
-            oq9 oq9Var = new oq9(b5);
-            oq9Var.b = irVar;
-            sr4 sr4Var = cs4Var.b;
-            sr4 sr4Var2 = cs4Var.a;
-            if (sr4Var != null) {
-                Object[] objArr = {sr4Var2, sr4Var};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i5 = 0; i5 < 2; i5++) {
-                    Object obj = objArr[i5];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-            } else {
-                Object[] objArr2 = {sr4Var2};
-                ArrayList arrayList2 = new ArrayList(1);
-                Object obj2 = objArr2[0];
-                Objects.requireNonNull(obj2);
-                arrayList2.add(obj2);
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
+        } else if (cm3Var != null) {
+            qkcVar.J.g1(1, 0);
+            b = qkcVar.I ? (byte) 0 : (byte) 2;
+            qkcVar.H = b;
+            ko3 ko3Var2 = qkcVar.x;
+            if (ko3Var2 != null) {
+                ko3Var2.X = b != 0;
             }
-            byte b6 = 3;
-            ik0 ik0Var = new ik0(handler, (byte) 3);
-            vj2 vj2Var = new vj2(oq9Var, ik0Var, b5);
-            if (!z) {
-                String a3 = yr4.a(i3, unmodifiableList);
-                Typeface typeface3 = (Typeface) yr4.a.a(a3);
-                if (typeface3 != null) {
-                    ik0Var.execute(new y4e(oq9Var, typeface3, b6));
-                    typeface2 = typeface3;
-                } else {
-                    wr4 wr4Var = new wr4(vj2Var, b3);
-                    synchronized (yr4.c) {
-                        nxa nxaVar = yr4.d;
-                        ArrayList arrayList3 = (ArrayList) nxaVar.get(a3);
-                        if (arrayList3 != null) {
-                            arrayList3.add(wr4Var);
-                        } else {
-                            ArrayList arrayList4 = new ArrayList();
-                            arrayList4.add(wr4Var);
-                            nxaVar.put(a3, arrayList4);
-                            vr4 vr4Var = new vr4(a3, context, unmodifiableList, i3, (byte) 1);
-                            ThreadPoolExecutor threadPoolExecutor = yr4.b;
-                            wr4 wr4Var2 = new wr4(a3, b4);
-                            Handler handler2 = Looper.myLooper() == null ? new Handler(Looper.getMainLooper()) : new Handler();
-                            uz1 uz1Var = new uz1();
-                            uz1Var.b = vr4Var;
-                            uz1Var.c = wr4Var2;
-                            uz1Var.d = handler2;
-                            threadPoolExecutor.execute(uz1Var);
-                        }
+        }
+        hkc hkcVar = qkcVar.I0;
+        if (hkcVar != null) {
+            hkcVar.forceLayout();
+        }
+    }
+
+    @Override // uo9
+    public final boolean M0(View view) {
+        return !(view instanceof xr5) || view.isClickable();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        view.setTranslationY(this.p3);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // so0, uo9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        qkc qkcVar = this.q3;
+        if (qkcVar.g1 != null) {
+            canvas.save();
+            canvas.translate(qkcVar.g1.getLeft(), qkcVar.g1.getY());
+            qkcVar.g1.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+    }
+
+    @Override // so0, uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+        if (this.q3.g1 == view) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        qkc qkcVar = this.q3;
+        if (qkcVar.x != null && this.p3 != 0.0f) {
+            int paddingTop = getPaddingTop();
+            if (paddingTop != 0) {
+                canvas.save();
+                canvas.translate(0.0f, paddingTop);
+            }
+            qkcVar.x.c(canvas, true);
+            if (paddingTop != 0) {
+                canvas.restore();
+            }
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (!this.Z1) {
+            HashSet hashSet = qkc.v1;
+            qkc qkcVar = this.q3;
+            if (qkcVar.getParentLayout() == null || !((ActionBarLayout) qkcVar.getParentLayout()).w()) {
+                if (motionEvent.getAction() == 0) {
+                    aVar = ((e) qkcVar).actionBar;
+                    aVar.getClass();
+                    zo9 adapter = getAdapter();
+                    if (qkcVar.c != adapter.b()) {
+                        this.o3 = true;
+                        adapter.f();
+                        this.o3 = false;
                     }
                 }
-            } else {
-                if (unmodifiableList.size() > 1) {
-                    vi6.i("Fallbacks with blocking fetches are not supported for performance reasons");
-                    return null;
+                return super.onInterceptTouchEvent(motionEvent);
+            }
+        }
+        return false;
+    }
+
+    @Override // so0, uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        if (this.n3) {
+            qkc qkcVar = this.q3;
+            if (qkcVar.getMessagesController().W1) {
+                if (qkcVar.y > 0) {
+                    this.o3 = true;
+                    di6 di6Var = (di6) getLayoutManager();
+                    aVar = ((e) qkcVar).actionBar;
+                    di6Var.g1(1, (int) aVar.getTranslationY());
+                    this.o3 = false;
                 }
-                sr4 sr4Var3 = (sr4) unmodifiableList.get(0);
-                up6 up6Var = yr4.a;
-                ArrayList arrayList5 = new ArrayList(1);
-                Object obj3 = new Object[]{sr4Var3}[0];
-                Objects.requireNonNull(obj3);
-                arrayList5.add(obj3);
-                String a4 = yr4.a(i3, DesugarCollections.unmodifiableList(arrayList5));
-                Typeface typeface4 = (Typeface) yr4.a.a(a4);
-                if (typeface4 != null) {
-                    ik0Var.execute(new y4e(oq9Var, typeface4, b6));
-                    typeface2 = typeface4;
-                } else if (i4 == -1) {
-                    ArrayList arrayList6 = new ArrayList(1);
-                    Object obj4 = new Object[]{sr4Var3}[0];
-                    Objects.requireNonNull(obj4);
-                    arrayList6.add(obj4);
-                    xr4 b7 = yr4.b(a4, context, DesugarCollections.unmodifiableList(arrayList6), i3);
-                    vj2Var.U(b7);
-                    typeface2 = b7.a;
-                } else {
-                    try {
-                        try {
+                this.n3 = false;
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        di6 di6Var;
+        int K0;
+        if (!this.Z1) {
+            HashSet hashSet = qkc.v1;
+            qkc qkcVar = this.q3;
+            if (qkcVar.getParentLayout() == null || !((ActionBarLayout) qkcVar.getParentLayout()).w()) {
+                int action = motionEvent.getAction();
+                if (action == 0) {
+                    setOverScrollMode(0);
+                }
+                if (action == 1 || action == 3) {
+                    wjc wjcVar = qkcVar.S;
+                    if (wjcVar.H != 0 && qkcVar.T.e && wjcVar.i(null, 4) != 0) {
+                        qkcVar.T.getClass();
+                    }
+                }
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if ((action == 1 || action == 3) && qkcVar.H == 2 && qkcVar.y > 0 && (K0 = (di6Var = (di6) getLayoutManager()).K0()) == 0) {
+                    int paddingTop = getPaddingTop();
+                    View m = di6Var.m(K0);
+                    int M = (int) (cn.M(yxa.l1 ? 78.0f : 72.0f) * 0.85f);
+                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
+                    long currentTimeMillis = System.currentTimeMillis() - qkcVar.c0;
+                    if (measuredHeight < M || currentTimeMillis < 200) {
+                        C0(0, measuredHeight, m93.h);
+                        qkcVar.H = (byte) 2;
+                    } else if (qkcVar.H != 1) {
+                        if (this.p3 == 0.0f) {
+                            C0(0, m.getTop() - paddingTop, m93.h);
+                        }
+                        if (!qkcVar.d0) {
+                            qkcVar.d0 = true;
                             try {
-                                try {
-                                    xr4 xr4Var = (xr4) yr4.b.submit(new vr4(a4, context, sr4Var3, i3, (byte) 0)).get(i4, TimeUnit.MILLISECONDS);
-                                    vj2Var.U(xr4Var);
-                                    typeface2 = xr4Var.a;
-                                } catch (ExecutionException e) {
-                                    throw new RuntimeException(e);
-                                }
-                            } catch (TimeoutException unused) {
-                                throw new InterruptedException("timeout");
+                                performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
                             }
-                        } catch (InterruptedException e2) {
-                            throw e2;
+                            ko3 ko3Var = qkcVar.x;
+                            if (ko3Var != null) {
+                                ko3Var.a(true);
+                            }
                         }
-                    } catch (InterruptedException unused2) {
-                        ((ik0) vj2Var.c).execute(new pw((oq9) vj2Var.b, -3));
+                        ((cm3) m).f0();
+                        qkcVar.H = (byte) 1;
+                    }
+                    float f = this.p3;
+                    if (f != 0.0f) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                        ofFloat.addUpdateListener(new usb(this, (byte) 14));
+                        ofFloat.setDuration(Math.max(100L, (long) xyb.x(this.p3, cn.M(72.0f), 120.0f, 350.0f)));
+                        ofFloat.setInterpolator(m93.h);
+                        setScrollEnabled(false);
+                        ofFloat.addListener(new qib(this, (byte) 17));
+                        ofFloat.start();
                     }
                 }
-            }
-            a2 = typeface2;
-        } else {
-            a2 = a.a(context, (as4) zr4Var, resources, i3);
-            if (a2 != null) {
-                new Handler(Looper.getMainLooper()).post(new yc9(irVar, a2, b2));
-            } else {
-                irVar.e();
+                return onTouchEvent;
             }
         }
-        if (a2 != null) {
-            b.b(b(resources, i, str, i2, i3), a2);
-        }
-        return a2;
+        return false;
     }
 
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        view.setTranslationY(0.0f);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // so0, uo9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.o3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView
+    public final void setAdapter(zo9 zo9Var) {
+        super.setAdapter(zo9Var);
+        this.n3 = true;
+    }
+
+    public final void setViewsOffset(float f) {
+        View m;
+        this.p3 = f;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setTranslationY(f);
+        }
+        if (this.G1 != -1 && (m = getLayoutManager().m(this.G1)) != null) {
+            int left = m.getLeft();
+            int top = (int) (m.getTop() + f);
+            int right = m.getRight();
+            int bottom = (int) (m.getBottom() + f);
+            Rect rect = this.I1;
+            rect.set(left, top, right, bottom);
+            this.F1.setBounds(rect);
+        }
+        invalidate();
     }
 }

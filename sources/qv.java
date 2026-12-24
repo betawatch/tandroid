@@ -1,342 +1,163 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.Toast;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tlgen.TLMethod_messages_getWebPage;
+import org.telegram.tlgen.TLMethod_payments_canPurchaseStore;
+import org.telegram.tlgen.TLMethod_phone_exportGroupCallInvite;
+import org.telegram.tlgen.TLMethod_phone_setCallRating;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qv extends View implements pyb {
-    public TL_iv.pageBlockEmbedPost E;
-    public final up5 a;
-    public final ay b;
-    public final ImageReceiver c;
-    public final ad0 d;
-    public yw e;
-    public yw f;
-    public yw h;
-    public yw n;
-    public boolean r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+public final /* synthetic */ class qv implements RequestDelegate {
+    public final /* synthetic */ byte a = 6;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public qv(Activity activity, up5 up5Var, ay ayVar) {
-        super(activity);
-        this.a = up5Var;
-        this.b = ayVar;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.o0(bm.M(20.0f));
-        imageReceiver.g0(bm.M(32.0f), bm.M(8.0f), bm.M(40.0f), bm.M(40.0f));
-        this.d = new ad0((k0c) null);
+    public /* synthetic */ qv(int i, boolean[] zArr, File file, TLMethod_phone_setCallRating tLMethod_phone_setCallRating, ArrayList arrayList, Activity activity) {
+        this.b = i;
+        this.c = zArr;
+        this.d = file;
+        this.e = tLMethod_phone_setCallRating;
+        this.f = arrayList;
+        this.g = activity;
     }
 
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.f;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
-        yw ywVar2 = this.e;
-        if (ywVar2 != null) {
-            arrayList.add(ywVar2);
-        }
-        yw ywVar3 = this.h;
-        if (ywVar3 != null) {
-            arrayList.add(ywVar3);
-        }
-        yw ywVar4 = this.n;
-        if (ywVar4 != null) {
-            arrayList.add(ywVar4);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.f;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
-        yw ywVar2 = this.e;
-        if (ywVar2 != null) {
-            ywVar2.k(this);
-        }
-        yw ywVar3 = this.h;
-        if (ywVar3 != null) {
-            ywVar3.k(this);
-        }
-        yw ywVar4 = this.n;
-        if (ywVar4 != null) {
-            ywVar4.k(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.f;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
-        yw ywVar2 = this.e;
-        if (ywVar2 != null) {
-            ywVar2.h(this);
-        }
-        yw ywVar3 = this.h;
-        if (ywVar3 != null) {
-            ywVar3.h(this);
-        }
-        yw ywVar4 = this.n;
-        if (ywVar4 != null) {
-            ywVar4.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        TL_iv.pageBlockEmbedPost pageblockembedpost = this.E;
-        if (pageblockembedpost != null) {
-            boolean z = pageblockembedpost instanceof rx;
-            up5 up5Var = this.a;
-            if (z) {
-                canvas2 = canvas;
-            } else {
-                if (this.r) {
-                    this.c.g(canvas);
-                }
-                if (this.f != null) {
-                    canvas.save();
-                    canvas.translate(bm.M((this.r ? 54 : 0) + 32), bm.M(this.e != null ? 10.0f : 19.0f));
-                    o.s(up5Var, canvas, this, 0);
-                    this.f.d(canvas, this);
-                    canvas.restore();
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                if (this.e != null) {
-                    canvas.save();
-                    canvas.translate(bm.M((this.r ? 54 : 0) + 32), bm.M(29.0f));
-                    o.s(up5Var, canvas, this, i);
-                    this.e.d(canvas, this);
-                    canvas.restore();
-                    i++;
-                }
-                canvas2 = canvas;
-                canvas2.drawRect(bm.M(18.0f), bm.M(6.0f), bm.M(20.0f), this.y - (this.E.level == 0 ? bm.M(6.0f) : 0), o.s1);
-                r2 = i;
-            }
-            if (this.h != null) {
-                canvas2.save();
-                canvas2.translate(this.s, this.w);
-                o.s(up5Var, canvas2, this, r2);
-                this.h.d(canvas2, this);
-                canvas2.restore();
-                r2++;
-            }
-            if (this.n != null) {
-                canvas2.save();
-                canvas2.translate(this.s, this.w + this.x);
-                o.s(up5Var, canvas2, this, r2);
-                this.n.d(canvas2, this);
-                canvas2.restore();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(wi6.M0(2131754862, null));
-        if (this.f != null) {
-            sb.append(", ");
-            sb.append(this.f.d.getText());
-        }
-        if (this.e != null) {
-            sb.append(", ");
-            sb.append(this.e.d.getText());
-        }
-        if (this.h != null) {
-            sb.append(", ");
-            sb.append(this.h.d.getText());
-        }
-        if (this.n != null) {
-            sb.append(", ");
-            sb.append(this.n.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00e5  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x010b  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x017c  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01f2  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x020c  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0218  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x01ea  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x016a  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x00e7  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        yw ywVar;
-        yw n;
-        yw ywVar2;
-        yw ywVar3;
-        yw ywVar4;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockEmbedPost pageblockembedpost = this.E;
-        int i3 = 1;
-        if (pageblockembedpost != null) {
-            boolean z = pageblockembedpost instanceof rx;
-            ay ayVar = this.b;
-            if (z) {
-                this.s = bm.M(18.0f);
-                this.w = bm.M(4.0f);
-                int M = size - bm.M(50.0f);
-                TL_iv.pageBlockEmbedPost pageblockembedpost2 = this.E;
-                yw m = o.m(this.a, this, null, pageblockembedpost2.caption.text, M, this.w, pageblockembedpost2, this.b);
-                this.h = m;
-                if (m != null) {
-                    int height = this.h.d.getHeight() + bm.M(4.0f);
-                    this.x = height;
-                    r14 = bm.M(4.0f) + height;
-                }
-                TL_iv.pageBlockEmbedPost pageblockembedpost3 = this.E;
-                yw n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, ayVar.H ? gcb.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
-                this.n = n2;
-                if (n2 != null) {
-                    r14 += this.n.d.getHeight() + bm.M(4.0f);
-                }
-                i3 = r14;
-            } else {
-                long j = pageblockembedpost.author_photo_id;
-                boolean z2 = j != 0;
-                this.r = z2;
-                if (z2) {
-                    TLRPC.Photo e = zx.e(ayVar.F, j);
-                    boolean z3 = e instanceof TLRPC.TL_photo;
-                    this.r = z3;
-                    if (z3) {
-                        String str = this.E.author;
-                        ad0 ad0Var = this.d;
-                        ad0Var.j(0L, str, null, null);
-                        ywVar = null;
-                        this.c.a0(gu5.i(uf4.y(e.sizes, bm.M(40.0f), true, null, false), e), "40_40", ad0Var, 0L, null, ayVar.F, 1);
-                        String str2 = this.E.author;
-                        int M2 = size - bm.M((!this.r ? 54 : 0) + 50);
-                        TL_iv.pageBlockEmbedPost pageblockembedpost4 = this.E;
-                        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                        yw ywVar5 = ywVar;
-                        n = o.n(this.a, this, str2, null, M2, 0, pageblockembedpost4, alignment, 1, this.b);
-                        this.f = n;
-                        if (n != null) {
-                            n.s = bm.M((this.r ? 54 : 0) + 32);
-                            this.f.w = bm.M(this.e != null ? 10.0f : 19.0f);
-                        }
-                        if (this.E.date == 0) {
-                            this.e = o.m(this.a, this, wi6.D0().h0().format(this.E.date * 1000), null, size - bm.M((this.r ? 54 : 0) + 50), bm.M(29.0f), this.E, this.b);
-                        } else {
-                            this.e = ywVar5;
-                        }
-                        int M3 = bm.M(56.0f);
-                        if (this.E.blocks.isEmpty()) {
-                            this.h = ywVar5;
-                            this.n = ywVar5;
-                        } else {
-                            this.s = bm.M(32.0f);
-                            this.w = bm.M(56.0f);
-                            int M4 = size - bm.M(50.0f);
-                            TL_iv.pageBlockEmbedPost pageblockembedpost5 = this.E;
-                            yw m2 = o.m(this.a, this, null, pageblockembedpost5.caption.text, M4, this.w, pageblockembedpost5, this.b);
-                            this.h = m2;
-                            if (m2 != null) {
-                                int height2 = this.h.d.getHeight() + bm.M(4.0f);
-                                this.x = height2;
-                                M3 = nu9.w(4.0f, height2, M3);
-                            }
-                            int i4 = M3;
-                            TL_iv.pageBlockEmbedPost pageblockembedpost6 = this.E;
-                            yw n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, ayVar.H ? gcb.a() : alignment, 0, this.b);
-                            this.n = n3;
-                            M3 = n3 != null ? this.n.d.getHeight() + bm.M(4.0f) + i4 : i4;
-                        }
-                        ywVar2 = this.e;
-                        if (ywVar2 != null) {
-                            ywVar2.s = bm.M((this.r ? 54 : 0) + 32);
-                            this.e.w = bm.M(29.0f);
-                        }
-                        ywVar3 = this.h;
-                        if (ywVar3 != null) {
-                            ywVar3.s = this.s;
-                            ywVar3.w = this.w;
-                        }
-                        ywVar4 = this.n;
-                        if (ywVar4 != null) {
-                            ywVar4.s = this.s;
-                            ywVar4.w = this.w;
-                        }
-                        i3 = M3;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                cn.g3(new rv(obj5, this.b, obj4, (Object) tLObject, obj3, obj2, obj, (byte) 0));
+                break;
+            case 1:
+                cn.g3(new rv(tLObject, (ef) obj5, (Context) obj4, this.b, (TLMethod_phone_exportGroupCallInvite) obj3, (h8c) obj2, (to5) obj));
+                break;
+            case 2:
+                String str = LaunchActivity.J1;
+                cn.g3(new rv((LaunchActivity) obj5, tLObject, this.b, (gq3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
+                break;
+            case 3:
+                cn.g3(new an0((Object) tLObject, obj5, obj4, obj3, obj2, this.b, (Object) tL_error, obj, (byte) 5));
+                break;
+            case 4:
+                Context context = (Context) obj5;
+                h8c h8cVar = (h8c) obj4;
+                byte[] bArr = (byte[]) obj3;
+                e eVar = (e) obj2;
+                hw9 hw9Var = (hw9) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        cn.h3(new xs9(eVar, context, h8cVar, hw9Var, (byte) 1), 200L);
+                        break;
                     }
+                } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
+                    if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
+                        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                            cn.h3(new s89(eVar, i, hw9Var, (byte) 4), 200L);
+                            break;
+                        }
+                    } else {
+                        cn.h3(new xs9(eVar, context, h8cVar, hw9Var, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    cn.g3(new gm7(tLObject, (Object) context, (Object) h8cVar, (Object) bArr, (Object) eVar, (Object) hw9Var, (byte) 29));
+                    break;
                 }
-                ywVar = null;
-                String str22 = this.E.author;
-                int M22 = size - bm.M((!this.r ? 54 : 0) + 50);
-                TL_iv.pageBlockEmbedPost pageblockembedpost42 = this.E;
-                Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
-                yw ywVar52 = ywVar;
-                n = o.n(this.a, this, str22, null, M22, 0, pageblockembedpost42, alignment2, 1, this.b);
-                this.f = n;
-                if (n != null) {
+                break;
+            case 5:
+                cn.g3(new rv((f38) obj5, tLObject, obj4, (TLObject) obj2, obj, this.b, (String) obj3, (byte) 17));
+                break;
+            default:
+                boolean[] zArr = (boolean[]) obj5;
+                File file = (File) obj4;
+                TLMethod_phone_setCallRating tLMethod_phone_setCallRating = (TLMethod_phone_setCallRating) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                Activity activity = (Activity) obj;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    pq7.v1(i).d4((TLRPC.TL_updates) tLObject, false);
                 }
-                if (this.E.date == 0) {
+                if (zArr[0] && file.exists() && tLMethod_phone_setCallRating.rating < 4) {
+                    eqa.S(k5.a(hwc.w0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
+                    Toast.makeText(activity, xo6.M0(2131752545, null), 1).show();
+                    break;
                 }
-                int M32 = bm.M(56.0f);
-                if (this.E.blocks.isEmpty()) {
-                }
-                ywVar2 = this.e;
-                if (ywVar2 != null) {
-                }
-                ywVar3 = this.h;
-                if (ywVar3 != null) {
-                }
-                ywVar4 = this.n;
-                if (ywVar4 != null) {
-                }
-                i3 = M32;
-            }
-            this.y = i3;
+                break;
         }
-        setMeasuredDimension(size, i3);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (o.i(this.a, this.b, motionEvent, this, this.h, this.s, this.w)) {
-            return true;
-        }
-        return o.i(this.a, this.b, motionEvent, this, this.n, this.s, this.w + this.x) || super.onTouchEvent(motionEvent);
+    public /* synthetic */ qv(ef efVar, Context context, int i, TLMethod_phone_exportGroupCallInvite tLMethod_phone_exportGroupCallInvite, h8c h8cVar, to5 to5Var) {
+        this.c = efVar;
+        this.d = context;
+        this.b = i;
+        this.e = tLMethod_phone_exportGroupCallInvite;
+        this.f = h8cVar;
+        this.g = to5Var;
     }
 
-    public void setBlock(TL_iv.pageBlockEmbedPost pageblockembedpost) {
-        this.E = pageblockembedpost;
-        requestLayout();
+    public /* synthetic */ qv(eqa eqaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, qpa qpaVar, int i, String str) {
+        this.c = eqaVar;
+        this.d = inputFile;
+        this.f = tL_inputMediaUploadedDocument;
+        this.g = qpaVar;
+        this.b = i;
+        this.e = str;
+    }
+
+    public /* synthetic */ qv(Context context, h8c h8cVar, byte[] bArr, e eVar, hw9 hw9Var, int i) {
+        this.c = context;
+        this.d = h8cVar;
+        this.e = bArr;
+        this.f = eVar;
+        this.g = hw9Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ qv(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, x29 x29Var, e8e e8eVar, int i, TLMethod_payments_canPurchaseStore tLMethod_payments_canPurchaseStore) {
+        this.c = eVar;
+        this.d = tL_inputStorePaymentPremiumSubscription;
+        this.e = x29Var;
+        this.f = e8eVar;
+        this.b = i;
+        this.g = tLMethod_payments_canPurchaseStore;
+    }
+
+    public /* synthetic */ qv(o oVar, int i, uv uvVar, String str, pv pvVar, TLMethod_messages_getWebPage tLMethod_messages_getWebPage) {
+        this.c = oVar;
+        this.b = i;
+        this.d = uvVar;
+        this.e = str;
+        this.f = pvVar;
+        this.g = tLMethod_messages_getWebPage;
+    }
+
+    public /* synthetic */ qv(LaunchActivity launchActivity, int i, gq3 gq3Var, e eVar, TLRPC.User user, String str) {
+        this.c = launchActivity;
+        this.b = i;
+        this.d = gq3Var;
+        this.f = eVar;
+        this.g = user;
+        this.e = str;
     }
 }

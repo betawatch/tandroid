@@ -1,100 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class dwd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
-
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
-    }
-
-    public static zpa b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next != 2) {
-                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                        break;
-                    }
+public final class dwd implements nn8, i5e, l7g, ir9 {
+    public static final f0f b(Object obj, Object obj2) {
+        f0f f0fVar = (f0f) obj;
+        f0f f0fVar2 = (f0f) obj2;
+        if (!f0fVar2.isEmpty()) {
+            if (!f0fVar.a) {
+                if (f0fVar.isEmpty()) {
+                    f0fVar = new f0f();
                 } else {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (name.equals("data")) {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new ypa(a(xmlResourceParser, "mimeType")));
-                    } else if (name.equals("category")) {
-                        arrayList2.add(a(xmlResourceParser, "name"));
-                    }
+                    f0f f0fVar3 = new f0f(f0fVar);
+                    f0fVar3.a = true;
+                    f0fVar = f0fVar3;
                 }
-            } else {
-                break;
+            }
+            f0fVar.c();
+            if (!f0fVar2.isEmpty()) {
+                f0fVar.putAll(f0fVar2);
             }
         }
-        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
-            return null;
-        }
-        return new zpa((ypa[]) arrayList.toArray(new ypa[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        return f0fVar;
     }
 
-    public static ArrayList c(Context context) {
-        zpa b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData == null) {
-                        i32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                    while (true) {
-                        try {
-                            int next = loadXmlMetaData.next();
-                            if (next == 1) {
-                                break;
-                            }
-                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                arrayList2.add(b2);
-                            }
-                        } catch (Exception e) {
-                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                        }
-                    }
-                    loadXmlMetaData.close();
-                    arrayList.addAll(arrayList2);
-                }
-            }
+    @Override // nn8
+    public final /* bridge */ /* synthetic */ Object a(vv9 vv9Var) {
+        return null;
+    }
+
+    @Override // ir9
+    public final void accept(Object obj, Object obj2) {
+        a5f a5fVar = (a5f) ((m9g) obj).k();
+        lre lreVar = new lre((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = aae.a;
+        obtain.writeStrongBinder(lreVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            a5fVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        return arrayList;
+    }
+
+    @Override // i5e
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 }

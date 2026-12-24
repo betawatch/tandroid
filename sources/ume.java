@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ume implements m08 {
-    public static final ume a = new ume();
+public final class ume extends pne {
+    public final int d;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
+    public ume(int i, byte[] bArr) {
+        super(bArr);
+        pne.k(0, i, bArr.length);
+        this.d = i;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // pne
+    public final byte c(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[i];
         }
-        throw null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(dg9.m(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // pne
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override // pne
+    public final int h() {
+        return this.d;
     }
 }

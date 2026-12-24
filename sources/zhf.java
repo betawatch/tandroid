@@ -1,35 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class zhf {
-    public static final nja a(nja njaVar, eyf eyfVar) {
-        njaVar.getClass();
-        eyfVar.getClass();
-        if (!ry5.a(njaVar.e(), pja.b)) {
-            return njaVar.isInline() ? a(njaVar.i(0), eyfVar) : njaVar;
+    public static int a(Context context) {
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
+        TypedValue typedValue = new TypedValue();
+        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
+        int i = typedValue.type;
+        if (i == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else {
+            if (i != 6) {
+                return -2;
+            }
+            int i2 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i2, i2);
         }
-        nde.a(njaVar);
-        return njaVar;
-    }
-
-    public static final yhd b(q36 q36Var, nja njaVar) {
-        njaVar.getClass();
-        hdf e = njaVar.e();
-        if (e instanceof jt8) {
-            return yhd.f;
-        }
-        if (ry5.a(e, zpb.c)) {
-            return yhd.d;
-        }
-        if (!ry5.a(e, zpb.d)) {
-            return yhd.c;
-        }
-        nja a = a(njaVar.i(0), q36Var.b);
-        hdf e2 = a.e();
-        if ((e2 instanceof dx8) || ry5.a(e2, pja.c)) {
-            return yhd.e;
-        }
-        throw new w36("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+        return (int) fraction;
     }
 }

@@ -1,38 +1,135 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.text.SpannableString;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class rib extends FrameLayout {
-    public vg8 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final /* synthetic */ gob e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class rib extends LinearLayout implements f38 {
+    public long a;
+    public final int b;
+    public final hl2 c;
+    public SpannableString d;
+    public long e;
+    public ValueAnimator f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rib(gob gobVar, Context context) {
+    public rib(int i, h8c h8cVar, Context context) {
         super(context);
-        this.e = gobVar;
+        this.e = -1L;
+        this.b = i;
+        this.a = hwc.h(i).e();
+        setOrientation(1);
+        setGravity(21);
+        TextView textView = new TextView(context);
+        int i2 = l8c.A6;
+        n9c.X(textView, i2, h8cVar);
+        ax2.q(13.0f, 1, 2131744605, textView, null);
+        textView.setGravity(5);
+        textView.setTypeface(cn.o());
+        addView(textView, mgf.r(-2, -2, 5));
+        hl2 hl2Var = new hl2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
+        this.c = hl2Var;
+        hl2Var.n = true;
+        hl2Var.getDrawable().r(false, true);
+        hl2Var.setTypeface(cn.o());
+        n9c.U(hl2Var, i2, h8cVar);
+        hl2Var.setTextSize(cn.M(13.0f));
+        hl2Var.setGravity(5);
+        hl2Var.setPadding(cn.M(19.0f), 0, 0, 0);
+        addView(hl2Var, mgf.t(-2, 20, 5, 0, -2, 0, 0));
+        a(false);
+        setPadding(cn.M(15.0f), cn.M(4.0f), cn.M(15.0f), cn.M(4.0f));
     }
 
     public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
+        long j;
+        boolean z2;
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        int i = this.b;
+        ygb v = ygb.v(i, false);
+        hl2 hl2Var = this.c;
+        hl2Var.a();
+        if (this.a == hwc.h(i).e()) {
+            z2 = !v.e;
+            j = v.m().amount;
+        } else {
+            TLRPC.TL_payments_starsRevenueStats h = gw0.g(i).h(this.a, false);
+            boolean z3 = h == null || h.status == null;
+            j = (h == null || (tL_starsRevenueStatus = h.status) == null) ? 0L : tL_starsRevenueStatus.current_balance.amount;
+            z2 = z3;
+        }
+        long j2 = this.e;
+        if (j > j2 && j2 != -1) {
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new mia(this, (byte) 20));
+            this.f.addListener(new qib(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(new OvershootInterpolator());
+            this.f.start();
+        }
+        if (!z2) {
+            hl2Var.setText(xo6.E(j, ' '));
+            this.e = j;
+            return;
+        }
+        if (this.d == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.d = spannableString;
+            spannableString.setSpan(new go6(cn.M(48.0f), hl2Var), 0, this.d.length(), 33);
+        }
+        hl2Var.c(this.d, z, true);
+        this.e = -1L;
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.E3) {
+            a(true);
+        } else if (i == j38.I3 && ((Long) objArr[0]).longValue() == this.a) {
+            a(true);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            super.dispatchDraw(canvas);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
+        int i = this.b;
+        j38.f(i).b(this, j38.E3);
+        j38.f(i).b(this, j38.I3);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.b;
+        j38.f(i).n(this, j38.E3);
+        j38.f(i).n(this, j38.I3);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+    }
+
+    public void setDialogId(long j) {
+        if (this.a != j) {
+            this.a = j;
+            a(true);
         }
     }
 }

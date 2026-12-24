@@ -1,38 +1,50 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_initPasskeyRegistration;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kg8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ kg8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class kg8 {
+    public static void a(Context context, int i, dyc dycVar) {
+        if (g41.i) {
+            context.getClass();
+            j73 j73Var = new j73(context, (byte) 0);
+            ef efVar = new ef(3, null, context);
+            efVar.r(500L);
+            ConnectionsManager.getInstance(i).sendRequestTyped(new TLMethod_account_initPasskeyRegistration(), new oc((byte) 0), new lg5(efVar, dycVar, j73Var, context, i));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    break;
-                }
-                break;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    break;
-                }
-                break;
+    public static void b(boolean[] zArr, xu6 xu6Var, boolean z, j73 j73Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
+        if (zArr[0]) {
+            return;
+        }
+        if (tL_error != null) {
+            xu6Var.a(0L, null, tL_error.text);
+            return;
+        }
+        try {
+            d55 d55Var = new d55(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(d55Var);
+            y45 y45Var = new y45(jq2.k(arrayList), !z);
+            try {
+                CancellationSignal cancellationSignal = new CancellationSignal();
+                j73Var.e(context, y45Var, cancellationSignal, context.getMainExecutor(), new ig8(xu6Var, context, i));
+                runnableArr[0] = new dp4(cancellationSignal, (byte) 5);
+            } catch (Exception e) {
+                xu6Var.a(0L, null, e.getMessage());
+            }
+        } catch (Exception e2) {
+            tk4.g(e2, true);
+            xu6Var.a(0L, null, e2.getMessage());
         }
     }
 }

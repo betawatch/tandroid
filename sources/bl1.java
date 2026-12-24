@@ -1,62 +1,64 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bl1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ll1 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bl1 extends us5 implements al1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final us5[] g;
+    public /* synthetic */ bl1(ll1 ll1Var, byte b) {
+        this.a = b;
+        this.b = ll1Var;
+    }
 
-    public bl1(String str, int i, int i2, long j, long j2, us5[] us5VarArr) {
-        super("CHAP");
-        String str2;
-        vaf.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = us5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ll1 ll1Var = this.b;
+        switch (b) {
+            case 0:
+                ll1Var.s0(true);
                 break;
-            }
-            us5 us5Var = us5VarArr[i3];
-            if (us5Var instanceof xxb) {
-                xxb xxbVar = (xxb) us5Var;
-                lv5 lv5Var = xxbVar.c;
-                if (xxbVar.a.equals("TIT2") && !lv5Var.isEmpty()) {
-                    str2 = (String) lv5Var.get(0);
+            case 1:
+                ll1Var.y = null;
+                ll1Var.H = null;
+                ll1Var.p0 = null;
+                ll1Var.q0 = null;
+                ll1Var.s0 = null;
+                ll1Var.r0 = null;
+                ll1Var.t0 = 0.0d;
+                ll1Var.p0(false, true);
+                ll1Var.e.m(null, null, ll1Var.s, null);
+                ll1Var.h.setAnimation(ll1Var.N);
+                ll1Var.N.I(0);
+                break;
+            case 2:
+                ll1Var.n0 = true;
+                ll1Var.t0();
+                break;
+            case 3:
+                ll1Var.s0(false);
+                dyc dycVar = ll1Var.x0;
+                if (dycVar != null) {
+                    dycVar.a(ll1Var, Long.valueOf(ll1Var.m0));
                     break;
                 }
-            }
-            i3++;
+                break;
+            case 4:
+                ll1Var.s0(false);
+                dyc dycVar2 = ll1Var.x0;
+                if (dycVar2 != null) {
+                    dycVar2.a(ll1Var, Long.valueOf(ll1Var.m0));
+                    break;
+                }
+                break;
+            default:
+                ll1Var.n0 = true;
+                if (ll1Var.x.length() > 0) {
+                    ll1Var.j0(ll1Var.x.getText().toString());
+                }
+                ll1Var.t0();
+                break;
         }
-        if (str2 != null) {
-            new z56(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = us5VarArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bl1.class != obj.getClass()) {
-            return false;
-        }
-        bl1 bl1Var = (bl1) obj;
-        return this.c == bl1Var.c && this.d == bl1Var.d && this.e == bl1Var.e && this.f == bl1Var.f && this.b.equals(bl1Var.b) && Arrays.equals(this.g, bl1Var.g);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

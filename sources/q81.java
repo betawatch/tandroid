@@ -1,92 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class q81 extends gwc {
-    public o8 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ x45 c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ bwa e;
-    public final /* synthetic */ g91 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class q81 implements Iterable, Serializable {
+    public static final q81 c = new q81(l46.b);
+    public static final p81 d;
+    public int a = 0;
+    public final byte[] b;
 
-    public q81(g91 g91Var, Context context, x45 x45Var, e eVar, bwa bwaVar) {
-        this.f = g91Var;
-        this.b = context;
-        this.c = x45Var;
-        this.d = eVar;
-        this.e = bwaVar;
+    static {
+        d = sl.a() ? new nu7() : new bs5();
     }
 
-    @Override // gwc
-    public final void b(View view, int i, int i2) {
-        g91 g91Var = this.f;
-        bi9 a = g91Var.a(view);
-        ArrayList arrayList = g91Var.f;
-        a.setAdapter(((e91) arrayList.get(i)).c);
-        if (((e91) arrayList.get(i)).b == 1 || ((e91) arrayList.get(i)).b == 4) {
-            view.getContext();
-            a.setLayoutManager(new jc5(3));
+    public q81(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int g(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
+        }
+        if (i < 0) {
+            hv3.e(rl4.p(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        if (i2 < i) {
+            hv3.e(y50.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
+        }
+        hv3.e(y50.h(i2, i3, "End index: ", " >= "));
+        return 0;
+    }
+
+    public static q81 h(int i, int i2, byte[] bArr) {
+        g(i, i + i2, bArr.length);
+        return new q81(d.e(i, i2, bArr));
+    }
+
+    public byte c(int i) {
+        return this.b[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof q81) && size() == ((q81) obj).size()) {
+            if (size() == 0) {
+                return true;
+            }
+            if (!(obj instanceof q81)) {
+                return obj.equals(this);
+            }
+            q81 q81Var = (q81) obj;
+            int i = this.a;
+            int i2 = q81Var.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int size = size();
+                if (size > q81Var.size()) {
+                    uod.c(size, size());
+                    return false;
+                }
+                if (size > q81Var.size()) {
+                    uod.h(q81Var.size(), xyb.k(size, "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = q81Var.b;
+                int l = l() + size;
+                int l2 = l();
+                int l3 = q81Var.l();
+                while (l2 < l) {
+                    if (this.b[l2] == bArr[l3]) {
+                        l2++;
+                        l3++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int size = size();
+        int l = l();
+        int i2 = size;
+        for (int i3 = l; i3 < l + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new n81(this);
+    }
+
+    public void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public int l() {
+        return 0;
+    }
+
+    public byte m(int i) {
+        return this.b[i];
+    }
+
+    public int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int size = size();
+        if (size() <= 50) {
+            concat = ipf.a(this);
         } else {
-            view.getContext();
-            a.setLayoutManager(new cc6());
+            int g = g(0, 47, size());
+            concat = ipf.a(g == 0 ? c : new o81(this.b, l(), g)).concat("...");
         }
-        a.setTag(Integer.valueOf(((e91) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((e91) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((ei9) g91Var.n).L(view);
-        }
-    }
-
-    @Override // gwc
-    public final View d(int i) {
-        Context context = this.b;
-        bi9 bi9Var = new bi9(context, null);
-        x45 x45Var = this.c;
-        if (x45Var != null) {
-            x45Var.b(bi9Var);
-        }
-        qe3 qe3Var = (qe3) bi9Var.getItemAnimator();
-        qe3Var.C = false;
-        qe3Var.m = false;
-        bi9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && x45Var != null) {
-            bi9Var.setSections(false);
-        }
-        bi9Var.setCaptureSectionsDecoratorAllowed(true);
-        g91 g91Var = this.f;
-        if (i == 1) {
-            bi9Var.setPadding(bm.M(2.0f), 0, 0, g91Var.w);
-        } else {
-            bi9Var.setPadding(0, 0, 0, g91Var.w);
-        }
-        bi9Var.setOnItemClickListener(new p81(this, bi9Var));
-        bi9Var.setOnItemLongClickListener(new cf((Object) this, (Object) bi9Var, (Object) this.d, (byte) 9));
-        return this.e == null ? bi9Var : new f91(bi9Var, context);
-    }
-
-    @Override // gwc
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override // gwc
-    public final int f(int i) {
-        return ((e91) this.f.f.get(i)).b;
-    }
-
-    @Override // gwc
-    public final CharSequence g(int i) {
-        return ((e91) this.f.f.get(i)).a;
-    }
-
-    @Override // gwc
-    public final int h(int i) {
-        return ((e91) this.f.f.get(i)).b;
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(size);
+        sb.append(" contents=\"");
+        return y50.k(sb, concat, "\">");
     }
 }

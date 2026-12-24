@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ua0 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
+public final class ua0 extends uu2 {
+    public final pc0 a;
 
-    public final va0 a() {
-        String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new va0(this.a, str, str2, this.d);
+    public ua0(pc0 pc0Var) {
+        tu2 tu2Var = tu2.a;
+        this.a = pc0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if (!(obj instanceof uu2)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" version");
+        if (!this.a.equals(((ua0) ((uu2) obj)).a)) {
+            return false;
         }
-        if (this.c == null) {
-            sb.append(" buildVersion");
-        }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
+        Object obj2 = tu2.a;
+        return obj2.equals(obj2);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ tu2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + tu2.a + "}";
     }
 }

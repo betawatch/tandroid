@@ -1,15 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gvc {
-    public static final qd d = new qd(20, (byte) 10);
-    public int a;
-    public mb9 b;
-    public mb9 c;
+import android.text.PrecomputedText;
 
-    public static gvc a() {
-        gvc gvcVar = (gvc) d.V();
-        return gvcVar == null ? new gvc() : gvcVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gvc extends bs5 {
+    @Override // bs5
+    public final boolean k(CharSequence charSequence) {
+        return charSequence instanceof PrecomputedText;
     }
 }

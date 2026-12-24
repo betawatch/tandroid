@@ -1,98 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class oy4 extends hy4 {
-    public final /* synthetic */ byte n0 = 0;
-    public final /* synthetic */ Object o0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class oy4 implements Runnable {
+    public final /* synthetic */ FragmentContextView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oy4(int i, Context context, n83 n83Var, float f, String str) {
-        super(i, context, n83Var, null, true, f, false, false);
-        this.o0 = str;
+    public oy4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
-    @Override // hy4
-    public final void a() {
-        switch (this.n0) {
-            case 1:
-                xnb xnbVar = (xnb) this.o0;
-                xnbVar.N0.setTranslationY(xnbVar.n.getMeasuredHeight() - xnbVar.N0.h());
-                imb imbVar = xnbVar.r2;
-                if (imbVar != null) {
-                    imbVar.run();
-                    xnbVar.r2 = null;
-                    break;
-                }
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        FragmentContextView fragmentContextView = this.a;
+        e eVar = fragmentContextView.h;
+        if (fragmentContextView.j0 == null || !(eVar instanceof yx1)) {
+            fragmentContextView.o0 = false;
+            return;
         }
-    }
-
-    @Override // hy4
-    public final void c(boolean z) {
-        switch (this.n0) {
-            case 1:
-                if (((xnb) this.o0).g0 == 0 && z) {
-                    bm.g3(new mcb((Object) this, (byte) 19));
-                    break;
-                }
-                break;
+        fh2 groupCall = fragmentContextView.n.getGroupCall();
+        if (groupCall == null || !groupCall.k()) {
+            fragmentContextView.k0 = false;
+            fragmentContextView.o0 = false;
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                xnb xnbVar = (xnb) this.o0;
-                xnbVar.M0 = true;
-                xnbVar.d(false);
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+        String G = currentTime >= 86400 ? xo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : cn.k0(currentTime);
+        jp jpVar = fragmentContextView.m0;
+        if (!fragmentContextView.l0) {
+            G = xo6.M0(2131742882, null);
         }
-    }
-
-    @Override // hy4
-    public final String getTitle() {
-        switch (this.n0) {
-            case 0:
-                return (String) this.o0;
-            default:
-                return super.getTitle();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.n0) {
-            case 1:
-                super.setTranslationY(f);
-                xnb xnbVar = (xnb) this.o0;
-                if (xnbVar.l2) {
-                    float i = Utilities.i(1.0f - (f / (xnbVar.n.getMeasuredHeight() - xnbVar.N0.h())), 1.0f, 0.0f);
-                    xnbVar.r.b(bm.M(-32.0f) * i);
-                    xnbVar.r.setAlpha(1.0f - (0.6f * i));
-                    xnbVar.j0.setAlpha(1.0f - i);
-                    break;
-                }
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oy4(xnb xnbVar, int i, Context context, n83 n83Var, mv6 mv6Var, boolean z, boolean z2, boolean z3) {
-        super(i, context, n83Var, mv6Var, z, 1.39f, z2, z3);
-        this.o0 = xnbVar;
+        jpVar.t(G, true, true);
+        cn.h3(fragmentContextView.p0, 1000L);
+        fragmentContextView.r.invalidate();
     }
 }

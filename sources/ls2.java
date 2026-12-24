@@ -1,69 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ls2 extends c4 {
-    public static final Parcelable.Creator<ls2> CREATOR = new nzd(6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ls2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qs2 b;
 
-    public ls2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
+    public /* synthetic */ ls2(qs2 qs2Var, byte b) {
+        this.a = b;
+        this.b = qs2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ls2)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qs2 qs2Var = this.b;
+        switch (b) {
+            case 0:
+                qs2Var.i0();
+                break;
+            default:
+                j38 notificationCenter = qs2Var.getNotificationCenter();
+                int i = pq7.A5;
+                notificationCenter.k(2, Integer.valueOf(TLObject.FLAG_13));
+                break;
         }
-        ls2 ls2Var = (ls2) obj;
-        return this.a == ls2Var.a && this.b == ls2Var.b && this.c == ls2Var.c && this.d == ls2Var.d;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        vcf.s(parcel, r);
     }
 }

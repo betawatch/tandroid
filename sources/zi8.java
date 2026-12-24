@@ -1,535 +1,242 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PointF;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_account_getPassword;
+import org.telegram.tlgen.TLMethod_account_setAccountTTL;
+import org.telegram.tlgen.TLMethod_messages_editMessage;
+import org.telegram.tlgen.TLMethod_phone_getGroupCallStreamRtmpUrl;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class zi8 extends FrameLayout {
-    public static final float O = bm.M(20.0f);
-    public static final float P = bm.M(30.0f);
-    public static final float Q = bm.M(30.0f);
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public Paint J;
-    public Paint K;
-    public boolean L;
-    public yi8 M;
-    public int N;
-    public PointF a;
-    public float b;
-    public float c;
-    public jya d;
-    public PointF e;
-    public float f;
-    public float h;
-    public float n;
-    public RectF r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+public final /* synthetic */ class zi8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public static float a(float f) {
-        return (f * 3.1415927f) / 180.0f;
+    public /* synthetic */ zi8(f38 f38Var, Object obj, String str, byte b) {
+        this.a = b;
+        this.b = f38Var;
+        this.d = obj;
+        this.c = str;
     }
 
-    public static float b(MotionEvent motionEvent) {
-        if (motionEvent.getPointerCount() != 2) {
-            return 0.0f;
-        }
-        float x = motionEvent.getX(0);
-        float y = motionEvent.getY(0);
-        float x2 = x - motionEvent.getX(1);
-        float y2 = y - motionEvent.getY(1);
-        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
-    }
-
-    private PointF getActualCenterPoint() {
-        float width = getWidth();
-        jya jyaVar = this.d;
-        float f = jyaVar.a;
-        float f2 = (this.e.x * f) + ((width - f) / 2.0f);
-        int i = !this.L ? bm.m : 0;
-        float height = getHeight();
-        float f3 = jyaVar.b;
-        float y = xr1.y(height, f3, 2.0f, i);
-        float f4 = jyaVar.a;
-        return new PointF(f2, (this.e.y * f4) + ho4.y(f4, f3, 2.0f, y));
-    }
-
-    private float getActualInnerRadius() {
-        jya jyaVar = this.d;
-        return Math.min(jyaVar.a, jyaVar.b) * this.f;
-    }
-
-    private float getActualOuterRadius() {
-        jya jyaVar = this.d;
-        return Math.min(jyaVar.a, jyaVar.b) * this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00f1, code lost:
-    
-        r5 = 1;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00ed  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, MotionEvent motionEvent) {
-        float f;
-        boolean z = this.L;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        PointF actualCenterPoint = getActualCenterPoint();
-        float f2 = x - actualCenterPoint.x;
-        float f3 = y - actualCenterPoint.y;
-        float sqrt = (float) Math.sqrt((f3 * f3) + (f2 * f2));
-        jya jyaVar = this.d;
-        float min = Math.min(jyaVar.a, jyaVar.b);
-        float f4 = this.f * min;
-        float f5 = this.h * min;
-        float abs = (float) Math.abs((Math.sin(a(this.n) + 1.5707963267948966d) * f3) + (Math.cos(a(this.n) + 1.5707963267948966d) * f2));
-        float f6 = 0.0f;
-        if (i == 1) {
-            this.s = motionEvent.getX();
-            this.w = motionEvent.getY();
-            float abs2 = Math.abs(f5 - f4);
-            float f7 = O;
-            float f8 = Q;
-            if (abs2 < f7) {
-                f = 0.0f;
-            } else {
-                f = f8;
-                f6 = f;
-            }
-            int i2 = this.I;
-            float f9 = P;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    if (sqrt < f9) {
-                        this.N = 2;
-                        this.a = actualCenterPoint;
-                        return;
-                    }
-                    if (sqrt > f4 - f8 && sqrt < f + f4) {
-                        this.N = 3;
-                        this.b = sqrt;
-                        this.c = f4;
-                        return;
-                    } else {
-                        if (sqrt <= f5 - f6 || sqrt >= f8 + f5) {
-                            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        fi7 fi7Var = null;
+        r1 = null;
+        r1 = null;
+        un1 un1Var = null;
+        fi7Var = null;
+        char c = 1;
+        switch (this.a) {
+            case 0:
+                p pVar = (p) this.b;
+                String str = (String) this.c;
+                TLMethod_account_getPassword tLMethod_account_getPassword = (TLMethod_account_getPassword) this.d;
+                pVar.getClass();
+                cn.g3(new tz7((Object) pVar, tL_error, (Object) tLObject, (Object) str, (TLObject) tLMethod_account_getPassword, (byte) 4));
+                break;
+            case 1:
+                cn.g3(new yb7((en8) this.b, tLObject, (TL_stories.StoryItem) this.c, (kyc) this.d, (byte) 19));
+                break;
+            case 2:
+                cn.g3(new yb7((ds8) this.b, tLObject, (hwc) this.c, (TLRPC.Photo) this.d, (byte) 23));
+                break;
+            case 3:
+                cn.g3(new tz7(this.b, tLObject, this.c, this.d, tL_error, (byte) 10));
+                break;
+            case 4:
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
+                ef efVar = (ef) this.c;
+                TLMethod_account_setAccountTTL tLMethod_account_setAccountTTL = (TLMethod_account_setAccountTTL) this.d;
+                privacySettingsActivity.getClass();
+                cn.g3(new yb7(privacySettingsActivity, efVar, tLObject, tLMethod_account_setAccountTTL, (byte) 27));
+                break;
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) this.b;
+                TLRPC.TL_username tL_username = (TLRPC.TL_username) this.c;
+                c89 c89Var = (c89) this.d;
+                RectF rectF = ProfileActivity.o7;
+                cn.g3(new tz7((Object) profileActivity, tLObject, (Object) tL_username, (Object) c89Var, tL_error, (byte) 13));
+                break;
+            case 6:
+                ProfileActivity profileActivity2 = (ProfileActivity) this.b;
+                String str2 = (String) this.c;
+                TLRPC.User user = (TLRPC.User) this.d;
+                RectF rectF2 = ProfileActivity.o7;
+                cn.g3(new tz7((Object) profileActivity2, tLObject, (Object) str2, (Object) user, tL_error, (byte) 12));
+                break;
+            case 7:
+                ProfileActivity profileActivity3 = (ProfileActivity) this.b;
+                TLRPC.UserFull userFull = (TLRPC.UserFull) this.c;
+                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) this.d;
+                RectF rectF3 = ProfileActivity.o7;
+                cn.g3(new tz7((Object) profileActivity3, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 14));
+                break;
+            case 8:
+                cn.g3(new q69(this.b, (Object) tLObject, this.c, this.d, (byte) 3));
+                break;
+            case 9:
+                cn.g3(new tz7(this.b, tLObject, this.c, this.d, tL_error, (byte) 17));
+                break;
+            case 10:
+                cn.g3(new q69((Object) tLObject, this.b, this.c, this.d, (byte) 11));
+                break;
+            case 11:
+                cn.g3(new tz7(this.b, tL_error, (Object) tLObject, this.c, (TLObject) this.d, (byte) 21));
+                break;
+            case 12:
+                cn.g3(new tz7(this.b, (Object) tLObject, this.c, (Object) tL_error, this.d, (byte) 23));
+                break;
+            case 13:
+                cn.g3(new q69((f38) this.b, tLObject, this.d, (String) this.c, (byte) 17));
+                break;
+            case 14:
+                eqa eqaVar = (eqa) this.b;
+                e eVar = (e) this.c;
+                TLMethod_messages_editMessage tLMethod_messages_editMessage = (TLMethod_messages_editMessage) this.d;
+                if (tL_error != null) {
+                    cn.g3(new lpa(eqaVar, tL_error, eVar, tLMethod_messages_editMessage, (byte) 1));
+                    break;
+                } else {
+                    eqaVar.getMessagesController().d4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+            case 15:
+                cn.g3(new joa((eqa) this.b, (String) this.c, (List) this.d, c == true ? 1 : 0));
+                break;
+            case 16:
+                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
+                ef efVar2 = (ef) this.c;
+                TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) this.d;
+                sessionsActivity.getClass();
+                cn.g3(new q69((Object) sessionsActivity, (Object) efVar2, (Object) tL_error, (Object) tL_authorization, (byte) 21));
+                break;
+            case 17:
+                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
+                ef efVar3 = (ef) this.c;
+                TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) this.d;
+                sessionsActivity2.getClass();
+                cn.g3(new q69((Object) sessionsActivity2, (Object) efVar3, (Object) tL_error, (Object) tL_webAuthorization, (byte) 20));
+                break;
+            case 18:
+                cn.g3(new q69((Object) tLObject, this.b, this.c, this.d, (byte) 24));
+                break;
+            case 19:
+                Utilities.d.b(new tz7((byte) 27, this.b, (Object) tLObject, this.c, this.d, tL_error));
+                break;
+            case 20:
+                meb mebVar = (meb) this.b;
+                l31 l31Var = (l31) this.c;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    if (tL_error != null) {
+                        if (!tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                            cn.g3(new sta((Object) mebVar, (Object) l31Var, (Object) tL_error, (byte) 14));
+                            break;
+                        } else {
+                            cn.g3(new wya(mebVar, l31Var, Long.parseLong(tL_error.text.substring(26)), (byte) 1));
+                            break;
                         }
-                        this.N = 4;
-                        this.b = sqrt;
-                        this.c = f5;
-                        return;
                     }
+                } else {
+                    pq7.v1(mebVar.a).d4((TLRPC.Updates) tLObject, false);
+                    cn.g3(new sta((Object) mebVar, (Object) l31Var, (Object) tL_starGiftUnique, (byte) 13));
+                    break;
                 }
-                return;
-            }
-            if (sqrt < f9) {
-                this.N = 2;
-                this.a = actualCenterPoint;
-                return;
-            }
-            float f10 = f4 - f8;
-            if (abs > f10 && abs < f + f4) {
-                this.N = 3;
-                this.b = abs;
-                this.c = f4;
-                return;
-            } else if (abs > f5 - f6 && abs < f5 + f8) {
-                this.N = 4;
-                this.b = abs;
-                this.c = f5;
-                return;
-            } else {
-                if (abs <= f10 || abs >= f5 + f8) {
-                    this.N = 6;
-                    return;
-                }
-                return;
-            }
-        }
-        if (i != 2) {
-            if (i == 3 || i == 4 || i == 5) {
-                this.N = 1;
-                return;
-            }
-            return;
-        }
-        int i3 = this.I;
-        if (i3 == 0) {
-            int F = vu8.F(this.N);
-            if (F == 1) {
-                float f11 = x - this.s;
-                float f12 = y - this.w;
-                float width = (getWidth() - jyaVar.a) / 2.0f;
-                int i4 = !z ? bm.m : 0;
-                float height = getHeight();
-                float f13 = jyaVar.b;
-                float y2 = xr1.y(height, f13, 2.0f, i4);
-                PointF pointF = new PointF(m0c.f(this.a.x, f11, jyaVar.a + width, width), m0c.f(this.a.y, f12, f13 + y2, y2));
-                float f14 = pointF.x - width;
-                float f15 = jyaVar.a;
-                this.e = new PointF(f14 / f15, (((f15 - jyaVar.b) / 2.0f) + (pointF.y - y2)) / f15);
-            } else if (F == 2) {
-                this.f = Math.min(Math.max(0.1f, (this.c + (abs - this.b)) / min), this.h - 0.02f);
-            } else if (F == 3) {
-                this.h = Math.max(this.f + 0.02f, (this.c + (abs - this.b)) / min);
-            } else if (F == 5) {
-                float f16 = x - this.s;
-                float f17 = y - this.w;
-                boolean z2 = x > actualCenterPoint.x;
-                boolean z3 = y > actualCenterPoint.y;
-                boolean z4 = Math.abs(f17) > Math.abs(f16);
-                if (z2) {
-                    if (z3) {
-                        if (z3) {
-                            if (!z4) {
+                break;
+            case 21:
+                meb mebVar2 = (meb) this.b;
+                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) this.c;
+                ef efVar4 = (ef) this.d;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    pq7.v1(mebVar2.a).o4(messages_messages.users, false);
+                    pq7.v1(mebVar2.a).h4(messages_messages.chats, false);
+                    int i = 0;
+                    while (true) {
+                        if (i < messages_messages.messages.size()) {
+                            TLRPC.Message message = messages_messages.messages.get(i);
+                            if (message == null || (message instanceof TLRPC.TL_messageEmpty) || message.id != tL_messageActionStarGift.upgrade_msg_id) {
+                                i++;
+                            } else {
+                                fi7Var = new fi7(mebVar2.a, message, false, false);
+                                fi7Var.Z5();
                             }
                         }
-                        if (z4) {
-                        }
-                    } else if (!z4) {
                     }
-                    this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((r5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
-                    this.s = x;
-                    this.w = y;
+                }
+                if (fi7Var == null) {
+                    cn.g3(new ge(efVar4, (byte) 7));
+                    break;
                 } else {
-                    if (!z3) {
-                        int i5 = !z4 ? 0 : 0;
-                        this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((i5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
-                        this.s = x;
-                        this.w = y;
-                    }
-                    if (z4) {
-                    }
-                    this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((i5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
-                    this.s = x;
-                    this.w = y;
+                    cn.g3(new sta((Object) mebVar2, (Object) efVar4, (Object) fi7Var, (byte) 18));
+                    break;
                 }
-            }
-        } else if (i3 == 1) {
-            int F2 = vu8.F(this.N);
-            if (F2 == 1) {
-                float f18 = x - this.s;
-                float f19 = y - this.w;
-                float width2 = (getWidth() - jyaVar.a) / 2.0f;
-                int i6 = !z ? bm.m : 0;
-                float height2 = getHeight();
-                float f20 = jyaVar.b;
-                float y3 = xr1.y(height2, f20, 2.0f, i6);
-                PointF pointF2 = new PointF(m0c.f(this.a.x, f18, jyaVar.a + width2, width2), m0c.f(this.a.y, f19, f20 + y3, y3));
-                float f21 = pointF2.x - width2;
-                float f22 = jyaVar.a;
-                this.e = new PointF(f21 / f22, (((f22 - jyaVar.b) / 2.0f) + (pointF2.y - y3)) / f22);
-            } else if (F2 == 2) {
-                this.f = Math.min(Math.max(0.1f, (this.c + (sqrt - this.b)) / min), this.h - 0.02f);
-            } else if (F2 == 3) {
-                this.h = Math.max(this.f + 0.02f, (this.c + (sqrt - this.b)) / min);
-            }
-        }
-        invalidate();
-        yi8 yi8Var = this.M;
-        if (yi8Var != null) {
-            PointF pointF3 = this.e;
-            float f23 = this.f;
-            float f24 = this.h;
-            float a = a(this.n) + 1.5707964f;
-            jj8 jj8Var = ((cj8) yi8Var).a;
-            jj8Var.b0 = f24;
-            jj8Var.c0 = pointF3;
-            jj8Var.d0 = f23;
-            jj8Var.e0 = a;
-            oj4 oj4Var = jj8Var.m0;
-            if (oj4Var != null) {
-                oj4Var.b(false, false, false);
-            }
+            case 22:
+                cn.g3(new q69((f38) this.b, tLObject, this.d, (String) this.c, (byte) 29));
+                break;
+            case 23:
+                cn.g3(new vfb((ygb) this.b, tL_error, (dyc) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d));
+                break;
+            case 24:
+                cn.g3(new tz7(this.b, tL_error, this.c, (Object) tLObject, (TLObject) this.d, (byte) 29));
+                break;
+            case 25:
+                cn.g3(new tz7(this.b, tL_error, this.c, (Object) tLObject, (TLObject) this.d, (byte) 28));
+                break;
+            case 26:
+                xkb xkbVar = (xkb) this.b;
+                String str3 = (String) this.c;
+                lz lzVar = (lz) this.d;
+                if (tLObject instanceof TL_stats.TL_statsGraph) {
+                    try {
+                        JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
+                        ykb ykbVar = xkbVar.r;
+                        un1Var = llb.m0(jSONObject, ykbVar.i, ykbVar == xkbVar.x.x);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                    Toast.makeText(xkbVar.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
+                }
+                cn.g3(new bbb(xkbVar, un1Var, str3, lzVar, (byte) 5));
+                break;
+            case 27:
+                cn.g3(new vfb((iob) this.b, (String) this.c, tL_error, tLObject, (TextView) this.d));
+                break;
+            case 28:
+                cn.g3(new vfb((rtb) this.b, (ef) this.c, tLObject, (TLMethod_phone_getGroupCallStreamRtmpUrl) this.d, tL_error, (byte) 7));
+                break;
+            default:
+                cn.g3(new vfb((dzb) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error, (byte) 8));
+                break;
         }
     }
 
-    public final void d(int i, MotionEvent motionEvent) {
-        if (i == 1) {
-            this.x = b(motionEvent);
-            this.y = 1.0f;
-            this.N = 5;
-        } else if (i != 2) {
-            if (i == 3 || i == 4 || i == 5) {
-                this.N = 1;
-                return;
-            }
-            return;
-        }
-        float b = b(motionEvent);
-        float B = o40.B(b - this.x, bm.p, 0.01f, this.y);
-        this.y = B;
-        float max = Math.max(0.1f, this.f * B);
-        this.f = max;
-        this.h = Math.max(max + 0.02f, this.h * this.y);
-        this.y = 1.0f;
-        this.x = b;
-        invalidate();
-        yi8 yi8Var = this.M;
-        if (yi8Var != null) {
-            PointF pointF = this.e;
-            float f = this.f;
-            float f2 = this.h;
-            float a = a(this.n) + 1.5707964f;
-            jj8 jj8Var = ((cj8) yi8Var).a;
-            jj8Var.b0 = f2;
-            jj8Var.c0 = pointF;
-            jj8Var.d0 = f;
-            jj8Var.e0 = a;
-            oj4 oj4Var = jj8Var.m0;
-            if (oj4Var != null) {
-                oj4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        Canvas canvas2 = canvas;
-        Paint paint2 = this.K;
-        RectF rectF = this.r;
-        Paint paint3 = paint2;
-        Paint paint4 = this.J;
-        super.onDraw(canvas);
-        PointF actualCenterPoint = getActualCenterPoint();
-        float actualInnerRadius = getActualInnerRadius();
-        float actualOuterRadius = getActualOuterRadius();
-        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
-        int i = this.I;
-        int i2 = 0;
-        if (i == 0) {
-            canvas2.rotate(this.n);
-            float M = bm.M(6.0f);
-            float M2 = bm.M(12.0f);
-            float M3 = bm.M(1.5f);
-            int i3 = 0;
-            while (i3 < 30) {
-                float f = M2 + M;
-                float f2 = i3 * f;
-                float f3 = -actualInnerRadius;
-                float f4 = f2 + M2;
-                float f5 = M3 - actualInnerRadius;
-                canvas2.drawRect(f2, f3, f4, f5, paint4);
-                float f6 = ((-i3) * f) - M;
-                float f7 = f6 - M2;
-                canvas.drawRect(f7, f3, f6, f5, paint4);
-                float f8 = M3 + actualInnerRadius;
-                float f9 = actualInnerRadius;
-                canvas.drawRect(f2, f9, f4, f8, paint4);
-                canvas.drawRect(f7, f9, f6, f8, paint4);
-                i3++;
-                canvas2 = canvas;
-                actualInnerRadius = f9;
-            }
-            float M4 = bm.M(6.0f);
-            while (i2 < 64) {
-                float f10 = M4 + M;
-                float f11 = i2 * f10;
-                float f12 = -actualOuterRadius;
-                float f13 = M4 + f11;
-                float f14 = M3 - actualOuterRadius;
-                canvas.drawRect(f11, f12, f13, f14, paint4);
-                float f15 = ((-i2) * f10) - M;
-                float f16 = f15 - M4;
-                canvas.drawRect(f16, f12, f15, f14, paint4);
-                float f17 = M3 + actualOuterRadius;
-                float f18 = actualOuterRadius;
-                canvas.drawRect(f11, f18, f13, f17, paint4);
-                canvas.drawRect(f16, f18, f15, f17, paint4);
-                i2++;
-                actualOuterRadius = f18;
-            }
-            paint = paint4;
-        } else {
-            paint = paint4;
-            if (i == 1) {
-                float f19 = -actualInnerRadius;
-                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
-                int i4 = 0;
-                while (i4 < 22) {
-                    Paint paint5 = paint3;
-                    RectF rectF2 = rectF;
-                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
-                    i4++;
-                    rectF = rectF2;
-                    paint3 = paint5;
-                }
-                RectF rectF3 = rectF;
-                Paint paint6 = paint3;
-                float f20 = -actualOuterRadius;
-                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
-                while (i2 < 64) {
-                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
-                    i2++;
-                }
-            }
-        }
-        canvas.drawCircle(0.0f, 0.0f, bm.M(8.0f), paint);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0018, code lost:
-    
-        if (r2 != 6) goto L80;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v10 */
-    /* JADX WARN: Type inference failed for: r15v11 */
-    /* JADX WARN: Type inference failed for: r15v12 */
-    /* JADX WARN: Type inference failed for: r15v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r15v3 */
-    /* JADX WARN: Type inference failed for: r15v4 */
-    /* JADX WARN: Type inference failed for: r15v5 */
-    /* JADX WARN: Type inference failed for: r15v6 */
-    /* JADX WARN: Type inference failed for: r15v7 */
-    /* JADX WARN: Type inference failed for: r15v8 */
-    /* JADX WARN: Type inference failed for: r15v9 */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ?? r15;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked != 3) {
-                        if (actionMasked != 5) {
-                        }
-                    }
-                } else {
-                    if (this.E) {
-                        c(2, motionEvent);
-                        return true;
-                    }
-                    if (this.F) {
-                        d(2, motionEvent);
-                        return true;
-                    }
-                }
-                return true;
-            }
-            if (this.E) {
-                c(3, motionEvent);
-                this.E = false;
-            } else if (this.F) {
-                this.N = 1;
-                this.F = false;
-            }
-            this.G = true;
-            this.H = true;
-            return true;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            if (this.E) {
-                c(3, motionEvent);
-                this.G = true;
-                this.E = false;
-            }
-            if (motionEvent.getPointerCount() != 2) {
-                this.N = 1;
-                this.H = true;
-                this.F = false;
-                return true;
-            }
-            if (!this.H || this.F) {
-                return true;
-            }
-            d(1, motionEvent);
-            this.F = true;
-            return true;
-        }
-        if (this.G && !this.E) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            PointF actualCenterPoint = getActualCenterPoint();
-            PointF pointF = new PointF(x - actualCenterPoint.x, y - actualCenterPoint.y);
-            float f = pointF.x;
-            float f2 = pointF.y;
-            float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
-            float actualInnerRadius = getActualInnerRadius();
-            float actualOuterRadius = getActualOuterRadius();
-            float abs = Math.abs(actualOuterRadius - actualInnerRadius);
-            float f3 = O;
-            float f4 = Q;
-            float f5 = abs < f3 ? 0.0f : f4;
-            float f6 = f5;
-            int i = this.I;
-            float f7 = P;
-            if (i == 0) {
-                float abs2 = (float) Math.abs((Math.sin(a(this.n) + 1.5707963267948966d) * pointF.y) + (Math.cos(a(this.n) + 1.5707963267948966d) * pointF.x));
-                r15 = 1;
-                r15 = 1;
-                if (sqrt < f7) {
-                    this.E = true;
-                } else {
-                    float f8 = actualInnerRadius - f4;
-                    if (abs2 <= f8 || abs2 >= actualInnerRadius + f6) {
-                        if (abs2 > actualOuterRadius - f5 && abs2 < actualOuterRadius + f4) {
-                            this.E = true;
-                        } else if (abs2 <= f8 || abs2 >= actualOuterRadius + f4) {
-                            r15 = 1;
-                            this.E = true;
-                        }
-                        r15 = 1;
-                    } else {
-                        this.E = true;
-                    }
-                }
-            } else {
-                boolean z = true;
-                r15 = z;
-                if (i == 1) {
-                    if (sqrt < f7) {
-                        this.E = true;
-                        r15 = z;
-                    } else if (sqrt <= actualInnerRadius - f4 || sqrt >= actualInnerRadius + f6) {
-                        r15 = z;
-                        if (sqrt > actualOuterRadius - f5) {
-                            r15 = z;
-                            if (sqrt < actualOuterRadius + f4) {
-                                this.E = true;
-                                r15 = z;
-                            }
-                        }
-                    } else {
-                        this.E = true;
-                        r15 = z;
-                    }
-                }
-            }
-            this.G = false;
-            if (!this.E) {
-                return r15;
-            }
-            c(r15, motionEvent);
-            return r15;
-        }
-        return true;
-    }
-
-    public void setDelegate(yi8 yi8Var) {
-        this.M = yi8Var;
-    }
-
-    public void setType(int i) {
-        this.I = i;
-        invalidate();
+    public /* synthetic */ zi8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

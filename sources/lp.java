@@ -1,315 +1,181 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
-import android.util.AttributeSet;
-import android.view.ActionMode;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class lp extends Button implements b6c {
-    public final xy4 a;
-    public final pr b;
-    public iq c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class lp implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lp(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.buttonStyle);
-        z5c.a(context);
-        x3c.a(getContext(), this);
-        xy4 xy4Var = new xy4(this);
-        this.a = xy4Var;
-        xy4Var.h(attributeSet, R.attr.buttonStyle);
-        pr prVar = new pr(this);
-        this.b = prVar;
-        prVar.f(attributeSet, R.attr.buttonStyle);
-        prVar.b();
-        getEmojiTextViewHelper().a(attributeSet, R.attr.buttonStyle);
+    public /* synthetic */ lp(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    private iq getEmojiTextViewHelper() {
-        iq iqVar = this.c;
-        if (iqVar != null) {
-            return iqVar;
-        }
-        iq iqVar2 = new iq(this);
-        this.c = iqVar2;
-        return iqVar2;
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.b();
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            prVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeMaxTextSize() {
-        if (ywc.b) {
-            return super.getAutoSizeMaxTextSize();
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            return Math.round(prVar.i.e);
-        }
-        return -1;
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeMinTextSize() {
-        if (ywc.b) {
-            return super.getAutoSizeMinTextSize();
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            return Math.round(prVar.i.d);
-        }
-        return -1;
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeStepGranularity() {
-        if (ywc.b) {
-            return super.getAutoSizeStepGranularity();
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            return Math.round(prVar.i.c);
-        }
-        return -1;
-    }
-
-    @Override // android.widget.TextView
-    public int[] getAutoSizeTextAvailableSizes() {
-        if (ywc.b) {
-            return super.getAutoSizeTextAvailableSizes();
-        }
-        pr prVar = this.b;
-        return prVar != null ? prVar.i.f : new int[0];
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeTextType() {
-        if (ywc.b) {
-            return super.getAutoSizeTextType() == 1 ? 1 : 0;
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            return prVar.i.a;
-        }
-        return 0;
-    }
-
-    @Override // android.widget.TextView
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return xef.d(super.getCustomSelectionActionModeCallback());
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            return xy4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            return xy4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName(Button.class.getName());
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        pr prVar = this.b;
-        if (prVar == null || ywc.b) {
-            return;
-        }
-        prVar.i.a();
-    }
-
-    @Override // android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        pr prVar = this.b;
-        if (prVar != null) {
-            zr zrVar = prVar.i;
-            if (ywc.b || !zrVar.f()) {
-                return;
-            }
-            zrVar.a();
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                ((op) this.b).invalidateSelf();
+                break;
+            case 1:
+                ((ro0) this.b).invalidateSelf();
+                break;
+            case 2:
+                ((ul2) this.b).invalidateSelf();
+                break;
+            case 3:
+                ((zn2) this.b).invalidateSelf();
+                break;
+            case 4:
+                break;
+            case 5:
+                ((i95) this.b).c.invalidate();
+                break;
+            case 6:
+                ((k95) this.b).c.invalidate();
+                break;
+            case 7:
+                fo1 fo1Var = ((r99) this.b).g;
+                if (fo1Var != null) {
+                    fo1Var.invalidate();
+                    break;
+                }
+                break;
+            case 8:
+                nm9 nm9Var = (nm9) this.b;
+                View view = nm9Var.V;
+                if (view != null) {
+                    view.invalidate();
+                    if (nm9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                        ((View) view.getParent().getParent()).invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                ((dx9) this.b).b.invalidate();
+                break;
+            case 10:
+                ((lha) this.b).b.run();
+                break;
+            case 11:
+                ((aeb) this.b).h.invalidate();
+                break;
+            default:
+                ((qnc) this.b).invalidateSelf();
+                break;
         }
     }
 
-    @Override // android.widget.TextView
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override // android.widget.TextView
-    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (ywc.b) {
-            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-            return;
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            prVar.i(i, i2, i3, i4);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (ywc.b) {
-            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-            return;
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            prVar.j(iArr, i);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (ywc.b) {
-            super.setAutoSizeTextTypeWithDefaults(i);
-            return;
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            prVar.k(i);
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        switch (this.a) {
+            case 0:
+                ((op) this.b).scheduleSelf(runnable, j);
+                break;
+            case 1:
+                ((ro0) this.b).scheduleSelf(runnable, j);
+                break;
+            case 2:
+                ((ul2) this.b).scheduleSelf(runnable, j);
+                break;
+            case 3:
+                ((zn2) this.b).scheduleSelf(runnable, j);
+                break;
+            case 4:
+                Drawable.Callback callback = (Drawable.Callback) this.b;
+                if (callback != null) {
+                    callback.scheduleDrawable(drawable, runnable, j);
+                    break;
+                }
+                break;
+            case 5:
+                ((i95) this.b).c.invalidate();
+                break;
+            case 6:
+                ((k95) this.b).c.invalidate();
+                break;
+            case 8:
+                View view = ((nm9) this.b).V;
+                if (view != null) {
+                    view.scheduleDrawable(drawable, runnable, j);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.i();
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                ((op) this.b).unscheduleSelf(runnable);
+                break;
+            case 1:
+                ((ro0) this.b).unscheduleSelf(runnable);
+                break;
+            case 2:
+                ((ul2) this.b).unscheduleSelf(runnable);
+                break;
+            case 3:
+                ((zn2) this.b).unscheduleSelf(runnable);
+                break;
+            case 4:
+                Drawable.Callback callback = (Drawable.Callback) this.b;
+                if (callback != null) {
+                    callback.unscheduleDrawable(drawable, runnable);
+                    break;
+                }
+                break;
+            case 5:
+                ((i95) this.b).c.invalidate();
+                break;
+            case 6:
+                ((k95) this.b).c.invalidate();
+                break;
+            case 8:
+                View view = ((nm9) this.b).V;
+                if (view != null) {
+                    view.unscheduleDrawable(drawable, runnable);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.j(i);
-        }
+    private final void a(Drawable drawable) {
     }
 
-    @Override // android.widget.TextView
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
+    private final void g(Drawable drawable, Runnable runnable) {
     }
 
-    public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
+    private final void h(Drawable drawable, Runnable runnable) {
     }
 
-    @Override // android.widget.TextView
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((qye) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    private final void i(Drawable drawable, Runnable runnable) {
     }
 
-    public void setSupportAllCaps(boolean z) {
-        pr prVar = this.b;
-        if (prVar != null) {
-            prVar.a.setAllCaps(z);
-        }
+    private final void j(Drawable drawable, Runnable runnable) {
     }
 
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.p(colorStateList);
-        }
+    private final void k(Drawable drawable, Runnable runnable) {
     }
 
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.q(mode);
-        }
+    private final void b(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // b6c
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        pr prVar = this.b;
-        prVar.l(colorStateList);
-        prVar.b();
+    private final void c(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // b6c
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        pr prVar = this.b;
-        prVar.m(mode);
-        prVar.b();
+    private final void d(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // android.widget.TextView
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        pr prVar = this.b;
-        if (prVar != null) {
-            prVar.g(context, i);
-        }
+    private final void e(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // android.widget.TextView
-    public final void setTextSize(int i, float f) {
-        boolean z = ywc.b;
-        if (z) {
-            super.setTextSize(i, f);
-            return;
-        }
-        pr prVar = this.b;
-        if (prVar != null) {
-            zr zrVar = prVar.i;
-            if (z || zrVar.f()) {
-                return;
-            }
-            zrVar.g(f, i);
-        }
+    private final void f(Drawable drawable, Runnable runnable, long j) {
     }
 }

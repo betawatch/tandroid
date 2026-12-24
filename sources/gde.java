@@ -1,12 +1,19 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.Build;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class gde {
-    public static yi6 a(Configuration configuration) {
-        return Build.VERSION.SDK_INT >= 24 ? new yi6(new bj6(ui0.j(configuration))) : yi6.a(configuration.locale);
+public final class gde implements y68 {
+    public static final gde a = new gde();
+
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

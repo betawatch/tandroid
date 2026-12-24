@@ -1,56 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class z52 extends ek6 {
-    public final /* synthetic */ byte E = 0;
-    public final /* synthetic */ tw7 F;
+public final /* synthetic */ class z52 implements ko9, e62 {
+    public final /* synthetic */ n62 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z52(ck6 ck6Var, Context context, k0c k0cVar, boolean z) {
-        super(k0cVar, context, false, z);
-        this.F = ck6Var;
+    public /* synthetic */ z52(n62 n62Var) {
+        this.a = n62Var;
     }
 
-    @Override // gi9
-    public final void f() {
-        byte b = this.E;
-        tw7 tw7Var = this.F;
-        switch (b) {
-            case 0:
-                c62 c62Var = (c62) tw7Var;
-                z52 z52Var = c62Var.i0;
-                kxa kxaVar = c62Var.N;
-                if (kxaVar != null) {
-                    kxaVar.setShowSearchProgress(z52Var.w);
-                }
-                TextView textView = c62Var.M;
-                if (textView != null) {
-                    textView.setText(wi6.a0(null, null, 2131747762, z52Var.h));
-                }
-                super.f();
-                break;
-            default:
-                ck6 ck6Var = (ck6) tw7Var;
-                kxa kxaVar2 = ck6Var.r;
-                if (kxaVar2 != null) {
-                    kxaVar2.setShowSearchProgress(ck6Var.T.w);
-                }
-                TextView textView2 = ck6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(wi6.a0(null, null, 2131747762, ck6Var.T.h));
-                }
-                super.f();
-                break;
+    @Override // e62
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        n62 n62Var = this.a;
+        n62Var.d.V(true);
+        n62Var.b0.b(tL_userContact_old2, z, i, j);
+    }
+
+    @Override // ko9
+    public final boolean d(int i, View view) {
+        Object O;
+        n62 n62Var = this.a;
+        zo9 adapter = n62Var.O.getAdapter();
+        j62 j62Var = n62Var.U;
+        if (adapter == j62Var) {
+            O = j62Var.E(i);
+        } else {
+            h62 h62Var = n62Var.T;
+            O = h62Var.O(h62Var.S(i), h62Var.Q(i));
         }
+        if (O == null) {
+            return false;
+        }
+        n62Var.d0((m62) view, O);
+        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z52(c62 c62Var, Context context, k0c k0cVar, boolean z) {
-        super(k0cVar, context, z, false);
-        this.F = c62Var;
+    @Override // e62
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
     }
 }

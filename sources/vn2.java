@@ -1,62 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vn2 extends FrameLayout {
-    public final jo a;
-    public final View b;
-    public final k0c c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class vn2 extends c4 {
+    public static final Parcelable.Creator<vn2> CREATOR = new wa7((byte) 28);
+    public final int a;
+    public final String b;
 
-    public vn2(Context context, k0c k0cVar) {
-        super(context);
-        this.c = k0cVar;
-        jo joVar = new jo(context, false, false, false);
-        this.a = joVar;
-        int i = p0c.A6;
-        r1c.U(joVar, i, k0cVar);
-        joVar.setTextSize(bm.M(14.0f));
-        joVar.setGravity(wi6.a0 ? 5 : 3);
-        joVar.setImportantForAccessibility(2);
-        joVar.setOnWidthUpdatedListener(new pe2(this, (byte) 9));
-        addView(joVar, o6f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
-        View view = new View(context);
-        this.b = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        r1c.x(this, mutate, i, k0cVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        addView(view, o6f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+    public vn2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public final void a() {
-        float c = this.a.getDrawable().c() + bm.M(1.0f);
-        boolean z = wi6.a0;
-        View view = this.b;
-        if (z) {
-            view.setTranslationX(-c);
-        } else {
-            view.setTranslationX(c);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof vn2)) {
+            return false;
+        }
+        vn2 vn2Var = (vn2) obj;
+        return vn2Var.a == this.a && tjf.a(vn2Var.b, this.b);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(46.0f), TLObject.FLAG_30));
-        a();
+    public final int hashCode() {
+        return this.a;
     }
 
-    public void setColor(int i) {
-        k0c k0cVar = this.c;
-        int u0 = p0c.u0(i, k0cVar);
-        r1c.U(this.a, i, k0cVar);
-        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.l(parcel, 2, this.b);
+        umf.s(parcel, r);
     }
 }

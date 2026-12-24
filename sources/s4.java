@@ -5,7 +5,7 @@ import android.os.Build;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class s4 {
     public static final s4 e;
@@ -17,7 +17,7 @@ public final class s4 {
     public final Object a;
     public final int b;
     public final Class c;
-    public final t64 d;
+    public final x44 d;
 
     static {
         new s4(1, (String) null);
@@ -64,12 +64,12 @@ public final class s4 {
         new s4(i2 >= 32 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_DROP : null, R.id.accessibilityActionDragDrop, null, null, null);
         new s4(i2 >= 32 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_CANCEL : null, R.id.accessibilityActionDragCancel, null, null, null);
         new s4(i2 >= 33 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_TEXT_SUGGESTIONS : null, R.id.accessibilityActionShowTextSuggestions, null, null, null);
-        new s4(i2 >= 34 ? u4.e() : null, R.id.accessibilityActionScrollInDirection, null, null, null);
+        new s4(i2 >= 34 ? u4.f() : null, R.id.accessibilityActionScrollInDirection, null, null, null);
     }
 
-    public s4(Object obj, int i2, String str, t64 t64Var, Class cls) {
+    public s4(Object obj, int i2, String str, x44 x44Var, Class cls) {
         this.b = i2;
-        this.d = t64Var;
+        this.d = x44Var;
         if (obj == null) {
             this.a = new AccessibilityNodeInfo.AccessibilityAction(i2, str);
         } else {

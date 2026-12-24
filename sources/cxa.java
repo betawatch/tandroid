@@ -1,315 +1,150 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cxa extends FrameLayout {
-    public final xxa[] a;
-    public xxa b;
-    public xxa c;
-    public CharSequence d;
-    public int e;
-    public int f;
-    public Runnable h;
-    public byte n;
-    public final int[] r;
-    public boolean s;
-    public final /* synthetic */ dxa w;
+public final class cxa extends to9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final mv6 e = new mv6();
+    public final /* synthetic */ jxa f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cxa(dxa dxaVar, Context context) {
-        super(context);
-        this.w = dxaVar;
-        this.a = new xxa[2];
-        this.r = new int[2];
-        setClipChildren(false);
+    public cxa(jxa jxaVar, Context context) {
+        this.f = jxaVar;
+        this.c = context;
+        E();
     }
 
-    public static void d(xxa xxaVar, int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31);
-        xxaVar.forceLayout();
-        xxaVar.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_31), makeMeasureSpec);
-        int min = Math.min(i, xxaVar.getPaddingRight() + xxaVar.getSideDrawablesSize() + xxaVar.getTextWidth() + xxaVar.getPaddingLeft());
-        if (min != xxaVar.getMeasuredWidth()) {
-            xxaVar.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), makeMeasureSpec);
-        }
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return vp9Var.f != 1;
     }
 
-    public final void a(int i) {
-        xxa xxaVar = this.a[i];
-        if (xxaVar != null) {
-            this.r[i] = this.n;
-            xxaVar.i(null);
-            xxaVar.setLeftDrawable((Drawable) null);
-            xxaVar.setDrawablePadding(bm.M(4.0f));
-            byte b = this.n;
-            dxa dxaVar = this.w;
-            if (b == 1) {
-                Drawable mutate = getContext().getDrawable(R.drawable.ic_arrow_drop_down).mutate();
-                mutate.setColorFilter(new PorterDuffColorFilter(dxaVar.p0, PorterDuff.Mode.SRC_IN));
-                xxaVar.i(new InsetDrawable(mutate, -bm.M(7.0f), 0, -bm.M(7.0f), 0));
-                xxaVar.setRightDrawableTopPadding(-bm.M(1.0f));
-                xxaVar.setDrawablePadding(bm.M(6.0f));
-                return;
-            }
-            if (b == 2 || b == 3) {
-                Drawable mutate2 = getContext().getDrawable(this.n == 2 ? R.drawable.attach_arrow_right : R.drawable.attach_arrow_left).mutate();
-                mutate2.setColorFilter(new PorterDuffColorFilter(dxaVar.p0, PorterDuff.Mode.SRC_IN));
-                if (this.n == 2) {
-                    xxaVar.i(mutate2);
-                    xxaVar.setRightDrawableTopPadding(bm.M(1.0f));
-                } else {
-                    xxaVar.setLeftDrawable(mutate2);
-                    xxaVar.setLeftDrawableTopPadding(bm.M(1.0f));
-                }
-            }
+    public final void E() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        mv6 mv6Var = this.e;
+        mv6Var.b();
+        jxa jxaVar = this.f;
+        long j = hwc.h(jxaVar.a).n;
+        if (jxaVar.T1) {
+            bxa bxaVar = new bxa();
+            bxaVar.id = Long.MAX_VALUE;
+            arrayList.add(bxaVar);
+            mv6Var.k(bxaVar.id, bxaVar);
         }
-    }
-
-    public final xxa b() {
-        xxa xxaVar = new xxa(getContext());
-        xxaVar.setGravity(17);
-        xxaVar.setTextSize(14);
-        xxaVar.setTextColor(this.w.q0);
-        addView(xxaVar, o6f.e(-2, -2, 51));
-        return xxaVar;
-    }
-
-    public final void c(int i) {
-        xxa[] xxaVarArr = this.a;
-        if (xxaVarArr[i] != null) {
-            return;
+        if (!pq7.v1(jxaVar.a).H.isEmpty()) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) pq7.v1(jxaVar.a).H.get(0);
+            arrayList.add(dialog);
+            mv6Var.k(dialog.id, dialog);
         }
-        xxa xxaVar = new xxa(getContext());
-        xxaVar.setGravity(17);
-        xxaVar.setTypeface(bm.o());
-        xxaVar.setTextSize(17);
-        dxa dxaVar = this.w;
-        xxaVar.setTextColor(dxaVar.p0);
-        xxaVar.setEmojiColor(dxaVar.p0);
-        xxaVar.setDrawablePadding(bm.M(4.0f));
-        xxaVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        xxaVar.setRightDrawableTopPadding(-bm.M(1.0f));
-        xxaVarArr[i] = xxaVar;
-        if (this.n != 0) {
-            a(i);
-        }
-        addView(xxaVar, 0, o6f.e(-2, -2, 51));
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.d = charSequence;
-        xxa xxaVar = this.c;
-        if (xxaVar != null) {
-            xxaVar.animate().cancel();
-            this.c.setVisibility(8);
-        }
-        xxa xxaVar2 = this.b;
-        if (xxaVar2 == null) {
-            if (TextUtils.isEmpty(charSequence)) {
-                return;
-            }
-            xxaVar2 = b();
-            this.b = xxaVar2;
-        }
-        xxaVar2.animate().cancel();
-        this.b.setAlpha(1.0f);
-        this.b.setTranslationY(0.0f);
-        this.b.k(charSequence);
-        this.b.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
-        requestLayout();
-    }
-
-    public final void f(CharSequence charSequence, boolean z, long j, a73 a73Var) {
-        c(0);
-        byte b = 1;
-        c(1);
-        xxa[] xxaVarArr = this.a;
-        xxa xxaVar = xxaVarArr[0];
-        xxa xxaVar2 = xxaVarArr[1];
-        xxaVarArr[0] = xxaVar2;
-        xxaVarArr[1] = xxaVar;
-        int[] iArr = this.r;
-        int i = iArr[0];
-        iArr[0] = iArr[1];
-        iArr[1] = i;
-        xxaVar2.animate().cancel();
-        xxaVar2.k(charSequence);
-        xxaVar2.setVisibility(0);
-        xxaVar2.setAlpha(0.0f);
-        int M = bm.M(16.0f);
-        if (!z) {
-            M = -M;
-        }
-        xxaVar2.setTranslationY(M);
-        xxaVar2.animate().alpha(1.0f).translationY(0.0f).setDuration(j).setInterpolator(a73Var).start();
-        xxaVar.animate().cancel();
-        xxaVar.animate().alpha(0.0f).translationY(z ? -bm.M(16.0f) : bm.M(16.0f)).setDuration(j).setInterpolator(a73Var).withEndAction(new bxa(xxaVar, b)).start();
-        requestLayout();
-    }
-
-    public final void g() {
-        dxa dxaVar;
-        int i = 0;
-        while (true) {
-            xxa[] xxaVarArr = this.a;
-            int length = xxaVarArr.length;
-            dxaVar = this.w;
-            if (i >= length) {
-                break;
-            }
-            xxa xxaVar = xxaVarArr[i];
-            if (xxaVar != null) {
-                xxaVar.setTextColor(dxaVar.p0);
-                xxaVar.setEmojiColor(dxaVar.p0);
-                int i2 = this.r[i];
-                if (i2 != 0) {
-                    Drawable leftDrawable = i2 == 3 ? xxaVar.getLeftDrawable() : xxaVar.getRightDrawable();
-                    if (leftDrawable != null) {
-                        leftDrawable.setColorFilter(new PorterDuffColorFilter(dxaVar.p0, PorterDuff.Mode.SRC_IN));
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = pq7.v1(jxaVar.a).y;
+        for (int i = 0; i < arrayList3.size(); i++) {
+            TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList3.get(i);
+            if (dialog2 instanceof TLRPC.TL_dialog) {
+                long j2 = dialog2.id;
+                if (j2 != j && !km3.B(j2)) {
+                    if (km3.D(dialog2.id)) {
+                        if (dialog2.folder_id == 1) {
+                            arrayList2.add(dialog2);
+                        } else {
+                            arrayList.add(dialog2);
+                        }
+                        mv6Var.k(dialog2.id, dialog2);
+                    } else {
+                        TLRPC.Chat N0 = pq7.v1(jxaVar.a).N0(Long.valueOf(-dialog2.id));
+                        if (N0 != null && !hh2.r0(N0) && ((!N0.gigagroup || hh2.N(N0)) && (!hh2.T(N0) || N0.creator || (((tL_chatAdminRights = N0.admin_rights) != null && tL_chatAdminRights.post_messages) || N0.megagroup)))) {
+                            if (dialog2.folder_id == 1) {
+                                arrayList2.add(dialog2);
+                            } else {
+                                arrayList.add(dialog2);
+                            }
+                            mv6Var.k(dialog2.id, dialog2);
+                        }
                     }
                 }
             }
-            i++;
         }
-        xxa xxaVar2 = this.b;
-        if (xxaVar2 != null) {
-            xxaVar2.setTextColor(dxaVar.q0);
-        }
-        xxa xxaVar3 = this.c;
-        if (xxaVar3 != null) {
-            xxaVar3.setTextColor(dxaVar.q0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        xxa xxaVar = this.b;
-        boolean z2 = (xxaVar == null || xxaVar.getVisibility() == 8) ? false : true;
-        xxa[] xxaVarArr = this.a;
-        for (xxa xxaVar2 : xxaVarArr) {
-            if (xxaVar2 != null && xxaVar2.getVisibility() != 8) {
-                int M = z2 ? bm.M(5.0f) + (((i6 / 2) - xxaVar2.getTextHeight()) / 2) : (i6 - xxaVar2.getTextHeight()) / 2;
-                int measuredWidth = xxaVar2.getMeasuredWidth();
-                int max = Math.max(this.e, Math.min((i5 - measuredWidth) / 2, (i5 - this.f) - measuredWidth));
-                int paddingTop = M - xxaVar2.getPaddingTop();
-                xxaVar2.layout(max, paddingTop, xxaVar2.getMeasuredWidth() + max, xxaVar2.getMeasuredHeight() + paddingTop);
-            }
-        }
-        if (z2) {
-            xxa[] xxaVarArr2 = {this.b, this.c};
-            for (int i7 = 0; i7 < 2; i7++) {
-                xxa xxaVar3 = xxaVarArr2[i7];
-                if (xxaVar3 != null && xxaVar3.getVisibility() != 8) {
-                    int i8 = i6 / 2;
-                    int textHeight = (((i8 - xxaVar3.getTextHeight()) / 2) + i8) - bm.M(2.0f);
-                    int measuredWidth2 = xxaVar3.getMeasuredWidth();
-                    int max2 = Math.max(this.e, Math.min((i5 - measuredWidth2) / 2, (i5 - this.f) - measuredWidth2));
-                    xxaVar3.layout(max2, textHeight, xxaVar3.getMeasuredWidth() + max2, xxaVar3.getTextHeight() + textHeight);
+        arrayList.addAll(arrayList2);
+        yx1 yx1Var = jxaVar.Z1;
+        if (yx1Var != null) {
+            int i2 = yx1Var.a;
+            if (i2 == 1) {
+                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
+                arrayList.clear();
+                arrayList.addAll(arrayList4);
+            } else if (i2 == 2) {
+                while (!arrayList.isEmpty() && arrayList.size() < 80) {
+                    arrayList.add((TLRPC.Dialog) y50.g(1, arrayList));
                 }
             }
         }
-        int childCount = getChildCount();
-        for (int i9 = 0; i9 < childCount; i9++) {
-            View childAt = getChildAt(i9);
-            if (childAt != xxaVarArr[0] && childAt != xxaVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int i10 = layoutParams.leftMargin;
-                int measuredHeight = (((i6 - childAt.getMeasuredHeight()) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
-                childAt.layout(i10, measuredHeight, childAt.getMeasuredWidth() + i10, childAt.getMeasuredHeight() + measuredHeight);
-            }
-        }
+        f();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int max = Math.max(0, (size - this.e) - this.f);
-        xxa[] xxaVarArr = this.a;
-        for (xxa xxaVar : xxaVarArr) {
-            if (xxaVar != null && xxaVar.getVisibility() != 8) {
-                d(xxaVar, max, xxaVar.getPaddingBottom() + xxaVar.getPaddingTop() + bm.M(24.0f));
-            }
-        }
-        xxa xxaVar2 = this.b;
-        if (xxaVar2 != null && xxaVar2.getVisibility() != 8) {
-            d(this.b, max, bm.M(20.0f));
-        }
-        xxa xxaVar3 = this.c;
-        if (xxaVar3 != null && xxaVar3.getVisibility() != 8) {
-            d(this.c, max, bm.M(20.0f));
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != xxaVarArr[0] && childAt != xxaVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                measureChildWithMargins(childAt, i, 0, i2, 0);
-            }
-        }
-        setMeasuredDimension(size, size2);
+    @Override // zo9
+    public final int b() {
+        int size = this.d.size();
+        return size != 0 ? size + 1 : size;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0064  */
-    @Override // android.view.View
+    @Override // zo9
+    public final int d(int i) {
+        return i == 0 ? 1 : 0;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    @Override // zo9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float titlePillLeft;
-        boolean z;
-        int actionMasked;
-        float titlePillRight;
-        xxa xxaVar = this.a[0];
-        if (this.h == null || xxaVar == null || xxaVar.getVisibility() != 0) {
-            this.s = false;
-            return false;
+    public final void t(vp9 vp9Var, int i) {
+        TLRPC.Dialog dialog;
+        if (vp9Var.f != 0) {
+            return;
         }
-        float x = getX() + motionEvent.getX();
-        float y = motionEvent.getY();
-        dxa dxaVar = this.w;
-        titlePillLeft = dxaVar.getTitlePillLeft();
-        if (x >= titlePillLeft) {
-            titlePillRight = dxaVar.getTitlePillRight();
-            if (x <= titlePillRight && y >= 0.0f && y <= getHeight()) {
-                z = true;
-                actionMasked = motionEvent.getActionMasked();
-                if (actionMasked != 0) {
-                    this.s = z;
-                    return z;
+        mxa mxaVar = (mxa) vp9Var.a;
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                dialog = (TLRPC.Dialog) arrayList.get(i2);
+                if (dialog == null) {
+                    jxa jxaVar = this.f;
+                    mxaVar.d((TLRPC.TL_forumTopic) jxaVar.P1.get(dialog), pq7.v1(jxaVar.a).E2(dialog.id), false);
+                    long j = dialog.id;
+                    mxaVar.c(j, jxaVar.O1.h(j) >= 0, null);
+                    return;
                 }
-                if (actionMasked != 1) {
-                    if (actionMasked != 3) {
-                        return this.s;
-                    }
-                    this.s = false;
-                    return true;
-                }
-                if (this.s && z) {
-                    playSoundEffect(0);
-                    this.h.run();
-                }
-                this.s = false;
-                return true;
+                return;
             }
         }
-        z = false;
-        actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
+        dialog = null;
+        if (dialog == null) {
         }
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View view;
+        jxa jxaVar = this.f;
+        Context context = this.c;
+        if (i != 0) {
+            view = new View(context);
+            view.setLayoutParams(new hp9(-1, cn.M((!jxaVar.b2 || jxaVar.i2[1] == null) ? 56.0f : 109.0f)));
+        } else {
+            axa axaVar = new axa(this, context, jxaVar.K0);
+            axaVar.setLayoutParams(new hp9(-1, cn.M(100.0f)));
+            view = axaVar;
+        }
+        return new eo9(view);
     }
 }

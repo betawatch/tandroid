@@ -1,26 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zs extends na {
-    public final String c;
-    public final byte d;
+import android.text.StaticLayout;
+import android.widget.TextView;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zs(int i, int i2, String str) {
-        super(i, false);
-        this.d = i2;
-        this.c = str;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class zs {
+    public abstract void a(StaticLayout.Builder builder, TextView textView);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || zs.class != obj.getClass()) {
-            return false;
-        }
-        zs zsVar = (zs) obj;
-        return this.d == zsVar.d && this.c.equals(zsVar.c);
+    public boolean b(TextView textView) {
+        return ((Boolean) at.e(textView, Boolean.FALSE, "getHorizontallyScrolling")).booleanValue();
     }
 }

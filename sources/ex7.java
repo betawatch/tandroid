@@ -1,50 +1,39 @@
 // default package
 
-import android.app.Notification;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
+import androidx.media3.effect.SingleInputVideoGraph$Factory;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ex7 extends tx7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
+public final class ex7 implements m1d {
+    public final /* synthetic */ byte a;
+    public final c1d b;
 
-    @Override // tx7
-    public final void b(w41 w41Var) {
-        Notification.Builder builder = (Notification.Builder) w41Var.c;
-        Context context = (Context) w41Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                dx7.a(bigContentTitle, e4f.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                cx7.a(bigContentTitle, e4f.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            dx7.c(bigContentTitle, false);
-            dx7.b(bigContentTitle, null);
+    public ex7() {
+        this.a = (byte) 1;
+        this.b = new ww8();
+    }
+
+    @Override // m1d
+    public final o1d a(Context context, tq2 tq2Var, n1d n1dVar, Executor executor, long j, boolean z) {
+        byte b = this.a;
+        c1d c1dVar = this.b;
+        switch (b) {
+            case 0:
+                return new fx7(context, (yj3) c1dVar, tq2Var, n1dVar, executor, z);
+            default:
+                try {
+                    return ((m1d) SingleInputVideoGraph$Factory.class.getConstructor(c1d.class).newInstance((ww8) c1dVar)).a(context, tq2Var, n1dVar, executor, j, z);
+                } catch (Exception e) {
+                    vga.q(e);
+                    return null;
+                }
         }
     }
 
-    @Override // tx7
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    public ex7(yj3 yj3Var) {
+        this.a = (byte) 0;
+        this.b = yj3Var;
     }
 }

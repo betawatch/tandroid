@@ -1,35 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tlgen.TLMethod_ephemeral_sendMessage;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pg4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vg4 b;
-    public final /* synthetic */ TLMethod_ephemeral_sendMessage c;
-    public final /* synthetic */ Object[] d;
+public final class pg4 extends c4 {
+    public static final Parcelable.Creator<pg4> CREATOR = new d2e(18);
+    public final String a;
+    public final int b;
+    public final long c;
+    public final boolean d;
 
-    public /* synthetic */ pg4(vg4 vg4Var, TLMethod_ephemeral_sendMessage tLMethod_ephemeral_sendMessage, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = vg4Var;
-        this.c = tLMethod_ephemeral_sendMessage;
-        this.d = objArr;
+    public pg4(String str, int i, long j, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        vg4 vg4Var = this.b;
-        switch (b) {
-            case 0:
-                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-            default:
-                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
+    public final long b() {
+        long j = this.c;
+        return j == -1 ? this.b : j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof pg4) {
+            pg4 pg4Var = (pg4) obj;
+            if (tjf.a(this.a, pg4Var.a) && b() == pg4Var.b() && this.d == pg4Var.d) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        ct4 ct4Var = new ct4(this);
+        ct4Var.b(this.a, "name");
+        ct4Var.b(Long.valueOf(b()), "version");
+        ct4Var.b(Boolean.valueOf(this.d), "is_fully_rolled_out");
+        return ct4Var.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        long b = b();
+        umf.q(parcel, 3, 8);
+        parcel.writeLong(b);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        umf.s(parcel, r);
+    }
+
+    public pg4(String str, long j) {
+        this(str, -1, j, false);
     }
 }

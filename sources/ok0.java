@@ -1,126 +1,275 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.telegram.messenger.beta.R;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ok0 {
-    public final nk0 a;
-    public final BiometricManager b;
-    public final zd3 c;
+    public static final String b;
+    public static final String c;
+    public static final ok0 d;
+    public static final ok0 e;
+    public final boolean a;
 
-    public ok0(nk0 nk0Var) {
-        Context context = nk0Var.a;
-        this.a = nk0Var;
-        int i = Build.VERSION.SDK_INT;
-        this.b = i >= 29 ? lk0.b(context) : null;
-        this.c = i <= 29 ? new zd3(context) : null;
+    static {
+        n61 n61Var = o5c.c;
+        b = "\u200e";
+        c = "\u200f";
+        d = new ok0(false);
+        e = new ok0(true);
     }
 
-    public final int a(int i) {
-        BiometricPrompt.CryptoObject b;
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = 1;
-        if (i2 >= 30) {
-            BiometricManager biometricManager = this.b;
-            if (biometricManager != null) {
-                return mk0.a(biometricManager, i);
-            }
-            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-            return 1;
-        }
-        if (!c6e.c(i)) {
-            return -2;
-        }
-        if (i != 0) {
-            nk0 nk0Var = this.a;
-            Context context = nk0Var.a;
-            if (t46.a(context) != null) {
-                int i4 = 0;
-                if (c6e.b(i)) {
-                    KeyguardManager a = t46.a(context);
-                    return a == null ? false : t46.b(a) ? 0 : 11;
-                }
-                if (i2 != 29) {
-                    if (i2 != 28) {
-                        return b();
-                    }
-                    if (context == null || context.getPackageManager() == null || !u48.a(context.getPackageManager())) {
-                        return 12;
-                    }
-                    KeyguardManager a2 = t46.a(nk0Var.a);
-                    return !(a2 == null ? false : t46.b(a2)) ? b() : b() == 0 ? 0 : -1;
-                }
-                if ((i & xw7.d4) == 255) {
-                    BiometricManager biometricManager2 = this.b;
-                    if (biometricManager2 != null) {
-                        return lk0.a(biometricManager2);
-                    }
-                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                    return 1;
-                }
-                Method c = lk0.c();
-                if (c != null && (b = jue.b(jue.a())) != null) {
-                    try {
-                        Object invoke = c.invoke(this.b, b);
-                        if (invoke instanceof Integer) {
-                            return ((Integer) invoke).intValue();
-                        }
-                        Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
-                    } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-                        Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
-                    }
-                }
-                BiometricManager biometricManager3 = this.b;
-                if (biometricManager3 == null) {
-                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+    public ok0(boolean z) {
+        n61 n61Var = o5c.a;
+        this.a = z;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0082, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x006c, code lost:
+    
+        if (r1 == 0) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x006e, code lost:
+    
+        if (r2 == 0) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0070, code lost:
+    
+        return r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
+    
+        if (r0.c <= 0) goto L61;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0079, code lost:
+    
+        switch(r0.a()) {
+            case 14: goto L64;
+            case 15: goto L64;
+            case 16: goto L63;
+            case 17: goto L63;
+            case 18: goto L62;
+            default: goto L68;
+        };
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x007d, code lost:
+    
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0080, code lost:
+    
+        if (r1 != r3) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x0086, code lost:
+    
+        r3 = r3 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0083, code lost:
+    
+        if (r1 != r3) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0089, code lost:
+    
+        return 0;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(CharSequence charSequence) {
+        byte directionality;
+        nk0 nk0Var = new nk0(charSequence);
+        nk0Var.c = 0;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int i4 = nk0Var.c;
+            if (i4 < nk0Var.b && i == 0) {
+                CharSequence charSequence2 = nk0Var.a;
+                char charAt = charSequence2.charAt(i4);
+                nk0Var.d = charAt;
+                boolean isHighSurrogate = Character.isHighSurrogate(charAt);
+                int i5 = nk0Var.c;
+                if (isHighSurrogate) {
+                    int codePointAt = Character.codePointAt(charSequence2, i5);
+                    nk0Var.c = Character.charCount(codePointAt) + nk0Var.c;
+                    directionality = Character.getDirectionality(codePointAt);
                 } else {
-                    i3 = lk0.a(biometricManager3);
+                    nk0Var.c = i5 + 1;
+                    char c2 = nk0Var.d;
+                    directionality = c2 < 1792 ? nk0.e[c2] : Character.getDirectionality(c2);
                 }
-                String str = Build.MODEL;
-                if (Build.VERSION.SDK_INT < 30 && str != null) {
-                    for (String str2 : context.getResources().getStringArray(R.array.assume_strong_biometrics_models)) {
-                        if (str.equals(str2)) {
-                            return i3;
+                if (directionality != 0) {
+                    if (directionality == 1 || directionality == 2) {
+                        if (i3 == 0) {
+                        }
+                    } else if (directionality != 9) {
+                        switch (directionality) {
+                            case 14:
+                            case 15:
+                                i3++;
+                                i2 = -1;
+                                continue;
+                            case 16:
+                            case 17:
+                                i3++;
+                                i2 = 1;
+                                continue;
+                            case 18:
+                                i3--;
+                                i2 = 0;
+                                continue;
                         }
                     }
+                } else if (i3 == 0) {
                 }
-                if (i3 != 0) {
-                    return i3;
-                }
-                KeyguardManager a3 = t46.a(nk0Var.a);
-                if (!(a3 == null ? false : t46.b(a3))) {
-                    i4 = b();
-                } else if (b() != 0) {
-                    i4 = -1;
-                }
-                return i4;
+                i = i3;
             }
         }
-        return 12;
+        return -1;
     }
 
-    public final int b() {
-        zd3 zd3Var = this.c;
-        if (zd3Var == null) {
-            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
-            return 1;
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0033, code lost:
+    
+        return 1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(CharSequence charSequence) {
+        nk0 nk0Var = new nk0(charSequence);
+        nk0Var.c = nk0Var.b;
+        int i = 0;
+        while (true) {
+            int i2 = i;
+            while (nk0Var.c > 0) {
+                byte a = nk0Var.a();
+                if (a != 0) {
+                    if (a == 1 || a == 2) {
+                        if (i != 0) {
+                            if (i2 == 0) {
+                                break;
+                            }
+                        }
+                    } else if (a != 9) {
+                        switch (a) {
+                            case 14:
+                            case 15:
+                                if (i2 == i) {
+                                    return -1;
+                                }
+                                i--;
+                                break;
+                            case 16:
+                            case 17:
+                                if (i2 == i) {
+                                    break;
+                                }
+                                i--;
+                                break;
+                            case 18:
+                                i++;
+                                break;
+                            default:
+                                if (i2 != 0) {
+                                    break;
+                                } else {
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        continue;
+                    }
+                } else {
+                    if (i == 0) {
+                        return -1;
+                    }
+                    if (i2 == 0) {
+                        break;
+                    }
+                }
+            }
+            return 0;
         }
-        Context context = (Context) zd3Var.a;
-        FingerprintManager c = xl4.c(context);
-        if (c == null || !xl4.e(c)) {
-            return 12;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x006f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x005b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final SpannableStringBuilder c(CharSequence charSequence) {
+        String str;
+        n61 n61Var = o5c.c;
+        if (charSequence == null) {
+            return null;
         }
-        FingerprintManager c2 = xl4.c(context);
-        return (c2 == null || !xl4.d(c2)) ? 11 : 0;
+        boolean i = n61Var.i(charSequence.length(), charSequence);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        boolean i2 = (i ? o5c.b : o5c.a).i(charSequence.length(), charSequence);
+        String str2 = "";
+        String str3 = c;
+        String str4 = b;
+        boolean z = this.a;
+        if (z) {
+            if (!i2 || a(charSequence) == -1) {
+                str = str3;
+                spannableStringBuilder.append((CharSequence) str);
+                if (i == z) {
+                }
+                boolean i3 = (!i ? o5c.b : o5c.a).i(charSequence.length(), charSequence);
+                if (z) {
+                }
+                spannableStringBuilder.append((CharSequence) str2);
+                return spannableStringBuilder;
+            }
+            str = "";
+            spannableStringBuilder.append((CharSequence) str);
+            if (i == z) {
+            }
+            boolean i32 = (!i ? o5c.b : o5c.a).i(charSequence.length(), charSequence);
+            if (z) {
+            }
+            spannableStringBuilder.append((CharSequence) str2);
+            return spannableStringBuilder;
+        }
+        if (i2 || a(charSequence) == 1) {
+            str = str4;
+            spannableStringBuilder.append((CharSequence) str);
+            if (i == z) {
+                spannableStringBuilder.append(i ? (char) 8235 : (char) 8234);
+                spannableStringBuilder.append(charSequence);
+                spannableStringBuilder.append((char) 8236);
+            } else {
+                spannableStringBuilder.append(charSequence);
+            }
+            boolean i322 = (!i ? o5c.b : o5c.a).i(charSequence.length(), charSequence);
+            if (z) {
+                if (i322 || b(charSequence) == 1) {
+                    str2 = str4;
+                }
+            } else if (!i322 || b(charSequence) == -1) {
+                str2 = str3;
+            }
+            spannableStringBuilder.append((CharSequence) str2);
+            return spannableStringBuilder;
+        }
+        str = "";
+        spannableStringBuilder.append((CharSequence) str);
+        if (i == z) {
+        }
+        boolean i3222 = (!i ? o5c.b : o5c.a).i(charSequence.length(), charSequence);
+        if (z) {
+        }
+        spannableStringBuilder.append((CharSequence) str2);
+        return spannableStringBuilder;
     }
 }

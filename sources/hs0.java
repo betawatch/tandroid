@@ -1,39 +1,68 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hs0 extends po4 {
-    public final Paint V;
-    public final /* synthetic */ ls0 W;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class hs0 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    private final Path d;
+    public boolean e;
+    public int f;
+    public final io g;
+    public final io h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hs0(ls0 ls0Var, Context context) {
-        super(context, null);
-        this.W = ls0Var;
-        this.V = new Paint();
+    public hs0(int i) {
+        Path path = new Path();
+        this.d = path;
+        h00 h00Var = new h00(this, (byte) 22);
+        m93 m93Var = m93.h;
+        this.g = new io(h00Var, 320L, m93Var, 0);
+        this.h = new io(new h00(this, (byte) 22), 320L, m93Var, 0);
+        this.c = i;
+        path.moveTo(-cn.M(6.5f), 0.0f);
+        path.lineTo(cn.M(6.5f), 0.0f);
+        path.lineTo(0.0f, -cn.M(6.16f));
+        path.close();
     }
 
-    @Override // po4
-    public final int getColumnsCount() {
-        return this.W.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        rectF.inset(cn.M(8.0f), cn.M(8.0f));
+        float f = this.c;
+        Paint paint = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        float e = this.g.e(this.e);
+        float M = (rectF.right + cn.M(8.0f)) - this.h.f(false, this.f);
+        if (e > 0.0f) {
+            canvas.save();
+            canvas.translate(M, rl4.z(1.0f, e, cn.M(6.16f), cn.M(8.0f)));
+            canvas.drawPath(this.d, paint);
+            canvas.restore();
+        }
     }
 
-    @Override // po4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // po4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int u0 = p0c.u0(p0c.X5, this.W.G.c);
-        Paint paint = this.V;
-        paint.setColor(u0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

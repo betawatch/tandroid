@@ -1,68 +1,25 @@
 // default package
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class el9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public double g;
-    public int h;
-    public int i;
-    public ByteBuffer j;
+public final class el9 extends pt4 {
+    public final /* synthetic */ jl9 b0;
 
-    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
-        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
-            d();
-            return false;
-        }
-        if (i != -1) {
-            this.j.position(i * 20);
-        }
-        this.j.putFloat(pointF.x);
-        this.j.putFloat(pointF.y);
-        this.j.putFloat(f);
-        this.j.putFloat(f2);
-        this.j.putFloat(f3);
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public el9(jl9 jl9Var, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.b0 = jl9Var;
     }
 
-    public final void b(int i) {
-        int i2 = this.h + i;
-        if (i2 > this.i || this.j == null) {
-            d();
+    @Override // pt4
+    public final int getAdditionalHeight() {
+        bh7 bh7Var;
+        jl9 jl9Var = this.b0;
+        if (jl9Var.L.isEmpty() || (bh7Var = jl9Var.N) == null) {
+            return 0;
         }
-        this.h = i2;
-    }
-
-    public final void c() {
-        this.h = 0;
-        if (this.j != null) {
-            return;
-        }
-        this.i = 256;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
-    }
-
-    public final void d() {
-        if (this.j != null) {
-            this.j = null;
-        }
-        int max = Math.max(this.i << 1, 256);
-        this.i = max;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
+        return cn.M(8.0f) + bh7Var.getMeasuredHeight();
     }
 }

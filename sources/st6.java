@@ -1,72 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class st6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public gjc W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public wec d0;
-    public long e;
-    public is4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public vec l;
-    public byte[] m;
-    public iu3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class st6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tt6 b;
+
+    public /* synthetic */ st6(tt6 tt6Var, byte b) {
+        this.a = b;
+        this.b = tt6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tt6 tt6Var = this.b;
+        switch (b) {
+            case 0:
+                yj9 yj9Var = tt6Var.h;
+                yj9Var.getAnimatedDrawable().J(0, false, false);
+                yj9Var.d();
+                EditTextBoldCursor editTextBoldCursor = tt6Var.b;
+                editTextBoldCursor.requestFocus();
+                cn.I3(editTextBoldCursor);
+                break;
+            default:
+                tt6Var.b.requestFocus();
+                break;
         }
-        throw p88.a("Missing CodecPrivate for codec " + str, null);
     }
 }

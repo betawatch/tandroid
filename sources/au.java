@@ -1,280 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.SurfaceTexture;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.SurfaceViewRenderer;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class au implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final class au extends di6 {
+    public final /* synthetic */ byte I;
 
-    public /* synthetic */ au(j94 j94Var, SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = (byte) 8;
-        this.d = j94Var;
-        this.b = i;
-        this.c = i2;
+    public au(aj1 aj1Var) {
+        this.I = (byte) 2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b;
-        ctc ctcVar;
-        byte b2 = this.a;
-        byte b3 = 2;
-        int i = 0;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.d;
-        switch (b2) {
-            case 0:
-                qw0 qw0Var = (qw0) obj;
-                while (i < i3 - i2) {
-                    qw0Var.goBack();
-                    i++;
-                }
-                break;
-            case 1:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", znc.h(i3).e());
-                bundle.putInt("message_id", i2);
-                ((e) obj).presentFragment(new zv1(bundle));
-                break;
-            case 2:
-                ((ScrollView) obj).scrollTo(0, Math.max(0, (bm.M(44.0f) * i3) - (i2 / 2)));
-                break;
-            case 3:
-                re2 re2Var = (re2) obj;
-                if (i3 != 0) {
-                    SharedPreferences sharedPreferences = pk7.u1(i2).Z3;
-                    sharedPreferences.edit().putInt("last_selected_mute_until_time", i3).putInt("last_selected_mute_until_time2", sharedPreferences.getInt("last_selected_mute_until_time", 0)).apply();
-                }
-                re2Var.t(i3);
-                break;
+    @Override // di6
+    public final int V0(sp9 sp9Var) {
+        switch (this.I) {
             case 4:
-                ke2 ke2Var = (ke2) obj;
-                if (i3 != 0) {
-                    SharedPreferences sharedPreferences2 = pk7.u1(i2).Z3;
-                    sharedPreferences2.edit().putInt("last_selected_mute_until_time", i3).putInt("last_selected_mute_until_time2", sharedPreferences2.getInt("last_selected_mute_until_time", 0)).apply();
-                }
-                ke2Var.a(Integer.valueOf(i3));
-                break;
-            case 5:
-                ((ConnectionsManager) obj).lambda$discardConnection$0(i3, i2);
-                break;
-            case 6:
-                ko3 ko3Var = (ko3) obj;
-                try {
-                    SQLiteCursor queryFinalized = en7.a0(i3).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    kp6 kp6Var = new kp6();
-                    while (queryFinalized.next()) {
-                        long longValue = queryFinalized.longValue(0);
-                        if (qi3.B(longValue)) {
-                            if (i2 == 0 || i2 == 3) {
-                                int i4 = (int) (4294967295L & longValue);
-                                if (!arrayList3.contains(Integer.valueOf(i4))) {
-                                    arrayList3.add(Integer.valueOf(i4));
-                                    b = b3;
-                                    lo3 lo3Var = new lo3();
-                                    lo3Var.c = longValue;
-                                    lo3Var.b = queryFinalized.intValue(1);
-                                    arrayList4.add(lo3Var);
-                                    kp6Var.k(lo3Var.c, lo3Var);
-                                }
-                            }
-                            b = b3;
-                        } else if (qi3.D(longValue)) {
-                            if (i2 != b3 && !arrayList.contains(Long.valueOf(longValue))) {
-                                arrayList.add(Long.valueOf(longValue));
-                                b = b3;
-                                lo3 lo3Var2 = new lo3();
-                                lo3Var2.c = longValue;
-                                lo3Var2.b = queryFinalized.intValue(1);
-                                arrayList4.add(lo3Var2);
-                                kp6Var.k(lo3Var2.c, lo3Var2);
-                            }
-                            b = b3;
-                        } else {
-                            long j = -longValue;
-                            b = b3;
-                            if (!arrayList2.contains(Long.valueOf(j))) {
-                                arrayList2.add(Long.valueOf(j));
-                                lo3 lo3Var22 = new lo3();
-                                lo3Var22.c = longValue;
-                                lo3Var22.b = queryFinalized.intValue(1);
-                                arrayList4.add(lo3Var22);
-                                kp6Var.k(lo3Var22.c, lo3Var22);
-                            }
-                        }
-                        b3 = b;
-                    }
-                    queryFinalized.dispose();
-                    ArrayList arrayList5 = new ArrayList();
-                    if (!arrayList3.isEmpty()) {
-                        ArrayList arrayList6 = new ArrayList();
-                        en7.a0(i3).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
-                        for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                            lo3 lo3Var3 = (lo3) kp6Var.f(qi3.E(((TLRPC.EncryptedChat) arrayList6.get(i5)).id));
-                            if (lo3Var3 != null) {
-                                lo3Var3.a = (TLObject) arrayList6.get(i5);
-                            }
-                        }
-                    }
-                    if (!arrayList2.isEmpty()) {
-                        ArrayList arrayList7 = new ArrayList();
-                        en7.a0(i3).R(TextUtils.join(",", arrayList2), arrayList7);
-                        for (int i6 = 0; i6 < arrayList7.size(); i6++) {
-                            TLRPC.Chat chat = (TLRPC.Chat) arrayList7.get(i6);
-                            long j2 = -chat.id;
-                            if (chat.migrated_to != null) {
-                                lo3 lo3Var4 = (lo3) kp6Var.f(j2);
-                                kp6Var.l(j2);
-                                if (lo3Var4 != null) {
-                                    arrayList4.remove(lo3Var4);
-                                }
-                            } else {
-                                lo3 lo3Var5 = (lo3) kp6Var.f(j2);
-                                if (lo3Var5 != null) {
-                                    lo3Var5.a = chat;
-                                }
-                            }
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        en7.a0(i3).m0(arrayList, arrayList5, false);
-                        while (i < arrayList5.size()) {
-                            TLRPC.User user = (TLRPC.User) arrayList5.get(i);
-                            lo3 lo3Var6 = (lo3) kp6Var.f(user.id);
-                            if (lo3Var6 != null) {
-                                lo3Var6.a = user;
-                            }
-                            i++;
-                        }
-                    }
-                    Collections.sort(arrayList4, new t23((byte) 13));
-                    bm.g3(new n13(ko3Var, arrayList4, kp6Var, (byte) 7));
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-                break;
+                return 5000;
+            case 12:
+                return cn.M(4000.0f);
+            default:
+                return super.V0(sp9Var);
+        }
+    }
+
+    @Override // di6, gp9
+    public final boolean e() {
+        switch (this.I) {
             case 7:
-                o94 o94Var = (o94) obj;
-                o94Var.m.e(24, new tm0(i3, i2, b3));
-                o94Var.m1(2, 14, new kya(i3, i2));
-                break;
-            case 8:
-                ((j94) obj).a.f1(i3, i2);
-                break;
-            case 9:
-                lh6 lh6Var = (lh6) obj;
-                if (lh6Var.d != i3 || lh6Var.e != i2) {
-                    lh6Var.d = i3;
-                    lh6Var.e = i2;
-                    lh6Var.requestLayout();
-                    ((fh6) lh6Var.a.b).n = 0L;
-                    break;
-                }
-                break;
-            case 10:
-                MediaController mediaController = (MediaController) ((qd) obj).c;
-                if (i3 == mediaController.l0 && i2 == 4 && (ctcVar = mediaController.k0) != null) {
-                    try {
-                        ctcVar.l0();
-                        mediaController.k0 = null;
-                        break;
-                    } catch (Exception e2) {
-                        zf4.g(e2, true);
-                        return;
-                    }
-                }
+                return false;
+            default:
+                return super.e();
+        }
+    }
+
+    @Override // gp9
+    public final void u0(RecyclerView recyclerView, sp9 sp9Var, int i) {
+        switch (this.I) {
+            case 2:
+                fi6 fi6Var = new fi6(recyclerView.getContext(), 0);
+                fi6Var.a = i;
+                v0(fi6Var);
                 break;
             case 11:
-                ((uz6) obj).Z[i3] = i2;
-                break;
-            case 12:
-                bd7 bd7Var = (bd7) ((cv) obj).g3;
-                View b4 = bd7Var.b();
-                cv cvVar = bd7Var.f;
-                if (b4 != null) {
-                    int top = b4.getTop() + i3;
-                    int top2 = b4.getTop() + i2;
-                    int i7 = top2 - top;
-                    int paddingTop = cvVar.getPaddingTop();
-                    int height = cvVar.getHeight() - cvVar.getPaddingBottom();
-                    if (i7 <= height - paddingTop) {
-                        top = (top + top2) / 2;
-                        paddingTop = (paddingTop + height) / 2;
-                    }
-                    int i8 = top - paddingTop;
-                    if (i8 < 0) {
-                        cvVar.scrollBy(0, i8);
-                        break;
-                    }
-                }
-                break;
-            case 13:
-                PushListenerController.lambda$sendRegistrationToServer$0(i3, i2, (String) obj);
-                break;
-            case 14:
-                ((SurfaceTextureHelper) obj).lambda$setTextureSize$2(i3, i2);
-                break;
-            case 15:
-                ((SurfaceViewRenderer) obj).lambda$onFrameResolutionChanged$0(i3, i2);
-                break;
-            case 16:
-                qzb qzbVar = (qzb) obj;
-                qzbVar.J = null;
-                qzbVar.e = i3;
-                qzbVar.f = i2;
-                qzbVar.g();
-                qzbVar.requestLayout();
-                break;
-            case 17:
-                VoIPGroupNotification.decline((Context) obj, i3, i2);
+                ps8 ps8Var = new ps8(recyclerView.getContext());
+                ps8Var.a = i;
+                v0(ps8Var);
                 break;
             default:
-                ((VoIPService) obj).lambda$initiateActualEncryptedCall$83(i3, i2);
+                super.u0(recyclerView, sp9Var, i);
                 break;
         }
     }
 
-    public /* synthetic */ au(int i, int i2, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+    @Override // di6, gp9
+    public final boolean x0() {
+        switch (this.I) {
+            case 0:
+            case 3:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 13:
+            case 14:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return false;
+            case 1:
+            case 4:
+            case 7:
+            case 11:
+            case 12:
+            default:
+                return super.x0();
+            case 2:
+            case 15:
+            case 16:
+                return true;
+        }
     }
 
-    public /* synthetic */ au(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ au(byte b, int i, boolean z) {
+        super(i, z);
+        this.I = b;
+    }
+
+    public /* synthetic */ au(byte b) {
+        this.I = b;
     }
 }

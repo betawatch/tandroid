@@ -1,53 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class rk5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tk5 b;
+public final class rk5 extends a {
+    public final /* synthetic */ xl2 L1;
+    public final /* synthetic */ yl5 M1;
 
-    public /* synthetic */ rk5(tk5 tk5Var, byte b) {
-        this.a = b;
-        this.b = tk5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rk5(yl5 yl5Var, LaunchActivity launchActivity, xl2 xl2Var) {
+        super(launchActivity, null);
+        this.M1 = yl5Var;
+        this.L1 = xl2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tk5 tk5Var = this.b;
-        switch (b) {
-            case 0:
-                if (tk5Var.c0 == animator) {
-                    tk5Var.c0 = null;
-                    tk5Var.b();
-                    break;
-                }
-                break;
-            default:
-                if (tk5Var.b0 == animator) {
-                    tk5Var.b0 = null;
-                    break;
-                }
-                break;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - cn.M(1.0f));
+            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            xl2 xl2Var = this.L1;
+            xl2Var.f = alpha;
+            xl2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-                sk5 sk5Var = this.b.a0;
-                if (sk5Var != null) {
-                    ((sl8) sk5Var).a.f0.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.M1.b.invalidate();
         }
     }
 }

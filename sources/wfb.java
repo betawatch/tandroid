@@ -1,28 +1,44 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wfb implements aqc, bqc {
-    public final /* synthetic */ StickersActivity a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wfb implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dyc b;
+    public final /* synthetic */ boolean[] c;
 
-    @Override // bqc
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (ykcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.s0((lfb) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public /* synthetic */ wfb(byte b, dyc dycVar, boolean[] zArr) {
+        this.a = b;
+        this.b = dycVar;
+        this.c = zArr;
     }
 
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.l0((ykc) obj, (View) obj2);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        dyc dycVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    dycVar.a(0L, Boolean.FALSE);
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0]) {
+                    dycVar.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    dycVar.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+        }
     }
 }

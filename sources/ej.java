@@ -1,115 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_payments_getStarsRevenueAdsAccountUrl;
+import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ej extends LinearLayout {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public final /* synthetic */ uz7 c;
-    public final Object d;
-    public final /* synthetic */ uz7 e;
-    public final /* synthetic */ uz7 f;
+public final /* synthetic */ class ej implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ej(Context context, ak akVar, uz7 uz7Var, do0 do0Var, eo0 eo0Var) {
-        super(context);
-        this.c = uz7Var;
-        this.e = do0Var;
-        this.f = eo0Var;
-        this.b = false;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        setWillNotDraw(false);
-        nu9.p(textPaint, bm.M(20.0f));
-        textPaint.setColor(akVar.a);
+    public /* synthetic */ ej(int i, f81 f81Var, i01 i01Var, long j) {
+        this.b = i;
+        this.d = f81Var;
+        this.e = i01Var;
+        this.c = j;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.onDraw(canvas);
-                canvas.drawText(":", ((do0) this.e).getRight() - bm.M(12.0f), (getHeight() / 2.0f) - bm.M(11.0f), (TextPaint) this.d);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        uz7 uz7Var = this.c;
-        uz7 uz7Var2 = this.e;
-        uz7 uz7Var3 = this.f;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                uz7 uz7Var4 = (uz7) this.d;
-                this.b = true;
-                Point point = bm.q;
-                i3 = point.x > point.y ? 3 : 5;
-                uz7Var.setItemCount(i3);
-                uz7Var4.setItemCount(i3);
-                uz7Var2.setItemCount(i3);
-                uz7Var3.setItemCount(i3);
-                uz7Var.getLayoutParams().height = bm.M(42.0f) * i3;
-                uz7Var4.getLayoutParams().height = bm.M(42.0f) * i3;
-                uz7Var2.getLayoutParams().height = bm.M(42.0f) * i3;
-                uz7Var3.getLayoutParams().height = bm.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
+                TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
+                tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
+                int i = this.b;
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_createConferenceCall, new bi(i, (f81) frameLayout, (i01) obj, this.c));
                 break;
             default:
-                eo0 eo0Var = (eo0) uz7Var3;
-                do0 do0Var = (do0) uz7Var2;
-                this.b = true;
-                Point point2 = bm.q;
-                i3 = point2.x > point2.y ? 3 : 5;
-                uz7Var.setItemCount(i3);
-                do0Var.setItemCount(i3);
-                eo0Var.setItemCount(i3);
-                uz7Var.getLayoutParams().height = bm.M(42.0f) * i3;
-                do0Var.getLayoutParams().height = bm.M(42.0f) * i3;
-                eo0Var.getLayoutParams().height = bm.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
+                pm1 pm1Var = (pm1) frameLayout;
+                Activity activity = (Activity) obj;
+                if (view.isEnabled()) {
+                    f81 f81Var = pm1Var.M0;
+                    if (!f81Var.U) {
+                        f81Var.setLoading(true);
+                        TLMethod_payments_getStarsRevenueAdsAccountUrl tLMethod_payments_getStarsRevenueAdsAccountUrl = new TLMethod_payments_getStarsRevenueAdsAccountUrl();
+                        int i2 = this.b;
+                        tLMethod_payments_getStarsRevenueAdsAccountUrl.peer = pq7.v1(i2).m1(this.c);
+                        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_getStarsRevenueAdsAccountUrl, new ln(pm1Var, activity, (byte) 12));
+                        break;
+                    }
                 }
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ej(Context context, uz7 uz7Var, uz7 uz7Var2, uz7 uz7Var3, uz7 uz7Var4) {
-        super(context);
-        this.c = uz7Var;
-        this.d = uz7Var2;
-        this.e = uz7Var3;
-        this.f = uz7Var4;
-        this.b = false;
+    public /* synthetic */ ej(pm1 pm1Var, int i, long j, Activity activity) {
+        this.d = pm1Var;
+        this.b = i;
+        this.c = j;
+        this.e = activity;
     }
 }

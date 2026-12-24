@@ -1,105 +1,100 @@
 // default package
 
-import android.app.Application;
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q4a implements kvc {
-    public final Application a;
-    public final jvc b;
-    public final Bundle c;
-    public final ea6 d;
-    public final op e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class q4a extends slb {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
 
-    public q4a(Application application, p4a p4aVar, Bundle bundle) {
-        jvc jvcVar;
-        this.e = p4aVar.g();
-        this.d = p4aVar.m();
-        this.c = bundle;
-        this.a = application;
-        if (application != null) {
-            jvcVar = jvc.H;
-            if (jvcVar == null) {
-                jvcVar = new jvc(application);
-                jvc.H = jvcVar;
-            }
-        } else {
-            jvcVar = new jvc(null);
+    public q4a(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
         }
-        this.b = jvcVar;
     }
 
-    @Override // kvc
-    public final hvc f(Class cls, t43 t43Var) {
-        AutoCloseable autoCloseable;
-        Application application;
-        t43Var.getClass();
-        String str = (String) t43Var.b(lif.e);
-        if (str == null) {
-            cub.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
-            return null;
+    @Override // slb
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        byte b = 1;
-        if (t43Var.b(yvd.a) != null && t43Var.b(yvd.b) != null) {
-            Application application2 = (Application) t43Var.b(jvc.I);
-            boolean isAssignableFrom = cm.class.isAssignableFrom(cls);
-            Constructor a = (!isAssignableFrom || application2 == null) ? r4a.a(cls, r4a.b) : r4a.a(cls, r4a.a);
-            return a == null ? this.b.f(cls, t43Var) : (!isAssignableFrom || application2 == null) ? r4a.b(cls, a, yvd.a(t43Var)) : r4a.b(cls, a, application2, yvd.a(t43Var));
-        }
-        if (this.d == null) {
-            cub.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
-            return null;
-        }
-        ea6 ea6Var = this.d;
-        if (ea6Var == null) {
-            xhc.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
-            return null;
-        }
-        boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
-        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? r4a.a(cls, r4a.b) : r4a.a(cls, r4a.a);
-        if (a2 == null) {
-            if (this.a != null) {
-                return this.b.e(cls);
-            }
-            nm5 nm5Var = nm5.F;
-            if (nm5Var == null) {
-                nm5Var = new nm5((byte) 29);
-                nm5.F = nm5Var;
-            }
-            return nm5Var.e(cls);
-        }
-        op opVar = this.e;
-        opVar.getClass();
-        Bundle bundle = this.c;
-        Bundle c = opVar.c(str);
-        Class[] clsArr = i4a.f;
-        i4a a3 = adf.a(c, bundle);
-        j4a j4aVar = new j4a(str, a3);
-        j4aVar.a(opVar, ea6Var);
-        da6 da6Var = ((oa6) ea6Var).b;
-        if (da6Var == da6.b || da6Var.compareTo(da6.d) >= 0) {
-            opVar.g();
-        } else {
-            ea6Var.a(new se3(ea6Var, opVar, b));
-        }
-        hvc b2 = (!isAssignableFrom2 || (application = this.a) == null) ? r4a.b(cls, a2, a3) : r4a.b(cls, a2, application, a3);
-        b2.getClass();
-        ivc ivcVar = b2.a;
-        if (ivcVar.d) {
-            ivc.a(j4aVar);
-            return b2;
-        }
-        synchronized (ivcVar.a) {
-            autoCloseable = (AutoCloseable) ivcVar.b.put("androidx.lifecycle.savedstate.vm.tag", j4aVar);
-        }
-        ivc.a(autoCloseable);
-        return b2;
     }
 
-    @Override // kvc
-    public final /* synthetic */ hvc g(uk2 uk2Var, t43 t43Var) {
-        return m0c.a(this, uk2Var, t43Var);
+    @Override // slb
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // slb
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = l8c.a2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        canvas.drawCircle(cn.M(6.0f), cn.M(this.a ? 8.0f : 9.0f), cn.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.d;
+            int i = this.e;
+            float f2 = ((i * j) / 400.0f) + f;
+            this.d = f2;
+            if (i > 0 && f2 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f2 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
+        }
+    }
+
+    @Override // slb
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(10.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

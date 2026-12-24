@@ -1,128 +1,115 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o39 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p39 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class o39 extends FrameLayout {
+    public final int a;
+    public int b;
+    public final fb1 c;
+    public final FrameLayout d;
+    public final xqb e;
+    public boolean f;
+    public boolean h;
 
-    public /* synthetic */ o39(p39 p39Var, byte b) {
-        this.a = b;
-        this.b = p39Var;
+    public o39(Activity activity, int i, cb3 cb3Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = hwc.h(i).f();
+        fb1 fb1Var = new fb1(this, getContext());
+        this.c = fb1Var;
+        gn8 gn8Var = new gn8(getContext(), null);
+        ge0 ge0Var = gn8Var.a;
+        ge0Var.getAvatarDrawable().q(f);
+        ge0Var.g(f, ge0Var.getAvatarDrawable());
+        String r = uwc.r(f);
+        ai0 ai0Var = gn8Var.b;
+        ai0Var.l(u24.m(r, ai0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        gn8Var.b(xo6.M0(2131745556, null), false);
+        fb1Var.addView(gn8Var, mgf.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+        fb1Var.addView(imageView, mgf.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(fb1Var, mgf.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        xqb xqbVar = new xqb(getContext(), cb3Var);
+        this.e = xqbVar;
+        xqbVar.v0 = true;
+        xqbVar.setTranslationY(cn.M(8.0f));
+        frameLayout.addView(xqbVar, mgf.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, mgf.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(l8c.Z(cn.M(22.0f), or2.p(-16777216, j38.G1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(xo6.M0(2131745814, null));
+        frameLayout2.addView(textView, mgf.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, mgf.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, mgf.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, mgf.c(-1.0f, -1));
+        fb1Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
-    
-        if (r2.getHeight() == r4.b.getHeight()) goto L41;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        q59[] q59VarArr;
-        byte b2 = this.a;
-        p39 p39Var = this.b;
-        switch (b2) {
-            case 0:
-                synchronized (p39Var.b) {
-                    q59[] q59VarArr2 = p39Var.c;
-                    q59 q59Var = q59VarArr2[0];
-                    q59[] q59VarArr3 = p39Var.d;
-                    b = 2;
-                    q59VarArr = new q59[]{q59Var, q59VarArr3[0], q59VarArr2[1], q59VarArr3[1], q59VarArr2[2], q59VarArr3[2]};
-                }
-                boolean z = false;
-                for (int i = 0; i < 6; i += 2) {
-                    q59 q59Var2 = q59VarArr[i];
-                    q59 q59Var3 = q59VarArr[i + 1];
-                    if (q59Var2 != null && !q59Var2.c && q59Var2.f) {
-                        q59Var2.e = true;
-                        if (q59Var3 != null) {
-                            Bitmap bitmap = q59Var3.b;
-                            if (!q59Var3.d) {
-                                if (bitmap.getWidth() == q59Var2.b.getWidth()) {
-                                    break;
-                                }
-                            }
-                        }
-                        if (q59Var3 != null) {
-                            q59Var3.a();
-                        }
-                        q59Var3 = new q59();
-                        Bitmap createBitmap = Bitmap.createBitmap(q59Var2.b.getWidth(), q59Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
-                        q59Var3.b = createBitmap;
-                        q59Var3.a = new Canvas(createBitmap);
-                        synchronized (p39Var.b) {
-                            q59[] q59VarArr4 = p39Var.d;
-                            int i2 = 0;
-                            while (true) {
-                                q59[] q59VarArr5 = p39Var.c;
-                                if (i2 >= q59VarArr5.length) {
-                                    i2 = 0;
-                                } else if (q59VarArr5[i2] != q59Var2) {
-                                    i2++;
-                                }
-                            }
-                            q59VarArr4[i2] = q59Var3;
-                        }
-                        Bitmap bitmap2 = q59Var2.b;
-                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / xw7.J2));
-                        synchronized (p39Var.b) {
-                            if (!q59Var3.d) {
-                                q59Var3.f = false;
-                                q59Var3.b.eraseColor(0);
-                            }
-                            q59Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
-                            q59Var3.f = true;
-                            Bitmap bitmap3 = q59Var3.b;
-                            int i3 = 0;
-                            while (true) {
-                                q59[] q59VarArr6 = p39Var.c;
-                                if (i3 >= q59VarArr6.length) {
-                                    i3 = 0;
-                                } else if (q59VarArr6[i3] != q59Var2) {
-                                    i3++;
-                                }
-                            }
-                            p39Var.a(i3, bitmap3);
-                        }
-                        if (!q59Var2.d) {
-                            q59Var2.f = false;
-                            q59Var2.b.eraseColor(0);
-                        }
-                        q59Var2.e = false;
-                        if (!q59Var2.d && q59Var2.c) {
-                            q59Var2.d = true;
-                            q59Var2.b.recycle();
-                        }
-                        z = true;
-                    }
-                }
-                if (z && p39Var.e && p39Var.h != null) {
-                    p39Var.postInvalidateOnAnimation();
-                }
-                if (p39Var.e && (p39Var.G || p39Var.I)) {
-                    bm.g3(new o39(p39Var, b));
-                    return;
-                } else {
-                    p39Var.e = false;
-                    return;
-                }
-            case 1:
-                p39Var.I = true;
-                p39Var.postInvalidateOnAnimation();
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
                 return;
-            default:
-                p39Var.b();
-                r59.a.postRunnable(p39Var.s);
+            }
+            this.f = z2;
+            view = this.c;
+        } else {
+            if (this.h == z2) {
                 return;
+            }
+            this.h = z2;
+            view = this.d;
         }
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
+        }
+    }
+
+    public final void b(CharSequence charSequence) {
+        this.e.e0.b(co.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

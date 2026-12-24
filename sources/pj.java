@@ -1,74 +1,25 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pj extends clc {
-    public final /* synthetic */ byte e;
-    public Object f;
+public final class pj extends FrameLayout {
+    public final /* synthetic */ jl2[] a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pj(Object obj, byte b) {
-        super("@stickers", (gzb) null);
-        this.e = b;
-        this.f = obj;
+    public pj(Activity activity, jl2[] jl2VarArr) {
+        super(activity);
+        this.a = jl2VarArr;
     }
 
-    @Override // clc, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                break;
-            case 1:
-                kk5 kk5Var = ((ik5) this.f).d;
-                i = ((e) kk5Var).currentAccount;
-                pk7.u1(i).K3("stickers", kk5Var, 1, null);
-                break;
-            case 2:
-                ((ua8) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                break;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                i2 = ((e) stickersActivity).currentAccount;
-                pk7.u1(i2).K3("stickers", stickersActivity, 3, null);
-                break;
-            case 4:
-                ngb ngbVar = (ngb) this.f;
-                pk7.u1(ngbVar.a).K3(getURL(), ngbVar.B1, 1, null);
-                ngbVar.dismiss();
-                break;
-            default:
-                bm.g(getURL());
-                j41.b0((t51) this.f).k(false).j();
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        jl2[] jl2VarArr = this.a;
+        if (jl2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), jl2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pj(Object obj, String str, byte b) {
-        super(str, (gzb) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pj(String str, gzb gzbVar) {
-        super(str, gzbVar);
-        this.e = (byte) 5;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pj(String str, e eVar) {
-        super(str, (gzb) null);
-        this.e = (byte) 0;
-        this.f = eVar;
     }
 }

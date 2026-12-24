@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ma extends hxe {
+public final class ma extends k7f {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends hxe {
         this.c = arrayList2;
     }
 
-    @Override // hxe
+    @Override // k7f
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends hxe {
         }
     }
 
-    @Override // hxe
+    @Override // k7f
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends hxe {
                 }
                 return false;
             default:
-                idc idcVar = (idc) this.b.get(i);
-                idc idcVar2 = (idc) this.c.get(i2);
-                return idcVar.a == idcVar2.a && Objects.equals(idcVar.b, idcVar2.b);
+                glc glcVar = (glc) this.b.get(i);
+                glc glcVar2 = (glc) this.c.get(i2);
+                return glcVar.a == glcVar2.a && Objects.equals(glcVar.b, glcVar2.b);
         }
     }
 
-    @Override // hxe
+    @Override // k7f
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // hxe
+    @Override // k7f
     public final int d() {
         switch (this.a) {
         }

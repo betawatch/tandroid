@@ -1,58 +1,75 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class mw9 implements azb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ TL_iv.pageTableCell e;
+public abstract class mw9 extends FrameLayout {
+    public nn0 a;
+    public final wg1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public mw9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
+    public mw9(Context context) {
+        super(context);
+        wg1 wg1Var = new wg1();
+        wg1Var.b = Long.MIN_VALUE;
+        wg1Var.a = -1;
+        this.b = wg1Var;
     }
 
-    @Override // azb
-    public final Layout a() {
-        return this.a;
+    public final void c(nn0 nn0Var) {
+        this.b.a(nn0Var, new jk9((Object) this, (byte) 5));
     }
 
-    @Override // azb
-    public final Rect c() {
-        return null;
+    public int d() {
+        return 0;
     }
 
-    @Override // azb
-    public final CharSequence getPrefix() {
-        return null;
+    public void e(int i) {
+        int i2;
+        int d = kmf.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        nn0 nn0Var = this.a;
+        if (nn0Var == null || !nn0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = nn0Var.l <= 0 ? 0 : cn.M(((r3 - 1) << 4) + 10);
+        }
+        nn0 nn0Var2 = this.a;
+        if (nn0Var2 == null || !nn0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (nn0Var2.m > 0) {
+                i3 = cn.M(((r4 - 1) << 4) + 10);
+            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (xo6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
+        }
     }
 
-    @Override // azb
-    public final int getRow() {
-        return this.d;
-    }
-
-    @Override // azb
-    public final CharSequence getText() {
-        return pvb.h(this.e);
-    }
-
-    @Override // azb
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // azb
-    public final int getY() {
-        return this.c;
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (xo6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

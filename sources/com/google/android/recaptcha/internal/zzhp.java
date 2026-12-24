@@ -8,14 +8,14 @@ import java.net.URLConnection;
 import java.util.zip.GZIPInputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzhp implements zzhn {
-    private final l96 zza;
+    private final mf6 zza;
 
     public zzhp() {
         int i = zzby.zza;
-        this.zza = r6f.b(zzho.zza);
+        this.zza = ngf.b(zzho.zza);
     }
 
     @Override // com.google.android.recaptcha.internal.zzhn
@@ -36,7 +36,7 @@ public final class zzhp implements zzhn {
                     if (zzhlVar == null) {
                         throw e;
                     }
-                    if (!ry5.a(e.zza(), zzcd.zzax)) {
+                    if (!q46.a(e.zza(), zzcd.zzax)) {
                         throw e;
                     }
                     try {

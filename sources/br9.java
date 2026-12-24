@@ -1,34 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class br9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sr9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class br9 extends n16 {
+    public final transient f16 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    public /* synthetic */ br9(sr9 sr9Var, byte b) {
-        this.a = b;
-        this.b = sr9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public br9(f16 f16Var, Object[] objArr, int i, int i2) {
+        this.d = f16Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sr9 sr9Var = this.b;
-        switch (b) {
-            case 0:
-                sr9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sr9Var.B0();
-                sr9Var.Q.setTranslationX(bm.Y1(sr9Var.J, sr9Var.H[0] - sr9Var.I[0], 0));
-                sr9Var.Q.setTranslationY(bm.Y1(sr9Var.J, sr9Var.H[1] - sr9Var.I[1], 0));
-                sr9Var.P.invalidate();
-                break;
-            default:
-                sr9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sr9Var.c0();
-                break;
+    @Override // w06, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // w06
+    public final int g(int i, Object[] objArr) {
+        return c().g(i, objArr);
+    }
+
+    @Override // w06
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final fvc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override // n16
+    public final b16 r() {
+        return new ar9(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.h;
     }
 }

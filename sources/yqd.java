@@ -1,101 +1,51 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yqd extends iid implements jrd {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = hsd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) hsd.a(Y);
-        Y.recycle();
-        return bundle2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yqd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zqd b;
+
+    public /* synthetic */ yqd(zqd zqdVar, byte b) {
+        this.a = b;
+        this.b = zqdVar;
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) hsd.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = hsd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) hsd.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) hsd.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = hsd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) hsd.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = hsd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) hsd.a(Y);
-        Y.recycle();
-        return bundle3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        rqd a;
+        byte b = this.a;
+        zqd zqdVar = this.b;
+        switch (b) {
+            case 0:
+                if (zqdVar.w != 0) {
+                    zqdVar.i(false);
+                    break;
+                }
+                break;
+            default:
+                int i = zqdVar.K;
+                if (i != 0) {
+                    int i2 = i - 1;
+                    zqdVar.K = i2;
+                    if (i2 == 0) {
+                        if (zqdVar.L) {
+                            a = zqdVar.r;
+                        } else {
+                            View view = zqdVar.I;
+                            RectF rectF = ppd.e;
+                            WeakHashMap weakHashMap = m4d.a;
+                            a = ppd.a(f4d.a(view), view, view.getRootView());
+                        }
+                        zqdVar.k(a, false);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -1,50 +1,36 @@
 // default package
 
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gz2 implements vie {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public volatile Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gz2 extends pda {
+    public final /* synthetic */ ContactsActivity O;
 
-    public gz2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
+    public gz2(ContactsActivity contactsActivity, Context context, mv6 mv6Var, boolean z, boolean z2, boolean z3) {
+        this.O = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.L = new ArrayList();
+        this.c = context;
+        this.h = mv6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        wda wdaVar = new wda(true);
+        this.f = wdaVar;
+        wdaVar.a = new nda(this);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (vie) this.c;
-                if (obj == bm2.f) {
-                    obj = ho4.x("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return ho4.x("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
+    @Override // pda
+    public final void F() {
+        if (this.H || this.f.e() || b() != 0) {
+            return;
         }
-    }
-
-    @Override // vie
-    public final Object zza() {
-        vie vieVar = (vie) this.c;
-        bm2 bm2Var = bm2.f;
-        if (vieVar != bm2Var) {
-            synchronized (this) {
-                if (((vie) this.c) != bm2Var) {
-                    Object zza = ((vie) this.c).zza();
-                    this.b = zza;
-                    this.c = bm2Var;
-                    return zza;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public /* synthetic */ gz2(byte b) {
-        this.a = b;
+        this.O.c.e(false, true);
     }
 }

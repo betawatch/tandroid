@@ -1,47 +1,43 @@
 // default package
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class kgd {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class kgd extends lgd {
-    public final WindowInsetsAnimation e;
-
-    public kgd(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public kgd(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    public static hx5 e(WindowInsetsAnimation.Bounds bounds) {
-        return hx5.c(bounds.getUpperBound());
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
     }
 
-    public static hx5 f(WindowInsetsAnimation.Bounds bounds) {
-        return hx5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, yfd yfdVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new jgd(yfdVar));
-    }
-
-    @Override // lgd
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override // lgd
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override // lgd
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override // lgd
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public final boolean b(float f) {
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = -this.d;
+            float f4 = this.a;
+            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
+            this.c = f5;
+            this.a = (f5 * min) + f4;
+            f -= min;
+        }
+        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

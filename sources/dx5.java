@@ -1,49 +1,22 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dx5 implements ex5 {
-    public final InputContentInfo a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface dx5 {
+    void a(float f);
 
-    public dx5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    @Override // ex5
-    public final Uri f() {
-        return this.a.getContentUri();
-    }
+    void e(int[] iArr);
 
-    @Override // ex5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
 
-    @Override // ex5
-    public final void h() {
-        this.a.requestPermission();
-    }
+    boolean j();
 
-    @Override // ex5
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
+    boolean k(ActionBarLayout actionBarLayout);
 
-    @Override // ex5
-    public final Object k() {
-        return this.a;
-    }
-
-    @Override // ex5
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public dx5(Object obj) {
-        this.a = (InputContentInfo) obj;
-    }
+    boolean l(ActionBarLayout actionBarLayout, ex5 ex5Var);
 }

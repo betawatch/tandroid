@@ -1,65 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Throwable b;
+public final class xf4 {
+    public final int a;
+    public final List b;
+    public final List c;
 
-    public /* synthetic */ xf4(Throwable th, byte b) {
-        this.a = b;
-        this.b = th;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        Throwable th = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace = th.getStackTrace();
-                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
-                        zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
-                    }
-                    Throwable cause = th.getCause();
-                    if (cause != null) {
-                        zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
-                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
-                        while (i < stackTrace2.length) {
-                            zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
-                            i++;
-                        }
-                    }
-                    zf4.j().a.flush();
-                    break;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            default:
-                try {
-                    zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace3 = th.getStackTrace();
-                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
-                        zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
-                    }
-                    Throwable cause2 = th.getCause();
-                    if (cause2 != null) {
-                        zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
-                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
-                        while (i < stackTrace4.length) {
-                            zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
-                            i++;
-                        }
-                    }
-                    zf4.j().a.flush();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                }
-                boolean z = l21.a;
-                break;
-        }
+    public xf4(int i, ec6[] ec6VarArr, nu7[] nu7VarArr) {
+        this.a = i;
+        this.b = Arrays.asList(ec6VarArr);
+        this.c = Arrays.asList(nu7VarArr);
     }
 }

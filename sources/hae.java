@@ -1,43 +1,51 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class hae extends oae {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ oae w;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class hae {
-    public static fc7 a(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getMessageObject();
-        }
-        if (view instanceof im1) {
-            return ((im1) view).getMessageObject();
-        }
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hae(oae oaeVar, int i, int i2) {
+        super((byte) 4);
+        this.w = oaeVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static fc7 b(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getPrimaryMessageObject();
-        }
-        if (view instanceof im1) {
-            return ((im1) view).getMessageObject();
-        }
-        return null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        vtf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public static boolean c(View view) {
-        return (view instanceof yd2) || (view instanceof im1);
+    @Override // esd
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    public static boolean d(View view) {
-        return view instanceof yd2 ? ((yd2) view).getCurrentMessagesGroup() == null : view instanceof im1;
+    @Override // esd
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
-    public static void e(View view, boolean z) {
-        if (view instanceof yd2) {
-            ((yd2) view).setShowTopic(z);
-        } else if (view instanceof im1) {
-            ((im1) view).setShowTopic(z);
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // esd
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override // oae, java.util.List
+    /* renamed from: z */
+    public final oae subList(int i, int i2) {
+        vtf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,53 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tf0 extends sw5 {
-    public final /* synthetic */ byte e;
+public final class tf0 extends y13 {
+    public Object[] a;
+    public int b;
+    public int c;
+    public /* synthetic */ Object d;
+    public int e;
 
-    @Override // sw5
-    public final jq6 b() {
-        switch (this.e) {
-            case 0:
-                int i = this.d + 1;
-                this.d = i;
-                dt6 dt6Var = this.a;
-                dt6Var.g = i;
-                if (dt6Var.d() != '[') {
-                    return null;
-                }
-                this.d++;
-                exb e = e("![");
-                dt6 dt6Var2 = this.a;
-                g01 g01Var = dt6Var2.i;
-                g01 g01Var2 = new g01(e, i, g01Var, dt6Var2.h, true);
-                if (g01Var != null) {
-                    g01Var.d = true;
-                }
-                dt6Var2.i = g01Var2;
-                return e;
-            default:
-                int i2 = this.d;
-                this.d = i2 + 1;
-                exb e2 = e("[");
-                dt6 dt6Var3 = this.a;
-                g01 g01Var3 = dt6Var3.i;
-                g01 g01Var4 = new g01(e2, i2, g01Var3, dt6Var3.h, false);
-                if (g01Var3 != null) {
-                    g01Var3.d = true;
-                }
-                dt6Var3.i = g01Var4;
-                return e2;
-        }
-    }
-
-    @Override // sw5
-    public final char c() {
-        switch (this.e) {
-            case 0:
-                return '!';
-            default:
-                return '[';
-        }
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.e |= TLObject.FLAG_31;
+        return wge.c(null, this);
     }
 }

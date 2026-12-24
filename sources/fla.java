@@ -1,71 +1,24 @@
 // default package
 
 import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fla {
-    public static final ql6 c = new ql6("SessionManager", null);
-    public final ttd a;
-    public final Context b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class fla extends ola {
+    public final /* synthetic */ gla O;
 
-    public fla(ttd ttdVar, Context context) {
-        this.a = ttdVar;
-        this.b = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fla(gla glaVar, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.O = glaVar;
     }
 
-    public final void a(gla glaVar) {
-        saf.e("Must be called from the main thread.");
-        try {
-            ttd ttdVar = this.a;
-            owd owdVar = new owd(glaVar);
-            Parcel R = ttdVar.R();
-            ozd.d(R, owdVar);
-            ttdVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", ttd.class.getSimpleName());
-        }
-    }
-
-    public final void b(boolean z) {
-        ql6 ql6Var = c;
-        saf.e("Must be called from the main thread.");
-        try {
-            Log.i(ql6Var.a, ql6Var.d("End session for %s", this.b.getPackageName()));
-            ttd ttdVar = this.a;
-            Parcel R = ttdVar.R();
-            int i = ozd.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            ttdVar.V(R, 6);
-        } catch (RemoteException e) {
-            ql6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", ttd.class.getSimpleName());
-        }
-    }
-
-    public final we1 c() {
-        saf.e("Must be called from the main thread.");
-        zja d = d();
-        if (d == null || !(d instanceof we1)) {
-            return null;
-        }
-        return (we1) d;
-    }
-
-    public final zja d() {
-        saf.e("Must be called from the main thread.");
-        try {
-            ttd ttdVar = this.a;
-            Parcel T = ttdVar.T(ttdVar.R(), 1);
-            xr5 T2 = o08.T(T.readStrongBinder());
-            T.recycle();
-            return (zja) o08.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", ttd.class.getSimpleName());
-            return null;
-        }
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = cn.M(78.0f) + getMeasuredHeight();
+        gla glaVar = this.O;
+        glaVar.j2 = M;
+        glaVar.i2.G();
     }
 }

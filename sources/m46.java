@@ -1,14 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class m46 {
-    public final c8 a;
-    public final byte b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class m46 extends iy5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m46(c8 c8Var, int i) {
-        this.a = c8Var;
-        this.b = i;
+    public m46(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || m46.class != obj.getClass()) {
+            return false;
+        }
+        m46 m46Var = (m46) obj;
+        return this.c.equals(m46Var.c) && this.b.equals(m46Var.b) && this.d.equals(m46Var.d);
+    }
+
+    public final int hashCode() {
+        return this.d.hashCode() + ax2.k(ax2.k(527, 31, this.b), 31, this.c);
+    }
+
+    @Override // iy5
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

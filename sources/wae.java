@@ -1,50 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class wae extends qae {
-    public static final wae e = new wae(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class wae implements y68 {
+    public static final wae a = new wae();
 
-    public wae(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // qae, dae
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        skf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // dae
-    public final int i() {
-        return this.d;
-    }
-
-    @Override // dae
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // dae
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class v6f {
-    public static final void a(hvc hvcVar, op opVar, ea6 ea6Var) {
-        AutoCloseable autoCloseable;
-        opVar.getClass();
-        ea6Var.getClass();
-        ivc ivcVar = hvcVar.a;
-        synchronized (ivcVar.a) {
-            autoCloseable = (AutoCloseable) ivcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+public final class v6f implements y68 {
+    public static final v6f a = new v6f();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        j4a j4aVar = (j4a) autoCloseable;
-        if (j4aVar == null || j4aVar.c) {
-            return;
-        }
-        j4aVar.a(opVar, ea6Var);
-        da6 da6Var = ((oa6) ea6Var).b;
-        if (da6Var == da6.b || da6Var.compareTo(da6.d) >= 0) {
-            opVar.g();
-        } else {
-            ea6Var.a(new se3(ea6Var, opVar, (byte) 1));
-        }
+        throw null;
     }
 }

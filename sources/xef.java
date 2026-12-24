@@ -1,98 +1,59 @@
 // default package
 
-import android.graphics.Paint;
-import android.os.Build;
-import android.text.TextDirectionHeuristic;
-import android.text.TextDirectionHeuristics;
-import android.text.TextPaint;
-import android.text.method.PasswordTransformationMethod;
-import android.view.ActionMode;
-import android.widget.TextView;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class xef {
-    public static au8 a(sr srVar) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 28) {
-            return new au8(gp.r(srVar));
+    public static boolean a(Iterable iterable, q09 q09Var) {
+        Iterator it = iterable.iterator();
+        alf.l(q09Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (!it.hasNext()) {
+                i = -1;
+                break;
+            }
+            if (q09Var.apply(it.next())) {
+                break;
+            }
+            i++;
         }
-        TextPaint textPaint = new TextPaint(srVar.getPaint());
-        TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
-        int breakStrategy = srVar.getBreakStrategy();
-        int hyphenationFrequency = srVar.getHyphenationFrequency();
-        if (srVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
-            textDirectionHeuristic = TextDirectionHeuristics.LTR;
-        } else {
-            if (i < 28 || (srVar.getInputType() & 15) != 3) {
-                boolean z = srVar.getLayoutDirection() == 1;
-                switch (srVar.getTextDirection()) {
-                    case 2:
-                        textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
-                        break;
-                    case 3:
-                        textDirectionHeuristic = TextDirectionHeuristics.LTR;
-                        break;
-                    case 4:
-                        textDirectionHeuristic = TextDirectionHeuristics.RTL;
-                        break;
-                    case 5:
-                        textDirectionHeuristic = TextDirectionHeuristics.LOCALE;
-                        break;
-                    case 6:
-                        break;
-                    case 7:
-                        textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
-                        break;
-                    default:
-                        if (z) {
-                            textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                byte directionality = Character.getDirectionality(gp.h(ui0.i(srVar.getTextLocale()))[0].codePointAt(0));
-                textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
+        return i != -1;
+    }
+
+    public static Object b(AbstractCollection abstractCollection, Object obj) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : obj;
+    }
+
+    public static Object c(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
+        }
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return ds1.n(1, list);
+        }
+        ff5.o();
+        return null;
+    }
+
+    public static void d(List list, q09 q09Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (q09Var.apply(list.get(size))) {
+                list.remove(size);
             }
         }
-        return new au8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
-    }
-
-    public static void b(TextView textView, int i) {
-        if (i < 0) {
-            ze8.h();
-            return;
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
         }
-        if (Build.VERSION.SDK_INT >= 28) {
-            gp.y(textView, i);
-            return;
-        }
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        int i2 = textView.getIncludeFontPadding() ? fontMetricsInt.top : fontMetricsInt.ascent;
-        if (i > Math.abs(i2)) {
-            textView.setPadding(textView.getPaddingLeft(), i + i2, textView.getPaddingRight(), textView.getPaddingBottom());
-        }
-    }
-
-    public static void c(TextView textView, int i) {
-        if (i < 0) {
-            ze8.h();
-            return;
-        }
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        int i2 = textView.getIncludeFontPadding() ? fontMetricsInt.bottom : fontMetricsInt.descent;
-        if (i > Math.abs(i2)) {
-            textView.setPadding(textView.getPaddingLeft(), textView.getPaddingTop(), textView.getPaddingRight(), i - i2);
-        }
-    }
-
-    public static ActionMode.Callback d(ActionMode.Callback callback) {
-        return (!(callback instanceof jzb) || Build.VERSION.SDK_INT < 26) ? callback : ((jzb) callback).a;
-    }
-
-    public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
-        int i = Build.VERSION.SDK_INT;
-        return (i < 26 || i > 27 || (callback instanceof jzb) || callback == null) ? callback : new jzb(callback, textView);
     }
 }

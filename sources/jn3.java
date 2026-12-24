@@ -2,40 +2,30 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jn3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ln3 b;
+    public final /* synthetic */ gq3 b;
 
-    public /* synthetic */ jn3(ln3 ln3Var, byte b) {
+    public /* synthetic */ jn3(gq3 gq3Var, byte b) {
         this.a = b;
-        this.b = ln3Var;
+        this.b = gq3Var;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ln3 ln3Var = this.b;
+        gq3 gq3Var = this.b;
         switch (b) {
             case 0:
-                ln3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ln3Var.requestLayout();
-                dw2 dw2Var = ln3Var.c;
-                if (dw2Var != null) {
-                    dw2Var.accept(Float.valueOf(ln3Var.a));
-                    break;
-                }
+                gq3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                gq3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                ln3Var.getClass();
-                ln3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ln3Var.requestLayout();
-                dw2 dw2Var2 = ln3Var.c;
-                if (dw2Var2 != null) {
-                    dw2Var2.accept(Float.valueOf(ln3Var.a));
-                    break;
-                }
+                gq3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

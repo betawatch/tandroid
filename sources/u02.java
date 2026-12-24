@@ -1,21 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class u02 {
-    public int a;
-    public boolean b;
-    public boolean c;
+import android.content.Context;
+import android.graphics.Paint;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-    public u02() {
-        this.a = 0;
-        this.b = false;
-        this.c = false;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class u02 extends zr0 {
+    public boolean s;
+    public final /* synthetic */ ChatActivityEnterView w;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new gi9((byte) 3);
+        ew ewVar = new ew((byte) 1, context, (Object) this);
+        this.c = ewVar;
+        ewVar.setOverScrollMode(2);
+        ewVar.setClipToPadding(false);
+        ewVar.setClipToOutline(true);
+        ewVar.l(new x(this, (byte) 8));
+        addView(ewVar);
+        paint.setColor(l8c.v0(null, l8c.rj, false));
+        io0 io0Var = this.r;
+        if (io0Var != null) {
+            io0Var.updateColors();
+        }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
-    public /* synthetic */ u02(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.c = z;
-        this.b = z2;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.s) {
+            return;
+        }
+        this.s = true;
+        float f = ChatActivityEnterView.s9;
+        this.w.B2();
     }
 }

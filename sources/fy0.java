@@ -1,55 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ry0 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class fy0 implements WebView.FindListener {
+    public final /* synthetic */ hy0 a;
 
-    public /* synthetic */ fy0(ry0 ry0Var, byte b) {
-        this.a = b;
-        this.b = ry0Var;
+    public fy0(hy0 hy0Var) {
+        this.a = hy0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ry0 ry0Var = this.b;
-        switch (b) {
-            case 0:
-                ry0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iy0 iy0Var = ry0Var.c;
-                if (iy0Var != null) {
-                    iy0Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ry0Var.b0();
-                break;
-            case 2:
-                ry0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iy0 iy0Var2 = ry0Var.c;
-                if (iy0Var2 != null) {
-                    iy0Var2.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                ry0Var.b0();
-                break;
-            case 4:
-                ry0Var.b0();
-                break;
-            case 5:
-                ry0Var.b0();
-                break;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ry0Var.t0(ry0Var.X.intValue(), intValue, intValue);
-                break;
+    @Override // android.webkit.WebView.FindListener
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        hy0 hy0Var = this.a;
+        hy0Var.K = i;
+        hy0Var.L = i2;
+        Runnable runnable = hy0Var.M;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

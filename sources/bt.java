@@ -1,168 +1,156 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_setGlobalPrivacySettings;
-import org.telegram.ui.ActionBar.e;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.InputFilter;
+import android.util.AttributeSet;
+import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bt extends e implements tw7 {
-    public bi9 a;
-    public at b;
-    public boolean c;
-    public TLRPC.GlobalPrivacySettings d;
-    public int e;
-    public final ArrayList f;
-    public final ArrayList h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bt extends ToggleButton implements zdc {
+    public final y35 a;
+    public final qs b;
+    public jr c;
 
-    public bt() {
-        super(null);
-        this.c = false;
-        this.e = -3;
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public bt(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.buttonStyleToggle);
+        ubc.a(getContext(), this);
+        y35 y35Var = new y35(this);
+        this.a = y35Var;
+        y35Var.h(attributeSet, R.attr.buttonStyleToggle);
+        qs qsVar = new qs(this);
+        this.b = qsVar;
+        qsVar.f(attributeSet, R.attr.buttonStyleToggle);
+        getEmojiTextViewHelper().a(attributeSet, R.attr.buttonStyleToggle);
     }
 
-    public final void Z(boolean z) {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.h;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new zs(0, 0, wi6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new zs(1, 1, wi6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new zs(2, 2, wi6.N0("ArchiveSettingUnmutedFoldersInfo")));
-        if (getMessagesController().T0().size() > 1) {
-            arrayList2.add(new zs(0, 3, wi6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new zs(1, 4, wi6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new zs(2, 5, wi6.N0("ArchiveSettingUnmutedChatsInfo")));
+    private jr getEmojiTextViewHelper() {
+        jr jrVar = this.c;
+        if (jrVar != null) {
+            return jrVar;
         }
-        arrayList2.add(new zs(0, 6, wi6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new zs(1, 7, wi6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new zs(2, 8, wi6.N0("ArchiveAndMuteInfo")));
-        at atVar = this.b;
-        if (atVar == null) {
-            return;
+        jr jrVar2 = new jr(this);
+        this.c = jrVar2;
+        return jrVar2;
+    }
+
+    @Override // android.widget.ToggleButton, android.widget.CompoundButton, android.widget.TextView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            y35Var.b();
         }
-        if (z) {
-            atVar.E(arrayList, arrayList2);
-        } else {
-            atVar.f();
+        qs qsVar = this.b;
+        if (qsVar != null) {
+            qsVar.b();
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(wi6.M0(2131754128, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, b));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        bi9 bi9Var = new bi9(context, null);
-        this.a = bi9Var;
-        bi9Var.z1();
-        this.a.setLayoutManager(new ys((byte) 0, b, 0 == true ? 1 : 0));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setSectionsDrawBackground(true);
-        this.a.setLayoutAnimation(null);
-        bi9 bi9Var2 = this.a;
-        at atVar = new at(this);
-        this.b = atVar;
-        bi9Var2.setAdapter(atVar);
-        qe3 qe3Var = new qe3();
-        qe3Var.n(350L);
-        qe3Var.o(a73.h);
-        qe3Var.C = false;
-        qe3Var.m = false;
-        this.a.setItemAnimator(qe3Var);
-        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new u(this, (byte) 3));
-        getContactsController().B();
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
-        this.d = globalPrivacySettings;
-        if (globalPrivacySettings == null) {
-            this.d = new TLRPC.TL_globalPrivacySettings();
+    public ColorStateList getSupportBackgroundTintList() {
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            return y35Var.f();
         }
-        Z(false);
-        return this.fragmentView;
+        return null;
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != xw7.m0) {
-            if (i == xw7.P2) {
-                Z(true);
-                return;
-            }
-            return;
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            return y35Var.g();
         }
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
-        this.d = globalPrivacySettings;
-        if (globalPrivacySettings == null) {
-            this.d = new TLRPC.TL_globalPrivacySettings();
-        }
-        if (this.a != null) {
-            for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
-                View childAt = this.a.getChildAt(i3);
-                this.a.getClass();
-                int U = RecyclerView.U(childAt);
-                if (U >= 0) {
-                    ArrayList arrayList = this.h;
-                    if (U < arrayList.size()) {
-                        byte b = ((zs) arrayList.get(U)).d;
-                        if (b == 1) {
-                            ((kxb) childAt).setChecked(this.d.keep_archived_unmuted);
-                        } else if (b == 4) {
-                            ((kxb) childAt).setChecked(this.d.keep_archived_folders);
-                        } else if (b == 7) {
-                            ((kxb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
-                        }
-                    }
-                }
-            }
-        }
-        this.c = false;
+        return null;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final bi9 getListViewForSimpleGlass() {
-        return this.a;
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, xw7.m0);
-        return super.onFragmentCreate();
+    @Override // android.widget.TextView
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, xw7.m0);
-        super.onFragmentDestroy();
-        if (this.c) {
-            TLMethod_account_setGlobalPrivacySettings tLMethod_account_setGlobalPrivacySettings = new TLMethod_account_setGlobalPrivacySettings();
-            tLMethod_account_setGlobalPrivacySettings.settings = this.d;
-            getConnectionsManager().sendRequest(tLMethod_account_setGlobalPrivacySettings, new eh2((byte) 0));
-            this.c = false;
+    @Override // android.widget.ToggleButton, android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            y35Var.i();
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            y35Var.j(i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        qs qsVar = this.b;
+        if (qsVar != null) {
+            qsVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        qs qsVar = this.b;
+        if (qsVar != null) {
+            qsVar.b();
+        }
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override // android.widget.TextView
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((s8f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            y35Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        y35 y35Var = this.a;
+        if (y35Var != null) {
+            y35Var.q(mode);
+        }
+    }
+
+    @Override // zdc
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        qs qsVar = this.b;
+        qsVar.l(colorStateList);
+        qsVar.b();
+    }
+
+    @Override // zdc
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        qs qsVar = this.b;
+        qsVar.m(mode);
+        qsVar.b();
     }
 }

@@ -1,30 +1,43 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class kib extends ImageReceiver {
-    public final /* synthetic */ Runnable[] J1;
-    public final /* synthetic */ sw0 K1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class kib extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kib(Runnable[] runnableArr, sw0 sw0Var) {
-        super(null);
-        this.J1 = runnableArr;
-        this.K1 = sw0Var;
+    static {
+        gtc.h(new kib());
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean f0 = super.f0(drawable, str, i, z, i2);
-        Runnable runnable = this.J1[0];
-        if (runnable != null) {
-            bm.r(runnable);
-            ((c7b) this.K1.d).run();
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        lib libVar = (lib) view;
+        ImageView imageView = libVar.b;
+        kp kpVar = libVar.a;
+        int i = libVar.c;
+        int i2 = htcVar.d;
+        boolean z2 = i == i2;
+        libVar.c = i2;
+        kpVar.c(htcVar.m, z2, true);
+        l8c.t0(htcVar.r ? l8c.i6 : l8c.A6);
+        n9c.U(kpVar, htcVar.r ? l8c.i6 : l8c.A6, null);
+        n9c.s(imageView, htcVar.r ? l8c.i6 : l8c.A6, null, PorterDuff.Mode.SRC_IN);
+        if (z2) {
+            imageView.animate().rotation(htcVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(m93.h);
+        } else {
+            imageView.setRotation(htcVar.f ? 0.0f : 180.0f);
         }
-        bm.g3(new mcb(this, (byte) 10));
-        return f0;
+        libVar.d = z;
+        libVar.setWillNotDraw(!z);
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new lib(context);
     }
 }

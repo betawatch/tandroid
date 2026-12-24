@@ -1,11 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface h46 {
-    void b(k40 k40Var, Object obj);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class h46 {
+    public final int a;
+    public final int b;
 
-    Object c(kzf kzfVar);
+    public h46(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 
-    nja d();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && h46.class == obj.getClass()) {
+            h46 h46Var = (h46) obj;
+            if (this.a == h46Var.a && this.b == h46Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return xyb.i(sb, this.b, ")");
+    }
 }

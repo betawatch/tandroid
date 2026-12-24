@@ -1,33 +1,44 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class geb implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class geb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jeb b;
+    public final /* synthetic */ ieb b;
 
-    public /* synthetic */ geb(jeb jebVar, byte b) {
+    public /* synthetic */ geb(ieb iebVar, byte b) {
         this.a = b;
-        this.b = jebVar;
+        this.b = iebVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        jeb jebVar = this.b;
+        ieb iebVar = this.b;
         switch (b) {
             case 0:
-                jebVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jebVar.invalidate();
+                iebVar.o0 = false;
                 break;
             case 1:
-                jebVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                iebVar.o0 = false;
+                break;
+            case 2:
+                iebVar.T.setVisibility(4);
+                break;
+            case 3:
+                iebVar.D0 = iebVar.C0;
+                iebVar.d(iebVar.f0);
                 break;
             default:
-                jebVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jebVar.invalidate();
+                iebVar.E0 = 1.0f;
+                FrameLayout frameLayout = iebVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(iebVar.E0);
+                iebVar.invalidate();
                 break;
         }
     }

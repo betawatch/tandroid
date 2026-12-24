@@ -1,37 +1,9 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gsa extends fqa {
-    public final /* synthetic */ kua m0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gsa(kua kuaVar, Context context, k0c k0cVar) {
-        super(0, k0cVar, context);
-        this.m0 = kuaVar;
-    }
-
-    @Override // fqa
-    public final boolean d(fc7 fc7Var) {
-        long playlistTopicId;
-        kua kuaVar = this.m0;
-        zta[] ztaVarArr = kuaVar.f1;
-        if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
-            boolean Q = MediaController.y().Q(fc7Var);
-            MediaController.y().q0(Q ? ztaVarArr[4].a : null, false);
-            return Q;
-        }
-        if (!fc7Var.S3()) {
-            return false;
-        }
-        MediaController y = MediaController.y();
-        ArrayList arrayList = ztaVarArr[4].a;
-        long j = kuaVar.S0;
-        playlistTopicId = kuaVar.getPlaylistTopicId();
-        return y.m0(arrayList, fc7Var, j, true, null, playlistTopicId);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gsa {
+    public final ia6 serializer() {
+        return fsa.a;
     }
 }

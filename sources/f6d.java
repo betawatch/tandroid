@@ -1,40 +1,150 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.graphics.Bitmap;
+import android.view.View;
+import android.view.animation.BaseInterpolator;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class f6d implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ cqc c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class f6d implements c7g {
+    public long a;
+    public boolean b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public final Object f;
 
-    public /* synthetic */ f6d(WalletEngine2 walletEngine2, cqc cqcVar, String str) {
-        this.b = walletEngine2;
-        this.c = cqcVar;
-        this.d = str;
+    public f6d() {
+        this.a = -1L;
+        this.f = new e6d(this);
+        this.c = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        cqc cqcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, cqcVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(cqcVar, str);
-                break;
+    public final void a() {
+        if (this.b) {
+            ArrayList arrayList = (ArrayList) this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((d6d) obj).b();
+            }
+            this.b = false;
         }
     }
 
-    public /* synthetic */ f6d(WalletEngine2 walletEngine2, String str, cqc cqcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = cqcVar;
+    public final void b() {
+        View view;
+        if (this.b) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            d6d d6dVar = (d6d) obj;
+            long j = this.a;
+            if (j >= 0) {
+                d6dVar.c(j);
+            }
+            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
+            if (baseInterpolator != null && (view = (View) d6dVar.a.get()) != null) {
+                view.animate().setInterpolator(baseInterpolator);
+            }
+            if (((h6d) this.e) != null) {
+                d6dVar.d((e6d) this.f);
+            }
+            View view2 = (View) d6dVar.a.get();
+            if (view2 != null) {
+                view2.animate().start();
+            }
+        }
+        this.b = true;
+    }
+
+    @Override // c7g
+    public final tz zza() {
+        jff jffVar = (jff) this.c;
+        long j = this.a;
+        ayf ayfVar = (ayf) this.d;
+        boolean z = this.b;
+        x26 x26Var = (x26) this.e;
+        f8g f8gVar = (f8g) this.f;
+        boolean z2 = false;
+        rq2 rq2Var = new rq2((byte) 23, z2);
+        g5e g5eVar = new g5e((byte) 16);
+        g5eVar.b = Long.valueOf(j & Long.MAX_VALUE);
+        g5eVar.c = ayfVar;
+        g5eVar.d = Boolean.valueOf(z);
+        rq2Var.b = new owf(g5eVar);
+        jff.x.getClass();
+        Bitmap bitmap = x26Var.a;
+        zkf.h(bitmap);
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        s8b s8bVar = new s8b((byte) 26, z2);
+        s8bVar.b = awf.b;
+        s8bVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        rq2Var.c = new dwf(s8bVar);
+        rq2Var.d = jffVar.e.a();
+        if (f8gVar != null) {
+            ArrayList arrayList = f8gVar.d;
+            e2e e2eVar = u2e.f;
+            Object[] array = arrayList.toArray();
+            int length = array.length;
+            utf.a(length, array);
+            rq2Var.f = u2e.m(length, array);
+            ArrayList arrayList2 = f8gVar.a;
+            if (!arrayList2.isEmpty()) {
+                Object[] objArr = new Object[4];
+                int size = arrayList2.size();
+                int i = 0;
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    d8g d8gVar = (d8g) obj;
+                    qra qraVar = new qra((byte) 22, z2);
+                    qraVar.b = Integer.valueOf(d8gVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    qraVar.c = Integer.valueOf(d8gVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    qraVar.d = Integer.valueOf(d8gVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    qraVar.e = Integer.valueOf(d8gVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    x4g x4gVar = new x4g(qraVar);
+                    int i3 = i + 1;
+                    int length2 = objArr.length;
+                    if (length2 < i3) {
+                        int i4 = length2 + (length2 >> 1) + 1;
+                        if (i4 < i3) {
+                            i4 = Integer.highestOneBit(i) << 1;
+                        }
+                        if (i4 < 0) {
+                            i4 = Integer.MAX_VALUE;
+                        }
+                        objArr = Arrays.copyOf(objArr, i4);
+                    }
+                    objArr[i] = x4gVar;
+                    i = i3;
+                }
+                rq2Var.e = u2e.m(i, objArr);
+            }
+        }
+        oic oicVar = new oic((byte) 4);
+        oicVar.d = jxf.b;
+        oicVar.g = new v3g(rq2Var);
+        return new tz(oicVar, 0);
+    }
+
+    public /* synthetic */ f6d(jff jffVar, long j, ayf ayfVar, boolean z, x26 x26Var, f8g f8gVar) {
+        this.c = jffVar;
+        this.a = j;
+        this.d = ayfVar;
+        this.b = z;
+        this.e = x26Var;
+        this.f = f8gVar;
     }
 }

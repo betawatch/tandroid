@@ -1,141 +1,96 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.json.JSONArray;
-import org.json.JSONException;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class god {
-    public static final ql6 a = new ql6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class god {
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public god(JSONObject jSONObject) {
+        boolean z = false;
+        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
+        this.a = z2;
+        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z = true;
+        }
+        this.c = z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00f3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Calendar a(String str) {
-        String substring;
-        String substring2;
-        String str2;
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ql6 ql6Var = a;
-        if (isEmpty) {
-            ql6Var.b("Input string is empty or null", new Object[0]);
-            return null;
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
+                return true;
+            }
         }
-        if (TextUtils.isEmpty(str)) {
-            ql6Var.b("Input string is empty or null", new Object[0]);
+        return false;
+    }
+
+    public final boolean b(long j) {
+        return this.e < this.d && j - this.f <= 10000;
+    }
+
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z || !b(elapsedRealtime)) {
+            return false;
+        }
+        this.e = this.d;
+        return true;
+    }
+
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
         } else {
-            try {
-                substring = str.substring(0, 8);
-            } catch (IndexOutOfBoundsException e) {
-                Log.e(ql6Var.a, ql6Var.d("Error extracting the date", new Object[0]), e);
+            if (!this.b || z || elapsedRealtime - this.g < 1000) {
+                return false;
             }
-            if (!TextUtils.isEmpty(substring)) {
-                ql6Var.b("Invalid date format", new Object[0]);
-                return null;
-            }
-            try {
-                if (TextUtils.isEmpty(str)) {
-                    ql6Var.b("string is empty or null", new Object[0]);
-                } else {
-                    int indexOf = str.indexOf(84);
-                    int i = indexOf + 1;
-                    if (indexOf == 8) {
-                        try {
-                            substring2 = str.substring(i);
-                            if (substring2.length() != 6) {
-                                char charAt = substring2.charAt(6);
-                                String[] strArr = b;
-                                if (charAt == '+' || charAt == '-') {
-                                    int length = substring2.length();
-                                    if (length == strArr[1].length() + 6 || length == strArr[2].length() + 6 || length == strArr[3].length() + 6) {
-                                        substring2 = substring2.replaceAll("([\\+\\-]\\d\\d):(\\d\\d)", "$1$2");
-                                    }
-                                } else if (charAt == 'Z' && substring2.length() == strArr[0].length() + 6) {
-                                    substring2 = substring2.substring(0, substring2.length() - 1).concat("+0000");
-                                }
-                            }
-                        } catch (IndexOutOfBoundsException e2) {
-                            Log.e(ql6Var.a, ql6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
-                        }
-                        if (TextUtils.isEmpty(substring2)) {
-                            substring = ho4.p(substring, "T", substring2);
-                            str2 = substring2.length() == 6 ? "yyyyMMdd'T'HHmmss" : c;
-                        } else {
-                            str2 = "yyyyMMdd";
-                        }
-                        Calendar calendar = Calendar.getInstance();
-                        calendar.setTime(new SimpleDateFormat(str2).parse(substring));
-                        return calendar;
-                    }
-                    ql6Var.b("T delimeter is not found", new Object[0]);
-                }
-                calendar.setTime(new SimpleDateFormat(str2).parse(substring));
-                return calendar;
-            } catch (ParseException e3) {
-                Log.e(ql6Var.a, ql6Var.d("Error parsing string", new Object[0]), e3);
-                return null;
-            }
-            substring2 = null;
-            if (TextUtils.isEmpty(substring2)) {
-            }
-            Calendar calendar2 = Calendar.getInstance();
+            this.g = elapsedRealtime;
         }
-        substring = null;
-        if (!TextUtils.isEmpty(substring)) {
-        }
+        this.i = true;
+        return true;
     }
 
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wbd wbdVar = (wbd) obj;
-            wbdVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", wbdVar.b.toString());
-                jSONObject.put("width", wbdVar.c);
-                jSONObject.put("height", wbdVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
         }
-        return jSONArray;
-    }
-
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new wbd(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
-            }
-        } catch (JSONException unused2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
         }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

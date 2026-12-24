@@ -1,31 +1,54 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hga implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class hga extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pia b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    public /* synthetic */ hga(pia piaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+    public /* synthetic */ hga(SecretMediaViewer secretMediaViewer, byte b) {
         this.a = b;
-        this.b = piaVar;
-        this.c = tL_updateNewChannelMessage;
+        this.b = secretMediaViewer;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        pia piaVar = this.b;
+        SecretMediaViewer secretMediaViewer = this.b;
         switch (b) {
             case 0:
-                piaVar.getMessagesController().Y3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.K;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.J.setVisibility(8);
+                    secretMediaViewer.K = null;
+                    secretMediaViewer.c0.scrollTo(0, 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.q0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.q0 = null;
+                    break;
+                }
                 break;
             default:
-                piaVar.getMessagesController().Y3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.e.invalidate();
                 break;
         }
     }

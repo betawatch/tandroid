@@ -1,21 +1,25 @@
 // default package
 
-import android.view.View;
+import android.util.Log;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nl implements View.OnLayoutChangeListener {
-    public final /* synthetic */ bi9 a;
-    public final /* synthetic */ Runnable b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nl {
+    public final /* synthetic */ ol a;
 
-    public nl(bi9 bi9Var, Runnable runnable) {
-        this.a = bi9Var;
-        this.b = runnable;
+    public /* synthetic */ nl(ol olVar) {
+        this.a = olVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final void a(gs2 gs2Var) {
+        ol olVar = this.a;
+        synchronized (olVar) {
+            ((ArrayList) olVar.b).add(gs2Var);
+            Object obj = olVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
+        }
     }
 }

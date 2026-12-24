@@ -3,32 +3,32 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class dc extends xkc {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class dc extends gtc {
     static {
-        xkc.h(new dc());
+        gtc.h(new dc());
     }
 
-    public static ykc i(int i, String str, String str2) {
-        ykc M = ykc.M(dc.class);
+    public static htc i(int i, String str, String str2) {
+        htc M = htc.M(dc.class);
         M.k = i;
         M.m = str;
         M.n = str2;
         return M;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((ec) view).a(ykcVar.k, ykcVar.m, ykcVar.n);
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        ((ec) view).a(htcVar.k, htcVar.m, htcVar.n);
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new ec(k0cVar, context, false);
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new ec(h8cVar, context, false);
     }
 
-    @Override // xkc
+    @Override // gtc
     public final boolean f() {
         return false;
     }

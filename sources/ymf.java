@@ -1,56 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class ymf {
-    public static String a(u1f u1fVar) {
-        StringBuilder sb = new StringBuilder(u1fVar.i());
-        for (int i = 0; i < u1fVar.i(); i++) {
-            byte c = u1fVar.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (c < 32 || c > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
+    public static rba a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new rba();
             }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new rba(hashMap);
         }
-        return sb.toString();
+        ClassLoader classLoader = rba.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
+            w5c.h("Invalid bundle passed as restored state");
+            return null;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int size = parcelableArrayList.size();
+        for (int i = 0; i < size; i++) {
+            Object obj = parcelableArrayList.get(i);
+            obj.getClass();
+            linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+        }
+        return new rba(linkedHashMap);
     }
 }

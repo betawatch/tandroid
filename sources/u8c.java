@@ -1,49 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum u8c extends t9c {
-    public u8c() {
-        super("CommentEnd", 48);
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u8c implements fo9, we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
+
+    public /* synthetic */ u8c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        t6c t6cVar = d7cVar.n;
-        char d = rl1Var.d();
-        s8c s8cVar = t9c.k0;
-        if (d == 0) {
-            d7cVar.m(this);
-            StringBuilder sb = t6cVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            d7cVar.c = s8cVar;
-            return;
-        }
-        if (d == '!') {
-            d7cVar.m(this);
-            d7cVar.c = t9c.n0;
-            return;
-        }
-        if (d == '-') {
-            d7cVar.m(this);
-            t6cVar.e.append('-');
-            return;
-        }
-        o7c o7cVar = t9c.a;
-        if (d == '>') {
-            d7cVar.i();
-            d7cVar.c = o7cVar;
-        } else if (d == 65535) {
-            d7cVar.l(this);
-            d7cVar.i();
-            d7cVar.c = o7cVar;
-        } else {
-            d7cVar.m(this);
-            StringBuilder sb2 = t6cVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            d7cVar.c = s8cVar;
+    @Override // fo9
+    public final int run() {
+        return this.b.I0();
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                el.T(themeActivity, 0, null, null);
+                break;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
         }
     }
 }

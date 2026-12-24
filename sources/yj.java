@@ -1,25 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class yj extends FrameLayout {
-    public final /* synthetic */ dj2[] a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yj(Context context, dj2[] dj2VarArr) {
-        super(context);
-        this.a = dj2VarArr;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        dj2[] dj2VarArr = this.a;
-        if (dj2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), bm.M(7.0f) + dj2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+public final class yj extends h68 {
+    @Override // h68
+    public final CharSequence d(int i) {
+        return xo6.G(i, "Hours", new Object[0]);
     }
 }

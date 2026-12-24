@@ -1,26 +1,26 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzcl extends lsb implements ow4 {
-    public zzcl(nz2 nz2Var) {
-        super(2, nz2Var);
+final class zzcl extends i0c implements q15 {
+    public zzcl(x13 x13Var) {
+        super(2, x13Var);
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        return new zzcl(nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        return new zzcl(x13Var);
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzcl) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzcl) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
-    @Override // yg0
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
-        jcf.b(obj);
+        jmf.b(obj);
         Thread.currentThread().setPriority(8);
-        return emc.a;
+        return nuc.a;
     }
 }

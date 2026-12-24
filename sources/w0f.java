@@ -1,13 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class w0f extends hid {
-    public final /* synthetic */ dve b;
+public final class w0f implements y68 {
+    public static final w0f a = new w0f();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w0f(dve dveVar) {
-        super((byte) 5, false);
-        this.b = dveVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

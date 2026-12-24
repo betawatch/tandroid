@@ -1,42 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class e0f {
-    public static pn7 a(sd3 sd3Var, boolean z, boolean z2) {
-        pn7 G0 = new zd3((byte) 15).G0(sd3Var, !z ? ts5.b : z2 ? ts5.c : null, 0);
-        if (G0 == null || G0.a.length == 0) {
-            return null;
-        }
-        return G0;
+public final class e0f implements y68 {
+    public static final e0f a = new e0f();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
     }
 
-    public static a57 b(m88 m88Var) {
-        m88Var.O(1);
-        int D = m88Var.D();
-        long j = m88Var.b + D;
-        int i = D / 18;
-        long[] jArr = new long[i];
-        long[] jArr2 = new long[i];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                break;
-            }
-            long u = m88Var.u();
-            if (u == -1) {
-                jArr = Arrays.copyOf(jArr, i2);
-                jArr2 = Arrays.copyOf(jArr2, i2);
-                break;
-            }
-            jArr[i2] = u;
-            jArr2[i2] = m88Var.u();
-            m88Var.O(2);
-            i2++;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        m88Var.O((int) (j - m88Var.b));
-        return new a57(jArr, jArr2, false, (byte) 28);
+        throw null;
     }
 }

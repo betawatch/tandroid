@@ -1,66 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ck6 b;
+import android.graphics.CornerPathEffect;
+import android.graphics.Path;
+import android.os.Build;
+import android.text.Layout;
 
-    public /* synthetic */ lj6(ck6 ck6Var, byte b) {
-        this.a = b;
-        this.b = ck6Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class lj6 extends h23 {
+    public static CornerPathEffect w;
+    public static int x;
+    public Layout h;
+    public int i;
+    public float k;
+    public float l;
+    public final boolean m;
+    public int o;
+    public int p;
+    public float q;
+    public float r;
+    public float t;
+    public float v;
+    public float j = -1.0f;
+    public boolean n = true;
+    public float s = Float.MAX_VALUE;
+    public float u = Float.MAX_VALUE;
+
+    public lj6(boolean z) {
+        this.m = z;
+        this.c = false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        ck6 ck6Var = this.b;
-        switch (b) {
-            case 0:
-                ck6Var.v0();
-                break;
-            case 1:
-                pq5 pq5Var = ck6Var.G;
-                if (pq5Var != null) {
-                    ck6Var.F.h(pq5Var);
-                    ck6Var.G = null;
-                    break;
-                }
-                break;
-            case 2:
-                ck6Var.y0();
-                break;
-            case 3:
-                ck6Var.getLocationController().o(0, ck6Var.m0, true);
-                ck6Var.y = false;
-                break;
-            case 4:
-                d75 d75Var = ck6Var.F;
-                if (d75Var != null) {
-                    d75Var.n(bm.M(70.0f), 0, bm.M(70.0f), ck6Var.p0());
-                }
-                if (!ck6Var.O.getRadiusSet()) {
-                    double d = ck6Var.M;
-                    fn4 fn4Var = ck6Var.L;
-                    if (d > 0.0d) {
-                        fn4Var.E(d);
-                    } else if (fn4Var != null) {
-                        fn4Var.C();
-                        ck6Var.L = null;
+    public static CornerPathEffect c() {
+        if (w == null || x != cn.M(5.0f)) {
+            int M = cn.M(5.0f);
+            x = M;
+            w = new CornerPathEffect(M);
+        }
+        return w;
+    }
+
+    @Override // h23, android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        Layout layout = this.h;
+        if (layout == null) {
+            f(f, f2, f3, f4, direction);
+            return;
+        }
+        try {
+            float f5 = this.l;
+            float f6 = f2 + f5;
+            float f7 = f4 + f5;
+            float f8 = this.j;
+            if (f8 == -1.0f) {
+                this.j = f6;
+            } else if (f8 != f6) {
+                this.j = f6;
+                this.i++;
+            }
+            float lineRight = layout.getLineRight(this.i);
+            float lineLeft = this.h.getLineLeft(this.i);
+            if (f < lineRight) {
+                if (f > lineLeft || f3 > lineLeft) {
+                    if (f3 > lineRight) {
+                        f3 = lineRight;
+                    }
+                    if (f < lineLeft) {
+                        f = lineLeft;
+                    }
+                    float f9 = this.k;
+                    float f10 = f + f9;
+                    float f11 = f3 + f9;
+                    if (Build.VERSION.SDK_INT < 28) {
+                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
+                    } else if (f7 - f6 > this.p) {
+                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
+                    }
+                    int i = this.o;
+                    if (i < 0) {
+                        f7 += i;
+                    } else if (i > 0) {
+                        f6 += i;
+                    }
+                    if (this.m) {
+                        f(f10 - (cn.M(5.0f) / 2.0f), f6, f11 + (cn.M(5.0f) / 2.0f), f7, direction);
+                    } else {
+                        f(f10, f6, f11, f7, direction);
                     }
                 }
-                ck6Var.O = null;
-                break;
-            case 5:
-                ck6Var.E0();
-                break;
-            case 6:
-                ck6Var.E0();
-                break;
-            default:
-                bm.g3(new lj6(ck6Var, b2));
-                break;
+            }
+        } catch (Exception unused) {
         }
+    }
+
+    public final void d(Layout layout, int i, float f) {
+        e(layout, i, 0.0f, f);
+    }
+
+    public final void e(Layout layout, int i, float f, float f2) {
+        int lineCount;
+        if (layout == null) {
+            this.h = null;
+            this.i = 0;
+            this.j = -1.0f;
+            this.k = f;
+            this.l = f2;
+            return;
+        }
+        this.h = layout;
+        this.i = layout.getLineForOffset(i);
+        this.j = -1.0f;
+        this.k = f;
+        this.l = f2;
+        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
+            return;
+        }
+        int i2 = lineCount - 1;
+        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
+    }
+
+    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
+        float f5 = this.r;
+        float f6 = f - f5;
+        float f7 = this.q;
+        float f8 = f2 - f7;
+        float f9 = f3 + f5;
+        float f10 = f4 + f7;
+        this.s = Math.min(this.s, Math.min(f6, f9));
+        this.u = Math.min(this.u, Math.min(f8, f10));
+        this.t = Math.max(this.t, Math.max(f6, f9));
+        this.v = Math.max(this.v, Math.max(f8, f10));
+        super.addRect(f6, f8, f9, f10, direction);
+    }
+
+    @Override // h23, android.graphics.Path
+    public final void reset() {
+        if (this.n) {
+            super.reset();
+        }
+    }
+
+    public lj6() {
+        this.c = false;
     }
 }

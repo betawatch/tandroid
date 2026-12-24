@@ -1,54 +1,28 @@
 // default package
 
-import java.io.Serializable;
-import java.util.List;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class du8 implements cu8, Serializable {
-    public final List a;
-
-    public du8(List list) {
-        this.a = list;
-    }
-
-    @Override // cu8
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i >= list.size()) {
-                return true;
-            }
-            if (!((cu8) list.get(i)).apply(obj)) {
-                return false;
-            }
-            i++;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof du8) {
-            return this.a.equals(((du8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class du8 {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public View d;
+    public zz5 e;
+    public long f;
+    public long g;
+    public int[] h;
+    public int i;
+    public int j;
+    public boolean l;
+    public rza m;
+    public int n;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public float k = 1.0f;
+    public boolean o = true;
 }

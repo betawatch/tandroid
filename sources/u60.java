@@ -1,13 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class u60 implements m08 {
-    public static final u60 a = new u60();
-    public static final pe4 b = pe4.c("originAssociatedProductId");
+import android.media.AudioTimestamp;
+import android.media.AudioTrack;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        ((n08) obj2).a(b, ((db0) ((xa4) obj)).a);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class u60 {
+    public final AudioTrack a;
+    public final AudioTimestamp b = new AudioTimestamp();
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long g;
+
+    public u60(AudioTrack audioTrack) {
+        this.a = audioTrack;
     }
 }

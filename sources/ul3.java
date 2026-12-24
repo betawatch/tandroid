@@ -1,78 +1,68 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ul3 extends i8a {
-    public final t75 a1;
-    public final t75 b1;
-    public final /* synthetic */ om3 c1;
+public final class ul3 extends hqb {
+    public final /* synthetic */ cm3 S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ul3(om3 om3Var, Activity activity, om3 om3Var2, int i, int i2, int i3, long j, mnd mndVar) {
-        super(activity, om3Var2, i, i2, i3, j, mndVar);
-        this.c1 = om3Var;
-        this.a1 = new t75(2);
-        this.b1 = new t75(8);
+    public ul3(cm3 cm3Var) {
+        super(null, false);
+        this.S = cm3Var;
     }
 
-    public final void T() {
-        x45 x45Var;
-        x45Var = ((e) this.c1).glassEngine;
-        x45Var.g++;
+    @Override // hqb
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.R0) ? false : true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        super.dispatchDraw(canvas);
-        om3 om3Var = this.c1;
-        if (om3Var.b0 != null || om3Var.a3 != 0) {
-            int M = bm.M(54.0f);
-            aVar = ((e) om3Var).actionBar;
-            int M2 = ((bm.M(om3Var.a) + aVar.getMeasuredHeight()) - bm.M(2.0f)) - (om3Var.a3 != 0 ? M : 0);
-            rm3 rm3Var = om3Var.L1;
-            int c = M2 + (rm3Var != null ? (int) rm3Var.c(bm.M(7.0f)) : 0);
-            int p1 = p0c.p1(0.7f, om3Var.getThemedColor(p0c.X5));
-            t75 t75Var = this.a1;
-            t75Var.b(p1);
-            t75Var.c(c, 0);
-            t75Var.setBounds(0, 0, getMeasuredWidth(), c + M);
-            t75Var.draw(canvas);
+    @Override // hqb
+    public final boolean d(long j) {
+        cm3 cm3Var = this.S;
+        gq3 gq3Var = cm3Var.G4;
+        if (gq3Var == null || cm3Var.R0) {
+            return false;
         }
-        if (om3Var.m4 > bm.M(32.0f)) {
-            int p12 = p0c.p1(0.9f, om3Var.getThemedColor(p0c.X5));
-            t75 t75Var2 = this.b1;
-            t75Var2.b(p12);
-            t75Var2.setBounds(0, getMeasuredHeight() - om3Var.m4, getMeasuredWidth(), getMeasuredHeight());
-            t75Var2.draw(canvas);
+        int i = cm3Var.I0;
+        if (j > 0) {
+            TLRPC.User a2 = pq7.v1(i).a2(Long.valueOf(j));
+            if (a2 == null || a2.linked_community_id == 0) {
+                return false;
+            }
+            gq3Var.showDialog(new qt2(gq3Var, a2.linked_community_id));
+            return true;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        x45 x45Var;
-        super.setAlpha(f);
-        x45Var = ((e) this.c1).glassEngine;
-        x45Var.g();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        a7a a7aVar = this.c1.a0;
-        if (a7aVar != null) {
-            a7aVar.setTranslationY(f);
+        TLRPC.Chat N0 = pq7.v1(i).N0(Long.valueOf(-j));
+        if (N0 == null || N0.linked_community_id == 0) {
+            return false;
         }
+        gq3Var.showDialog(new qt2(gq3Var, N0.linked_community_id));
+        return true;
     }
 
-    @Override // owc
-    public final void y(int i) {
-        io0 io0Var = this.W;
-        this.c1.B5(io0Var != null && io0Var.h(i) == 2);
+    @Override // hqb
+    public final void e() {
+        cm3 cm3Var = this.S;
+        yl3 yl3Var = cm3Var.g0;
+        if (yl3Var == null) {
+            return;
+        }
+        yl3Var.u(cm3Var);
+    }
+
+    @Override // hqb
+    public final void f(long j) {
+        cm3 cm3Var = this.S;
+        yl3 yl3Var = cm3Var.g0;
+        if (yl3Var == null) {
+            return;
+        }
+        if (cm3Var.M0 != 0) {
+            yl3Var.r();
+        } else {
+            yl3Var.k(cm3Var);
+        }
     }
 }

@@ -1,142 +1,84 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import j$.util.Objects;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class h3a implements Iterable {
-    public e3a a;
-    public e3a b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class h3a extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public e3a c(Object obj) {
-        e3a e3aVar = this.a;
-        while (e3aVar != null && !e3aVar.a.equals(obj)) {
-            e3aVar = e3aVar.c;
-        }
-        return e3aVar;
+    static {
+        gtc.h(new h3a());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
-    
-        if (r1.hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
-    
-        if (((d3a) r6).hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
-    
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
-    
-        return false;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof h3a)) {
-            return false;
-        }
-        h3a h3aVar = (h3a) obj;
-        if (this.d != h3aVar.d) {
-            return false;
-        }
-        Iterator it = iterator();
-        Iterator it2 = h3aVar.iterator();
-        while (true) {
-            d3a d3aVar = (d3a) it;
-            if (!d3aVar.hasNext()) {
-                break;
-            }
-            d3a d3aVar2 = (d3a) it2;
-            if (!d3aVar2.hasNext()) {
-                break;
-            }
-            Map.Entry entry = (Map.Entry) d3aVar.next();
-            Object next = d3aVar2.next();
-            if (entry == null) {
-                if (next != null) {
-                    break;
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        j3a j3aVar = (j3a) view;
+        nn0 nn0Var = (nn0) htcVar.H;
+        jz9 jz9Var = (jz9) htcVar.I;
+        l3a l3aVar = j3aVar.w;
+        boolean z2 = true;
+        boolean z3 = j3aVar.a != nn0Var;
+        j3aVar.a = nn0Var;
+        j3aVar.I = jz9Var;
+        j3aVar.H = xo6.a0;
+        j3aVar.c(nn0Var);
+        TL_iv.PageBlock pageBlock = nn0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockTable) {
+            l3c l3cVar = new l3c((TL_iv.pageBlockTable) pageBlock);
+            j3aVar.J = l3cVar;
+            l3aVar.setModel(l3cVar);
+            LinkedHashSet linkedHashSet = j3aVar.L;
+            Objects.requireNonNull(linkedHashSet);
+            l3aVar.setSelectionProvider(new jk9((Object) linkedHashSet, (byte) 14));
+            j3aVar.A();
+            px9 px9Var = j3aVar.r;
+            nn0 nn0Var2 = j3aVar.a;
+            if (nn0Var2 != null) {
+                TL_iv.PageBlock pageBlock2 = nn0Var2.b;
+                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
+                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
+                    TL_iv.RichText richText = pageblocktable.title;
+                    if (richText == null) {
+                        richText = new TL_iv.textEmpty();
+                        pageblocktable.title = richText;
+                    }
+                    String l = y3a.l(richText);
+                    SpannableStringBuilder r = y3a.r(pageblocktable.title, null, true);
+                    nn0 nn0Var3 = j3aVar.a;
+                    if (!nn0Var3.s) {
+                        nn0Var3.s = true;
+                        if (r.length() != 0 && (y3a.q(0, r.length(), r) & 1) == 0) {
+                            z2 = false;
+                        }
+                        nn0Var3.r = z2;
+                    }
+                    px9Var.setAutoBold(j3aVar.a.r);
+                    if (z3 || !String.valueOf(px9Var.getText()).equals(l)) {
+                        px9Var.setTextSilently(u24.m(r, px9Var.getPaint().getFontMetricsInt(), false, null, 0));
+                        px9Var.f();
+                    }
                 }
-            } else if (!entry.equals(next)) {
-                break;
             }
+            j3aVar.updateColors();
+            j3aVar.x.requestLayout();
         }
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        j3a j3aVar = new j3a(context, h8cVar);
+        j3aVar.setBackground(new iy9(l8c.u0(l8c.X5, h8cVar)));
+        return j3aVar;
+    }
+
+    @Override // gtc
+    public final boolean f() {
         return false;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            d3a d3aVar = (d3a) it;
-            if (!d3aVar.hasNext()) {
-                return i;
-            }
-            i += ((Map.Entry) d3aVar.next()).hashCode();
-        }
-    }
-
-    public Object i(Object obj) {
-        e3a c = c(obj);
-        if (c == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            Iterator it = weakHashMap.keySet().iterator();
-            while (it.hasNext()) {
-                ((g3a) it.next()).a(c);
-            }
-        }
-        e3a e3aVar = c.d;
-        e3a e3aVar2 = c.c;
-        if (e3aVar != null) {
-            e3aVar.c = e3aVar2;
-        } else {
-            this.a = e3aVar2;
-        }
-        e3a e3aVar3 = c.c;
-        if (e3aVar3 != null) {
-            e3aVar3.d = e3aVar;
-        } else {
-            this.b = e3aVar;
-        }
-        c.c = null;
-        c.d = null;
-        return c.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        d3a d3aVar = new d3a(this.a, this.b, (byte) 0);
-        this.c.put(d3aVar, Boolean.FALSE);
-        return d3aVar;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            d3a d3aVar = (d3a) it;
-            if (!d3aVar.hasNext()) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(((Map.Entry) d3aVar.next()).toString());
-            if (d3aVar.hasNext()) {
-                sb.append(", ");
-            }
-        }
     }
 }

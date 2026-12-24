@@ -1,60 +1,11 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class of7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public interface of7 {
+    void P1(qf7 qf7Var);
 
-    public /* synthetic */ of7(pk7 pk7Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        switch (b) {
-            case 0:
-                pk7 pk7Var = this.b;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    pk7Var.Y3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
-                }
-                if (j != 0) {
-                    pk7Var.getMessagesStorage().u1(j);
-                    break;
-                }
-                break;
-            default:
-                pk7 pk7Var2 = this.b;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
-                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        TLRPC.TL_dialog tL_dialog = (TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0);
-                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
-                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
-                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
-                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
-                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
-                        pk7Var2.W3(tL_messages_dialogs, null, null, tL_dialog.folder_id, 0, 1, pk7Var2.J4, false, false, false);
-                    }
-                }
-                if (j2 != 0) {
-                    pk7Var2.getMessagesStorage().u1(j2);
-                }
-                pk7Var2.V0.e(j);
-                break;
-        }
-    }
+    boolean m(qf7 qf7Var, MenuItem menuItem);
 }

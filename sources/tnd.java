@@ -1,545 +1,720 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Parcel;
+import android.text.SpannableStringBuilder;
+import android.text.SpannedString;
 import android.text.TextUtils;
-import com.android.billingclient.api.Purchase;
-import j$.util.Objects;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import j$.util.DesugarCollections;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.concurrent.Callable;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tnd implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public abstract class tnd {
+    public static final Pattern a = Pattern.compile("^(\\S+)\\s+-->\\s+(\\S+)((?:.|\\f)*+)?$");
+    public static final Pattern b = Pattern.compile("(\\S+?):(\\S+)");
+    public static final Map c;
+    public static final Map d;
 
-    public tnd(ej0 ej0Var, i99 i99Var, String str) {
-        this.a = (byte) 3;
-        this.b = i99Var;
-        this.c = str;
-        Objects.requireNonNull(ej0Var);
-        this.d = ej0Var;
+    static {
+        HashMap hashMap = new HashMap();
+        hashMap.put("white", -1);
+        hashMap.put("lime", -16711936);
+        hashMap.put("cyan", -16711681);
+        hashMap.put("red", -65536);
+        hashMap.put("yellow", -256);
+        hashMap.put("magenta", -65281);
+        hashMap.put("blue", -16776961);
+        hashMap.put("black", -16777216);
+        c = DesugarCollections.unmodifiableMap(hashMap);
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("bg_white", -1);
+        hashMap2.put("bg_lime", -16711936);
+        hashMap2.put("bg_cyan", -16711681);
+        hashMap2.put("bg_red", -65536);
+        hashMap2.put("bg_yellow", -256);
+        hashMap2.put("bg_magenta", -65281);
+        hashMap2.put("bg_blue", -16776961);
+        hashMap2.put("bg_black", -16777216);
+        d = DesugarCollections.unmodifiableMap(hashMap2);
     }
 
-    private final Object a() {
-        jrd jrdVar;
-        int readInt;
-        String str;
-        ej0 ej0Var = (ej0) this.b;
-        bw2 bw2Var = (bw2) this.c;
-        aw2 aw2Var = (aw2) this.d;
-        if (!ej0Var.n()) {
-            pj0 pj0Var = w2e.h;
-            ej0Var.x(2, 4, pj0Var);
-            bw2Var.d(pj0Var);
-            return null;
-        }
-        String str2 = aw2Var.a;
-        try {
-            d0e.g("BillingClient", "Consuming purchase with token: ".concat(str2));
-            synchronized (ej0Var.a) {
-                jrdVar = ej0Var.i;
-            }
-            if (jrdVar == null) {
-                ej0Var.g(bw2Var, str2, w2e.h, xw7.r1, "Service has been reset to null.", null);
-                return null;
-            }
-            boolean z = ej0Var.n;
-            Context context = ej0Var.g;
-            if (z) {
-                String packageName = context.getPackageName();
-                boolean z2 = ej0Var.n;
-                String str3 = ej0Var.c;
-                String str4 = ej0Var.d;
-                long longValue = ej0Var.A.longValue();
-                Bundle bundle = new Bundle();
-                if (z2) {
-                    d0e.b(bundle, str3, str4, longValue);
-                }
-                Bundle Z = ((yqd) jrdVar).Z(packageName, str2, bundle);
-                readInt = Z.getInt("RESPONSE_CODE");
-                str = d0e.f("BillingClient", Z);
-            } else {
-                String packageName2 = context.getPackageName();
-                yqd yqdVar = (yqd) jrdVar;
-                Parcel X = yqdVar.X();
-                X.writeInt(3);
-                X.writeString(packageName2);
-                X.writeString(str2);
-                Parcel Y = yqdVar.Y(X, 5);
-                readInt = Y.readInt();
-                Y.recycle();
-                str = "";
-            }
-            pj0 a = w2e.a(readInt, str);
-            if (readInt == 0) {
-                d0e.g("BillingClient", "Successfully consumed purchase.");
-                bw2Var.d(a);
-                return null;
-            }
-            ej0Var.g(bw2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
-            return null;
-        } catch (DeadObjectException e) {
-            ej0Var.g(bw2Var, str2, w2e.h, 29, "Error consuming purchase!", e);
-            return null;
-        } catch (Exception e2) {
-            ej0Var.g(bw2Var, str2, w2e.f, 29, "Error consuming purchase!", e2);
-            return null;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x00ab, code lost:
-    
-        r0 = r1.s(w2e.h, xw7.r1, "Service has been reset to null.", r4);
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final Object b() {
-        kq kqVar;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static void a(String str, qnd qndVar, List list, SpannableStringBuilder spannableStringBuilder, List list2) {
+        char c2;
         int i;
-        jrd jrdVar;
         int i2;
         int i3;
-        ej0 ej0Var = (ej0) this.b;
-        mh0 mh0Var = (mh0) this.c;
-        en4 en4Var = (en4) this.d;
-        Exception exc = null;
-        if (!ej0Var.n()) {
-            pj0 pj0Var = w2e.h;
-            ej0Var.x(2, 7, pj0Var);
-            xxd xxdVar = jyd.b;
-            ((lj0) mh0Var.b).b(pj0Var, t0e.e);
-            return null;
-        }
-        if (!ej0Var.r) {
-            d0e.h("BillingClient", "Querying product details is not supported.");
-            pj0 pj0Var2 = w2e.m;
-            ej0Var.x(20, 7, pj0Var2);
-            xxd xxdVar2 = jyd.b;
-            ((lj0) mh0Var.b).b(pj0Var2, t0e.e);
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        int i4 = 0;
-        String str = ((lb9) ((jyd) en4Var.b).get(0)).b;
-        jyd jydVar = (jyd) en4Var.b;
-        int size = jydVar.size();
-        int i5 = 0;
-        while (true) {
-            if (i5 >= size) {
-                kqVar = new kq(0, "", arrayList, arrayList2);
-                break;
-            }
-            int i6 = i5 + 20;
-            ArrayList arrayList3 = new ArrayList(jydVar.subList(i5, i6 > size ? size : i6));
-            ArrayList<String> arrayList4 = new ArrayList<>();
-            int size2 = arrayList3.size();
-            for (int i7 = i4; i7 < size2; i7++) {
-                arrayList4.add(((lb9) arrayList3.get(i7)).a);
-            }
-            Bundle bundle = new Bundle();
-            bundle.putStringArrayList("ITEM_ID_LIST", arrayList4);
-            String str2 = ej0Var.c;
-            bundle.putString("playBillingLibraryVersion", str2);
-            try {
-                synchronized (ej0Var.a) {
-                    try {
-                        jrdVar = ej0Var.i;
-                    } finally {
-                        th = th;
-                        i = 43;
-                        while (true) {
-                            try {
-                            } catch (Throwable th) {
-                                th = th;
-                            }
-                        }
-                    }
-                }
-                if (jrdVar == null) {
+        int i4 = qndVar.b;
+        int length = spannableStringBuilder.length();
+        String str2 = qndVar.a;
+        str2.getClass();
+        int i5 = -1;
+        switch (str2.hashCode()) {
+            case 0:
+                if (str2.equals("")) {
+                    c2 = 0;
                     break;
                 }
-                if (ej0Var.s) {
-                    ej0Var.x.getClass();
+                c2 = 65535;
+                break;
+            case j38.i1 /* 98 */:
+                if (str2.equals("b")) {
+                    c2 = 1;
+                    break;
                 }
-                ej0Var.g.getPackageName();
-                ej0Var.g.getPackageName();
-                ej0Var.g.getPackageName();
-                ej0Var.g.getPackageName();
-                i = 43;
-                try {
-                    Bundle e0 = ((yqd) jrdVar).e0(true != ej0Var.t ? 17 : 20, ej0Var.g.getPackageName(), str, bundle, d0e.d(str2, ej0Var.d, arrayList3, new und(), ej0Var.A.longValue()));
-                    if (e0 == null) {
-                        kqVar = ej0Var.s(w2e.n, 44, "queryProductDetailsAsync got empty product details response.", null);
-                        break;
-                    }
-                    if (e0.containsKey("DETAILS_LIST")) {
-                        ArrayList<String> stringArrayList = e0.getStringArrayList("DETAILS_LIST");
-                        if (stringArrayList == null) {
-                            kqVar = ej0Var.s(w2e.n, 46, "queryProductDetailsAsync got null response list", null);
-                            break;
-                        }
-                        ArrayList arrayList5 = new ArrayList();
-                        int size3 = stringArrayList.size();
-                        int i8 = 0;
-                        while (i8 < size3) {
-                            try {
-                                jz8 jz8Var = new jz8(stringArrayList.get(i8));
-                                d0e.g("BillingClient", "Got product details: ".concat(jz8Var.toString()));
-                                arrayList5.add(jz8Var);
-                                i8++;
-                                jydVar = jydVar;
-                            } catch (JSONException e) {
-                                kqVar = ej0Var.s(w2e.a(6, "Error trying to decode SkuDetails."), 47, "Got a JSON exception trying to decode ProductDetails. \n Exception: ", e);
-                            }
-                        }
-                        jyd jydVar2 = jydVar;
-                        ArrayList<String> stringArrayList2 = e0.getStringArrayList("UNFETCHED_PRODUCT_LIST");
-                        try {
-                            ArrayList arrayList6 = new ArrayList();
-                            if (stringArrayList2 != null) {
-                                int size4 = stringArrayList2.size();
-                                int i9 = 0;
-                                while (i9 < size4) {
-                                    String str3 = stringArrayList2.get(i9);
-                                    i9++;
-                                    cmc cmcVar = new cmc(str3);
-                                    d0e.g("BillingClient", "Got unfetchedProduct: ".concat(cmcVar.toString()));
-                                    arrayList6.add(cmcVar);
-                                }
-                            } else {
-                                int size5 = arrayList3.size();
-                                int i10 = 0;
-                                while (i10 < size5) {
-                                    Object obj = arrayList3.get(i10);
-                                    i10++;
-                                    lb9 lb9Var = (lb9) obj;
-                                    int size6 = arrayList5.size();
-                                    int i11 = 0;
-                                    while (true) {
-                                        if (i11 >= size6) {
-                                            i2 = size5;
-                                            i3 = size;
-                                            arrayList6.add(new cmc(new JSONObject().put("productId", lb9Var.a).put(TeXSymbolParser.TYPE_ATTR, lb9Var.b).put("statusCode", 0).toString()));
-                                            break;
-                                        }
-                                        Object obj2 = arrayList5.get(i11);
-                                        i11++;
-                                        jz8 jz8Var2 = (jz8) obj2;
-                                        i2 = size5;
-                                        i3 = size;
-                                        if (!lb9Var.a.equals(jz8Var2.c) || !lb9Var.b.equals(jz8Var2.d)) {
-                                            size5 = i2;
-                                            size = i3;
-                                        }
-                                    }
-                                    size5 = i2;
-                                    size = i3;
-                                }
-                            }
-                            arrayList.addAll(arrayList5);
-                            arrayList2.addAll(arrayList6);
-                            i5 = i6;
-                            jydVar = jydVar2;
-                            size = size;
-                            exc = null;
-                            i4 = 0;
-                        } catch (JSONException e2) {
-                            kqVar = ej0Var.s(w2e.a(6, "Error trying to decode SkuDetails."), 47, "Got a JSON exception trying to decode UnfetchedProduct. \n Exception: ", e2);
-                        }
+                c2 = 65535;
+                break;
+            case j38.j1 /* 99 */:
+                if (str2.equals("c")) {
+                    c2 = 2;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case j38.p1 /* 105 */:
+                if (str2.equals("i")) {
+                    c2 = 3;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case j38.B1 /* 117 */:
+                if (str2.equals("u")) {
+                    c2 = 4;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case j38.C1 /* 118 */:
+                if (str2.equals("v")) {
+                    c2 = 5;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3314158:
+                if (str2.equals("lang")) {
+                    c2 = 6;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3511770:
+                if (str2.equals("ruby")) {
+                    c2 = 7;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            default:
+                c2 = 65535;
+                break;
+        }
+        switch (c2) {
+            case 0:
+            case 6:
+                break;
+            case 1:
+                spannableStringBuilder.setSpan(new StyleSpan(1), i4, length, 33);
+                break;
+            case 2:
+                for (String str3 : qndVar.d) {
+                    Map map = c;
+                    if (map.containsKey(str3)) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(((Integer) map.get(str3)).intValue()), i4, length, 33);
                     } else {
-                        int a = d0e.a("BillingClient", e0);
-                        String f = d0e.f("BillingClient", e0);
-                        kqVar = a != 0 ? ej0Var.s(w2e.a(a, f), 23, nu9.k(a, "getSkuDetails() failed for queryProductDetailsAsync. Response code: "), null) : ej0Var.s(w2e.a(6, f), 45, "getSkuDetails() returned a bundle with neither an error nor a product detail list for queryProductDetailsAsync.", null);
+                        Map map2 = d;
+                        if (map2.containsKey(str3)) {
+                            spannableStringBuilder.setSpan(new BackgroundColorSpan(((Integer) map2.get(str3)).intValue()), i4, length, 33);
+                        }
                     }
-                } catch (DeadObjectException e3) {
-                    e = e3;
-                    kqVar = ej0Var.s(w2e.h, i, "queryProductDetailsAsync got a remote exception (try to reconnect).", e);
-                    ((lj0) mh0Var.b).b(w2e.a(kqVar.b, (String) kqVar.d), (ArrayList) kqVar.c);
-                    return null;
-                } catch (Exception e4) {
-                    e = e4;
-                    kqVar = ej0Var.s(w2e.f, i, "queryProductDetailsAsync got a remote exception (try to reconnect).", e);
-                    ((lj0) mh0Var.b).b(w2e.a(kqVar.b, (String) kqVar.d), (ArrayList) kqVar.c);
-                    return null;
                 }
-            } catch (DeadObjectException e5) {
-                e = e5;
-                i = 43;
-            } catch (Exception e6) {
-                e = e6;
+                break;
+            case 3:
+                spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
+                break;
+            case 4:
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i4, length, 33);
+                break;
+            case 5:
+                spannableStringBuilder.setSpan(new mbd(qndVar.c), i4, length, 33);
+                break;
+            case 7:
+                int c3 = c(list2, str, qndVar);
+                ArrayList arrayList = new ArrayList(list.size());
+                arrayList.addAll(list);
+                Collections.sort(arrayList, pnd.c);
+                int i6 = qndVar.b;
+                int i7 = 0;
+                int i8 = 0;
+                while (i7 < arrayList.size()) {
+                    if ("rt".equals(((pnd) arrayList.get(i7)).a.a)) {
+                        pnd pndVar = (pnd) arrayList.get(i7);
+                        int c4 = c(list2, str, pndVar.a);
+                        if (c4 == i5) {
+                            c4 = c3 != i5 ? c3 : 1;
+                        }
+                        int i9 = pndVar.a.b - i8;
+                        int i10 = pndVar.b - i8;
+                        CharSequence subSequence = spannableStringBuilder.subSequence(i9, i10);
+                        spannableStringBuilder.delete(i9, i10);
+                        spannableStringBuilder.setSpan(new w9a(subSequence.toString(), c4), i6, i9, 33);
+                        i8 = subSequence.length() + i8;
+                        i6 = i9;
+                    }
+                    i7++;
+                    i5 = -1;
+                }
+                break;
+            default:
+                return;
+        }
+        ArrayList b2 = b(list2, str, qndVar);
+        for (int i11 = 0; i11 < b2.size(); i11++) {
+            nnd nndVar = ((rnd) b2.get(i11)).b;
+            int i12 = nndVar.l;
+            if (i12 == -1 && nndVar.m == -1) {
+                i = -1;
+            } else {
+                i = (nndVar.m == 1 ? (char) 2 : (char) 0) | (i12 == 1 ? (char) 1 : (char) 0);
+            }
+            if (i != -1) {
+                int i13 = nndVar.l;
+                if (i13 == -1 && nndVar.m == -1) {
+                    i3 = -1;
+                    i2 = 1;
+                } else {
+                    i2 = 1;
+                    i3 = (i13 == 1 ? 1 : 0) | (nndVar.m == 1 ? 2 : 0);
+                }
+                snf.a(spannableStringBuilder, new StyleSpan(i3), i4, length);
+            } else {
+                i2 = 1;
+            }
+            if (nndVar.j == i2) {
+                spannableStringBuilder.setSpan(new StrikethroughSpan(), i4, length, 33);
+            }
+            if (nndVar.k == i2) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i4, length, 33);
+            }
+            if (nndVar.g) {
+                if (!nndVar.g) {
+                    w5c.h("Font color not defined");
+                    return;
+                }
+                snf.a(spannableStringBuilder, new ForegroundColorSpan(nndVar.f), i4, length);
+            }
+            if (nndVar.i) {
+                if (!nndVar.i) {
+                    w5c.h("Background color not defined.");
+                    return;
+                }
+                snf.a(spannableStringBuilder, new BackgroundColorSpan(nndVar.h), i4, length);
+            }
+            if (nndVar.e != null) {
+                snf.a(spannableStringBuilder, new TypefaceSpan(nndVar.e), i4, length);
+            }
+            int i14 = nndVar.n;
+            if (i14 == 1) {
+                snf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) nndVar.o, true), i4, length);
+            } else if (i14 == 2) {
+                snf.a(spannableStringBuilder, new RelativeSizeSpan(nndVar.o), i4, length);
+            } else if (i14 == 3) {
+                snf.a(spannableStringBuilder, new RelativeSizeSpan(nndVar.o / 100.0f), i4, length);
+            }
+            if (nndVar.q) {
+                spannableStringBuilder.setSpan(new lu5(), i4, length, 33);
             }
         }
-        ((lj0) mh0Var.b).b(w2e.a(kqVar.b, (String) kqVar.d), (ArrayList) kqVar.c);
-        return null;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x0088, code lost:
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ArrayList b(List list, String str, qnd qndVar) {
+        int size;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            nnd nndVar = (nnd) list.get(i);
+            String str2 = qndVar.a;
+            Set set = qndVar.d;
+            String str3 = qndVar.c;
+            if (nndVar.a.isEmpty() && nndVar.b.isEmpty() && nndVar.c.isEmpty() && nndVar.d.isEmpty()) {
+                size = TextUtils.isEmpty(str2);
+            } else {
+                int a2 = nnd.a(nnd.a(nnd.a(0, TLObject.FLAG_30, nndVar.a, str), 2, nndVar.b, str2), 4, nndVar.d, str3);
+                size = (a2 == -1 || !set.containsAll(nndVar.c)) ? 0 : a2 + (nndVar.c.size() << 2);
+            }
+            if (size > 0) {
+                arrayList.add(new rnd(size, nndVar));
+            }
+        }
+        Collections.sort(arrayList);
+        return arrayList;
+    }
+
+    public static int c(List list, String str, qnd qndVar) {
+        ArrayList b2 = b(list, str, qndVar);
+        for (int i = 0; i < b2.size(); i++) {
+            int i2 = ((rnd) b2.get(i)).b.p;
+            if (i2 != -1) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    public static ond d(String str, Matcher matcher, ye8 ye8Var, ArrayList arrayList) {
+        snd sndVar = new snd();
+        try {
+            String group = matcher.group(1);
+            group.getClass();
+            sndVar.a = vnd.c(group);
+            String group2 = matcher.group(2);
+            group2.getClass();
+            sndVar.b = vnd.c(group2);
+            String group3 = matcher.group(3);
+            group3.getClass();
+            e(group3, sndVar);
+            StringBuilder sb = new StringBuilder();
+            String n = ye8Var.n(StandardCharsets.UTF_8);
+            while (!TextUtils.isEmpty(n)) {
+                if (sb.length() > 0) {
+                    sb.append("\n");
+                }
+                sb.append(n.trim());
+                n = ye8Var.n(StandardCharsets.UTF_8);
+            }
+            sndVar.c = f(str, sb.toString(), arrayList);
+            return new ond(sndVar.a().a(), sndVar.a, sndVar.b);
+        } catch (IllegalArgumentException unused) {
+            j3e.g("WebvttCueParser", "Skipping cue with bad header: " + matcher.group());
+            return null;
+        }
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x007b, code lost:
     
-        r0 = r2.w(w2e.h, xw7.r1, "Service has been reset to null", r3);
+        if (r6.equals("center") == false) goto L32;
      */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0170  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0243  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0247  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0168 A[SYNTHETIC] */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00bc, code lost:
+    
+        if (r7.equals("start") == false) goto L66;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private final Object c() {
-        Exception exc;
-        zob w;
-        ArrayList arrayList;
-        jrd jrdVar;
-        Bundle d0;
-        pj0 a;
+    public static void e(String str, snd sndVar) {
+        byte b2;
         int i;
-        ej0 ej0Var = (ej0) this.d;
-        Exception exc2 = null;
-        int i2 = 9;
-        if (!ej0Var.n()) {
-            pj0 pj0Var = w2e.h;
-            ej0Var.x(2, 9, pj0Var);
-            i99 i99Var = (i99) this.b;
-            xxd xxdVar = jyd.b;
-            i99Var.a(pj0Var, t0e.e);
-            return null;
-        }
-        String str = (String) this.c;
-        if (TextUtils.isEmpty(str)) {
-            d0e.h("BillingClient", "Please provide a valid product type.");
-            pj0 pj0Var2 = w2e.d;
-            ej0Var.x(50, 9, pj0Var2);
-            i99 i99Var2 = (i99) this.b;
-            xxd xxdVar2 = jyd.b;
-            i99Var2.a(pj0Var2, t0e.e);
-            return null;
-        }
-        d0e.g("BillingClient", "Querying owned items, item type: ".concat(str));
-        ArrayList arrayList2 = new ArrayList();
-        boolean z = ej0Var.n;
-        ej0Var.x.getClass();
-        ej0Var.x.getClass();
-        long longValue = ej0Var.A.longValue();
-        Bundle bundle = new Bundle();
-        d0e.b(bundle, ej0Var.c, ej0Var.d, longValue);
-        int i3 = 1;
-        if (z) {
-            bundle.putBoolean("enablePendingPurchases", true);
-        }
-        String str2 = null;
-        while (true) {
+        int i2;
+        Matcher matcher = b.matcher(str);
+        while (matcher.find()) {
+            String group = matcher.group(1);
+            group.getClass();
+            String group2 = matcher.group(2);
+            group2.getClass();
             try {
-                synchronized (ej0Var.a) {
-                    try {
-                        jrdVar = ej0Var.i;
-                    } catch (Throwable th) {
-                        th = th;
-                        exc = exc2;
-                        while (true) {
-                            try {
-                                try {
-                                    throw th;
-                                } catch (DeadObjectException e) {
-                                    e = e;
-                                    w = ej0Var.w(w2e.h, 52, "Got exception trying to get purchases try to reconnect", e);
-                                    arrayList = (ArrayList) w.b;
-                                    i99 i99Var3 = (i99) this.b;
-                                    pj0 pj0Var3 = (pj0) w.c;
-                                    if (arrayList != null) {
-                                    }
-                                    return exc;
-                                } catch (Exception e2) {
-                                    e = e2;
-                                    w = ej0Var.w(w2e.f, 52, "Got exception trying to get purchases try to reconnect", e);
-                                    arrayList = (ArrayList) w.b;
-                                    i99 i99Var32 = (i99) this.b;
-                                    pj0 pj0Var32 = (pj0) w.c;
-                                    if (arrayList != null) {
-                                    }
-                                    return exc;
+                if ("line".equals(group)) {
+                    g(group2, sndVar);
+                } else {
+                    char c2 = 5;
+                    boolean z = false;
+                    if ("align".equals(group)) {
+                        switch (group2.hashCode()) {
+                            case -1364013995:
+                                break;
+                            case -1074341483:
+                                if (group2.equals("middle")) {
+                                    z = true;
+                                    break;
                                 }
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
+                                z = -1;
+                                break;
+                            case 100571:
+                                if (group2.equals("end")) {
+                                    z = 2;
+                                    break;
+                                }
+                                z = -1;
+                                break;
+                            case 3317767:
+                                if (group2.equals("left")) {
+                                    z = 3;
+                                    break;
+                                }
+                                z = -1;
+                                break;
+                            case 108511772:
+                                if (group2.equals("right")) {
+                                    z = 4;
+                                    break;
+                                }
+                                z = -1;
+                                break;
+                            case 109757538:
+                                if (group2.equals("start")) {
+                                    z = 5;
+                                    break;
+                                }
+                                z = -1;
+                                break;
+                            default:
+                                z = -1;
+                                break;
                         }
-                    }
-                }
-                if (jrdVar == null) {
-                    break;
-                }
-                if (ej0Var.n) {
-                    d0 = ((yqd) jrdVar).d0(ej0Var.w ? 26 : ej0Var.v ? 24 : ej0Var.s ? 19 : i2, ej0Var.g.getPackageName(), str, str2, bundle);
-                } else {
-                    d0 = ((yqd) jrdVar).c0(ej0Var.g.getPackageName(), str, str2);
-                }
-                pj0 pj0Var4 = w2e.f;
-                if (d0 == null) {
-                    d0e.h("BillingClient", "getPurchase() got null owned items list");
-                    i = 54;
-                } else {
-                    int a2 = d0e.a("BillingClient", d0);
-                    String f = d0e.f("BillingClient", d0);
-                    h1 a3 = pj0.a();
-                    a3.a = a2;
-                    a3.c = f;
-                    a = a3.a();
-                    if (a2 != 0) {
-                        d0e.h("BillingClient", "getPurchase() failed. Response code: " + a2);
-                        i = 23;
-                    } else if (d0.containsKey("INAPP_PURCHASE_ITEM_LIST") && d0.containsKey("INAPP_PURCHASE_DATA_LIST") && d0.containsKey("INAPP_DATA_SIGNATURE_LIST")) {
-                        ArrayList<String> stringArrayList = d0.getStringArrayList("INAPP_PURCHASE_ITEM_LIST");
-                        ArrayList<String> stringArrayList2 = d0.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
-                        ArrayList<String> stringArrayList3 = d0.getStringArrayList("INAPP_DATA_SIGNATURE_LIST");
-                        if (stringArrayList == null) {
-                            d0e.h("BillingClient", "Bundle returned from getPurchase() contains null SKUs list.");
-                            i = 56;
-                        } else if (stringArrayList2 == null) {
-                            d0e.h("BillingClient", "Bundle returned from getPurchase() contains null purchases list.");
-                            i = 57;
-                        } else if (stringArrayList3 == null) {
-                            d0e.h("BillingClient", "Bundle returned from getPurchase() contains null signatures list.");
-                            i = 58;
+                        switch (z) {
+                            case false:
+                            case true:
+                                b2 = 2;
+                                break;
+                            case true:
+                                b2 = 3;
+                                break;
+                            case true:
+                                b2 = 4;
+                                break;
+                            case true:
+                                b2 = 5;
+                                break;
+                            case true:
+                                b2 = 1;
+                                break;
+                            default:
+                                j3e.g("WebvttCueParser", "Invalid alignment value: ".concat(group2));
+                                b2 = 2;
+                                break;
+                        }
+                        sndVar.d = b2;
+                    } else if ("position".equals(group)) {
+                        int indexOf = group2.indexOf(44);
+                        if (indexOf != -1) {
+                            String substring = group2.substring(indexOf + 1);
+                            switch (substring.hashCode()) {
+                                case -1842484672:
+                                    if (substring.equals("line-left")) {
+                                        c2 = 0;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case -1364013995:
+                                    if (substring.equals("center")) {
+                                        c2 = 1;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case -1276788989:
+                                    if (substring.equals("line-right")) {
+                                        c2 = 2;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case -1074341483:
+                                    if (substring.equals("middle")) {
+                                        c2 = 3;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 100571:
+                                    if (substring.equals("end")) {
+                                        c2 = 4;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 109757538:
+                                    break;
+                                default:
+                                    c2 = 65535;
+                                    break;
+                            }
+                            switch (c2) {
+                                case 0:
+                                case 5:
+                                    i = 0;
+                                    break;
+                                case 1:
+                                case 3:
+                                    i = 1;
+                                    break;
+                                case 2:
+                                case 4:
+                                    i = 2;
+                                    break;
+                                default:
+                                    j3e.g("WebvttCueParser", "Invalid anchor value: ".concat(substring));
+                                    i = Integer.MIN_VALUE;
+                                    break;
+                            }
+                            sndVar.i = i;
+                            group2 = group2.substring(0, indexOf);
+                        }
+                        sndVar.h = vnd.b(group2);
+                    } else if ("size".equals(group)) {
+                        sndVar.j = vnd.b(group2);
+                    } else if ("vertical".equals(group)) {
+                        if (group2.equals("lr")) {
+                            i2 = 2;
+                        } else if (group2.equals("rl")) {
+                            i2 = 1;
                         } else {
-                            a = w2e.g;
-                            i = i3;
+                            j3e.g("WebvttCueParser", "Invalid 'vertical' value: ".concat(group2));
+                            i2 = Integer.MIN_VALUE;
                         }
+                        sndVar.k = i2;
                     } else {
-                        d0e.h("BillingClient", "Bundle returned from getPurchase() doesn't contain required fields.");
-                        i = 55;
+                        j3e.g("WebvttCueParser", "Unknown cue setting " + group + ":" + group2);
                     }
-                    if (a == w2e.g) {
-                        w = ej0Var.w(a, i, "Purchase bundle invalid", exc2);
-                        break;
-                    }
-                    ArrayList<String> stringArrayList4 = d0.getStringArrayList("INAPP_PURCHASE_ITEM_LIST");
-                    ArrayList<String> stringArrayList5 = d0.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
-                    ArrayList<String> stringArrayList6 = d0.getStringArrayList("INAPP_DATA_SIGNATURE_LIST");
-                    int i4 = 0;
-                    exc = exc2;
-                    boolean z2 = false;
-                    while (i4 < stringArrayList5.size()) {
-                        String str3 = stringArrayList5.get(i4);
-                        String str4 = stringArrayList6.get(i4);
-                        ArrayList<String> arrayList3 = stringArrayList4;
-                        d0e.g("BillingClient", "Sku is owned: ".concat(String.valueOf(stringArrayList4.get(i4))));
-                        try {
-                            Purchase purchase = new Purchase(str3, str4);
-                            if (TextUtils.isEmpty(purchase.b())) {
-                                d0e.h("BillingClient", "BUG: empty/null token!");
-                                z2 = true;
-                            }
-                            arrayList2.add(purchase);
-                            i4++;
-                            stringArrayList4 = arrayList3;
-                        } catch (JSONException e3) {
-                            w = ej0Var.w(w2e.f, 51, "Got an exception trying to decode the purchase!", e3);
-                        }
-                    }
-                    if (z2) {
-                        i2 = 9;
-                        ej0Var.x(26, 9, pj0Var4);
-                    } else {
-                        i2 = 9;
-                    }
-                    str2 = d0.getString("INAPP_CONTINUATION_TOKEN");
-                    d0e.g("BillingClient", "Continuation token: ".concat(String.valueOf(str2)));
-                    if (TextUtils.isEmpty(str2)) {
-                        w = new zob(w2e.g, arrayList2, (byte) 18);
-                        break;
-                    }
-                    exc2 = exc;
-                    i3 = 1;
                 }
-                a = pj0Var4;
-                if (a == w2e.g) {
-                }
-            } catch (DeadObjectException e4) {
-                e = e4;
-                exc = exc2;
-            } catch (Exception e5) {
-                e = e5;
-                exc = exc2;
+            } catch (NumberFormatException unused) {
+                j3e.g("WebvttCueParser", "Skipping bad cue setting: " + matcher.group());
             }
         }
-        exc = exc2;
-        arrayList = (ArrayList) w.b;
-        i99 i99Var322 = (i99) this.b;
-        pj0 pj0Var322 = (pj0) w.c;
-        if (arrayList != null) {
-            i99Var322.a(pj0Var322, arrayList);
-        } else {
-            xxd xxdVar3 = jyd.b;
-            i99Var322.a(pj0Var322, t0e.e);
-        }
-        return exc;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        Bundle c;
-        jrd jrdVar;
-        switch (this.a) {
-            case 0:
-                return Boolean.valueOf(((SharedPreferences) this.b).getBoolean((String) this.c, ((Boolean) this.d).booleanValue()));
-            case 1:
-                return a();
-            case 2:
-                return b();
-            case 3:
-                return c();
-            case 4:
-                return Integer.valueOf(((SharedPreferences) this.b).getInt((String) this.c, ((Integer) this.d).intValue()));
-            case 5:
-                return Long.valueOf(((SharedPreferences) this.b).getLong((String) this.c, ((Long) this.d).longValue()));
-            case 6:
-                return ((SharedPreferences) this.b).getString((String) this.c, (String) this.d);
-            default:
-                ej0 ej0Var = (ej0) this.b;
-                String str = (String) this.c;
-                String str2 = (String) this.d;
-                try {
-                    synchronized (ej0Var.a) {
-                        jrdVar = ej0Var.i;
-                    }
-                    if (jrdVar == null) {
-                        return d0e.c(xw7.r1, w2e.h);
-                    }
-                    return ((yqd) jrdVar).a0(ej0Var.g.getPackageName(), str, str2);
-                } catch (DeadObjectException e) {
-                    pj0 pj0Var = w2e.h;
-                    String a = e2e.a(e);
-                    c = d0e.c(5, pj0Var);
-                    if (a != null) {
-                        c.putString("ADDITIONAL_LOG_DETAILS", a);
-                    }
-                    return c;
-                } catch (Exception e2) {
-                    pj0 pj0Var2 = w2e.f;
-                    String a2 = e2e.a(e2);
-                    c = d0e.c(5, pj0Var2);
-                    if (a2 != null) {
-                        c.putString("ADDITIONAL_LOG_DETAILS", a2);
-                    }
-                    return c;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static SpannedString f(String str, String str2, List list) {
+        char c2;
+        char c3;
+        String substring;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        ArrayDeque arrayDeque = new ArrayDeque();
+        ArrayList arrayList = new ArrayList();
+        int i = 0;
+        while (true) {
+            String str3 = "";
+            if (i >= str2.length()) {
+                while (!arrayDeque.isEmpty()) {
+                    a(str, (qnd) arrayDeque.pop(), arrayList, spannableStringBuilder, list);
                 }
+                a(str, new qnd("", 0, "", Collections.EMPTY_SET), Collections.EMPTY_LIST, spannableStringBuilder, list);
+                return SpannedString.valueOf(spannableStringBuilder);
+            }
+            char charAt = str2.charAt(i);
+            if (charAt == '&') {
+                i++;
+                int indexOf = str2.indexOf(59, i);
+                int indexOf2 = str2.indexOf(32, i);
+                if (indexOf == -1) {
+                    indexOf = indexOf2;
+                } else if (indexOf2 != -1) {
+                    indexOf = Math.min(indexOf, indexOf2);
+                }
+                if (indexOf != -1) {
+                    substring = str2.substring(i, indexOf);
+                    switch (substring) {
+                        case "gt":
+                            spannableStringBuilder.append('>');
+                            break;
+                        case "lt":
+                            spannableStringBuilder.append('<');
+                            break;
+                        case "amp":
+                            spannableStringBuilder.append('&');
+                            break;
+                        case "nbsp":
+                            spannableStringBuilder.append(' ');
+                            break;
+                        default:
+                            j3e.g("WebvttCueParser", "ignoring unsupported entity: '&" + substring + ";'");
+                            break;
+                    }
+                    if (indexOf == indexOf2) {
+                        spannableStringBuilder.append((CharSequence) " ");
+                    }
+                    i = indexOf + 1;
+                } else {
+                    spannableStringBuilder.append(charAt);
+                }
+            } else if (charAt != '<') {
+                spannableStringBuilder.append(charAt);
+                i++;
+            } else {
+                int i2 = i + 1;
+                if (i2 < str2.length()) {
+                    boolean z = str2.charAt(i2) == '/';
+                    int indexOf3 = str2.indexOf(62, i2);
+                    i2 = indexOf3 == -1 ? str2.length() : indexOf3 + 1;
+                    int i3 = i2 - 2;
+                    boolean z2 = str2.charAt(i3) == '/';
+                    int i4 = i + (z ? 2 : 1);
+                    if (!z2) {
+                        i3 = i2 - 1;
+                    }
+                    String substring2 = str2.substring(i4, i3);
+                    if (!substring2.trim().isEmpty()) {
+                        String trim = substring2.trim();
+                        alf.f(!trim.isEmpty());
+                        String str4 = ayc.a;
+                        String str5 = trim.split("[ \\.]", 2)[0];
+                        str5.getClass();
+                        switch (str5.hashCode()) {
+                            case j38.i1 /* 98 */:
+                                if (str5.equals("b")) {
+                                    c2 = 0;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case j38.j1 /* 99 */:
+                                if (str5.equals("c")) {
+                                    c2 = 1;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case j38.p1 /* 105 */:
+                                if (str5.equals("i")) {
+                                    c2 = 2;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case j38.B1 /* 117 */:
+                                if (str5.equals("u")) {
+                                    c2 = 3;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case j38.C1 /* 118 */:
+                                if (str5.equals("v")) {
+                                    c2 = 4;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 3650:
+                                if (str5.equals("rt")) {
+                                    c2 = 5;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 3314158:
+                                if (str5.equals("lang")) {
+                                    c2 = 6;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 3511770:
+                                if (str5.equals("ruby")) {
+                                    c2 = 7;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            default:
+                                c2 = 65535;
+                                break;
+                        }
+                        switch (c2) {
+                            case 0:
+                            case 1:
+                            case 2:
+                            case 3:
+                            case 4:
+                            case 5:
+                            case 6:
+                            case 7:
+                                if (z) {
+                                    while (!arrayDeque.isEmpty()) {
+                                        qnd qndVar = (qnd) arrayDeque.pop();
+                                        a(str, qndVar, arrayList, spannableStringBuilder, list);
+                                        if (arrayDeque.isEmpty()) {
+                                            arrayList.clear();
+                                        } else {
+                                            arrayList.add(new pnd(qndVar, spannableStringBuilder.length()));
+                                        }
+                                        if (qndVar.a.equals(str5)) {
+                                            break;
+                                        }
+                                    }
+                                    break;
+                                } else if (!z2) {
+                                    int length = spannableStringBuilder.length();
+                                    String trim2 = substring2.trim();
+                                    alf.f(!trim2.isEmpty());
+                                    int indexOf4 = trim2.indexOf(" ");
+                                    if (indexOf4 == -1) {
+                                        c3 = 0;
+                                    } else {
+                                        str3 = trim2.substring(indexOf4).trim();
+                                        c3 = 0;
+                                        trim2 = trim2.substring(0, indexOf4);
+                                    }
+                                    String[] split = trim2.split("\\.", -1);
+                                    String str6 = split[c3];
+                                    HashSet hashSet = new HashSet();
+                                    for (int i5 = 1; i5 < split.length; i5++) {
+                                        hashSet.add(split[i5]);
+                                    }
+                                    arrayDeque.push(new qnd(str6, length, str3, hashSet));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }
+                i = i2;
+            }
         }
     }
 
-    public /* synthetic */ tnd(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public static void g(String str, snd sndVar) {
+        String substring;
+        int i;
+        int indexOf = str.indexOf(44);
+        if (indexOf != -1) {
+            substring = str.substring(indexOf + 1);
+            i = 2;
+            switch (substring) {
+                case "center":
+                case "middle":
+                    i = 1;
+                    break;
+                case "end":
+                    break;
+                case "start":
+                    i = 0;
+                    break;
+                default:
+                    j3e.g("WebvttCueParser", "Invalid anchor value: ".concat(substring));
+                    i = TLObject.FLAG_31;
+                    break;
+            }
+            sndVar.g = i;
+            str = str.substring(0, indexOf);
+        }
+        if (str.endsWith("%")) {
+            sndVar.e = vnd.b(str);
+            sndVar.f = false;
+        } else {
+            sndVar.e = Integer.parseInt(str);
+            sndVar.f = true;
+        }
     }
 }

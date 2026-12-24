@@ -1,11 +1,93 @@
 // default package
 
-import android.os.Bundle;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface q65 {
-    void onConnected(Bundle bundle);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class q65 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public float c;
+    public ValueAnimator d;
+    public boolean e;
 
-    void onConnectionSuspended(int i);
+    public q65() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(cn.M(1.33f));
+    }
+
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.rewind();
+        float f5 = f3 * 4.0f;
+        float f6 = (f2 - f5) * f;
+        this.b.moveTo((27.0f - f4) * f, f6);
+        this.b.lineTo(27.0f * f, (f2 + f5) * f);
+        this.b.lineTo((27.0f + f4) * f, f6);
+        canvas.drawPath(this.b, this.a);
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, z ? 1.0f : 0.0f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new nh4((Object) this, (byte) 14));
+        this.d.setDuration(200L);
+        this.d.setInterpolator(m93.g);
+        this.d.start();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        float width = bounds.width() / 54.0f;
+        float f = this.c;
+        float V1 = cn.V1(8.75f, 7.75f, f);
+        a(width, cn.V1(15.5f, 18.5f, f), cn.V1(-1.0f, 1.0f, f), V1, canvas);
+        a(width, cn.V1(38.5f, 35.5f, f), cn.V1(1.0f, -1.0f, f), V1, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

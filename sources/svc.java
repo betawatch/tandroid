@@ -1,65 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class svc {
-    public static final sj a = new sj(20);
-    public static final sj b = new sj(21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+public final class svc extends NestedScrollView {
+    public boolean c0;
+    public final /* synthetic */ tvc d0;
 
-    public static void a(Canvas canvas, ce8 ce8Var, qc7 qc7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = ce8Var.getOutlineProvider();
-        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !ce8Var.getClipToOutline() || outlineProvider == null) {
-            qc7Var.a(canvas);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public svc(tvc tvcVar, Context context) {
+        super(context);
+        this.d0 = tvcVar;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d0.A0();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
+    
+        if (r8 < (cn.M(90.0f) + (r0 / 2))) goto L6;
+     */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        LinearLayout linearLayout = this.d0.o1;
+        measureChildWithMargins(linearLayout, i, 0, i2, 0);
+        int measuredHeight = linearLayout.getMeasuredHeight();
+        int i3 = (size / 5) << 1;
+        if (measuredHeight - (size - i3) >= cn.M(90.0f)) {
+        }
+        i3 = size - measuredHeight;
+        if (i3 < 0) {
+            i3 = 0;
+        }
+        if (getPaddingTop() != i3) {
+            this.c0 = true;
+            setPadding(0, i3, 0, 0);
+            this.c0 = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.d0.A0();
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c0) {
             return;
         }
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (c == null) {
-                c = new Path();
-                d = new Outline();
-                e = new Rect();
-            }
-            path = c;
-            outline = d;
-            rect = e;
-            outline.setEmpty();
-            rect.setEmpty();
-        } else {
-            path = new Path();
-            outline = new Outline();
-            rect = new Rect();
-        }
-        Path path2 = path;
-        outlineProvider.getOutline(ce8Var, outline);
-        path2.rewind();
-        if (outline.isEmpty() || !outline.getRect(rect)) {
-            qc7Var.a(canvas);
-            return;
-        }
-        float radius = outline.getRadius();
-        float f = rect.left;
-        float f2 = rect.top;
-        if (radius > 0.0f) {
-            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-        } else {
-            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-        }
-        int save = canvas.save();
-        canvas.clipPath(path2);
-        qc7Var.a(canvas);
-        canvas.restoreToCount(save);
+        super.requestLayout();
     }
 }

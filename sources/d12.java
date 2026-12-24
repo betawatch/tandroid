@@ -1,48 +1,69 @@
 // default package
 
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d12 implements zpc {
+public final /* synthetic */ class d12 implements y65 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ FrameLayout c;
 
-    public /* synthetic */ d12(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ d12(c cVar, FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
-    @Override // zpc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // y65
+    public final void b(Canvas canvas) {
+        vt1 vt1Var;
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
         switch (b) {
             case 0:
-                u22 u22Var = (u22) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                u12 u12Var = u22Var.Y1;
-                u12Var.setText(charSequence);
-                u12Var.A(charSequence.length(), charSequence.length());
-                u22Var.H0();
-                break;
-            case 1:
-                u22 u22Var2 = (u22) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                r12 r12Var = u22Var2.N1;
-                r12Var.setText(charSequence2);
-                r12Var.A(charSequence2.length(), charSequence2.length());
-                u22Var2.H0();
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                i6b i6bVar = chatActivityEnterView.e2;
+                i6bVar.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage = i6bVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                yx1 yx1Var = chatActivityEnterView.H3;
+                vt1Var = yx1Var != null ? yx1Var.E0 : null;
+                if (vt1Var != null && vt1Var.getWidth() > 0) {
+                    canvas.translate(vt1Var.getX(), vt1Var.getY());
+                    vt1Var.draw(canvas);
+                }
+                canvas.restore();
                 break;
             default:
-                ed1 ed1Var = (ed1) callback;
-                uc1 uc1Var = ed1Var.f;
-                uc1Var.setText((CharSequence) obj);
-                uc1Var.l();
-                uc1Var.m(true);
-                sc1 sc1Var = ed1Var.d0;
-                bm.r(sc1Var);
-                sc1Var.run();
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                i6b i6bVar2 = chatActivityEnterView2.e2;
+                i6bVar2.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage2 = i6bVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                yx1 yx1Var2 = chatActivityEnterView2.H3;
+                vt1Var = yx1Var2 != null ? yx1Var2.E0 : null;
+                if (vt1Var != null && vt1Var.getWidth() > 0) {
+                    canvas.translate(vt1Var.getX(), vt1Var.getY());
+                    vt1Var.draw(canvas);
+                }
+                canvas.restore();
                 break;
         }
     }

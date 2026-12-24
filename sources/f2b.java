@@ -1,101 +1,33 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class f2b implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ n48 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class f2b {
+    public static final yu2 b;
+    public final Context a;
 
-    public f2b(int i, EditTextBoldCursor editTextBoldCursor, n48 n48Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = n48Var;
-        this.e = iArr;
-        this.f = textView;
+    static {
+        xu2 b2 = yu2.b(f2b.class);
+        b2.a(fl3.b(fu7.class));
+        b2.a(fl3.b(Context.class));
+        b2.f = new kod((byte) 5);
+        b = b2.b();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
-        }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > pk7.u1(this.b).n4.c3.f() / 1.0E9d) {
-                    this.a = true;
-                    d = pk7.u1(this.b).n4.c3.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    n48 n48Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    bm.E3(i, n48Var, null);
-                } else if (d > 0.0d && d < pk7.u1(this.b).n4.b3.f() / 1.0E9d) {
-                    this.a = true;
-                    d = pk7.u1(this.b).n4.b3.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    n48 n48Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    bm.E3(i2, n48Var2, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
-                }
-            }
-        } catch (Exception unused2) {
-            d = 0.0d;
-        }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        mj0.h();
-        sb.append(mj0.f("USD", 2, (long) (d * pk7.u1(this.b).n4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
+    public f2b(Context context) {
+        this.a = context;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

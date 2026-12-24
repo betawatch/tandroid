@@ -1,66 +1,218 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.Window;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xcb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zcb b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class xcb extends FrameLayout {
+    public final RectF a;
+    public final Paint b;
+    private final Path c;
+    public final /* synthetic */ meb d;
 
-    public /* synthetic */ xcb(zcb zcbVar, byte b) {
-        this.a = b;
-        this.b = zcbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xcb(meb mebVar, Context context) {
+        super(context);
+        this.d = mebVar;
+        this.a = new RectF();
+        this.b = new Paint(1);
+        this.c = new Path();
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zcb zcbVar = this.b;
-        switch (b) {
-            case 0:
-                xg0 xg0Var = zcbVar.b;
-                xg0Var.setVisibility(4);
-                xg0Var.K = false;
-                xg0 xg0Var2 = zcbVar.c;
-                xg0Var2.K = true;
-                xg0Var.z0 = (byte) 0;
-                xg0Var2.z0 = (byte) 0;
-                Window window = zcbVar.a;
-                if (window != null) {
-                    window.clearFlags(16);
+    public final float a() {
+        meb mebVar = this.d;
+        return (mebVar.c3.a(3) * mebVar.A2.getMeasuredHeight()) + (mebVar.c3.a(2) * mebVar.y2.getMeasuredHeight()) + (mebVar.c3.a(1) * mebVar.p2.getMeasuredHeight()) + (mebVar.c3.a(0) * mebVar.a2.getMeasuredHeight()) + mebVar.Z1.getRealHeight() + 0.0f;
+    }
+
+    public final float b() {
+        odb odbVar;
+        float max = Math.max(0.0f, getHeight() - a());
+        meb mebVar = this.d;
+        uo9 uo9Var = mebVar.m1;
+        int childCount = uo9Var.getChildCount() - 1;
+        while (true) {
+            if (childCount < 0) {
+                break;
+            }
+            View childAt = uo9Var.getChildAt(childCount);
+            uo9Var.getClass();
+            int U = RecyclerView.U(childAt);
+            if (U >= 0) {
+                if (U == 2) {
+                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
                     break;
                 }
-                break;
-            case 1:
-                xg0 xg0Var3 = zcbVar.c;
-                xg0Var3.setVisibility(4);
-                xg0 xg0Var4 = zcbVar.b;
-                xg0Var4.z0 = (byte) 0;
-                xg0Var3.z0 = (byte) 0;
-                xg0Var4.K = true;
-                xg0Var3.K = false;
-                if (xg0Var4 instanceof z1b) {
-                    xg0Var4.v0 = false;
-                    xg0Var4.d();
-                } else {
-                    xg0Var4.v0 = true;
-                    xg0Var4.x((xg0Var4.H0 * xg0Var4.h0.k) - xg0.l1);
-                    xg0Var4.c(true);
-                    xg0Var4.invalidate();
-                }
-                Window window2 = zcbVar.a;
-                if (window2 != null) {
-                    window2.clearFlags(16);
+                if (U == 1) {
+                    max = childAt.getY();
                     break;
                 }
-                break;
-            default:
-                zcbVar.b.z0 = (byte) 0;
-                zcbVar.e.setVisibility(8);
-                break;
+                if (U == 0) {
+                    max = childAt.getY() - mebVar.Z1.getRealHeight();
+                    break;
+                }
+            }
+            childCount--;
+        }
+        float a = (mebVar.c3.a(4) * mebVar.J()) + max;
+        Float f = mebVar.b3;
+        return (f == null || (odbVar = mebVar.c3) == null || odbVar.c >= 1.0f) ? a : cn.V1(f.floatValue(), a, mebVar.c3.c);
+    }
+
+    public final void c() {
+        float b = b();
+        meb mebVar = this.d;
+        vcb vcbVar = mebVar.Y1;
+        vcbVar.setTranslationY(b - vcbVar.getHeight());
+        float l = Utilities.l(cn.B1(b - vcbVar.getHeight(), 0.0f, cn.M(32.0f)));
+        vcbVar.setAlpha(mebVar.c3.a(0) * l);
+        vcbVar.setScaleX(cn.V1(0.5f, 1.0f, l));
+        vcbVar.setScaleY(cn.V1(0.5f, 1.0f, l));
+        ieb iebVar = mebVar.Z1;
+        iebVar.setTranslationY(b);
+        mebVar.a2.setTranslationY(iebVar.getRealHeight() + b);
+        mebVar.p2.setTranslationY(iebVar.getRealHeight() + b);
+        mebVar.y2.setTranslationY(iebVar.getRealHeight() + b);
+        mebVar.A2.setTranslationY(iebVar.getRealHeight() + b);
+        FrameLayout frameLayout = mebVar.H;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - cn.n);
+        }
+        cn.V3(mebVar.l2, mebVar.m1.canScrollVertically(1));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        meb mebVar = this.d;
+        g11 g11Var = mebVar.n1;
+        FrameLayout frameLayout = mebVar.i2;
+        mebVar.N0(canvas, this);
+        canvas.save();
+        float b = b();
+        ieb iebVar = mebVar.Z1;
+        float M = cn.M((iebVar == null || !iebVar.S) ? 12.0f : 20.0f);
+        RectF rectF = this.a;
+        rectF.set(mebVar.v0, b, getWidth() - mebVar.v0, getHeight() + M);
+        int u0 = l8c.u0(l8c.b5, mebVar.K0);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.drawPath(this.c, paint);
+        super.dispatchDraw(canvas);
+        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
+            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
+            canvas.drawRect(mebVar.v0, getHeight() - getPaddingBottom(), getWidth() - mebVar.v0, getHeight(), paint);
+            paint.setAlpha(j38.d4);
+        }
+        c();
+        canvas.restore();
+        if (g11Var != null && g11Var.getVisibility() == 0 && g11Var.getAlpha() > 0.0f) {
+            if (g11Var.getAlpha() < 1.0f) {
+                canvas.saveLayerAlpha(g11Var.getX(), g11Var.getY(), g11Var.getMeasuredWidth() + g11Var.getX(), g11Var.getMeasuredHeight() + g11Var.getY(), (int) (g11Var.getAlpha() * 255.0f), 31);
+            } else {
+                canvas.save();
+                canvas.clipRect(g11Var.getX(), g11Var.getY(), g11Var.getX() + g11Var.getMeasuredWidth(), g11Var.getY() + g11Var.getMeasuredHeight());
+            }
+            canvas.translate(g11Var.getX(), g11Var.getY());
+            g11Var.draw(canvas);
+            canvas.restore();
+        }
+        mebVar.M0(canvas, this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
+            meb mebVar = this.d;
+            if (mebVar.b.isAttachedToWindow()) {
+                mebVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        meb mebVar = this.d;
+        if (view == mebVar.n1) {
+            return false;
+        }
+        if (view == mebVar.Y1) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipPath(this.c);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        meb mebVar = this.d;
+        FrameLayout frameLayout = mebVar.k2;
+        j01 j01Var = mebVar.S2;
+        if (j01Var != null) {
+            j01Var.H(mebVar.Z1.getFinalHeight(), mebVar.o1() + ((mebVar.c3.d(1) && frameLayout.getVisibility() == 0) ? frameLayout.getMeasuredHeight() : 0));
+        }
+        mebVar.O1();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        meb mebVar = this.d;
+        FrameLayout frameLayout = mebVar.k2;
+        int J = mebVar.J();
+        int i3 = 0;
+        setPadding(0, 0, 0, J);
+        ieb iebVar = mebVar.Z1;
+        iebVar.Q.setPadding(0, 0, 0, J);
+        int size = View.MeasureSpec.getSize(i2);
+        mebVar.p1 = size;
+        int size2 = View.MeasureSpec.getSize(i);
+        for (int i4 = 0; i4 < getChildCount(); i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof ws5) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), TLObject.FLAG_30));
+            } else if (childAt == mebVar.m1) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - J, TLObject.FLAG_30));
+            } else {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec((childAt.getLayoutParams() == null || childAt.getLayoutParams().height != -1) ? 9999 : size, TLObject.FLAG_31));
+            }
+        }
+        setMeasuredDimension(size2, size);
+        j01 j01Var = mebVar.S2;
+        if (j01Var != null) {
+            int finalHeight = iebVar.getFinalHeight();
+            int o1 = mebVar.o1();
+            if (mebVar.c3.d(1) && frameLayout.getVisibility() == 0) {
+                i3 = frameLayout.getMeasuredHeight();
+            }
+            j01Var.H(finalHeight, o1 + i3);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        FrameLayout frameLayout = this.d.H;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - cn.n);
         }
     }
 }

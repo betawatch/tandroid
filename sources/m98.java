@@ -1,69 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class m98 extends Drawable implements Drawable.Callback {
-    public final qm0 a;
-    public final RectF b = new RectF();
-    public int c = xw7.d4;
+public final /* synthetic */ class m98 implements Runnable {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TLRPC.TL_textWithEntities e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ h8c h;
+    public final /* synthetic */ kyc n;
+    public final /* synthetic */ d61 r;
+    public final /* synthetic */ Runnable s;
+    public final /* synthetic */ Runnable w;
+    public final /* synthetic */ h99 x;
+    public final /* synthetic */ cbb y;
 
-    public m98(qm0 qm0Var) {
-        this.a = qm0Var;
-        qm0Var.setCallback(this);
+    public /* synthetic */ m98(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, h8c h8cVar, kyc kycVar, d61 d61Var, Runnable runnable, Runnable runnable2, h99 h99Var, cbb cbbVar) {
+        this.a = context;
+        this.b = i;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.e = tL_textWithEntities;
+        this.f = z;
+        this.h = h8cVar;
+        this.n = kycVar;
+        this.r = d61Var;
+        this.s = runnable;
+        this.w = runnable2;
+        this.x = h99Var;
+        this.y = cbbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        this.a.draw(canvas);
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-        float f = this.c / 255.0f;
-        ga9.c(canvas, rectF, min, f);
-        ga9.a(min, f, 0, canvas, rectF);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.c = i;
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.getClass();
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        z98.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
     }
 }

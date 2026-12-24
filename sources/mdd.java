@@ -1,34 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mdd extends dp {
-    public final /* synthetic */ byte e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import java.nio.charset.StandardCharsets;
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class mdd extends EditTextBoldCursor {
+    public int Q1;
+    public final gn R1;
+    public final jp S1;
+    public final /* synthetic */ h8c T1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mdd(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+    public mdd(Context context, h8c h8cVar) {
+        super(context);
+        this.T1 = h8cVar;
+        this.Q1 = 960;
+        this.R1 = new gn(this);
+        jp jpVar = new jp(false, true, true);
+        this.S1 = jpVar;
+        jpVar.n(0.2f, 160L, m93.h);
+        jpVar.w(cn.M(15.33f));
+        jpVar.b = 5;
+        jpVar.setCallback(this);
     }
 
-    @Override // ep
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !ndd.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = kdd.a;
-                if (ndd.b.b()) {
-                    return odd.a.getStatics().isMultiProcessEnabled();
-                }
-                xhc.g("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (ndd.a("MULTI_PROFILE")) {
-                    return super.b();
-                }
-                return false;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.R1.a(l8c.u0(this.Q1 <= 0 ? l8c.j7 : l8c.J5, this.T1), false);
+        jp jpVar = this.S1;
+        jpVar.u(a);
+        int M = cn.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+        int height = getHeight() + getScrollY();
+        jpVar.setBounds(M - cn.M(48.0f), height - Math.min(cn.M(44.0f), getHeight()), M, height);
+        jpVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, x04, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, x04, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        jp jpVar = this.S1;
+        if (jpVar == null) {
+            return;
         }
+        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+        jpVar.a();
+        int i4 = this.Q1;
+        jpVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+        invalidate();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

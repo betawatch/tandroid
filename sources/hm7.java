@@ -1,62 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hm7 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ boolean F;
-    public final /* synthetic */ int G;
-    public final /* synthetic */ long H;
-    public final /* synthetic */ int I;
-    public final /* synthetic */ boolean J;
-    public final /* synthetic */ int K;
-    public final /* synthetic */ boolean L;
-    public final /* synthetic */ boolean M;
-    public final /* synthetic */ s5c N;
-    public final /* synthetic */ en7 a;
-    public final /* synthetic */ TLRPC.TL_messages_messages b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ int y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pq7 b;
+    public final /* synthetic */ ob4 c;
 
-    public /* synthetic */ hm7(en7 en7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, s5c s5cVar) {
-        this.a = en7Var;
-        this.b = tL_messages_messages;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.E = i10;
-        this.F = z;
-        this.G = i11;
-        this.H = j3;
-        this.I = i12;
-        this.J = z2;
-        this.K = i13;
-        this.L = z3;
-        this.M = z4;
-        this.N = s5cVar;
+    public /* synthetic */ hm7(pq7 pq7Var, ob4 ob4Var, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = ob4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        this.a.getMessagesController().X3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.E, this.F, this.G, this.H, this.I, this.J, this.K, this.L, this.M, this.N);
+        byte b = this.a;
+        ob4 ob4Var = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                mv6 mv6Var = ob4Var.c;
+                int m = mv6Var.m();
+                for (int i = 0; i < m; i++) {
+                    pq7Var.getNotificationCenter().k(52, Long.valueOf(mv6Var.j(i)), mv6Var.n(i), Boolean.FALSE);
+                }
+                break;
+            case 1:
+                mv6 mv6Var2 = ob4Var.c;
+                int m2 = mv6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    pq7Var.getNotificationCenter().k(52, Long.valueOf(mv6Var2.j(i2)), mv6Var2.n(i2), Boolean.FALSE);
+                }
+                break;
+            default:
+                mv6 mv6Var3 = ob4Var.c;
+                if (!mv6Var3.i()) {
+                    int m3 = mv6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        pq7Var.getNotificationCenter().k(1, Long.valueOf(mv6Var3.j(i3)), mv6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

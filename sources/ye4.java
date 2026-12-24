@@ -1,35 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ye4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ df4 b;
+public final class ye4 {
+    public String h;
+    public String o;
+    public z06 a = new z06(4);
+    public long b = -9223372036854775807L;
+    public long c = -1;
+    public int d = -2147483647;
+    public int e = -1;
+    public int f = -2147483647;
+    public String g = null;
+    public int i = -2147483647;
+    public tq2 j = null;
+    public int k = -1;
+    public int l = -1;
+    public int m = 0;
+    public String n = null;
+    public byte p = 0;
+    public xe4 q = null;
 
-    public /* synthetic */ ye4(df4 df4Var, byte b) {
-        this.a = b;
-        this.b = df4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        df4 df4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = df4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                Runnable runnable2 = df4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
-        }
+    public final af4 a() {
+        return new af4(this.a.g(), this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
     }
 }

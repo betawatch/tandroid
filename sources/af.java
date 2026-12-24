@@ -1,189 +1,222 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class af implements vpc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
-    public final /* synthetic */ Object j;
+public final class af implements h8c {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ af(r11 r11Var, vm7 vm7Var, boolean z, boolean[] zArr, e eVar, TLRPC.Chat chat, Activity activity, int i, k0c k0cVar) {
-        this.d = r11Var;
-        this.e = vm7Var;
-        this.c = z;
-        this.f = zArr;
-        this.g = eVar;
-        this.h = chat;
-        this.i = activity;
-        this.b = i;
-        this.j = k0cVar;
+    public /* synthetic */ af(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
-        String str;
+    @Override // h8c
+    public final boolean a() {
         byte b = this.a;
-        Object obj3 = this.j;
-        Object obj4 = this.i;
-        Object obj5 = this.h;
-        Object obj6 = this.g;
-        Object obj7 = this.f;
-        Object obj8 = this.e;
-        boolean z = this.c;
-        Object obj9 = this.d;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                vm7 vm7Var = (vm7) obj8;
-                boolean[] zArr = (boolean[]) obj7;
-                e eVar = (e) obj6;
-                TLRPC.Chat chat = (TLRPC.Chat) obj5;
-                Activity activity = (Activity) obj4;
-                k0c k0cVar = (k0c) obj3;
-                TLRPC.User user = (TLRPC.User) obj;
-                ((r11) obj9).c(false);
-                TLRPC.User user2 = user instanceof TLRPC.TL_userEmpty ? null : user;
-                if (user2 != null) {
-                    of ofVar = new of((Object) activity, (Object) chat, (Object) user2, this.b, (Object) vm7Var, (Object) k0cVar, (byte) 0);
-                    pf pfVar = new pf(vm7Var, (byte) 0);
-                    if (eVar != null && eVar.getParentActivity() != null && chat != null) {
-                        Context context = eVar.getContext();
-                        TLRPC.User f = znc.h(eVar.getCurrentAccount()).f();
-                        boolean V = bf2.V(chat);
-                        FrameLayout frameLayout = new FrameLayout(context);
-                        frameLayout.setClipToPadding(false);
-                        frameLayout.setClipChildren(false);
-                        mf0 mf0Var = new mf0(context);
-                        ad0 ad0Var = new ad0((k0c) null);
-                        ad0Var.q(f);
-                        mf0Var.setRoundRadius(bm.M(30.0f));
-                        mf0Var.g(f, ad0Var);
-                        frameLayout.addView(mf0Var, o6f.d(60, 60.0f, 17, -48.0f, 15.0f, 0.0f, 12.0f));
-                        ImageView imageView = new ImageView(context);
-                        imageView.setImageResource(R.drawable.msg_arrow_avatar);
-                        r1c.s(imageView, p0c.X6, eVar.getResourceProvider(), PorterDuff.Mode.SRC_IN);
-                        frameLayout.addView(imageView, o6f.d(24, 24.0f, 17, 0.0f, 15.0f, 0.0f, 12.0f));
-                        li liVar = new li(context);
-                        ad0 ad0Var2 = new ad0((k0c) null);
-                        ad0Var2.q(user2);
-                        liVar.setRoundRadius(bm.M(30.0f));
-                        liVar.g(user2, ad0Var2);
-                        frameLayout.addView(liVar, o6f.d(60, 60.0f, 17, 48.0f, 15.0f, 0.0f, 12.0f));
-                        mf0 mf0Var2 = new mf0(context);
-                        ad0 ad0Var3 = new ad0((k0c) null);
-                        ad0Var3.p(chat);
-                        mf0Var2.setRoundRadius(bm.M(12.0f));
-                        mf0Var2.g(chat, ad0Var3);
-                        frameLayout.addView(mf0Var2, o6f.d(24, 24.0f, 17, 72.0f, 26.0f, 0.0f, 0.0f));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.M0 = -1.0f;
-                        deVar.W = frameLayout;
-                        deVar.S = wi6.M0(V ? 2131748669 : 2131748661, null);
-                        deVar.U = bm.W2(wi6.a0(null, null, V ? 2131748670 : 2131748662, moc.r(user2), chat.title));
-                        alertDialog$Builder.g(wi6.M0(2131754195, null), new m0(ofVar, (byte) 11));
-                        alertDialog$Builder.h(wi6.M0(2131752564, null), null);
-                        alertDialog$Builder.j(wi6.M0(V ? 2131748673 : 2131748659, null), new m0(pfVar, (byte) 12));
-                        deVar.show();
-                        View d = deVar.d(-1);
-                        if (d instanceof TextView) {
-                            r1c.X((TextView) d, p0c.k7, null);
-                            break;
-                        }
-                    }
-                } else {
-                    vm7Var.p(z || zArr[0]);
-                    break;
-                }
-                break;
+            case 1:
+            case 2:
             default:
-                u95 u95Var = (u95) obj9;
-                TLMethod tLMethod = (TLMethod) obj8;
-                s95 s95Var = (s95) obj7;
-                q95 q95Var = (q95) obj6;
-                r95 r95Var = (r95) obj5;
-                r8d r8dVar = (r8d) obj4;
-                w85 w85Var = (w85) obj3;
-                TL_wallet.walletStakingPrepared walletstakingprepared = (TL_wallet.walletStakingPrepared) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (this.b == u95Var.n) {
-                    u95Var.o = -1;
-                    if (tL_error != null) {
-                        str = tL_error.text;
-                    } else if (walletstakingprepared != null) {
-                        String a = s95Var.a(walletstakingprepared);
-                        if (a == null) {
-                            c F = c.F(u95Var.a);
-                            if (!F.K()) {
-                                if (walletstakingprepared.value + 5000000 <= F.C()) {
-                                    h95 h95Var = new h95(walletstakingprepared.destination, walletstakingprepared.value, walletstakingprepared.body, null, 3);
-                                    TL_wallet.WalletStakingAction run = q95Var.run();
-                                    long a2 = r95Var.a(walletstakingprepared);
-                                    h95Var.k = run;
-                                    h95Var.l = a2;
-                                    TL_wallet.walletStakingInfo walletstakinginfo = u95Var.b;
-                                    F.w0(h95Var, w85Var, new rd(u95Var, walletstakinginfo, F, (byte) 21), new pi4(u95Var, walletstakinginfo, (byte) 22));
-                                    break;
-                                } else {
-                                    w85Var.a("WALLET_STAKING_BALANCE_LOW");
-                                    break;
-                                }
-                            } else {
-                                w85Var.a("WALLET_STAKING_TRANSFER_PENDING");
-                                break;
-                            }
-                        } else {
-                            zf4.d("wallet staking: prepared value " + walletstakingprepared.value + " refused");
-                            w85Var.a(a);
-                            break;
-                        }
-                    } else {
-                        str = "NULL_RESPONSE";
-                    }
-                    if (!z || !"WALLET_STAKING_POOL_UNREACHABLE".equals(str)) {
-                        w85Var.a(str);
-                        break;
-                    } else {
-                        gg7 gg7Var = new gg7((Object) u95Var, (Object) tLMethod, (Object) s95Var, (Object) q95Var, (Object) r95Var, (Object) r8dVar, (byte) 12);
-                        u95Var.p = gg7Var;
-                        bm.h3(gg7Var, 1500L);
-                        break;
-                    }
-                }
-                break;
+                return l8c.I.o();
+            case 3:
+                return ((dl8) obj).W;
+            case 4:
+                return ((dbc) obj).f.a.a();
         }
     }
 
-    public /* synthetic */ af(u95 u95Var, int i, boolean z, TLMethod tLMethod, s95 s95Var, q95 q95Var, r95 r95Var, r8d r8dVar, w85 w85Var) {
-        this.d = u95Var;
-        this.b = i;
-        this.c = z;
-        this.e = tLMethod;
-        this.f = s95Var;
-        this.g = q95Var;
-        this.h = r95Var;
-        this.i = r8dVar;
-        this.j = w85Var;
+    @Override // h8c
+    public final ColorFilter b() {
+        byte b = this.a;
+        return l8c.p3;
+    }
+
+    @Override // h8c
+    public final Paint c(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return l8c.W0(str);
+            case 3:
+                return l8c.W0(str);
+            case 4:
+                return ((dbc) this.b).f.a.c(str);
+        }
+    }
+
+    @Override // h8c
+    public final mra d() {
+        switch (this.a) {
+            case 4:
+                iac iacVar = ((dbc) this.b).f.a;
+                if (iacVar == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return l8c.X;
+    }
+
+    @Override // h8c
+    public final boolean e() {
+        byte b = this.a;
+        return yxa.B0;
+    }
+
+    @Override // h8c
+    public final int f(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((ef) obj).f(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((yx1) obj).getThemedColor(i);
+            case 3:
+                return h(i);
+            case 4:
+                return ((dbc) obj).f.a.h(i);
+            default:
+                return ((suc) obj).I(i);
+        }
+    }
+
+    @Override // h8c
+    public final boolean g() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return false;
+            case 4:
+                return ((dbc) this.b).f.a.g();
+            default:
+                return false;
+        }
+    }
+
+    @Override // h8c
+    public final Drawable getDrawable(String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            case 3:
+                dl8 dl8Var = (dl8) obj;
+                if (str.equals("drawableMsgIn")) {
+                    return dl8Var.x;
+                }
+                if (str.equals("drawableMsgInSelected")) {
+                    return dl8Var.y;
+                }
+                h8c h8cVar = dl8Var.s;
+                return h8cVar != null ? h8cVar.getDrawable(str) : l8c.R0(str);
+            case 4:
+                hbc hbcVar = ((dbc) obj).f;
+                if (str.equals("drawableMsgOut")) {
+                    return hbcVar.W;
+                }
+                if (str.equals("drawableMsgOutSelected")) {
+                    return hbcVar.X;
+                }
+                if (str.equals("drawableMsgOutMedia")) {
+                    return hbcVar.Y;
+                }
+                if (str.equals("drawableMsgOutMediaSelected")) {
+                    return hbcVar.Z;
+                }
+                iac iacVar = hbcVar.a;
+                return iacVar != null ? iacVar.getDrawable(str) : l8c.R0(str);
+            default:
+                return null;
+        }
+    }
+
+    @Override // h8c
+    public final int h(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((ef) obj).f(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((yx1) obj).getThemedColor(i);
+            case 3:
+                dl8 dl8Var = (dl8) obj;
+                SparseIntArray sparseIntArray = dl8Var.w;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                h8c h8cVar = dl8Var.s;
+                return h8cVar != null ? h8cVar.h(i) : l8c.v0(null, i, false);
+            case 4:
+                return ((dbc) obj).f.a.h(i);
+            default:
+                return ((suc) obj).I(i);
+        }
+    }
+
+    @Override // h8c
+    public final void i(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override // h8c
+    public final int j(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((ef) obj).f(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((yx1) obj).getThemedColor(i);
+            case 3:
+                return h(i);
+            case 4:
+                return ((dbc) obj).f.a.j(i);
+            default:
+                return ((suc) obj).I(i);
+        }
+    }
+
+    private final void k(int i, int i2) {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
+    }
+
+    private final void n(int i, int i2) {
+    }
+
+    private final void o(int i, int i2) {
+    }
+
+    private final void p(int i, int i2) {
     }
 }

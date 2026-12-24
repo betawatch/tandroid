@@ -1,29 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p73 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u73 b;
+    public final /* synthetic */ q73 b;
+    public final /* synthetic */ w45 c;
 
-    public /* synthetic */ p73(u73 u73Var, byte b) {
+    public /* synthetic */ p73(q73 q73Var, w45 w45Var, byte b) {
         this.a = b;
-        this.b = u73Var;
+        this.b = q73Var;
+        this.c = w45Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        u73 u73Var = this.b;
+        w45 w45Var = this.c;
+        q73 q73Var = this.b;
         switch (b) {
             case 0:
-                u73Var.getClass();
-                u73Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                q73Var.e().b(w45Var);
+                break;
+            case 1:
+                q73Var.e().b(w45Var);
                 break;
             default:
-                u73Var.a.invalidate();
+                q73Var.e().b(w45Var);
                 break;
         }
     }

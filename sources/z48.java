@@ -1,7 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface z48 {
-    void setOffset(float f);
+import android.graphics.ImageDecoder;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z48 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new c58());
+    }
 }

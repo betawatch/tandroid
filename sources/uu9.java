@@ -1,15 +1,28 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uu9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yu9 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class uu9 {
-    public final TL_iv.RichText a;
-    public final int b;
+    public /* synthetic */ uu9(yu9 yu9Var, byte b) {
+        this.a = b;
+        this.b = yu9Var;
+    }
 
-    public uu9(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yu9 yu9Var = this.b;
+        switch (b) {
+            case 0:
+                yu9Var.U0();
+                break;
+            default:
+                yu9Var.g2.O(true);
+                cn.h3(new uu9(yu9Var, (byte) 0), 150L);
+                break;
+        }
     }
 }

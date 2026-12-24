@@ -1,53 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qc0 extends jca {
-    public boolean f2;
-    public final /* synthetic */ xc0 g2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class qc0 {
+    public final String a;
+    public final ArrayList b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qc0(xc0 xc0Var, xc0 xc0Var2, Activity activity, int i) {
-        super(xc0Var2, activity, false, null, 4, true, null, 16, i);
-        this.g2 = xc0Var;
-        this.f2 = true;
+    public qc0(String str, ArrayList arrayList) {
+        if (str == null) {
+            uod.j("Null userAgent");
+            throw null;
+        }
+        this.a = str;
+        this.b = arrayList;
     }
 
-    @Override // jca
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        TLRPC.TL_emojiList tL_emojiList;
-        boolean z;
-        int i2;
-        boolean z2 = this.S;
-        xc0 xc0Var = this.g2;
-        if (z2) {
-            i2 = ((e) xc0Var).currentAccount;
-            tL_emojiList = uz6.e0(i2).M1;
-        } else {
-            i = ((e) xc0Var).currentAccount;
-            tL_emojiList = uz6.e0(i).N1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (tL_emojiList != null) {
-            z = tL_emojiList.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
-        } else {
-            z = false;
+        if (!(obj instanceof qc0)) {
+            return false;
         }
-        xc0Var.p0(z, l != null ? l.longValue() : 0L, document);
+        qc0 qc0Var = (qc0) obj;
+        return this.a.equals(qc0Var.a) && this.b.equals(qc0Var.b);
     }
 
-    @Override // jca, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.q(null);
-        }
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

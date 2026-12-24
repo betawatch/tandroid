@@ -1,91 +1,65 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
+import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wr3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wr3 implements cs3, ko9 {
+    public final /* synthetic */ es3 a;
 
-    public wr3(String str) {
-        setName(str);
-        start();
+    public /* synthetic */ wr3(es3 es3Var) {
+        this.a = es3Var;
     }
 
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                this.a.removeCallbacks(runnable);
-                return;
+    @Override // cs3
+    public final void a(mv6 mv6Var, ArrayList arrayList) {
+        es3 es3Var = this.a;
+        int i = es3Var.w0;
+        es3Var.x0 = arrayList;
+        es3Var.B0 = mv6Var;
+        for (int i2 = 0; i2 < es3Var.x0.size(); i2++) {
+            ds3 ds3Var = (ds3) es3Var.x0.get(i2);
+            TLObject tLObject = ds3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                pq7.v1(i).n4((TLRPC.User) ds3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                pq7.v1(i).f4((TLRPC.Chat) ds3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                pq7.v1(i).k4((TLRPC.EncryptedChat) ds3Var.a, true);
             }
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                if (((vr3) this.c.get(size)).b == runnable) {
-                    this.c.remove(size);
+        }
+        es3Var.G(null);
+        es3Var.f();
+    }
+
+    @Override // ko9
+    public final boolean d(int i, View view) {
+        TLRPC.User a2;
+        pp3 pp3Var = this.a.Y;
+        if (pp3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            gq3 gq3Var = pp3Var.a;
+            if (gq3Var.getParentActivity() != null && (a2 = gq3Var.getMessagesController().a2(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gq3Var.getParentActivity());
+                String M0 = xo6.M0(2131752158, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                efVar.X = cn.W2(xo6.a0("ChatHintsDeleteAlert", null, 2131752159, j03.m(0, a2.first_name, a2.last_name)));
+                alertDialog$Builder.j(xo6.M0(2131744305, null), new l32((Object) pp3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                gq3Var.showDialog(efVar);
+                TextView textView = (TextView) efVar.d(-1);
+                if (textView != null) {
+                    n9c.X(textView, l8c.k7, gq3Var.getResourceProvider());
                 }
             }
         }
-    }
-
-    public final void b(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        c(runnable, 0L);
-    }
-
-    public final boolean c(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                return this.a.postAtTime(runnable, max);
-            }
-            arrayList.add(new vr3(0, max, runnable));
-            return true;
-        }
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new ur3());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                vr3 vr3Var = (vr3) this.c.get(i);
-                boolean z = vr3Var.a;
-                if (!z) {
-                    handler.postAtTime(vr3Var.b, vr3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(vr3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, vr3Var.c);
-                }
-            }
-            this.c = null;
-            this.a = handler;
-        }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
+        return true;
     }
 }

@@ -1,10 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pc4 extends sd4 {
-    public static final /* synthetic */ int S = 0;
-    public ArrayList R;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pc4 extends c4 {
+    public static final Parcelable.Creator<pc4> CREATOR = new z8e((byte) 19);
+    public String a;
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof pc4) {
+            return tjf.a(this.a, ((pc4) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.s(parcel, r);
+    }
 }

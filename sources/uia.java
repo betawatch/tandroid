@@ -1,102 +1,81 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.util.SparseIntArray;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class uia extends ai9 {
-    public final /* synthetic */ k0c c;
-    public final /* synthetic */ List d;
-    public final /* synthetic */ pk7 e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ TLRPC.Peer h;
+public final class uia extends a64 {
+    public final /* synthetic */ int j0;
+    public final /* synthetic */ xja k0;
 
-    public uia(k0c k0cVar, List list, pk7 pk7Var, int i, TLRPC.Peer peer) {
-        this.c = k0cVar;
-        this.d = list;
-        this.e = pk7Var;
-        this.f = i;
-        this.h = peer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uia(xja xjaVar, Context context, h8c h8cVar, boolean z, boolean z2, int i, aha ahaVar, int i2, int i3) {
+        super(context, h8cVar, z, z2, false, true, i, ahaVar, i2, false);
+        this.k0 = xjaVar;
+        this.j0 = i3;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
+    @Override // a64
+    public final ColorFilter getEmojiColorFilter() {
+        return this.k0.o1;
+    }
+
+    @Override // a64
+    public final boolean h(int i) {
+        int i2;
+        mja mjaVar;
+        xja xjaVar = this.k0;
+        SparseIntArray sparseIntArray = xjaVar.B0;
+        if (xjaVar.B1) {
+            return false;
+        }
+        int i3 = this.j0;
+        if (i3 == 4 && i == 0) {
+            xjaVar.U = !xjaVar.U;
+            xjaVar.h0.setVisibility(8);
+            a64 a64Var = xjaVar.g0[xjaVar.U ? 1 : 0];
+            xjaVar.h0 = a64Var;
+            a64Var.setVisibility(0);
+            xjaVar.h0.x.setDrawable(getContext().getDrawable(xjaVar.U ? R.drawable.msg_emoji_stickers : R.drawable.msg_emoji_smiles));
+            xjaVar.h0.x.setContentDescription(xo6.M0(xjaVar.U ? 2131754751 : 2131751119, null));
+            xjaVar.A(true, false, false);
+            xjaVar.v0.g1(0, 0);
+            return true;
+        }
+        x54 x54Var = this.H;
+        int i4 = ((x54Var == null || !this.e0) ? 0 : 1) + 1;
+        if (x54Var != null && this.e0 && i == 1) {
+            i2 = xjaVar.n;
+        } else {
+            if ((i3 != 4 || i != 0) && i > 0) {
+                int i5 = i - i4;
+                if (sparseIntArray.indexOfKey(i5) >= 0) {
+                    i2 = sparseIntArray.get(i5);
+                }
+            }
+            i2 = 0;
+        }
+        xjaVar.t(i2, cn.M((i3 == 6 ? 7 : 0) - 2));
+        xjaVar.h0.j(i, true);
+        xjaVar.l0.N1 = true;
+        xjaVar.u(null, true, true);
+        pia piaVar = xjaVar.j0;
+        if (piaVar != null && (mjaVar = piaVar.n) != null) {
+            mjaVar.Q1(null);
+        }
         return true;
     }
 
-    @Override // gi9
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        yia yiaVar = (yia) cj9Var.a;
-        TLRPC.TL_sendAsPeer tL_sendAsPeer = (TLRPC.TL_sendAsPeer) this.d.get(i);
-        TLRPC.Peer peer = tL_sendAsPeer.peer;
-        long j = peer.channel_id;
-        long j2 = j != 0 ? -j : 0L;
-        if (j2 == 0) {
-            long j3 = peer.user_id;
-            if (j3 != 0) {
-                j2 = j3;
-            }
+    @Override // a64
+    public final void i(x54 x54Var) {
+        ValueAnimator valueAnimator = this.k0.Z1;
+        if (valueAnimator == null || valueAnimator.isRunning()) {
+            x54Var.setScaleX(0.0f);
+            x54Var.setScaleY(0.0f);
         }
-        TLRPC.Peer peer2 = this.h;
-        boolean z = true;
-        pk7 pk7Var = this.e;
-        if (j2 >= 0) {
-            TLRPC.User Z1 = pk7Var.Z1(Long.valueOf(j2));
-            if (Z1 != null) {
-                yiaVar.b.setText(moc.r(Z1));
-                yiaVar.c.setText(wi6.M0(2131742822, null));
-                yiaVar.a.setAvatar(Z1);
-            }
-            oxa oxaVar = yiaVar.a;
-            if (peer2 == null ? i != 0 : peer2.user_id != peer.user_id) {
-                z = false;
-            }
-            oxaVar.a(z, false);
-            return;
-        }
-        TLRPC.Chat M0 = pk7Var.M0(Long.valueOf(-j2));
-        if (M0 != null) {
-            if (tL_sendAsPeer.premium_required) {
-                StringBuilder sb = new StringBuilder();
-                String str = M0.title;
-                TextView textView = yiaVar.b;
-                sb.append((Object) TextUtils.ellipsize(str, textView.getPaint(), this.f - bm.M(100.0f), TextUtils.TruncateAt.END));
-                sb.append(" d");
-                SpannableString spannableString = new SpannableString(sb.toString());
-                gp2 gp2Var = new gp2(R.drawable.msg_mini_premiumlock, 0);
-                gp2Var.n = 1;
-                gp2Var.c(bm.M(14.0f));
-                gp2Var.a(p0c.w6);
-                spannableString.setSpan(gp2Var, spannableString.length() - 1, spannableString.length(), 33);
-                textView.setEllipsize(null);
-                textView.setText(spannableString);
-            } else {
-                yiaVar.b.setEllipsize(TextUtils.TruncateAt.END);
-                yiaVar.b.setText(M0.title);
-            }
-            yiaVar.c.setText(wi6.G(M0.participants_count, (!bf2.T(M0) || M0.megagroup) ? "Members" : "Subscribers", new Object[0]));
-            yiaVar.a.setAvatar(M0);
-        }
-        oxa oxaVar2 = yiaVar.a;
-        if (peer2 == null ? i != 0 : peer2.channel_id != peer.channel_id) {
-            z = false;
-        }
-        oxaVar2.a(z, false);
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        return new lh9(new yia(viewGroup.getContext(), this.c));
     }
 }

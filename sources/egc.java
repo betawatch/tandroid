@@ -1,36 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class egc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vpc b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ egc(vpc vpcVar, String str, byte b) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = str;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum egc extends rhc {
+    public egc() {
+        super("AfterAttributeName", 35);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                vpcVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                vpcVar.a(null, str);
-                break;
-            case 2:
-                vpcVar.a(null, str);
-                break;
-            default:
-                vpcVar.a(null, str);
-                break;
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        dgc dgcVar = rhc.b0;
+        if (d == 0) {
+            bfcVar.m(this);
+            bfcVar.i.u((char) 65533);
+            bfcVar.c = dgcVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    bfcVar.c = rhc.i0;
+                    return;
+                }
+                mfc mfcVar = rhc.a;
+                if (d == 65535) {
+                    bfcVar.l(this);
+                    bfcVar.c = mfcVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case j38.w0 /* 60 */:
+                        break;
+                    case j38.x0 /* 61 */:
+                        bfcVar.c = rhc.d0;
+                        break;
+                    case j38.y0 /* 62 */:
+                        bfcVar.k();
+                        bfcVar.c = mfcVar;
+                        break;
+                    default:
+                        bfcVar.i.A();
+                        on1Var.q();
+                        bfcVar.c = dgcVar;
+                        break;
+                }
+                return;
+            }
+            bfcVar.m(this);
+            bfcVar.i.A();
+            bfcVar.i.u(d);
+            bfcVar.c = dgcVar;
         }
     }
 }

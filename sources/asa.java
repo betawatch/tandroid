@@ -1,22 +1,39 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class asa extends ClippingImageView {
-    public final /* synthetic */ tra S;
+public final class asa implements View.OnClickListener {
+    public final /* synthetic */ qta a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ bsa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public asa(Context context, tra traVar) {
-        super(context);
-        this.S = traVar;
+    public asa(bsa bsaVar, qta qtaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = bsaVar;
+        this.a = qtaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.l1.getParentActivity());
+        String M0 = xo6.M0(2131743650, null);
+        ef efVar = alertDialog$Builder.a;
+        efVar.X = M0;
+        efVar.V = xo6.M0(2131754026, null);
+        alertDialog$Builder.j(xo6.M0(2131743655, null), new kl8((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+        this.c.showDialog(efVar);
+        TextView textView = (TextView) efVar.d(-1);
+        if (textView != null) {
+            n9c.X(textView, l8c.k7, null);
+        }
     }
 }

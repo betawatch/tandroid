@@ -1,38 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class d5f {
-    public static final void a(bs6 bs6Var, String str) {
-        bs6Var.l(bs6Var.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
-    }
+public final class d5f implements y68 {
+    public static final d5f a = new d5f();
+    public static final jj4 b = new jj4("inferenceCommonLogEvent", y50.o(ide.h(bde.class, new tbe(1))));
+    public static final jj4 c = new jj4("options", y50.o(ide.h(bde.class, new tbe(2))));
+    public static final jj4 d = new jj4("imageInfo", y50.o(ide.h(bde.class, new tbe(3))));
+    public static final jj4 e = new jj4("labelCount", y50.o(ide.h(bde.class, new tbe(4))));
+    public static final jj4 f = new jj4("highestConfidence", y50.o(ide.h(bde.class, new tbe(5))));
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            if (i != -1) {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                String str = i2 <= 0 ? "" : ".....";
-                String str2 = i3 >= charSequence.length() ? "" : ".....";
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length = charSequence.length();
-                if (i3 > length) {
-                    i3 = length;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
-            }
-            int length2 = charSequence.length() - 60;
-            if (length2 > 0) {
-                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
-            }
-        }
-        return charSequence;
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        dpf dpfVar = (dpf) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, dpfVar.a);
+        z68Var.a(c, dpfVar.b);
+        z68Var.a(d, dpfVar.c);
+        z68Var.a(e, null);
+        z68Var.a(f, null);
     }
 }

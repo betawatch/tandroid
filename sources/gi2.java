@@ -1,63 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gi2 implements wq6, l6a {
-    public final /* synthetic */ ii2 a;
+public abstract class gi2 extends FrameLayout {
+    public y5d a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public /* synthetic */ gi2(ii2 ii2Var) {
-        this.a = ii2Var;
-    }
+    public abstract void a(boolean z);
 
-    @Override // l6a
-    public final boolean M1(int i) {
-        return true;
-    }
-
-    @Override // l6a
-    public final kp6 N0() {
-        return null;
-    }
-
-    @Override // wq6
-    public final boolean c(xq6 xq6Var, boolean z) {
-        int intValue = ((Integer) xq6Var.getTag()).intValue();
-        ii2 ii2Var = this.a;
-        TLObject E = ii2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
+    public final void b(boolean z) {
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
         }
-        return ii2Var.E.i0((TLRPC.ChannelParticipant) E, !z, xq6Var);
+        if (z) {
+            setVisibility(0);
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new cv1(this, (byte) 12));
+        this.e.setInterpolator(m93.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 18, (Object) this, z));
+        this.e.start();
     }
 
-    @Override // l6a
-    public final kp6 m1() {
-        return null;
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
-    @Override // l6a
-    public final void q(int i) {
-        ii2 ii2Var = this.a;
-        ji2 ji2Var = ii2Var.E;
-        if (ii2Var.h.e()) {
-            return;
-        }
-        int i2 = ii2Var.r;
-        ii2Var.f();
-        if (ii2Var.r > i2) {
-            ji2Var.D0(i2);
-        }
-        if (ii2Var.s || ii2Var.r != 0 || i == 0) {
-            return;
-        }
-        ji2Var.b.e(false, true);
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.c;
     }
 
-    @Override // l6a
-    public final void k2(ArrayList arrayList) {
+    public void setShown(float f) {
+        this.b = f;
+        y5d y5dVar = this.a;
+        if (y5dVar != null) {
+            y5dVar.setPivotX(y5dVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(cn.V1(0.8f, 1.0f, f));
+            this.a.setScaleY(cn.V1(0.8f, 1.0f, f));
+        }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(y5d y5dVar) {
+        this.a = y5dVar;
+        addView(y5dVar, mgf.c(-1.0f, -1));
     }
 }

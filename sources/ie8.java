@@ -1,169 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ie8 extends Drawable {
-    public static final /* synthetic */ int j = 0;
-    public float a = bm.O(10.6665f);
-    public final boolean b;
-    public Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path g;
-    private final Path h;
-    public final om i;
+public final class ie8 extends h14 {
+    public final /* synthetic */ byte l2;
 
-    public ie8(int i, int i2, int i3, long j2) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        d();
-        om omVar = new om(bm.M(14.0f), null);
-        this.i = omVar;
-        omVar.j(j2, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ie8(Context context, byte b) {
+        super(context);
+        this.l2 = b;
     }
 
-    public static ie8 a(int i, int i2) {
-        if (i2 < 7) {
-            int[] iArr = p0c.l8;
-            return new ie8(p0c.v0(null, iArr[i2], false), p0c.v0(null, iArr[i2], false), p0c.v0(null, iArr[i2], false));
+    @Override // x04, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.l2;
+        return false;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.l2) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        gk7 gk7Var = pk7.u1(i).H3;
-        return b(gk7Var != null ? gk7Var.d(i2) : null, false);
-    }
-
-    public static ie8 b(fk7 fk7Var, boolean z) {
-        if (fk7Var == null) {
-            return new ie8(0, 0, 0);
-        }
-        return new ie8(fk7Var.f(), (!z || fk7Var.o(p0c.I.o())) ? fk7Var.g() : fk7Var.f(), z ? fk7Var.f() : fk7Var.i());
-    }
-
-    public static ie8 c(int i, int i2) {
-        gk7 gk7Var = pk7.u1(i).I3;
-        return b(gk7Var == null ? null : gk7Var.d(i2), true);
-    }
-
-    public final void d() {
-        this.h.rewind();
-        Path path = this.h;
-        float f = this.a;
-        path.addCircle(f, f, f, Path.Direction.CW);
-        this.g.rewind();
-        this.g.moveTo(this.a * 2.0f, 0.0f);
-        Path path2 = this.g;
-        float f2 = this.a;
-        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
-        this.g.lineTo(0.0f, this.a * 2.0f);
-        this.g.close();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
-        Paint paint = this.c;
-        if (paint != null) {
-            float f = this.a;
-            canvas.drawCircle(f, f, f, paint);
-        }
-        canvas.clipPath(this.h);
-        canvas.drawPaint(this.d);
-        canvas.drawPath(this.g, this.e);
-        if (this.b) {
-            RectF rectF = bm.P;
-            rectF.set(this.a - bm.M(3.66f), this.a - bm.M(3.66f), this.a + bm.M(3.66f), this.a + bm.M(3.66f));
-            float f2 = this.a;
-            canvas.rotate(45.0f, f2, f2);
-            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.f);
-        }
-        canvas.restore();
-        om omVar = this.i;
-        if (omVar != null) {
-            int M = bm.M(14.0f) / 2;
-            omVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-            omVar.draw(canvas);
-        }
-    }
-
-    public final void e(View view) {
-        om omVar = this.i;
-        if (view != null) {
-            if (omVar != null) {
-                omVar.l(view);
-            }
-            view.addOnAttachStateChangeListener(new id(this, (byte) 13));
-        } else if (omVar != null) {
-            omVar.b();
-            omVar.l(null);
-        }
-    }
-
-    public final void f(float f, int i) {
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.STROKE);
-        }
-        this.c.setStrokeWidth(f);
-        this.c.setColor(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public ie8(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        this.i = null;
-        d();
     }
 }

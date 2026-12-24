@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum xze implements crd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    b(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class xze implements y68 {
+    public static final xze a = new xze();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    xze(int i) {
-        this.a = i;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
     }
 
-    @Override // crd
-    public final int zza() {
-        return this.a;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

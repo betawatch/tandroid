@@ -1,33 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.ImageView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xc1 extends ImageView {
-    public final float a;
-    public final b61 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class xc1 {
+    public Serializable a;
+    public zc1 b;
+    public ev9 c;
+    public boolean d;
 
-    public xc1(Context context) {
-        super(context);
-        this.b = new b61(this);
-        this.a = 0.2f;
+    public final void a() {
+        this.d = true;
+        zc1 zc1Var = this.b;
+        if (zc1Var == null || !zc1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float a = this.b.a(this.a);
-        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.b.c(z);
+    public final void finalize() {
+        ev9 ev9Var;
+        zc1 zc1Var = this.b;
+        if (zc1Var != null) {
+            yc1 yc1Var = zc1Var.b;
+            if (!yc1Var.isDone()) {
+                yc1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
+        }
+        if (this.d || (ev9Var = this.c) == null) {
+            return;
+        }
+        ev9Var.k(null);
     }
 }

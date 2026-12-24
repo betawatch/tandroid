@@ -1,122 +1,40 @@
 // default package
 
-import android.view.KeyEvent;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class r32 extends jc5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ KeyEvent.Callback R;
+public final class r32 extends wt8 {
+    public final /* synthetic */ a27 a;
+    public final /* synthetic */ a52 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r32(hy4 hy4Var) {
-        super(3);
-        this.Q = (byte) 2;
-        this.R = hy4Var;
+    public r32(a52 a52Var, a27 a27Var) {
+        this.b = a52Var;
+        this.a = a27Var;
     }
 
-    @Override // cc6
-    public final boolean X0() {
-        switch (this.Q) {
-            case 3:
-                return ((ngb) this.R).M1 != null && wi6.a0;
-            default:
-                return super.X0();
+    @Override // wt8, cu8
+    public final void L(int i, n0d n0dVar, final boolean z, final int i2, int i3, final boolean z2) {
+        a52 a52Var = this.b;
+        a52Var.x4 = true;
+        if (a52Var.g3 == null) {
+            return;
         }
-    }
-
-    @Override // jc5, cc6, ni9
-    public final void a0(yj2 yj2Var, zi9 zi9Var) {
-        switch (this.Q) {
-            case 2:
-                super.a0(yj2Var, zi9Var);
-                hy4 hy4Var = (hy4) this.R;
-                if (hy4Var.V) {
-                    hy4Var.V = false;
-                    hy4Var.a();
-                    break;
-                }
-                break;
-            default:
-                super.a0(yj2Var, zi9Var);
-                break;
-        }
-    }
-
-    @Override // cc6, ni9
-    public final boolean e() {
-        switch (this.Q) {
-            case 1:
-                return !((ChatAttachAlertPhotoLayout) this.R).h1 && super.e();
-            default:
-                return super.e();
-        }
-    }
-
-    @Override // ni9
-    public final void u0(RecyclerView recyclerView, zi9 zi9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                q32 q32Var = new q32(this, recyclerView.getContext());
-                q32Var.a = i;
-                v0(q32Var);
-                break;
-            case 1:
-                a72 a72Var = new a72(this, recyclerView.getContext());
-                a72Var.a = i;
-                v0(a72Var);
-                break;
-            default:
-                super.u0(recyclerView, zi9Var, i);
-                break;
-        }
-    }
-
-    @Override // jc5, cc6, ni9
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override // cc6
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        switch (this.Q) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
-                boolean z = ChatAttachAlertPhotoLayout.Q1;
-                if (!chatAttachAlertPhotoLayout.C0()) {
-                    super.y0(zi9Var, iArr);
-                    break;
-                } else {
-                    int height = chatAttachAlertPhotoLayout.Q.getHeight() / 4;
-                    iArr[1] = height;
-                    iArr[0] = height;
-                    break;
-                }
-            default:
-                super.y0(zi9Var, iArr);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r32(i22 i22Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = i22Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r32(ngb ngbVar) {
-        super(5);
-        this.Q = (byte) 3;
-        this.R = ngbVar;
+        final a27 a27Var = this.a;
+        a27Var.s = n0dVar;
+        el.X(a52Var.Q2, 0L, a52Var.e0() + 1, new kyc() { // from class: q32
+            @Override // kyc
+            public final void a(Object obj) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
+                arrayList.clear();
+                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
+                hashMap.clear();
+                arrayList.add(0);
+                hashMap.put(0, a27Var);
+                r32.this.b.g3.J0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+            }
+        });
     }
 }

@@ -1,147 +1,79 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lm8 extends ctc {
-    public final /* synthetic */ byte q0;
-    public final /* synthetic */ tw7 r0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lm8 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jn8 b;
 
-    public /* synthetic */ lm8(tw7 tw7Var, byte b) {
-        this.q0 = b;
-        this.r0 = tw7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lm8(jn8 jn8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = jn8Var;
     }
 
-    @Override // ctc
-    public final void f0() {
-        byte b = this.q0;
-        tw7 tw7Var = this.r0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        jn8 jn8Var = this.b;
         switch (b) {
             case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.r1(false);
+                if (jn8Var.j2.getVisibility() == 0 && jn8Var.j2.getLayoutParams().width != (x = (int) (((jn8Var.e2.getX() + jn8Var.e2.getMeasuredWidth()) - jn8Var.j2.getX()) + cn.M(10.0f)))) {
+                    jn8Var.j2.getLayoutParams().width = x;
+                    jn8Var.j2.invalidate();
+                    jn8Var.j2.requestLayout();
                 }
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(false);
-                    break;
-                }
+                super.dispatchDraw(canvas);
                 break;
-            default:
-                super.f0();
-                ((SecretMediaViewer) tw7Var).V.a(false, true);
-                break;
-        }
-    }
-
-    @Override // ctc
-    public final void g0() {
-        byte b = this.q0;
-        tw7 tw7Var = this.r0;
-        switch (b) {
-            case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.r1(true);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(true);
-                    break;
-                }
-                break;
-            default:
-                super.g0();
-                ((SecretMediaViewer) tw7Var).V.a(true, true);
-                break;
-        }
-    }
-
-    @Override // ctc
-    public final void o0(long j) {
-        switch (this.q0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.r0;
-                if (photoViewer.s1) {
-                    photoViewer.C1(j);
-                }
-                if (!photoViewer.V8) {
-                    gp.F(j);
-                    break;
-                }
-                break;
-            default:
-                super.o0(j);
-                break;
-        }
-    }
-
-    @Override // ctc, oq8
-    public final void onRenderedFirstFrame() {
-        bq8 f;
-        switch (this.q0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.r0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
-                }
-                photoViewer.O2();
-                if (!gp.w() && !photoViewer.r) {
-                    z = false;
-                }
-                s0(z);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    o94 o94Var = this.d;
-                    float f2 = 1.0f;
-                    if (o94Var != null && (f = o94Var.f()) != null) {
-                        f2 = f.a;
-                    }
-                    gp.B(f2);
-                    break;
-                }
-                break;
-            default:
-                super.onRenderedFirstFrame();
-                break;
-        }
-    }
-
-    @Override // ctc
-    public final void t0(boolean z) {
-        switch (this.q0) {
             case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.r0).V.a(z, true);
-                break;
-            default:
-                super.t0(z);
-                break;
-        }
-    }
-
-    @Override // ctc
-    public final void u0(float f) {
-        switch (this.q0) {
-            case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.r0).V8) {
-                    gp.B(f);
+                super.dispatchDraw(canvas);
+                if (jn8Var.h1 && jn8Var.v0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - jn8Var.v0.c()) - cn.M(6.0f), 0.0f);
+                    float f = jn8Var.x0.f(false, jn8Var.z0 ? 1.0f : 0.0f);
+                    canvas.scale(f, f, jn8Var.v0.c() / 2.0f, cn.M(20.0f));
+                    jp jpVar = jn8Var.v0;
+                    jpVar.C = j38.d4;
+                    jpVar.draw(canvas);
+                    canvas.restore();
                     break;
                 }
                 break;
             default:
-                super.u0(f);
+                super.dispatchDraw(canvas);
+                if (jn8Var.h1 && jn8Var.u0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - jn8Var.u0.c()) - cn.M(6.0f), 0.0f);
+                    float f2 = jn8Var.w0.f(false, jn8Var.y0 ? 1.0f : 0.0f);
+                    canvas.scale(f2, f2, jn8Var.u0.c() / 2.0f, cn.M(20.0f));
+                    jp jpVar2 = jn8Var.u0;
+                    jpVar2.C = j38.d4;
+                    jpVar2.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
                 break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        jn8 jn8Var = this.b;
+        switch (b) {
+            case 1:
+                return drawable == jn8Var.v0 || super.verifyDrawable(drawable);
+            case 2:
+                return drawable == jn8Var.u0 || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
     }
 }

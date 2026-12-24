@@ -1,123 +1,57 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ch0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ch0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h8c b;
+    public final /* synthetic */ Context c;
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ch0(String str, char[] cArr, byte[] bArr, boolean z) {
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (dy5.a[roundingMode2.ordinal()]) {
-                    case 1:
-                        r7f.b((length > 0) & (((length + (-1)) & length) == 0));
-                    case 2:
-                    case 3:
-                        i = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
-                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
-                        break;
-                    default:
-                        ad5.h();
-                        break;
+    public /* synthetic */ ch0(yq3 yq3Var, h8c h8cVar, Context context) {
+        this.a = (byte) 1;
+        this.b = h8cVar;
+        this.c = context;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h8c h8cVar = this.b;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                new tib(context, h8cVar).show();
+                break;
+            case 1:
+                ef[] efVarArr = new ef[1];
+                SpannableStringBuilder U2 = cn.U2(cn.L2(xo6.M0(2131754128, null), h8cVar, new sk0(efVarArr, (byte) 8)));
+                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(U2);
+                while (matcher.find()) {
+                    U2.setSpan(new pm(efVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
                 }
-                this.d = i;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
-                int i2 = 1 << (3 - numberOfTrailingZeros);
-                this.e = i2;
-                this.f = i >> numberOfTrailingZeros;
-                this.c = cArr.length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i2];
-                for (int i3 = 0; i3 < this.f; i3++) {
-                    int i4 = this.d;
-                    RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[l4f.b(i3 << 3, i4)] = true;
-                }
-                this.h = z;
-            }
-            vi6.i(ho4.n(length, "x (", ") must be > 0"));
-            i = 0;
-            this.d = i;
-            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
-            int i22 = 1 << (3 - numberOfTrailingZeros2);
-            this.e = i22;
-            this.f = i >> numberOfTrailingZeros2;
-            this.c = cArr.length - 1;
-            this.g = bArr;
-            boolean[] zArr2 = new boolean[i22];
-            while (i3 < this.f) {
-            }
-            this.h = z;
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h8cVar, context);
+                String M0 = xo6.M0(2131754127, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                efVar.X = U2;
+                alertDialog$Builder.j(xo6.M0(2131754129, null), null);
+                efVarArr[0] = alertDialog$Builder.o();
+                break;
+            default:
+                ied.V0(context, h8cVar);
+                break;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ch0)) {
-            return false;
-        }
-        ch0 ch0Var = (ch0) obj;
-        return this.h == ch0Var.h && Arrays.equals(this.b, ch0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ch0(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                vi6.i(zdf.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                vi6.i(zdf.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    public /* synthetic */ ch0(Context context, h8c h8cVar, byte b) {
+        this.a = b;
+        this.c = context;
+        this.b = h8cVar;
     }
 }

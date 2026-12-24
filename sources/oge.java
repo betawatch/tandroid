@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class oge implements m08 {
-    public static final oge a = new oge();
-
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
+public final class oge extends lfe {
+    @Override // lfe
+    public final void a(long j, Object obj) {
+        ((x2e) ((dde) kse.l(j, obj))).a = false;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // lfe
+    public final void b(mbe mbeVar, mbe mbeVar2, long j) {
+        dde ddeVar = (dde) kse.l(j, mbeVar);
+        dde ddeVar2 = (dde) kse.l(j, mbeVar2);
+        int size = ddeVar.size();
+        int size2 = ddeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((x2e) ddeVar).a) {
+                ddeVar = ddeVar.i(size2 + size);
+            }
+            ddeVar.addAll(ddeVar2);
         }
-        throw null;
+        if (size > 0) {
+            ddeVar2 = ddeVar;
+        }
+        kse.d(j, mbeVar, ddeVar2);
     }
 }

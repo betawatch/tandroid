@@ -1,49 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class gqd implements nrd {
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public gqd(int i) {
-        this.a = i;
+public final class gqd extends fqd {
+    public gqd() {
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return nrd.class;
+    @Override // fqd, hqd
+    public void c(int i, b36 b36Var) {
+        this.c.setInsets(qqd.a(i), b36Var.d());
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof nrd)) {
-            return false;
-        }
-        nrd nrdVar = (nrd) obj;
-        return this.a == nrdVar.zza() && hrd.a.equals(nrdVar.zzb());
+    @Override // fqd, hqd
+    public void d(int i, b36 b36Var) {
+        this.c.setInsetsIgnoringVisibility(qqd.a(i), b36Var.d());
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (hrd.a.hashCode() ^ 2041407134);
+    @Override // fqd, hqd
+    public void j(int i, boolean z) {
+        this.c.setVisible(qqd.a(i), z);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hrd.a + ')';
-    }
-
-    @Override // nrd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // nrd
-    public final hrd zzb() {
-        return hrd.a;
+    public gqd(rqd rqdVar) {
+        super(rqdVar);
     }
 }

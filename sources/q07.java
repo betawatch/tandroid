@@ -1,26 +1,23 @@
 // default package
 
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class q07 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+public final class q07 {
+    public static final q07 i = new q07(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final js d = new js();
+    public long h = -9223372036854775807L;
 
-    public static synchronized void a(String str) {
-        synchronized (q07.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (q07.class) {
-            str = b;
-        }
-        return str;
+    public q07(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

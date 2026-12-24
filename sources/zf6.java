@@ -1,23 +1,27 @@
 // default package
 
-import java.util.concurrent.ConcurrentLinkedQueue;
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class zf6 {
-    public final me5 a;
-    public boolean c;
-    public volatile boolean d;
-    public Thread e;
-    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
-    public long f = 1;
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final psa c;
 
-    public zf6(me5 me5Var) {
-        this.a = me5Var;
+    static {
+        String str = ayc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    public static boolean a() {
-        return DictationAsr.a0() && pk7.e1().getBoolean("asr_live_captions", false);
+    public zf6(int i, long j, psa psaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = psaVar;
     }
 }

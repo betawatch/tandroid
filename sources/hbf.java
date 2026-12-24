@@ -1,161 +1,125 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class hbf {
-    public static final ql6 j = new ql6("ApplicationAnalytics", null);
-    public final jpe a;
-    public final upd b;
-    public final hjf c;
-    public final SharedPreferences f;
-    public qff g;
-    public we1 h;
-    public boolean i;
-    public final yj9 e = new yj9(Looper.getMainLooper(), (byte) 3);
-    public final uvd d = new uvd((Object) this, (byte) 3);
-
-    public hbf(SharedPreferences sharedPreferences, jpe jpeVar, upd updVar, Bundle bundle, String str) {
-        this.f = sharedPreferences;
-        this.a = jpeVar;
-        this.b = updVar;
-        this.c = new hjf(str, bundle);
-    }
-
-    public static void a(hbf hbfVar, int i) {
-        j.b("log session ended with error = %d", Integer.valueOf(i));
-        hbfVar.c();
-        hbfVar.a.a(hbfVar.c.a(hbfVar.g, i), xw7.E3);
-        hbfVar.e.removeCallbacks(hbfVar.d);
-        if (hbfVar.i) {
-            return;
-        }
-        hbfVar.g = null;
-    }
-
-    public static void b(hbf hbfVar) {
-        qff qffVar = hbfVar.g;
-        SharedPreferences sharedPreferences = hbfVar.f;
-        qffVar.getClass();
-        if (sharedPreferences == null) {
-            return;
-        }
-        qff.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putString("application_id", qffVar.b);
-        edit.putString("receiver_metrics_id", qffVar.c);
-        edit.putLong("analytics_session_id", qffVar.d);
-        edit.putInt("event_sequence_number", qffVar.e);
-        edit.putString("receiver_session_id", qffVar.f);
-        edit.putInt("device_capabilities", qffVar.g);
-        edit.putString("device_model_name", qffVar.h);
-        edit.putInt("analytics_session_start_type", qffVar.j);
-        edit.putBoolean("is_output_switcher_enabled", qffVar.i);
-        edit.apply();
-    }
-
-    public final void c() {
-        CastDevice castDevice;
-        qff qffVar;
-        if (!f()) {
-            ql6 ql6Var = j;
-            Log.w(ql6Var.a, ql6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
-            d();
-            return;
-        }
-        we1 we1Var = this.h;
-        if (we1Var != null) {
-            saf.e("Must be called from the main thread.");
-            castDevice = we1Var.k;
-        } else {
-            castDevice = null;
-        }
-        if (castDevice != null) {
-            String str = castDevice.x;
-            if (!TextUtils.equals(this.g.c, str) && (qffVar = this.g) != null) {
-                qffVar.c = str;
-                qffVar.g = castDevice.r;
-                qffVar.h = castDevice.e;
+public abstract class hbf {
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x009a, code lost:
+    
+        if (r1.c(r11, r0) == r5) goto L37;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0071 A[Catch: all -> 0x00a9, TryCatch #0 {all -> 0x00a9, blocks: (B:12:0x002f, B:14:0x0056, B:17:0x0069, B:19:0x0071, B:21:0x0077, B:23:0x007d, B:24:0x0085, B:27:0x008c, B:29:0x0086, B:38:0x0041, B:41:0x004c), top: B:7:0x0021 }] */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a1  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:28:0x009a -> B:13:0x009d). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(jv4 jv4Var, x59 x59Var, boolean z, y13 y13Var) {
+        kv4 kv4Var;
+        int i;
+        z31 z31Var;
+        z31 z31Var2;
+        jv4 jv4Var2;
+        try {
+            if (y13Var instanceof kv4) {
+                kv4Var = (kv4) y13Var;
+                int i2 = kv4Var.f;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    kv4Var.f = i2 - TLObject.FLAG_31;
+                    Object obj = kv4Var.e;
+                    i = kv4Var.f;
+                    CancellationException cancellationException = null;
+                    t23 t23Var = t23.a;
+                    if (i != 0) {
+                        jmf.b(obj);
+                        if (jv4Var instanceof acc) {
+                            throw ((acc) jv4Var).a;
+                        }
+                        a41 a41Var = x59Var.e;
+                        a41Var.getClass();
+                        z31Var = new z31(a41Var);
+                        kv4Var.a = jv4Var;
+                        kv4Var.b = x59Var;
+                        kv4Var.c = z31Var;
+                        kv4Var.d = z;
+                        kv4Var.f = 1;
+                        obj = z31Var.b(kv4Var);
+                        if (obj != t23Var) {
+                        }
+                        return t23Var;
+                    }
+                    if (i != 1) {
+                        if (i != 2) {
+                            w5c.h("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        z = kv4Var.d;
+                        z31Var2 = kv4Var.c;
+                        x59Var = kv4Var.b;
+                        jv4Var2 = kv4Var.a;
+                        jmf.b(obj);
+                        jv4 jv4Var3 = jv4Var2;
+                        z31Var = z31Var2;
+                        jv4Var = jv4Var3;
+                        kv4Var.a = jv4Var;
+                        kv4Var.b = x59Var;
+                        kv4Var.c = z31Var;
+                        kv4Var.d = z;
+                        kv4Var.f = 1;
+                        obj = z31Var.b(kv4Var);
+                        if (obj != t23Var) {
+                            z31 z31Var3 = z31Var;
+                            jv4Var2 = jv4Var;
+                            z31Var2 = z31Var3;
+                            if (!((Boolean) obj).booleanValue()) {
+                                if (z) {
+                                    x59Var.cancel(null);
+                                }
+                                return nuc.a;
+                            }
+                            Object obj2 = z31Var2.a;
+                            e36 e36Var = c41.p;
+                            if (obj2 != e36Var) {
+                                z31Var2.a = e36Var;
+                                if (obj2 == c41.l) {
+                                    Throwable l = z31Var2.c.l();
+                                    int i3 = w9b.a;
+                                    throw l;
+                                }
+                            } else {
+                                w5c.h("`hasNext()` has not been invoked");
+                                obj2 = null;
+                            }
+                            kv4Var.a = jv4Var2;
+                            kv4Var.b = x59Var;
+                            kv4Var.c = z31Var2;
+                            kv4Var.d = z;
+                            kv4Var.f = 2;
+                        }
+                        return t23Var;
+                    }
+                    z = kv4Var.d;
+                    z31Var2 = kv4Var.c;
+                    x59Var = kv4Var.b;
+                    jv4Var2 = kv4Var.a;
+                    jmf.b(obj);
+                    if (!((Boolean) obj).booleanValue()) {
+                    }
+                }
             }
+            if (i != 0) {
+            }
+        } finally {
         }
-        saf.h(this.g);
-    }
-
-    public final void d() {
-        CastDevice castDevice;
-        qff qffVar;
-        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
-        qff qffVar2 = new qff(this.b);
-        qff.l++;
-        this.g = qffVar2;
-        we1 we1Var = this.h;
-        qffVar2.i = we1Var != null && we1Var.g.f;
-        ql6 ql6Var = se1.l;
-        saf.e("Must be called from the main thread.");
-        se1 se1Var = se1.n;
-        saf.h(se1Var);
-        saf.e("Must be called from the main thread.");
-        qffVar2.b = se1Var.e.a;
-        we1 we1Var2 = this.h;
-        if (we1Var2 == null) {
-            castDevice = null;
-        } else {
-            saf.e("Must be called from the main thread.");
-            castDevice = we1Var2.k;
-        }
-        if (castDevice != null && (qffVar = this.g) != null) {
-            qffVar.c = castDevice.x;
-            qffVar.g = castDevice.r;
-            qffVar.h = castDevice.e;
-        }
-        qff qffVar3 = this.g;
-        saf.h(qffVar3);
-        we1 we1Var3 = this.h;
-        qffVar3.j = we1Var3 != null ? we1Var3.e() : 0;
-        saf.h(this.g);
-    }
-
-    public final void e() {
-        this.e.postDelayed(this.d, 300000L);
-    }
-
-    public final boolean f() {
-        String str;
-        ql6 ql6Var = j;
-        if (this.g == null) {
-            ql6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
-            return false;
-        }
-        ql6 ql6Var2 = se1.l;
-        saf.e("Must be called from the main thread.");
-        se1 se1Var = se1.n;
-        saf.h(se1Var);
-        saf.e("Must be called from the main thread.");
-        String str2 = se1Var.e.a;
-        if (str2 == null || (str = this.g.b) == null || !TextUtils.equals(str, str2)) {
-            ql6Var.b("The analytics session doesn't match the application ID %s", str2);
-            return false;
-        }
-        saf.h(this.g);
-        return true;
-    }
-
-    public final boolean g(String str) {
-        String str2;
-        if (!f()) {
-            return false;
-        }
-        saf.h(this.g);
-        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
-            return true;
-        }
-        j.b("The analytics session doesn't match the receiver session ID %s.", str);
-        return false;
+        kv4Var = new kv4(y13Var);
+        Object obj3 = kv4Var.e;
+        i = kv4Var.f;
+        CancellationException cancellationException2 = null;
+        t23 t23Var2 = t23.a;
     }
 }

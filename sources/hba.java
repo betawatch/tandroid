@@ -1,12 +1,228 @@
 // default package
 
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class hba extends qe3 {
-    @Override // qe3
-    public final float A(View view) {
-        return view instanceof nba ? 0.6f : 0.0f;
+public final class hba extends oa {
+    public final /* synthetic */ SaveToGallerySettingsActivity d;
+
+    public hba(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.d = saveToGallerySettingsActivity;
+    }
+
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        int i = vp9Var.f;
+        return i == 1 || i == 2 || i == 4 || i == 6;
+    }
+
+    @Override // zo9
+    public final int b() {
+        return this.d.s.size();
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        return ((iba) this.d.s.get(i)).a;
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        String str;
+        View view = vp9Var.a;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((iba) arrayList.get(i)).a == 1) {
+            ((c5c) view).setNeedDivider(saveToGallerySettingsActivity.w.size() > 0);
+            return;
+        }
+        if (((iba) arrayList.get(i)).a == 6) {
+            g5c g5cVar = (g5c) view;
+            lba j0 = saveToGallerySettingsActivity.j0();
+            if (i == saveToGallerySettingsActivity.e) {
+                g5cVar.f(xo6.M0(2131745479, null), j0.a, true);
+                int i2 = l8c.Uj;
+                g5cVar.c(saveToGallerySettingsActivity.getThemedColor(i2), R.drawable.msg_filled_data_photos);
+                saveToGallerySettingsActivity.i0(g5cVar, i2);
+                return;
+            }
+            g5cVar.f(xo6.M0(2131745472, null), j0.b, false);
+            int i3 = l8c.Rj;
+            g5cVar.c(saveToGallerySettingsActivity.getThemedColor(i3), R.drawable.msg_filled_data_videos);
+            saveToGallerySettingsActivity.i0(g5cVar, i3);
+            return;
+        }
+        if (((iba) arrayList.get(i)).a == 7) {
+            s5c s5cVar = (s5c) view;
+            if (i != saveToGallerySettingsActivity.h) {
+                s5cVar.setText(((iba) arrayList.get(i)).d);
+                return;
+            }
+            long j = saveToGallerySettingsActivity.j0().c;
+            if (saveToGallerySettingsActivity.c != null) {
+                s5cVar.setText(xo6.a0("SaveToGalleryVideoHintCurrent", null, 2131745475, new Object[0]));
+                return;
+            }
+            int i4 = saveToGallerySettingsActivity.a;
+            if (i4 == 1) {
+                s5cVar.setText(xo6.a0("SaveToGalleryVideoHintUser", null, 2131745473, new Object[0]));
+                return;
+            } else if (i4 == 4) {
+                s5cVar.setText(xo6.a0("SaveToGalleryVideoHintChannels", null, 2131745476, new Object[0]));
+                return;
+            } else {
+                if (i4 == 2) {
+                    s5cVar.setText(xo6.a0("SaveToGalleryVideoHintGroup", null, 2131745474, new Object[0]));
+                    return;
+                }
+                return;
+            }
+        }
+        if (((iba) arrayList.get(i)).a == 5) {
+            ((xr5) view).setText(((iba) arrayList.get(i)).d);
+            return;
+        }
+        if (((iba) arrayList.get(i)).a == 2) {
+            ewc ewcVar = (ewc) view;
+            kba kbaVar = ((iba) arrayList.get(i)).c;
+            TLObject e2 = saveToGallerySettingsActivity.getMessagesController().e2(kbaVar.d);
+            if (e2 instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) e2;
+                str = user.self ? xo6.M0(2131745460, null) : j03.m(0, user.first_name, user.last_name);
+            } else {
+                str = e2 instanceof TLRPC.Chat ? ((TLRPC.Chat) e2).title : null;
+            }
+            ewcVar.setSelfAsSavedMessages(true);
+            StringBuilder sb = new StringBuilder();
+            if (kbaVar.a()) {
+                if (kbaVar.a) {
+                    sb.append(xo6.M0(2131745479, null));
+                }
+                if (kbaVar.b) {
+                    if (sb.length() != 0) {
+                        sb.append(", ");
+                    }
+                    long j2 = kbaVar.c;
+                    if (j2 <= 0 || j2 >= 4194304000L) {
+                        sb.append(xo6.a0("SaveToGalleryVideos", null, 2131745472, new Object[0]));
+                    } else {
+                        sb.append(xo6.a0("SaveToGalleryVideosUpTo", null, 2131745471, cn.j0(j2, true, false)));
+                    }
+                }
+            } else {
+                sb.append(xo6.M0(2131745480, null));
+            }
+            ewcVar.d(e2, str, sb, i == arrayList.size() - 1 || ((iba) arrayList.get(i + 1)).a == 2);
+        }
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        int i2;
+        TLObject N0;
+        int i3;
+        View view;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
+        View view2 = null;
+        switch (i) {
+            case 1:
+                c5c c5cVar = new c5c(viewGroup.getContext());
+                c5cVar.o(R.drawable.msg_contact_add, xo6.M0(2131747485, null), true);
+                c5cVar.g(l8c.p6, l8c.o6);
+                n9c.h(l8c.X5, null, c5cVar);
+                view2 = c5cVar;
+                break;
+            case 2:
+                View ewcVar = new ewc(4, 0, null, viewGroup.getContext(), false, false);
+                n9c.h(l8c.X5, null, ewcVar);
+                view2 = ewcVar;
+                break;
+            case 3:
+                view = new qva(viewGroup.getContext(), (dg9) null);
+                view2 = view;
+                break;
+            case 4:
+                c5c c5cVar2 = new c5c(viewGroup.getContext());
+                c5cVar2.k(xo6.M0(2131747477, null), false);
+                c5cVar2.g(-1, l8c.j7);
+                n9c.h(l8c.X5, null, c5cVar2);
+                view = c5cVar2;
+                view2 = view;
+                break;
+            case 5:
+                View xr5Var = new xr5(viewGroup.getContext());
+                n9c.h(l8c.X5, null, xr5Var);
+                view = xr5Var;
+                view2 = view;
+                break;
+            case 6:
+                View g5cVar = new g5c(viewGroup.getContext());
+                n9c.h(l8c.X5, null, g5cVar);
+                view = g5cVar;
+                view2 = view;
+                break;
+            case 7:
+                view2 = new s5c(viewGroup.getContext());
+                break;
+            case 8:
+                LinearLayout linearLayout = new LinearLayout(saveToGallerySettingsActivity.getParentActivity());
+                linearLayout.setOrientation(1);
+                dha dhaVar = new dha(saveToGallerySettingsActivity.getParentActivity());
+                FrameLayout frameLayout = new FrameLayout(saveToGallerySettingsActivity.getParentActivity());
+                jba jbaVar = new jba(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
+                jbaVar.setTextSize(cn.M(13.0f));
+                jbaVar.setText(cn.j0(524288L, true, false));
+                frameLayout.addView(jbaVar, mgf.e(-2, -2, 83));
+                jba jbaVar2 = new jba(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
+                jbaVar2.setTextSize(cn.M(13.0f));
+                frameLayout.addView(jbaVar2, mgf.e(-2, -2, 81));
+                jba jbaVar3 = new jba(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
+                jbaVar3.setTextSize(cn.M(13.0f));
+                long j = 4194304000L;
+                jbaVar3.setText(cn.j0(4194304000L, true, false));
+                frameLayout.addView(jbaVar3, mgf.e(-2, -2, 85));
+                linearLayout.addView(frameLayout, mgf.t(-1, 20, 0, 21, 10, 21, 0));
+                linearLayout.addView(dhaVar, mgf.t(-1, 38, 0, 5, 0, 5, 4));
+                long j2 = saveToGallerySettingsActivity.j0().c;
+                if (j2 >= 0 && j2 <= 4194304000L) {
+                    j = j2;
+                }
+                dhaVar.setReportChanges(true);
+                dhaVar.setDelegate(new rq2((byte) 14, this, dhaVar, jbaVar, jbaVar2, jbaVar3, false));
+                dhaVar.setProgress(((float) j) > 7.340032E7f ? y50.B(j - 104857600, 4.0894464E9f, 0.3f, 0.7f) : ((j - 524288) / 1.0433331E8f) * 0.7f);
+                dhaVar.y.n(false, dhaVar.getProgress());
+                n9c.h(l8c.X5, null, linearLayout);
+                view2 = linearLayout;
+                break;
+            case 9:
+                dwc dwcVar = new dwc(saveToGallerySettingsActivity.getParentActivity(), saveToGallerySettingsActivity.getResourceProvider());
+                if (km3.D(saveToGallerySettingsActivity.b)) {
+                    i3 = ((e) saveToGallerySettingsActivity).currentAccount;
+                    N0 = pq7.v1(i3).a2(Long.valueOf(saveToGallerySettingsActivity.b));
+                } else {
+                    i2 = ((e) saveToGallerySettingsActivity).currentAccount;
+                    N0 = pq7.v1(i2).N0(Long.valueOf(-saveToGallerySettingsActivity.b));
+                }
+                dwcVar.a(null, N0);
+                n9c.h(l8c.X5, saveToGallerySettingsActivity.getResourceProvider(), dwcVar);
+                view = dwcVar;
+                view2 = view;
+                break;
+            case 10:
+                view = new qva(viewGroup.getContext(), (dg9) null);
+                view2 = view;
+                break;
+        }
+        return yz6.g(view2, view2, -1, -2);
     }
 }

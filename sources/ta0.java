@@ -1,31 +1,34 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ta0 extends l23 {
-    public final List a;
+public final class ta0 extends xn2 {
+    public final qa0 a;
 
-    public ta0(List list) {
-        this.a = list;
+    public ta0(qa0 qa0Var) {
+        this.a = qa0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof l23)) {
+        if (!(obj instanceof xn2)) {
             return false;
         }
-        return this.a.equals(((ta0) ((l23) obj)).a);
+        xn2 xn2Var = (xn2) obj;
+        Object obj2 = wn2.a;
+        if (obj2.equals(obj2)) {
+            return this.a.equals(((ta0) xn2Var).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((wn2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        return "ClientInfo{clientType=" + wn2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

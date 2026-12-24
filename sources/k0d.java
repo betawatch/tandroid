@@ -1,55 +1,37 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class k0d {
-    public float a;
-    public float b;
+public final class k0d extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public l0d b;
+    public byte c;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = j0d.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        if (i == 2) {
-            return 0.0f;
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
         }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        ze8.h();
-        return 0.0f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (TextUtils.isEmpty(this.a)) {
+            return;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
-            }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
-        }
-        return displaySize;
+        outputSerializedData.writeString(this.a);
     }
 }

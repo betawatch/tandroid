@@ -1,24 +1,23 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum e26 {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(w61.class, w61.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class e26 extends c4 {
+    public static final Parcelable.Creator<e26> CREATOR = new gre((byte) 7);
 
-    public final Class a;
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof e26);
+    }
 
-    e26(Class cls, Serializable serializable) {
-        this.a = cls;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        umf.s(parcel, umf.r(parcel, 20293));
     }
 }

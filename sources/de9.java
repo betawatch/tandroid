@@ -1,38 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class de9 extends mf0 {
-    public final /* synthetic */ boolean H;
-    public final /* synthetic */ ee9 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public de9(ee9 ee9Var, Context context, int i) {
-        super(context);
-        this.I = ee9Var;
-        this.H = i;
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        ee9 ee9Var = this.I;
-        u92 u92Var = ee9Var.F;
-        ld7 ld7Var = ee9.I;
-        if (!this.H) {
-            super.onDraw(canvas);
-        } else {
-            u92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            oib.h(ee9Var.E, canvas, getImageReceiver(), u92Var);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface de9 {
+    int a();
 }

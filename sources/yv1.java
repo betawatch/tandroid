@@ -1,32 +1,51 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class yv1 extends xxa {
-    public boolean O0;
-    public final /* synthetic */ zv1 P0;
+public final /* synthetic */ class yv1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fi7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yv1(zv1 zv1Var, Activity activity) {
-        super(activity);
-        this.P0 = zv1Var;
-        this.O0 = true;
+    public /* synthetic */ yv1(eqa eqaVar, fi7 fi7Var) {
+        this.a = (byte) 2;
+        this.b = fi7Var;
     }
 
-    @Override // xxa
-    public final void d(int i) {
-        super.d(i);
-        if (this.O0 && getVisibility() == 0) {
-            int M = bm.M(4.0f) + getTextWidth();
-            zv1 zv1Var = this.P0;
-            zv1Var.W2 = M;
-            NumberTextView numberTextView = zv1Var.V2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(M);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.Message message;
+        byte b = this.a;
+        fi7 fi7Var = this.b;
+        switch (b) {
+            case 0:
+                fi7Var.q = false;
+                break;
+            case 1:
+                rnc.f(fi7Var);
+                break;
+            case 2:
+                if (fi7Var != null && (message = fi7Var.k) != null) {
+                    message.reqId = 0;
+                    break;
+                }
+                break;
+            case 3:
+                i70 i70Var = (i70) l8c.Y4.remove(fi7Var);
+                if (i70Var != null) {
+                    i70Var.i = null;
+                    break;
+                }
+                break;
+            default:
+                j38.f(fi7Var.K1).k(j38.C1, fi7Var);
+                break;
         }
+    }
+
+    public /* synthetic */ yv1(fi7 fi7Var, byte b) {
+        this.a = b;
+        this.b = fi7Var;
     }
 }

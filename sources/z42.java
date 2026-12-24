@@ -1,110 +1,71 @@
 // default package
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class z42 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fc7 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ViewGroup d;
-    public final /* synthetic */ ai9 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class z42 extends View {
+    public final int a;
+    public final cb3 b;
+    public final id5 c;
+    public final id5 d;
+    public int e;
+    public int f;
 
-    public /* synthetic */ z42(ai9 ai9Var, ViewGroup viewGroup, fc7 fc7Var, boolean z, byte b) {
-        this.a = b;
-        this.e = ai9Var;
-        this.d = viewGroup;
-        this.b = fc7Var;
-        this.c = z;
+    public z42(Context context, int i, cb3 cb3Var) {
+        super(context);
+        this.c = new id5(2);
+        this.d = new id5(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = cb3Var;
+        this.a = i;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        ai9 ai9Var = this.e;
-        ViewGroup viewGroup = this.d;
-        fc7 fc7Var = this.b;
-        boolean z = this.c;
-        switch (b) {
-            case 0:
-                jqa jqaVar = (jqa) viewGroup;
-                jqaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                a52 a52Var = (a52) ai9Var;
-                nk4 nk4Var = a52Var.I;
-                b52 b52Var = a52Var.Y;
-                if (!b52Var.d.h2.L()) {
-                    jqaVar.b(false, z);
-                    break;
-                } else {
-                    int i1 = fc7Var.i1();
-                    nk4Var.a = fc7.E0(fc7Var.k);
-                    nk4Var.b = i1;
-                    jqaVar.b(b52Var.i0.containsKey(nk4Var), z);
-                    break;
-                }
-            case 1:
-                ii3 ii3Var = (ii3) viewGroup;
-                ii3Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                vk4 vk4Var = ((ok4) ai9Var).c;
-                if (!vk4Var.p0.m()) {
-                    ii3Var.b0(false, z);
-                    break;
-                } else {
-                    nk4 nk4Var2 = vk4Var.T;
-                    int i12 = fc7Var.i1();
-                    nk4Var2.a = fc7.E0(fc7Var.k);
-                    nk4Var2.b = i12;
-                    ii3Var.b0(vk4Var.p0.b(vk4Var.T), z);
-                    break;
-                }
-            case 2:
-                jqa jqaVar2 = (jqa) viewGroup;
-                jqaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
-                vk4 vk4Var2 = ((qk4) ai9Var).w;
-                if (!vk4Var2.p0.m()) {
-                    jqaVar2.b(false, z);
-                    break;
-                } else {
-                    nk4 nk4Var3 = vk4Var2.T;
-                    int i13 = fc7Var.i1();
-                    nk4Var3.a = fc7.E0(fc7Var.k);
-                    nk4Var3.b = i13;
-                    jqaVar2.b(vk4Var2.p0.b(vk4Var2.T), z);
-                    break;
-                }
-            case 3:
-                fqa fqaVar = (fqa) viewGroup;
-                fqaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                vk4 vk4Var3 = ((qk4) ai9Var).w;
-                if (!vk4Var3.p0.m()) {
-                    fqaVar.e(false, z);
-                    break;
-                } else {
-                    nk4 nk4Var4 = vk4Var3.T;
-                    int i14 = fc7Var.i1();
-                    nk4Var4.a = fc7.E0(fc7Var.k);
-                    nk4Var4.b = i14;
-                    fqaVar.e(vk4Var3.p0.b(vk4Var3.T), z);
-                    break;
-                }
-            default:
-                mqa mqaVar = (mqa) viewGroup;
-                mqaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                vk4 vk4Var4 = ((sk4) ai9Var).w;
-                if (!vk4Var4.p0.m()) {
-                    mqaVar.f(false, z);
-                    break;
-                } else {
-                    nk4 nk4Var5 = vk4Var4.T;
-                    int i15 = fc7Var.i1();
-                    nk4Var5.a = fc7.E0(fc7Var.k);
-                    nk4Var5.b = i15;
-                    mqaVar.f(vk4Var4.p0.b(vk4Var4.T), z);
-                    break;
-                }
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = m4d.a;
+        rqd a = f4d.a(this);
+        return a != null ? cn.J0(a, false).b : cn.m;
+    }
+
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
+            return;
         }
-        return true;
+        this.e = width;
+        this.f = statusBarInset;
+        int M = cn.M(12.0f) + statusBarInset;
+        id5 id5Var = this.c;
+        id5Var.c(M, 0);
+        id5Var.setBounds(0, 0, width, cn.M(52.0f) + statusBarInset);
+        id5 id5Var2 = this.d;
+        id5Var2.c(statusBarInset / 3, 0);
+        id5Var2.setBounds(0, 0, width, statusBarInset);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        cb3 cb3Var = this.b;
+        int q1 = l8c.q1(0.5f, l8c.u0(i, cb3Var));
+        id5 id5Var = this.c;
+        id5Var.b(q1);
+        id5Var.draw(canvas);
+        int q12 = l8c.q1(0.95f, l8c.u0(i, cb3Var));
+        id5 id5Var2 = this.d;
+        id5Var2.b(q12);
+        id5Var2.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

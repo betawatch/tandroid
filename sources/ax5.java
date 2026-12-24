@@ -1,31 +1,43 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ax5 extends InputConnectionWrapper {
-    public final /* synthetic */ cx5 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface ax5 {
+    boolean a();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ax5(InputConnection inputConnection, cx5 cx5Var) {
-        super(inputConnection, false);
-        this.a = cx5Var;
-    }
+    void b(boolean z, boolean z2);
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        pr4 pr4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            pr4Var = new pr4((Object) new dx5(inputContentInfo), (byte) 8);
-        }
-        if (this.a.a(pr4Var, i, bundle)) {
-            return true;
-        }
-        return super.commitContent(inputContentInfo, i, bundle);
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean f();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    fi7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean h();
+
+    boolean j();
 }

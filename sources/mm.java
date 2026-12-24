@@ -1,142 +1,174 @@
 // default package
 
-import android.os.Looper;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.URLSpan;
+import android.text.util.Linkify;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mm {
-    public HashMap a;
-    public HashMap b;
-    public HashSet c;
-    public c1 d;
-    public final int e;
+public final /* synthetic */ class mm implements cyc {
+    public final /* synthetic */ SpannableStringBuilder a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
 
-    public mm(int i) {
-        this.e = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ mm(SpannableStringBuilder spannableStringBuilder, int i, boolean z, boolean z2) {
+        this.a = spannableStringBuilder;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
     }
 
-    public static boolean a() {
-        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            return true;
-        }
-        boolean z = l21.a;
-        zf4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
-        return false;
-    }
-
-    public final void b(long j, nm nmVar) {
-        TLRPC.Document document;
-        if (j != 0) {
-            synchronized (this) {
-                HashMap hashMap = this.a;
-                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
-                    if (nmVar != null) {
-                        nmVar.a(document);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // cyc
+    public final Object run() {
+        int i;
+        boolean z;
+        boolean z2;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        boolean z3;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        String obj = spannableStringBuilder.toString();
+        int i7 = 0;
+        if (!obj.contains("\u202c") && !obj.contains("\u202d") && !obj.contains("\u202e")) {
+            if (!cn.T.matcher(obj).find()) {
+                URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class);
+                boolean z4 = true;
+                int length = uRLSpanArr.length - 1;
+                while (true) {
+                    z2 = this.d;
+                    if (length < 0) {
+                        break;
                     }
-                    return;
+                    URLSpan uRLSpan = uRLSpanArr[length];
+                    if (!(uRLSpan instanceof ntc) || z2) {
+                        spannableStringBuilder.removeSpan(uRLSpan);
+                    }
+                    length--;
                 }
-                if (a()) {
-                    HashMap hashMap2 = this.b;
-                    if (hashMap2 == null) {
-                        hashMap2 = new HashMap();
-                        this.b = hashMap2;
-                    }
-                    ArrayList arrayList = (ArrayList) hashMap2.get(Long.valueOf(j));
-                    if (arrayList != null) {
-                        arrayList.add(nmVar);
-                        return;
-                    }
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(nmVar);
-                    this.b.put(Long.valueOf(j), arrayList2);
-                    HashSet hashSet = this.c;
-                    if (hashSet == null) {
-                        hashSet = new HashSet();
-                        this.c = hashSet;
-                    }
-                    hashSet.add(Long.valueOf(j));
-                    if (this.d != null) {
-                        return;
-                    }
-                    c1 c1Var = new c1(this, (byte) 16);
-                    this.d = c1Var;
-                    bm.g3(c1Var);
+                ArrayList arrayList = new ArrayList();
+                boolean z5 = this.c;
+                int i8 = 4;
+                if (!z5 && (this.b & 4) != 0) {
+                    Linkify.addLinks(spannableStringBuilder, 4);
                 }
-            }
-        }
-    }
-
-    public final TLRPC.InputStickerSet c(long j) {
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                return null;
-            }
-            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
-            if (document == null) {
-                return null;
-            }
-            return fc7.m1(document);
-        }
-    }
-
-    public final void d(ArrayList arrayList) {
-        ArrayList arrayList2;
-        if (a()) {
-            qm.v();
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) instanceof TLRPC.Document) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
-                    e(document);
-                    HashMap hashMap = this.b;
-                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            nm nmVar = (nm) arrayList2.get(i2);
-                            if (nmVar != null) {
-                                nmVar.a(document);
+                Pattern pattern = bk6.a;
+                String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
+                dm dmVar = cn.d0;
+                SpannableStringBuilder spannableStringBuilder2 = TextUtils.indexOf((CharSequence) spannableStringBuilder, (char) 9472) >= 0 ? new SpannableStringBuilder(spannableStringBuilder.toString().replace((char) 9472, ' ')) : spannableStringBuilder;
+                if (!TextUtils.isEmpty(spannableStringBuilder2) && TextUtils.lastIndexOf(spannableStringBuilder2, '_') == spannableStringBuilder2.length() - 1) {
+                    spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder2.toString()).replace(spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), (CharSequence) "a");
+                }
+                Matcher matcher = pattern.matcher(spannableStringBuilder2);
+                while (matcher.find()) {
+                    int start = matcher.start();
+                    int end = matcher.end();
+                    if (dmVar == null || dmVar.acceptMatch(spannableStringBuilder2, start, end)) {
+                        zm zmVar = new zm();
+                        String group = matcher.group(i7);
+                        i5 = i7;
+                        while (true) {
+                            if (i7 >= i8) {
+                                i6 = i5;
+                                break;
+                            }
+                            String str = strArr[i7];
+                            if (group.regionMatches(true, 0, str, 0, str.length())) {
+                                String str2 = strArr[i7];
+                                if (!group.regionMatches(false, 0, str2, 0, str2.length())) {
+                                    group = strArr[i7] + group.substring(strArr[i7].length());
+                                }
+                                i6 = 1;
+                            } else {
+                                i7++;
+                                i8 = 4;
                             }
                         }
-                        arrayList2.clear();
+                        if (i6 == 0) {
+                            group = y50.k(new StringBuilder(), strArr[i5], group);
+                        }
+                        if (z5) {
+                            z3 = true;
+                            if (!m31.g(Uri.parse(group), true, null)) {
+                            }
+                        } else {
+                            z3 = true;
+                        }
+                        zmVar.a = group;
+                        zmVar.b = start;
+                        zmVar.c = end;
+                        arrayList.add(zmVar);
+                    } else {
+                        i5 = i7;
+                        z3 = z4;
                     }
+                    z4 = z3;
+                    i7 = i5;
+                    i8 = 4;
                 }
+                i = i7;
+                boolean z6 = z4;
+                Collections.sort(arrayList, new wa((byte) 2));
+                int size = arrayList.size();
+                int i9 = i;
+                while (i9 < size - 1) {
+                    zm zmVar2 = (zm) arrayList.get(i9);
+                    int i10 = i9 + 1;
+                    zm zmVar3 = (zm) arrayList.get(i10);
+                    int i11 = zmVar2.b;
+                    int i12 = zmVar3.b;
+                    if (i11 <= i12 && (i2 = zmVar2.c) > i12) {
+                        int i13 = zmVar3.c;
+                        int i14 = (i13 <= i2 || (i3 = i2 - i11) > (i4 = i13 - i12)) ? i10 : i3 < i4 ? i9 : -1;
+                        if (i14 != -1) {
+                            arrayList.remove(i14);
+                            size--;
+                        }
+                    }
+                    i9 = i10;
+                }
+                if (arrayList.size() != 0) {
+                    int size2 = arrayList.size();
+                    for (int i15 = i; i15 < size2; i15++) {
+                        zm zmVar4 = (zm) arrayList.get(i15);
+                        URLSpan[] uRLSpanArr2 = (URLSpan[]) spannableStringBuilder.getSpans(zmVar4.b, zmVar4.c, URLSpan.class);
+                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 0) {
+                            for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
+                                URLSpan uRLSpan2 = uRLSpanArr2[i16];
+                                spannableStringBuilder.removeSpan(uRLSpan2);
+                                if (!(uRLSpan2 instanceof ntc) || z2) {
+                                    spannableStringBuilder.removeSpan(uRLSpan2);
+                                }
+                            }
+                        }
+                        String str3 = zmVar4.a;
+                        if (str3 != null) {
+                            str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
+                        }
+                        if (!m31.l(str3)) {
+                            spannableStringBuilder.setSpan(new URLSpan(str3), zmVar4.b, zmVar4.c, 33);
+                        }
+                    }
+                    z = z6;
+                    return Boolean.valueOf(z);
+                }
+                z = i;
+                return Boolean.valueOf(z);
             }
         }
-    }
-
-    public final void e(TLRPC.Document document) {
-        if (document == null) {
-            return;
-        }
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.a = hashMap;
-            }
-            hashMap.put(Long.valueOf(document.id), document);
-        }
-    }
-
-    public final void f(ArrayList arrayList) {
-        if (arrayList == null) {
-            return;
-        }
-        synchronized (this) {
-            if (this.a == null) {
-                this.a = new HashMap();
-            }
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                TLRPC.Document document = (TLRPC.Document) obj;
-                this.a.put(Long.valueOf(document.id), document);
-            }
-        }
+        i = 0;
+        z = i;
+        return Boolean.valueOf(z);
     }
 }

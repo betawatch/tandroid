@@ -1,7 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public interface ned {
-    void a(byte[] bArr);
+public final class ned extends FrameLayout {
+    private final Path a;
+
+    public ned(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
+    }
 }

@@ -1,13 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class l69 {
-    public static PackageInfo a(PackageManager packageManager, Context context) {
-        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l69 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+
+    public /* synthetic */ l69(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.L3(valueAnimator.getAnimatedFraction());
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.F4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.F4(true);
+                break;
+            default:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                break;
+        }
     }
 }

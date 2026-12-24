@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class sme extends yme {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ yme w;
+public final class sme implements y68 {
+    public static final sme a = new sme();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sme(yme ymeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = ymeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zkf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // oid
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // oid
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // oid
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override // yme, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final yme subList(int i, int i2) {
-        zkf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

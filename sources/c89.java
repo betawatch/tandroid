@@ -1,77 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class c89 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d89 b;
+public final class c89 extends jxa {
+    public final /* synthetic */ ProfileActivity T2;
 
-    public /* synthetic */ c89(d89 d89Var, byte b) {
-        this.a = b;
-        this.b = d89Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c89(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.T2 = profileActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        d89 d89Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = d89Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    d89Var.s = null;
-                    d89Var.getClass();
-                    break;
-                }
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = d89Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    d89Var.s = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        d89 d89Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = d89Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    d89Var.h = null;
-                }
-                xw7.e().k(xw7.m1, 512);
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = d89Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    d89Var.s = null;
-                    if (d89Var.x) {
-                        d89Var.setLayerType(0, null);
-                    }
-                }
-                xw7.e().k(xw7.m1, 512);
-                break;
-            default:
-                AnimatorSet animatorSet3 = d89Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    d89Var.s = null;
-                    bm.g3(new j69(this, b2));
-                }
-                xw7.e().k(xw7.m1, 512);
-                break;
+    @Override // jxa
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            cn.h3(new l49(this, mv6Var, i, (byte) 17), 250L);
         }
     }
 }

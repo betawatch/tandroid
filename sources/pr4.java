@@ -1,734 +1,491 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.ClipDescription;
-import android.content.ContentProviderClient;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.os.RemoteException;
+import android.net.TrafficStats;
 import android.text.TextUtils;
+import android.util.Base64;
 import android.util.Log;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.ImageView;
-import com.google.android.gms.cast.MediaInfo;
-import j$.util.DesugarCollections;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import java.io.IOException;
-import java.io.StringWriter;
-import java.nio.charset.StandardCharsets;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.PublicKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
+import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pr4 implements or4, u9, af6, gja, nz4, ps6, p9a, l6a, frb, vb1, a69, no8, q63, qj8, isc, e31, im0 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class pr4 implements qr4 {
+    public static final Object l = new Object();
+    public final hr4 a;
+    public final nr4 b;
+    public final aj4 c;
+    public final oyc d;
+    public final nf6 e;
+    public final Object f;
+    public final ExecutorService g;
+    public final era h;
+    public String i;
+    public final HashSet j;
+    public final ArrayList k;
 
-    public pr4(Context context, a57 a57Var) {
-        this.a = (byte) 16;
-        z47 z47Var = ((q47) a57Var.b).c;
-        DesugarCollections.synchronizedSet(new HashSet());
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.b = new iw6(context, z47Var);
-        } else {
-            this.b = new hw6(context, z47Var);
+    static {
+        new AtomicInteger(1);
+    }
+
+    public pr4(hr4 hr4Var, ne9 ne9Var, ExecutorService executorService, era eraVar) {
+        hr4Var.a();
+        nr4 nr4Var = new nr4(hr4Var.a, ne9Var);
+        aj4 aj4Var = new aj4(hr4Var);
+        nu7 nu7Var = nu7.H;
+        if (nu7Var == null) {
+            nu7Var = new nu7();
+            nu7.H = nu7Var;
+        }
+        oyc oycVar = oyc.c;
+        if (oycVar == null) {
+            oycVar = new oyc(nu7Var);
+            oyc.c = oycVar;
+        }
+        nf6 nf6Var = new nf6(new lv2(hr4Var, (byte) 2));
+        this.f = new Object();
+        this.j = new HashSet();
+        this.k = new ArrayList();
+        this.a = hr4Var;
+        this.b = nr4Var;
+        this.c = aj4Var;
+        this.d = oycVar;
+        this.e = nf6Var;
+        this.g = executorService;
+        this.h = eraVar;
+    }
+
+    public final void a(ckb ckbVar) {
+        synchronized (this.f) {
+            this.k.add(ckbVar);
         }
     }
 
-    @Override // qj8
-    public final void B(String str) {
-        ((zj8) this.b).m0(str);
-    }
-
-    @Override // or4
-    public final Cursor C(Uri uri, String[] strArr, String[] strArr2) {
-        ContentProviderClient contentProviderClient = (ContentProviderClient) this.b;
-        if (contentProviderClient == null) {
-            return null;
-        }
-        try {
-            return contentProviderClient.query(uri, strArr, "query = ?", strArr2, null, null);
-        } catch (RemoteException e) {
-            Log.w("FontsProvider", "Unable to query the content provider", e);
-            return null;
-        }
-    }
-
-    @Override // q63
-    public final void C0(boolean z) {
-        ((si8) this.b).c.setAspectLock(z);
-    }
-
-    @Override // no8
-    public final TextureView D() {
-        return null;
-    }
-
-    @Override // vb1
-    public final String D0() {
-        return null;
-    }
-
-    public final void E(String str) {
-        ArrayList y = y();
-        boolean z = false;
-        for (int size = y.size() - 1; size >= 0; size--) {
-            if (((String) y.get(size)).equalsIgnoreCase(str)) {
-                y.remove(size);
-                z = true;
+    public final synchronized void b(cd0 cd0Var, cd0 cd0Var2) {
+        boolean z = cd0Var2.b == 4;
+        String str = cd0Var2.a;
+        if (z && !TextUtils.isEmpty(str)) {
+            if (TextUtils.equals(cd0Var.a, str)) {
+                r2 = !(cd0Var.b == 4);
+            } else {
+                r2 = true;
             }
         }
-        if (z) {
-            ((SharedPreferences) this.b).edit().putString("market_search_recent", TextUtils.join("\n", y)).apply();
-        }
-    }
-
-    public final void F(HashMap hashMap) {
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry entry : hashMap.entrySet()) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(entry.getKey());
-            sb.append(':');
-            sb.append(entry.getValue());
-        }
-        ((SharedPreferences) this.b).edit().putString("market_search_collections", sb.toString()).apply();
-    }
-
-    @Override // im0
-    public final int H0() {
-        return 0;
-    }
-
-    @Override // vb1
-    public final boolean J(String str, ob1 ob1Var) {
-        return false;
-    }
-
-    @Override // af6
-    public final void K(int i, int i2) {
-        ((gi9) this.b).p(i, i2);
-    }
-
-    @Override // af6
-    public final void K0(int i, int i2) {
-        ((gi9) this.b).n(i, i2, null);
-    }
-
-    @Override // q63
-    public final void M0(boolean z) {
-        ri8 ri8Var = ((si8) this.b).a;
-        if (ri8Var != null) {
-            ((dl8) ri8Var).b(z);
-        }
-    }
-
-    @Override // l6a
-    public final boolean M1(int i) {
-        return true;
-    }
-
-    @Override // l6a
-    public final kp6 N0() {
-        return null;
-    }
-
-    @Override // q63
-    public final void O0() {
-        ri8 ri8Var = ((si8) this.b).a;
-        if (ri8Var != null) {
-            PhotoViewer photoViewer = ((dl8) ri8Var).a;
-            if (photoViewer.d2 == 1) {
-                photoViewer.H2 = true;
-                photoViewer.C2();
+        if (r2) {
+            Iterator it = this.j.iterator();
+            while (it.hasNext()) {
+                FirebaseMessaging firebaseMessaging = ((tr4) it.next()).a;
+                if (firebaseMessaging.d() != null) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "FID Change detected! Triggering re-sync");
+                    }
+                    firebaseMessaging.h();
+                }
             }
         }
     }
 
-    @Override // im0
-    public final int P0() {
-        ProfileActivity profileActivity = (ProfileActivity) this.b;
-        vm0 vm0Var = profileActivity.P5;
-        return fp2.f(profileActivity.l2(), 352321535, vm0Var.a(vm0Var.d));
-    }
-
-    @Override // im0
-    public final int P1() {
-        ProfileActivity profileActivity = (ProfileActivity) this.b;
-        vm0 vm0Var = profileActivity.P5;
-        return p0c.p1(profileActivity.l2(), vm0Var.a(vm0Var.b));
-    }
-
-    @Override // no8
-    public final void R(fc7 fc7Var) {
-        ((hob) ((vg8) this.b).r1).f(false);
-    }
-
-    @Override // q63
-    public final void S() {
-        ri8 ri8Var = ((si8) this.b).a;
-        if (ri8Var != null) {
-            ((dl8) ri8Var).a.f0.invalidate();
+    public final void c() {
+        cd0 x;
+        byte b;
+        synchronized (l) {
+            hr4 hr4Var = this.a;
+            hr4Var.a();
+            ab7 b2 = ab7.b(hr4Var.a);
+            try {
+                x = this.c.x();
+                int i = x.b;
+                b = 2;
+                boolean z = true;
+                if (i != 2 && i != 1) {
+                    z = false;
+                }
+                if (z) {
+                    String i2 = i(x);
+                    aj4 aj4Var = this.c;
+                    bd0 a = x.a();
+                    a.a = i2;
+                    a.b = 3;
+                    x = a.a();
+                    aj4Var.q(x);
+                }
+            } finally {
+                if (b2 != null) {
+                    b2.M();
+                }
+            }
         }
+        l(x);
+        this.h.execute(new or4(this, b));
     }
 
-    @Override // im0
-    public final float S0() {
-        return -1.0f;
-    }
-
-    @Override // im0
-    public final float T0() {
-        return -1.0f;
-    }
-
-    @Override // ps6
-    public final Object c(Object obj, Object obj2) {
-        return ((kw4) this.b).apply(obj2);
-    }
-
-    @Override // or4
-    public final void close() {
-        ContentProviderClient contentProviderClient = (ContentProviderClient) this.b;
-        if (contentProviderClient != null) {
-            contentProviderClient.release();
+    public final cd0 d(cd0 cd0Var) {
+        HttpURLConnection httpURLConnection;
+        int responseCode;
+        String str;
+        md0 md0Var;
+        hr4 hr4Var = this.a;
+        hr4Var.a();
+        String str2 = hr4Var.c.a;
+        String str3 = cd0Var.a;
+        hr4Var.a();
+        String str4 = hr4Var.c.h;
+        String str5 = cd0Var.d;
+        nr4 nr4Var = this.b;
+        wg1 wg1Var = nr4Var.c;
+        if (!wg1Var.c()) {
+            throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
         }
-    }
-
-    @Override // qj8
-    public final void d() {
-        zj8 zj8Var = (zj8) this.b;
-        zj8Var.a.c0();
-        zj8Var.b.c0();
-    }
-
-    @Override // e31
-    public final void e(f31 f31Var, p21 p21Var, ys0 ys0Var, j62 j62Var) {
-        ((jo8) this.b).g(true, p21Var, ys0Var, j62Var);
-    }
-
-    @Override // gja
-    public final void f(hja hjaVar) {
-        tn5 tn5Var = (tn5) this.b;
-        tn5Var.H.f(tn5Var);
-    }
-
-    @Override // no8
-    public final void g(fc7 fc7Var) {
-        ((hob) ((vg8) this.b).r1).f(true);
-    }
-
-    @Override // p9a
-    public final CharSequence getContentDescription() {
-        StringBuilder sb = new StringBuilder();
-        d93 d93Var = (d93) this.b;
-        sb.append((Object) d93Var.a.getText());
-        sb.append(" ");
-        sb.append((Object) d93Var.b.getText());
-        return sb.toString();
-    }
-
-    @Override // a69
-    public final void h() {
-        ((az7) this.b).a();
-    }
-
-    @Override // u9
-    public final void i(Object obj) {
-        t9 t9Var = (t9) obj;
-        hu4 hu4Var = (hu4) this.b;
-        du4 du4Var = (du4) hu4Var.F.pollLast();
-        if (du4Var == null) {
-            Log.w("FragmentManager", "No Activities were started for result for " + this);
-            return;
+        URL a = nr4.a("projects/" + str4 + "/installations/" + str3 + "/authTokens:generate");
+        for (int i = 0; i <= 1; i++) {
+            TrafficStats.setThreadStatsTag(32771);
+            HttpURLConnection c = nr4Var.c(a, str2);
+            try {
+                try {
+                    c.setRequestMethod("POST");
+                    c.addRequestProperty("Authorization", "FIS_v2 " + str5);
+                    c.setDoOutput(true);
+                    nr4.h(c);
+                    responseCode = c.getResponseCode();
+                    wg1Var.e(responseCode);
+                } catch (Throwable th) {
+                    th = th;
+                    httpURLConnection = c;
+                }
+            } catch (IOException | AssertionError unused) {
+                httpURLConnection = c;
+            }
+            if (responseCode >= 200 && responseCode < 300) {
+                md0Var = nr4.f(c);
+                c.disconnect();
+                TrafficStats.clearThreadStatsTag();
+                str = null;
+            } else {
+                nr4.b(c, null, str2, str4);
+                httpURLConnection = c;
+                try {
+                    try {
+                    } catch (IOException | AssertionError unused2) {
+                        continue;
+                    }
+                    if (responseCode == 401 || responseCode == 404) {
+                        if (((byte) (0 | 1)) != 1) {
+                            throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
+                        }
+                        str = null;
+                        md0 md0Var2 = new md0(null, 0L, 3);
+                        httpURLConnection.disconnect();
+                        TrafficStats.clearThreadStatsTag();
+                        md0Var = md0Var2;
+                    } else {
+                        if (responseCode == 429) {
+                            throw new rr4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
+                        }
+                        if (responseCode < 500 || responseCode >= 600) {
+                            Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
+                            if (((byte) (0 | 1)) != 1) {
+                                throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
+                            }
+                            md0 md0Var3 = new md0(null, 0L, 2);
+                            httpURLConnection.disconnect();
+                            TrafficStats.clearThreadStatsTag();
+                            md0Var = md0Var3;
+                            str = null;
+                        } else {
+                            httpURLConnection.disconnect();
+                            TrafficStats.clearThreadStatsTag();
+                        }
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    httpURLConnection.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                    throw th;
+                }
+            }
+            int F = j19.F(md0Var.c);
+            if (F != 0) {
+                if (F == 1) {
+                    bd0 a2 = cd0Var.a();
+                    a2.g = "BAD CONFIG";
+                    a2.b = 5;
+                    return a2.a();
+                }
+                if (F != 2) {
+                    throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
+                }
+                m(str);
+                bd0 a3 = cd0Var.a();
+                a3.b = 2;
+                return a3.a();
+            }
+            String str6 = md0Var.a;
+            long j = md0Var.b;
+            this.d.a.getClass();
+            long currentTimeMillis = System.currentTimeMillis() / 1000;
+            bd0 a4 = cd0Var.a();
+            a4.c = str6;
+            a4.e = j;
+            byte b = (byte) (a4.h | 1);
+            a4.f = currentTimeMillis;
+            a4.h = (byte) (b | 2);
+            return a4.a();
         }
-        String str = du4Var.a;
-        int i = du4Var.b;
-        et4 v = hu4Var.c.v(str);
-        if (v != null) {
-            v.x(i, t9Var.a, t9Var.b);
-            return;
+        throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
+    }
+
+    public final Task e() {
+        String str;
+        h();
+        synchronized (this) {
+            str = this.i;
         }
-        Log.w("FragmentManager", "Activity result delivered for unknown Fragment " + str);
-    }
-
-    @Override // isc
-    public final void invalidate() {
-        ((PhotoViewer) this.b).f0.invalidate();
-    }
-
-    @Override // im0
-    public final int j() {
-        ProfileActivity profileActivity = (ProfileActivity) this.b;
-        vm0 vm0Var = profileActivity.P5;
-        return p0c.p1(profileActivity.l2(), vm0Var.a(vm0Var.e));
-    }
-
-    @Override // frb
-    public final /* synthetic */ vqb k(int i, int i2, byte[] bArr) {
-        return nu9.c(this, bArr, i2);
-    }
-
-    @Override // l6a
-    public final void k2(ArrayList arrayList) {
-        b97 b97Var = (b97) this.b;
-        String str = b97Var.a0;
         if (str != null) {
-            b97Var.U(str, b97Var.d0, b97Var.e0, b97Var.c0, b97Var.b0);
+            return Tasks.forResult(str);
+        }
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        a(new b55(taskCompletionSource));
+        Task task = taskCompletionSource.getTask();
+        this.g.execute(new or4(this, (byte) 0));
+        return task;
+    }
+
+    public final Task f() {
+        h();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        a(new s45(this.d, taskCompletionSource));
+        Task task = taskCompletionSource.getTask();
+        this.g.execute(new or4(this, (byte) 1));
+        return task;
+    }
+
+    public final void g(cd0 cd0Var) {
+        synchronized (l) {
+            hr4 hr4Var = this.a;
+            hr4Var.a();
+            ab7 b = ab7.b(hr4Var.a);
+            try {
+                this.c.q(cd0Var);
+            } finally {
+                if (b != null) {
+                    b.M();
+                }
+            }
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0064  */
-    @Override // p9a
+    public final void h() {
+        hr4 hr4Var = this.a;
+        hr4Var.a();
+        zkf.g(hr4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        hr4Var.a();
+        zkf.g(hr4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        hr4Var.a();
+        zkf.g(hr4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        hr4Var.a();
+        String str = hr4Var.c.b;
+        Pattern pattern = oyc.b;
+        zkf.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
+        hr4Var.a();
+        zkf.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", oyc.b.matcher(hr4Var.c.a).matches());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
+    
+        if ("[DEFAULT]".equals(r1) != false) goto L6;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void l(boolean z, float f) {
-        int i;
-        float B;
-        int i2;
-        int i3;
-        d93 d93Var = (d93) this.b;
-        if (f <= 0.25f) {
-            B = o40.B(f, 0.25f, 536576.0f, 512000.0f);
-        } else {
-            float f2 = f - 0.25f;
-            if (f2 < 0.25f) {
-                B = o40.B(f2, 0.25f, 9437184.0f, 1048576.0f);
+    public final String i(cd0 cd0Var) {
+        PublicKey publicKey;
+        hr4 hr4Var = this.a;
+        hr4Var.a();
+        String str = hr4Var.b;
+        if (!str.equals("CHIME_ANDROID_SDK")) {
+            hr4Var.a();
+        }
+        if (cd0Var.b == 1) {
+            d86 d86Var = ((oy5) this.e.get()).a;
+            String str2 = null;
+            String str3 = (String) d86Var.b(oy5.d, null);
+            if (str3 != null) {
+                str2 = str3;
             } else {
-                float f3 = f2 - 0.25f;
-                if (f3 > 0.25f) {
-                    i = (int) ((((f3 - 0.25f) / 0.25f) * 1.9922944E9f) + 1.048576E8f);
-                    long j = i;
-                    d93Var.b.setText(wi6.a0("AutodownloadSizeLimitUpTo", null, 2131753758, bm.j0(j, false, false)));
-                    d93Var.d = j;
-                    kxb[] kxbVarArr = d93Var.h;
-                    AnimatorSet[] animatorSetArr = d93Var.n;
-                    i2 = d93Var.e;
-                    i3 = d93Var.r.videosRow;
-                    if (i2 != i3) {
-                        d93Var.f.setText(wi6.a0("AutoDownloadPreloadVideoInfo", null, 2131753796, bm.j0(j, false, false)));
-                        boolean z2 = i > 2097152;
-                        if (z2 != kxbVarArr[0].isEnabled()) {
-                            ArrayList arrayList = new ArrayList();
-                            kxbVarArr[0].e(arrayList, z2);
-                            AnimatorSet animatorSet = animatorSetArr[0];
-                            if (animatorSet != null) {
-                                animatorSet.cancel();
-                                animatorSetArr[0] = null;
-                            }
-                            AnimatorSet animatorSet2 = new AnimatorSet();
-                            animatorSetArr[0] = animatorSet2;
-                            animatorSet2.playTogether(arrayList);
-                            animatorSetArr[0].addListener(new zi2(d93Var, (byte) 6));
-                            animatorSetArr[0].setDuration(150L);
-                            animatorSetArr[0].start();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                B = o40.B(f3, 0.25f, 9.437184E7f, 1.048576E7f);
-            }
-        }
-        i = (int) B;
-        long j2 = i;
-        d93Var.b.setText(wi6.a0("AutodownloadSizeLimitUpTo", null, 2131753758, bm.j0(j2, false, false)));
-        d93Var.d = j2;
-        kxb[] kxbVarArr2 = d93Var.h;
-        AnimatorSet[] animatorSetArr2 = d93Var.n;
-        i2 = d93Var.e;
-        i3 = d93Var.r.videosRow;
-        if (i2 != i3) {
-        }
-    }
-
-    @Override // e31
-    public final void m(f31 f31Var, p21 p21Var, q21 q21Var, dx dxVar) {
-        ((jo8) this.b).g(false, p21Var, q21Var, dxVar);
-    }
-
-    @Override // p9a
-    public final int m0() {
-        return 0;
-    }
-
-    @Override // l6a
-    public final kp6 m1() {
-        return null;
-    }
-
-    @Override // frb
-    public final void n(byte[] bArr, int i, int i2, erb erbVar, cw2 cw2Var) {
-        c73 a;
-        m88 m88Var = (m88) this.b;
-        m88Var.L(i2 + i, bArr);
-        m88Var.N(i);
-        ArrayList arrayList = new ArrayList();
-        while (m88Var.a() > 0) {
-            vaf.e("Incomplete Mp4Webvtt Top Level box header found.", m88Var.a() >= 8);
-            int m = m88Var.m() - 8;
-            if (m88Var.m() == 1987343459) {
-                CharSequence charSequence = null;
-                b73 b73Var = null;
-                while (m > 0) {
-                    vaf.e("Incomplete vtt cue box header found.", m >= 8);
-                    int m2 = m88Var.m();
-                    int m3 = m88Var.m();
-                    int i3 = m2 - 8;
-                    byte[] bArr2 = m88Var.a;
-                    int i4 = m88Var.b;
-                    String str = spc.a;
-                    String str2 = new String(bArr2, i4, i3, StandardCharsets.UTF_8);
-                    m88Var.O(i3);
-                    m = (m - 8) - i3;
-                    if (m3 == 1937011815) {
-                        ced cedVar = new ced();
-                        ded.e(str2, cedVar);
-                        b73Var = cedVar.a();
-                    } else if (m3 == 1885436268) {
-                        charSequence = ded.f(null, str2.trim(), Collections.EMPTY_LIST);
-                    }
-                }
-                if (charSequence == null) {
-                    charSequence = "";
-                }
-                if (b73Var != null) {
-                    b73Var.a = charSequence;
-                    b73Var.b = null;
-                    a = b73Var.a();
-                } else {
-                    Pattern pattern = ded.a;
-                    ced cedVar2 = new ced();
-                    cedVar2.c = charSequence;
-                    a = cedVar2.a().a();
-                }
-                arrayList.add(a);
-            } else {
-                m88Var.O(m);
-            }
-        }
-        cw2Var.accept(new f73(-9223372036854775807L, -9223372036854775807L, arrayList));
-    }
-
-    @Override // frb
-    public final int o() {
-        return 2;
-    }
-
-    @Override // nz4
-    public final boolean onDown(MotionEvent motionEvent) {
-        rr1 rr1Var = (rr1) this.b;
-        View view = rr1Var.a;
-        if (view != null) {
-            view.setPressed(true);
-            rr1Var.a.setSelected(true);
-            rr1Var.a.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        }
-        return true;
-    }
-
-    @Override // nz4
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        return false;
-    }
-
-    @Override // nz4
-    public final void onLongPress(MotionEvent motionEvent) {
-        rr1 rr1Var = (rr1) this.b;
-        zv1 zv1Var = rr1Var.x;
-        if (rr1Var.a != null) {
-            zv1Var.k9 = oe0.b(zv1Var, rr1Var.w, zv1Var.m6, zv1Var.c(), zv1Var.Ia);
-            o8 o8Var = zv1Var.k9;
-            if (o8Var != null) {
-                rr1Var.b = o8Var;
-                o8Var.setOnDismissListener(new z6(rr1Var, (byte) 3));
-                zv1Var.B0.I0();
-                zv1Var.D0.R = false;
-                ImageView imageView = rr1Var.w;
-                zv1Var.Ob(imageView);
-                zv1Var.x6(false, imageView != zv1Var.z1, 0.3f);
-                zv1Var.E7(false);
-                lt1 lt1Var = zv1Var.P3;
-                if (lt1Var != null) {
-                    lt1Var.d(1, true);
-                }
-                UndoView undoView = zv1Var.O3;
-                if (undoView != null) {
-                    undoView.d(1, true);
-                }
-                ps1 ps1Var = zv1Var.b0;
-                if (ps1Var == null || ps1Var.getEditField() == null) {
-                    return;
-                }
-                zv1Var.b0.getEditField().setAllowDrawCursor(false);
-            }
-        }
-    }
-
-    @Override // nz4
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        return false;
-    }
-
-    @Override // nz4
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        View view;
-        rr1 rr1Var = (rr1) this.b;
-        if (rr1Var.e || (view = rr1Var.a) == null) {
-            return false;
-        }
-        view.callOnClick();
-        rr1Var.e = true;
-        return true;
-    }
-
-    public final o17 p() {
-        o17 o17Var = (o17) this.b;
-        if (o17Var.a == null) {
-            vi6.i("media cannot be null.");
-            return null;
-        }
-        if (!Double.isNaN(o17Var.d) && o17Var.d < 0.0d) {
-            vi6.i("startTime cannot be negative or NaN.");
-            return null;
-        }
-        if (Double.isNaN(o17Var.e)) {
-            vi6.i("playbackDuration cannot be NaN.");
-            return null;
-        }
-        if (!Double.isNaN(o17Var.f) && o17Var.f >= 0.0d) {
-            return o17Var;
-        }
-        vi6.i("preloadTime cannot be negative or Nan.");
-        return null;
-    }
-
-    @Override // l6a
-    public final void q(int i) {
-        ((b97) this.b).f();
-    }
-
-    public final void r(long j) {
-        HashMap s = s();
-        Integer num = (Integer) s.get(Long.valueOf(j));
-        s.put(Long.valueOf(j), Integer.valueOf(num != null ? 1 + num.intValue() : 1));
-        F(s);
-    }
-
-    @Override // im0
-    public final int r0() {
-        ProfileActivity profileActivity = (ProfileActivity) this.b;
-        vm0 vm0Var = profileActivity.P5;
-        return fp2.f(profileActivity.l2(), 553648127, vm0Var.a(vm0Var.c));
-    }
-
-    public final HashMap s() {
-        HashMap hashMap = new HashMap();
-        String string = ((SharedPreferences) this.b).getString("market_search_collections", "");
-        if (!TextUtils.isEmpty(string)) {
-            for (String str : string.split(",")) {
-                int indexOf = str.indexOf(58);
-                if (indexOf > 0) {
+                String str4 = (String) d86Var.b(oy5.c, null);
+                if (str4 != null) {
                     try {
-                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
-                    } catch (NumberFormatException unused) {
+                        publicKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(str4, 8)));
+                    } catch (IllegalArgumentException | NoSuchAlgorithmException | InvalidKeySpecException e) {
+                        Log.w("ContentValues", "Invalid key stored " + e);
+                        publicKey = null;
+                    }
+                    if (publicKey != null) {
+                        try {
+                            byte[] digest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
+                            digest[0] = (byte) (((digest[0] & 15) + j38.w1) & j38.d4);
+                            str2 = Base64.encodeToString(digest, 0, 8, 11);
+                        } catch (NoSuchAlgorithmException unused) {
+                            Log.w("ContentValues", "Unexpected error, device missing required algorithms");
+                        }
                     }
                 }
             }
+            return TextUtils.isEmpty(str2) ? wuf.k1() : str2;
         }
-        return hashMap;
+        return wuf.k1();
     }
 
-    public final String t(Object obj) {
-        StringWriter stringWriter = new StringWriter();
-        try {
-            v36 v36Var = (v36) this.b;
-            b46 b46Var = new b46(stringWriter, v36Var.a, v36Var.b, v36Var.c, v36Var.d);
-            b46Var.h(obj);
-            b46Var.j();
-            b46Var.b.flush();
-        } catch (IOException unused) {
-        }
-        return stringWriter.toString();
-    }
-
-    @Override // af6
-    public final void u(int i, int i2) {
-        ((gi9) this.b).j(i, i2);
-    }
-
-    public final ClipDescription v() {
-        return ((ex5) this.b).getDescription();
-    }
-
-    public final void w() {
-        tn5 tn5Var = (tn5) this.b;
-        int i = tn5Var.I - 1;
-        tn5Var.I = i;
-        if (i > 0) {
-            return;
-        }
-        int i2 = 0;
-        for (so5 so5Var : tn5Var.K) {
-            so5Var.f();
-            i2 += so5Var.Z.a;
-        }
-        sec[] secVarArr = new sec[i2];
-        int i3 = 0;
-        for (so5 so5Var2 : tn5Var.K) {
-            so5Var2.f();
-            int i4 = so5Var2.Z.a;
-            int i5 = 0;
-            while (i5 < i4) {
-                so5Var2.f();
-                secVarArr[i3] = so5Var2.Z.a(i5);
-                i5++;
-                i3++;
-            }
-        }
-        tn5Var.J = new tec(secVarArr);
-        tn5Var.H.a(tn5Var);
-    }
-
-    @Override // vb1
-    public final void x(String str) {
-        String c = s11.c(str);
-        if (TextUtils.isEmpty(c)) {
-            bm.g3(new ft6((byte) 5));
-        } else {
-            pk7.u1(((jt7) this.b).a).c2().a(c, null, new hn0((byte) 18));
-        }
-    }
-
-    @Override // im0
-    public final float x1() {
-        return 0.0f;
-    }
-
-    public final ArrayList y() {
-        ArrayList arrayList = new ArrayList();
-        String string = ((SharedPreferences) this.b).getString("market_search_recent", "");
-        if (!TextUtils.isEmpty(string)) {
-            for (String str : string.split("\n")) {
-                if (!TextUtils.isEmpty(str)) {
-                    arrayList.add(str);
+    public final cd0 j(cd0 cd0Var) {
+        int responseCode;
+        sc0 e;
+        String str = cd0Var.a;
+        String str2 = null;
+        if (str != null && str.length() == 11) {
+            oy5 oy5Var = (oy5) this.e.get();
+            oy5Var.getClass();
+            String[] strArr = oy5.e;
+            int length = strArr.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                String str3 = (String) oy5Var.a.b(new a19(yz6.n("|T|", oy5Var.b, "|", strArr[i])), null);
+                if (str3 == null || str3.isEmpty()) {
+                    i++;
+                } else if (str3.startsWith("{")) {
+                    try {
+                        str2 = new JSONObject(str3).getString("token");
+                    } catch (JSONException unused) {
+                    }
+                } else {
+                    str2 = str3;
                 }
             }
         }
-        return arrayList;
-    }
-
-    @Override // af6
-    public final void y0(int i, int i2) {
-        ((gi9) this.b).q(i, i2);
-    }
-
-    @Override // im0
-    public final int y1() {
-        return 0;
-    }
-
-    @Override // nz4
-    public final void z() {
-        rr1 rr1Var = (rr1) this.b;
-        View view = rr1Var.a;
-        if (view != null) {
-            view.setPressed(false);
-            rr1Var.a.setSelected(false);
+        hr4 hr4Var = this.a;
+        hr4Var.a();
+        String str4 = hr4Var.c.a;
+        hr4Var.a();
+        String str5 = hr4Var.c.h;
+        hr4Var.a();
+        String str6 = hr4Var.c.b;
+        nr4 nr4Var = this.b;
+        wg1 wg1Var = nr4Var.c;
+        if (!wg1Var.c()) {
+            throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
         }
-        View view2 = rr1Var.n;
-        if (view2 == null || rr1Var.d) {
-            return;
+        URL a = nr4.a("projects/" + str5 + "/installations");
+        for (int i2 = 0; i2 <= 1; i2++) {
+            TrafficStats.setThreadStatsTag(32769);
+            HttpURLConnection c = nr4Var.c(a, str4);
+            try {
+                try {
+                    c.setRequestMethod("POST");
+                    c.setDoOutput(true);
+                    if (str2 != null) {
+                        c.addRequestProperty("x-goog-fis-android-iid-migration-auth", str2);
+                    }
+                    nr4.g(c, str, str6);
+                    responseCode = c.getResponseCode();
+                    wg1Var.e(responseCode);
+                } finally {
+                    c.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                }
+            } catch (IOException | AssertionError unused2) {
+            }
+            if (responseCode >= 200 && responseCode < 300) {
+                e = nr4.e(c);
+            } else {
+                nr4.b(c, str6, str4, str5);
+                if (responseCode == 429) {
+                    throw new rr4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
+                }
+                if (responseCode < 500 || responseCode >= 600) {
+                    Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
+                    sc0 sc0Var = new sc0(null, null, null, null, 2);
+                    c.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                    e = sc0Var;
+                } else {
+                    c.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                }
+            }
+            int F = j19.F(e.e);
+            if (F != 0) {
+                if (F != 1) {
+                    throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
+                }
+                bd0 a2 = cd0Var.a();
+                a2.g = "BAD CONFIG";
+                a2.b = 5;
+                return a2.a();
+            }
+            String str7 = e.b;
+            String str8 = e.c;
+            this.d.a.getClass();
+            long currentTimeMillis = System.currentTimeMillis() / 1000;
+            md0 md0Var = e.d;
+            String str9 = md0Var.a;
+            long j = md0Var.b;
+            bd0 a3 = cd0Var.a();
+            a3.a = str7;
+            a3.b = 4;
+            a3.c = str9;
+            a3.d = str8;
+            a3.e = j;
+            byte b = (byte) (a3.h | 1);
+            a3.f = currentTimeMillis;
+            a3.h = (byte) (b | 2);
+            return a3.a();
         }
-        view2.callOnClick();
-        rr1Var.d = true;
+        throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
     }
 
-    @Override // p9a
-    public final void A() {
-    }
-
-    @Override // vb1
-    public final void onDismiss() {
-    }
-
-    @Override // frb
-    public final void reset() {
-    }
-
-    @Override // vb1
-    public final void F0(wp7 wp7Var) {
-    }
-
-    @Override // a69
-    public final void b(iz7 iz7Var) {
-    }
-
-    public pr4(MediaInfo mediaInfo) {
-        this.a = (byte) 17;
-        o17 o17Var = new o17(mediaInfo, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        if (mediaInfo != null) {
-            this.b = o17Var;
-        } else {
-            vi6.i("media cannot be null.");
-            throw null;
+    public final void k(Exception exc) {
+        synchronized (this.f) {
+            Iterator it = this.k.iterator();
+            while (it.hasNext()) {
+                if (((ckb) it.next()).a(exc)) {
+                    it.remove();
+                }
+            }
         }
     }
 
-    public pr4(JSONObject jSONObject) {
-        this.a = (byte) 17;
-        this.b = new o17(jSONObject);
-    }
-
-    public pr4() {
-        this.a = (byte) 19;
-        this.b = new m88();
-    }
-
-    public pr4(int i) {
-        this.a = (byte) 3;
-        this.b = pk7.u1(i).a4;
-    }
-
-    public pr4(Context context, GestureDetector.OnGestureListener onGestureListener) {
-        this.a = (byte) 2;
-        this.b = new GestureDetector(context, onGestureListener, null);
-    }
-
-    public pr4(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = (byte) 8;
-        if (Build.VERSION.SDK_INT >= 25) {
-            this.b = new dx5(uri, clipDescription, uri2);
-        } else {
-            this.b = new ue3((Object) uri, (Object) clipDescription, (Object) uri2, (byte) 13);
+    public final void l(cd0 cd0Var) {
+        synchronized (this.f) {
+            Iterator it = this.k.iterator();
+            while (it.hasNext()) {
+                if (((ckb) it.next()).b(cd0Var)) {
+                    it.remove();
+                }
+            }
         }
     }
 
-    public pr4(Context context, Uri uri) {
-        this.a = (byte) 0;
-        this.b = context.getContentResolver().acquireUnstableContentProviderClient(uri);
-    }
-
-    public /* synthetic */ pr4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final synchronized void m(String str) {
+        this.i = str;
     }
 }

@@ -1,24 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class x80 implements m08 {
+public final class x80 implements y68 {
     public static final x80 a = new x80();
-    public static final pe4 b = pe4.c("rolloutId");
-    public static final pe4 c = pe4.c("parameterKey");
-    public static final pe4 d = pe4.c("parameterValue");
-    public static final pe4 e = pe4.c("variantId");
-    public static final pe4 f = pe4.c("templateVersion");
+    public static final jj4 b = jj4.c("baseAddress");
+    public static final jj4 c = jj4.c("size");
+    public static final jj4 d = jj4.c("name");
+    public static final jj4 e = jj4.c("uuid");
 
-    @Override // k64
+    @Override // na4
     public final void a(Object obj, Object obj2) {
-        ux9 ux9Var = (ux9) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((tb0) ux9Var).b);
-        tb0 tb0Var = (tb0) ux9Var;
-        n08Var.a(c, tb0Var.c);
-        n08Var.a(d, tb0Var.d);
-        n08Var.a(e, tb0Var.e);
-        n08Var.g(f, tb0Var.f);
+        j43 j43Var = (j43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.g(b, ((rb0) j43Var).a);
+        rb0 rb0Var = (rb0) j43Var;
+        z68Var.g(c, rb0Var.b);
+        z68Var.a(d, rb0Var.c);
+        String str = rb0Var.d;
+        z68Var.a(e, str != null ? str.getBytes(a53.a) : null);
     }
 }

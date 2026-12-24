@@ -1,46 +1,50 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
+import android.os.Bundle;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public enum k96 {
-    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754222, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754218, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754224, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754220, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754219, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754221, true);
+public final class k96 extends yx1 {
+    public boolean ie;
+    public final /* synthetic */ boolean je;
+    public final /* synthetic */ long ke;
+    public final /* synthetic */ l96 le;
 
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
-
-    k96(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k96(l96 l96Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.le = l96Var;
+        this.je = z;
+        this.ke = j;
+        this.ie = false;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName != null) {
-            return componentName;
+    public final void Vd(long j, TLRPC.Chat chat) {
+        if (cn.G1(getParentActivity())) {
+            b4c.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.le.K0);
         }
-        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
-        this.f = componentName2;
-        return componentName2;
+    }
+
+    @Override // yx1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.ie || !this.je) {
+            return;
+        }
+        this.ie = true;
+        pq7 messagesController = getMessagesController();
+        long j = this.ke;
+        TLRPC.Chat N0 = messagesController.N0(Long.valueOf(j));
+        if (hh2.h(N0)) {
+            w51 K = d61.b0(this).K(R.raw.contact_check, xo6.M0(2131748710, null), xo6.M0(2131748709, null), new ij2(this, j, N0, (byte) 27));
+            K.s = false;
+            K.k(true);
+        } else {
+            w51 Q = d61.b0(this).Q(R.raw.contact_check, 36, xo6.M0(2131748710, null));
+            Q.s = false;
+            Q.k(true);
+        }
     }
 }

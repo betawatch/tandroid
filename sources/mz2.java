@@ -1,89 +1,617 @@
 // default package
 
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.AssetManager;
-import android.content.res.Resources;
-import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mz2 extends ContextWrapper {
-    public int a;
-    public Resources.Theme b;
-    public LayoutInflater c;
-    public Resources d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class mz2 extends po9 {
+    public ArrayList H;
+    public final boolean I;
+    public byte J;
+    public final boolean K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public float Q;
+    public final Context s;
+    public final int w;
+    public final boolean x;
+    public final mv6 y;
+    public final int r = hwc.w0;
+    public float P = 1.0f;
+    public final ArrayList R = new ArrayList();
 
-    public mz2(Context context, int i) {
-        super(context);
-        this.a = i;
+    public mz2(Context context, int i, boolean z, mv6 mv6Var, int i2) {
+        this.s = context;
+        this.w = i;
+        this.x = z;
+        this.y = mv6Var;
+        this.I = i2 != 0;
+        this.K = i2 == 2;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            this.b = getResources().newTheme();
-            Resources.Theme theme = getBaseContext().getTheme();
-            if (theme != null) {
-                this.b.setTo(theme);
+    @Override // co9
+    public final String F(int i) {
+        if (this.J == 2 || this.M) {
+            return null;
+        }
+        int i2 = this.w;
+        int i3 = this.r;
+        ArrayList arrayList = i2 == 2 ? j03.r(i3).n0 : j03.r(i3).l0;
+        int S = S(i);
+        if (S == -1) {
+            S = arrayList.size() - 1;
+        }
+        if (i2 == 0 || this.I) {
+            if (S <= 0 || S > arrayList.size()) {
+                return null;
+            }
+            return (String) arrayList.get(S - 1);
+        }
+        if (S < 0 || S >= arrayList.size()) {
+            return null;
+        }
+        return (String) arrayList.get(S);
+    }
+
+    @Override // co9
+    public final void G(uo9 uo9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
+    @Override // po9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int M(int i) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        boolean z = this.O;
+        int i2 = this.r;
+        if (z) {
+            if (i == 0) {
+                return 1;
+            }
+            if (i == 1) {
+                return j03.r(i2).e0.size() + 2;
+            }
+            return 0;
+        }
+        int i3 = this.w;
+        j03 r = j03.r(i2);
+        if (i3 == 2) {
+            hashMap = r.m0;
+            arrayList = j03.r(i2).n0;
+        } else {
+            hashMap = r.k0;
+            arrayList = j03.r(i2).l0;
+        }
+        boolean z2 = this.I;
+        boolean z3 = this.x;
+        if (i3 != 0 && !z2) {
+            if (!this.M) {
+                if (i < arrayList.size()) {
+                    int size = ((ArrayList) hashMap.get(arrayList.get(i))).size();
+                    return (i != arrayList.size() - 1 || z3) ? size + 1 : size;
+                }
+                if (z3) {
+                }
+            }
+            return 1;
+        }
+        boolean z4 = this.M;
+        if (i == 0) {
+            if (z4) {
+                return 2;
+            }
+            return z2 ? 3 : 4;
+        }
+        if (!z4) {
+            if (this.J != 2) {
+                int i4 = i - 1;
+                if (i4 < arrayList.size()) {
+                    int size2 = ((ArrayList) hashMap.get(arrayList.get(i4))).size();
+                    arrayList.size();
+                    return size2;
+                }
+            } else if (i == 1) {
+                if (this.H.isEmpty()) {
+                    return 0;
+                }
+                return this.H.size();
+            }
+            if (z3) {
+                return 0;
+            }
+            return j03.r(i2).e0.size();
+        }
+        return 1;
+    }
+
+    @Override // po9
+    public final int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf(i * (-49612)), O(i, i2));
+    }
+
+    @Override // po9
+    public final Object O(int i, int i2) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        int i3;
+        boolean z = this.O;
+        int i4 = this.r;
+        if (z && i == 1 && i2 > 1 && i2 - 2 < j03.r(i4).e0.size()) {
+            return j03.r(i4).e0.get(i3);
+        }
+        if (P(i, i2) == 2) {
+            return "Header";
+        }
+        int i5 = this.w;
+        j03 r = j03.r(i4);
+        if (i5 == 2) {
+            hashMap = r.m0;
+            arrayList = j03.r(i4).n0;
+        } else {
+            hashMap = r.k0;
+            arrayList = j03.r(i4).l0;
+        }
+        if (i5 != 0 && !this.I) {
+            if (i >= arrayList.size()) {
+                return null;
+            }
+            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i));
+            if (i2 < arrayList2.size()) {
+                return pq7.v1(i4).a2(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
+            }
+            return null;
+        }
+        if (i == 0) {
+            return null;
+        }
+        if (this.J != 2) {
+            int i6 = i - 1;
+            if (i6 < arrayList.size()) {
+                ArrayList arrayList3 = (ArrayList) hashMap.get(arrayList.get(i6));
+                if (i2 < arrayList3.size()) {
+                    return pq7.v1(i4).a2(Long.valueOf(((TLRPC.TL_contact) arrayList3.get(i2)).user_id));
+                }
+                return null;
+            }
+        } else if (i == 1) {
+            if (i2 < this.H.size()) {
+                return pq7.v1(i4).a2(Long.valueOf(((TLRPC.TL_contact) this.H.get(i2)).user_id));
+            }
+            return null;
+        }
+        if (!this.x || i2 < 0 || i2 >= j03.r(i4).e0.size()) {
+            return null;
+        }
+        return j03.r(i4).e0.get(i2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:33:0x007d A[RETURN] */
+    @Override // po9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int P(int i, int i2) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        if (this.O) {
+            if (i == 0) {
+                return 4;
+            }
+            if (i != 1) {
+                return 8;
+            }
+            if (i2 != 0) {
+                return i2 != 1 ? 8 : 7;
+            }
+            return 5;
+        }
+        int i3 = this.r;
+        int i4 = this.w;
+        j03 r = j03.r(i3);
+        if (i4 == 2) {
+            hashMap = r.m0;
+            arrayList = j03.r(i3).n0;
+        } else {
+            hashMap = r.k0;
+            arrayList = j03.r(i3).l0;
+        }
+        boolean z = this.I;
+        if (i4 == 0 || z) {
+            if (i == 0) {
+                if (z) {
+                    if (i2 == 1) {
+                        return 5;
+                    }
+                    if (i2 == 2) {
+                        byte b = this.J;
+                        return (b == 1 || b == 2) ? 7 : 2;
+                    }
+                } else if (this.x) {
+                    if (i2 >= 2) {
+                        if (i2 == 2) {
+                            return 5;
+                        }
+                        if (i2 == 3) {
+                            if (this.M) {
+                                return 5;
+                            }
+                            byte b2 = this.J;
+                            if (b2 == 1 || b2 == 2) {
+                                return 7;
+                            }
+                        }
+                    }
+                } else {
+                    if (i2 == 2) {
+                        return 5;
+                    }
+                    if (i2 == 3) {
+                        if (this.M) {
+                            return 5;
+                        }
+                        byte b3 = this.J;
+                        if (b3 == 1 || b3 == 2) {
+                            return 7;
+                        }
+                    }
+                }
+            } else {
+                if (this.M) {
+                    return 4;
+                }
+                if (this.J != 2) {
+                    int i5 = i - 1;
+                    if (i5 < arrayList.size()) {
+                        if (i2 < ((ArrayList) hashMap.get(arrayList.get(i5))).size()) {
+                            return 0;
+                        }
+                    }
+                } else if (i == 1) {
+                    if (i2 < this.H.size()) {
+                        return 0;
+                    }
+                }
+            }
+            return 1;
+        }
+        if (this.M) {
+            return 4;
+        }
+        if (i2 < ((ArrayList) hashMap.get(arrayList.get(i))).size()) {
+            return 0;
+        }
+        return 3;
+    }
+
+    @Override // po9
+    public final View T(int i, View view) {
+        int i2 = this.w;
+        int i3 = this.r;
+        j03.r(i3);
+        j03 r = j03.r(i3);
+        ArrayList arrayList = i2 == 2 ? r.n0 : r.l0;
+        View view2 = view;
+        if (view == null) {
+            yf6 yf6Var = new yf6(this.s);
+            yf6Var.setLayoutParams(new ViewGroup.LayoutParams(cn.M(76.0f), cn.M(64.0f)));
+            TextView textView = new TextView(yf6Var.getContext());
+            yf6Var.a = textView;
+            ax2.t(textView, 1, 22.0f);
+            n9c.X(textView, l8c.v6, null);
+            textView.setGravity(17);
+            yf6Var.addView(textView, mgf.d(-1, -1.0f, j38.D1, 12.0f, 0.0f, 0.0f, 0.0f));
+            this.R.add(yf6Var);
+            view2 = yf6Var;
+        }
+        yf6 yf6Var2 = (yf6) view2;
+        float f = this.Q;
+        if (f > 0.0f) {
+            yf6Var2.setLetterTextSize(f);
+        }
+        yf6Var2.setLetterProgress(this.P);
+        if (this.J == 2 || this.L || this.M) {
+            yf6Var2.setLetter("");
+            return view2;
+        }
+        if (i2 != 0 && !this.I) {
+            if (i < arrayList.size()) {
+                yf6Var2.setLetter((String) arrayList.get(i));
+                return view2;
+            }
+            yf6Var2.setLetter("");
+            return view2;
+        }
+        if (i == 0) {
+            yf6Var2.setLetter("");
+            return view2;
+        }
+        int i4 = i - 1;
+        if (i4 < arrayList.size()) {
+            yf6Var2.setLetter((String) arrayList.get(i4));
+            return view2;
+        }
+        yf6Var2.setLetter("");
+        return view2;
+    }
+
+    @Override // po9
+    public final boolean V(int i, int i2, vp9 vp9Var) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        if (!this.O) {
+            int i3 = this.r;
+            int i4 = this.w;
+            j03 r = j03.r(i3);
+            if (i4 == 2) {
+                hashMap = r.m0;
+                arrayList = j03.r(i3).n0;
+            } else {
+                hashMap = r.k0;
+                arrayList = j03.r(i3).l0;
+            }
+            boolean z = this.I;
+            if (i4 == 0 || z) {
+                if (i == 0) {
+                    if (z) {
+                        if (i2 >= 1) {
+                            return false;
+                        }
+                    } else if (this.x) {
+                        if (i2 >= 2) {
+                            return false;
+                        }
+                    } else if (i2 >= 3) {
+                        return false;
+                    }
+                } else {
+                    if (this.M) {
+                        return false;
+                    }
+                    if (this.J != 2) {
+                        int i5 = i - 1;
+                        if (i5 < arrayList.size() && i2 >= ((ArrayList) hashMap.get(arrayList.get(i5))).size()) {
+                            return false;
+                        }
+                    } else if (i == 1 && i2 >= this.H.size()) {
+                        return false;
+                    }
+                }
+            } else if (this.M || i2 >= ((ArrayList) hashMap.get(arrayList.get(i))).size()) {
+                return false;
+            }
+        } else if (i != 1 || i2 <= 1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override // po9
+    public final void W(int i, int i2, vp9 vp9Var) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i3 = vp9Var.f;
+        View view = vp9Var.a;
+        int i4 = 7;
+        boolean z = this.I;
+        int i5 = this.r;
+        if (i3 == 0) {
+            ewc ewcVar = (ewc) view;
+            ewcVar.a0.a = false;
+            if (this.J != 2 && !this.L) {
+                i4 = 58;
+            }
+            ewcVar.b(i4, 1);
+            if (this.J == 2) {
+                arrayList2 = this.H;
+            } else {
+                int i6 = this.w;
+                j03 r = j03.r(i5);
+                if (i6 == 2) {
+                    hashMap = r.m0;
+                    arrayList = j03.r(i5).n0;
+                } else {
+                    hashMap = r.k0;
+                    arrayList = j03.r(i5).l0;
+                }
+                arrayList2 = (ArrayList) hashMap.get(arrayList.get(i - ((i6 == 0 || z) ? 1 : 0)));
+            }
+            TLRPC.User a2 = pq7.v1(i5).a2(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
+            ewcVar.d(a2, null, null, false);
+            ewcVar.c(this.y.h(a2.id) >= 0, false);
+            return;
+        }
+        if (i3 != 1) {
+            if (i3 == 2) {
+                vh5 vh5Var = (vh5) view;
+                byte b = this.J;
+                if (b == 0) {
+                    vh5Var.setText(xo6.M0(2131751703, null));
+                    return;
+                } else if (b == 1) {
+                    vh5Var.setText(xo6.M0(2131744808, null));
+                    return;
+                } else {
+                    vh5Var.setText(xo6.M0(2131744809, null));
+                    return;
+                }
+            }
+            if (i3 == 4) {
+                view.setPadding(0, cn.M(!this.N ? 96.0f : 25.0f), 0, cn.M(18.0f));
+                return;
+            }
+            if (i3 != 7) {
+                if (i3 == 8) {
+                    l66 l66Var = (l66) view;
+                    int i7 = i2 - 2;
+                    if (i7 < 0 || i7 >= j03.r(i5).e0.size()) {
+                        return;
+                    }
+                    l66Var.a((g03) j03.r(i5).e0.get(i7), null);
+                    return;
+                }
+                return;
+            }
+            xr5 xr5Var = (xr5) view;
+            if (this.O && i2 == 1 && i == 1) {
+                xr5Var.setText(xo6.M0(2131748790, null));
+                return;
+            } else if (this.J == 1) {
+                xr5Var.setText(xo6.M0(2131744808, null));
+                return;
+            } else {
+                xr5Var.setText(xo6.M0(2131744809, null));
+                return;
             }
         }
-        this.b.applyStyle(this.a, true);
+        c5c c5cVar = (c5c) view;
+        boolean z2 = this.x;
+        if (z2 || !z) {
+            int i8 = l8c.A6;
+            c5cVar.g(i8, i8);
+        } else {
+            int i9 = l8c.Rl;
+            c5cVar.g(i9, i9);
+        }
+        if (i != 0) {
+            g03 g03Var = (g03) j03.r(i5).e0.get(i2);
+            String str = g03Var.i;
+            if (str != null) {
+                String str2 = g03Var.j;
+                if (str2 != null) {
+                    c5cVar.k(g03Var.i + " " + g03Var.j, false);
+                    return;
+                }
+                if (str2 == null) {
+                    c5cVar.k(str, false);
+                    return;
+                }
+            }
+            c5cVar.k(g03Var.j, false);
+            return;
+        }
+        if (z2) {
+            if (i2 == 0) {
+                c5cVar.r(xo6.M0(2131748790, null), "", false, R.drawable.settings_invite, -14899731, -15431455, false);
+                return;
+            } else {
+                if (i2 == 1) {
+                    c5cVar.r(xo6.M0(2131745930, null), "", false, R.drawable.settings_calls, -11154873, -14175180, false);
+                    return;
+                }
+                return;
+            }
+        }
+        if (z) {
+            if (this.K) {
+                c5cVar.o(R.drawable.msg_link2, xo6.M0(2131752333, null), false);
+                return;
+            } else {
+                c5cVar.o(R.drawable.msg_link2, xo6.M0(2131748749, null), false);
+                return;
+            }
+        }
+        if (i2 == 0) {
+            c5cVar.r(xo6.M0(2131747904, null), "", false, R.drawable.settings_group, -14899731, -15431455, false);
+        } else if (i2 == 1) {
+            c5cVar.r(xo6.M0(2131747917, null), "", false, R.drawable.settings_channel, -11154873, -14175180, false);
+        }
     }
 
-    @Override // android.content.ContextWrapper
-    public final void attachBaseContext(Context context) {
-        super.attachBaseContext(context);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void Y(int i, boolean z) {
+        this.J = i;
+        if (i != 2) {
+            f();
+            return;
+        }
+        if (this.H == null || z) {
+            int i2 = this.r;
+            this.H = new ArrayList(j03.r(i2).i0);
+            long j = hwc.h(i2).n;
+            int size = this.H.size();
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size) {
+                    break;
+                }
+                if (((TLRPC.TL_contact) this.H.get(i3)).user_id == j) {
+                    this.H.remove(i3);
+                    break;
+                }
+                i3++;
+            }
+        }
+        Z();
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final AssetManager getAssets() {
-        return getResources().getAssets();
+    public final void Z() {
+        int i = this.r;
+        if (this.H == null) {
+            return;
+        }
+        try {
+            int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+            Collections.sort(this.H, new lz2(pq7.v1(i), currentTime, (byte) 0));
+            f();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final Resources getResources() {
-        Resources resources = this.d;
-        if (resources != null) {
-            return resources;
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.s;
+        if (i == 0) {
+            ewc ewcVar = new ewc(context, 58, 1, false);
+            ewcVar.setCallCellStyle(58);
+            view = ewcVar;
+        } else if (i == 1) {
+            view = new c5c(context);
+        } else if (i == 2) {
+            view = new vh5(context, null);
+        } else if (i == 3) {
+            View dw3Var = new dw3(context, null);
+            dw3Var.setPadding(cn.M(xo6.a0 ? 28.0f : 72.0f), cn.M(8.0f), cn.M(xo6.a0 ? 72.0f : 28.0f), cn.M(8.0f));
+            view = dw3Var;
+        } else if (i == 4) {
+            FrameLayout wgaVar = new wga(this, context, viewGroup, (byte) 10);
+            wgaVar.addView(new k03(context), mgf.e(-1, -2, 17));
+            wgaVar.setLayoutParams(new hp9(-1, -2));
+            wgaVar.setTag(-33024);
+            view = wgaVar;
+        } else if (i == 7) {
+            view = new xr5(this.s, l8c.F6, 21, 14, 5, false, false, null);
+        } else if (i == 8) {
+            view = new l66(context, false);
+        } else if (i != 9) {
+            view = new qva(context, (dg9) null);
+        } else {
+            View na2Var = new na2(context, (byte) 5);
+            na2Var.setId(9);
+            na2Var.setTag(-33024);
+            view = na2Var;
         }
-        Resources resources2 = super.getResources();
-        this.d = resources2;
-        return resources2;
-    }
-
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final Object getSystemService(String str) {
-        if (!"layout_inflater".equals(str)) {
-            return getBaseContext().getSystemService(str);
-        }
-        LayoutInflater layoutInflater = this.c;
-        if (layoutInflater != null) {
-            return layoutInflater;
-        }
-        LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
-        this.c = cloneInContext;
-        return cloneInContext;
-    }
-
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final Resources.Theme getTheme() {
-        Resources.Theme theme = this.b;
-        if (theme != null) {
-            return theme;
-        }
-        if (this.a == 0) {
-            this.a = R.style.Theme_AppCompat_Light;
-        }
-        a();
-        return this.b;
-    }
-
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final void setTheme(int i) {
-        if (this.a != i) {
-            this.a = i;
-            a();
-        }
+        return new eo9(view);
     }
 }

@@ -1,134 +1,111 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class hz2 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ jz2 b;
+public final class hz2 extends mz2 {
+    public final /* synthetic */ ContactsActivity S;
 
-    public hz2(jz2 jz2Var, boolean z) {
-        this.b = jz2Var;
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hz2(ContactsActivity contactsActivity, Context context, int i, boolean z, mv6 mv6Var, int i2) {
+        super(context, i, z, mv6Var, i2);
+        this.S = contactsActivity;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00fa  */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005a  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:6:0x0031  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
+    @Override // po9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        File file;
-        File file2;
-        String str;
-        String t;
-        File L;
-        TLRPC.Document document;
-        jz2 jz2Var = this.b;
-        int i = jz2Var.d;
-        byte b = jz2Var.Q;
-        String str2 = null;
-        if (b == 5 || b == 3) {
-            TLRPC.Document document2 = jz2Var.M;
-            if (document2 != null) {
-                str2 = uf4.t(null, document2);
-                uf4.I(i);
-                file = uf4.L(jz2Var.M);
-            } else {
-                if (jz2Var.K.content instanceof TLRPC.TL_webDocument) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(Utilities.a(jz2Var.K.content.url));
-                    sb.append(".");
-                    sb.append(fu5.x(jz2Var.K.content.url, jz2Var.Q == 5 ? "mp3" : "ogg"));
-                    str2 = sb.toString();
-                    file = new File(uf4.B(4), str2);
-                }
-                str = null;
-                file2 = null;
+    public final int R() {
+        int size;
+        boolean z;
+        boolean z2;
+        c5b c5bVar;
+        boolean z3 = false;
+        this.M = false;
+        byte b = this.J;
+        int i = this.r;
+        int i2 = this.w;
+        int i3 = 2;
+        if (b != 2) {
+            size = (i2 == 2 ? j03.r(i).n0 : j03.r(i).l0).size();
+            if (size == 0) {
+                this.M = true;
             }
-            file2 = file;
-            str = str2;
-        } else {
-            if (jz2Var.R) {
-                TLRPC.BotInlineResult botInlineResult = jz2Var.K;
-                if (botInlineResult != null) {
-                    TLRPC.Document document3 = botInlineResult.document;
-                    if (document3 instanceof TLRPC.TL_document) {
-                        t = uf4.t(null, document3);
-                        uf4.I(i);
-                        L = uf4.L(jz2Var.K.document);
-                    } else {
-                        TLRPC.Photo photo = botInlineResult.photo;
-                        if (photo instanceof TLRPC.TL_photo) {
-                            TLRPC.PhotoSize y = uf4.y(photo.sizes, bm.b1(false), true, null, false);
-                            jz2Var.P = y;
-                            t = uf4.t(null, y);
-                            uf4.I(i);
-                            L = uf4.L(jz2Var.P);
-                        } else if (botInlineResult.content instanceof TLRPC.TL_webDocument) {
-                            StringBuilder sb2 = new StringBuilder();
-                            sb2.append(Utilities.a(jz2Var.K.content.url));
-                            sb2.append(".");
-                            TLRPC.WebDocument webDocument = jz2Var.K.content;
-                            sb2.append(fu5.x(webDocument.url, uf4.J(webDocument.mime_type)));
-                            t = sb2.toString();
-                            L = new File(uf4.B(4), t);
-                            if (jz2Var.Q == 2) {
-                                TLRPC.WebDocument webDocument2 = jz2Var.K.thumb;
-                                if ((webDocument2 instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument2.mime_type)) {
-                                    t = null;
-                                }
-                            }
-                        } else {
-                            if (botInlineResult.thumb instanceof TLRPC.TL_webDocument) {
-                                StringBuilder sb3 = new StringBuilder();
-                                sb3.append(Utilities.a(jz2Var.K.thumb.url));
-                                sb3.append(".");
-                                TLRPC.WebDocument webDocument3 = jz2Var.K.thumb;
-                                sb3.append(fu5.x(webDocument3.url, uf4.J(webDocument3.mime_type)));
-                                t = sb3.toString();
-                                L = new File(uf4.B(4), t);
-                            }
-                            L = null;
-                            t = null;
-                        }
-                    }
-                    document = jz2Var.M;
-                    if (document == null && jz2Var.Q == 2 && fc7.N0(document) != null) {
-                        file2 = L;
-                        str = str2;
-                    } else {
-                        file2 = L;
-                        str = t;
-                    }
-                } else {
-                    TLRPC.Document document4 = jz2Var.M;
-                    if (document4 != null) {
-                        t = uf4.t(null, document4);
-                        uf4.I(i);
-                        L = uf4.L(jz2Var.M);
-                        document = jz2Var.M;
-                        if (document == null) {
-                        }
-                        file2 = L;
-                        str = t;
-                    }
-                    L = null;
-                    t = null;
-                    document = jz2Var.M;
-                    if (document == null) {
-                    }
-                    file2 = L;
-                    str = t;
-                }
+            if (i2 == 0) {
+                size++;
             }
-            str = null;
-            file2 = null;
+            z = this.I;
+            if (z) {
+                size++;
+            }
+            boolean isEmpty = j03.r(i).e0.isEmpty();
+            this.N = !isEmpty;
+            z2 = !this.M && this.x && !z && i2 == 0;
+            this.O = z2;
+            if (z2) {
+                i3 = size;
+            } else if (isEmpty) {
+                i3 = 1;
+            }
+            ContactsActivity contactsActivity = this.S;
+            contactsActivity.l0();
+            c5bVar = contactsActivity.n;
+            if (c5bVar != null) {
+                hz2 hz2Var = contactsActivity.b;
+                if (hz2Var != null && !hz2Var.M) {
+                    z3 = true;
+                }
+                c5bVar.Y(z3, true);
+            }
+            contactsActivity.m0();
+            return i3;
         }
-        bm.g3(new mb1(this, str, file2, !TextUtils.isEmpty(str) && file2.exists(), this.a));
+        this.M = this.H.isEmpty();
+        size = 1;
+        if (i2 == 0) {
+        }
+        z = this.I;
+        if (z) {
+        }
+        boolean isEmpty2 = j03.r(i).e0.isEmpty();
+        this.N = !isEmpty2;
+        if (this.M) {
+        }
+        this.O = z2;
+        if (z2) {
+        }
+        ContactsActivity contactsActivity2 = this.S;
+        contactsActivity2.l0();
+        c5bVar = contactsActivity2.n;
+        if (c5bVar != null) {
+        }
+        contactsActivity2.m0();
+        return i3;
+    }
+
+    @Override // po9, zo9
+    public final void f() {
+        X(false);
+        ContactsActivity contactsActivity = this.S;
+        uo9 uo9Var = contactsActivity.d;
+        if (uo9Var == null || uo9Var.getAdapter() != this) {
+            return;
+        }
+        int b = b();
+        boolean z = contactsActivity.J;
+        uo9 uo9Var2 = contactsActivity.d;
+        if (z) {
+            uo9Var2.setFastScrollVisible(b != 2);
+        } else {
+            uo9Var2.setFastScrollVisible(b != 0);
+        }
     }
 }

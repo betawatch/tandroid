@@ -1,76 +1,9 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class tlb extends LinearLayout {
-    public float a;
-    public float b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final Paint e;
-    public final gn f;
-    public final /* synthetic */ vlb h;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tlb(vlb vlbVar, Context context) {
-        super(context);
-        this.h = vlbVar;
-        this.e = new Paint(1);
-        this.f = new gn(this);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            setVisibility(z ? 8 : 0);
-            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
-            this.b = measuredHeight;
-            super.setTranslationY(measuredHeight + this.a);
-            return;
-        }
-        setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
-        this.c = ofFloat;
-        ofFloat.addUpdateListener(new slb(this, (byte) 0));
-        this.c.addListener(new uma((byte) 3, this, z));
-        this.c.setDuration(320L);
-        this.c.setInterpolator(a73.h);
-        this.c.start();
-    }
-
-    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        this.b = floatValue;
-        super.setTranslationY(floatValue + this.a);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int i = p0c.U6;
-        vlb vlbVar = this.h;
-        bmb bmbVar = vlbVar.a0;
-        int i2 = bmb.T1;
-        int u0 = p0c.u0(i, bmbVar.H0);
-        Paint paint = this.e;
-        paint.setColor(u0);
-        paint.setAlpha((int) (this.f.f(false, vlbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        float f2 = this.b;
-        this.a = f;
-        super.setTranslationY(f2 + f);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface tlb {
+    Exception d(Status status);
 }

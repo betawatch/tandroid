@@ -1,61 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yoe extends une {
-    public final transient kqd s;
-    public final transient Object[] w;
-    public final transient int x;
+public final class yoe implements y68 {
+    public static final yoe a = new yoe();
 
-    public yoe(kqd kqdVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = kqdVar;
-        this.w = objArr;
-        this.x = i;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
     }
 
-    public final yme A() {
-        return new soe(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        yme ymeVar = this.n;
-        if (ymeVar == null) {
-            ymeVar = A();
-            this.n = ymeVar;
-        }
-        return ymeVar.listIterator(0);
-    }
-
-    @Override // oid
-    public final int p(Object[] objArr) {
-        yme ymeVar = this.n;
-        if (ymeVar == null) {
-            ymeVar = A();
-            this.n = ymeVar;
-        }
-        return ymeVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.x;
+        throw null;
     }
 }

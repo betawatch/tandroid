@@ -1,50 +1,12 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public interface nv2 {
+    public static final gs2 q = new gs2((byte) 2);
 
-    public /* synthetic */ nv2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                break;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                xw7.f(i2).k(xw7.o2, Integer.valueOf(i));
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-        }
-    }
+    List d(ComponentRegistrar componentRegistrar);
 }

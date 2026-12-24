@@ -1,158 +1,186 @@
 // default package
 
-import android.text.Editable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class tf8 implements o22 {
-    public final /* synthetic */ vg8 a;
+public final class tf8 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ pc6 c;
+    public final /* synthetic */ ag8 d;
 
-    public tf8(vg8 vg8Var) {
-        this.a = vg8Var;
+    public tf8(ag8 ag8Var, int i, int i2, pc6 pc6Var) {
+        this.d = ag8Var;
+        this.a = i;
+        this.b = i2;
+        this.c = pc6Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v5, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v2, types: [int] */
-    /* JADX WARN: Type inference failed for: r6v3 */
-    @Override // o22
-    public final void E0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        TL_stories.StoryItem storyItem;
-        k5 accountInstance;
-        boolean z5;
-        String str;
-        vg8 vg8Var = this.a;
-        if (!vg8Var.k0.n0 || (storyItem = vg8Var.p1.a) == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        float f;
+        int M;
+        b6 b6Var;
+        int[] iArr;
+        double d;
+        View view;
+        AnimatorSet animatorSet;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        ag8 ag8Var = this.d;
+        b6 b6Var2 = ag8Var.e;
+        ArrayList arrayList = ag8Var.d0;
+        int[] iArr2 = ag8Var.l0;
+        yj9 yj9Var = ag8Var.Q;
+        ag8Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        if (ag8Var.T || !ag8Var.isAttachedToWindow()) {
             return;
         }
-        if (i != 8 && i != 7 && (i != 4 || vg8Var.j2.p1.getSelectedPhotos().isEmpty())) {
-            l51 l51Var = vg8Var.j2;
-            if (l51Var != null) {
-                l51Var.X(i);
-                return;
+        ag8Var.setAlpha(1.0f);
+        byte b = 0;
+        yj9Var.getAnimatedDrawable().J(0, false, false);
+        yj9Var.getAnimatedDrawable().L(37);
+        yj9Var.d();
+        ag8Var.o(true);
+        cn.h3(new x28(this, (byte) 12), 350L);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ag8Var.U = animatorSet2;
+        ArrayList arrayList2 = new ArrayList();
+        Point point = cn.q;
+        int i = point.x;
+        int i2 = point.y + cn.m;
+        int i3 = this.a;
+        int i4 = i - i3;
+        int i5 = i4 * i4;
+        int i6 = this.b;
+        int i7 = i2 - i6;
+        int i8 = i7 * i7;
+        int i9 = i3 * i3;
+        int i10 = 1;
+        int i11 = i6 * i6;
+        double max = Math.max(Math.max(Math.max(Math.sqrt(i8 + i5), Math.sqrt(i8 + i9)), Math.sqrt(i9 + i11)), Math.sqrt(i11 + i5));
+        arrayList.clear();
+        int childCount = b6Var2.getChildCount();
+        int i12 = 0;
+        while (i12 < childCount) {
+            View childAt = b6Var2.getChildAt(i12);
+            childAt.setScaleX(0.7f);
+            childAt.setScaleY(0.7f);
+            childAt.setAlpha(0.0f);
+            wf8 wf8Var = new wf8();
+            childAt.getLocationInWindow(iArr2);
+            int measuredWidth = i3 - ((childAt.getMeasuredWidth() / 2) + iArr2[0]);
+            int measuredHeight = i6 - ((childAt.getMeasuredHeight() / 2) + iArr2[i10]);
+            wf8Var.b = ((float) Math.sqrt((measuredHeight * measuredHeight) + (measuredWidth * measuredWidth))) - cn.M(40.0f);
+            if (i12 != -1) {
+                animatorSet = new AnimatorSet();
+                Property property = View.SCALE_X;
+                b6Var = b6Var2;
+                float[] fArr = new float[i10];
+                fArr[0] = 1.0f;
+                view = childAt;
+                iArr = iArr2;
+                animatorSet.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f));
+                d = max;
+                animatorSet.setDuration(140L);
+                animatorSet.setInterpolator(new DecelerateInterpolator());
+            } else {
+                b6Var = b6Var2;
+                iArr = iArr2;
+                d = max;
+                view = childAt;
+                animatorSet = null;
             }
-            return;
+            AnimatorSet animatorSet3 = new AnimatorSet();
+            wf8Var.a = animatorSet3;
+            Property property2 = View.SCALE_X;
+            if (i12 == -1) {
+                f2 = 1.0f;
+                f3 = 0.9f;
+            } else {
+                f2 = 1.04f;
+                f3 = 0.6f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, f3, f2);
+            Property property3 = View.SCALE_Y;
+            if (i12 == -1) {
+                f4 = 1.0f;
+                f5 = 0.9f;
+            } else {
+                f4 = 1.04f;
+                f5 = 0.6f;
+            }
+            animatorSet3.playTogether(ofFloat, ObjectAnimator.ofFloat(view, (Property<View, Float>) property3, f5, f4), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f));
+            wf8Var.a.addListener(new o58(animatorSet, (byte) 5));
+            wf8Var.a.setDuration(i12 == -1 ? 232L : 200L);
+            wf8Var.a.setInterpolator(new DecelerateInterpolator());
+            arrayList.add(wf8Var);
+            i12++;
+            b6Var2 = b6Var;
+            iArr2 = iArr;
+            max = d;
+            i10 = 1;
         }
-        boolean z6 = true;
-        if (i != 8) {
-            vg8Var.j2.V(true);
-        }
-        HashMap<Object, Object> selectedPhotos = vg8Var.j2.p1.getSelectedPhotos();
-        ArrayList<Object> selectedPhotosOrder = vg8Var.j2.p1.getSelectedPhotosOrder();
-        if (selectedPhotos.isEmpty()) {
-            return;
-        }
-        ?? r6 = 0;
-        int i4 = 0;
-        while (i4 < Math.ceil(selectedPhotos.size() / 10.0f)) {
-            int i5 = i4 * 10;
-            int min = Math.min(10, selectedPhotos.size() - i5);
-            ?? arrayList = new ArrayList();
-            for (int i6 = r6; i6 < min; i6++) {
-                int i7 = i5 + i6;
-                if (i7 < selectedPhotosOrder.size()) {
-                    xv6 xv6Var = (xv6) selectedPhotos.get(selectedPhotosOrder.get(i7));
-                    oia oiaVar = new oia();
-                    boolean z7 = xv6Var.b;
-                    if (z7 || (str = xv6Var.h) == null) {
-                        String str2 = xv6Var.I;
-                        if (str2 != null) {
-                            oiaVar.c = str2;
-                        }
-                    } else {
-                        oiaVar.c = str;
+        final double d2 = max;
+        arrayList2.add(ObjectAnimator.ofFloat(ag8Var.w, (Property<wga, Float>) View.ALPHA, 0.0f, 1.0f));
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+        arrayList2.add(ofFloat2);
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: rf8
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                ag8 ag8Var2 = tf8.this.d;
+                double animatedFraction = d2 * valueAnimator.getAnimatedFraction();
+                int i13 = 0;
+                while (true) {
+                    ArrayList arrayList3 = ag8Var2.d0;
+                    if (i13 >= arrayList3.size()) {
+                        return;
                     }
-                    oiaVar.e = xv6Var.c;
-                    oiaVar.f = xv6Var.g;
-                    oiaVar.o = z7;
-                    CharSequence charSequence = xv6Var.a;
-                    oiaVar.d = charSequence != null ? charSequence.toString() : null;
-                    oiaVar.i = xv6Var.n;
-                    oiaVar.j = xv6Var.r;
-                    oiaVar.h = xv6Var.x;
-                    oiaVar.k = xv6Var.s;
-                    oiaVar.r = xv6Var.L;
-                    oiaVar.t = pia.h(xv6Var.a);
-                    oiaVar.u = xv6Var.M;
-                    arrayList.add(oiaVar);
-                    xv6Var.e();
+                    wf8 wf8Var2 = (wf8) arrayList3.get(i13);
+                    if (wf8Var2.b <= animatedFraction) {
+                        wf8Var2.a.start();
+                        arrayList3.remove(i13);
+                        i13--;
+                    }
+                    i13++;
                 }
             }
-            boolean z8 = i4 == 0 ? ((oia) arrayList.get(r6)).t : r6;
-            HashMap<Object, Object> hashMap = selectedPhotos;
-            accountInstance = vg8Var.getAccountInstance();
-            ArrayList<Object> arrayList2 = selectedPhotosOrder;
-            boolean z9 = r6;
-            long j3 = vg8Var.c1;
-            if (i == 4 || z4) {
-                z5 = z9;
-                z9 = true;
-            } else {
-                z5 = z9;
-            }
-            pia.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z8, null, null, 0L, false, 0L, vg8Var.C1.getSendMonoForumPeerId(), vg8Var.C1.getSendMessageSuggestionParams(), null, false);
-            i4++;
-            z6 = true;
-            selectedPhotos = hashMap;
-            selectedPhotosOrder = arrayList2;
-            r6 = z5;
+        });
+        m93 m93Var = m93.h;
+        animatorSet2.setInterpolator(m93Var);
+        animatorSet2.setDuration(500L);
+        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(ag8Var.e0, 1.0f);
+        ofFloat3.addUpdateListener(new bm6(this, (byte) 13));
+        ofFloat3.addListener(new sf8(this, b));
+        ofFloat3.setDuration(420L);
+        ofFloat3.setInterpolator(m93Var);
+        arrayList2.add(ofFloat3);
+        animatorSet2.playTogether(arrayList2);
+        animatorSet2.addListener(new sf8(this, (byte) 1));
+        animatorSet2.start();
+        AnimatorSet animatorSet4 = new AnimatorSet();
+        ag8Var.V = animatorSet4;
+        animatorSet4.setDuration(332L);
+        if (cn.S1() || ag8Var.getContext().getResources().getConfiguration().orientation != 2) {
+            f = i / 2.0f;
+            M = cn.M(29.0f);
+        } else {
+            f = (yxa.p == 0 ? i / 2.0f : i) / 2.0f;
+            M = cn.M(30.0f);
         }
-        boolean z10 = z6;
-        boolean z11 = r6;
-        vg8Var.C1.setFieldText("");
-        vg8Var.U(j2 <= 0 ? z10 : z11);
-    }
-
-    @Override // o22
-    public final boolean I() {
-        return this.a.A0();
-    }
-
-    @Override // o22
-    public final boolean I0() {
-        return false;
-    }
-
-    @Override // o22
-    public final void T() {
-        this.a.C1.V();
-    }
-
-    @Override // o22
-    public final void m0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        vg8 vg8Var = this.a;
-        TL_stories.StoryItem storyItem = vg8Var.p1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
-        }
-        accountInstance = vg8Var.getAccountInstance();
-        Editable editable2 = editable != null ? editable : null;
-        long j3 = vg8Var.c1;
-        wr3 wr3Var = pia.J;
-        new Thread(new lga(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
-        vg8Var.U(j2 <= 0);
-    }
-
-    @Override // o22
-    public final void s(p1 p1Var) {
-        xw7.f(this.a.d2).d(p1Var);
-    }
-
-    @Override // o22
-    public final void Q() {
-    }
-
-    @Override // o22
-    public final void j0(Object obj) {
-    }
-
-    @Override // o22
-    public final void u0(TLRPC.User user) {
+        animatorSet4.playTogether(ObjectAnimator.ofFloat(yj9Var, (Property<yj9, Float>) View.TRANSLATION_X, i3 - cn.M(29.0f), f - M), ObjectAnimator.ofFloat(yj9Var, (Property<yj9, Float>) View.TRANSLATION_Y, i6 - cn.M(29.0f), ag8Var.P), ObjectAnimator.ofFloat(yj9Var, (Property<yj9, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(yj9Var, (Property<yj9, Float>) View.SCALE_Y, 0.5f, 1.0f));
+        animatorSet4.setInterpolator(m93.g);
+        animatorSet4.start();
     }
 }

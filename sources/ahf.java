@@ -1,9 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class ahf {
-    public static boolean a(byte b) {
-        return b > -65;
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
+        }
+        vga.n(dg9.m(i, "Expected positive parallelism level, but got "));
     }
 }

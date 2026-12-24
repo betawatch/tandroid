@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kd5 extends yp {
-    public final /* synthetic */ jg5 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public kd5(jg5 jg5Var) {
-        this.c = jg5Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kd5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dyc b;
+
+    public /* synthetic */ kd5(dyc dycVar, byte b) {
+        this.a = b;
+        this.b = dycVar;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        eg5 eg5Var;
-        int i2;
-        int i3;
-        int i4 = jg5.q5 ? 6 : 2;
-        if (jg5.r5 || i < (i2 = (eg5Var = this.c.E1).H) || i >= (i3 = eg5Var.I)) {
-            return i4;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        dyc dycVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new ey2(dycVar, tLObject, tL_error, (byte) 1));
+                break;
+            case 1:
+                cn.g3(new ey2(dycVar, tLObject, tL_error, (byte) 2));
+                break;
+            default:
+                cn.g3(new ey2(dycVar, tLObject, tL_error, (byte) 3));
+                break;
         }
-        int i5 = i3 - i2;
-        int i6 = (i != i3 - 1 || (!jg5.q5 && i5 % 2 == 0)) ? 1 : 2;
-        if (!jg5.q5) {
-            return i6;
-        }
-        if (i5 == 1) {
-            return 6;
-        }
-        return i5 == 2 ? 3 : 2;
     }
 }

@@ -1,101 +1,144 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public interface xz1 {
-    void A(boolean z);
+public final class xz1 extends ImageView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    boolean C0();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xz1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
 
-    void D0(CharSequence charSequence, boolean z, boolean z2);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (getAlpha() < 0.5f || this.b.B1 > 0.0f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
 
-    void E0();
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (chatActivityEnterView.B1 < 1.0f) {
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    long j = chatActivityEnterView.W8;
+                    if (uptimeMillis >= j) {
+                        if (chatActivityEnterView.B1 <= 0.0f) {
+                            super.draw(canvas);
+                            break;
+                        } else {
+                            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.B1) * 255.0f));
+                            super.draw(canvas);
+                            canvas.restoreToCount(saveLayerAlpha);
+                            break;
+                        }
+                    } else {
+                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
 
-    void F();
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                post(new iz1(this.b, (byte) 27));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
 
-    boolean F0();
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 3:
+                if (getAlpha() <= 0.0f) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
 
-    void H1();
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 1:
+                super.setAlpha(f);
+                f02 f02Var = chatActivityEnterView.B2;
+                if (f02Var != null) {
+                    f02Var.setTranslationX(f02Var.a);
+                    break;
+                }
+                break;
+            case 2:
+                super.setAlpha(f);
+                f02 f02Var2 = chatActivityEnterView.B2;
+                if (f02Var2 != null) {
+                    f02Var2.setTranslationX(f02Var2.a);
+                    break;
+                }
+                break;
+            case 3:
+                super.setAlpha(f);
+                a aVar = chatActivityEnterView.d1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
 
-    ov1 I();
-
-    void I0();
-
-    void J();
-
-    void K0();
-
-    boolean M();
-
-    void M0();
-
-    void N0(View view, CharSequence charSequence, boolean z);
-
-    void O0(CharSequence charSequence);
-
-    void Q();
-
-    void R();
-
-    void T();
-
-    boolean W0();
-
-    void c();
-
-    void d();
-
-    void d1();
-
-    boolean f();
-
-    int g();
-
-    TLRPC.Peer h();
-
-    void h1();
-
-    void j0(int i);
-
-    void k1();
-
-    void l();
-
-    void l1(int i);
-
-    void m(float f);
-
-    int m0();
-
-    void m1();
-
-    void n(boolean z);
-
-    void n1(boolean z);
-
-    TL_stories.StoryItem o0();
-
-    void p();
-
-    void s();
-
-    void u(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    boolean u0(long j);
-
-    void u1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    TLRPC.TL_channels_sendAsPeers v();
-
-    void w1();
-
-    void x(float f, int i);
-
-    void y();
-
-    void z1();
+    @Override // android.widget.ImageView, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                a aVar = this.b.d1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
 }

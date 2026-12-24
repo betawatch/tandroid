@@ -1,31 +1,21 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class vj5 extends FrameLayout {
-    public Drawable a;
-    public TextView b;
+public final class vj5 extends pa9 {
+    public final /* synthetic */ yl5 w1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vj5(yl5 yl5Var, LaunchActivity launchActivity, rk5 rk5Var, hl5 hl5Var, uj5 uj5Var) {
+        super(launchActivity, rk5Var, hl5Var, uj5Var);
+        this.w1 = yl5Var;
+    }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.a;
-        drawable.setBounds(0, getMeasuredHeight() - bm.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
+    public final void invalidate() {
+        super.invalidate();
+        this.w1.b.invalidate();
     }
 }

@@ -1,39 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xyf extends c4 {
-    public static final Parcelable.Creator<xyf> CREATOR = new zyf((byte) 0);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-
-    public xyf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
+public abstract class xyf {
+    public b4g a(h4g h4gVar) {
+        b4g b4gVar;
+        b4g b4gVar2 = b4g.d;
+        synchronized (h4gVar) {
+            b4gVar = h4gVar.b;
+            if (b4gVar != b4gVar2) {
+                h4gVar.b = b4gVar2;
+            }
+        }
+        return b4gVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        vcf.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        vcf.s(parcel, r);
+    public f4g b(h4g h4gVar) {
+        f4g f4gVar;
+        f4g f4gVar2 = f4g.c;
+        synchronized (h4gVar) {
+            f4gVar = h4gVar.c;
+            if (f4gVar != f4gVar2) {
+                h4gVar.c = f4gVar2;
+            }
+        }
+        return f4gVar;
+    }
+
+    public void c(f4g f4gVar, f4g f4gVar2) {
+        f4gVar.b = f4gVar2;
+    }
+
+    public void d(f4g f4gVar, Thread thread) {
+        f4gVar.a = thread;
+    }
+
+    public boolean e(h4g h4gVar, b4g b4gVar, b4g b4gVar2) {
+        synchronized (h4gVar) {
+            if (h4gVar.b != b4gVar) {
+                return false;
+            }
+            h4gVar.b = b4gVar2;
+            return true;
+        }
+    }
+
+    public boolean f(h4g h4gVar, Object obj, Object obj2) {
+        synchronized (h4gVar) {
+            if (h4gVar.a != obj) {
+                return false;
+            }
+            h4gVar.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean g(h4g h4gVar, f4g f4gVar, f4g f4gVar2) {
+        synchronized (h4gVar) {
+            if (h4gVar.c != f4gVar) {
+                return false;
+            }
+            h4gVar.c = f4gVar2;
+            return true;
+        }
     }
 }

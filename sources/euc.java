@@ -1,77 +1,62 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class euc extends nca {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class euc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final /* synthetic */ huc c;
-
-    public euc(huc hucVar) {
-        this.c = hucVar;
-    }
-
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        huc hucVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = hucVar.Q.getFrameAtTime(hucVar.U * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(hucVar.V, hucVar.W, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(hucVar.V / frameAtTime.getWidth(), hucVar.W / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                    int i = hucVar.V;
-                    int i2 = hucVar.W;
-                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                zf4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public euc(x13 x13Var, k23 k23Var) {
+        super(x13Var, k23Var.get(r0) == null ? k23Var.plus(r0) : k23Var);
+        fuc fucVar = fuc.a;
+        this.f = new ThreadLocal();
+        if (x13Var.getContext().get(bs5.a) instanceof n23) {
             return;
         }
-        huc hucVar = this.c;
-        ArrayList arrayList = hucVar.S;
-        fuc fucVar = new fuc();
-        fucVar.a = bitmap;
-        arrayList.add(fucVar);
-        hucVar.invalidate();
-        int i = this.a;
-        if (i < hucVar.a0) {
-            hucVar.i(i + 1);
+        Object c = g6e.c(k23Var, null);
+        g6e.a(k23Var, c);
+        T(k23Var, c);
+    }
+
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(k23 k23Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new le8(k23Var, obj));
+    }
+
+    @Override // nca, v86
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            le8 le8Var = (le8) this.f.get();
+            if (le8Var != null) {
+                g6e.a((k23) le8Var.a, le8Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = v1f.a(obj);
+        x13 x13Var = this.e;
+        k23 context = x13Var.getContext();
+        Object c = g6e.c(context, null);
+        euc c2 = c != g6e.a ? z2f.c(x13Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                g6e.a(context, c);
+            }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                g6e.a(context, c);
+            }
+            throw th;
         }
     }
 }

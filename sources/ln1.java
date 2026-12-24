@@ -1,53 +1,39 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ln1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ pk7 c;
-    public final /* synthetic */ CharSequence d;
-    public final /* synthetic */ boolean e;
-
-    public /* synthetic */ ln1(zv1 zv1Var, pk7 pk7Var, CharSequence charSequence, boolean z) {
-        this.b = zv1Var;
-        this.c = pk7Var;
-        this.d = charSequence;
-        this.e = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.A9(this.d, this.c, this.e);
-                break;
-            default:
-                zv1 zv1Var = this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zv1Var.Ia, zv1Var.getParentActivity());
-                String M0 = wi6.M0(R.string.AppName, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                String M02 = wi6.M0(2131747424, null);
-                pk7 pk7Var = this.c;
-                alertDialog$Builder.j(M02, new ug((e) zv1Var, (tw7) pk7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-                deVar.U = wi6.M0(2131745275, null);
-                zv1Var.showDialog(deVar);
-                pk7Var.B2 = 0;
-                pk7.e1().edit().putInt("secretWebpage2", pk7Var.B2).commit();
-                break;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class ln1 implements q09 {
+    public static ln1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            return length != 1 ? length != 2 ? new gn1(str) : new jn1(str.charAt(0), str.charAt(1)) : new in1(str.charAt(0), (byte) 0);
         }
+        return fn1.f;
     }
 
-    public /* synthetic */ ln1(zv1 zv1Var, CharSequence charSequence, pk7 pk7Var, boolean z) {
-        this.b = zv1Var;
-        this.d = charSequence;
-        this.c = pk7Var;
-        this.e = z;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
+        }
+        return String.copyValueOf(cArr);
+    }
+
+    @Override // q09
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
+    }
+
+    public abstract boolean b(char c);
+
+    public ln1 c() {
+        return new gn1(this);
     }
 }

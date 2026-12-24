@@ -1,75 +1,45 @@
 // default package
 
 import android.content.Context;
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c33 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final class c33 extends View {
+    public final b33 a;
 
-    public /* synthetic */ c33(boolean[] zArr, rw6 rw6Var, boolean[] zArr2, cqc cqcVar, int[] iArr, int i) {
-        this.b = zArr;
-        this.e = rw6Var;
-        this.c = zArr2;
-        this.f = cqcVar;
-        this.h = iArr;
-        this.d = i;
+    public c33(Context context, h8c h8cVar) {
+        super(context);
+        setVisibility(8);
+        b33 b33Var = new b33(h8cVar, this, true);
+        this.a = b33Var;
+        b33Var.E = true;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        int i = this.d;
-        Object obj3 = this.e;
-        boolean[] zArr = this.c;
-        boolean[] zArr2 = this.b;
-        switch (b) {
-            case 0:
-                cqc cqcVar = (cqc) obj2;
-                int[] iArr = (int[]) obj;
-                zArr2[0] = true;
-                ((rw6) obj3).run();
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    cqcVar.a(null);
-                }
-                if (iArr[0] >= 0) {
-                    ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                    iArr[0] = -1;
-                    break;
-                }
-                break;
-            default:
-                Context context = (Context) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                dv0 dv0Var = (dv0) obj;
-                if (!zArr2[0] && !zArr[0]) {
-                    zArr[0] = true;
-                    wna.e(context, i, user.id);
-                    dv0Var.a(Boolean.TRUE, "cancelled");
-                    break;
-                }
-                break;
-        }
+    public float getEnterProgress() {
+        int i;
+        b33 b33Var = this.a;
+        float f = b33Var.k;
+        return (f == 1.0f || !((i = b33Var.c) == 0 || i == 1)) ? b33Var.g == 0 ? 0.0f : 1.0f : i == 0 ? f : 1.0f - f;
     }
 
-    public /* synthetic */ c33(boolean[] zArr, boolean[] zArr2, Context context, int i, TLRPC.User user, dv0 dv0Var) {
-        this.b = zArr;
-        this.c = zArr2;
-        this.e = context;
-        this.d = i;
-        this.f = user;
-        this.h = dv0Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.a(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.d(getMeasuredHeight(), getMeasuredWidth());
+    }
+
+    public void setGravity(int i) {
+        this.a.y = i;
+    }
+
+    public void setReverse(boolean z) {
+        this.a.B = z;
     }
 }

@@ -1,61 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tb0 extends ux9 {
+public final class tb0 extends l43 {
+    public final String a;
     public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
+    public final long c;
 
-    public tb0(String str, String str2, String str3, String str4, long j) {
-        if (str == null) {
-            hed.e("Null rolloutId");
-            throw null;
-        }
-        this.b = str;
-        if (str2 == null) {
-            hed.e("Null parameterKey");
-            throw null;
-        }
-        this.c = str2;
-        this.d = str3;
-        if (str4 == null) {
-            hed.e("Null variantId");
-            throw null;
-        }
-        this.e = str4;
-        this.f = j;
+    public tb0(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ux9)) {
-            return false;
+        if (obj instanceof l43) {
+            tb0 tb0Var = (tb0) ((l43) obj);
+            if (this.a.equals(tb0Var.a) && this.b.equals(tb0Var.b) && this.c == tb0Var.c) {
+                return true;
+            }
         }
-        tb0 tb0Var = (tb0) ((ux9) obj);
-        return this.b.equals(tb0Var.b) && this.c.equals(tb0Var.c) && this.d.equals(tb0Var.d) && this.e.equals(tb0Var.e) && this.f == tb0Var.f;
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003;
-        long j = this.f;
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        long j = this.c;
         return hashCode ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        StringBuilder sb = new StringBuilder("Signal{name=");
+        sb.append(this.a);
+        sb.append(", code=");
         sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return j47.p(sb, this.f, "}");
+        sb.append(", address=");
+        return yz6.p(sb, this.c, "}");
     }
 }

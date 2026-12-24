@@ -1,49 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class edc extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ldc d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class edc {
+    public int a;
+    public boolean b;
+    public idc c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final io k;
+    public final /* synthetic */ kdc l;
 
-    public edc(ldc ldcVar, int i) {
-        this.d = ldcVar;
-        this.c = i;
+    public edc(kdc kdcVar) {
+        this.l = kdcVar;
+        this.k = new io(360L, kdcVar, m93.h);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int u0 = p0c.u0(p0c.I5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        canvas.drawRoundRect(rectF, height, height, paint);
+    public final void a(boolean z) {
+        kdc kdcVar = this.l;
+        if (kdcVar.getMeasuredWidth() > 0) {
+            idc idcVar = this.c;
+            if (idcVar != null) {
+                if (!z) {
+                    return;
+                }
+                idcVar.a();
+                this.c = null;
+            }
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = kdcVar.H1;
+            int i2 = kdcVar.K1;
+            int i3 = (i - i2) - i2;
+            int M = cn.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new idc(kdcVar, z2, str, i3, M, l, kdcVar.getMaxScrollDuration(), kdcVar.d1, kdcVar.e1, new vub(this, (byte) 22));
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b() {
+        kdc kdcVar = this.l;
+        ArrayList arrayList = kdcVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        cdc cdcVar = (cdc) arrayList.get(this.a);
+        if (kdcVar.getMeasuredWidth() <= 0 || cdcVar != null) {
+            return;
+        }
+        arrayList.set(this.a, new cdc(kdcVar, this.d, (kdcVar.getMeasuredWidth() - kdcVar.getPaddingLeft()) - kdcVar.getPaddingRight()));
     }
 }

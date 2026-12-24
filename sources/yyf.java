@@ -1,31 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yyf extends azf {
-    @Override // azf
-    public final void a(long j, Object obj) {
-        nwf nwfVar = (nwf) ((fyf) i0g.g(obj, j));
-        if (nwfVar.a) {
-            nwfVar.a = false;
-        }
-    }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-    @Override // azf
-    public final void b(long j, Object obj, Object obj2) {
-        fyf fyfVar = (fyf) i0g.g(obj, j);
-        fyf fyfVar2 = (fyf) i0g.g(obj2, j);
-        int size = fyfVar.size();
-        int size2 = fyfVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((nwf) fyfVar).a) {
-                fyfVar = fyfVar.zzg(size2 + size);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class yyf {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, h4g h4gVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(h4gVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(h4gVar) != obj && atomicReferenceFieldUpdater.get(h4gVar) != obj) {
+                return false;
             }
-            fyfVar.addAll(fyfVar2);
         }
-        if (size > 0) {
-            fyfVar2 = fyfVar;
-        }
-        i0g.i(obj, j, fyfVar2);
+        return true;
     }
 }

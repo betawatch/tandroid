@@ -1,73 +1,89 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.net.URL;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cf1 {
-    public int a;
-    public long b;
-    public Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class cf1 extends Drawable {
+    public final Paint a;
+    public float b;
+    public float c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final vj9 h;
+    public final jvb i;
+    public final /* synthetic */ jvb j;
 
-    public cf1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public cf1(jvb jvbVar, jvb jvbVar2) {
+        this.j = jvbVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = 1.0f;
+        this.i = jvbVar2;
+        vj9 vj9Var = new vj9(R.raw.chat_audio_record_delete_3, cn.M(28.0f), cn.M(28.0f), false, null);
+        this.h = vj9Var;
+        vj9Var.q0 = true;
+        paint.setColor(-2406842);
+        vj9Var.d0 = true;
+        vj9Var.M(-2406842, "Cup Red");
+        vj9Var.M(-2406842, "Box");
+        vj9Var.j();
     }
 
-    public final void a(vl0 vl0Var, gh9 gh9Var) {
-        int i;
-        int b = mcf.b(vl0Var);
-        long j = vl0Var != null ? vl0Var.a : Long.MIN_VALUE;
-        boolean z = j == this.b && this.a >= 0;
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        boolean z = this.g;
+        vj9 vj9Var = this.h;
+        if (z) {
+            vj9Var.setAlpha((int) (this.b * 255.0f * this.c));
         }
-        if (!z || (i = this.a) == b) {
-            this.a = b;
-            gh9Var.a(b);
-            return;
+        int i = (int) (this.b * 255.0f * this.c);
+        Paint paint = this.a;
+        paint.setAlpha(i);
+        long currentTimeMillis = System.currentTimeMillis() - this.d;
+        if (this.e || this.g) {
+            float f = (currentTimeMillis / 600.0f) + this.b;
+            this.b = f;
+            if (f >= 1.0f) {
+                this.b = 1.0f;
+                this.e = false;
+            }
+        } else {
+            float f2 = this.b - (currentTimeMillis / 600.0f);
+            this.b = f2;
+            if (f2 <= 0.0f) {
+                this.b = 0.0f;
+                this.e = true;
+            }
         }
-        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-        ofInt.addUpdateListener(new fl(this, gh9Var, (byte) 28));
-        ofInt.setInterpolator(a73.f);
-        ofInt.setDuration(200L);
-        this.c = ofInt;
-        ofInt.start();
+        this.d = System.currentTimeMillis();
+        vj9Var.setBounds(getBounds());
+        if (this.g) {
+            vj9Var.draw(canvas);
+        }
+        if (!this.g || !vj9Var.q()) {
+            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), cn.M(5.0f), paint);
+        }
+        this.j.invalidate();
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((gqc) this.c).a.getClass();
-            z = System.currentTimeMillis() > this.b;
-        }
-        return z;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c = i / 255.0f;
     }
 
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
-            d();
-            return;
-        }
-        this.a++;
-        long b = b(i);
-        ((gqc) this.c).a.getClass();
-        this.b = System.currentTimeMillis() + b;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,30 +1,8 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lw3 {
-    public static final lw3 a;
-    public static final lw3 b;
-    public static final lw3 c;
-    public static final /* synthetic */ lw3[] d;
+import java.util.RandomAccess;
 
-    static {
-        lw3 lw3Var = new lw3("NONE", 0);
-        a = lw3Var;
-        lw3 lw3Var2 = new lw3("VERTICAL", 1);
-        b = lw3Var2;
-        lw3 lw3Var3 = new lw3("FULL", 2);
-        c = lw3Var3;
-        d = new lw3[]{lw3Var, lw3Var2, lw3Var3};
-    }
-
-    public static lw3 valueOf(String str) {
-        return (lw3) Enum.valueOf(lw3.class, str);
-    }
-
-    public static lw3[] values() {
-        return (lw3[]) d.clone();
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class lw3 extends t3 implements RandomAccess {
 }

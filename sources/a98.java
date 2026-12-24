@@ -1,23 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class a98 extends FrameLayout {
-    public final fd9 a;
+public final /* synthetic */ class a98 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ long c;
 
-    public a98(Context context) {
-        super(context);
-        fd9 fd9Var = new fd9(context);
-        this.a = fd9Var;
-        fd9Var.setOnClickListener(new v17(this, (byte) 10));
-        int M = bm.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView(fd9Var, layoutParams);
-        setPadding(0, bm.M(32.0f), 0, 0);
-        setLayoutParams(new oi9(-1, -2));
+    public /* synthetic */ a98(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    g98.g(j);
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    g98.g(j);
+                    break;
+                }
+                break;
+        }
     }
 }

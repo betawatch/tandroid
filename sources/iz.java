@@ -1,62 +1,146 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class iz {
-    public float B;
-    public int C;
-    public float D;
-    public float E;
-    public float F;
-    public float G;
-    public float H;
-    public int K;
-    public Object M;
-    public Object N;
-    public int a;
+public class iz extends FrameLayout {
+    public final hz a;
+    public float b;
     public int c;
-    public int d;
+    public boolean d;
     public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public float j;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public boolean r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public int w;
-    public boolean x;
-    public float z;
-    public final int[] b = new int[2];
-    public final float[] k = new float[2];
-    public final RectF y = new RectF();
-    public final RectF A = new RectF();
-    public float[] I = new float[48];
-    public float[] J = new float[48];
-    public int L = -1;
+    public final Matrix f;
 
-    public final void a(float f) {
-        int i = this.K;
-        float[] fArr = this.I;
-        if (i == fArr.length) {
-            this.I = Arrays.copyOf(fArr, i << 1);
-            this.J = Arrays.copyOf(this.J, this.K << 1);
+    public iz(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new hz(this, (byte) 0);
+    }
+
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
-        float[] fArr2 = this.I;
-        int i2 = this.K;
-        this.K = i2 + 1;
-        fArr2[i2] = f;
+    }
+
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
+    
+        if (r4 > 0.0f) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
+    
+        r1 = r1 / r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
+    
+        r2 = r2 * r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
+    
+        if (r4 <= 0.0f) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
+    
+        if (r4 > 0.0f) goto L30;
+     */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void onMeasure(int i, int i2) {
+        float f;
+        super.onMeasure(i, i2);
+        if (this.b > 0.0f) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            float f2 = measuredWidth;
+            float f3 = measuredHeight;
+            float f4 = (this.b / (f2 / f3)) - 1.0f;
+            float abs = Math.abs(f4);
+            hz hzVar = this.a;
+            if (abs <= 0.01f) {
+                if (hzVar.b) {
+                    return;
+                }
+                hzVar.b = true;
+                ((iz) hzVar.c).post(hzVar);
+                return;
+            }
+            int i3 = this.c;
+            if (i3 == 0) {
+                f = this.b;
+            } else if (i3 == 1) {
+                float f5 = f2 / this.b;
+                measuredHeight = (int) f5;
+            } else if (i3 == 2) {
+                float f6 = f3 * this.b;
+                measuredWidth = (int) f6;
+            } else if (i3 == 3) {
+                f = this.b;
+            } else if (i3 == 4) {
+                f = this.b;
+            }
+            if (!hzVar.b) {
+                hzVar.b = true;
+                ((iz) hzVar.c).post(hzVar);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
+            int childCount = getChildCount();
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = getChildAt(i4);
+                if (childAt instanceof TextureView) {
+                    Matrix matrix = this.f;
+                    matrix.reset();
+                    float width = getWidth() / 2;
+                    float height = getHeight() / 2;
+                    matrix.postRotate(this.e, width, height);
+                    int i5 = this.e;
+                    if (i5 == 90 || i5 == 270) {
+                        float height2 = getHeight() / getWidth();
+                        matrix.postScale(1.0f / height2, height2, width, height);
+                    }
+                    ((TextureView) childAt).setTransform(matrix);
+                    return;
+                }
+            }
+        }
+    }
+
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
+        }
+    }
+
+    public void setAspectRatioListener(gz gzVar) {
     }
 }

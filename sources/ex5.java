@@ -1,20 +1,20 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public interface ex5 {
-    Uri f();
+public final class ex5 {
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    ClipDescription getDescription();
-
-    void h();
-
-    Uri i();
-
-    Object k();
-
-    void n();
+    public ex5(e eVar) {
+        this.a = eVar;
+    }
 }

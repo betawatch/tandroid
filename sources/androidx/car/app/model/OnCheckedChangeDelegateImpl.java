@@ -6,17 +6,17 @@ import androidx.car.app.model.IOnCheckedChangeListener;
 import androidx.car.app.model.OnCheckedChangeDelegateImpl;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class OnCheckedChangeDelegateImpl implements v18 {
+public class OnCheckedChangeDelegateImpl implements h88 {
     private final IOnCheckedChangeListener mStub;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     static class OnCheckedChangeListenerStub extends IOnCheckedChangeListener.Stub {
-        private final o6c mListener;
+        private final mec mListener;
 
-        public OnCheckedChangeListenerStub(o6c o6cVar) {
+        public OnCheckedChangeListenerStub(mec mecVar) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -26,8 +26,8 @@ public class OnCheckedChangeDelegateImpl implements v18 {
 
         @Override // androidx.car.app.model.IOnCheckedChangeListener
         public void onCheckedChange(final boolean z, IOnDoneCallback iOnDoneCallback) {
-            androidx.car.app.utils.e.c(iOnDoneCallback, "onCheckedChange", new al9() { // from class: androidx.car.app.model.d
-                @Override // al9
+            androidx.car.app.utils.e.c(iOnDoneCallback, "onCheckedChange", new tr9() { // from class: androidx.car.app.model.d
+                @Override // tr9
                 public final Object a() {
                     Object lambda$onCheckedChange$0;
                     lambda$onCheckedChange$0 = OnCheckedChangeDelegateImpl.OnCheckedChangeListenerStub.this.lambda$onCheckedChange$0(z);
@@ -37,21 +37,21 @@ public class OnCheckedChangeDelegateImpl implements v18 {
         }
     }
 
-    private OnCheckedChangeDelegateImpl(o6c o6cVar) {
-        this.mStub = new OnCheckedChangeListenerStub(o6cVar);
+    private OnCheckedChangeDelegateImpl(mec mecVar) {
+        this.mStub = new OnCheckedChangeListenerStub(mecVar);
     }
 
-    public static v18 create(o6c o6cVar) {
-        return new OnCheckedChangeDelegateImpl(o6cVar);
+    public static h88 create(mec mecVar) {
+        return new OnCheckedChangeDelegateImpl(mecVar);
     }
 
-    public void sendCheckedChange(boolean z, a28 a28Var) {
+    public void sendCheckedChange(boolean z, m88 m88Var) {
         try {
             IOnCheckedChangeListener iOnCheckedChangeListener = this.mStub;
             Objects.requireNonNull(iOnCheckedChangeListener);
             iOnCheckedChangeListener.onCheckedChange(z, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            cub.c(e);
+            w5c.m(e);
         }
     }
 

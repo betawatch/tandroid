@@ -1,36 +1,27 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class g03 {
-    public static final g03 a;
-    public static final g03 b;
-    public static final g03 c;
-    public static final g03 d;
-    public static final g03 e;
-    public static final /* synthetic */ g03[] f;
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public final ArrayList e = new ArrayList(4);
+    public final ArrayList f = new ArrayList(4);
+    public final ArrayList g = new ArrayList(4);
+    public final ArrayList h = new ArrayList(4);
+    public String i;
+    public String j;
+    public boolean k;
+    public int l;
+    public TLRPC.User m;
 
-    static {
-        g03 g03Var = new g03("CPU_ACQUIRED", 0);
-        a = g03Var;
-        g03 g03Var2 = new g03("BLOCKING", 1);
-        b = g03Var2;
-        g03 g03Var3 = new g03("PARKING", 2);
-        c = g03Var3;
-        g03 g03Var4 = new g03("DORMANT", 3);
-        d = g03Var4;
-        g03 g03Var5 = new g03("TERMINATED", 4);
-        e = g03Var5;
-        f = new g03[]{g03Var, g03Var2, g03Var3, g03Var4, g03Var5};
-    }
-
-    public static g03 valueOf(String str) {
-        return (g03) Enum.valueOf(g03.class, str);
-    }
-
-    public static g03[] values() {
-        return (g03[]) f.clone();
+    public static String a(String str, String str2) {
+        return !TextUtils.isEmpty(str) ? str.substring(0, 1) : !TextUtils.isEmpty(str2) ? str2.substring(0, 1) : "#";
     }
 }

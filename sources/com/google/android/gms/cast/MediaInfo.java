@@ -14,32 +14,32 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class MediaInfo extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<MediaInfo> CREATOR;
-    public final String E;
-    public final String F;
-    public final String G;
     public final String H;
-    public final JSONObject I;
+    public final String I;
+    public final String J;
+    public final String K;
+    public final JSONObject L;
     public final String a;
     public final int b;
     public final String c;
-    public final w07 d;
+    public final z67 d;
     public final long e;
     public final ArrayList f;
-    public final izb h;
+    public final e7c h;
     public String n;
     public ArrayList r;
     public ArrayList s;
     public final String w;
-    public final qqc x;
+    public final yyc x;
     public final long y;
 
     static {
-        Pattern pattern = af1.a;
-        CREATOR = new psd((byte) 29);
+        Pattern pattern = vg1.a;
+        CREATOR = new d2e((byte) 29);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:105:0x0299  */
@@ -54,7 +54,7 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
         double d;
         int i;
         int i2;
-        moe moeVar;
+        yxe yxeVar;
         String optString = jSONObject.optString("streamType", "NONE");
         int i3 = 2;
         int i4 = 1;
@@ -72,12 +72,12 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
             this.b = -1;
             c = 65535;
         }
-        this.c = af1.a("contentType", jSONObject);
+        this.c = vg1.a("contentType", jSONObject);
         if (jSONObject.has("metadata")) {
             JSONObject jSONObject2 = jSONObject.getJSONObject("metadata");
-            w07 w07Var = new w07(jSONObject2.getInt("metadataType"));
-            this.d = w07Var;
-            w07Var.f(jSONObject2);
+            z67 z67Var = new z67(jSONObject2.getInt("metadataType"));
+            this.d = z67Var;
+            z67Var.f(jSONObject2);
         }
         this.e = -1L;
         if (c != 2 && jSONObject.has("duration") && !jSONObject.isNull("duration")) {
@@ -97,10 +97,10 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                 long j = jSONObject3.getLong("trackId");
                 String optString2 = jSONObject3.optString(TeXSymbolParser.TYPE_ATTR);
                 int i8 = "TEXT".equals(optString2) ? i4 : "AUDIO".equals(optString2) ? i3 : "VIDEO".equals(optString2) ? 3 : i5;
-                String a = af1.a("trackContentId", jSONObject3);
-                String a2 = af1.a("trackContentType", jSONObject3);
-                String a3 = af1.a("name", jSONObject3);
-                String a4 = af1.a("language", jSONObject3);
+                String a = vg1.a("trackContentId", jSONObject3);
+                String a2 = vg1.a("trackContentType", jSONObject3);
+                String a3 = vg1.a("name", jSONObject3);
+                String a4 = vg1.a("language", jSONObject3);
                 if (jSONObject3.has("subtype")) {
                     String string = jSONObject3.getString("subtype");
                     i2 = "SUBTITLES".equals(string) ? i4 : "CAPTIONS".equals(string) ? i3 : "DESCRIPTIONS".equals(string) ? 3 : "CHAPTERS".equals(string) ? i6 : "METADATA".equals(string) ? 5 : -1;
@@ -118,17 +118,17 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                         int i11 = i10 + 1;
                         int length = objArr.length;
                         if (length < i11) {
-                            objArr = Arrays.copyOf(objArr, glf.a(length, i11));
+                            objArr = Arrays.copyOf(objArr, nvf.a(length, i11));
                         }
                         objArr[i10] = optString3;
                         i9++;
                         i10 = i11;
                     }
-                    moeVar = yme.z(i10, objArr);
+                    yxeVar = kwe.z(i10, objArr);
                 } else {
-                    moeVar = null;
+                    yxeVar = null;
                 }
-                arrayList.add(new MediaTrack(j, i8, a, a2, a3, a4, i2, moeVar, jSONObject3.optJSONObject("customData")));
+                arrayList.add(new MediaTrack(j, i8, a, a2, a3, a4, i2, yxeVar, jSONObject3.optJSONObject("customData")));
                 i7++;
                 i6 = 4;
                 i3 = 2;
@@ -142,93 +142,93 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
         }
         if (jSONObject.has("textTrackStyle")) {
             JSONObject jSONObject4 = jSONObject.getJSONObject("textTrackStyle");
-            izb izbVar = new izb(1.0f, 0, 0, -1, 0, -1, 0, 0, null, -1, -1, null);
-            izbVar.a = (float) jSONObject4.optDouble("fontScale", 1.0d);
-            izbVar.b = izb.d(jSONObject4.optString("foregroundColor"));
-            izbVar.c = izb.d(jSONObject4.optString("backgroundColor"));
+            e7c e7cVar = new e7c(1.0f, 0, 0, -1, 0, -1, 0, 0, null, -1, -1, null);
+            e7cVar.a = (float) jSONObject4.optDouble("fontScale", 1.0d);
+            e7cVar.b = e7c.d(jSONObject4.optString("foregroundColor"));
+            e7cVar.c = e7c.d(jSONObject4.optString("backgroundColor"));
             if (jSONObject4.has("edgeType")) {
                 String string2 = jSONObject4.getString("edgeType");
                 if ("NONE".equals(string2)) {
-                    izbVar.d = 0;
+                    e7cVar.d = 0;
                 } else if ("OUTLINE".equals(string2)) {
-                    izbVar.d = 1;
+                    e7cVar.d = 1;
                 } else if ("DROP_SHADOW".equals(string2)) {
-                    izbVar.d = 2;
+                    e7cVar.d = 2;
                 } else if ("RAISED".equals(string2)) {
-                    izbVar.d = 3;
+                    e7cVar.d = 3;
                 } else if ("DEPRESSED".equals(string2)) {
-                    izbVar.d = 4;
+                    e7cVar.d = 4;
                 }
             }
-            izbVar.e = izb.d(jSONObject4.optString("edgeColor"));
+            e7cVar.e = e7c.d(jSONObject4.optString("edgeColor"));
             if (jSONObject4.has("windowType")) {
                 String string3 = jSONObject4.getString("windowType");
                 if ("NONE".equals(string3)) {
-                    izbVar.f = 0;
+                    e7cVar.f = 0;
                 } else if ("NORMAL".equals(string3)) {
-                    izbVar.f = 1;
+                    e7cVar.f = 1;
                 } else if ("ROUNDED_CORNERS".equals(string3)) {
                     i = 2;
-                    izbVar.f = 2;
-                    izbVar.h = izb.d(jSONObject4.optString("windowColor"));
-                    if (izbVar.f == i) {
-                        izbVar.n = jSONObject4.optInt("windowRoundedCornerRadius", 0);
+                    e7cVar.f = 2;
+                    e7cVar.h = e7c.d(jSONObject4.optString("windowColor"));
+                    if (e7cVar.f == i) {
+                        e7cVar.n = jSONObject4.optInt("windowRoundedCornerRadius", 0);
                     }
-                    izbVar.r = af1.a("fontFamily", jSONObject4);
+                    e7cVar.r = vg1.a("fontFamily", jSONObject4);
                     if (jSONObject4.has("fontGenericFamily")) {
                         String string4 = jSONObject4.getString("fontGenericFamily");
                         if ("SANS_SERIF".equals(string4)) {
-                            izbVar.s = 0;
+                            e7cVar.s = 0;
                         } else if ("MONOSPACED_SANS_SERIF".equals(string4)) {
-                            izbVar.s = 1;
+                            e7cVar.s = 1;
                         } else if ("SERIF".equals(string4)) {
-                            izbVar.s = 2;
+                            e7cVar.s = 2;
                         } else if ("MONOSPACED_SERIF".equals(string4)) {
-                            izbVar.s = 3;
+                            e7cVar.s = 3;
                         } else if ("CASUAL".equals(string4)) {
-                            izbVar.s = 4;
+                            e7cVar.s = 4;
                         } else if ("CURSIVE".equals(string4)) {
-                            izbVar.s = 5;
+                            e7cVar.s = 5;
                         } else if ("SMALL_CAPITALS".equals(string4)) {
-                            izbVar.s = 6;
+                            e7cVar.s = 6;
                         }
                     }
                     if (jSONObject4.has("fontStyle")) {
                         String string5 = jSONObject4.getString("fontStyle");
                         if ("NORMAL".equals(string5)) {
-                            izbVar.w = 0;
+                            e7cVar.w = 0;
                         } else if ("BOLD".equals(string5)) {
-                            izbVar.w = 1;
+                            e7cVar.w = 1;
                         } else if ("ITALIC".equals(string5)) {
-                            izbVar.w = 2;
+                            e7cVar.w = 2;
                         } else if ("BOLD_ITALIC".equals(string5)) {
-                            izbVar.w = 3;
+                            e7cVar.w = 3;
                         }
                     }
-                    izbVar.y = jSONObject4.optJSONObject("customData");
-                    this.h = izbVar;
+                    e7cVar.y = jSONObject4.optJSONObject("customData");
+                    this.h = e7cVar;
                 }
             }
             i = 2;
-            izbVar.h = izb.d(jSONObject4.optString("windowColor"));
-            if (izbVar.f == i) {
+            e7cVar.h = e7c.d(jSONObject4.optString("windowColor"));
+            if (e7cVar.f == i) {
             }
-            izbVar.r = af1.a("fontFamily", jSONObject4);
+            e7cVar.r = vg1.a("fontFamily", jSONObject4);
             if (jSONObject4.has("fontGenericFamily")) {
             }
             if (jSONObject4.has("fontStyle")) {
             }
-            izbVar.y = jSONObject4.optJSONObject("customData");
-            this.h = izbVar;
+            e7cVar.y = jSONObject4.optJSONObject("customData");
+            this.h = e7cVar;
         } else {
             this.h = null;
         }
         d(jSONObject);
-        this.I = jSONObject.optJSONObject("customData");
-        this.w = af1.a("entity", jSONObject);
-        this.E = af1.a("atvEntity", jSONObject);
+        this.L = jSONObject.optJSONObject("customData");
+        this.w = vg1.a("entity", jSONObject);
+        this.H = vg1.a("atvEntity", jSONObject);
         JSONObject optJSONObject = jSONObject.optJSONObject("vmapAdsRequest");
-        this.x = optJSONObject != null ? new qqc(af1.a("adTagUrl", optJSONObject), af1.a("adsResponse", optJSONObject)) : null;
+        this.x = optJSONObject != null ? new yyc(vg1.a("adTagUrl", optJSONObject), vg1.a("adsResponse", optJSONObject)) : null;
         if (jSONObject.has("startAbsoluteTime") && !jSONObject.isNull("startAbsoluteTime")) {
             double optDouble2 = jSONObject.optDouble("startAbsoluteTime");
             if (!Double.isNaN(optDouble2) && !Double.isInfinite(optDouble2) && optDouble2 >= d) {
@@ -236,32 +236,32 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
             }
         }
         if (jSONObject.has("contentUrl")) {
-            this.F = jSONObject.optString("contentUrl");
+            this.I = jSONObject.optString("contentUrl");
         }
-        this.G = af1.a("hlsSegmentFormat", jSONObject);
-        this.H = af1.a("hlsVideoSegmentFormat", jSONObject);
+        this.J = vg1.a("hlsSegmentFormat", jSONObject);
+        this.K = vg1.a("hlsVideoSegmentFormat", jSONObject);
     }
 
     public final JSONObject b() {
         JSONObject jSONObject = new JSONObject();
         try {
             jSONObject.put("contentId", this.a);
-            jSONObject.putOpt("contentUrl", this.F);
+            jSONObject.putOpt("contentUrl", this.I);
             int i = this.b;
             jSONObject.put("streamType", i != 1 ? i != 2 ? "NONE" : "LIVE" : "BUFFERED");
             String str = this.c;
             if (str != null) {
                 jSONObject.put("contentType", str);
             }
-            w07 w07Var = this.d;
-            if (w07Var != null) {
-                jSONObject.put("metadata", w07Var.e());
+            z67 z67Var = this.d;
+            if (z67Var != null) {
+                jSONObject.put("metadata", z67Var.e());
             }
             long j = this.e;
             if (j <= -1) {
                 jSONObject.put("duration", JSONObject.NULL);
             } else {
-                Pattern pattern = af1.a;
+                Pattern pattern = vg1.a;
                 jSONObject.put("duration", j / 1000.0d);
             }
             int i2 = 0;
@@ -277,11 +277,11 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                 }
                 jSONObject.put("tracks", jSONArray);
             }
-            izb izbVar = this.h;
-            if (izbVar != null) {
-                jSONObject.put("textTrackStyle", izbVar.b());
+            e7c e7cVar = this.h;
+            if (e7cVar != null) {
+                jSONObject.put("textTrackStyle", e7cVar.b());
             }
-            JSONObject jSONObject2 = this.I;
+            JSONObject jSONObject2 = this.L;
             if (jSONObject2 != null) {
                 jSONObject.put("customData", jSONObject2);
             }
@@ -312,21 +312,21 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                 }
                 jSONObject.put("breakClips", jSONArray3);
             }
-            qqc qqcVar = this.x;
-            if (qqcVar != null) {
-                jSONObject.put("vmapAdsRequest", qqcVar.b());
+            yyc yycVar = this.x;
+            if (yycVar != null) {
+                jSONObject.put("vmapAdsRequest", yycVar.b());
             }
             long j2 = this.y;
             if (j2 != -1) {
-                Pattern pattern2 = af1.a;
+                Pattern pattern2 = vg1.a;
                 jSONObject.put("startAbsoluteTime", j2 / 1000.0d);
             }
-            jSONObject.putOpt("atvEntity", this.E);
-            String str3 = this.G;
+            jSONObject.putOpt("atvEntity", this.H);
+            String str3 = this.J;
             if (str3 != null) {
                 jSONObject.put("hlsSegmentFormat", str3);
             }
-            String str4 = this.H;
+            String str4 = this.K;
             if (str4 != null) {
                 jSONObject.put("hlsVideoSegmentFormat", str4);
             }
@@ -362,7 +362,7 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                     try {
                         String string = jSONObject2.getString("id");
                         long j3 = jSONObject2.getLong("position");
-                        Pattern pattern = af1.a;
+                        Pattern pattern = vg1.a;
                         long j4 = j3 * j2;
                         boolean optBoolean = jSONObject2.optBoolean("isWatched");
                         long optLong = jSONObject2.optLong("duration") * j2;
@@ -423,21 +423,21 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                     try {
                         String string2 = jSONObject3.getString("id");
                         long optLong2 = jSONObject3.optLong("duration") * j;
-                        String a = af1.a("clickThroughUrl", jSONObject3);
-                        String a2 = af1.a("contentUrl", jSONObject3);
-                        String a3 = af1.a("mimeType", jSONObject3);
+                        String a = vg1.a("clickThroughUrl", jSONObject3);
+                        String a2 = vg1.a("contentUrl", jSONObject3);
+                        String a3 = vg1.a("mimeType", jSONObject3);
                         if (a3 == null) {
-                            a3 = af1.a("contentType", jSONObject3);
+                            a3 = vg1.a("contentType", jSONObject3);
                         }
                         String str = a3;
-                        String a4 = af1.a("title", jSONObject3);
+                        String a4 = vg1.a("title", jSONObject3);
                         JSONObject optJSONObject = jSONObject3.optJSONObject("customData");
-                        String a5 = af1.a("contentId", jSONObject3);
-                        String a6 = af1.a("posterUrl", jSONObject3);
+                        String a5 = vg1.a("contentId", jSONObject3);
+                        String a6 = vg1.a("posterUrl", jSONObject3);
                         long intValue = jSONObject3.has("whenSkippable") ? ((Integer) jSONObject3.get("whenSkippable")).intValue() * j : -1L;
-                        String a7 = af1.a("hlsSegmentFormat", jSONObject3);
+                        String a7 = vg1.a("hlsSegmentFormat", jSONObject3);
                         JSONObject optJSONObject2 = jSONObject3.optJSONObject("vastAdsRequest");
-                        caVar = new ca(string2, a4, optLong2, a2, str, a, (optJSONObject == null || optJSONObject.length() == 0) ? null : optJSONObject.toString(), a5, a6, intValue, a7, optJSONObject2 == null ? null : new qqc(af1.a("adTagUrl", optJSONObject2), af1.a("adsResponse", optJSONObject2)));
+                        caVar = new ca(string2, a4, optLong2, a2, str, a, (optJSONObject == null || optJSONObject.length() == 0) ? null : optJSONObject.toString(), a5, a6, intValue, a7, optJSONObject2 == null ? null : new yyc(vg1.a("adTagUrl", optJSONObject2), vg1.a("adsResponse", optJSONObject2)));
                     } catch (JSONException e3) {
                         String message2 = e3.getMessage();
                         Locale locale2 = Locale.ROOT;
@@ -463,10 +463,10 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
         if (this != obj) {
             if (obj instanceof MediaInfo) {
                 MediaInfo mediaInfo = (MediaInfo) obj;
-                JSONObject jSONObject = this.I;
+                JSONObject jSONObject = this.L;
                 boolean z = jSONObject == null;
-                JSONObject jSONObject2 = mediaInfo.I;
-                if (z != (jSONObject2 == null) || ((jSONObject != null && jSONObject2 != null && !a46.a(jSONObject, jSONObject2)) || !af1.d(this.a, mediaInfo.a) || this.b != mediaInfo.b || !af1.d(this.c, mediaInfo.c) || !af1.d(this.d, mediaInfo.d) || this.e != mediaInfo.e || !af1.d(this.f, mediaInfo.f) || !af1.d(this.h, mediaInfo.h) || !af1.d(this.r, mediaInfo.r) || !af1.d(this.s, mediaInfo.s) || !af1.d(this.w, mediaInfo.w) || !af1.d(this.x, mediaInfo.x) || this.y != mediaInfo.y || !af1.d(this.E, mediaInfo.E) || !af1.d(this.F, mediaInfo.F) || !af1.d(this.G, mediaInfo.G) || !af1.d(this.H, mediaInfo.H))) {
+                JSONObject jSONObject2 = mediaInfo.L;
+                if (z != (jSONObject2 == null) || ((jSONObject != null && jSONObject2 != null && !ba6.a(jSONObject, jSONObject2)) || !vg1.d(this.a, mediaInfo.a) || this.b != mediaInfo.b || !vg1.d(this.c, mediaInfo.c) || !vg1.d(this.d, mediaInfo.d) || this.e != mediaInfo.e || !vg1.d(this.f, mediaInfo.f) || !vg1.d(this.h, mediaInfo.h) || !vg1.d(this.r, mediaInfo.r) || !vg1.d(this.s, mediaInfo.s) || !vg1.d(this.w, mediaInfo.w) || !vg1.d(this.x, mediaInfo.x) || this.y != mediaInfo.y || !vg1.d(this.H, mediaInfo.H) || !vg1.d(this.I, mediaInfo.I) || !vg1.d(this.J, mediaInfo.J) || !vg1.d(this.K, mediaInfo.K))) {
                 }
             }
             return false;
@@ -475,73 +475,73 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), this.c, this.d, Long.valueOf(this.e), String.valueOf(this.I), this.f, this.h, this.r, this.s, this.w, this.x, Long.valueOf(this.y), this.E, this.G, this.H});
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), this.c, this.d, Long.valueOf(this.e), String.valueOf(this.L), this.f, this.h, this.r, this.s, this.w, this.x, Long.valueOf(this.y), this.H, this.J, this.K});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.I;
+        JSONObject jSONObject = this.L;
         this.n = jSONObject == null ? null : jSONObject.toString();
-        int r = vcf.r(parcel, 20293);
+        int r = umf.r(parcel, 20293);
         String str = this.a;
         if (str == null) {
             str = "";
         }
-        vcf.l(parcel, 2, str);
-        vcf.q(parcel, 3, 4);
+        umf.l(parcel, 2, str);
+        umf.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        vcf.l(parcel, 4, this.c);
-        vcf.k(parcel, 5, this.d, i);
-        vcf.q(parcel, 6, 8);
+        umf.l(parcel, 4, this.c);
+        umf.k(parcel, 5, this.d, i);
+        umf.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        vcf.p(parcel, 7, this.f);
-        vcf.k(parcel, 8, this.h, i);
-        vcf.l(parcel, 9, this.n);
+        umf.p(parcel, 7, this.f);
+        umf.k(parcel, 8, this.h, i);
+        umf.l(parcel, 9, this.n);
         ArrayList arrayList = this.r;
-        vcf.p(parcel, 10, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        umf.p(parcel, 10, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
         ArrayList arrayList2 = this.s;
-        vcf.p(parcel, 11, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
-        vcf.l(parcel, 12, this.w);
-        vcf.k(parcel, 13, this.x, i);
-        vcf.q(parcel, 14, 8);
+        umf.p(parcel, 11, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
+        umf.l(parcel, 12, this.w);
+        umf.k(parcel, 13, this.x, i);
+        umf.q(parcel, 14, 8);
         parcel.writeLong(this.y);
-        vcf.l(parcel, 15, this.E);
-        vcf.l(parcel, 16, this.F);
-        vcf.l(parcel, 17, this.G);
-        vcf.l(parcel, 18, this.H);
-        vcf.s(parcel, r);
+        umf.l(parcel, 15, this.H);
+        umf.l(parcel, 16, this.I);
+        umf.l(parcel, 17, this.J);
+        umf.l(parcel, 18, this.K);
+        umf.s(parcel, r);
     }
 
-    public MediaInfo(String str, int i, String str2, w07 w07Var, long j, ArrayList arrayList, izb izbVar, String str3, ArrayList arrayList2, ArrayList arrayList3, String str4, qqc qqcVar, long j2, String str5, String str6, String str7, String str8) {
+    public MediaInfo(String str, int i, String str2, z67 z67Var, long j, ArrayList arrayList, e7c e7cVar, String str3, ArrayList arrayList2, ArrayList arrayList3, String str4, yyc yycVar, long j2, String str5, String str6, String str7, String str8) {
         this.a = str;
         this.b = i;
         this.c = str2;
-        this.d = w07Var;
+        this.d = z67Var;
         this.e = j;
         this.f = arrayList;
-        this.h = izbVar;
+        this.h = e7cVar;
         this.n = str3;
         if (str3 != null) {
             try {
-                this.I = new JSONObject(this.n);
+                this.L = new JSONObject(this.n);
             } catch (JSONException unused) {
-                this.I = null;
+                this.L = null;
                 this.n = null;
             }
         } else {
-            this.I = null;
+            this.L = null;
         }
         this.r = arrayList2;
         this.s = arrayList3;
         this.w = str4;
-        this.x = qqcVar;
+        this.x = yycVar;
         this.y = j2;
-        this.E = str5;
-        this.F = str6;
-        this.G = str7;
-        this.H = str8;
+        this.H = str5;
+        this.I = str6;
+        this.J = str7;
+        this.K = str8;
         if (this.a == null && str6 == null && str4 == null) {
-            vi6.i("Either contentID or contentUrl or entity should be set");
+            wo6.j("Either contentID or contentUrl or entity should be set");
             throw null;
         }
     }

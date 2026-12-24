@@ -1,24 +1,31 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class igc extends qgc {
-    public final /* synthetic */ eyb P1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public igc(Context context, String str, String str2, CharSequence charSequence, eyb eybVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = eybVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum igc extends rhc {
+    public igc() {
+        super("Rcdata", 2);
     }
 
-    @Override // qgc, ry0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        eyb eybVar = this.P1;
-        if (eybVar != null) {
-            eybVar.run();
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char i = on1Var.i();
+        if (i == 0) {
+            bfcVar.m(this);
+            on1Var.a();
+            bfcVar.f((char) 65533);
+        } else {
+            if (i == '&') {
+                bfcVar.a(rhc.d);
+                return;
+            }
+            if (i == '<') {
+                bfcVar.a(rhc.s);
+            } else if (i != 65535) {
+                bfcVar.h(on1Var.g('&', '<', 0));
+            } else {
+                bfcVar.g(new tec());
+            }
         }
     }
 }

@@ -1,47 +1,49 @@
 // default package
 
-import j$.util.Objects;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class un5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class un5 extends i01 {
+    public j5d k1;
+    public sn5 l1;
+    public LinearLayout m1;
+    public TextView[] n1;
+    public float o1;
+    public int p1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public un5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
+    public final void z0() {
+        TextView[] textViewArr = this.n1;
+        int i = this.p1;
+        TextView textView = textViewArr[i];
+        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
+        this.b.getMeasuredWidth();
+        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
+        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
+        if (textView2 != null) {
+            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.o1;
         }
-        vaf.p(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        for (int i2 = 0; i2 < textViewArr.length; i2++) {
+            int i3 = this.p1;
+            float f = 0.9f;
+            float f2 = 0.7f;
+            if (i2 >= i3 && i2 <= i3 + 1) {
+                float f3 = this.o1;
+                float f4 = 0.3f * f3;
+                if (i2 == i3) {
+                    f2 = 1.0f - f4;
+                    f = 1.0f - (f3 * 0.1f);
+                } else {
+                    f2 = 0.7f + f4;
+                    f = 0.9f + (f3 * 0.1f);
+                }
+            }
+            textViewArr[i2].setAlpha(f2);
+            textViewArr[i2].setScaleX(f);
+            textViewArr[i2].setScaleY(f);
         }
-        if (!(obj instanceof un5)) {
-            return false;
-        }
-        un5 un5Var = (un5) obj;
-        return this.b == un5Var.b && Double.compare(this.c, un5Var.c) == 0 && this.a.equals(un5Var.a) && Objects.equals(this.d, un5Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
-    }
-
-    public un5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
+        this.m1.setTranslationX(measuredWidth2);
+        this.l1.invalidate();
     }
 }

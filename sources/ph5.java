@@ -1,31 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ph5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ oh5 a;
-    public final /* synthetic */ kd b;
-    public final /* synthetic */ WindowManager c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ j91 e;
-    public final /* synthetic */ qh5 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ph5 extends ScrollView {
+    public final /* synthetic */ short a;
 
-    public ph5(qh5 qh5Var, oh5 oh5Var, kd kdVar, WindowManager windowManager, FrameLayout frameLayout, j91 j91Var) {
-        this.f = qh5Var;
-        this.a = oh5Var;
-        this.b = kdVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = j91Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public ph5(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        xw7.f(this.f.h).d(new n25((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (Object) this.e, (byte) 8));
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), cn.M(this.a)), TLObject.FLAG_31));
     }
 }

@@ -1,16 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class c8a extends qe3 {
-    public final /* synthetic */ ul3 F;
+import org.telegram.messenger.voip.Instance;
 
-    public c8a(ul3 ul3Var) {
-        this.F = ul3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class c8a implements Instance.OnStateUpdatedListener {
+    public final /* synthetic */ e8a a;
+
+    public c8a(e8a e8aVar) {
+        this.a = e8aVar;
     }
 
-    @Override // qe3
-    public final void P(cj9 cj9Var) {
-        this.F.invalidate();
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        tk4.b("[LivePlayer] connectionState = " + i);
+        e8a e8aVar = this.a;
+        boolean z2 = true;
+        if (i != 3 && i != 1 && i != 2) {
+            z2 = false;
+        }
+        if (e8aVar.J == z2) {
+            return;
+        }
+        e8aVar.J = z2;
+        cn.g3(new dn6(e8aVar, (byte) 3));
     }
 }

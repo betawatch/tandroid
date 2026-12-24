@@ -1,32 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uc6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bd6 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import org.telegram.messenger.a;
+import ru.noties.jlatexmath.JLatexMathAndroid;
+import ru.noties.jlatexmath.JLatexMathDrawable;
 
-    public /* synthetic */ uc6(bd6 bd6Var, byte b) {
-        this.a = b;
-        this.b = bd6Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class uc6 {
+    public static volatile boolean e = false;
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public uc6(Bitmap bitmap, int i, int i2, int i3) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bd6 bd6Var = this.b;
-        switch (b) {
-            case 0:
-                s11.u(bd6Var.getParentActivity(), wi6.M0(2131745746, null));
-                break;
-            case 1:
-                bd6Var.r.d.requestFocus();
-                bm.I3(bd6Var.r.d);
-                break;
-            default:
-                bd6Var.r.d.clearFocus();
-                bm.x1(bd6Var.r.d);
-                break;
+    public static uc6 a(String str, float f, boolean z) {
+        if (str != null && !str.isEmpty()) {
+            try {
+                if (!e) {
+                    synchronized (uc6.class) {
+                        try {
+                            if (!e) {
+                                JLatexMathAndroid.init(a.b);
+                                e = true;
+                            }
+                        } finally {
+                        }
+                    }
+                }
+                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
+                int intrinsicWidth = build.getIntrinsicWidth();
+                int intrinsicHeight = build.getIntrinsicHeight();
+                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
+                    int i = 0;
+                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+                    build.draw(new Canvas(createBitmap));
+                    if (z) {
+                        try {
+                            i = build.icon().getIconDepth();
+                        } catch (Throwable th) {
+                            tk4.g(th, true);
+                        }
+                    }
+                    return new uc6(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                }
+            } catch (Throwable th2) {
+                tk4.g(th2, true);
+            }
         }
+        return null;
     }
 }

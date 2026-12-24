@@ -1,43 +1,94 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ap1 implements cqc {
+public final /* synthetic */ class ap1 implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Long d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ap1(Object obj, long j, long j2, Long l, byte b) {
+    public /* synthetic */ ap1(Object obj, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = obj;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        int i;
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        Object obj2 = this.e;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean z;
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((zv1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
-                break;
-            default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((qr1) obj2).b).currentAccount;
-                boolean z = false;
-                a9b v = a9b.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
+                return ((yx1) obj2).u8((TLRPC.MessageEntity) obj);
+            case 1:
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+                TLRPC.Peer peer = ((fi7) obj).k.from_id;
+                if (inputPeer == null) {
+                    if (peer != null) {
+                        return false;
+                    }
+                } else {
+                    if (peer == null) {
+                        return false;
+                    }
+                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
+                        if (inputPeer.chat_id != peer.chat_id) {
+                            return false;
+                        }
+                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
+                        if (inputPeer.channel_id != peer.channel_id) {
+                            return false;
+                        }
+                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
+                        return false;
+                    }
                 }
-                v.h0(this.b, this.c, z, true);
-                break;
+                return true;
+            case 2:
+                TLObject tLObject = (TLObject) obj2;
+                fi7 fi7Var = (fi7) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    if (fi7Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                        return false;
+                    }
+                } else if (!(tLObject instanceof TLRPC.Chat) || fi7Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                    return false;
+                }
+                return true;
+            default:
+                c95 c95Var = (c95) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    z = c95Var.U1.disallow_unique_stargifts;
+                } else {
+                    boolean z2 = starGift.limited;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = c95Var.U1;
+                    if (z2) {
+                        return !disallowedGiftsSettings.disallow_limited_stargifts || (starGift.can_upgrade && !disallowedGiftsSettings.disallow_unique_stargifts);
+                    }
+                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
+                }
+                return !z;
         }
     }
 }

@@ -1,62 +1,20 @@
 // default package
 
-import android.content.Context;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.util.HashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class wkf implements sjf {
-    public final m96 a;
-    public final njf b;
-
-    public wkf(Context context, njf njfVar) {
-        this.b = njfVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        gic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new mhf(c, (byte) 2));
-        }
-        this.a = new m96(new mhf(c, (byte) 3));
-    }
-
-    @Override // sjf
-    public final void a(zob zobVar) {
-        drd drdVar;
-        m08 m08Var;
-        njf njfVar = this.b;
-        njfVar.getClass();
-        hic hicVar = (hic) this.a.get();
-        njfVar.getClass();
-        llf llfVar = llf.n;
-        b0e b0eVar = (b0e) zobVar.b;
-        ((sbf) zobVar.c).h = false;
-        sbf sbfVar = (sbf) zobVar.c;
-        sbfVar.f = Boolean.FALSE;
-        b0eVar.b = new sff(sbfVar);
-        try {
-            llf.M3();
-            i5f i5fVar = new i5f(b0eVar);
-            t79 t79Var = new t79();
-            llfVar.f(t79Var);
-            HashMap hashMap = new HashMap(t79Var.a);
-            HashMap hashMap2 = new HashMap(t79Var.b);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                drdVar = new drd(byteArrayOutputStream, hashMap, hashMap2);
-                m08Var = (m08) hashMap.get(i5f.class);
-            } catch (IOException unused) {
+public abstract class wkf {
+    public static final void a(int i, int i2, fra fraVar) {
+        fraVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(fraVar.g(i4));
             }
-            if (m08Var == null) {
-                throw new n64("No encoder for ".concat(String.valueOf(i5f.class)));
-            }
-            m08Var.a(i5fVar, drdVar);
-            hicVar.a(new ya0(null, byteArrayOutputStream.toByteArray(), fx8.b, null), new xhc((byte) 1));
-        } catch (UnsupportedEncodingException e) {
-            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+            i3 >>>= 1;
         }
+        throw new eu7(fraVar.a(), arrayList);
     }
 }

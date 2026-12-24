@@ -1,29 +1,23 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ao0 implements vd, l18, u45 {
-    public final /* synthetic */ ry0 a;
+public interface ao0 {
+    int B1();
 
-    public /* synthetic */ ao0(ry0 ry0Var) {
-        this.a = ry0Var;
-    }
+    int F0();
 
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        return this.a.V(bhdVar);
-    }
+    float J0();
 
-    @Override // u45
-    public final int i() {
-        return p0c.u0(p0c.b5, this.a.H0);
-    }
+    float K0();
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        this.a.dismiss();
-        e35.c1(false, null);
-    }
+    int i();
+
+    int k0();
+
+    float l1();
+
+    int m1();
+
+    int y0();
 }

@@ -1,93 +1,60 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Scope;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class d05 extends c4 {
-    public static final Parcelable.Creator<d05> CREATOR = new fjf((byte) 1);
-    public static final Scope[] F = new Scope[0];
-    public static final vb4[] G = new vb4[0];
-    public final String E;
-    public final int a;
-    public final int b;
-    public final int c;
-    public String d;
-    public IBinder e;
-    public Scope[] f;
-    public Bundle h;
-    public Account n;
-    public vb4[] r;
-    public vb4[] s;
-    public final boolean w;
-    public final int x;
-    public boolean y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d05 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g05 b;
 
-    public d05(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, vb4[] vb4VarArr, vb4[] vb4VarArr2, boolean z, int i4, boolean z2, String str2) {
-        Account account2;
-        Scope[] scopeArr2 = scopeArr == null ? F : scopeArr;
-        Bundle bundle2 = bundle == null ? new Bundle() : bundle;
-        vb4[] vb4VarArr3 = G;
-        vb4[] vb4VarArr4 = vb4VarArr == null ? vb4VarArr3 : vb4VarArr;
-        vb4VarArr3 = vb4VarArr2 != null ? vb4VarArr2 : vb4VarArr3;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if ("com.google.android.gms".equals(str)) {
-            this.d = "com.google.android.gms";
-        } else {
-            this.d = str;
-        }
-        if (i < 2) {
-            account2 = null;
-            if (iBinder != null) {
-                int i5 = f5.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                IInterface mxfVar = queryLocalInterface instanceof tp5 ? (tp5) queryLocalInterface : new mxf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                long clearCallingIdentity = Binder.clearCallingIdentity();
-                try {
-                    try {
-                        mxf mxfVar2 = (mxf) mxfVar;
-                        Parcel P = mxfVar2.P(mxfVar2.R(), 2);
-                        Account account3 = (Account) rzd.a(P, Account.CREATOR);
-                        P.recycle();
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                        account2 = account3;
-                    } catch (RemoteException unused) {
-                        Log.w("AccountAccessor", "Remote account accessor probably died");
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                    }
-                } catch (Throwable th) {
-                    Binder.restoreCallingIdentity(clearCallingIdentity);
-                    throw th;
-                }
-            }
-        } else {
-            this.e = iBinder;
-            account2 = account;
-        }
-        this.n = account2;
-        this.f = scopeArr2;
-        this.h = bundle2;
-        this.r = vb4VarArr4;
-        this.s = vb4VarArr3;
-        this.w = z;
-        this.x = i4;
-        this.y = z2;
-        this.E = str2;
+    public /* synthetic */ d05(g05 g05Var, byte b) {
+        this.a = b;
+        this.b = g05Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        fjf.a(this, parcel, i);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        g05 g05Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g05Var.R = floatValue;
+                g05Var.d(or2.f(floatValue, g05Var.P[2], g05Var.Q[2]));
+                g05Var.n.setTextColor(or2.f(g05Var.R, g05Var.P[3], g05Var.Q[3]));
+                int[] iArr = g05Var.P;
+                int f = or2.f(0.25f, iArr[1], iArr[2]);
+                int[] iArr2 = g05Var.Q;
+                int f2 = or2.f(g05Var.R, f, or2.f(0.25f, iArr2[1], iArr2[2]));
+                GradientDrawable gradientDrawable = g05Var.r;
+                if (gradientDrawable != null) {
+                    gradientDrawable.setColor(f2);
+                }
+                bg9[] bg9VarArr = g05Var.I;
+                if (bg9VarArr != null) {
+                    for (bg9 bg9Var : bg9VarArr) {
+                        l8c.G1(bg9Var.getBackground(), f2, false);
+                    }
+                }
+                g05Var.invalidate();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g05Var.y = floatValue2;
+                g05Var.h.setTranslationY(g05Var.x + floatValue2);
+                g05Var.n.setTranslationY(floatValue2);
+                g05Var.invalidate();
+                break;
+            case 2:
+                g05Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g05Var.invalidate();
+                break;
+            default:
+                g05Var.c0 = y50.y((float) Math.pow((r6 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                g05Var.invalidate();
+                break;
+        }
     }
 }

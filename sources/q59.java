@@ -1,24 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class q59 {
-    public Canvas a;
-    public Bitmap b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class q59 implements le9 {
+    public final /* synthetic */ byte a = 1;
+    public final le9 b;
+    public final up4 c;
 
-    public final void a() {
-        this.c = true;
-        if (this.e) {
-            return;
+    public q59(up4 up4Var, le9 le9Var) {
+        this.c = up4Var;
+        this.b = le9Var;
+    }
+
+    @Override // me9
+    public final Object get() {
+        byte b = this.a;
+        up4 up4Var = this.c;
+        le9 le9Var = this.b;
+        switch (b) {
+            case 0:
+                return new p59((Context) up4Var.b, (qyc) le9Var.get());
+            default:
+                return new sr9((tt) le9Var.get(), (k23) up4Var.b);
         }
-        this.d = true;
-        this.b.recycle();
+    }
+
+    public q59(le9 le9Var, up4 up4Var) {
+        this.b = le9Var;
+        this.c = up4Var;
     }
 }

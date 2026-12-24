@@ -1,10 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class tz6 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class tz6 implements Comparable {
+    public final long a;
+    public final long b;
+    public final long c;
+
+    public tz6(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((tz6) obj).a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tz6)) {
+            return false;
+        }
+        tz6 tz6Var = (tz6) obj;
+        return this.a == tz6Var.a && this.b == tz6Var.b && this.c == tz6Var.c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
+    }
 }

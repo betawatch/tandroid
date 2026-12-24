@@ -1,49 +1,128 @@
 // default package
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q1b {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class q1b extends v0b {
+    public TextPaint n3;
+    public StaticLayout o3;
+    public float p3;
+    public float q3;
+    public rwc r3;
+    public gi5 s3;
+    public ki5 t3;
 
-    static {
-        String str = spc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void I1(View view) {
+        if (view instanceof di5) {
+            gi5 gi5Var = this.s3;
+            if (gi5Var == null || !gi5Var.g()) {
+                ((di5) view).a(1.0f, 1.0f);
+            } else if (view.getWidth() > 0) {
+                ((di5) view).a(this.s3.c.B / view.getWidth(), 1.0f);
+            }
+        }
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                rtd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else {
-            if (!find2) {
-                return null;
-            }
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
+    public final void J1() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            I1(getChildAt(i));
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+    }
+
+    @Override // uo9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        gi5 gi5Var = this.s3;
+        if (gi5Var == null || !gi5Var.g()) {
+            super.Q0(canvas, rectF, j);
+            return;
+        }
+        int itemDecorationCount = getItemDecorationCount();
+        for (int i = 0; i < itemDecorationCount; i++) {
+            Object b0 = b0(i);
+            if (b0 instanceof jv5) {
+                ((jv5) b0).e(canvas, rectF);
+            }
+        }
+        this.t3.a(canvas, rectF, j);
+    }
+
+    @Override // uo9, jv5
+    public final void a(zyb zybVar, RectF rectF) {
+        gi5 gi5Var = this.s3;
+        if (gi5Var == null || !gi5Var.g()) {
+            super.a(zybVar, rectF);
+        } else {
+            zybVar.b = true;
+        }
+    }
+
+    @Override // uo9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            int R = a2b.R(childAt);
+            float f = 1.0f;
+            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
+                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
+            }
+            if (childAt instanceof d2b) {
+                d2b d2bVar = (d2b) childAt;
+                H1(d2bVar);
+                if (d2bVar.w != f) {
+                    d2bVar.w = f;
+                    d2bVar.invalidate();
+                }
+            } else if (childAt instanceof aya) {
+                ((aya) childAt).setEnterAnimationAlpha(f);
+            } else if (childAt instanceof wxa) {
+                ((wxa) childAt).setEnterAnimationAlpha(f);
+            }
+        }
+        super.dispatchDraw(canvas);
+        ki5 ki5Var = this.t3;
+        if (ki5Var != null) {
+            ki5Var.a(canvas, null, getDrawingTime());
+        }
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ki5 ki5Var = this.t3;
+        if (ki5Var == null || ki5Var.d || !ki5Var.b.g() || !(view.getLayoutParams() instanceof hp9)) {
+            return super.drawChild(canvas, view, j);
+        }
+        return false;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        I1(view);
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        gi5 gi5Var = this.s3;
+        if (gi5Var != null) {
+            gi5Var.i();
+        }
+        J1();
+    }
+
+    public void H1(d2b d2bVar) {
     }
 }

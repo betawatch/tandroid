@@ -1,92 +1,126 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum lud {
-    b(-999),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF18(-3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(-2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF36(-1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF44(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF52(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF70(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF83(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF109(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF122(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF133(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF148(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(12);
+public final class lud implements tud, ec5 {
+    public final ReentrantLock a;
+    public final Condition b;
+    public final Context c;
+    public final dc5 d;
+    public final eud e;
+    public final ru f;
+    public final HashMap i = new HashMap();
+    public final am4 j;
+    public final ru k;
+    public final n46 l;
+    public volatile jud m;
+    public int n;
+    public final gud o;
+    public final sud p;
 
-    public static final w1e c;
-    public final int a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v8 */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    static {
-        boolean z = false;
-        kq kqVar = new kq((byte) 21, z);
-        kqVar.c = new Object[8];
-        kqVar.b = 0;
-        lud[] values = values();
-        int length = values.length;
-        for (?? r2 = z; r2 < length; r2++) {
-            lud ludVar = values[r2];
-            Integer valueOf = Integer.valueOf(ludVar.a);
-            int i = kqVar.b + 1;
-            Object[] objArr = (Object[]) kqVar.c;
-            int length2 = objArr.length;
-            int i2 = i << 1;
-            if (i2 > length2) {
-                if (i2 > length2) {
-                    length2 = length2 + (length2 >> 1) + 1;
-                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
-                    if (length2 < 0) {
-                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-                objArr = Arrays.copyOf(objArr, length2);
-                kqVar.c = objArr;
-            }
-            int i3 = kqVar.b;
-            int i4 = i3 << 1;
-            objArr[i4] = valueOf;
-            objArr[i4 + 1] = ludVar;
-            kqVar.b = i3 + 1;
+    public lud(Context context, gud gudVar, ReentrantLock reentrantLock, Looper looper, dc5 dc5Var, ru ruVar, am4 am4Var, ru ruVar2, n46 n46Var, ArrayList arrayList, sud sudVar) {
+        this.c = context;
+        this.a = reentrantLock;
+        this.d = dc5Var;
+        this.f = ruVar;
+        this.j = am4Var;
+        this.k = ruVar2;
+        this.l = n46Var;
+        this.o = gudVar;
+        this.p = sudVar;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((cwd) arrayList.get(i)).c = this;
         }
-        nyd nydVar = (nyd) kqVar.d;
-        if (nydVar != null) {
-            throw nydVar.a();
-        }
-        w1e c2 = w1e.c(kqVar.b, (Object[]) kqVar.c, kqVar);
-        nyd nydVar2 = (nyd) kqVar.d;
-        if (nydVar2 != null) {
-            throw nydVar2.a();
-        }
-        c = c2;
+        this.e = new eud(this, looper, (byte) 1);
+        this.b = reentrantLock.newCondition();
+        this.m = new eg9(this, (byte) 27);
     }
 
-    lud(int i) {
-        this.a = i;
+    @Override // tud
+    public final boolean a(swd swdVar) {
+        return false;
+    }
+
+    @Override // tud
+    public final void b() {
+        this.m.b();
+    }
+
+    @Override // tud
+    public final fj0 c(fj0 fj0Var) {
+        fj0Var.l();
+        return this.m.c(fj0Var);
+    }
+
+    @Override // tud
+    public final void d() {
+        if (this.m.Q()) {
+            this.i.clear();
+        }
+    }
+
+    @Override // tud
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        printWriter.append((CharSequence) str).append("mState=").println(this.m);
+        Iterator it = ((pu) this.k.keySet()).iterator();
+        while (it.hasNext()) {
+            bq bqVar = (bq) it.next();
+            printWriter.append((CharSequence) str).append((CharSequence) bqVar.c).println(":");
+            yb5 yb5Var = (yb5) this.f.get(bqVar.b);
+            zkf.h(yb5Var);
+            yb5Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // tud
+    public final boolean g() {
+        return this.m instanceof xtd;
+    }
+
+    public final void h() {
+        this.a.lock();
+        try {
+            this.m = new eg9(this, (byte) 27);
+            this.m.X();
+            this.b.signalAll();
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // ec5
+    public final void onConnected(Bundle bundle) {
+        this.a.lock();
+        try {
+            this.m.e(bundle);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // ec5
+    public final void onConnectionSuspended(int i) {
+        this.a.lock();
+        try {
+            this.m.E(i);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // tud
+    public final void f() {
     }
 }

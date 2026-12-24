@@ -1,31 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class bx9 extends xkc {
-    public static final /* synthetic */ int b = 0;
+public final class bx9 implements w6c {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ dx9 d;
 
-    static {
-        xkc.h(new bx9());
+    public bx9(dx9 dx9Var, Layout layout, int i, int i2) {
+        this.d = dx9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((dx9) view).d((vl0) ykcVar.H, (ax9) ykcVar.I, ykcVar.s);
+    @Override // w6c, nw7
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        dx9 dx9Var = new dx9(context, k0cVar);
-        dx9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
-        return dx9Var;
+    @Override // w6c
+    public final Rect c() {
+        return null;
     }
 
-    @Override // xkc
-    public final boolean f() {
-        return false;
+    @Override // w6c
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // w6c
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // w6c
+    public final CharSequence getText() {
+        nn0 nn0Var = this.d.f;
+        if (nn0Var == null) {
+            return "";
+        }
+        TL_iv.PageBlock pageBlock = nn0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? y3a.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+    }
+
+    @Override // w6c
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // w6c
+    public final int getY() {
+        return this.c;
     }
 }

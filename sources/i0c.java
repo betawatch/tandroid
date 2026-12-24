@@ -1,27 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public enum i0c {
-    h(p0c.jg, p0c.kg, p0c.lg, p0c.yg, p0c.zg, p0c.Ag),
-    n(p0c.mg, p0c.ng, p0c.og, p0c.Bg, p0c.Cg, p0c.Dg),
-    r(p0c.pg, p0c.qg, p0c.rg, p0c.Eg, p0c.Fg, p0c.Gg),
-    s(p0c.sg, p0c.tg, p0c.ug, p0c.Hg, p0c.Ig, p0c.Jg),
-    w(p0c.vg, p0c.wg, p0c.xg, p0c.Kg, p0c.Lg, p0c.Mg);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class i0c extends y13 implements a25 {
+    private final int arity;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    public i0c(int i, x13 x13Var) {
+        super(x13Var);
+        this.arity = i;
+    }
 
-    i0c(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // a25
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override // ki0
+    public String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        iq9.a.getClass();
+        return jq9.a(this);
     }
 }

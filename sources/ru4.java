@@ -1,161 +1,80 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
-import android.util.Property;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class ru4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public wj5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ su4 r;
+    public final /* synthetic */ su4 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ru4(su4 su4Var, Context context) {
-        super(context);
-        this.r = su4Var;
-        this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+    public ru4(su4 su4Var, Activity activity) {
+        super(activity);
+        this.a = su4Var;
+    }
+
+    public final int a() {
+        if (this.a.d) {
+            return cn.M(3.0f);
+        }
+        return 0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        su4 su4Var = this.a;
+        if (su4Var.e && l8c.e3 != null) {
+            p6a s0 = su4Var.b.s0();
+            if (s0 != null) {
+                int a = a();
+                l8c.e3.setAlpha(j38.d4);
+                float f = a;
+                l8c.e3.a(canvas, s0.d(f, f, su4Var.B - (a << 1), cn.M(2.0f)));
+            }
+        } else if (su4Var.d && l8c.e3 != null) {
+            int a2 = a();
+            l8c.e3.setAlpha(j38.d4);
+            l8c.e3.setBounds(a2 - cn.M(2.0f), a2 - cn.M(1.0f), cn.M(2.0f) + (su4Var.B - a2), cn.M(2.0f) + (su4Var.C - a2));
+            l8c.e3.draw(canvas);
+            Paint paint = l8c.Q1;
+            if (paint != null) {
+                paint.setColor(l8c.v0(null, l8c.la, false));
+                canvas.drawCircle(su4Var.B / 2.0f, su4Var.C / 2.0f, ((r2 - (a2 << 1)) / 2.0f) - cn.M(0.5f), l8c.Q1);
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (this.a.d) {
+            super.draw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.scale(r0.B / r0.l.getWidth(), r0.C / r0.l.getHeight());
+        super.draw(canvas);
+        canvas.restore();
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
+        int a = a();
+        su4 su4Var = this.a;
+        su4Var.l.layout(a, a, su4Var.B - a, su4Var.C - a);
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int E;
-        byte b;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - bm.M(26.0f);
-        int M2 = bm.M(10.0f);
-        int M3 = bm.M(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
-        }
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i3 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i3);
-            if (childAt instanceof wj5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (contains) {
-                    b2 = b3;
-                } else {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i4 > M) {
-                        M2 = nu9.w(8.0f, childAt.getMeasuredHeight(), M2);
-                        i4 = b2;
-                    }
-                }
-                if (childAt.getMeasuredWidth() + i5 > M) {
-                    M3 = nu9.w(8.0f, childAt.getMeasuredHeight(), M3);
-                    i5 = b2;
-                }
-                int M4 = bm.M(13.0f) + i4;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(bm.M(13.0f) + i5);
-                        childAt.setTranslationY(M3);
-                    } else if (arrayList2.isEmpty()) {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                        this.n = Math.max(this.n, M2);
-                    } else {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
-                        }
-                        this.n = Math.max(this.n, M2);
-                    }
-                }
-                if (!contains) {
-                    i4 = nu9.w(9.0f, childAt.getMeasuredWidth(), i4);
-                }
-                i5 = nu9.w(9.0f, childAt.getMeasuredWidth(), i5);
-            } else {
-                b2 = b3;
-            }
-            i3++;
-            b3 = b2;
-        }
-        byte b4 = b3;
-        if (bm.S1()) {
-            E = bm.M(372.0f) / 3;
-        } else {
-            Point point = bm.q;
-            E = vu8.E(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i4 < E) {
-            M2 += bm.M(40.0f);
-        }
-        if (M - i5 < E) {
-            M3 += bm.M(40.0f);
-        }
-        boolean z = this.b;
-        su4 su4Var = this.r;
-        if (z) {
-            b = b4;
-        } else {
-            int M5 = bm.M(42.0f) + M3;
-            su4Var.n = M2;
-            if (this.a != null) {
-                this.h = bm.M(42.0f) + M2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new qu4(this, b));
-                this.f = xw7.f(su4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = M5;
-            }
-        }
-        int i6 = this.n;
-        su4Var.e = i6 > 0 ? bm.M(40.0f) + i6 : b;
-        setMeasuredDimension(size, this.h);
-        pu4 pu4Var = su4Var.f;
-        if (pu4Var != null) {
-            pu4Var.a(su4Var.e);
-        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int a = a();
+        su4 su4Var = this.a;
+        int i3 = a << 1;
+        su4Var.l.measure(View.MeasureSpec.makeMeasureSpec(su4Var.B - i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(su4Var.C - i3, TLObject.FLAG_30));
     }
 }

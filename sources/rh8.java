@@ -1,36 +1,25 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class rh8 extends NestedScrollView {
-    public View W;
-    public final /* synthetic */ zh8 a0;
+public final class rh8 extends TimerTask {
+    public final /* synthetic */ sh8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rh8(zh8 zh8Var, Activity activity) {
-        super(activity);
-        this.a0 = zh8Var;
+    public rh8(sh8 sh8Var) {
+        this.a = sh8Var;
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final int c(Rect rect) {
-        if (this.W == null || this.a0.j1.getTop() != getPaddingTop()) {
-            return 0;
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        sh8 sh8Var = this.a;
+        if (sh8Var.w == null) {
+            return;
         }
-        int c = super.c(rect);
-        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
-        return currentActionBarHeight > 0 ? vu8.C(10.0f, currentActionBarHeight, c) : c;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        this.W = view2;
-        super.requestChildFocus(view, view2);
+        double currentTimeMillis = System.currentTimeMillis();
+        sh8Var.H = (int) (sh8Var.H - (currentTimeMillis - sh8Var.J));
+        sh8Var.J = currentTimeMillis;
+        cn.g3(new x28(this, (byte) 17));
     }
 }

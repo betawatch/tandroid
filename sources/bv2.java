@@ -1,50 +1,58 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class bv2 extends ju2 {
-    public int d;
-    public fs e;
-    public TimeUnit f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iv2 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v1, types: [av2] */
-    /* JADX WARN: Type inference failed for: r5v0, types: [bv2, ju2] */
-    public final cv2 u(wu2 wu2Var) {
-        if (this.e == null) {
-            long j = this.d;
-            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
-        }
-        if (this.f == null) {
-            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
-        }
-        String s = s();
-        fs fsVar = this.e;
-        if (fsVar == null) {
-            final long j2 = this.d;
-            fsVar = new LongSupplier(j2) { // from class: av2
-                public final /* synthetic */ int a;
-
-                {
-                    this.a = (int) j2;
-                }
-
-                @Override // java.util.function.LongSupplier
-                public final long getAsLong() {
-                    return this.a;
-                }
-            };
-        }
-        cv2 cv2Var = new cv2(s, fsVar, this.f, this.a);
-        q(wu2Var, cv2Var);
-        return cv2Var;
+    public /* synthetic */ bv2(iv2 iv2Var, byte b) {
+        this.a = b;
+        this.b = iv2Var;
     }
 
-    public final void v(long j) {
-        this.d = (int) j;
-        this.e = null;
+    public final void a() {
+        byte b = this.a;
+        iv2 iv2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((pq) iv2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    cv2 cv2Var = iv2Var.x;
+                    HashMap hashMap = cv2Var.b;
+                    HashMap hashMap2 = cv2Var.a;
+                    Bundle bundle = cv2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        cv2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            cv2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                gy4 gy4Var = (gy4) ((hy4) iv2Var).N.a;
+                gy4Var.d.b(gy4Var, gy4Var, null);
+                break;
+        }
     }
 }

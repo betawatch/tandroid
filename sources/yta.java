@@ -1,176 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yta extends wh9 {
-    public final Context r;
-    public final /* synthetic */ kua s;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yta {
+    public final yua a;
+    public final yua b;
 
-    public yta(kua kuaVar, Context context) {
-        this.s = kuaVar;
-        this.r = context;
+    public yta(yua yuaVar, yua yuaVar2) {
+        yuaVar.getClass();
+        yuaVar2.getClass();
+        this.a = yuaVar;
+        this.b = yuaVar2;
     }
 
-    @Override // jh9
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override // jh9
-    public final void G(bi9 bi9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // wh9
-    public final int M(int i) {
-        zta[] ztaVarArr = this.s.f1;
-        if ((ztaVarArr[3].c.size() == 0 && !ztaVarArr[3].g) || i >= ztaVarArr[3].c.size()) {
-            return 1;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
         }
-        zta ztaVar = ztaVarArr[3];
-        return ((ArrayList) ztaVar.d.get(ztaVar.c.get(i))).size() + (i == 0 ? 0 : 1);
-    }
-
-    @Override // wh9
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override // wh9
-    public final int P(int i, int i2) {
-        zta[] ztaVarArr = this.s.f1;
-        if (ztaVarArr[3].c.size() == 0 && !ztaVarArr[3].g) {
-            return 5;
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
         }
-        if (i < ztaVarArr[3].c.size()) {
-            return (i == 0 || i2 != 0) ? 4 : 3;
-        }
-        return 6;
+        return 1.0d;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
     
-        if (r5[1] != false) goto L13;
+        if (r5.b.a(r0) != r4) goto L21;
      */
-    @Override // wh9
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
+    
+        return r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
+    
+        if (r5.a.a(r0) != r4) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int R() {
-        zta[] ztaVarArr = this.s.f1;
-        int i = 1;
-        if (ztaVarArr[3].c.size() == 0 && !ztaVarArr[3].g) {
-            return 1;
-        }
-        int size = ztaVarArr[3].c.size();
-        if (!ztaVarArr[3].c.isEmpty()) {
-            boolean[] zArr = ztaVarArr[3].i;
-            if (zArr[0]) {
-            }
-            return size + i;
-        }
-        i = 0;
-        return size + i;
-    }
-
-    @Override // wh9
-    public final View T(int i, View view) {
-        kua kuaVar = this.s;
-        zta[] ztaVarArr = kuaVar.f1;
-        if (view == null) {
-            view = new ec5(28, kuaVar.r1, this.r);
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < ztaVarArr[3].c.size()) {
-            view.setAlpha(1.0f);
-            ((ec5) view).setText(wi6.e0(((fc7) ((ArrayList) ztaVarArr[3].d.get((String) ztaVarArr[3].c.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override // wh9
-    public final boolean V(int i, int i2, cj9 cj9Var) {
-        zta[] ztaVarArr = this.s.f1;
-        if (ztaVarArr[3].c.size() != 0 || ztaVarArr[3].g) {
-            return i == 0 || i2 != 0;
-        }
-        return false;
-    }
-
-    @Override // wh9
-    public final void W(int i, int i2, cj9 cj9Var) {
-        kua kuaVar = this.s;
-        zta[] ztaVarArr = kuaVar.f1;
-        int i3 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i3 == 6 || i3 == 5) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) ztaVarArr[3].d.get((String) ztaVarArr[3].c.get(i));
-        int i4 = cj9Var.f;
-        if (i4 == 3) {
-            fc7 fc7Var = (fc7) arrayList.get(0);
-            if (view instanceof ec5) {
-                ((ec5) view).setText(wi6.e0(fc7Var.k.date, false));
-                return;
-            }
-            return;
-        }
-        if (i4 == 4) {
-            if (i != 0) {
-                i2--;
-            }
-            if (!(view instanceof mqa) || i2 < 0 || i2 >= arrayList.size()) {
-                return;
-            }
-            mqa mqaVar = (mqa) view;
-            fc7 fc7Var2 = (fc7) arrayList.get(i2);
-            mqaVar.E = i2 != arrayList.size() - 1 || (i == ztaVarArr[3].c.size() - 1 && ztaVarArr[3].g);
-            mqaVar.e();
-            mqaVar.c0 = fc7Var2;
-            mqaVar.requestLayout();
-            if (kuaVar.o1) {
-                mqaVar.f(kuaVar.P0[(fc7.E0(fc7Var2.k) > kuaVar.Z0 ? 1 : (fc7.E0(fc7Var2.k) == kuaVar.Z0 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(fc7Var2.i1()) >= 0, !kuaVar.R0);
-            } else {
-                mqaVar.f(false, !kuaVar.R0);
+    public final Object b(y13 y13Var) {
+        xta xtaVar;
+        int i;
+        if (y13Var instanceof xta) {
+            xtaVar = (xta) y13Var;
+            int i2 = xtaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                xtaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = xtaVar.a;
+                i = xtaVar.c;
+                t23 t23Var = t23.a;
+                if (i != 0) {
+                    jmf.b(obj);
+                    xtaVar.c = 1;
+                } else {
+                    if (i != 1) {
+                        if (i == 2) {
+                            jmf.b(obj);
+                            return nuc.a;
+                        }
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    jmf.b(obj);
+                }
+                xtaVar.c = 2;
             }
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        ec5 ec5Var;
-        kua kuaVar = this.s;
-        k0c k0cVar = kuaVar.r1;
-        Context context = this.r;
-        if (i == 3) {
-            ec5Var = new ec5(28, k0cVar, context);
-        } else if (i == 4) {
-            mqa mqaVar = new mqa(0, k0cVar, context);
-            mqaVar.setDelegate(kuaVar.G1);
-            ec5Var = mqaVar;
-        } else {
-            if (i == 5) {
-                wi G = kua.G(3, kuaVar.Z0, k0cVar, context);
-                G.setLayoutParams(new oi9(-1, -1));
-                return new lh9(G);
-            }
-            po4 po4Var = new po4(context, k0cVar);
-            po4Var.setIsSingleCell(true);
-            po4Var.x = false;
-            po4Var.setViewType(5);
-            ec5Var = po4Var;
+        xtaVar = new xta(this, y13Var);
+        Object obj2 = xtaVar.a;
+        i = xtaVar.c;
+        t23 t23Var2 = t23.a;
+        if (i != 0) {
         }
-        return j47.h(ec5Var, ec5Var, -1, -2);
+        xtaVar.c = 2;
     }
 }

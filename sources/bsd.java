@@ -1,51 +1,136 @@
 // default package
 
+import android.content.Context;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bsd implements l64 {
-    public final /* synthetic */ byte a;
-    public final HashMap b;
-    public final HashMap c;
-
-    public bsd(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
+public final class bsd {
+    public static final HashMap o = new HashMap();
+    public final Context a;
+    public final ktd b;
+    public final String c;
+    public boolean g;
+    public final Intent h;
+    public final std i;
+    public nra m;
+    public IInterface n;
+    public final ArrayList d = new ArrayList();
+    public final HashSet e = new HashSet();
+    public final Object f = new Object();
+    public final otd k = new IBinder.DeathRecipient() { // from class: otd
+        @Override // android.os.IBinder.DeathRecipient
+        public final void binderDied() {
+            bsd bsdVar = bsd.this;
+            int i = 0;
+            bsdVar.b.b("reportBinderDeath", new Object[0]);
+            if (bsdVar.j.get() != null) {
+                w5c.o();
+                return;
+            }
+            bsdVar.b.b("%s : Binder has died.", bsdVar.c);
+            ArrayList arrayList = bsdVar.d;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((mtd) obj).a(new RemoteException(String.valueOf(bsdVar.c).concat(" : Binder has died.")));
+            }
+            bsdVar.d.clear();
+            synchronized (bsdVar.f) {
+                bsdVar.e();
+            }
         }
+    };
+    public final AtomicInteger l = new AtomicInteger(0);
+    public final WeakReference j = new WeakReference(null);
+
+    /* JADX WARN: Type inference failed for: r0v3, types: [otd] */
+    public bsd(Context context, ktd ktdVar, String str, Intent intent, std stdVar) {
+        this.a = context;
+        this.b = ktdVar;
+        this.c = str;
+        this.h = intent;
+        this.i = stdVar;
     }
 
-    @Override // l64
-    public final /* bridge */ /* synthetic */ l64 a(Class cls, m08 m08Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 0:
-                hashMap2.put(cls, m08Var);
-                hashMap.remove(cls);
-                break;
-            case 1:
-                hashMap2.put(cls, m08Var);
-                hashMap.remove(cls);
-                break;
-            default:
-                hashMap2.put(cls, m08Var);
-                hashMap.remove(cls);
-                break;
+    public static void b(bsd bsdVar, mtd mtdVar) {
+        IInterface iInterface = bsdVar.n;
+        ktd ktdVar = bsdVar.b;
+        ArrayList arrayList = bsdVar.d;
+        int i = 0;
+        if (iInterface != null || bsdVar.g) {
+            if (!bsdVar.g) {
+                mtdVar.run();
+                return;
+            } else {
+                ktdVar.b("Waiting to bind to the service.", new Object[0]);
+                arrayList.add(mtdVar);
+                return;
+            }
         }
-        return this;
+        ktdVar.b("Initiate binding to the service.", new Object[0]);
+        arrayList.add(mtdVar);
+        nra nraVar = new nra(bsdVar, (byte) 1);
+        bsdVar.m = nraVar;
+        bsdVar.g = true;
+        if (bsdVar.a.bindService(bsdVar.h, nraVar, 1)) {
+            return;
+        }
+        ktdVar.b("Failed to bind to the service.", new Object[0]);
+        bsdVar.g = false;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((mtd) obj).a(new csd("Failed to bind to the service."));
+        }
+        arrayList.clear();
+    }
+
+    public final Handler a() {
+        Handler handler;
+        HashMap hashMap = o;
+        synchronized (hashMap) {
+            if (!hashMap.containsKey(this.c)) {
+                HandlerThread handlerThread = new HandlerThread(this.c, 10);
+                handlerThread.start();
+                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+            }
+            handler = (Handler) hashMap.get(this.c);
+        }
+        return handler;
+    }
+
+    public final void c(mtd mtdVar, TaskCompletionSource taskCompletionSource) {
+        a().post(new qtd(this, mtdVar.c(), taskCompletionSource, mtdVar));
+    }
+
+    public final void d(TaskCompletionSource taskCompletionSource) {
+        synchronized (this.f) {
+            this.e.remove(taskCompletionSource);
+        }
+        a().post(new asd(this, (byte) 1));
+    }
+
+    public final void e() {
+        HashSet hashSet = this.e;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
+        }
+        hashSet.clear();
     }
 }

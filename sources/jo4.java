@@ -1,51 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class jo4 extends View {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jo4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ no4 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jo4(no4 no4Var, Context context, byte b) {
-        super(context);
+    public /* synthetic */ jo4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = no4Var;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        no4 no4Var = this.b;
-        switch (b) {
-            case 0:
-                no4Var.q.reset();
-                no4Var.b(canvas, true);
-                break;
-            default:
-                Matrix matrix = no4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + bm.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                no4Var.b(canvas, false);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        wod wodVar;
+        bpd bpdVar;
         switch (this.a) {
             case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
+                ko4 ko4Var = (ko4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    po4 po4Var = ko4Var.N;
+                    po4Var.a = true;
+                    po4Var.b = true;
+                }
+                if (z2) {
+                    ko4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(ko4Var.e0 - currentTimeMillis) > 30) {
+                    ko4Var.e0 = currentTimeMillis;
+                    ko4Var.h0.run();
+                    break;
+                }
                 break;
             default:
-                super.onMeasure(i, i2);
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (wodVar = zVar.R) != null && (bpdVar = wodVar.g) != null && bpdVar.w && !bpdVar.x) {
+                    bpdVar.l(z4, z5, z6);
+                    break;
+                }
                 break;
         }
     }

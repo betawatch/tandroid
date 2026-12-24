@@ -1,61 +1,71 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
 import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class tn9 extends xkc {
-    public static final /* synthetic */ int b = 0;
+public final class tn9 extends FrameLayout {
+    public final sj6 a;
+    public final vj6 b;
+    public final CheckBoxSquare c;
 
-    static {
-        xkc.h(new tn9());
+    public tn9(Context context, h8c h8cVar) {
+        super(context);
+        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
+        this.c = checkBoxSquare;
+        checkBoxSquare.setDuplicateParentStateEnabled(false);
+        checkBoxSquare.setFocusable(false);
+        checkBoxSquare.setFocusableInTouchMode(false);
+        checkBoxSquare.setClickable(false);
+        addView(checkBoxSquare, mgf.d(18, 18.0f, (xo6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        sj6 sj6Var = new sj6(this);
+        this.a = sj6Var;
+        vj6 vj6Var = new vj6(context, sj6Var, h8cVar);
+        this.b = vj6Var;
+        n9c.X(vj6Var, l8c.A6, h8cVar);
+        n9c.G(vj6Var, l8c.D6, h8cVar);
+        vj6Var.setTextSize(1, 15.0f);
+        vj6Var.setMaxLines(2);
+        vj6Var.setGravity((xo6.a0 ? 5 : 3) | 16);
+        vj6Var.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = xo6.a0;
+        addView(vj6Var, mgf.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        un9 un9Var = (un9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) ykcVar.H;
-        int i = ykcVar.A;
-        String str = (String) ykcVar.m;
-        boolean z2 = ykcVar.e;
-        k0c k0cVar = un9Var.P;
-        fd9 fd9Var = un9Var.c;
-        sn9 sn9Var = un9Var.d0;
-        if (sn9Var == null || un9Var.c0 != stargiftattributepattern.document.id) {
-            un9Var.c0 = stargiftattributepattern.document.id;
-            if (sn9Var != null) {
-                sn9Var.o(fd9Var);
+    public CheckBoxSquare getCheckBox() {
+        return this.c;
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        sj6 sj6Var = this.a;
+        if (sj6Var != null) {
+            canvas.save();
+            vj6 vj6Var = this.b;
+            canvas.translate(vj6Var.getLeft(), vj6Var.getTop());
+            if (sj6Var.g(canvas)) {
+                invalidate();
             }
-            sn9 sn9Var2 = new sn9(3, un9Var.b0, stargiftattributepattern.document);
-            un9Var.d0 = sn9Var2;
-            r1c.x(un9Var, sn9Var2, p0c.y8, k0cVar, PorterDuff.Mode.SRC_IN);
+            canvas.restore();
         }
-        if (fd9Var.isAttachedToWindow()) {
-            un9Var.d0.b(fd9Var);
-        }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = bm.y1(charSequence, str, k0cVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new vkc(bm.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        un9Var.k(charSequence, 0, un9Var.d0);
-        un9Var.setChecked(z2);
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new un9(i, k0cVar, context);
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

@@ -1,58 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import android.text.Editable;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class p44 extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class p44 extends InputConnectionWrapper {
+    public final EditText a;
+    public final o7g b;
 
-    static {
-        xkc.h(new p44());
-    }
-
-    public static ykc i(TLRPC.StickerSetCovered stickerSetCovered, g44 g44Var, boolean z) {
-        ykc M = ykc.M(p44.class);
-        long j = stickerSetCovered.set.id;
-        long j2 = 1 + j;
-        M.d = (int) (j2 ^ (j2 >>> 32));
-        M.C = j;
-        M.H = stickerSetCovered;
-        M.I = g44Var;
-        M.e = z;
-        return M;
-    }
-
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ys4 ys4Var = (ys4) view;
-        Object obj = ykcVar.H;
-        if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            ys4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
-        } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((g44) ykcVar.I).e;
-            ys4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
-            ys4Var.c.d(document, null, null, null, false, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p44(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
+        o7g o7gVar = new o7g((byte) 19);
+        this.a = editText;
+        this.b = o7gVar;
+        if (k44.j != null) {
+            k44 a = k44.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
+            }
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            ol olVar = a.e;
+            olVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            ut7 ut7Var = (ut7) ((qra) olVar.c).b;
+            int a2 = ut7Var.a(4);
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? ut7Var.b.getInt(a2 + ut7Var.a) : 0);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
-        ys4Var.a(ykcVar.e, false);
     }
 
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.C == ykcVar2.C && ykcVar.e == ykcVar2.e;
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        return ab7.s(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        ys4 ys4Var = new ys4(context, k0cVar);
-        ys4Var.setLayoutParams(new oi9(bm.M(64.0f), -1));
-        return ys4Var;
-    }
-
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.C == ykcVar2.C;
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        return ab7.s(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
     }
 }

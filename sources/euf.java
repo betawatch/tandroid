@@ -1,325 +1,102 @@
 // default package
 
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.util.Log;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class euf extends rk9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class euf {
+    public static Context a;
+    public static zle b;
 
-    public /* synthetic */ euf(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // rk9
-    public final void a() {
-        switch (this.a) {
-            case 2:
-                ((mzf) this.b).b();
-                break;
+    public static zle a(Context context) {
+        zle zleVar;
+        zkf.h(context);
+        Log.d("euf", "preferredRenderer: null");
+        zle zleVar2 = b;
+        if (zleVar2 != null) {
+            return zleVar2;
         }
-    }
-
-    @Override // rk9
-    public final void c() {
-        switch (this.a) {
-            case 2:
-                ((mzf) this.b).b();
-                break;
+        int i = xc5.e;
+        int c = xc5.c(context, 13400000);
+        if (c != 0) {
+            throw new wc5(c);
         }
-    }
-
-    @Override // rk9
-    public final void d() {
-        switch (this.a) {
-            case 2:
-                ((mzf) this.b).b();
-                break;
-        }
-    }
-
-    @Override // rk9
-    public final void e() {
-        switch (this.a) {
-            case 2:
-                ((mzf) this.b).b();
-                break;
-        }
-    }
-
-    @Override // rk9
-    public final void g() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                l17 l17Var = (l17) obj;
-                long d = l17Var.d();
-                if (d != l17Var.b) {
-                    l17Var.b = d;
-                    l17Var.b();
-                    if (l17Var.b != 0) {
-                        l17Var.c();
-                        break;
+        Log.i("euf", "Making Creator dynamically");
+        ClassLoader classLoader = b(context).getClassLoader();
+        try {
+            zkf.h(classLoader);
+            Class<?> loadClass = classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl");
+            try {
+                try {
+                    IBinder iBinder = (IBinder) loadClass.newInstance();
+                    if (iBinder == null) {
+                        zleVar = null;
+                    } else {
+                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
+                        zleVar = queryLocalInterface instanceof zle ? (zle) queryLocalInterface : new zle(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
                     }
+                    b = zleVar;
+                    try {
+                        Context b2 = b(context);
+                        b2.getClass();
+                        a78 a78Var = new a78(b2.getResources());
+                        Parcel R = zleVar.R();
+                        j9e.c(R, a78Var);
+                        R.writeInt(12451000);
+                        zleVar.V(R, 6);
+                        return b;
+                    } catch (RemoteException e) {
+                        uod.k(e);
+                        return null;
+                    }
+                } catch (InstantiationException unused) {
+                    throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(loadClass.getName()));
                 }
-                break;
-            case 2:
-                ((mzf) obj).b();
-                break;
+            } catch (IllegalAccessException unused2) {
+                throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
+            }
+        } catch (ClassNotFoundException unused3) {
+            w5c.h("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
+            return null;
         }
     }
 
-    @Override // rk9
-    public final void h(String str, long j, int i, long j2, long j3) {
-        switch (this.a) {
-            case 0:
-                rdd rddVar = ((we1) this.b).l;
-                if (rddVar != null) {
-                    o0g K = ((ko2) rddVar.b).K();
-                    qqf qqfVar = new qqf(str);
-                    qqfVar.b = j;
-                    qqfVar.c = i;
-                    qqfVar.d = j2;
-                    qqfVar.e = j3;
-                    psf psfVar = new psf(qqfVar);
-                    psfVar.f = K.h;
-                    K.d.add(psfVar);
-                    break;
-                }
-                break;
+    public static Context b(Context context) {
+        Context context2;
+        Context context3 = a;
+        if (context3 != null) {
+            return context3;
         }
-    }
-
-    @Override // rk9
-    public final void i(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                l17 l17Var = (l17) this.b;
-                ArrayList c = af1.c(iArr);
-                if (!l17Var.d.equals(c)) {
-                    l17Var.h();
-                    l17Var.f.evictAll();
-                    l17Var.g.clear();
-                    l17Var.d = c;
-                    l17.a(l17Var);
-                    l17Var.f();
-                    l17Var.e();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // rk9
-    public final void j(int[] iArr, int i) {
-        int i2;
-        switch (this.a) {
-            case 1:
-                l17 l17Var = (l17) this.b;
-                if (i == 0) {
-                    i2 = l17Var.d.size();
+        context.getApplicationContext();
+        try {
+            context2 = rz3.c(context, rz3.b, "com.google.android.gms.maps_dynamite").a;
+        } catch (Exception e) {
+            try {
+                if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
+                    Log.e("euf", "Failed to load maps module, use pre-Chimera", e);
+                    int i = xc5.e;
+                    context2 = context.createPackageContext("com.google.android.gms", 3);
                 } else {
-                    i2 = l17Var.e.get(i, -1);
-                    if (i2 == -1) {
-                        ((l17) this.b).c();
-                        return;
+                    try {
+                        Log.d("euf", "Attempting to load maps_dynamite again.");
+                        context2 = rz3.c(context, rz3.b, "com.google.android.gms.maps_dynamite").a;
+                    } catch (Exception e2) {
+                        Log.e("euf", "Failed to load maps module, use pre-Chimera", e2);
+                        int i2 = xc5.e;
+                        context2 = context.createPackageContext("com.google.android.gms", 3);
                     }
                 }
-                ((l17) this.b).h();
-                ((l17) this.b).d.addAll(i2, af1.c(iArr));
-                l17.a((l17) this.b);
-                l17 l17Var2 = (l17) this.b;
-                synchronized (l17Var2.m) {
-                    Iterator it = l17Var2.m.iterator();
-                    if (it.hasNext()) {
-                        if (it.next() != null) {
-                            throw new ClassCastException();
-                        }
-                        throw null;
-                    }
-                }
-                ((l17) this.b).e();
-                return;
-            default:
-                return;
+            } catch (PackageManager.NameNotFoundException unused) {
+                context2 = null;
+            }
         }
-    }
-
-    @Override // rk9
-    public final void k(o17[] o17VarArr) {
-        switch (this.a) {
-            case 1:
-                HashSet hashSet = new HashSet();
-                l17 l17Var = (l17) this.b;
-                SparseIntArray sparseIntArray = l17Var.e;
-                ArrayList arrayList = l17Var.g;
-                arrayList.clear();
-                int i = 0;
-                for (o17 o17Var : o17VarArr) {
-                    int i2 = o17Var.b;
-                    l17Var.f.put(Integer.valueOf(i2), o17Var);
-                    int i3 = sparseIntArray.get(i2, -1);
-                    if (i3 == -1) {
-                        l17Var.c();
-                        break;
-                    } else {
-                        hashSet.add(Integer.valueOf(i3));
-                    }
-                }
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    int i4 = sparseIntArray.get(((Integer) obj).intValue(), -1);
-                    if (i4 != -1) {
-                        hashSet.add(Integer.valueOf(i4));
-                    }
-                }
-                arrayList.clear();
-                ArrayList arrayList2 = new ArrayList(hashSet);
-                Collections.sort(arrayList2);
-                l17Var.h();
-                af1.e(arrayList2);
-                l17Var.g();
-                l17Var.e();
-                break;
-        }
-    }
-
-    @Override // rk9
-    public final void l(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = new ArrayList();
-                for (int i : iArr) {
-                    ((l17) this.b).f.remove(Integer.valueOf(i));
-                    int i2 = ((l17) this.b).e.get(i, -1);
-                    l17 l17Var = (l17) this.b;
-                    if (i2 == -1) {
-                        l17Var.c();
-                        return;
-                    } else {
-                        l17Var.e.delete(i);
-                        arrayList.add(Integer.valueOf(i2));
-                    }
-                }
-                if (arrayList.isEmpty()) {
-                    return;
-                }
-                Collections.sort(arrayList);
-                ((l17) this.b).h();
-                ((l17) this.b).d.removeAll(af1.c(iArr));
-                l17.a((l17) this.b);
-                l17 l17Var2 = (l17) this.b;
-                af1.e(arrayList);
-                synchronized (l17Var2.m) {
-                    Iterator it = l17Var2.m.iterator();
-                    if (it.hasNext()) {
-                        if (it.next() != null) {
-                            throw new ClassCastException();
-                        }
-                        throw null;
-                    }
-                }
-                ((l17) this.b).e();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override // rk9
-    public final void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList3 = new ArrayList();
-                int i2 = 0;
-                if (i == 0) {
-                    ((l17) this.b).d.size();
-                } else {
-                    boolean isEmpty = arrayList2.isEmpty();
-                    l17 l17Var = (l17) this.b;
-                    if (isEmpty) {
-                        ql6 ql6Var = l17Var.a;
-                        Log.w(ql6Var.a, ql6Var.d("Received a Queue Reordered message with an empty reordered items IDs list.", new Object[0]));
-                    } else if (l17Var.e.get(i, -1) == -1) {
-                        l17 l17Var2 = (l17) this.b;
-                        l17Var2.e.get(((Integer) arrayList2.get(0)).intValue(), -1);
-                    }
-                }
-                int size = arrayList2.size();
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    int i3 = ((l17) this.b).e.get(((Integer) obj).intValue(), -1);
-                    if (i3 == -1) {
-                        ((l17) this.b).c();
-                        return;
-                    }
-                    arrayList3.add(Integer.valueOf(i3));
-                }
-                ((l17) this.b).h();
-                l17 l17Var3 = (l17) this.b;
-                l17Var3.d = arrayList;
-                l17.a(l17Var3);
-                l17 l17Var4 = (l17) this.b;
-                synchronized (l17Var4.m) {
-                    Iterator it = l17Var4.m.iterator();
-                    if (it.hasNext()) {
-                        if (it.next() != null) {
-                            throw new ClassCastException();
-                        }
-                        throw null;
-                    }
-                }
-                ((l17) this.b).e();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override // rk9
-    public final void n(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                l17 l17Var = (l17) this.b;
-                ArrayList arrayList = new ArrayList();
-                int i = 0;
-                while (i < iArr.length) {
-                    int i2 = iArr[i];
-                    l17Var.f.remove(Integer.valueOf(i2));
-                    int i3 = l17Var.e.get(i2, -1);
-                    if (i3 == -1) {
-                        l17Var.c();
-                        break;
-                    } else {
-                        i = ho4.g(i3, i, 1, arrayList);
-                    }
-                }
-                Collections.sort(arrayList);
-                l17Var.h();
-                af1.e(arrayList);
-                l17Var.g();
-                l17Var.e();
-                break;
-        }
-    }
-
-    @Override // rk9
-    public final void o() {
-        switch (this.a) {
-            case 1:
-                ((l17) this.b).c();
-                break;
-        }
+        a = context2;
+        return context2;
     }
 }

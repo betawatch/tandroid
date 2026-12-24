@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public tpa a;
+    public jxa a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        bm.v(this, getResources().getConfiguration());
-        bm.v3(getWindow());
+        cn.v(this, getResources().getConfiguration());
+        cn.v3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        fc7 fc7Var = new fc7(znc.t0, TLdeserialize, false, true);
-        fc7Var.k.with_my_score = true;
+        fi7 fi7Var = new fi7(hwc.w0, TLdeserialize, false, true);
+        fi7Var.k.with_my_score = true;
         try {
-            tpa C0 = tpa.C0(this, fc7Var, null, false, string2);
+            jxa C0 = jxa.C0(this, fi7Var, null, false, string2);
             this.a = C0;
             C0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new qk8(this, (byte) 8));
+            this.a.setOnDismissListener(new fr8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            zf4.g(e, true);
+            tk4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            tpa tpaVar = this.a;
-            if (tpaVar == null || !tpaVar.isShowing()) {
+            jxa jxaVar = this.a;
+            if (jxaVar == null || !jxaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            zf4.g(e, true);
+            tk4.g(e, true);
         }
     }
 }

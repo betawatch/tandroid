@@ -1,52 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ol5 extends kua {
-    public final /* synthetic */ rl5 k2;
+public final class ol5 extends th3 {
+    public float F;
+    public ValueAnimator G;
+    public final HashSet H = new HashSet();
+    public final HashSet I = new HashSet();
+    public float J;
+    public float K;
+    public final /* synthetic */ yl5 L;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ol5(rl5 rl5Var, Context context, cua cuaVar, rl5 rl5Var2, nl5 nl5Var, k0c k0cVar) {
-        super(context, 0L, cuaVar, 0, null, null, null, 8, 0, rl5Var2, nl5Var, 0, k0cVar, null);
-        this.k2 = rl5Var;
+    public ol5(yl5 yl5Var) {
+        this.L = yl5Var;
     }
 
-    @Override // kua
-    public final int getInitialTab() {
-        return 8;
+    @Override // th3, ep9
+    public final void g() {
+        super.g();
+        this.I.clear();
+        this.H.clear();
+        this.K = Float.MAX_VALUE;
+        this.L.I1.invalidate();
     }
 
-    @Override // kua
-    public final String getStoriesHashtag() {
-        return this.k2.b;
-    }
-
-    @Override // kua
-    public final String getStoriesHashtagUsername() {
-        return this.k2.c;
-    }
-
-    @Override // kua
-    public final boolean w0() {
-        return true;
-    }
-
-    @Override // kua
-    public final void P0(SparseArray sparseArray) {
-    }
-
-    @Override // kua
-    public final void X0(boolean z) {
-    }
-
-    @Override // kua
-    public final void Z0(float f) {
-    }
-
-    @Override // kua
-    public final void r1(boolean z) {
+    @Override // th3, ep9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.q.isEmpty();
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (!isEmpty || !isEmpty2 || !isEmpty3) {
+            this.F = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new nh4(this, (byte) 18));
+            this.G.addListener(new so4(this, (byte) 9));
+            this.G.setDuration(350L);
+            this.G.setInterpolator(m93.f);
+            this.G.start();
+            yl5 yl5Var = this.L;
+            yl5Var.I1.invalidate();
+            yl5Var.S3.invalidate();
+        }
+        super.m();
     }
 }

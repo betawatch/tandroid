@@ -1,29 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gdb extends xf2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ pdb e1;
-    public final /* synthetic */ idb f1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class gdb extends View {
+    public final Paint a;
+    public final io b;
+    public final io c;
+    public float d;
+    public float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gdb(idb idbVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, pdb pdbVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.f1 = idbVar;
-        this.d1 = zArr;
-        this.e1 = pdbVar;
+    public gdb(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        byte b = 3;
+        adb adbVar = new adb(this, b);
+        m93 m93Var = m93.h;
+        this.b = new io(adbVar, 420L, m93Var, 0);
+        this.c = new io(new adb(this, b), 420L, m93Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            pdb pdbVar = this.e1;
-            if (j41.a(pdbVar)) {
-                j41.C(this.f1.a.first_name, pdbVar).j();
-            }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.b.f(false, this.d);
+        float e = this.c.e(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = cn.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = l8c.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(l8c.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
         }
     }
 }

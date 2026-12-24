@@ -1,48 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hxa implements ce6, o7 {
-    public final /* synthetic */ jxa a;
+public final class hxa extends to9 {
+    public final Context c;
+    public boolean d;
+    public boolean e;
+    public ArrayList f;
+    public final /* synthetic */ jxa h;
 
-    public /* synthetic */ hxa(jxa jxaVar) {
-        this.a = jxaVar;
+    public hxa(jxa jxaVar, Context context) {
+        this.h = jxaVar;
+        this.c = context;
     }
 
-    @Override // ce6
-    public final void D() {
-        jxa jxaVar = this.a;
-        jxaVar.d();
-        jxaVar.a.invalidate();
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return vp9Var.f != 1;
     }
 
-    @Override // ce6
-    public final boolean i() {
-        return false;
+    public final TLRPC.TL_forumTopic E(int i) {
+        int i2 = i - 1;
+        if (this.d) {
+            i2 = i - 2;
+        }
+        ArrayList arrayList = this.f;
+        if (arrayList == null || i2 < 0 || i2 >= arrayList.size()) {
+            return null;
+        }
+        return (TLRPC.TL_forumTopic) this.f.get(i2);
     }
 
-    @Override // ce6
-    public final boolean j(float f) {
-        return false;
+    @Override // zo9
+    public final int b() {
+        ArrayList arrayList = this.f;
+        return (arrayList != null ? arrayList.size() + 1 : 0) + (this.d ? 1 : 0);
     }
 
-    @Override // o7
-    public final void k(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
+    @Override // zo9
+    public final int d(int i) {
+        return i == 0 ? 1 : 0;
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        long j;
+        if (vp9Var.f == 0) {
+            uxa uxaVar = (uxa) vp9Var.a;
+            if (i == 1 && this.d) {
+                uxaVar.setAsNewBotForumTopic(this.e);
+                return;
+            }
+            if (this.f != null) {
+                TLRPC.TL_forumTopic E = E(i);
+                jxa jxaVar = this.h;
+                TLRPC.Dialog dialog = jxaVar.w2;
+                boolean z = E != null && jxaVar.O1.h((long) E.id) >= 0;
+                kxa kxaVar = uxaVar.b;
+                int i2 = uxaVar.f;
+                yg0 yg0Var = uxaVar.a;
+                TextView textView = uxaVar.c;
+                if (dialog != null) {
+                    TLRPC.Chat N0 = pq7.v1(i2).N0(Long.valueOf(-dialog.id));
+                    if (dialog.id > 0) {
+                        textView.setText(E.title);
+                        j = 0;
+                    } else if (N0 == null) {
+                        j = 0;
+                        textView.setText("");
+                    } else if (N0.monoforum) {
+                        j = 0;
+                        textView.setText(pq7.v1(i2).D1(km3.n(E.from_id), false));
+                    } else {
+                        j = 0;
+                        textView.setText(E.title);
+                    }
+                    if (hh2.p0(N0)) {
+                        yg0Var.setAnimatedEmojiDrawable(null);
+                        yg0Var.setImageDrawable(null);
+                        long n = km3.n(E.from_id);
+                        if (km3.D(n)) {
+                            TLRPC.User a2 = pq7.v1(i2).a2(Long.valueOf(n));
+                            n9c.X(textView, l8c.d5, uxaVar.h);
+                            kxaVar.q(a2);
+                            if (a2 != null) {
+                                textView.setText(j03.m(0, a2.first_name, a2.last_name));
+                            } else {
+                                textView.setText("");
+                            }
+                            yg0Var.g(a2, kxaVar);
+                            yg0Var.setRoundRadius(cn.M(28.0f));
+                        } else {
+                            TLRPC.Chat N02 = pq7.v1(i2).N0(Long.valueOf(n));
+                            if (N02 != null) {
+                                textView.setText(N02.title);
+                            } else {
+                                textView.setText("");
+                            }
+                            kxaVar.p(N02);
+                            yg0Var.g(N0, kxaVar);
+                        }
+                    } else if (E.icon_emoji_id != j) {
+                        yg0Var.setImageDrawable(null);
+                        yg0Var.setAnimatedEmojiDrawable(new rn(13, hwc.w0, E.icon_emoji_id));
+                    } else {
+                        yg0Var.setAnimatedEmojiDrawable(null);
+                        mx4 mx4Var = new mx4(E.icon_color);
+                        xf6 xf6Var = new xf6(1, null);
+                        String upperCase = E.title.trim().toUpperCase();
+                        xf6Var.a(upperCase.length() >= 1 ? upperCase.substring(0, 1) : "");
+                        xf6Var.i = 1.8f;
+                        sr2 sr2Var = new sr2(mx4Var, xf6Var, 0, 0);
+                        sr2Var.x = true;
+                        yg0Var.setImageDrawable(sr2Var);
+                    }
+                    yg0Var.setRoundRadius((N0 == null || !N0.forum || z) ? cn.M(28.0f) : cn.M(16.0f));
+                    uxaVar.d = dialog.id;
+                    uxaVar.e = E.id;
+                }
+            }
         }
     }
 
-    @Override // ce6
-    public final void a() {
-    }
-
-    @Override // ce6
-    public final void n() {
-    }
-
-    @Override // ce6
-    public final void h(boolean z) {
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.c;
+        if (i == 0 || i == 2) {
+            uxa uxaVar = new uxa(context, this.h.K0);
+            uxaVar.setLayoutParams(new hp9(-1, cn.M(100.0f)));
+            view = uxaVar;
+        } else {
+            view = new View(context);
+            view.setLayoutParams(new hp9(-1, a.getCurrentActionBarHeight()));
+        }
+        return new eo9(view);
     }
 }

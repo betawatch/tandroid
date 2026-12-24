@@ -1,268 +1,92 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class z3e implements n08 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final pe4 f = new pe4("key", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 g = new pe4("value", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final xqd h = xqd.h;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final u79 d = new u79(this, (byte) 4);
+public enum z3e {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    public z3e(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
+    public static final hbe c;
+    public final int a;
 
-    public static int j(pe4 pe4Var) {
-        q3e q3eVar = (q3e) pe4Var.b(q3e.class);
-        if (q3eVar != null) {
-            return q3eVar.zza();
-        }
-        throw new n64("Field has no @Protobuf config");
-    }
-
-    @Override // n08
-    public final n08 a(pe4 pe4Var, Object obj) {
-        c(pe4Var, obj, true);
-        return this;
-    }
-
-    public final void b(pe4 pe4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((j(pe4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(pe4 pe4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (z && charSequence.length() == 0) {
-                    return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        lr lrVar = new lr((byte) 21, z);
+        lrVar.c = new Object[8];
+        lrVar.b = 0;
+        z3e[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            z3e z3eVar = values[r2];
+            Integer valueOf = Integer.valueOf(z3eVar.a);
+            int i = lrVar.b + 1;
+            Object[] objArr = (Object[]) lrVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
                 }
-                l((j(pe4Var) << 3) | 2);
-                byte[] bytes = charSequence.toString().getBytes(e);
-                l(bytes.length);
-                this.a.write(bytes);
-                return;
+                objArr = Arrays.copyOf(objArr, length2);
+                lrVar.c = objArr;
             }
-            if (obj instanceof Collection) {
-                Iterator it = ((Collection) obj).iterator();
-                while (it.hasNext()) {
-                    c(pe4Var, it.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Map) {
-                Iterator it2 = ((Map) obj).entrySet().iterator();
-                while (it2.hasNext()) {
-                    k(h, pe4Var, (Map.Entry) it2.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Double) {
-                b(pe4Var, ((Double) obj).doubleValue(), z);
-                return;
-            }
-            if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (z && floatValue == 0.0f) {
-                    return;
-                }
-                l((j(pe4Var) << 3) | 5);
-                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                return;
-            }
-            if (obj instanceof Number) {
-                i(pe4Var, ((Number) obj).longValue(), z);
-                return;
-            }
-            if (obj instanceof Boolean) {
-                h(pe4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-                return;
-            }
-            if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(pe4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-                return;
-            }
-            m08 m08Var = (m08) this.b.get(obj.getClass());
-            if (m08Var != null) {
-                k(m08Var, pe4Var, obj, z);
-                return;
-            }
-            lqc lqcVar = (lqc) this.c.get(obj.getClass());
-            if (lqcVar != null) {
-                u79 u79Var = this.d;
-                u79Var.b = false;
-                u79Var.d = pe4Var;
-                u79Var.c = z;
-                lqcVar.a(obj, u79Var);
-                return;
-            }
-            if (obj instanceof e3e) {
-                h(pe4Var, ((e3e) obj).zza(), true);
-            } else if (obj instanceof Enum) {
-                h(pe4Var, ((Enum) obj).ordinal(), true);
-            } else {
-                k(xqd.i, pe4Var, obj, z);
-            }
+            int i3 = lrVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = z3eVar;
+            lrVar.b = i3 + 1;
         }
+        z7e z7eVar = (z7e) lrVar.d;
+        if (z7eVar != null) {
+            throw z7eVar.a();
+        }
+        hbe c2 = hbe.c(lrVar.b, (Object[]) lrVar.c, lrVar);
+        z7e z7eVar2 = (z7e) lrVar.d;
+        if (z7eVar2 != null) {
+            throw z7eVar2.a();
+        }
+        c = c2;
     }
 
-    @Override // n08
-    public final /* synthetic */ n08 d(pe4 pe4Var, boolean z) {
-        h(pe4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override // n08
-    public final /* synthetic */ n08 e(pe4 pe4Var, int i) {
-        h(pe4Var, i, true);
-        return this;
-    }
-
-    @Override // n08
-    public final n08 f(pe4 pe4Var, double d) {
-        b(pe4Var, d, true);
-        return this;
-    }
-
-    @Override // n08
-    public final /* synthetic */ n08 g(pe4 pe4Var, long j) {
-        i(pe4Var, j, true);
-        return this;
-    }
-
-    public final void h(pe4 pe4Var, int i, boolean z) {
-        if (z && i == 0) {
-            return;
-        }
-        q3e q3eVar = (q3e) pe4Var.b(q3e.class);
-        if (q3eVar == null) {
-            throw new n64("Field has no @Protobuf config");
-        }
-        int ordinal = q3eVar.zzb().ordinal();
-        if (ordinal == 0) {
-            l(q3eVar.zza() << 3);
-            l(i);
-        } else if (ordinal == 1) {
-            l(q3eVar.zza() << 3);
-            l((i << 1) ^ (i >> 31));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((q3eVar.zza() << 3) | 5);
-            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-        }
-    }
-
-    public final void i(pe4 pe4Var, long j, boolean z) {
-        if (z && j == 0) {
-            return;
-        }
-        q3e q3eVar = (q3e) pe4Var.b(q3e.class);
-        if (q3eVar == null) {
-            throw new n64("Field has no @Protobuf config");
-        }
-        int ordinal = q3eVar.zzb().ordinal();
-        if (ordinal == 0) {
-            l(q3eVar.zza() << 3);
-            m(j);
-        } else if (ordinal == 1) {
-            l(q3eVar.zza() << 3);
-            m((j << 1) ^ (j >> 63));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((q3eVar.zza() << 3) | 1);
-            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-        }
-    }
-
-    public final void k(m08 m08Var, pe4 pe4Var, Object obj, boolean z) {
-        v96 v96Var = new v96((byte) 4);
-        v96Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = v96Var;
-            try {
-                m08Var.a(obj, this);
-                this.a = outputStream;
-                long j = v96Var.b;
-                v96Var.close();
-                if (z && j == 0) {
-                    return;
-                }
-                l((j(pe4Var) << 3) | 2);
-                m(j);
-                m08Var.a(obj, this);
-            } catch (Throwable th) {
-                this.a = outputStream;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            try {
-                v96Var.close();
-            } catch (Throwable th3) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
-                } catch (Exception unused) {
-                }
-            }
-            throw th2;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            long j = i & (-128);
-            OutputStream outputStream = this.a;
-            if (j == 0) {
-                outputStream.write(i & xw7.K1);
-                return;
-            } else {
-                outputStream.write((i & xw7.K1) | 128);
-                i >>>= 7;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            long j2 = (-128) & j;
-            OutputStream outputStream = this.a;
-            if (j2 == 0) {
-                outputStream.write(((int) j) & xw7.K1);
-                return;
-            } else {
-                outputStream.write((((int) j) & xw7.K1) | 128);
-                j >>>= 7;
-            }
-        }
+    z3e(int i) {
+        this.a = i;
     }
 }

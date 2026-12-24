@@ -1,96 +1,75 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.media.AudioRecord;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ot3 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ fc7 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lt3 {
+    public final Object a = new Object();
+    public byte[] b = new byte[320000];
+    public int c;
+    public boolean d;
+    public AudioRecord e;
+    public Thread f;
+    public volatile su3 g;
+    public double h;
+    public int i;
 
-    public /* synthetic */ lt3(ot3 ot3Var, TLRPC.Document document, fc7 fc7Var, byte b) {
-        this.a = b;
-        this.b = ot3Var;
-        this.c = document;
-        this.d = fc7Var;
+    public final void a(int i, byte[] bArr) {
+        synchronized (this.a) {
+            int i2 = this.c + i;
+            if (i2 > 19200000) {
+                return;
+            }
+            byte[] bArr2 = this.b;
+            if (i2 > bArr2.length) {
+                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
+                this.b = bArr2;
+            }
+            System.arraycopy(bArr, 0, bArr2, this.c, i);
+            this.c += i;
+            this.a.notifyAll();
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        TLRPC.Document I0;
-        TLRPC.Document I02;
-        byte b2 = this.a;
-        fc7 fc7Var = this.d;
-        TLRPC.Document document = this.c;
-        ot3 ot3Var = this.b;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                ArrayList arrayList = ot3Var.I;
-                ArrayList arrayList2 = ot3Var.H;
-                int i = 0;
-                while (true) {
-                    if (i < arrayList.size()) {
-                        fc7 fc7Var2 = (fc7) arrayList.get(i);
-                        if (fc7Var2 == null || (I02 = fc7Var2.I0()) == null || I02.id != document.id) {
-                            i++;
-                        } else {
-                            b = 1;
-                        }
-                    } else {
-                        b = 0;
-                    }
+    public final byte[] b(int i, int i2) {
+        byte[] copyOfRange;
+        synchronized (this.a) {
+            int max = Math.max(0, Math.min(i, this.c));
+            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+        }
+        return copyOfRange;
+    }
+
+    public final int c() {
+        int i;
+        synchronized (this.a) {
+            i = this.c;
+        }
+        return i;
+    }
+
+    public final void d() {
+        synchronized (this.a) {
+            this.d = true;
+            this.a.notifyAll();
+        }
+        AudioRecord audioRecord = this.e;
+        if (audioRecord != null) {
+            try {
+                audioRecord.stop();
+            } catch (Exception unused) {
+            }
+            try {
+                Thread thread = this.f;
+                if (thread != null) {
+                    thread.join(300L);
                 }
-                if (b == 0) {
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        fc7 fc7Var3 = (fc7) arrayList2.get(i2);
-                        if (fc7Var3 != null && (I0 = fc7Var3.I0()) != null && I0.id == document.id) {
-                            if (b3 == 0) {
-                                arrayList2.add(0, fc7Var);
-                                ot3Var.getMessagesStorage().a.b(new jt3(ot3Var, fc7Var, (byte) 2));
-                            }
-                            ot3Var.getNotificationCenter().k(xw7.j5, new Object[0]);
-                            break;
-                        }
-                    }
-                }
-                b3 = b;
-                if (b3 == 0) {
-                }
-                ot3Var.getNotificationCenter().k(xw7.j5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList3 = ot3Var.I;
-                ArrayList arrayList4 = ot3Var.H;
-                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                    if (((fc7) arrayList4.get(i3)).I0() != null && ((fc7) arrayList4.get(i3)).I0().id == document.id) {
-                        arrayList4.remove(i3);
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= arrayList3.size()) {
-                                arrayList3.add(0, fc7Var);
-                                ot3Var.J.put(fc7Var.i1(), fc7Var);
-                                p1 p1Var = ot3Var.T;
-                                bm.r(p1Var);
-                                bm.h3(p1Var, 60000L);
-                            } else if (((fc7) arrayList3.get(i4)).I0() == null || ((fc7) arrayList3.get(i4)).I0().id != document.id) {
-                                i4++;
-                            }
-                        }
-                        ot3Var.getNotificationCenter().k(xw7.j5, new Object[0]);
-                        ot3Var.getMessagesStorage().a.b(new jt3(ot3Var, fc7Var, b3));
-                        break;
-                    }
-                }
-                break;
+            } catch (InterruptedException unused2) {
+            }
+            this.e.release();
+            this.e = null;
         }
     }
 }

@@ -20,7 +20,7 @@ import org.webrtc.ThreadUtils;
 import org.webrtc.VideoEncoder;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 class HardwareVideoEncoder implements VideoEncoder {
     private static final int DEQUEUE_OUTPUT_BUFFER_TIMEOUT_US = 100000;
@@ -528,7 +528,7 @@ class HardwareVideoEncoder implements VideoEncoder {
         if (i == 21 || i == 2141391872 || i == 2141391876) {
             return true;
         }
-        vi6.i(nu9.k(i, "Unsupported colorFormat: "));
+        wo6.j(dg9.m(i, "Unsupported colorFormat: "));
         return false;
     }
 
@@ -591,7 +591,7 @@ class HardwareVideoEncoder implements VideoEncoder {
         return VideoCodecStatus.OK;
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     private static class BusyCount {
         private int count;
         private final Object countLock;

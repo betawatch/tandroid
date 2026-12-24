@@ -1,37 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class b9d extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ long d;
 
-    static {
-        xkc.h(new b9d());
+    public /* synthetic */ b9d(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = updates;
+        this.d = j;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        c9d c9dVar = (c9d) view;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) ykcVar.H;
-        c9dVar.getClass();
-        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-        if (tonconnectmanifest != null) {
-            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
-            if (webDocument != null) {
-                c9dVar.b.q(gu5.p(vbd.c(webDocument)), "28_28", null, tonconnectsession.manifest);
-            }
-            c9dVar.c.setText(tonconnectsession.manifest.name);
-            c9dVar.d.setText(bm.L0(tonconnectsession.manifest.url, false));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
+                break;
+            default:
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
+                break;
         }
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new c9d(context, k0cVar);
     }
 }

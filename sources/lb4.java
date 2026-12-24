@@ -1,190 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_deleteFactCheck;
-import org.telegram.tlgen.TLMethod_messages_editFactCheck;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lb4 {
-    public static volatile lb4[] g = new lb4[4];
-    public static final Object[] h = new Object[4];
-    public static de i;
-    public final int a;
-    public final LongSparseArray b = new LongSparseArray();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final nz3 e = new nz3((Object) this, (byte) 12);
-    public boolean f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class lb4 extends y2 implements kb4, Serializable {
+    public final Enum[] a;
 
-    static {
-        for (int i2 = 0; i2 < 4; i2++) {
-            h[i2] = new Object();
-        }
+    public lb4(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
     }
 
-    public lb4(int i2) {
-        this.a = i2;
+    @Override // y2
+    public final int c() {
+        return this.a.length;
     }
 
-    public static lb4 b(int i2) {
-        lb4 lb4Var;
-        lb4 lb4Var2 = g[i2];
-        if (lb4Var2 != null) {
-            return lb4Var2;
+    @Override // y2, java.util.List, java.util.Collection
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return false;
         }
-        synchronized (h[i2]) {
-            lb4Var = g[i2];
-            if (lb4Var == null) {
-                lb4[] lb4VarArr = g;
-                lb4 lb4Var3 = new lb4(i2);
-                lb4VarArr[i2] = lb4Var3;
-                lb4Var = lb4Var3;
-            }
-        }
-        return lb4Var;
+        Enum r3 = (Enum) obj;
+        int ordinal = r3.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        return ((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r3;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(fc7 fc7Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        TLMethod_messages_editFactCheck tLMethod_messages_editFactCheck;
-        if (!TextUtils.isEmpty(tL_textWithEntities.text)) {
-            TLMethod_messages_editFactCheck tLMethod_messages_editFactCheck2 = new TLMethod_messages_editFactCheck();
-            tLMethod_messages_editFactCheck2.peer = pk7.u1(this.a).l1(fc7.E0(fc7Var.k));
-            tLMethod_messages_editFactCheck2.msg_id = fc7Var.i1();
-            tLMethod_messages_editFactCheck2.text = tL_textWithEntities;
-            tLMethod_messages_editFactCheck = tLMethod_messages_editFactCheck2;
-        } else {
-            if (z) {
-                return;
-            }
-            TLMethod_messages_deleteFactCheck tLMethod_messages_deleteFactCheck = new TLMethod_messages_deleteFactCheck();
-            tLMethod_messages_deleteFactCheck.peer = pk7.u1(this.a).l1(fc7.E0(fc7Var.k));
-            tLMethod_messages_deleteFactCheck.msg_id = fc7Var.i1();
-            tLMethod_messages_editFactCheck = tLMethod_messages_deleteFactCheck;
+    @Override // java.util.List
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
         }
-        Context context = LaunchActivity.L1;
-        if (context == null) {
-            context = a.b;
-        }
-        de deVar = new de(3, null, context);
-        deVar.r(320L);
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_messages_editFactCheck, new bk1((Object) this, (Object) tL_textWithEntities, z, (Object) deVar, (byte) 6));
+        hv3.e(y50.h(i, length, "index: ", ", size: "));
+        return null;
     }
 
-    public final void c(Activity activity, k0c k0cVar, fc7 fc7Var) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        TLRPC.Message message;
-        e R = LaunchActivity.R();
-        Activity X = bm.X(activity);
-        View currentFocus = X != null ? X.getCurrentFocus() : null;
-        final byte b = 1;
-        final byte b2 = 0;
-        boolean z = R != null && (R.getFragmentView() instanceof oya) && ((oya) R.getFragmentView()).J() > bm.M(20.0f);
-        de[] deVarArr = new de[1];
-        AlertDialog$Builder ieVar = z ? new ie(0, k0cVar, activity) : new AlertDialog$Builder(0, k0cVar, activity);
-        TextView[] textViewArr = new TextView[1];
-        boolean z2 = fc7Var == null || (message = fc7Var.k) == null || message.factcheck == null;
-        String M0 = wi6.M0(2131750808, null);
-        de deVar = ieVar.a;
-        deVar.S = M0;
-        int i2 = this.a;
-        int f = pk7.u1(i2).n4.l3.f();
-        final hb4 hb4Var = new hb4(activity, k0cVar, f, k0cVar);
-        hb4Var.s0 = true;
-        boolean z3 = z2;
-        hb4Var.setOnEditorActionListener(new ib4(this, hb4Var, f, fc7Var, z3, deVarArr, currentFocus));
-        uz6.e0(i2).P(bm.H0(), true);
-        hb4Var.setTextSize(1, 18.0f);
-        r1c.X(hb4Var, p0c.d5, k0cVar);
-        r1c.l(hb4Var, 34, p0c.Gi, k0cVar);
-        hb4Var.setHintText(wi6.M0(2131750805, null));
-        hb4Var.setFocusable(true);
-        hb4Var.setInputType(147457);
-        r1c.F(hb4Var, p0c.e6, p0c.f6, p0c.j7, k0cVar);
-        hb4Var.setImeOptions(6);
-        hb4Var.setBackgroundDrawable(null);
-        hb4Var.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
-        TLRPC.TL_factCheck V0 = fc7Var.V0();
-        if (V0 != null && (tL_textWithEntities = V0.text) != null) {
-            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(tL_textWithEntities.text);
-            fc7.b(valueOf, V0.text.entities, false, true, false, false, 0);
-            hb4Var.setText(valueOf);
+    @Override // y2, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return -1;
         }
-        hb4Var.addTextChangedListener(new jb4(f, hb4Var, textViewArr, V0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(hb4Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        ieVar.b();
-        ieVar.n(linearLayout);
-        deVar.a = bm.M(292.0f);
-        ieVar.j(wi6.M0(2131751310, null), new tv1(this, hb4Var, f, fc7Var, z3));
-        ieVar.g(wi6.M0(2131752564, "Cancel"), new xu3((byte) 19));
-        if (z) {
-            i = deVar;
-            deVarArr[0] = deVar;
-            deVar.setOnDismissListener(new o51(currentFocus, b));
-            i.setOnShowListener(new DialogInterface.OnShowListener() { // from class: gb4
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b3 = b;
-                    hb4 hb4Var2 = hb4Var;
-                    switch (b3) {
-                        case 0:
-                            hb4Var2.requestFocus();
-                            bm.I3(hb4Var2);
-                            break;
-                        default:
-                            hb4Var2.requestFocus();
-                            bm.I3(hb4Var2);
-                            break;
-                    }
-                }
-            });
-            i.r(250L);
-        } else {
-            deVarArr[0] = deVar;
-            deVar.setOnDismissListener(new o1(hb4Var, (byte) 21));
-            deVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() { // from class: gb4
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b3 = b2;
-                    hb4 hb4Var2 = hb4Var;
-                    switch (b3) {
-                        case 0:
-                            hb4Var2.requestFocus();
-                            bm.I3(hb4Var2);
-                            break;
-                        default:
-                            hb4Var2.requestFocus();
-                            bm.I3(hb4Var2);
-                            break;
-                    }
-                }
-            });
-            deVarArr[0].show();
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
+            return ordinal;
         }
-        de deVar2 = deVarArr[0];
-        deVar2.k0 = false;
-        View d = deVar2.d(-1);
-        if (d instanceof TextView) {
-            textViewArr[0] = (TextView) d;
+        return -1;
+    }
+
+    @Override // y2, java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return -1;
         }
-        hb4Var.setSelection(hb4Var.getText().length());
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
+            return ordinal;
+        }
+        return -1;
     }
 }

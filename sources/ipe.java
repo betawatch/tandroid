@@ -1,28 +1,19 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ipe extends rnd {
-    public final /* synthetic */ rh0 g;
+public final class ipe implements y68 {
+    public static final ipe a = new ipe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ipe(rh0 rh0Var, int i, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.g = rh0Var;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    @Override // rnd
-    public final boolean a() {
-        this.g.o.a(kv2.f);
-        return true;
-    }
-
-    @Override // rnd
-    public final void b(kv2 kv2Var) {
-        rh0 rh0Var = this.g;
-        rh0Var.o.a(kv2Var);
-        rh0Var.s(kv2Var);
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

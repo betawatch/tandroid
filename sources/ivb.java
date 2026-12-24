@@ -1,32 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ivb {
-    public final int a;
-    public final int b;
+import android.app.Activity;
+import android.graphics.Matrix;
+import android.view.View;
 
-    public ivb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ivb extends s39 {
+    public final /* synthetic */ svb G0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ivb(svb svbVar, Activity activity, to0 to0Var, g30 g30Var) {
+        super(activity, to0Var, g30Var);
+        this.G0 = svbVar;
     }
 
-    public final int a() {
-        return this.b - this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // s39
+    public final void a() {
+        bsb bsbVar = this.d;
+        if (bsbVar != null && !bsbVar.u) {
+            if (this.n != null) {
+                Matrix matrix = bsbVar.n0;
+                Matrix matrix2 = this.d0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
+                }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.n0;
+                matrix3.reset();
+                this.m0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
+            }
+            invalidate();
         }
-        if (obj == null || ivb.class != obj.getClass()) {
-            return false;
-        }
-        ivb ivbVar = (ivb) obj;
-        return this.b == ivbVar.b && this.a == ivbVar.a;
+        this.G0.h();
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override // s39
+    public final void h() {
+        xub xubVar;
+        svb svbVar = this.G0;
+        bsb bsbVar = svbVar.O1;
+        if (bsbVar == null || !bsbVar.u || !bsbVar.K || (xubVar = svbVar.z1) == null || xubVar.v0 == null) {
+            return;
+        }
+        for (int i = 0; i < svbVar.z1.v0.getChildCount(); i++) {
+            View childAt = svbVar.z1.v0.getChildAt(i);
+            if (childAt instanceof ph7) {
+                ((ph7) childAt).s();
+            }
+        }
     }
 }

@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class u80 implements m08 {
+public final class u80 implements y68 {
     public static final u80 a = new u80();
-    public static final pe4 b = new pe4("currentCacheSizeBytes", o40.o(o40.n(p79.class, new ty(1))));
-    public static final pe4 c = new pe4("maxCacheSizeBytes", o40.o(o40.n(p79.class, new ty(2))));
+    public static final jj4 b = jj4.c("arch");
+    public static final jj4 c = jj4.c("model");
+    public static final jj4 d = jj4.c("cores");
+    public static final jj4 e = jj4.c("ram");
+    public static final jj4 f = jj4.c("diskSpace");
+    public static final jj4 g = jj4.c("simulator");
+    public static final jj4 h = jj4.c("state");
+    public static final jj4 i = jj4.c("manufacturer");
+    public static final jj4 j = jj4.c("modelClass");
 
-    @Override // k64
+    @Override // na4
     public final void a(Object obj, Object obj2) {
-        ygb ygbVar = (ygb) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.g(b, ygbVar.a);
-        n08Var.g(c, ygbVar.b);
+        i43 i43Var = (i43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.e(b, ((lb0) i43Var).a);
+        lb0 lb0Var = (lb0) i43Var;
+        z68Var.a(c, lb0Var.b);
+        z68Var.e(d, lb0Var.c);
+        z68Var.g(e, lb0Var.d);
+        z68Var.g(f, lb0Var.e);
+        z68Var.d(g, lb0Var.f);
+        z68Var.e(h, lb0Var.g);
+        z68Var.a(i, lb0Var.h);
+        z68Var.a(j, lb0Var.i);
     }
 }

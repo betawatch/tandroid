@@ -12,12 +12,12 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class n9 extends FrameLayout {
-    public final io a;
+    public final jp a;
     public final Paint b;
-    public final p03 c;
+    public final z23 c;
     public final Drawable d;
     public final int e;
     public int f;
@@ -26,18 +26,18 @@ public final class n9 extends FrameLayout {
         super(activity);
         Paint paint = new Paint(1);
         this.b = paint;
-        this.c = new p03(new m0(this, (byte) 4));
+        this.c = new z23(new l0(this, (byte) 4));
         this.e = i;
         this.d = activity.getResources().getDrawable(R.drawable.filled_gift_sell_24).mutate();
-        io ioVar = new io(false, false, false);
-        this.a = ioVar;
-        ioVar.N = bm.q.x;
-        ioVar.setCallback(this);
-        ioVar.x(bm.o());
-        ioVar.w(bm.M(14.0f));
-        ioVar.u(-1);
-        ioVar.b = 3;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        jp jpVar = new jp(false, false, false);
+        this.a = jpVar;
+        jpVar.N = cn.q.x;
+        jpVar.setCallback(this);
+        jpVar.x(cn.o());
+        jpVar.w(cn.M(14.0f));
+        jpVar.u(-1);
+        jpVar.b = 3;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, cn.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
     public final void a(int i) {
@@ -50,31 +50,31 @@ public final class n9 extends FrameLayout {
     }
 
     public final void b(long j) {
-        io ioVar = this.a;
+        jp jpVar = this.a;
         if (j == 0) {
-            ioVar.t(wi6.M0(2131750250, null), true, true);
+            jpVar.t(xo6.M0(2131750217, null), true, true);
         } else {
             int i = (int) j;
-            ioVar.t(j > 3600 ? bm.h0(i, false, false) : bm.i0(i, false), isAttachedToWindow(), true);
+            jpVar.t(j > 3600 ? cn.h0(i, false, false) : cn.i0(i, false), isAttachedToWindow(), true);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() - bm.M(14.0f);
-        io ioVar = this.a;
-        int c = measuredWidth - ((int) ioVar.c());
-        int M = c - bm.M(30.0f);
+        int measuredWidth = getMeasuredWidth() - cn.M(14.0f);
+        jp jpVar = this.a;
+        int c = measuredWidth - ((int) jpVar.c());
+        int M = c - cn.M(30.0f);
         canvas.save();
         canvas.translate(M, 0.0f);
-        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), bm.M(14.0f), bm.M(14.0f), this.b);
+        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), cn.M(14.0f), cn.M(14.0f), this.b);
         canvas.restore();
-        ioVar.setBounds(c, 0, getMeasuredWidth() - bm.M(8.0f), getMeasuredHeight() - bm.M(1.0f));
-        ioVar.draw(canvas);
-        int M2 = bm.M(-22.0f) + c;
-        int M3 = bm.M(5.0f);
-        int M4 = bm.M(-4.0f) + c;
-        int M5 = bm.M(23.0f);
+        jpVar.setBounds(c, 0, getMeasuredWidth() - cn.M(8.0f), getMeasuredHeight() - cn.M(1.0f));
+        jpVar.draw(canvas);
+        int M2 = cn.M(-22.0f) + c;
+        int M3 = cn.M(5.0f);
+        int M4 = cn.M(-4.0f) + c;
+        int M5 = cn.M(23.0f);
         Drawable drawable = this.d;
         drawable.setBounds(M2, M3, M4, M5);
         drawable.draw(canvas);
@@ -95,7 +95,7 @@ public final class n9 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(172.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(172.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(28.0f), TLObject.FLAG_30));
     }
 
     @Override // android.view.View

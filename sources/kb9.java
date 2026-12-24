@@ -1,44 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class kb9 {
-    public final Class a;
-    public final Class b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class kb9 extends th3 {
+    public final /* synthetic */ dza F;
 
-    public kb9(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+    public kb9(dza dzaVar) {
+        this.F = dzaVar;
     }
 
-    public static kb9 a(Class cls) {
-        return new kb9(jb9.class, cls);
+    @Override // th3
+    public final void M() {
+        this.F.s();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || kb9.class != obj.getClass()) {
-            return false;
-        }
-        kb9 kb9Var = (kb9) obj;
-        if (this.b.equals(kb9Var.b)) {
-            return this.a.equals(kb9Var.a);
-        }
-        return false;
+    @Override // th3
+    public final void O() {
+        this.F.s();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + (this.b.hashCode() * 31);
+    @Override // th3
+    public final void P(vp9 vp9Var) {
+        this.F.s();
     }
 
-    public final String toString() {
-        Class cls = this.b;
-        Class cls2 = this.a;
-        if (cls2 == jb9.class) {
-            return cls.getName();
-        }
-        return "@" + cls2.getName() + " " + cls.getName();
+    @Override // th3
+    public final void Q() {
+        this.F.s();
     }
 }

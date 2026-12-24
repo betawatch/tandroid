@@ -1,77 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class p65 {
-    public static final int a;
-    public static final p65 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class p65 extends LinearLayout implements e8c {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ t65 b;
 
-    static {
-        int i = i75.e;
-        a = 12451000;
-        b = new p65();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p65(t65 t65Var, Context context, int i) {
+        super(context);
+        this.b = t65Var;
+        this.a = i;
     }
 
-    public Intent a(int i, Context context, String str) {
-        if (i != 1 && i != 2) {
-            if (i != 3) {
-                return null;
-            }
-            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(fromParts);
-            return intent;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() != 0 || kcf.a(this, motionEvent, this.a)) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        if (context != null && twe.a(context)) {
-            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
-            intent2.setPackage("com.google.android.wearable.app");
-            return intent2;
-        }
-        StringBuilder sb = new StringBuilder("gcore_");
-        sb.append(a);
-        sb.append("-");
-        if (!TextUtils.isEmpty(str)) {
-            sb.append(str);
-        }
-        sb.append("-");
-        if (context != null) {
-            sb.append(context.getPackageName());
-        }
-        sb.append("-");
-        if (context != null) {
-            try {
-                sb.append(vhd.a(context).b(0, context.getPackageName()).versionCode);
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-        }
-        String sb2 = sb.toString();
-        Intent intent3 = new Intent("android.intent.action.VIEW");
-        Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
-        if (!TextUtils.isEmpty(sb2)) {
-            appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
-        }
-        intent3.setData(appendQueryParameter.build());
-        intent3.setPackage("com.android.vending");
-        intent3.addFlags(TLObject.FLAG_19);
-        return intent3;
+        return false;
     }
 
-    public int b(Context context) {
-        return c(context, a);
+    @Override // e8c
+    public final void updateColors() {
+        this.b.a();
     }
 
-    public final int c(Context context, int i) {
-        int c = i75.c(context, i);
-        if (c != 18 ? c == 1 ? i75.d(context) : false : true) {
-            return 18;
-        }
-        return c;
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

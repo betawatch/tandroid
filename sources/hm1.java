@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hm1 {
-    public boolean a;
-    public boolean b;
-    public float c = 1.0f;
-    public final /* synthetic */ im1 d;
+import android.app.Activity;
 
-    public hm1(im1 im1Var) {
-        this.d = im1Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class hm1 extends xo9 {
+    public final /* synthetic */ lm1 g0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hm1(lm1 lm1Var, Activity activity, h8c h8cVar, pm1 pm1Var) {
+        super(activity, h8cVar, pm1Var);
+        this.g0 = lm1Var;
+    }
+
+    @Override // z5d, android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        return this.g0.y.T0 && super.canScrollHorizontally(i);
     }
 }

@@ -1,38 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class iu7 extends View implements e16 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ su7 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class iu7 extends iy5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iu7(su7 su7Var, Context context) {
-        super(context);
-        this.d = su7Var;
-        this.a = new Paint();
+    public iu7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(p0c.X5);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{fp2.p(themedColor, (alpha * xw7.I3) / xw7.H4), fp2.p(themedColor, (alpha * xw7.F2) / xw7.H4), fp2.p(themedColor, (alpha * 96) / xw7.H4), fp2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (obj == null || iu7.class != obj.getClass()) {
+            return false;
+        }
+        iu7 iu7Var = (iu7) obj;
+        return this.b == iu7Var.b && this.c == iu7Var.c && this.d == iu7Var.d && Arrays.equals(this.e, iu7Var.e) && Arrays.equals(this.f, iu7Var.f);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

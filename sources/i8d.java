@@ -1,40 +1,16 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i8d implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m8d b;
-
-    public /* synthetic */ i8d(m8d m8dVar, byte b) {
-        this.a = b;
-        this.b = m8dVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class i8d implements RendererCommon.RendererEvents {
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        cn.g3(new ccb((byte) 13));
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        n7 n7Var;
-        byte b = this.a;
-        m8d m8dVar = this.b;
-        switch (b) {
-            case 0:
-                m8dVar.f0((String) obj);
-                break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!m8dVar.isFinished && (n7Var = m8dVar.O) != null) {
-                    if (user != null) {
-                        bm.x1(n7Var);
-                        m8dVar.m0(null, user);
-                        break;
-                    } else {
-                        bm.g3(new j8d(m8dVar, (byte) 1));
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
     }
 }

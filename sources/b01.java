@@ -1,91 +1,83 @@
 // default package
 
-import android.util.SparseArray;
-import java.lang.reflect.Array;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class b01 implements zz0 {
-    public final /* synthetic */ byte a = 1;
-    public final int b;
-    public final int c;
-    public final Object d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class b01 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i01 b;
 
-    public b01(np7 np7Var, is4 is4Var) {
-        m88 m88Var = np7Var.e;
-        this.d = m88Var;
-        m88Var.N(12);
-        int E = m88Var.E();
-        if ("audio/raw".equals(is4Var.t)) {
-            int u = spc.u(is4Var.Q) * is4Var.N;
-            if (E % u != 0) {
-                rtd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
-                E = u;
-            }
-        }
-        this.b = E == 0 ? -1 : E;
-        this.c = m88Var.E();
+    public /* synthetic */ b01(i01 i01Var, byte b) {
+        this.a = b;
+        this.b = i01Var;
     }
 
-    @Override // zz0
-    public final int a() {
-        return this.b;
-    }
-
-    @Override // zz0
-    public final int b() {
-        return this.c;
-    }
-
-    @Override // zz0
-    public final int c() {
-        int i = this.b;
-        return i == -1 ? ((m88) this.d).E() : i;
-    }
-
-    public final byte d(int i, int i2) {
-        return ((byte[][]) this.d)[i2][i];
-    }
-
-    public final void e(int i, int i2, int i3) {
-        ((byte[][]) this.d)[i2][i] = (byte) i3;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                int i = this.b;
-                int i2 = this.c;
-                StringBuilder sb = new StringBuilder(((i << 1) * i2) + 2);
-                for (int i3 = 0; i3 < i2; i3++) {
-                    byte[] bArr = ((byte[][]) this.d)[i3];
-                    for (int i4 = 0; i4 < i; i4++) {
-                        byte b = bArr[i4];
-                        if (b == 0) {
-                            sb.append(" 0");
-                        } else if (b != 1) {
-                            sb.append("  ");
-                        } else {
-                            sb.append(" 1");
-                        }
-                    }
-                    sb.append('\n');
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        i01 i01Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = i01Var.B0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    i01Var.B0 = null;
+                    i01Var.C0 = (byte) 0;
+                    break;
                 }
-                return sb.toString();
+                break;
             default:
-                return super.toString();
+                AnimatorSet animatorSet2 = i01Var.B0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    i01Var.B0 = null;
+                    i01Var.C0 = (byte) 0;
+                    break;
+                }
+                break;
         }
     }
 
-    public b01(int i, int i2, SparseArray sparseArray) {
-        this.b = i;
-        this.c = i2;
-        this.d = sparseArray;
-    }
-
-    public b01(int i, int i2) {
-        this.d = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, i2, i);
-        this.b = i;
-        this.c = i2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        i01 i01Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = i01Var.B0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    i01Var.B0 = null;
+                    i01Var.C0 = (byte) 0;
+                    i01Var.i0();
+                    d01 d01Var = i01Var.A0;
+                    if (d01Var != null) {
+                        d01Var.a();
+                    }
+                    if (i01Var.M) {
+                        i01Var.c.setLayerType(0, null);
+                    }
+                    if (i01Var.Y) {
+                        WindowManager.LayoutParams attributes = i01Var.getWindow().getAttributes();
+                        attributes.flags &= -1025;
+                        i01Var.getWindow().setAttributes(attributes);
+                    }
+                }
+                if (i01Var.M0) {
+                    j38.e().k(j38.m1, 512);
+                }
+                i01Var.N0.e();
+                break;
+            default:
+                AnimatorSet animatorSet2 = i01Var.B0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    i01Var.B0 = null;
+                    i01Var.C0 = (byte) 0;
+                    cn.g3(new qu0(this, (byte) 9));
+                }
+                j38.e().k(j38.m1, 512);
+                break;
+        }
     }
 }

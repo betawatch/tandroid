@@ -1,63 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b92 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l92 b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-    public /* synthetic */ b92(l92 l92Var, byte b) {
-        this.a = b;
-        this.b = l92Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class b92 implements CameraView.CameraViewDelegate {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
+
+    public b92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l92 l92Var = this.b;
-        switch (b) {
-            case 0:
-                l92 l92Var2 = this.b;
-                l92Var2.W(true, 2147483646, 0, 0L, false);
-                fe7 fe7Var = l92Var2.l0;
-                if (fe7Var != null) {
-                    fe7Var.f(false);
-                    l92Var2.l0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                l92 l92Var3 = this.b;
-                l92Var3.W(false, 0, 0, 0L, false);
-                fe7 fe7Var2 = l92Var3.l0;
-                if (fe7Var2 != null) {
-                    fe7Var2.f(true);
-                    l92Var3.l0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (!znc.h(l92Var.J).p()) {
-                    new lv8(l92Var.d.k1, l92Var.getContext(), l92Var.J, 43, true).show();
-                    break;
-                }
-                break;
-            case 3:
-                if (l92Var.a0 && l92Var.c0 == null && l92Var.d0 == 0) {
-                    l92Var.q0();
-                    break;
-                }
-                break;
-            case 4:
-                mt9 mt9Var = l92Var.L;
-                if (mt9Var != null) {
-                    mt9Var.setSendEnabled(l92Var.K.Q3());
-                    break;
-                }
-                break;
-            default:
-                l92Var.y0();
-                break;
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.G0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.k0;
+        i92 i92Var = chatAttachAlertPhotoLayout.h0;
+        if (i92Var == null || i92Var.getCameraSession() == null) {
+            return;
         }
+        String currentFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode();
+        String nextFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getNextFlashMode();
+        if (currentFlashMode == null || nextFlashMode == null) {
+            return;
+        }
+        if (currentFlashMode.equals(nextFlashMode)) {
+            for (int i = 0; i < 2; i++) {
+                imageViewArr[i].setVisibility(4);
+                imageViewArr[i].setAlpha(0.0f);
+                imageViewArr[i].setTranslationY(0.0f);
+            }
+        } else {
+            ChatAttachAlertPhotoLayout.N0(imageViewArr[0], chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode());
+            int i2 = 0;
+            while (i2 < 2) {
+                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
+                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.q0) ? 1.0f : 0.0f);
+                imageViewArr[i2].setTranslationY(0.0f);
+                i2++;
+            }
+        }
+        imageView.setImageResource(chatAttachAlertPhotoLayout.h0.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+        imageView.setVisibility(chatAttachAlertPhotoLayout.h0.hasFrontFaceCamera() ? 0 : 4);
+        if (chatAttachAlertPhotoLayout.q0) {
+            return;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        chatAttachAlertPhotoLayout.g0 = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.h0, (Property<i92, Float>) View.ALPHA, 0.0f, 1.0f));
+        chatAttachAlertPhotoLayout.g0.setDuration(180L);
+        chatAttachAlertPhotoLayout.g0.addListener(new q01(this, (byte) 21));
+        chatAttachAlertPhotoLayout.g0.start();
     }
 }

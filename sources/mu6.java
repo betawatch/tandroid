@@ -1,23 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mu6 {
-    public static final mu6 i = new mu6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final ir d = new ir();
-    public long h = -9223372036854775807L;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mu6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lq3 b;
 
-    public mu6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
+    public /* synthetic */ mu6(lq3 lq3Var, byte b) {
+        this.a = b;
+        this.b = lq3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lq3 lq3Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new mu6(lq3Var, (byte) 1));
+                break;
+            default:
+                lq3Var.a("CANCELLED");
+                break;
+        }
     }
 }

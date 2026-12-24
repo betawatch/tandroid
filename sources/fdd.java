@@ -1,112 +1,121 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fdd {
-    public final gpe a;
-    public short b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class fdd extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ied b;
 
-    public fdd() {
-        gpe gpeVar = new gpe();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = gpeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fdd(ied iedVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = iedVar;
     }
 
-    public final cdd a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            vi6.i("The given URI is null.");
-            return null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.dispatchSetPressed(z);
+                break;
         }
-        if (s < 0) {
-            vi6.i("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            vi6.i("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            vi6.i("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = co7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        vi6.i("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            vi6.i("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        vi6.i("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    oza ozaVar = new oza(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ua(str2, i), s, null, null);
-                    ozaVar.d = 1;
-                    ozaVar.e = (short) 250;
-                    ozaVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = ho4.x(str3, "?", rawQuery);
-                    }
-                    return new cdd(z, userInfo, str2, str3, ozaVar);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        switch (this.a) {
+            case 0:
+                ied iedVar = this.b;
+                if (iedVar.y0) {
+                    za zaVar = iedVar.a;
+                    i = -(zaVar != null ? zaVar.getPaddingTop() : 0);
+                } else {
+                    i = 0;
                 }
-                host = matcher.group(2);
-            }
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                za zaVar2 = iedVar.a;
+                canvas.clipRect(0, i, width, (zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
         }
-        vi6.i("The scheme part is empty.");
-        return null;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                ied iedVar = this.b;
+                gu1 gu1Var = iedVar.A0;
+                za zaVar = iedVar.a;
+                int i5 = -(zaVar != null ? zaVar.getPaddingTop() : 0);
+                int i6 = i3 - i;
+                int i7 = i4 - i2;
+                za zaVar2 = iedVar.a;
+                gu1Var.layout(0, i5, i6, (zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + i7);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        ied iedVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                iedVar.p1(0);
+                iedVar.p1(1);
+                gu1 gu1Var = iedVar.A0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                za zaVar = iedVar.a;
+                int paddingTop = (zaVar != null ? zaVar.getPaddingTop() : 0) + size2;
+                za zaVar2 = iedVar.a;
+                gu1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + paddingTop, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(iedVar.W.c(cn.M(4.0f))));
+                break;
+        }
+    }
+
+    private final void a(boolean z) {
     }
 }

@@ -2,7 +2,7 @@ package androidx.car.app.hardware.common;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class CarZone {
     public static final int CAR_ZONE_COLUMN_ALL = 16;
@@ -11,7 +11,7 @@ public final class CarZone {
     public static final int CAR_ZONE_COLUMN_LEFT = 32;
     public static final int CAR_ZONE_COLUMN_PASSENGER = 96;
     public static final int CAR_ZONE_COLUMN_RIGHT = 64;
-    public static final CarZone CAR_ZONE_GLOBAL = new CarZone(new ie1());
+    public static final CarZone CAR_ZONE_GLOBAL = new CarZone(new dg1());
     public static final int CAR_ZONE_ROW_ALL = 0;
     public static final int CAR_ZONE_ROW_EXCLUDE_FIRST = 4;
     public static final int CAR_ZONE_ROW_FIRST = 1;
@@ -20,8 +20,8 @@ public final class CarZone {
     private final int mColumn;
     private final int mRow;
 
-    public CarZone(ie1 ie1Var) {
-        ie1Var.getClass();
+    public CarZone(dg1 dg1Var) {
+        dg1Var.getClass();
         this.mRow = 0;
         this.mColumn = 16;
     }
@@ -67,7 +67,7 @@ public final class CarZone {
         } else if (i2 == 96) {
             str = "CAR_ZONE_COLUMN_PASSENGER";
         }
-        return o40.k("[CarZone row value: ", str2, ", column value: ", str, "]");
+        return y50.j("[CarZone row value: ", str2, ", column value: ", str, "]");
     }
 
     private CarZone() {

@@ -1,19 +1,170 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.io.ByteArrayInputStream;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class e3f implements m08 {
-    public static final e3f a = new e3f();
+public class e3f implements Iterable, Serializable {
+    public static final e3f c = new e3f(n5f.a);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
+        int i = p1f.a;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public e3f(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int n(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        throw null;
+        if (i < 0) {
+            hv3.e(rl4.p(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        if (i2 < i) {
+            hv3.e(y50.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
+        }
+        hv3.e(y50.h(i2, i3, "End index: ", " >= "));
+        return 0;
+    }
+
+    public static e3f o(int i, byte[] bArr) {
+        n(0, i, bArr.length);
+        byte[] bArr2 = new byte[i];
+        System.arraycopy(bArr, 0, bArr2, 0, i);
+        return new e3f(bArr2);
+    }
+
+    public byte c(int i) {
+        return this.b[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof e3f) && k() == ((e3f) obj).k()) {
+            if (k() == 0) {
+                return true;
+            }
+            if (!(obj instanceof e3f)) {
+                return obj.equals(this);
+            }
+            e3f e3fVar = (e3f) obj;
+            int i = this.a;
+            int i2 = e3fVar.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int k = k();
+                if (k > e3fVar.k()) {
+                    uod.c(k, k());
+                    return false;
+                }
+                if (k > e3fVar.k()) {
+                    wo6.j(y50.h(k, e3fVar.k(), "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = e3fVar.b;
+                int h = h() + k;
+                int h2 = h();
+                int h3 = e3fVar.h();
+                while (h2 < h) {
+                    if (this.b[h2] == bArr[h3]) {
+                        h2++;
+                        h3++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public byte g(int i) {
+        return this.b[i];
+    }
+
+    public int h() {
+        return 0;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int k = k();
+        int h = h();
+        byte[] bArr = n5f.a;
+        int i2 = k;
+        for (int i3 = h; i3 < h + k; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new n81(this);
+    }
+
+    public int k() {
+        return this.b.length;
+    }
+
+    public void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public final ByteArrayInputStream m() {
+        return new ByteArrayInputStream(this.b, h(), k());
+    }
+
+    public final byte[] p() {
+        int k = k();
+        if (k == 0) {
+            return n5f.a;
+        }
+        byte[] bArr = new byte[k];
+        l(k, bArr);
+        return bArr;
+    }
+
+    public final String toString() {
+        e3f n2fVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int k = k();
+        if (k() <= 50) {
+            concat = gwf.a(this);
+        } else {
+            int n = n(0, 47, k());
+            if (n == 0) {
+                n2fVar = c;
+            } else {
+                n2fVar = new n2f(this.b, h(), n);
+            }
+            concat = gwf.a(n2fVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(k);
+        sb.append(" contents=\"");
+        return y50.k(sb, concat, "\">");
     }
 }

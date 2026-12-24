@@ -1,111 +1,93 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ep7 extends Drawable {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public final gn f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ep7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public ep7() {
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.f = new gn(new hb7(this, (byte) 7), 320L, a73.h, 0);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint2.setPathEffect(new CornerPathEffect(bm.O(2.0f)));
-        paint2.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        path.moveTo(-bm.O(3.75f), -bm.O(5.4166f));
-        path.lineTo(bm.O(3.75f), 0.0f);
-        path.lineTo(-bm.O(3.75f), bm.O(5.4166f));
-        path.close();
+    public /* synthetic */ ep7(pq7 pq7Var, TLRPC.User user, long j, kyc kycVar, int i) {
+        this.d = pq7Var;
+        this.e = user;
+        this.b = j;
+        this.f = kycVar;
+        this.c = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float O = bm.O(1.66f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(O);
-        float O2 = bm.O(3.32f);
-        Paint paint2 = this.d;
-        paint2.setStrokeWidth(O2);
-        float e = this.f.e(this.e);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float O3 = bm.O(10.66f);
-        RectF rectF = bm.P;
-        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
-        canvas.drawRoundRect(rectF, bm.O(8.33f), bm.O(8.33f), paint);
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(rectF, xw7.d4, 31);
-        } else {
-            canvas.save();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                pq7 pq7Var = (pq7) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                kyc kycVar = (kyc) obj;
+                ConcurrentHashMap concurrentHashMap = pq7Var.o1;
+                if (tL_error != null) {
+                    cn.g3(new xk7(pq7Var, user, (byte) 1));
+                    break;
+                } else {
+                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject;
+                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
+                    int size = tL_users_userFull.users.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            TLRPC.User user2 = tL_users_userFull.users.get(i);
+                            if (user2 != null) {
+                                long j = user2.id;
+                                if (j == user.id && user2.bot && !user2.min) {
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
+                                    if (num == null || user2.bot_info_version > num.intValue()) {
+                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
+                                    }
+                                }
+                            }
+                            i++;
+                        }
+                    }
+                    pq7Var.o4(tL_users_userFull.users, false);
+                    pq7Var.h4(tL_users_userFull.chats, false);
+                    TLRPC.UserFull userFull2 = tL_users_userFull.full_user;
+                    userFull2.user = pq7Var.a2(Long.valueOf(userFull2.id));
+                    pq7Var.getMessagesStorage().p2(userFull, false);
+                    pq7Var.R1().p0(this.b, userFull.stories);
+                    oj2 e = oj2.e(pq7Var.currentAccount);
+                    TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
+                    e.p(userFull3.id, userFull3.wallpaper);
+                    if (kycVar != null) {
+                        kycVar.a(userFull);
+                    }
+                    cn.g3(new u27(pq7Var, userFull, user, this.c, (byte) 1));
+                    break;
+                }
+                break;
+            default:
+                ea9 ea9Var = (ea9) obj3;
+                ea9Var.getClass();
+                cn.g3(new dg(ea9Var, tLObject, (et7) obj2, this.b, this.c, (ArrayList) obj));
+                break;
         }
-        canvas.save();
-        canvas.translate(bm.O(1.0f) + centerX, centerY - bm.O(0.5f));
-        canvas.drawPath(this.a, this.c);
-        canvas.restore();
-        if (e <= 0.0f) {
-            canvas2 = canvas;
-        } else if (this.e) {
-            canvas2 = canvas;
-            canvas2.drawLine(centerX - bm.O(8.33f), centerY - bm.O(8.33f), xr1.h(16.66f, e, centerX - bm.O(8.33f)), xr1.h(16.66f, e, centerY - bm.O(8.33f)), paint2);
-            canvas2.drawLine(centerX - bm.O(8.33f), centerY - bm.O(8.33f), xr1.h(16.66f, e, centerX - bm.O(8.33f)), xr1.h(16.66f, e, centerY - bm.O(8.33f)), paint);
-        } else {
-            canvas2 = canvas;
-            canvas2.drawLine(bm.O(8.33f) + centerX, bm.O(8.33f) + centerY, (bm.O(8.33f) + centerX) - (bm.O(16.66f) * e), (bm.O(8.33f) + centerY) - (bm.O(16.66f) * e), paint2);
-            canvas2.drawLine(bm.O(8.33f) + centerX, bm.O(8.33f) + centerY, (bm.O(8.33f) + centerX) - (bm.O(16.66f) * e), (bm.O(8.33f) + centerY) - (bm.O(16.66f) * e), paint);
-        }
-        canvas2.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.c.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public /* synthetic */ ep7(ea9 ea9Var, et7 et7Var, long j, int i, ArrayList arrayList) {
+        this.d = ea9Var;
+        this.e = et7Var;
+        this.b = j;
+        this.c = i;
+        this.f = arrayList;
     }
 }

@@ -1,74 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class um3 extends wxb {
-    public long E;
-    public int F;
-    public int G;
-    public final /* synthetic */ ym3 H;
-    public boolean x;
-    public float y;
+public final /* synthetic */ class um3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vo3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public um3(ym3 ym3Var, Context context) {
-        super(context);
-        this.H = ym3Var;
+    public /* synthetic */ um3(vo3 vo3Var, byte b) {
+        this.a = b;
+        this.b = vo3Var;
     }
 
-    @Override // wxb
-    public final void a() {
-        ym3 ym3Var = this.H;
-        Drawable drawable = ym3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = ym3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
-        }
-    }
-
-    @Override // wxb
-    public final void b() {
-        ym3 ym3Var = this.H;
-        Drawable drawable = ym3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * bm.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            ym3Var.P.setBounds(i + M, bm.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + bm.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (z) {
-                float f2 = f - (j / 664.0f);
-                this.y = f2;
-                if (f2 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        vo3 vo3Var = this.b;
+        switch (b) {
+            case 0:
+                gq3 gq3Var = vo3Var.S0;
+                if (!gq3Var.P || !gq3Var.C3().H()) {
+                    gq3Var.Z4(true, true);
+                    break;
+                } else {
+                    gq3Var.I0.h();
+                    break;
                 }
-            } else {
-                float f3 = (j / 664.0f) + f;
-                this.y = f3;
-                if (f3 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            }
-            getTextView().invalidate();
+                break;
+            case 1:
+                vo3Var.S0.I0.j(0L);
+                break;
+            case 2:
+                Bundle bundle = new Bundle();
+                gq3 gq3Var2 = vo3Var.S0;
+                i = ((e) gq3Var2).currentAccount;
+                bundle.putLong("dialog_id", hwc.h(i).e());
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bundle.putInt("start_from", 9);
+                gq3Var2.presentFragment(new f07(bundle, null));
+                break;
+            default:
+                Bundle bundle2 = new Bundle();
+                gq3 gq3Var3 = vo3Var.S0;
+                i2 = ((e) gq3Var3).currentAccount;
+                bundle2.putLong("dialog_id", hwc.h(i2).e());
+                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                gq3Var3.presentFragment(new f07(bundle2, null));
+                break;
         }
     }
 }

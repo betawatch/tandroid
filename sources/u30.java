@@ -1,16 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class u30 {
-    public static final u30 d = new t30().a();
-    public final long a;
-    public final y4c b;
-    public final Object c;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-    public u30(t30 t30Var) {
-        this.a = t30Var.a;
-        this.b = (y4c) t30Var.b;
-        this.c = t30Var.c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g76 b;
+    public final /* synthetic */ g76 c;
+
+    public /* synthetic */ u30(g76 g76Var, g76 g76Var2, byte b) {
+        this.a = b;
+        this.b = g76Var;
+        this.c = g76Var2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g76 g76Var = this.c;
+        g76 g76Var2 = this.b;
+        switch (b) {
+            case 0:
+                g76Var2.N(g76Var);
+                break;
+            case 1:
+                g76Var2.N(g76Var);
+                break;
+            case 2:
+                g76Var2.N(g76Var);
+                break;
+            case 3:
+                g76Var2.N(g76Var);
+                break;
+            case 4:
+                g76Var2.N(g76Var);
+                break;
+            case 5:
+                g76Var2.N(g76Var);
+                break;
+            case 6:
+                g76Var2.N(g76Var);
+                break;
+            case 7:
+                g76Var2.N(g76Var);
+                break;
+            case 8:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                g76Var2.N(g76Var);
+                break;
+            case 9:
+                g76Var2.N(g76Var);
+                break;
+            case 10:
+                g76Var2.N(g76Var);
+                break;
+            case 11:
+                g76Var2.N(g76Var);
+                break;
+            case 12:
+                g76Var2.N(g76Var);
+                break;
+            default:
+                g76Var2.N(g76Var);
+                break;
+        }
     }
 }

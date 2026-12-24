@@ -1,73 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qec {
-    public final boolean a;
-    public final String b;
-    public final vec c;
-    public final short d;
-    public final byte[] e;
+public class qec extends j76 {
+    public String e;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public qec(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        vaf.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
-        this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    rtd.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
-            }
-        }
-        this.c = new vec(i4, i2, i3, bArr);
+    @Override // j76
+    public final j76 s() {
+        this.e = null;
+        return this;
+    }
+
+    @Override // j76
+    public String toString() {
+        return this.e;
     }
 }

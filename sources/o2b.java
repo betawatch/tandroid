@@ -1,95 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import android.util.Log;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class o2b extends k6b {
-    public final float[] I0;
-    Path J0;
-    public final float[] K0;
-    public final /* synthetic */ u2b L0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class o2b extends i0c implements q15 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ s2b c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o2b(u2b u2bVar, Context context, k0c k0cVar, jha jhaVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
-        super(context, k0cVar, jhaVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
-        this.L0 = u2bVar;
-        this.I0 = new float[3];
-        this.J0 = new Path();
-        this.K0 = new float[8];
+    public /* synthetic */ o2b(s2b s2bVar, x13 x13Var, byte b) {
+        super(2, x13Var);
+        this.a = b;
+        this.c = s2bVar;
     }
 
-    @Override // k6b
-    public final void d(q5b q5bVar) {
-        super.d(q5bVar);
-        this.L0.Y0(true);
-    }
-
-    @Override // k6b, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.J0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // k6b
-    public final int getFinalHeight() {
-        return bm.M(315.0f);
-    }
-
-    @Override // k6b
-    public final float getRealHeight() {
-        return bm.M(315.0f);
-    }
-
-    @Override // k6b
-    public final void k(int i) {
-        u2b u2bVar = this.L0;
-        ImageView imageView = u2bVar.e2;
-        ImageView imageView2 = u2bVar.d2;
-        if (imageView2 != null && p0c.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
-        }
-        if (imageView != null && p0c.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (m91 m91Var : u2bVar.Q1) {
-            Drawable background = m91Var.getBackground();
-            jo joVar = (jo) m91Var.d;
-            if (p0c.F1(background, i, false)) {
-                m91Var.invalidate();
-            }
-            int f = fp2.f(0.33f, i, -1);
-            float[] fArr = this.I0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (joVar.getSizeableBackground() instanceof b6b) {
-                ((b6b) joVar.getSizeableBackground()).b.setColor(HSVToColor);
-                joVar.invalidate();
-            } else if (p0c.F1(joVar.getSizeableBackground(), HSVToColor, false)) {
-                joVar.invalidate();
-            }
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        byte b = this.a;
+        s2b s2bVar = this.c;
+        switch (b) {
+            case 0:
+                return new o2b(s2bVar, x13Var, (byte) 0);
+            default:
+                return new o2b(s2bVar, x13Var, (byte) 1);
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = bm.M(12.0f);
-        float[] fArr = this.K0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.J0.rewind();
-        this.J0.addRoundRect(0.0f, 0.0f, i, i2, this.K0, Path.Direction.CW);
+    @Override // q15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        nuc nucVar = nuc.a;
+        s23 s23Var = (s23) obj;
+        x13 x13Var = (x13) obj2;
+        switch (b) {
+        }
+        return ((o2b) create(s23Var, x13Var)).invokeSuspend(nucVar);
+    }
+
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = nuc.a;
+        Object obj3 = t23.a;
+        s2b s2bVar = this.c;
+        byte b2 = 1;
+        x13 x13Var = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        jmf.b(obj);
+                        return obj2;
+                    }
+                    w5c.h("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                jmf.b(obj);
+                ct4 ct4Var = new ct4(s2bVar.e.getData(), new n2b(s2bVar, null), b2);
+                ed3 ed3Var = new ed3(s2bVar, (byte) 2);
+                this.b = true;
+                return ct4Var.e(ed3Var, this) == obj3 ? obj3 : obj2;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (!z2) {
+                        jmf.b(obj);
+                        tc3 tc3Var = s2bVar.e;
+                        q2b q2bVar = new q2b(s2bVar, x13Var, (byte) 0);
+                        this.b = true;
+                        if (tc3Var.a(q2bVar, this) == obj3) {
+                            obj2 = obj3;
+                        }
+                    } else {
+                        if (!z2) {
+                            w5c.h("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        jmf.b(obj);
+                    }
+                    return obj2;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    ksa ksaVar = s2bVar.h;
+                    if (ksaVar == null) {
+                        q46.e("localSessionData");
+                        throw null;
+                    }
+                    s2bVar.d.getClass();
+                    s2bVar.h = ksa.a(ksaVar, null, ncc.a(), null, 5);
+                    return obj2;
+                }
+        }
     }
 }

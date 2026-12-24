@@ -1,43 +1,193 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class v6d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.webrtc.EglBase;
+import org.webrtc.GlTextureFrameBuffer;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-    public v6d(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class v6d implements VideoSink {
+    public VideoFrame H;
+    public final Object I;
+    public float J;
+    public boolean K;
+    public int L;
+    public final GlTextureFrameBuffer M;
+    public final u6d N;
+    public final u6d O;
+    public boolean a;
+    public final String b;
+    public final Object c;
+    public c1 d;
+    public final ArrayList e;
+    public final Object f;
+    public long h;
+    public long n;
+    public r6d r;
+    public final x9d s;
+    public t7d w;
+    public final Matrix x;
+    public final Object y;
+
+    public v6d(String str) {
+        x9d x9dVar = new x9d();
+        this.c = new Object();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.x = new Matrix();
+        this.y = new Object();
+        this.I = new Object();
+        this.M = new GlTextureFrameBuffer(6408);
+        this.N = new u6d(this, false);
+        this.O = new u6d(this, true);
+        this.b = str;
+        this.s = x9dVar;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
-        }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+    public final void a(SurfaceTexture surfaceTexture, boolean z) {
         if (!z) {
-            a(this.b);
+            this.N.a(surfaceTexture);
+            e(this.N);
+            return;
         }
-        return z;
+        this.O.a(surfaceTexture);
+        synchronized (this.c) {
+            c1 c1Var = this.d;
+            if (c1Var != null) {
+                c1Var.post(this.O);
+            } else {
+                tk4.b("can't create background surface. render thread is null");
+            }
+        }
+    }
+
+    public final void b(EglBase.Context context, int[] iArr, t7d t7dVar) {
+        synchronized (this.c) {
+            if (this.d != null) {
+                throw new IllegalStateException(this.b + "Already initialized");
+            }
+            c("Initializing VoIPEglRenderer");
+            this.w = t7dVar;
+            this.a = false;
+            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
+            handlerThread.start();
+            c1 c1Var = new c1(handlerThread.getLooper(), (Object) new t6d((m7c) this), (byte) 14);
+            this.d = c1Var;
+            c1Var.post(new d0d((m7c) this, context, iArr, (byte) 8));
+            this.d.post(this.N);
+        }
+    }
+
+    public final void c(String str) {
+        Logging.d("VoIPEglRenderer", this.b + str);
+    }
+
+    public final void d(boolean z) {
+        ArrayList arrayList = this.e;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        Matrix matrix = this.x;
+        matrix.reset();
+        matrix.preTranslate(0.5f, 0.5f);
+        matrix.preRotate(this.L);
+        matrix.preScale(this.K ? -1.0f : 1.0f, 1.0f);
+        matrix.preScale(1.0f, -1.0f);
+        matrix.preTranslate(-0.5f, -0.5f);
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            if (it.next() != null) {
+                w5c.o();
+            } else {
+                if (!z) {
+                    throw null;
+                }
+                it.remove();
+                throw null;
+            }
+        }
+    }
+
+    public final void e(Runnable runnable) {
+        synchronized (this.c) {
+            c1 c1Var = this.d;
+            if (c1Var != null) {
+                c1Var.post(runnable);
+            }
+        }
+    }
+
+    public final void f(gu3 gu3Var, boolean z) {
+        this.N.a(null);
+        synchronized (this.c) {
+            c1 c1Var = this.d;
+            if (c1Var != null) {
+                c1Var.removeCallbacks(this.N);
+                this.d.postAtFrontOfQueue(new fsc((Object) this, z, (Object) gu3Var, (byte) 4));
+            } else if (gu3Var != null) {
+                gu3Var.run();
+            }
+        }
+    }
+
+    public void g(float f) {
+        long j;
+        c("setFpsReduction: " + f);
+        synchronized (this.f) {
+            long j2 = this.n;
+            if (f <= 0.0f) {
+                j = Long.MAX_VALUE;
+                this.n = Long.MAX_VALUE;
+            } else {
+                j = (long) (1.0E9f / f);
+                this.n = j;
+            }
+            if (j != j2) {
+                this.h = System.nanoTime();
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        c("setMirrorHorizontally: " + z);
+        synchronized (this.I) {
+            this.K = z;
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.I) {
+            this.L = i;
+        }
+    }
+
+    @Override // org.webrtc.VideoSink
+    public void onFrame(VideoFrame videoFrame) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Dropping frame - Not initialized or already released.");
+                return;
+            }
+            synchronized (this.y) {
+                try {
+                    VideoFrame videoFrame2 = this.H;
+                    if (videoFrame2 != null) {
+                        videoFrame2.release();
+                    }
+                    this.H = videoFrame;
+                    videoFrame.retain();
+                    this.d.post(new s6d(this, (byte) 0));
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
     }
 }

@@ -1,42 +1,49 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class frd extends lpd {
-    public final Object i;
-    public String j;
-    public iue k;
+public final class frd {
+    public static final frd a;
+    public static final frd b;
+    public static final frd c;
+    public static final frd d;
+    public static final frd e;
+    public static final frd f;
+    public static final frd h;
+    public static final frd n;
+    public static final frd r;
+    public static final /* synthetic */ frd[] s;
 
-    public frd(on9 on9Var, String str, iue iueVar) {
-        super(on9Var, str, iueVar);
-        this.i = new Object();
+    static {
+        frd frdVar = new frd("INT", 0);
+        a = frdVar;
+        frd frdVar2 = new frd("LONG", 1);
+        b = frdVar2;
+        frd frdVar3 = new frd("FLOAT", 2);
+        c = frdVar3;
+        frd frdVar4 = new frd("DOUBLE", 3);
+        d = frdVar4;
+        frd frdVar5 = new frd("BOOLEAN", 4);
+        e = frdVar5;
+        frd frdVar6 = new frd("STRING", 5);
+        f = frdVar6;
+        q81 q81Var = q81.c;
+        frd frdVar7 = new frd("BYTE_STRING", 6);
+        h = frdVar7;
+        frd frdVar8 = new frd("ENUM", 7);
+        n = frdVar8;
+        frd frdVar9 = new frd("MESSAGE", 8);
+        r = frdVar9;
+        s = new frd[]{frdVar, frdVar2, frdVar3, frdVar4, frdVar5, frdVar6, frdVar7, frdVar8, frdVar9};
     }
 
-    @Override // lpd
-    public final Object d(String str) {
-        iue iueVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    iue g = iue.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                iueVar = this.k;
-            }
-            return iueVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public static frd valueOf(String str) {
+        return (frd) Enum.valueOf(frd.class, str);
+    }
+
+    public static frd[] values() {
+        return (frd[]) s.clone();
     }
 }

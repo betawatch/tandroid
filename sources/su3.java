@@ -1,34 +1,70 @@
 // default package
 
-import android.view.View;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import java.lang.reflect.Method;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class su3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xu3 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class su3 {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final boolean d;
+    public /* synthetic */ su3(xu3 xu3Var, byte b) {
+        this.a = b;
+        this.b = xu3Var;
+    }
 
-    static {
-        try {
-            Class cls = Integer.TYPE;
-            Class cls2 = Float.TYPE;
-            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
-            a = declaredMethod;
-            declaredMethod.setAccessible(true);
-            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
-            b = declaredMethod2;
-            declaredMethod2.setAccessible(true);
-            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
-            c = declaredMethod3;
-            declaredMethod3.setAccessible(true);
-            d = true;
-        } catch (NoSuchMethodException e) {
-            e.printStackTrace();
+    public final void a(final float f) {
+        byte b = this.a;
+        final xu3 xu3Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                xu3Var.f.post(new Runnable() { // from class: ru3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        float f2 = f;
+                        xu3 xu3Var2 = xu3Var;
+                        switch (b3) {
+                            case 0:
+                                if (!xu3Var2.i) {
+                                    xu3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!xu3Var2.i) {
+                                    xu3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                xu3Var.f.post(new Runnable() { // from class: ru3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        float f2 = f;
+                        xu3 xu3Var2 = xu3Var;
+                        switch (b32) {
+                            case 0:
+                                if (!xu3Var2.i) {
+                                    xu3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!xu3Var2.i) {
+                                    xu3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

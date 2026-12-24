@@ -1,43 +1,37 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.util.Log;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class k0e implements OnCompleteListener, Runnable {
-    public static final yj9 d = new yj9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public l6e b;
-    public Task c;
+public final class k0e extends bzd {
+    public final /* synthetic */ byte i;
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        l6e l6eVar = this.b;
-        if (l6eVar != null) {
-            Task task = this.c;
-            int i = l6e.d;
-            l6eVar.a(task);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ k0e(xh8 xh8Var, String str, Object obj, byte b) {
+        super(xh8Var, str, obj);
+        this.i = b;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+    @Override // bzd
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (cag.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (cag.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
     }
 }

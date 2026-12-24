@@ -1,117 +1,50 @@
 // default package
 
-import android.os.Looper;
-import java.util.Locale;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class atd {
-    public static final Object i = new Object();
-    public final ql6 a;
-    public final int b;
-    public final String c;
-    public lsd g;
-    public uva h;
-    public long e = -1;
-    public long f = 0;
-    public final yj9 d = new yj9(Looper.getMainLooper(), (byte) 3);
-
-    public atd(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new ql6("RequestTracker", str);
-    }
-
-    public final void a(long j, lsd lsdVar) {
-        lsd lsdVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            lsdVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = lsdVar;
-            this.f = currentTimeMillis;
-        }
-        if (lsdVar2 != null) {
-            lsdVar2.l(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            uva uvaVar = this.h;
-            if (uvaVar != null) {
-                this.d.removeCallbacks(uvaVar);
-            }
-            uva uvaVar2 = new uva((Object) this, (byte) 29);
-            this.h = uvaVar2;
-            this.d.postDelayed(uvaVar2, this.b);
-        }
-    }
-
-    public final void b(long j, int i2, wrd wrdVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, wrdVar, "request " + j + " completed");
-            }
-        }
-    }
-
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            z = this.e != -1;
-        }
-        return z;
-    }
-
-    public final void e(int i2, wrd wrdVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                lsd lsdVar = this.g;
-                saf.h(lsdVar);
-                lsdVar.g(this.c, this.e, i2, wrdVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                try {
-                    uva uvaVar = this.h;
-                    if (uvaVar != null) {
-                        this.d.removeCallbacks(uvaVar);
-                        this.h = null;
-                    }
-                } finally {
-                }
-            }
-        }
-    }
-
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (!d()) {
-                return false;
-            }
-            Locale locale = Locale.ROOT;
-            e(i2, null, "clearing request " + this.e);
+public abstract class atd extends nsd {
+    @Override // nsd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            Bundle bundle = (Bundle) ssd.a(parcel);
+            ssd.b(parcel);
+            e(bundle);
             return true;
         }
+        if (i == 3) {
+            Parcelable.Creator creator2 = Bundle.CREATOR;
+            Bundle bundle2 = (Bundle) ssd.a(parcel);
+            ssd.b(parcel);
+            c(bundle2);
+            return true;
+        }
+        if (i == 4) {
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            Bundle bundle3 = (Bundle) ssd.a(parcel);
+            ssd.b(parcel);
+            d(bundle3);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        Bundle bundle4 = (Bundle) ssd.a(parcel);
+        ssd.b(parcel);
+        b(bundle4);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
+
+    public abstract void c(Bundle bundle);
+
+    public abstract void d(Bundle bundle);
+
+    public abstract void e(Bundle bundle);
 }

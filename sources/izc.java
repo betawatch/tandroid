@@ -1,47 +1,48 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class izc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+public abstract class izc extends hzc {
+    public mi8[] a;
+    public String b;
+    public int c;
 
-    public /* synthetic */ izc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
-        this.b = voIPService;
-        this.d = tLObject;
-        this.c = tL_error;
+    public izc(izc izcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = izcVar.b;
+        this.a = dkf.e(izcVar.a);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
-                break;
-            case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
-                break;
-            default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
-                break;
+    public mi8[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(mi8[] mi8VarArr) {
+        if (!dkf.a(this.a, mi8VarArr)) {
+            this.a = dkf.e(mi8VarArr);
+            return;
+        }
+        mi8[] mi8VarArr2 = this.a;
+        for (int i = 0; i < mi8VarArr.length; i++) {
+            mi8VarArr2[i].a = mi8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = mi8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    mi8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
         }
     }
 
-    public /* synthetic */ izc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
+    public izc() {
+        this.a = null;
+        this.c = 0;
     }
 }

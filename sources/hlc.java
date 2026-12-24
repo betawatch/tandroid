@@ -1,120 +1,104 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.MulticastSocket;
-import java.net.SocketTimeoutException;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class hlc extends ah0 {
-    public final byte[] a;
-    public final DatagramPacket b;
-    public Uri c;
-    public DatagramSocket d;
-    public MulticastSocket e;
-    public InetAddress f;
-    public boolean h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class hlc extends FrameLayout {
+    public final yg0 a;
+    public final Paint b;
+    public final RectF c;
+    public final io d;
+    public glc e;
+    public String f;
+    public rn h;
     public int n;
+    public boolean r;
+    public final /* synthetic */ jlc s;
 
-    public hlc() {
-        super(true);
-        byte[] bArr = new byte[2000];
-        this.a = bArr;
-        this.b = new DatagramPacket(bArr, 0, 2000);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hlc(jlc jlcVar, Context context) {
+        super(context);
+        this.s = jlcVar;
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new io(this, 0L, 260L, m93.h);
+        setWillNotDraw(false);
+        anf.a(this);
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        addView(yg0Var, mgf.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    @Override // x93
-    public final void close() {
-        this.c = null;
-        MulticastSocket multicastSocket = this.e;
-        if (multicastSocket != null) {
-            try {
-                InetAddress inetAddress = this.f;
-                inetAddress.getClass();
-                multicastSocket.leaveGroup(inetAddress);
-            } catch (IOException unused) {
-            }
-            this.e = null;
-        }
-        DatagramSocket datagramSocket = this.d;
-        if (datagramSocket != null) {
-            datagramSocket.close();
-            this.d = null;
-        }
-        this.f = null;
-        this.n = 0;
-        if (this.h) {
-            this.h = false;
-            transferEnded();
-        }
-    }
-
-    @Override // x93
-    public final Uri getUri() {
-        return this.c;
-    }
-
-    @Override // x93
-    public final long open(da3 da3Var) {
-        Uri uri = da3Var.a;
-        this.c = uri;
-        String host = uri.getHost();
-        host.getClass();
-        int port = this.c.getPort();
-        transferInitializing(da3Var);
-        try {
-            this.f = InetAddress.getByName(host);
-            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
-            if (this.f.isMulticastAddress()) {
-                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
-                this.e = multicastSocket;
-                multicastSocket.joinGroup(this.f);
-                this.d = this.e;
-            } else {
-                this.d = new DatagramSocket(inetSocketAddress);
-            }
-            this.d.setSoTimeout(8000);
-            this.h = true;
-            transferStarted(da3Var);
-            return -1L;
-        } catch (IOException e) {
-            throw new glc(e, 2001);
-        } catch (SecurityException e2) {
-            throw new glc(e2, 2006);
-        }
-    }
-
-    @Override // p93
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.n;
-        DatagramPacket datagramPacket = this.b;
-        if (i3 == 0) {
-            try {
-                DatagramSocket datagramSocket = this.d;
-                datagramSocket.getClass();
-                datagramSocket.receive(datagramPacket);
-                int length = datagramPacket.getLength();
-                this.n = length;
-                bytesTransferred(length);
-            } catch (SocketTimeoutException e) {
-                throw new glc(e, 2002);
-            } catch (IOException e2) {
-                throw new glc(e2, 2001);
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(boolean z) {
+        boolean z2;
+        glc glcVar = this.e;
+        if (glcVar != null) {
+            long j = glcVar.a;
+            jlc jlcVar = this.s;
+            if (j == 0 ? glcVar.b.equals(jlcVar.c0) : j == jlcVar.b0) {
+                z2 = true;
+                this.r = z2;
+                if (!z) {
+                    this.d.f(true, z2 ? 1.0f : 0.0f);
+                }
+                invalidate();
             }
         }
-        int length2 = datagramPacket.getLength();
-        int i4 = this.n;
-        int min = Math.min(i4, i2);
-        System.arraycopy(this.a, length2 - i4, bArr, i, min);
-        this.n -= min;
-        return min;
+        z2 = false;
+        this.r = z2;
+        if (!z) {
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        jlc jlcVar = this.s;
+        TextPaint textPaint = jlcVar.o0;
+        h8c h8cVar = jlcVar.e;
+        float f = this.d.f(false, this.r ? 1.0f : 0.0f);
+        int u0 = l8c.u0(l8c.lk, h8cVar);
+        RectF rectF = this.c;
+        rectF.set(cn.M(3.0f), (getHeight() - cn.M(28.0f)) / 2.0f, getWidth() - cn.M(3.0f), (cn.M(28.0f) + getHeight()) / 2.0f);
+        int f2 = or2.f(f, l8c.u0(l8c.I5, h8cVar), u0);
+        Paint paint = this.b;
+        paint.setColor(f2);
+        canvas.drawRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), paint);
+        int f3 = or2.f(f, l8c.u0(l8c.A6, h8cVar), l8c.u0(l8c.ok, h8cVar));
+        rn rnVar = this.h;
+        if (rnVar != null && this.n != f3) {
+            this.n = f3;
+            rnVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
+        }
+        if (this.f != null) {
+            textPaint.setColor(f3);
+            canvas.drawText(this.f, cn.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        if (this.f == null) {
+            M = cn.M(44.0f);
+        } else {
+            M = cn.M(15.0f) + cn.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
     }
 }

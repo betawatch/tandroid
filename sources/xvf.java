@@ -1,47 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xvf extends c4 {
-    public static final Parcelable.Creator<xvf> CREATOR = new zyf((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
-
-    public static xvf b(ue3 ue3Var) {
-        xvf xvfVar = new xvf();
-        ae0 ae0Var = (ae0) ue3Var.b;
-        xvfVar.a = ae0Var.a;
-        xvfVar.b = ae0Var.b;
-        xvfVar.e = ae0Var.c;
-        xvfVar.c = 0;
-        xvfVar.d = 0L;
-        return xvfVar;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        int i2 = this.a;
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        vcf.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        vcf.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        vcf.s(parcel, r);
+public abstract class xvf {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
+        }
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (h0f.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                ff5.i();
+                return 0;
+        }
+        return i3 + i5;
     }
 }

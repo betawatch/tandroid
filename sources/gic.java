@@ -1,25 +1,6 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class gic implements fic {
-    public final Set a;
-    public final cc0 b;
-    public final iic c;
-
-    public gic(Set set, cc0 cc0Var, iic iicVar) {
-        this.a = set;
-        this.b = cc0Var;
-        this.c = iicVar;
-    }
-
-    public final hic a(String str, m64 m64Var, xfc xfcVar) {
-        Set set = this.a;
-        if (set.contains(m64Var)) {
-            return new hic(this.b, str, m64Var, xfcVar, this.c);
-        }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", m64Var, set));
-    }
+public interface gic {
 }

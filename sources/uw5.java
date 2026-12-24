@@ -1,32 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xw5 b;
+import android.os.IInterface;
 
-    public /* synthetic */ uw5(xw5 xw5Var, byte b) {
-        this.a = b;
-        this.b = xw5Var;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface uw5 extends IInterface {
+    void g(int i);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xw5 xw5Var = this.b;
-        switch (b) {
-            case 0:
-                b21 b21Var = xw5Var.A;
-                if (b21Var != null) {
-                    xw5Var.a.g(b21Var);
-                    xw5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                xw5Var.a(null, true, null);
-                break;
-        }
-    }
+    void i(int i);
+
+    void j(sw8 sw8Var);
 }

@@ -1,32 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class id7 extends xxa {
-    public final Paint O0;
-    public final /* synthetic */ k0c P0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public id7(Context context, k0c k0cVar) {
-        super(context);
-        this.P0 = k0cVar;
-        this.O0 = new Paint(1);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = p0c.u0(p0c.E5, this.P0);
-        Paint paint = this.O0;
-        paint.setColor(u0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - bm.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + bm.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class id7 {
+    public Handler a;
+    public jd7 b;
 }

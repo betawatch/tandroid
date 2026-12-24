@@ -1,102 +1,83 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jo1 implements cqc {
+public final /* synthetic */ class jo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ yx1 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ jo1(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ jo1(yx1 yx1Var, String str, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = yx1Var;
+        this.c = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // cqc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        k0c k0cVar;
-        SpannableStringBuilder spannableStringBuilder;
-        int size;
-        int i;
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((zv1) obj2).S9(this.b, this.c, (Long) obj);
-                break;
-            case 1:
-                qr1 qr1Var = (qr1) obj2;
-                Long l = (Long) obj;
-                zv1 zv1Var = qr1Var.b;
-                if (zv1Var.getParentActivity() != null) {
-                    Activity parentActivity = zv1Var.getParentActivity();
-                    String M0 = wi6.M0(2131745883, null);
-                    int i2 = bf2.p0(zv1Var.e) ? 2131745887 : 2131745888;
-                    long j = this.b;
-                    SpannableStringBuilder W2 = bm.W2(wi6.a0(null, null, i2, qi3.s(j)));
-                    String H = l.longValue() > 0 ? wi6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = wi6.M0(2131751773, null);
-                    ap1 ap1Var = new ap1(qr1Var, j, this.c, l, (byte) 1);
-                    k0cVar = ((e) zv1Var).resourceProvider;
-                    dk.f0(parentActivity, M0, W2, H, M02, ap1Var, k0cVar, true);
+                yx1 yx1Var = this.b;
+                String str = this.c;
+                yx1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    yx1Var.getMessagesController().R4(str, yx1Var.f);
+                    break;
+                } else {
+                    yx1Var.getSendMessagesHelper().q0(cqa.b("/start", yx1Var.p6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     break;
                 }
                 break;
-            default:
-                n5b n5bVar = (n5b) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                an anVar = n5bVar.F;
-                if (this.b == this.c) {
-                    n5bVar.e0 = arrayList;
-                    anVar.animate().alpha(n5bVar.s ? 0.0f : n5bVar.e0 != null ? 1.0f : 0.25f).setInterpolator(a73.h).setDuration(420L).start();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
-                            arrayList2.add((TL_stars.starGiftAttributeModel) arrayList.get(i3));
-                            if (arrayList2.size() >= 3) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                                size = arrayList2.size();
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = arrayList2.get(i);
-                                    i++;
-                                    spannableStringBuilder.append((CharSequence) "x");
-                                    spannableStringBuilder.setSpan(new bn(((TL_stars.starGiftAttributeModel) obj3).document, anVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                if (spannableStringBuilder.length() > 0) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                spannableStringBuilder.append((CharSequence) bm.I2(wi6.M0(2131749651, null), false, bm.M(1.0f), bm.M(1.0f)));
-                                anVar.setText(spannableStringBuilder);
-                                break;
-                            }
-                        }
-                    }
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    size = arrayList2.size();
-                    i = 0;
-                    while (i < size) {
-                    }
-                    if (spannableStringBuilder.length() > 0) {
-                    }
-                    spannableStringBuilder.append((CharSequence) bm.I2(wi6.M0(2131749651, null), false, bm.M(1.0f), bm.M(1.0f)));
-                    anVar.setText(spannableStringBuilder);
+            case 1:
+                this.b.Ia(this.c);
+                break;
+            case 2:
+                this.b.c9(this.c);
+                break;
+            case 3:
+                this.b.za(this.c, false);
+                break;
+            case 4:
+                yx1 yx1Var2 = this.b;
+                String str2 = this.c;
+                yx1Var2.getClass();
+                yx1Var2.presentFragment(new thd(str2));
+                break;
+            case 5:
+                yx1 yx1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = yx1Var3.getMessagesController().r4.V1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
                 }
+                m31.w(yx1Var3.getParentActivity(), str4 + Uri.encode(str3), false);
+                break;
+            case 6:
+                m31.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 7:
+                yx1 yx1Var4 = this.b;
+                cn.g(this.c);
+                d61.b0(yx1Var4).i(xo6.M0(2131746857, null)).j();
+                break;
+            case 8:
+                this.b.d9(this.c);
+                break;
+            case 9:
+                m31.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 10:
+                yx1 yx1Var5 = this.b;
+                cn.g(this.c);
+                d61.b0(yx1Var5).i(xo6.M0(2131746857, null)).j();
+                break;
+            default:
+                m31.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 break;
         }
     }

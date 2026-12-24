@@ -1,34 +1,78 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class mrd extends wpd {
-    public final /* synthetic */ qrd r;
+public abstract class mrd extends aw2 {
+    public final nj0 k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mrd(qrd qrdVar) {
-        super((byte) 2);
-        this.r = qrdVar;
+    public mrd(nj0 nj0Var) {
+        this.k = nj0Var;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        qrd qrdVar = this.r;
-        xof.a(i, qrdVar.w);
-        Object[] objArr = qrdVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public void A(wcc wccVar) {
+        n(new pv6(wccVar, (byte) 0));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.w;
+    public void B() {
+        y(null, this.k);
+    }
+
+    @Override // nj0
+    public boolean a(s67 s67Var) {
+        return this.k.a(s67Var);
+    }
+
+    @Override // nj0
+    public wcc h() {
+        return this.k.h();
+    }
+
+    @Override // nj0
+    public final s67 i() {
+        return this.k.i();
+    }
+
+    @Override // nj0
+    public boolean j() {
+        return this.k.j();
+    }
+
+    @Override // nj0
+    public final void m(snc sncVar) {
+        this.j = ayc.r(null);
+        B();
+    }
+
+    @Override // nj0
+    public void t(s67 s67Var) {
+        this.k.t(s67Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // aw2
+    public final fd7 u(Integer num, fd7 fd7Var) {
+        return z(fd7Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // aw2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // aw2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // aw2
+    public final void x(Integer num, nj0 nj0Var, wcc wccVar) {
+        A(wccVar);
+    }
+
+    public fd7 z(fd7 fd7Var) {
+        return fd7Var;
     }
 }

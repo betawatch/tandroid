@@ -1,39 +1,44 @@
 // default package
 
-import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cb0 extends ba4 {
-    public final byte[] a;
-    public final byte[] b;
+public final class cb0 extends d43 {
+    public final List a;
+    public final String b;
 
-    public cb0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public cb0(String str, List list) {
+        this.a = list;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ba4) {
-            ba4 ba4Var = (ba4) obj;
-            boolean z = ba4Var instanceof cb0;
-            if (Arrays.equals(this.a, ((cb0) ba4Var).a)) {
-                if (Arrays.equals(this.b, ((cb0) ba4Var).b)) {
-                    return true;
-                }
-            }
+        if (!(obj instanceof d43)) {
+            return false;
         }
-        return false;
+        cb0 cb0Var = (cb0) ((d43) obj);
+        if (!this.a.equals(cb0Var.a)) {
+            return false;
+        }
+        String str = cb0Var.b;
+        String str2 = this.b;
+        return str2 == null ? str == null : str2.equals(str);
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("FilesPayload{files=");
+        sb.append(this.a);
+        sb.append(", orgId=");
+        return y50.k(sb, this.b, "}");
     }
 }

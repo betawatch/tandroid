@@ -1,36 +1,7 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.animation.OvershootInterpolator;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kba {
-    public int a;
-    public ArrayList b;
-    public float c = 1.0f;
-    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
-    public final /* synthetic */ lba e;
-
-    public kba(lba lbaVar) {
-        this.e = lbaVar;
-    }
-
-    public final void a(Canvas canvas, Drawable drawable, sba sbaVar, float f) {
-        if (drawable != null) {
-            drawable.setAlpha((int) (f * 255.0f));
-            drawable.draw(canvas);
-            drawable.setColorFilter(this.e.k3.l1);
-        } else if ((sbaVar.r || sbaVar.P) && sbaVar.f != null) {
-            canvas.save();
-            ImageReceiver imageReceiver = sbaVar.f;
-            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.v(), sbaVar.f.w());
-            sbaVar.f.setAlpha(f);
-            sbaVar.f.g(canvas);
-            canvas.restore();
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class kba extends lba {
+    public long d;
 }

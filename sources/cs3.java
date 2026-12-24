@@ -1,39 +1,9 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cs3 extends d5a {
-    public static final /* synthetic */ long f = cy.a.objectFieldOffset(cs3.class.getDeclaredField("_decision$volatile"));
-    private volatile /* synthetic */ int _decision$volatile;
-
-    @Override // d5a, t26
-    public final void f(Object obj) {
-        g(obj);
-    }
-
-    @Override // d5a, t26
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    k88.b(m4f.a(this.e), ade.a(obj));
-                    return;
-                } else {
-                    cub.b("Already resumed");
-                    return;
-                }
-            }
-            cs3 cs3Var = this;
-            if (unsafe.compareAndSwapInt(cs3Var, j, 0, 2)) {
-                return;
-            } else {
-                this = cs3Var;
-            }
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface cs3 {
+    void a(mv6 mv6Var, ArrayList arrayList);
 }

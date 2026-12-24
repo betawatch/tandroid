@@ -1,30 +1,51 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class pea {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class pea implements TextView.OnEditorActionListener {
+    public final /* synthetic */ oea a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Reaction c;
+    public final /* synthetic */ ef[] d;
+    public final /* synthetic */ View e;
 
-    public pea(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    public pea(oea oeaVar, int i, TLRPC.Reaction reaction, ef[] efVarArr, View view) {
+        this.a = oeaVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = efVarArr;
+        this.e = view;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pea(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
-    }
-
-    public pea(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        oea oeaVar = this.a;
+        String obj = oeaVar.getText().toString();
+        if (obj.length() > 12) {
+            cn.D3(oeaVar);
+            return true;
+        }
+        pq7.v1(this.b).B4(pm9.d(this.c), obj);
+        ef[] efVarArr = this.d;
+        ef efVar = efVarArr[0];
+        if (efVar != null) {
+            efVar.dismiss();
+        }
+        if (efVarArr[0] == uea.L) {
+            uea.L = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

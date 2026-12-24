@@ -1,142 +1,224 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tk4 extends ai9 {
-    public final Context c;
-    public final /* synthetic */ vk4 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class tk4 {
+    public static boolean j = false;
+    public static volatile tk4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public pv3 d;
+    public File e;
+    public File f;
+    public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    public tk4(vk4 vk4Var, Context context) {
-        this.d = vk4Var;
-        this.c = context;
-    }
-
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return false;
-    }
-
-    @Override // gi9
-    public final int b() {
-        vk4 vk4Var = this.d;
-        if (vk4Var.f.isEmpty()) {
-            return 0;
-        }
-        return ((int) Math.ceil(r0.size() / vk4Var.s)) + (!vk4Var.O ? 1 : 0);
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        vk4 vk4Var = this.d;
-        return i < ((int) Math.ceil((double) (((float) vk4Var.f.size()) / ((float) vk4Var.s)))) ? 0 : 1;
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        vk4 vk4Var = this.d;
-        nk4 nk4Var = vk4Var.T;
-        ArrayList arrayList = vk4Var.f;
-        int i2 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i2 != 0) {
-            if (i2 != 3) {
-                if (i2 == 1) {
-                    int ceil = (int) Math.ceil(arrayList.size() / vk4Var.s);
-                    byte b = vk4Var.s;
-                    ((po4) view).w = b - ((ceil * b) - arrayList.size());
-                    return;
-                }
-                return;
-            }
-            ii3 ii3Var = (ii3) view;
-            ii3Var.s2 = i != b() - 1;
-            fc7 fc7Var = (fc7) arrayList.get(i);
-            boolean z = ii3Var.getMessage() != null && ii3Var.getMessage().i1() == fc7Var.i1();
-            ii3Var.O = vk4Var.q0;
-            ii3Var.c0(fc7.E0(fc7Var.k), fc7Var, fc7Var.k.date, false, false);
-            if (!vk4Var.p0.m()) {
-                ii3Var.b0(false, z);
-                return;
-            }
-            int i1 = fc7Var.i1();
-            nk4Var.a = fc7.E0(fc7Var.k);
-            nk4Var.b = i1;
-            ii3Var.b0(vk4Var.p0.b(nk4Var), z);
+    public static void a() {
+        File[] listFiles;
+        h();
+        File R0 = cn.R0();
+        if (R0 == null || (listFiles = R0.listFiles()) == null) {
             return;
         }
-        oua ouaVar = (oua) view;
-        ouaVar.setItemsCount(vk4Var.s);
-        ouaVar.setIsFirst(i == 0);
-        int i3 = 0;
-        while (true) {
-            byte b2 = vk4Var.s;
-            if (i3 >= b2) {
-                ouaVar.requestLayout();
-                return;
+        for (File file : listFiles) {
+            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                j();
+                file.delete();
             }
-            int i4 = (b2 * i) + i3;
-            if (i4 < arrayList.size()) {
-                fc7 fc7Var2 = (fc7) arrayList.get(i4);
-                ouaVar.c(i3, arrayList.indexOf(fc7Var2), fc7Var2);
-                if (vk4Var.p0.m()) {
-                    int i12 = fc7Var2.i1();
-                    nk4Var.a = fc7.E0(fc7Var2.k);
-                    nk4Var.b = i12;
-                    ouaVar.b(i3, vk4Var.p0.b(nk4Var), true);
-                } else {
-                    ouaVar.b(i3, false, true);
-                }
-            } else {
-                ouaVar.c(i3, i4, null);
-            }
-            i3++;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v10, types: [ik4, po4] */
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        byte b = 2;
-        Context context = this.c;
-        if (i == 0) {
-            oua ouaVar = new oua(context);
-            Paint paint = new Paint();
-            ouaVar.n = paint;
-            ouaVar.s = znc.t0;
-            ouaVar.r = true;
-            paint.setColor(p0c.v0(null, p0c.ui, false));
-            ouaVar.b = new fc7[6];
-            ouaVar.a = new lua[6];
-            ouaVar.c = new int[6];
-            for (int i2 = 0; i2 < 6; i2++) {
-                ouaVar.a[i2] = new lua(ouaVar, context);
-                ouaVar.addView(ouaVar.a[i2]);
-                ouaVar.a[i2].setVisibility(4);
-                ouaVar.a[i2].setTag(Integer.valueOf(i2));
-                ouaVar.a[i2].setOnClickListener(new wsa(ouaVar, b));
-                ouaVar.a[i2].setOnLongClickListener(new yt(ouaVar, (byte) 17));
+    public static void b(String str) {
+        if (g41.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new pz2(str, (byte) 4));
             }
-            ouaVar.setDelegate(new d65(this));
-            frameLayout = ouaVar;
-        } else if (i != 2) {
-            ?? ik4Var = new ik4((byte) 1, context, this);
-            ik4Var.setIsSingleCell(true);
-            ik4Var.setViewType(2);
-            frameLayout = ik4Var;
-        } else {
-            FrameLayout ec5Var = new ec5(context, null);
-            ec5Var.setBackgroundColor(p0c.v0(null, p0c.Y6, false) & (-218103809));
-            frameLayout = ec5Var;
         }
-        return j47.h(frameLayout, frameLayout, -1, -2);
+    }
+
+    public static void c(boolean z) {
+        if (z || System.currentTimeMillis() - l >= 30000) {
+            l = System.currentTimeMillis();
+            try {
+                Debug.dumpHprofData(new File(cn.R0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+            } catch (Exception e) {
+                g(e, true);
+            }
+        }
+    }
+
+    public static void d(String str) {
+        if (g41.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new pz2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (g41.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.b(new j34(str, th, (byte) 25));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (g41.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof sk4) && z) {
+                Typeface typeface = cn.a;
+                a.a(th);
+            }
+            byte b = 0;
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                et7 a0 = et7.a0(hwc.w0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(a0.c);
+                arrayList.add(a0.d);
+                arrayList.add(a0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        cn.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
+                }
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.b(new rk4(th, b));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (g41.a) {
+            if (th instanceof OutOfMemoryError) {
+                j();
+                c(false);
+            }
+            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof sk4)) {
+                Typeface typeface = cn.a;
+                a.a(th);
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.b(new rk4(th, (byte) 1));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static tk4 j() {
+        tk4 tk4Var;
+        tk4 tk4Var2 = k;
+        if (tk4Var2 != null) {
+            return tk4Var2;
+        }
+        synchronized (tk4.class) {
+            tk4Var = k;
+            if (tk4Var == null) {
+                tk4Var = new tk4();
+                tk4Var.a = null;
+                tk4Var.b = null;
+                tk4Var.c = null;
+                tk4Var.d = null;
+                tk4Var.e = null;
+                tk4Var.f = null;
+                tk4Var.h = null;
+                tk4Var.i = null;
+                k = tk4Var;
+                if (g41.a) {
+                    tk4Var.k();
+                }
+            }
+        }
+        return tk4Var;
+    }
+
+    public static void l(String str) {
+        if (g41.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new pz2(str, (byte) 2));
+            }
+        }
+    }
+
+    public final void k() {
+        File R0;
+        if (this.g) {
+            return;
+        }
+        Locale locale = Locale.US;
+        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+        this.c = fastDateFormat;
+        String format = fastDateFormat.format(System.currentTimeMillis());
+        try {
+            R0 = cn.R0();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (R0 == null) {
+            return;
+        }
+        this.e = new File(R0, format + ".txt");
+        this.i = new File(R0, format + "_mtproto.txt");
+        try {
+            this.d = new pv3("logQueue");
+            this.e.createNewFile();
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+            this.a = outputStreamWriter;
+            outputStreamWriter.write("-----start log " + format + "-----\n");
+            this.a.flush();
+            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+            this.h = outputStreamWriter2;
+            outputStreamWriter2.write("-----start log " + format + "-----\n");
+            this.h.flush();
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+        this.g = true;
     }
 }

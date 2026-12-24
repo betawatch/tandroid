@@ -1,119 +1,186 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tq2 extends LinearLayout implements h0c {
-    public final k0c a;
-    public final cd7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final boolean h;
-    public boolean n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class tq2 {
+    public static final tq2 h = new tq2(1, 2, 3, null, -1, -1);
+    public static final tq2 i = new tq2(1, 1, 2, null, -1, -1);
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
+    public final int f;
+    public int g;
 
-    public tq2(k0c k0cVar, Context context, boolean z) {
-        super(context);
-        this.a = k0cVar;
-        this.h = z;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        cd7 cd7Var = new cd7((byte) 1);
-        this.b = cd7Var;
-        frameLayout.setBackground(cd7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, o6f.e(24, 24, 17));
-        LinearLayout i = nu9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView j = nu9.j(i, textView, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = j;
-        j.setGravity(17);
-        j.setMinWidth(bm.M(20.66f));
-        j.setPadding(bm.M(6.33f), 0, bm.M(6.33f), 0);
-        j.setTextSize(1, 16.0f);
-        if (wi6.a0) {
-            addView(j, o6f.j(13.33f, 0.0f));
-            addView(i, o6f.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
-            addView(frameLayout, o6f.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
-        } else {
-            addView(frameLayout, o6f.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
-            addView(i, o6f.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
-            addView(j, o6f.j(0.0f, 13.33f));
+    static {
+        String str = ayc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+    }
+
+    public tq2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = bArr;
+        this.e = i5;
+        this.f = i6;
+    }
+
+    public static String b(int i2) {
+        return i2 != -1 ? i2 != 1 ? i2 != 2 ? dg9.m(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
+    }
+
+    public static String c(int i2) {
+        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? dg9.m(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
+    }
+
+    public static int d(int i2) {
+        if (i2 == 1) {
+            return 8;
         }
-        updateColors();
-        setUnreadMode(true);
-    }
-
-    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        this.c.setVisibility(i3 != 0 ? 0 : 8);
-        this.e.setTranslationX(i3 == 0 ? bm.M(2.0f) : 0.0f);
-        this.b.b(i, i2);
-        this.d.setImageResource(i3);
-        setTitle(charSequence);
-        setValue(charSequence2);
-        setUnreadMode(z);
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.A6));
-        hashSet.add(Integer.valueOf(p0c.O8));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.e.setText(charSequence);
-    }
-
-    public void setUnreadMode(boolean z) {
-        if (this.n != z) {
-            this.n = z;
-            float f = z ? 13.0f : 16.0f;
-            TextView textView = this.f;
-            textView.setTextSize(1, f);
-            textView.setTypeface(z ? bm.o() : null);
-            int i = z ? p0c.Q8 : p0c.h6;
-            k0c k0cVar = this.a;
-            r1c.X(textView, i, k0cVar);
-            textView.setBackground(z ? p0c.Z(bm.M(10.33f), p0c.u0(p0c.O8, k0cVar)) : null);
+        if (i2 == 2) {
+            return 13;
         }
+        if (i2 == 6) {
+            return 16;
+        }
+        if (i2 != 7) {
+            return i2 != 10 ? 1 : 4;
+        }
+        return 18;
     }
 
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.f;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
+    public static String e(int i2) {
+        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? dg9.m(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
     }
 
-    @Override // h0c
-    public final void updateColors() {
-        int i = p0c.A6;
-        k0c k0cVar = this.a;
-        this.e.setTextColor(p0c.u0(i, k0cVar));
-        int u0 = p0c.u0(this.n ? p0c.Q8 : p0c.h6, k0cVar);
-        TextView textView = this.f;
-        textView.setTextColor(u0);
-        textView.setBackground(this.n ? p0c.Z(bm.M(10.33f), p0c.u0(p0c.O8, k0cVar)) : null);
-        this.b.b = k0cVar != null ? k0cVar.a() : p0c.I.o();
+    public static boolean g(tq2 tq2Var) {
+        if (tq2Var == null) {
+            return true;
+        }
+        int i2 = tq2Var.a;
+        if (i2 != -1 && i2 != 1 && i2 != 2) {
+            return false;
+        }
+        int i3 = tq2Var.b;
+        if (i3 != -1 && i3 != 2) {
+            return false;
+        }
+        int i4 = tq2Var.c;
+        if ((i4 != -1 && i4 != 3) || tq2Var.d != null) {
+            return false;
+        }
+        int i5 = tq2Var.f;
+        if (i5 != -1 && i5 != 8) {
+            return false;
+        }
+        int i6 = tq2Var.e;
+        return i6 == -1 || i6 == 8;
+    }
+
+    public static boolean h(tq2 tq2Var) {
+        if (tq2Var == null) {
+            return false;
+        }
+        int i2 = tq2Var.c;
+        return i2 == 7 || i2 == 6;
+    }
+
+    public static int i(int i2) {
+        if (i2 == 1) {
+            return 1;
+        }
+        if (i2 != 9) {
+            return (i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) ? 2 : -1;
+        }
+        return 6;
+    }
+
+    public static int j(int i2) {
+        if (i2 == 1) {
+            return 3;
+        }
+        if (i2 == 4) {
+            return 10;
+        }
+        if (i2 == 13) {
+            return 2;
+        }
+        if (i2 == 16) {
+            return 6;
+        }
+        if (i2 != 18) {
+            return (i2 == 6 || i2 == 7) ? 3 : -1;
+        }
+        return 7;
+    }
+
+    public final sq2 a() {
+        sq2 sq2Var = new sq2();
+        sq2Var.a = this.a;
+        sq2Var.b = this.b;
+        sq2Var.c = this.c;
+        sq2Var.e = this.d;
+        sq2Var.d = this.e;
+        sq2Var.f = this.f;
+        return sq2Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && tq2.class == obj.getClass()) {
+            tq2 tq2Var = (tq2) obj;
+            if (this.a == tq2Var.a && this.b == tq2Var.b && this.c == tq2Var.c && Arrays.equals(this.d, tq2Var.d) && this.e == tq2Var.e && this.f == tq2Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        return (this.a == -1 || this.b == -1 || this.c == -1) ? false : true;
+    }
+
+    public final int hashCode() {
+        int i2 = this.g;
+        if (i2 != 0) {
+            return i2;
+        }
+        int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
+        this.g = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ColorInfo(");
+        sb.append(c(this.a));
+        sb.append(", ");
+        sb.append(b(this.b));
+        sb.append(", ");
+        sb.append(e(this.c));
+        sb.append(", ");
+        sb.append(this.d != null);
+        sb.append(", ");
+        int i2 = this.e;
+        sb.append(i2 != -1 ? ds1.o(i2, "bit Luma") : "NA");
+        sb.append(", ");
+        int i3 = this.f;
+        return y50.k(sb, i3 != -1 ? ds1.o(i3, "bit Chroma") : "NA", ")");
     }
 }

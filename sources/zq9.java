@@ -1,63 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sr9 b;
+import j$.util.Objects;
 
-    public /* synthetic */ zq9(sr9 sr9Var, byte b) {
-        this.a = b;
-        this.b = sr9Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zq9 extends b16 {
+    public static final zq9 e = new zq9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public zq9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sr9 sr9Var = this.b;
-        switch (b) {
-            case 0:
-                sr9Var.H0();
-                break;
-            case 1:
-                if (sr9Var.L0 != 0) {
-                    sr9Var.b0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (sr9Var.L0 != 1) {
-                    sr9Var.i0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 3:
-                if (sr9Var.L0 != 2) {
-                    sr9Var.w0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                sr9Var.n0();
-                break;
-            case 5:
-                sr9Var.x0(2147483646, 0, true);
-                fe7 fe7Var = sr9Var.P0;
-                if (fe7Var != null) {
-                    fe7Var.f(false);
-                    sr9Var.P0 = null;
-                    break;
-                }
-                break;
-            default:
-                sr9Var.x0(0, 0, false);
-                fe7 fe7Var2 = sr9Var.P0;
-                if (fe7Var2 != null) {
-                    fe7Var2.f(true);
-                    sr9Var.P0 = null;
-                    break;
-                }
-                break;
-        }
+    @Override // b16, w06
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        alf.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // w06
+    public final Object[] h() {
+        return this.c;
+    }
+
+    @Override // w06
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // w06
+    public final int l() {
+        return 0;
+    }
+
+    @Override // w06
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

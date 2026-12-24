@@ -1,61 +1,98 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.View;
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dwa extends c4 {
-    public static final Parcelable.Creator<dwa> CREATOR = new fkd((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final String n;
-    public final v89 r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dwa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jxa b;
 
-    public dwa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, v89 v89Var) {
-        saf.h(str);
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = uri;
-        this.f = str5;
-        this.h = str6;
-        this.n = str7;
-        this.r = v89Var;
+    public /* synthetic */ dwa(jxa jxaVar, byte b) {
+        this.a = b;
+        this.b = jxaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dwa)) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        jxa jxaVar = this.b;
+        switch (b) {
+            case 0:
+                jxaVar.L0(true);
+                break;
+            case 1:
+                jxaVar.Y1.a(!r6.a.q, true);
+                jxaVar.R0();
+                break;
+            case 2:
+                o8 o8Var = jxaVar.D2;
+                if (o8Var != null && o8Var.isShowing()) {
+                    jxaVar.D2.d(true);
+                }
+                jxaVar.L0(false);
+                break;
+            case 3:
+                o8 o8Var2 = jxaVar.D2;
+                if (o8Var2 != null && o8Var2.isShowing()) {
+                    jxaVar.D2.d(true);
+                }
+                jxaVar.L0(true);
+                break;
+            case 4:
+                String[] strArr = jxaVar.i2;
+                if (jxaVar.O1.m() == 0) {
+                    if (jxaVar.h2 || strArr[0] != null) {
+                        jxaVar.dismiss();
+                        PhotoViewer.r0().C(true, false);
+                        if (strArr[0] != null || !jxaVar.f2) {
+                            jxaVar.getContext();
+                            jxaVar.B0();
+                            break;
+                        } else {
+                            jxaVar.g2 = true;
+                            Toast.makeText(jxaVar.getContext(), xo6.M0(2131748415, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                String[] strArr2 = jxaVar.i2;
+                if (jxaVar.O1.m() == 0) {
+                    if (jxaVar.h2 || strArr2[0] != null) {
+                        jxaVar.dismiss();
+                        if (strArr2[0] != null || !jxaVar.f2) {
+                            jxaVar.getContext();
+                            jxaVar.B0();
+                            break;
+                        } else {
+                            jxaVar.g2 = true;
+                            Toast.makeText(jxaVar.getContext(), xo6.M0(2131748415, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                String[] strArr3 = jxaVar.i2;
+                if (jxaVar.O1.m() == 0) {
+                    if (jxaVar.h2 || strArr3[0] != null) {
+                        jxaVar.dismiss();
+                        if (strArr3[0] != null || !jxaVar.f2) {
+                            jxaVar.getContext();
+                            jxaVar.B0();
+                            break;
+                        } else {
+                            jxaVar.g2 = true;
+                            Toast.makeText(jxaVar.getContext(), xo6.M0(2131748415, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        dwa dwaVar = (dwa) obj;
-        return p9f.a(this.a, dwaVar.a) && p9f.a(this.b, dwaVar.b) && p9f.a(this.c, dwaVar.c) && p9f.a(this.d, dwaVar.d) && p9f.a(this.e, dwaVar.e) && p9f.a(this.f, dwaVar.f) && p9f.a(this.h, dwaVar.h) && p9f.a(this.n, dwaVar.n) && p9f.a(this.r, dwaVar.r);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.l(parcel, 2, this.b);
-        vcf.l(parcel, 3, this.c);
-        vcf.l(parcel, 4, this.d);
-        vcf.k(parcel, 5, this.e, i);
-        vcf.l(parcel, 6, this.f);
-        vcf.l(parcel, 7, this.h);
-        vcf.l(parcel, 8, this.n);
-        vcf.k(parcel, 9, this.r, i);
-        vcf.s(parcel, r);
     }
 }

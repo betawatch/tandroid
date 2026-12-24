@@ -1,30 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xd5 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ jg5 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xd5 {
+    public final /* synthetic */ c a;
+    public final /* synthetic */ TL_wallet.walletTransaction b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xd5(jg5 jg5Var, Context context) {
-        super(context);
-        this.b = jg5Var;
-        this.a = new RectF();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    public /* synthetic */ xd5(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class pk0 {
-    public final qk0 a;
-    public final int b;
+import java.math.BigInteger;
 
-    public pk0(qk0 qk0Var, int i) {
-        this.a = qk0Var;
-        this.b = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class pk0 {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
     }
 }

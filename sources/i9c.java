@@ -1,41 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum i9c extends t9c {
-    public i9c() {
-        super("AfterDoctypeSystemKeyword", 60);
-    }
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            d7cVar.c = t9c.z0;
-            return;
-        }
-        if (d == '\"') {
-            d7cVar.m(this);
-            d7cVar.c = t9c.A0;
-            return;
-        }
-        if (d == '\'') {
-            d7cVar.m(this);
-            d7cVar.c = t9c.B0;
-            return;
-        }
-        o7c o7cVar = t9c.a;
-        if (d == '>') {
-            d7cVar.m(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
-        } else if (d != 65535) {
-            d7cVar.m(this);
-            d7cVar.j();
-        } else {
-            d7cVar.l(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class i9c {
+    public final h9c[] a = new h9c[6];
+    public ArrayList b;
+    public ArrayList c;
+    public Drawable d;
+    public h9c e;
+    public h9c f;
 }

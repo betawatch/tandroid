@@ -1,28 +1,28 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzbm extends lsb implements ow4 {
+final class zzbm extends i0c implements q15 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
     final /* synthetic */ zzbo zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbm(zzhk zzhkVar, zzbo zzboVar, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzbm(zzhk zzhkVar, zzbo zzboVar, x13 x13Var) {
+        super(2, x13Var);
         this.zzc = zzhkVar;
         this.zzd = zzboVar;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        return new zzbm(this.zzc, this.zzd, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        return new zzbm(this.zzc, this.zzd, x13Var);
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbm) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzbm) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0039, code lost:
@@ -37,16 +37,16 @@ final class zzbm extends lsb implements ow4 {
     
         if (r6 != r4) goto L9;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        j03 j03Var = j03.a;
+        t23 t23Var = t23.a;
         if (i == 0) {
-            jcf.b(obj);
+            jmf.b(obj);
             zzhkVar = this.zzc;
             zzbo zzboVar = this.zzd;
             this.zza = zzhkVar;
@@ -54,11 +54,11 @@ final class zzbm extends lsb implements ow4 {
             obj = zzhj.zzd(38, 2, new zzbf(zzboVar, null), this);
         } else {
             if (i != 1) {
-                jcf.b(obj);
-                return emc.a;
+                jmf.b(obj);
+                return nuc.a;
             }
             zzhkVar = (zzhk) this.zza;
-            jcf.b(obj);
+            jmf.b(obj);
         }
         this.zza = null;
         this.zzb = 2;

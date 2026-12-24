@@ -1,54 +1,38 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class wyf extends azf {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // azf
-    public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
-        List list = (List) i0g.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) i0g.g(obj, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof uyf ? new syf(size) : ((list2 instanceof rzf) && (list2 instanceof fyf)) ? ((fyf) list2).zzg(size) : new ArrayList(size);
-            i0g.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                i0g.i(obj, j, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof g0g) {
-                g0g g0gVar = (g0g) list2;
-                syf syfVar = new syf(g0gVar.size() + size);
-                syfVar.addAll(syfVar.b.size(), g0gVar);
-                i0g.i(obj, j, syfVar);
-                arrayList = syfVar;
-            } else if ((list2 instanceof rzf) && (list2 instanceof fyf)) {
-                fyf fyfVar = (fyf) list2;
-                if (!((nwf) fyfVar).a) {
-                    list2 = fyfVar.zzg(list2.size() + size);
-                    i0g.i(obj, j, list2);
+public abstract class wyf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = kzf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    uod.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                    return;
                 }
+                a = kzf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            list2 = arrayList;
+            throw new IndexOutOfBoundsException(a);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : kzf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (size2 > 0) {
-            list = list2;
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return kzf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        i0g.i(obj, j, list);
+        if (i2 >= 0) {
+            return kzf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        uod.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

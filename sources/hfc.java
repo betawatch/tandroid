@@ -1,80 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class hfc extends xkc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        xkc.h(new hfc());
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum hfc extends rhc {
+    public hfc() {
+        super("RawtextEndTagOpen", 14);
     }
 
-    public static ykc i(TL_wallet.walletTransaction wallettransaction, ifc ifcVar) {
-        ykc M = ykc.M(hfc.class);
-        gfc gfcVar = new gfc(wallettransaction);
-        gfcVar.set(wallettransaction);
-        gfcVar.id = wallettransaction.id;
-        gfcVar.random_id = wallettransaction.random_id;
-        gfcVar.gasless = wallettransaction.gasless;
-        gfcVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        gfcVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        gfcVar.nft = wallettransaction.nft;
-        M.H = gfcVar;
-        M.I = ifcVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        M.m = walletTransactionPeer == null ? null : ifcVar.a(walletTransactionPeer.address);
-        return M;
-    }
-
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof gfc ? ((gfc) wallettransaction).a : wallettransaction;
-        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof gfc ? ((gfc) wallettransaction2).a : wallettransaction2;
-        return wallettransaction3 == wallettransaction4 || c.D0(wallettransaction, wallettransaction2) || c.D0(wallettransaction3, wallettransaction4);
-    }
-
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((jfc) view).h((TL_wallet.walletTransaction) ykcVar.H, (ifc) ykcVar.I, z);
-    }
-
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        Object obj = ykcVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        if (on1Var.o()) {
+            bfcVar.d(false);
+            bfcVar.c = rhc.I;
+        } else {
+            bfcVar.h("</");
+            bfcVar.c = rhc.e;
         }
-        Object obj2 = ykcVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-        }
-        return false;
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new jfc(i, k0cVar, context);
-    }
-
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        Object obj = ykcVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
-        }
-        Object obj2 = ykcVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
-        }
-        return false;
-    }
-
-    @Override // xkc
-    public final boolean f() {
-        return true;
     }
 }

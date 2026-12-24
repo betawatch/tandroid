@@ -1,31 +1,28 @@
 // default package
 
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class jyf extends c4 {
-    public static final Parcelable.Creator<jyf> CREATOR = new zyf((byte) 4);
-
-    public final boolean equals(Object obj) {
-        return obj instanceof jyf;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.FALSE});
-    }
-
-    public final String toString() {
-        return "DevicePublicKeyExtension{devicePublicKey=false}";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(0);
-        vcf.s(parcel, r);
+public final class jyf extends yrd implements nyf {
+    public final hyf Z(a78 a78Var, vyf vyfVar) {
+        hyf hyfVar;
+        Parcel R = R();
+        int i = m9e.a;
+        R.writeStrongBinder(a78Var);
+        R.writeInt(1);
+        vyfVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            hyfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
+            hyfVar = queryLocalInterface instanceof hyf ? (hyf) queryLocalInterface : new hyf(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
+        }
+        T.recycle();
+        return hyfVar;
     }
 }

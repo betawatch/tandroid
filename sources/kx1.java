@@ -1,38 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kx1 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class kx1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final /* synthetic */ yx1 c;
 
-    public /* synthetic */ kx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kx1(yx1 yx1Var, Context context) {
+        super(context);
+        this.c = yx1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.V7;
-                chatActivityEnterView.x0((Canvas) obj, false);
-                break;
-            case 1:
-                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
-                break;
-            default:
-                CharSequence charSequence = (CharSequence) obj;
-                int i2 = ChatActivityEnterView.V7;
-                chatActivityEnterView.F0.setText(charSequence);
-                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
-                break;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        yx1 yx1Var = this.c;
+        arrayList.add(yx1Var.d2);
+        arrayList.add(yx1Var.E0);
+        arrayList.add(yx1Var.d0);
+        arrayList.add(yx1Var.d4);
+        arrayList.add(yx1Var.b2);
+        arrayList.add(yx1Var.q3);
+        arrayList.add(yx1Var.e0);
+        arrayList.add(yx1Var.C1);
+        arrayList.add(yx1Var.Y);
+        arrayList.add(yx1Var.k2);
+        arrayList.removeAll(Collections.singleton(null));
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yx1 yx1Var = this.c;
+        yx1Var.Hd = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
+        }
+        arrayList.clear();
+        yx1Var.Hd = false;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        yx1 yx1Var = this.c;
+        yx1Var.Hd = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
+            }
+        }
+        yx1Var.Hd = false;
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
+            }
         }
     }
 }

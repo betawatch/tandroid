@@ -1,44 +1,97 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qm3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+public final class qm3 extends FrameLayout {
+    public int a;
+    public TextView b;
+    public TextView c;
+    public RadioButton d;
+    public boolean e;
+    public int f;
 
-    public qm3(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+    public final void a(boolean z, boolean z2) {
+        RadioButton radioButton = this.d;
+        TextView textView = this.c;
+        setEnabled(z);
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
+            textView.animate().alpha(z ? 1.0f : 0.5f).start();
+            radioButton.animate().alpha(z ? 1.0f : 0.5f).start();
+        } else {
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
+        }
+    }
+
+    public final void b() {
+        FrameLayout.LayoutParams d;
+        FrameLayout.LayoutParams d2;
+        TextView textView = this.b;
+        TextView textView2 = this.c;
+        int visibility = textView2.getVisibility();
+        boolean z = xo6.a0;
+        if (visibility == 0) {
+            d = mgf.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? this.f : 61.0f, 0.0f, z ? 61.0f : this.f, 0.0f);
+        } else {
+            d = mgf.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 61.0f : this.f, 0.0f, z ? this.f : 61.0f, 0.0f);
+        }
+        textView.setLayoutParams(d);
+        RadioButton radioButton = this.d;
+        int visibility2 = textView2.getVisibility();
+        boolean z2 = xo6.a0;
+        if (visibility2 == 0) {
+            d2 = mgf.d(22, 22.0f, (z2 ? 5 : 3) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        } else {
+            d2 = mgf.d(22, 22.0f, (z2 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        }
+        radioButton.setLayoutParams(d2);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+        if (this.e) {
+            canvas.drawLine(cn.M(xo6.a0 ? 0.0f : this.f), getHeight() - 1, getMeasuredWidth() - cn.M(xo6.a0 ? this.f : 0.0f), getHeight() - 1, l8c.h0);
+        }
     }
 
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{fp2.p(i, (alpha * xw7.I3) / xw7.d4), fp2.p(i, (alpha * xw7.V2) / xw7.d4), fp2.p(i, (alpha * xw7.Z1) / xw7.d4), fp2.p(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f) + (this.e ? 1 : 0));
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        int i3 = this.f + 61;
+        TextView textView = this.c;
+        int M = measuredWidth - cn.M(i3 + (textView.getVisibility() == 0 ? 12 : 0));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_30));
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+            M = j19.C(12.0f, textView.getMeasuredWidth(), M);
         }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setHorizontalPadding(int i) {
+        TextView textView = this.c;
+        if (this.f != i) {
+            this.f = i;
+            float f = i;
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = cn.M(f);
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = cn.M(f);
+            b();
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
     }
 }

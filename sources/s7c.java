@@ -1,33 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum s7c extends t9c {
-    public s7c() {
-        super("ScriptDataEscapedDash", 22);
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class s7c {
+    public final View a;
+    public final ArrayList b;
+    public final Runnable c;
+    public Runnable d;
+    public final Bitmap e;
+    public final Matrix f;
+    public float g;
+
+    public s7c(View view, Runnable runnable) {
+        this.g = 1.0f;
+        this.a = view;
+        this.b = null;
+        this.c = null;
+        this.d = runnable;
+        this.e = null;
+        this.f = null;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (rl1Var.j()) {
-            d7cVar.l(this);
-            d7cVar.c = t9c.a;
-            return;
-        }
-        char d = rl1Var.d();
-        r7c r7cVar = t9c.L;
-        if (d == 0) {
-            d7cVar.m(this);
-            d7cVar.f((char) 65533);
-            d7cVar.c = r7cVar;
-        } else if (d == '-') {
-            d7cVar.f(d);
-            d7cVar.c = t9c.N;
-        } else if (d == '<') {
-            d7cVar.c = t9c.O;
-        } else {
-            d7cVar.f(d);
-            d7cVar.c = r7cVar;
-        }
+    public s7c(ArrayList arrayList, jr1 jr1Var) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = arrayList;
+        this.c = null;
+        this.d = jr1Var;
+        this.e = null;
+        this.f = null;
+    }
+
+    public s7c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = null;
+        this.c = runnable;
+        this.d = runnable2;
+        this.f = matrix;
+        this.e = bitmap;
     }
 }

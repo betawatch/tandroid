@@ -1,126 +1,88 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Path;
-import android.text.Layout;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class y0b extends Path {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ Layout b;
-    public final /* synthetic */ Stack c;
-    public final /* synthetic */ List d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ ArrayList g;
+public final class y0b extends FrameLayout implements e8c {
+    public final h8c a;
+    public final tc9 b;
+    public final View c;
 
-    public y0b(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    public y0b(int i, Context context, boolean z, h8c h8cVar, fka fkaVar) {
+        super(context);
+        this.a = h8cVar;
+        tc9 tc9Var = new tc9(context, h8cVar);
+        tc9Var.I0 = true;
+        this.b = tc9Var;
+        int i2 = l8c.c6;
+        l4a d0 = l8c.d0(l8c.u0(i2, h8cVar), 2, -1);
+        j9c M = n9c.M(i2);
+        tc9Var.setBackground(d0);
+        n9c.j(tc9Var, d0, null, M, h8cVar);
+        addView(tc9Var, mgf.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i3 = l8c.X5;
+        view.setBackground(new GradientDrawable(orientation, new int[]{l8c.q1(0.4f, l8c.u0(i3, h8cVar)), l8c.u0(i3, h8cVar)}));
+        addView(view, mgf.c(60.0f, -1));
+        f81 f81Var = new f81(h8cVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) xo6.M0(z ? 2131747960 : 2131747958, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new pr2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        f81Var.i(spannableStringBuilder, false, true);
+        addView(f81Var, mgf.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        f81Var.setOnClickListener(new rxa(fkaVar, (byte) 2));
+        vj6 vj6Var = new vj6(context, h8cVar);
+        vj6Var.setTextSize(1, 13.0f);
+        vj6Var.setTextAlignment(4);
+        vj6Var.setGravity(17);
+        n9c.X(vj6Var, l8c.A6, h8cVar);
+        n9c.G(vj6Var, l8c.h6, h8cVar);
+        vj6Var.setLineSpacing(cn.M(3.0f), 1.0f);
+        SpannableStringBuilder R2 = cn.R2(xo6.M0(z ? 2131747959 : 2131747957, null), -1, 2, new fka(fkaVar, (byte) 19), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(pq7.v1(i).r4.g2.f()));
+        spannableString2.setSpan(new etc(cn.o()), 0, spannableString2.length(), 33);
+        vj6Var.setText(cn.K2(R2, spannableString2, "%s"));
+        addView(vj6Var, mgf.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x004d  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00a6 A[LOOP:1: B:28:0x0099->B:30:0x00a6, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00b3  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    @Override // android.graphics.Path
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        d1b d1bVar;
-        ArrayList arrayList;
-        ValueAnimator valueAnimator;
-        int b;
-        Stack stack;
-        View view;
-        Stack stack2 = this.c;
-        int i = 0;
-        if (stack2 != null) {
-            short s = d1b.A;
-            if (!stack2.isEmpty()) {
-                d1bVar = (d1b) stack2.remove(0);
-                d1bVar.y = false;
-                arrayList = this.g;
-                if (arrayList != null) {
-                    float f5 = (f2 + f4) / 2.0f;
-                    while (true) {
-                        if (i >= arrayList.size()) {
-                            break;
-                        }
-                        nc9 nc9Var = (nc9) arrayList.get(i);
-                        if (f5 >= nc9Var.b && f5 <= nc9Var.c) {
-                            d1bVar.y = true;
-                            break;
-                        }
-                        i++;
-                    }
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.X5));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(145.0f), TLObject.FLAG_30));
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        h8c h8cVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    GradientDrawable gradientDrawable = (GradientDrawable) view.getBackground();
+                    int i = l8c.X5;
+                    gradientDrawable.setColors(new int[]{l8c.q1(0.4f, l8c.u0(i, h8cVar)), l8c.u0(i, h8cVar)});
                 }
-                d1bVar.n = -1.0f;
-                valueAnimator = d1bVar.r;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                d1bVar.p = true;
-                int max = (int) Math.max(f, this.e);
-                int i2 = (int) f2;
-                int i3 = this.f;
-                d1bVar.setBounds(max, i2, (int) Math.min(f3, i3 > 0 ? 2.1474836E9f : i3), (int) f4);
-                d1bVar.h(this.b.getPaint().getColor());
-                d1bVar.t = fw3.c;
-                int width = d1bVar.getBounds().width() / bm.M(6.0f);
-                byte b2 = d1b.B;
-                b = u7f.b(width * b2, b2, d1b.A);
-                stack = d1bVar.c;
-                d1bVar.d = b;
-                while (d1bVar.h.size() + stack.size() < b) {
-                    stack.push(new z0b());
-                }
-                view = this.a;
-                if (view != null) {
-                    d1bVar.i = view;
-                }
-                this.d.add(d1bVar);
+            } catch (Exception e) {
+                tk4.g(e, true);
             }
         }
-        d1bVar = new d1b();
-        d1bVar.y = false;
-        arrayList = this.g;
-        if (arrayList != null) {
-        }
-        d1bVar.n = -1.0f;
-        valueAnimator = d1bVar.r;
-        if (valueAnimator != null) {
-        }
-        d1bVar.p = true;
-        int max2 = (int) Math.max(f, this.e);
-        int i22 = (int) f2;
-        int i32 = this.f;
-        d1bVar.setBounds(max2, i22, (int) Math.min(f3, i32 > 0 ? 2.1474836E9f : i32), (int) f4);
-        d1bVar.h(this.b.getPaint().getColor());
-        d1bVar.t = fw3.c;
-        int width2 = d1bVar.getBounds().width() / bm.M(6.0f);
-        byte b22 = d1b.B;
-        b = u7f.b(width2 * b22, b22, d1b.A);
-        stack = d1bVar.c;
-        d1bVar.d = b;
-        while (d1bVar.h.size() + stack.size() < b) {
-        }
-        view = this.a;
-        if (view != null) {
-        }
-        this.d.add(d1bVar);
     }
 }

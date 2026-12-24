@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class GridTemplate implements ywb {
+public final class GridTemplate implements s4c {
     public static final int ITEM_IMAGE_SHAPE_CIRCLE = 2;
     public static final int ITEM_IMAGE_SHAPE_UNSET = 1;
     public static final int ITEM_SIZE_LARGE = 4;
@@ -83,7 +83,7 @@ public final class GridTemplate implements ywb {
         return "GridTemplate";
     }
 
-    public GridTemplate(lc5 lc5Var) {
+    public GridTemplate(ci5 ci5Var) {
         throw null;
     }
 }

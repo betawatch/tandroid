@@ -1,48 +1,28 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class zt4 {
-    public boolean a = false;
-    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
-    public yv4 c;
-    public final /* synthetic */ hu4 d;
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final tp f;
 
-    public zt4(hu4 hu4Var) {
-        this.d = hu4Var;
+    public zt4(String str, float f, float f2, tp tpVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = tpVar;
     }
 
-    public final void a() {
-        boolean K = hu4.K(3);
-        hu4 hu4Var = this.d;
-        if (K) {
-            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + hu4Var);
-        }
-        if (hu4.K(3)) {
-            Log.d("FragmentManager", "cancelBackStackTransition for transition " + hu4Var.h);
-        }
-        te0 te0Var = hu4Var.h;
-        if (te0Var != null) {
-            te0Var.r = false;
-            te0Var.d();
-            te0 te0Var2 = hu4Var.h;
-            mn4 mn4Var = new mn4(hu4Var, (byte) 8);
-            ArrayList arrayList = te0Var2.p;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                te0Var2.p = arrayList;
-            }
-            arrayList.add(mn4Var);
-            hu4Var.h.e(false, true);
-            hu4Var.i = true;
-            hu4Var.A(true);
-            hu4Var.E();
-            hu4Var.i = false;
-            hu4Var.h = null;
-        }
+    public zt4(String str) {
+        this.a = str;
+    }
+
+    public zt4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

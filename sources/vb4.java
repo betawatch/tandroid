@@ -1,67 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vb4 extends c4 {
-    public static final Parcelable.Creator<vb4> CREATOR = new psd(18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+public final class vb4 implements fy3 {
+    public final ey3 a;
 
-    public vb4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public vb4(ey3 ey3Var) {
+        this.a = ey3Var;
     }
 
-    public final long b() {
-        long j = this.c;
-        return j == -1 ? this.b : j;
+    @Override // fy3
+    public final UUID a() {
+        return r81.b;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof vb4) {
-            vb4 vb4Var = (vb4) obj;
-            if (p9f.a(this.a, vb4Var.a) && b() == vb4Var.b() && this.d == vb4Var.d) {
-                return true;
-            }
-        }
+    @Override // fy3
+    public final boolean b() {
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    @Override // fy3
+    public final int e() {
+        return 1;
     }
 
-    public final String toString() {
-        xq4 xq4Var = new xq4(this);
-        xq4Var.l(this.a, "name");
-        xq4Var.l(Long.valueOf(b()), "version");
-        xq4Var.l(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return xq4Var.toString();
+    @Override // fy3
+    public final boolean f(String str) {
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        vcf.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        vcf.s(parcel, r);
+    @Override // fy3
+    public final ey3 g() {
+        return this.a;
     }
 
-    public vb4(String str, long j) {
-        this(str, -1, j, false);
+    @Override // fy3
+    public final v05 h() {
+        return null;
+    }
+
+    @Override // fy3
+    public final void c(iy3 iy3Var) {
+    }
+
+    @Override // fy3
+    public final void d(iy3 iy3Var) {
     }
 }

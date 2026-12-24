@@ -1,22 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.view.inputmethod.EditorInfo;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class v14 extends u14 {
-    public final /* synthetic */ w14 P;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class v14 {
+    public static final String[] a = new String[0];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v14(w14 w14Var, Context context, int i) {
-        super(w14Var.s, context, i);
-        this.P = w14Var;
+    public static String[] a(EditorInfo editorInfo) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            String[] strArr = editorInfo.contentMimeTypes;
+            if (strArr != null) {
+                return strArr;
+            }
+        } else {
+            Bundle bundle = editorInfo.extras;
+            if (bundle != null) {
+                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                if (stringArray == null) {
+                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                }
+                if (stringArray != null) {
+                    return stringArray;
+                }
+            }
+        }
+        return a;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    public static void b(EditorInfo editorInfo, String[] strArr) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            editorInfo.contentMimeTypes = strArr;
+            return;
+        }
+        Bundle bundle = editorInfo.extras;
+        if (bundle == null) {
+            bundle = new Bundle();
+            editorInfo.extras = bundle;
+        }
+        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+    }
+
+    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
+        if (editorInfo.extras == null) {
+            editorInfo.extras = new Bundle();
+        }
+        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", charSequence != null ? new SpannableStringBuilder(charSequence) : null);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
     }
 }

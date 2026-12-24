@@ -1,30 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s72 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q82 b;
-    public final /* synthetic */ int c;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
 
-    public /* synthetic */ s72(q82 q82Var, int i, byte b) {
-        this.a = b;
-        this.b = q82Var;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class s72 implements TextWatcher {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ TextView c;
+
+    public s72(r72 r72Var, TextView textView) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(r72Var.getText());
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        int i = this.c;
-        q82 q82Var = this.b;
+        TextView textView = this.c;
         switch (b) {
             case 0:
-                q82Var.w0(i, (mr8) obj);
+                boolean isEmpty = TextUtils.isEmpty(editable);
+                if (isEmpty != this.b) {
+                    this.b = isEmpty;
+                    textView.setText(xo6.M0(isEmpty ? 2131745882 : 2131754479, null));
+                    break;
+                }
                 break;
             default:
-                q82Var.w0(i, new rr8((String) obj));
+                boolean isEmpty2 = TextUtils.isEmpty(editable);
+                if (isEmpty2 != this.b) {
+                    this.b = isEmpty2;
+                    textView.setText(xo6.M0(isEmpty2 ? 2131745882 : 2131754479, null));
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public s72(r72 r72Var, TextView textView, byte b) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(r72Var.getText());
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

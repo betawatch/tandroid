@@ -1,21 +1,38 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public final class fpd {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+    public final fod a;
+    public final gpd[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final mpd g;
+    public final boolean h;
+    public final boolean i;
 
-    public fpd(l10 l10Var) {
-        this.e = l10Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    public fpd(fod fodVar, gpd[] gpdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, mpd mpdVar, boolean z, boolean z2) {
+        this.g = mpdVar;
+        this.h = z;
+        this.i = z2;
+        this.a = fodVar;
+        this.b = gpdVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
+    }
+
+    public final boolean a() {
+        if (this.a.e()) {
+            for (gpd gpdVar : this.b) {
+                if (gpdVar.a.e()) {
+                }
+            }
+            return true;
+        }
+        return false;
     }
 }

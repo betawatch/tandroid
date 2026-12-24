@@ -1,76 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class hj8 extends View {
-    public boolean E;
-    public long F;
-    public float G;
-    public float H;
-    public float I;
-    public a58 J;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public gn s;
-    public boolean w;
-    public jj8 x;
-    public gmb y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class hj8 implements wj8 {
+    public final /* synthetic */ p a;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float e = this.s.e(this.r);
-        if (e <= 0.0f || this.c == null || this.f == null) {
-            return;
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-        canvas.save();
-        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-        this.c.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + bm.M(60.0f));
-        this.f.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+    public hj8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(bm.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(bm.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(bm.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(bm.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(wi6.M0(2131751082, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
-            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
-        }
+    @Override // wj8
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
-    public void setAllowTouch(boolean z) {
-        this.w = z;
+    @Override // wj8
+    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.M0 = tLMethod_payments_validateRequestedInfo;
+        pVar.P0(tLMethod_payments_validateRequestedInfo.info);
     }
 
-    public void setFilterView(jj8 jj8Var) {
-        this.x = jj8Var;
+    @Override // wj8
+    public final void b() {
+    }
+
+    @Override // wj8
+    public final void a(TL_account.Password password) {
     }
 }

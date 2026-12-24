@@ -1,36 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.widget.SeekBar;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class f97 extends yp {
-    public final /* synthetic */ l97 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class f97 implements SeekBar.OnSeekBarChangeListener {
+    public final /* synthetic */ g97 a;
 
-    public f97(l97 l97Var) {
-        this.c = l97Var;
+    public f97(g97 g97Var) {
+        this.a = g97Var;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        l97 l97Var = this.c;
-        b97 b97Var = l97Var.f;
-        if (i == 0) {
-            return 100;
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            t97 t97Var = (t97) seekBar.getTag();
+            y87 y87Var = (y87) this.a.P.get(t97Var.c);
+            if (y87Var != null) {
+                y87Var.u(i == 0);
+            }
+            t97Var.j(i);
         }
-        int i2 = i - 1;
-        Object J = b97Var.J(i2);
-        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-            return 100;
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        g97 g97Var = this.a;
+        if (g97Var.Q != null) {
+            g97Var.L.removeMessages(2);
         }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (b97Var.I() != null || b97Var.V != null) {
-            i = i2;
-        }
-        e97 e97Var = l97Var.d;
-        e97Var.z1();
-        return e97Var.R.get(i);
+        g97Var.Q = (t97) seekBar.getTag();
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.L.sendEmptyMessageDelayed(2, 500L);
     }
 }

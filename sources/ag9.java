@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ag9 extends Exception {
-    public static final boolean a;
-    public static final StackTraceElement[] b;
+import org.telegram.messenger.PushListenerController;
 
-    static {
-        a = System.getProperty("surefire.test.class.path") != null;
-        b = new StackTraceElement[0];
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ag9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+
+    public /* synthetic */ ag9(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.lambda$processRemoteMessage$6(str2, str, j);
+                break;
+            default:
+                PushListenerController.lambda$processRemoteMessage$7(str2, str, j);
+                break;
+        }
     }
 }

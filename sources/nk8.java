@@ -1,115 +1,62 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nk8 implements bk, vd, x78, ku5, l18 {
-    public final /* synthetic */ PhotoViewer a;
+public final class nk8 extends uo9 {
+    public final /* synthetic */ boolean i3;
+    public final /* synthetic */ wk8 j3;
 
-    public /* synthetic */ nk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public nk8(wk8 wk8Var, Context context, h8c h8cVar, int i) {
+        super(context, h8cVar);
+        this.j3 = wk8Var;
+        this.i3 = i;
     }
 
-    @Override // bk
-    public final void F(int i, int i2, boolean z) {
-        Drawable[] drawableArr = PhotoViewer.f9;
-        this.a.G1(z, i, i2, false, false, false);
+    @Override // uo9
+    public final Integer d1(int i) {
+        wk8 wk8Var = this.j3;
+        if ((i < wk8Var.f0 || i >= wk8Var.g0) && (i < wk8Var.h0 || i >= wk8Var.i0)) {
+            return super.d1(i);
+        }
+        return 0;
     }
 
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        gk8 gk8Var = photoViewer.u4;
-        Rect rect = photoViewer.t2;
-        Rect rect2 = new Rect(rect);
-        hx5 J0 = bm.J0(bhdVar, false);
-        int i = bhdVar.a.f(647).d;
-        int i2 = J0.a;
-        int i3 = J0.b;
-        int i4 = J0.c;
-        rect.set(i2, i3, i4, i);
-        if (!rect2.equals(rect)) {
-            byte b = photoViewer.m4;
-            if (b == 1 || b == 3) {
-                ClippingImageView clippingImageView = photoViewer.i0;
-                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
-                photoViewer.j4[0][2] = photoViewer.i0.getTranslationX();
-            }
-            z zVar = photoViewer.h0;
-            if (zVar != null) {
-                zVar.requestLayout();
-            }
-        }
-        View view2 = photoViewer.k0;
-        if (view2 != null) {
-            photoViewer.l0 = rect.bottom;
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
-            int i5 = photoViewer.l0;
-            marginLayoutParams.height = i5;
-            marginLayoutParams.bottomMargin = (-i5) / 2;
-            photoViewer.k0.setLayoutParams(marginLayoutParams);
-        }
-        photoViewer.f0.setPadding(i2, 0, i4, 0);
-        if (photoViewer.G != null) {
-            bm.r(gk8Var);
-            if (photoViewer.e && photoViewer.m4 == 0) {
-                bm.h3(gk8Var, 200L);
-            }
-        }
-        return bhd.b;
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        Drawable[] drawableArr = PhotoViewer.f9;
-        this.a.p2(0);
-    }
-
-    @Override // ku5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        qn8 qn8Var;
-        int i;
-        Bitmap m;
-        int i2;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        if (imageReceiver == photoViewer.B4 && z && !z2) {
-            if (!photoViewer.s1 && ((photoViewer.t4 == 1 || (i2 = photoViewer.d2) == 1 || i2 == 11) && photoViewer.D1 != null && (m = imageReceiver.m()) != null)) {
-                si8 si8Var = photoViewer.D1;
-                int i3 = imageReceiver.V;
-                int i4 = photoViewer.d2;
-                si8Var.b(m, i3, (i4 == 1 || i4 == 11) ? false : true, true, photoViewer.E1, null, null);
-            }
-            if (photoViewer.x4.getVisibility() == 0) {
-                photoViewer.f0.requestLayout();
-            }
-            photoViewer.N();
-        }
-        if (imageReceiver != photoViewer.B4 || !z || (qn8Var = photoViewer.d) == null || !qn8Var.J() || photoViewer.j5 || (i = photoViewer.d2) == 1 || i == 11) {
+    @Override // uo9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        wk8 wk8Var = this.j3;
+        cl8 cl8Var = wk8Var.I;
+        if (!wk8Var.K || cl8Var == null || wk8Var.J == null) {
             return;
         }
-        if (photoViewer.S5) {
-            photoViewer.X1();
-        } else {
-            photoViewer.T5 = true;
+        int save = canvas.save();
+        canvas.translate(cl8Var.getLeft() + wk8Var.J.getLeft(), wk8Var.J.getTop());
+        cl8Var.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        wk8 wk8Var = this.j3;
+        wk8Var.h();
+        if (wk8Var.O != null) {
+            if (wk8Var.N == null || !wk8Var.b()) {
+                return;
+            }
+            wk8Var.N.q(false);
+            return;
         }
-    }
-
-    @Override // ku5
-    public final void o(ImageReceiver imageReceiver) {
-    }
-
-    @Override // ku5
-    public final void G(int i, Drawable drawable) {
+        dl8 dl8Var = wk8Var.t0;
+        pgb pgbVar = this.i3 ? dl8Var.c : dl8Var.b;
+        if (pgbVar == null || !wk8Var.b()) {
+            return;
+        }
+        pgbVar.a();
     }
 }

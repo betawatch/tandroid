@@ -1,109 +1,78 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class np3 {
-    public final String a;
-    public final String[] b;
-    public volatile String[] c;
-    public volatile String[] d;
-    public volatile long e;
-    public volatile long f;
-    public long g;
-    public boolean h;
-    public int j;
-    public boolean l;
-    public boolean m;
-    public volatile float n;
-    public final Object i = new Object();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList o = new ArrayList();
-    public final HashSet p = new HashSet();
+public final class np3 extends sfa {
+    public final id5 d1;
+    public final id5 e1;
+    public final /* synthetic */ gq3 f1;
 
-    public np3(String str, String[] strArr, String[] strArr2, long j) {
-        this.a = str;
-        this.b = strArr;
-        this.c = strArr2;
-        this.e = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public np3(gq3 gq3Var, Activity activity, gq3 gq3Var2, int i, int i2, int i3, long j, ew6 ew6Var) {
+        super(activity, gq3Var2, i, i2, i3, j, ew6Var);
+        this.f1 = gq3Var;
+        this.d1 = new id5(2);
+        this.e1 = new id5(8);
     }
 
-    public final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (String str2 : str.split(",")) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(DictationAsr.M0(this, str2));
-        }
-        return sb.toString();
+    public final void T() {
+        ka5 ka5Var;
+        ka5Var = ((e) this.f1).glassEngine;
+        ka5Var.g++;
     }
 
-    public final String b() {
-        return o40.l(new StringBuilder(), this.a, ".tzf");
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        super.dispatchDraw(canvas);
+        gq3 gq3Var = this.f1;
+        if (gq3Var.e0 != null || gq3Var.d3 != 0) {
+            int M = cn.M(54.0f);
+            aVar = ((e) gq3Var).actionBar;
+            int M2 = ((cn.M(gq3Var.a) + aVar.getMeasuredHeight()) - cn.M(2.0f)) - (gq3Var.d3 != 0 ? M : 0);
+            jq3 jq3Var = gq3Var.O1;
+            int c = M2 + (jq3Var != null ? (int) jq3Var.c(cn.M(7.0f)) : 0);
+            int q1 = l8c.q1(0.7f, gq3Var.getThemedColor(l8c.X5));
+            id5 id5Var = this.d1;
+            id5Var.b(q1);
+            id5Var.c(c, 0);
+            id5Var.setBounds(0, 0, getMeasuredWidth(), c + M);
+            id5Var.draw(canvas);
+        }
+        if (gq3Var.p4 > cn.M(32.0f)) {
+            int q12 = l8c.q1(0.9f, gq3Var.getThemedColor(l8c.X5));
+            id5 id5Var2 = this.e1;
+            id5Var2.b(q12);
+            id5Var2.setBounds(0, getMeasuredHeight() - gq3Var.p4, getMeasuredWidth(), getMeasuredHeight());
+            id5Var2.draw(canvas);
+        }
     }
 
-    public final boolean c(String str) {
-        String u = DictationAsr.u(str);
-        for (String str2 : this.b) {
-            if (str2.equals(u)) {
-                return true;
-            }
-        }
-        return false;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        ka5 ka5Var;
+        super.setAlpha(f);
+        ka5Var = ((e) this.f1).glassEngine;
+        ka5Var.g();
     }
 
-    public final String[] d(String str) {
-        String[] strArr = this.c;
-        String[] strArr2 = this.d;
-        ArrayList arrayList = new ArrayList();
-        for (String str2 : strArr2 != null ? strArr2 : strArr) {
-            if (DictationAsr.u(str2).equals(str)) {
-                arrayList.add(str2);
-            }
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        kea keaVar = this.f1.d0;
+        if (keaVar != null) {
+            keaVar.setTranslationY(f);
         }
-        if (strArr2 != null) {
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            for (String str3 : strArr) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str4 = (String) obj;
-                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
-                        arrayList2.add(str4);
-                    }
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                String L0 = DictationAsr.L0(arrayList);
-                if (L0 != null) {
-                    arrayList.remove(L0);
-                    arrayList.add(0, L0);
-                }
-            } else {
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    String str5 = (String) obj2;
-                    if (!arrayList2.contains(str5)) {
-                        arrayList2.add(str5);
-                    }
-                }
-                arrayList = arrayList2;
-            }
-        }
-        String[] strArr3 = DictationAsr.d[0];
-        if (DictationAsr.u(strArr3[0]).equals(str)) {
-            Collections.sort(arrayList, new p01(strArr3, (byte) 3));
-        }
-        return (String[]) arrayList.toArray(new String[0]);
+    }
+
+    @Override // z5d
+    public final void y(int i) {
+        aq0 aq0Var = this.c0;
+        this.f1.I5(aq0Var != null && aq0Var.h(i) == 2);
     }
 }

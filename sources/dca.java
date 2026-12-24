@@ -1,52 +1,43 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dca implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dca implements kyc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fca b;
-    public final /* synthetic */ Integer c;
+    public final /* synthetic */ hca b;
 
-    public /* synthetic */ dca(fca fcaVar, Integer num, byte b) {
+    public /* synthetic */ dca(hca hcaVar, byte b) {
         this.a = b;
-        this.b = fcaVar;
-        this.c = num;
+        this.b = hcaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // kyc
+    public final void a(Object obj) {
         byte b = this.a;
-        fca fcaVar = this.b;
+        hca hcaVar = this.b;
         switch (b) {
             case 0:
-                fcaVar.d(this.c);
-                break;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        fcaVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    yaa yaaVar = (yaa) fcaVar;
-                    jca jcaVar = yaaVar.T.e;
-                    List list = jca.b2;
-                    jcaVar.j();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = yaaVar.R;
-                    long j = ((sba) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    jcaVar.n(view, Long.valueOf(j), ((sba) yaaVar.R).e.document, yaaVar.S, num);
-                    if (yaaVar.S == null) {
-                        uz6.e0(jcaVar.W).G1(tL_emojiStatus);
-                        break;
-                    }
+                gca gcaVar = (gca) obj;
+                hcaVar.L = null;
+                hcaVar.I = gcaVar;
+                hcaVar.H = gcaVar != null;
+                hcaVar.a();
+                hcaVar.invalidate();
+                bub bubVar = hcaVar.b;
+                if (bubVar != null) {
+                    bubVar.run();
+                    break;
                 }
                 break;
+            default:
+                e eVar = (e) obj;
+                gca gcaVar2 = hcaVar.I;
+                if (gcaVar2 != null || eVar == null) {
+                    gcaVar2.c(eVar);
+                    break;
+                }
         }
     }
 }

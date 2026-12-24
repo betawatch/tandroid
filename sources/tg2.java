@@ -1,438 +1,366 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Color;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.io.File;
-import java.io.FileInputStream;
-import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.IntBuffer;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_getWallPaper;
-import org.telegram.ui.Cells.f;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tg2 extends ai9 {
-    public final k0c c;
-    public ArrayList d;
-    public WeakReference e;
-    public final int h;
-    public final boolean n;
-    public final long r;
-    public int f = -1;
-    public final HashMap s = new HashMap();
-    public final HashMap w = new HashMap();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tg2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tg2(int i, long j, k0c k0cVar, int i2) {
-        this.n = i2;
-        this.r = j;
-        this.c = k0cVar;
-        this.h = i;
+    public /* synthetic */ tg2(int i, long j, long j2, c8 c8Var, c8 c8Var2) {
+        this.a = (byte) 0;
+        this.d = i;
+        this.b = j;
+        this.c = j2;
+        this.e = c8Var;
+        this.f = c8Var2;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return false;
-    }
-
-    public final void E(int i) {
-        int i2 = this.f;
-        if (i2 == i) {
-            return;
-        }
-        if (i2 >= 0) {
-            g(i2);
-            WeakReference weakReference = this.e;
-            v3c v3cVar = weakReference == null ? null : (v3c) weakReference.get();
-            if (v3cVar != null) {
-                v3cVar.setSelected(false);
-            }
-        }
-        this.f = i;
-        g(i);
-    }
-
-    @Override // gi9
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(10:(2:46|47)|(15:49|50|51|(1:55)|56|(1:60)|61|(1:65)|66|67|(1:69)|70|(1:72)|73|(1:75))|83|66|67|(0)|70|(0)|73|(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:127:0x01d4, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x0156, code lost:
     
-        if (r10 == r14) goto L105;
+        if (r2 == null) goto L61;
      */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:138:0x0209 A[Catch: all -> 0x0252, TryCatch #7 {all -> 0x0252, blocks: (B:31:0x022e, B:33:0x0237, B:167:0x0245, B:115:0x01b6, B:132:0x01e6, B:155:0x01ee, B:136:0x0205, B:138:0x0209, B:139:0x020c, B:141:0x0210, B:142:0x0213, B:144:0x0217, B:145:0x021a, B:147:0x021e, B:148:0x0221, B:150:0x0225, B:151:0x0228, B:153:0x022c, B:135:0x01fd, B:157:0x01f3), top: B:166:0x0245, inners: #4 }] */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x020c A[Catch: all -> 0x0252, TryCatch #7 {all -> 0x0252, blocks: (B:31:0x022e, B:33:0x0237, B:167:0x0245, B:115:0x01b6, B:132:0x01e6, B:155:0x01ee, B:136:0x0205, B:138:0x0209, B:139:0x020c, B:141:0x0210, B:142:0x0213, B:144:0x0217, B:145:0x021a, B:147:0x021e, B:148:0x0221, B:150:0x0225, B:151:0x0228, B:153:0x022c, B:135:0x01fd, B:157:0x01f3), top: B:166:0x0245, inners: #4 }] */
-    /* JADX WARN: Removed duplicated region for block: B:192:0x02f7  */
-    /* JADX WARN: Removed duplicated region for block: B:195:0x02ff  */
-    /* JADX WARN: Removed duplicated region for block: B:197:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x0167 A[Catch: Exception -> 0x0171, all -> 0x01d7, TRY_LEAVE, TryCatch #5 {Exception -> 0x0171, blocks: (B:67:0x015b, B:69:0x0167), top: B:66:0x015b }] */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x017d A[Catch: all -> 0x01d7, TryCatch #10 {all -> 0x01d7, blocks: (B:51:0x00e3, B:53:0x00fb, B:55:0x0105, B:56:0x0114, B:58:0x011c, B:60:0x0126, B:61:0x0136, B:63:0x013e, B:65:0x0148, B:67:0x015b, B:69:0x0167, B:70:0x0171, B:72:0x017d, B:73:0x0187, B:75:0x018b, B:161:0x01a6, B:118:0x01c2, B:120:0x01c6, B:122:0x01ca, B:124:0x01ce, B:126:0x01d2), top: B:50:0x00e3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x018b A[Catch: all -> 0x01d7, TRY_LEAVE, TryCatch #10 {all -> 0x01d7, blocks: (B:51:0x00e3, B:53:0x00fb, B:55:0x0105, B:56:0x0114, B:58:0x011c, B:60:0x0126, B:61:0x0136, B:63:0x013e, B:65:0x0148, B:67:0x015b, B:69:0x0167, B:70:0x0171, B:72:0x017d, B:73:0x0187, B:75:0x018b, B:161:0x01a6, B:118:0x01c2, B:120:0x01c6, B:122:0x01ca, B:124:0x01ce, B:126:0x01d2), top: B:50:0x00e3 }] */
-    /* JADX WARN: Type inference failed for: r14v11 */
-    /* JADX WARN: Type inference failed for: r14v15 */
-    /* JADX WARN: Type inference failed for: r14v17 */
-    /* JADX WARN: Type inference failed for: r14v29 */
-    /* JADX WARN: Type inference failed for: r14v31, types: [int] */
-    /* JADX WARN: Type inference failed for: r14v32, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r14v33 */
-    /* JADX WARN: Type inference failed for: r14v34 */
-    /* JADX WARN: Type inference failed for: r14v35 */
-    /* JADX WARN: Type inference failed for: r14v36 */
-    /* JADX WARN: Type inference failed for: r14v38 */
-    /* JADX WARN: Type inference failed for: r14v39 */
-    /* JADX WARN: Type inference failed for: r14v40 */
-    /* JADX WARN: Type inference failed for: r14v42 */
-    /* JADX WARN: Type inference failed for: r14v44 */
-    /* JADX WARN: Type inference failed for: r14v47 */
-    /* JADX WARN: Type inference failed for: r14v48 */
-    /* JADX WARN: Type inference failed for: r14v50 */
-    /* JADX WARN: Type inference failed for: r14v51 */
-    /* JADX WARN: Type inference failed for: r14v52 */
-    /* JADX WARN: Type inference failed for: r14v53 */
-    /* JADX WARN: Type inference failed for: r14v54 */
-    /* JADX WARN: Type inference failed for: r14v55 */
-    /* JADX WARN: Type inference failed for: r14v56 */
-    /* JADX WARN: Type inference failed for: r14v57 */
-    /* JADX WARN: Type inference failed for: r14v58 */
-    /* JADX WARN: Type inference failed for: r14v59 */
-    /* JADX WARN: Type inference failed for: r14v60 */
-    /* JADX WARN: Type inference failed for: r14v61 */
-    /* JADX WARN: Type inference failed for: r14v9 */
-    @Override // gi9
+    /* JADX WARN: Removed duplicated region for block: B:104:0x02aa  */
+    /* JADX WARN: Removed duplicated region for block: B:107:0x02bd  */
+    /* JADX WARN: Removed duplicated region for block: B:109:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0095  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x0169  */
+    /* JADX WARN: Type inference failed for: r2v21, types: [int] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(cj9 cj9Var, int i) {
+    public final void run() {
+        int i;
+        char c;
+        int i2;
+        long j;
+        int i3;
+        int i4;
+        int i5;
         boolean z;
         boolean z2;
-        boolean z3;
-        FileInputStream fileInputStream;
-        byte[] bArr;
-        Throwable th;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        int i2;
-        String queryParameter;
-        String queryParameter2;
-        String queryParameter3;
-        v3c v3cVar = (v3c) cj9Var.a;
-        o0c i3 = ((ug2) this.d.get(i)).a.i(((ug2) this.d.get(i)).c);
-        if (i3 == null || i3.b == null || i3.U || !new File(i3.b).exists() || i3.b == null) {
-            z = false;
-        } else {
-            try {
-                FileInputStream fileInputStream2 = new FileInputStream(new File(i3.b));
-                int i4 = 0;
-                boolean z7 = false;
-                while (true) {
-                    try {
-                        try {
-                            int read = fileInputStream2.read(f.q3);
-                            if (read == -1) {
-                                fileInputStream = fileInputStream2;
-                                z4 = false;
-                                break;
-                            }
-                            int i5 = i4;
-                            int i6 = 0;
-                            int i7 = 0;
-                            while (true) {
-                                if (i6 >= read) {
-                                    fileInputStream = fileInputStream2;
-                                    break;
-                                }
-                                bArr = f.q3;
-                                if (bArr[i6] == '\n') {
-                                    int i8 = i6 - i7;
-                                    int i9 = i8 + 1;
-                                    String str = new String(bArr, i7, i8, "UTF-8");
-                                    if (str.startsWith("WLS=")) {
-                                        try {
-                                            String substring = str.substring(4);
-                                            Uri parse = Uri.parse(substring);
-                                            i3.e = parse.getQueryParameter("slug");
-                                            i3.c = o9d.d(substring).getAbsolutePath();
-                                            String queryParameter4 = parse.getQueryParameter("mode");
-                                            if (queryParameter4 != null) {
-                                                try {
-                                                    String[] split = queryParameter4.toLowerCase().split(" ");
-                                                    if (split != null && split.length > 0) {
-                                                        int i10 = 0;
-                                                        while (true) {
-                                                            bArr = split.length;
-                                                            if (i10 >= bArr) {
-                                                                break;
-                                                            }
-                                                            bArr = "blur";
-                                                            String[] strArr = split;
-                                                            if ("blur".equals(strArr[i10])) {
-                                                                i3.h = true;
-                                                                break;
-                                                            } else {
-                                                                i10++;
-                                                                split = strArr;
-                                                            }
-                                                        }
-                                                    }
-                                                } catch (Throwable th2) {
-                                                    th = th2;
-                                                    fileInputStream = fileInputStream2;
-                                                    z2 = false;
-                                                    try {
-                                                        fileInputStream.close();
-                                                        throw th;
-                                                    } catch (Throwable th3) {
-                                                        th.addSuppressed(th3);
-                                                        throw th;
-                                                    }
-                                                }
-                                            }
-                                            if (TextUtils.isEmpty(parse.getQueryParameter("pattern"))) {
-                                                fileInputStream = fileInputStream2;
-                                                bArr = bArr;
-                                            } else {
-                                                try {
-                                                    queryParameter3 = parse.getQueryParameter("bg_color");
-                                                } catch (Exception unused) {
-                                                }
-                                                if (!TextUtils.isEmpty(queryParameter3)) {
-                                                    fileInputStream = fileInputStream2;
-                                                    bArr = 0;
-                                                    try {
-                                                        try {
-                                                            i3.r = Integer.parseInt(queryParameter3.substring(0, 6), 16) | (-16777216);
-                                                            bArr = 13;
-                                                            if (queryParameter3.length() >= 13 && bm.U1(queryParameter3.charAt(6))) {
-                                                                i3.s = Integer.parseInt(queryParameter3.substring(7, 13), 16) | (-16777216);
-                                                            }
-                                                            if (queryParameter3.length() >= 20 && bm.U1(queryParameter3.charAt(13))) {
-                                                                i3.w = Integer.parseInt(queryParameter3.substring(14, 20), 16) | (-16777216);
-                                                            }
-                                                            bArr = 27;
-                                                            bArr = 27;
-                                                            if (queryParameter3.length() == 27 && bm.U1(queryParameter3.charAt(20))) {
-                                                                bArr = 16;
-                                                                i3.x = Integer.parseInt(queryParameter3.substring(21), 16) | (-16777216);
-                                                            }
-                                                        } catch (Exception unused2) {
-                                                        }
-                                                        queryParameter2 = parse.getQueryParameter("rotation");
-                                                        if (!TextUtils.isEmpty(queryParameter2)) {
-                                                            i3.y = Utilities.z(queryParameter2).intValue();
-                                                        }
-                                                        queryParameter = parse.getQueryParameter("intensity");
-                                                        if (!TextUtils.isEmpty(queryParameter)) {
-                                                            i3.E = Utilities.z(queryParameter).intValue();
-                                                        }
-                                                        bArr = bArr;
-                                                        if (i3.E == 0) {
-                                                            i3.E = 50;
-                                                            bArr = bArr;
-                                                        }
-                                                    } catch (Throwable th4) {
-                                                        th = th4;
-                                                        th = th;
-                                                        z2 = false;
-                                                        fileInputStream.close();
-                                                        throw th;
-                                                    }
-                                                }
-                                                fileInputStream = fileInputStream2;
-                                                queryParameter2 = parse.getQueryParameter("rotation");
-                                                if (!TextUtils.isEmpty(queryParameter2)) {
-                                                }
-                                                queryParameter = parse.getQueryParameter("intensity");
-                                                if (!TextUtils.isEmpty(queryParameter)) {
-                                                }
-                                                bArr = bArr;
-                                                if (i3.E == 0) {
-                                                }
-                                            }
-                                        } catch (Throwable th5) {
-                                            th = th5;
-                                            fileInputStream = fileInputStream2;
-                                        }
-                                    } else {
-                                        fileInputStream = fileInputStream2;
-                                        try {
-                                            if (str.startsWith("WPS")) {
-                                                i3.Q = i9 + i5;
-                                                z7 = true;
-                                                break;
-                                            }
-                                            int indexOf = str.indexOf(61);
-                                            bArr = bArr;
-                                            if (indexOf != -1) {
-                                                int d = yef.d(str.substring(0, indexOf));
-                                                if (d != p0c.la && d != p0c.lb && d != p0c.ye && d != p0c.ze && d != p0c.Ae) {
-                                                    int i11 = p0c.Be;
-                                                    bArr = i11;
-                                                }
-                                                String substring2 = str.substring(indexOf + 1);
-                                                if (substring2.length() > 0) {
-                                                    z5 = false;
-                                                    bArr = 0;
-                                                    z6 = false;
-                                                    z6 = false;
-                                                    bArr = 0;
-                                                    if (substring2.charAt(0) == '#') {
-                                                        try {
-                                                            i2 = Color.parseColor(substring2);
-                                                        } catch (Exception unused3) {
-                                                            i2 = Utilities.z(substring2).intValue();
-                                                        }
-                                                        if (d != p0c.la) {
-                                                            i3.R = i2;
-                                                            bArr = z6;
-                                                        } else if (d == p0c.lb) {
-                                                            i3.S = i2;
-                                                            bArr = z6;
-                                                        } else if (d == p0c.ye) {
-                                                            i3.M = i2;
-                                                            bArr = z6;
-                                                        } else if (d == p0c.ze) {
-                                                            i3.N = i2;
-                                                            bArr = z6;
-                                                        } else if (d == p0c.Ae) {
-                                                            i3.O = i2;
-                                                            bArr = z6;
-                                                        } else {
-                                                            bArr = z6;
-                                                            if (d == p0c.Be) {
-                                                                i3.P = i2;
-                                                                bArr = z6;
-                                                            }
-                                                        }
-                                                    }
-                                                } else {
-                                                    z5 = false;
-                                                }
-                                                i2 = Utilities.z(substring2).intValue();
-                                                z6 = z5;
-                                                if (d != p0c.la) {
-                                                }
-                                            }
-                                        } catch (Throwable th6) {
-                                            th = th6;
-                                            bArr = 0;
-                                            th = th;
-                                            z2 = bArr;
-                                            fileInputStream.close();
-                                            throw th;
-                                        }
-                                    }
-                                    i7 += i9;
-                                    i5 += i9;
-                                } else {
-                                    fileInputStream = fileInputStream2;
-                                }
-                                i6++;
-                                fileInputStream2 = fileInputStream;
-                            }
-                            z4 = false;
-                            z2 = false;
-                            bArr = 0;
-                            z4 = false;
-                            if (z7 || i4 == i5) {
-                                break;
-                            }
-                            try {
-                                fileInputStream.getChannel().position(i5);
-                                i4 = i5;
-                                fileInputStream2 = fileInputStream;
-                            } catch (Throwable th7) {
-                                th = th7;
-                                th = th;
-                                z2 = bArr;
-                                fileInputStream.close();
-                                throw th;
-                            }
-                        } catch (Throwable th8) {
-                            th = th8;
-                            zf4.g(th, true);
-                            z3 = z2;
-                            if (i3.c != null) {
-                            }
-                            i3.U = true;
-                            z = z3;
-                            ug2 ug2Var = (ug2) this.d.get(i);
-                            ug2 ug2Var2 = v3cVar.H;
-                            if (ug2Var2 == null) {
-                            }
-                            v3cVar.setFocusable(true);
-                            v3cVar.setEnabled(true);
-                            r1c.h(p0c.c5, null, v3cVar);
-                            v3cVar.g(ug2Var, this.r, r5);
-                            boolean z8 = z;
-                            if (i == this.f) {
-                            }
-                            v3cVar.h(z8, r5);
-                            if (i != this.f) {
-                            }
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLitePreparedStatement sQLitePreparedStatement2;
+        byte b = 0;
+        switch (this.a) {
+            case 0:
+                int i6 = this.d;
+                long j2 = this.b;
+                long j3 = this.c;
+                c8 c8Var = (c8) this.e;
+                c8 c8Var2 = (c8) this.f;
+                if (pq7.v1(i6).s2(j2, j3, null)) {
+                    c8Var.k(xo6.M0(2131743294, null), R.drawable.msg_unmute, null);
+                    i = l8c.r6;
+                    c8Var2.setVisibility(8);
+                } else {
+                    c8Var.k(xo6.M0(2131747937, null), R.drawable.msg_mute, null);
+                    int i7 = l8c.k7;
+                    c8Var2.setVisibility(0);
+                    if (pq7.v1(i6).t2(j2, j3)) {
+                        c8Var2.k(xo6.M0(2131744801, null), R.drawable.msg_tone_off, null);
+                    } else {
+                        c8Var2.k(xo6.M0(2131744799, null), R.drawable.msg_tone_on, null);
+                    }
+                    i = i7;
+                }
+                yg2.c(c8Var, i);
+                return;
+            case 1:
+                x57 x57Var = (x57) this.e;
+                long j4 = this.b;
+                long j5 = this.c;
+                um7 um7Var = (um7) this.f;
+                int i8 = this.d;
+                try {
+                    TL_bots.BotInfo L0 = x57Var.L0(j4, j5);
+                    if (L0 != null) {
+                        cn.g3(new sg2(x57Var, j4, j5, L0, um7Var, i8));
+                    } else if (um7Var != null) {
+                        cn.g3(new j57(um7Var, b));
+                    }
+                    return;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            case 2:
+                pq7 pq7Var = (pq7) this.e;
+                long j6 = this.b;
+                TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) this.f;
+                int i9 = this.d;
+                long j7 = this.c;
+                LongSparseIntArray longSparseIntArray = pq7Var.C0;
+                mv6 mv6Var = pq7Var.h1;
+                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) mv6Var.f(j6);
+                if (chatFull != null) {
+                    c = 2;
+                    i2 = 3;
+                    tL_messages_chatFull.full_chat.inviterId = chatFull.inviterId;
+                } else {
+                    c = 2;
+                    i2 = 3;
+                }
+                mv6Var.k(j6, tL_messages_chatFull.full_chat);
+                long j8 = -j6;
+                pq7Var.o4.N(j8);
+                TLRPC.PeerNotifySettings peerNotifySettings = tL_messages_chatFull.full_chat.notify_settings;
+                w58 w58Var = pq7Var.getNotificationsController().k0;
+                w58Var.getClass();
+                if (peerNotifySettings == null) {
+                    j = j8;
+                } else {
+                    pv3 pv3Var = Utilities.e;
+                    g60 g60Var = new g60((Object) w58Var, j8, 0L, (Object) peerNotifySettings, (byte) 12);
+                    j = j8;
+                    pv3Var.b(g60Var);
+                }
+                for (int i10 = 0; i10 < tL_messages_chatFull.full_chat.bot_info.size(); i10++) {
+                    pq7Var.getMediaDataController().I1(j, tL_messages_chatFull.full_chat.bot_info.get(i10));
+                }
+                int indexOfKey = longSparseIntArray.indexOfKey(j);
+                if (tL_messages_chatFull.full_chat.blocked) {
+                    if (indexOfKey < 0) {
+                        longSparseIntArray.put(j, 1);
+                        pq7Var.getNotificationCenter().k(46, new Object[0]);
+                    }
+                } else if (indexOfKey >= 0) {
+                    longSparseIntArray.removeAt(indexOfKey);
+                    pq7Var.getNotificationCenter().k(46, new Object[0]);
+                }
+                pq7Var.r.k(j6, tL_messages_chatFull.full_chat.exported_invite);
+                pq7Var.q1.remove(Long.valueOf(j6));
+                pq7Var.u1.put(j6, System.currentTimeMillis());
+                pq7Var.o4(tL_messages_chatFull.users, false);
+                pq7Var.h4(tL_messages_chatFull.chats, false);
+                if (tL_messages_chatFull.full_chat.stickerset != null) {
+                    pq7Var.getMediaDataController().b0(tL_messages_chatFull.full_chat.stickerset);
+                }
+                if (tL_messages_chatFull.full_chat.emojiset != null) {
+                    pq7Var.getMediaDataController().b0(tL_messages_chatFull.full_chat.emojiset);
+                }
+                j38 notificationCenter = pq7Var.getNotificationCenter();
+                TLRPC.ChatFull chatFull2 = tL_messages_chatFull.full_chat;
+                Integer valueOf = Integer.valueOf(i9);
+                Object[] objArr = new Object[4];
+                objArr[0] = chatFull2;
+                objArr[1] = valueOf;
+                objArr[c] = Boolean.FALSE;
+                objArr[i2] = Boolean.TRUE;
+                notificationCenter.k(33, objArr);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) pq7Var.W.f(j);
+                if (dialog == null) {
+                    return;
+                }
+                TLRPC.ChatFull chatFull3 = tL_messages_chatFull.full_chat;
+                if ((chatFull3.flags & 2048) != 0) {
+                    int i11 = dialog.folder_id;
+                    int i12 = chatFull3.folder_id;
+                    if (i11 != i12) {
+                        dialog.folder_id = i12;
+                        pq7Var.m5(null);
+                        i3 = i2;
+                        pq7Var.getNotificationCenter().k(i3, new Object[0]);
+                        i4 = dialog.ttl_period;
+                        i5 = tL_messages_chatFull.full_chat.ttl_period;
+                        if (i4 != i5) {
+                            dialog.ttl_period = i5;
+                            pq7Var.getNotificationCenter().k(i3, new Object[0]);
                         }
-                    } catch (Throwable th9) {
-                        th = th9;
-                        fileInputStream = fileInputStream2;
+                        z = dialog.view_forum_as_messages;
+                        z2 = tL_messages_chatFull.full_chat.view_forum_as_messages;
+                        if (z == z2) {
+                            dialog.view_forum_as_messages = z2;
+                            et7 messagesStorage = pq7Var.getMessagesStorage();
+                            messagesStorage.a.b(new cs7(messagesStorage, j7, tL_messages_chatFull.full_chat.view_forum_as_messages, (byte) 1));
+                            return;
+                        }
+                        return;
                     }
                 }
-                fileInputStream.close();
-                z3 = z4;
-            } catch (Throwable th10) {
-                th = th10;
-                z2 = false;
-            }
-            if (i3.c != null || i3.f || new File(i3.c).exists()) {
-                i3.U = true;
-                z = z3;
-            } else {
-                HashMap hashMap = this.w;
-                z = z3;
-                if (!hashMap.containsKey(i3)) {
-                    hashMap.put(i3, i3.e);
-                    TLMethod_account_getWallPaper tLMethod_account_getWallPaper = new TLMethod_account_getWallPaper();
-                    TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                    tL_inputWallPaperSlug.slug = i3.e;
-                    tLMethod_account_getWallPaper.wallpaper = tL_inputWallPaperSlug;
-                    ConnectionsManager.getInstance(i3.F).sendRequest(tLMethod_account_getWallPaper, new km(this, i3, (byte) 23));
-                    z = z3;
+                i3 = i2;
+                i4 = dialog.ttl_period;
+                i5 = tL_messages_chatFull.full_chat.ttl_period;
+                if (i4 != i5) {
                 }
-            }
-        }
-        ug2 ug2Var3 = (ug2) this.d.get(i);
-        ug2 ug2Var22 = v3cVar.H;
-        boolean z9 = (ug2Var22 == null && w1c.a(ug2Var22.a.c, ug2Var3.a.c) && !om3.F4 && v3cVar.W == ug2Var3.c) ? true : z ? 1 : 0;
-        v3cVar.setFocusable(true);
-        v3cVar.setEnabled(true);
-        r1c.h(p0c.c5, null, v3cVar);
-        v3cVar.g(ug2Var3, this.r, z9);
-        boolean z82 = z;
-        if (i == this.f) {
-            z82 = true;
-        }
-        v3cVar.h(z82, z9);
-        if (i != this.f) {
-            this.e = new WeakReference(v3cVar);
+                z = dialog.view_forum_as_messages;
+                z2 = tL_messages_chatFull.full_chat.view_forum_as_messages;
+                if (z == z2) {
+                }
+            case 3:
+                et7 et7Var = (et7) this.e;
+                long j9 = this.b;
+                ?? r2 = this.d;
+                long j10 = this.c;
+                vpc vpcVar = (vpc) this.f;
+                ArrayList arrayList = new ArrayList();
+                try {
+                    try {
+                        sQLiteCursor2 = et7Var.b.queryFinalized("SELECT chunk, route, cut_from, cut_to, audio_end, text, words FROM video_captions WHERE uid = ? AND mid = ? AND doc = ?", Long.valueOf(j9), Integer.valueOf((int) r2), Long.valueOf(j10));
+                        while (sQLiteCursor2.next()) {
+                            try {
+                                krb krbVar = new krb();
+                                krbVar.a = sQLiteCursor2.intValue(0);
+                                krbVar.b = sQLiteCursor2.stringValue(1);
+                                krbVar.c = sQLiteCursor2.longValue(2);
+                                krbVar.d = sQLiteCursor2.longValue(3);
+                                krbVar.e = sQLiteCursor2.longValue(4);
+                                krbVar.f = sQLiteCursor2.isNull(5) ? null : sQLiteCursor2.stringValue(5);
+                                byte[] byteArrayValue = sQLiteCursor2.isNull(6) ? null : sQLiteCursor2.byteArrayValue(6);
+                                if (byteArrayValue != null) {
+                                    IntBuffer asIntBuffer = ByteBuffer.wrap(byteArrayValue).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer();
+                                    int[] iArr = new int[asIntBuffer.remaining()];
+                                    krbVar.g = iArr;
+                                    asIntBuffer.get(iArr);
+                                }
+                                arrayList.add(krbVar);
+                            } catch (Exception e2) {
+                                e = e2;
+                                et7Var.p(e, true);
+                                break;
+                            }
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor = r2;
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e3) {
+                    e = e3;
+                    sQLiteCursor2 = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLiteCursor = null;
+                    if (sQLiteCursor != null) {
+                    }
+                    throw th;
+                }
+                sQLiteCursor2.dispose();
+                cn.g3(new ar7(vpcVar, arrayList, (byte) 6));
+                return;
+            case 4:
+                ((et7) this.e).getMessagesController().Y(null, null, null, this.b, true, 0, false, this.c, (TLMethod) this.f, this.d);
+                return;
+            default:
+                et7 et7Var2 = (et7) this.e;
+                long j11 = this.b;
+                int i13 = this.d;
+                krb krbVar2 = (krb) this.f;
+                long j12 = this.c;
+                try {
+                    try {
+                        sQLitePreparedStatement2 = et7Var2.b.executeFast("REPLACE INTO video_captions VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                        try {
+                            sQLitePreparedStatement2.requery();
+                            sQLitePreparedStatement2.bindLong(1, j11);
+                            sQLitePreparedStatement2.bindInteger(2, i13);
+                            sQLitePreparedStatement2.bindInteger(3, krbVar2.a);
+                            sQLitePreparedStatement2.bindLong(4, j12);
+                            sQLitePreparedStatement2.bindString(5, krbVar2.b);
+                            sQLitePreparedStatement2.bindLong(6, krbVar2.c);
+                            sQLitePreparedStatement2.bindLong(7, krbVar2.d);
+                            sQLitePreparedStatement2.bindLong(8, krbVar2.e);
+                            String str = krbVar2.f;
+                            if (str != null) {
+                                sQLitePreparedStatement2.bindString(9, str);
+                            } else {
+                                sQLitePreparedStatement2.bindNull(9);
+                            }
+                            int[] iArr2 = krbVar2.g;
+                            if (iArr2 == null || iArr2.length <= 0) {
+                                sQLitePreparedStatement2.bindNull(10);
+                            } else {
+                                ByteBuffer order = ByteBuffer.allocateDirect(iArr2.length << 2).order(ByteOrder.LITTLE_ENDIAN);
+                                order.asIntBuffer().put(krbVar2.g);
+                                sQLitePreparedStatement2.bindByteBuffer(10, order);
+                            }
+                            sQLitePreparedStatement2.step();
+                        } catch (Exception e4) {
+                            e = e4;
+                            et7Var2.p(e, true);
+                            if (sQLitePreparedStatement2 == null) {
+                                return;
+                            }
+                            sQLitePreparedStatement2.dispose();
+                            return;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (0 != 0) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e5) {
+                    e = e5;
+                    sQLitePreparedStatement2 = null;
+                } catch (Throwable th4) {
+                    th = th4;
+                    sQLitePreparedStatement = null;
+                    if (0 != 0) {
+                    }
+                    throw th;
+                }
+                sQLitePreparedStatement2.dispose();
+                return;
         }
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new lh9(new v3c(this.h, this.n ? 1 : 0, this.c, context));
+    public /* synthetic */ tg2(li0 li0Var, long j, long j2, Object obj, int i, byte b) {
+        this.a = b;
+        this.e = li0Var;
+        this.b = j;
+        this.c = j2;
+        this.f = obj;
+        this.d = i;
+    }
+
+    public /* synthetic */ tg2(pq7 pq7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
+        this.a = (byte) 2;
+        this.e = pq7Var;
+        this.b = j;
+        this.f = tL_messages_chatFull;
+        this.d = i;
+        this.c = j2;
+    }
+
+    public /* synthetic */ tg2(et7 et7Var, long j, int i, long j2, vpc vpcVar) {
+        this.a = (byte) 3;
+        this.e = et7Var;
+        this.b = j;
+        this.d = i;
+        this.c = j2;
+        this.f = vpcVar;
+    }
+
+    public /* synthetic */ tg2(et7 et7Var, long j, int i, krb krbVar, long j2) {
+        this.a = (byte) 5;
+        this.e = et7Var;
+        this.b = j;
+        this.d = i;
+        this.f = krbVar;
+        this.c = j2;
     }
 }

@@ -1,88 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tvb extends FrameLayout {
-    public final vvb a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tvb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lwb b;
 
-    public tvb(vvb vvbVar, View view, boolean z) {
-        super(vvbVar.getContext());
-        this.a = vvbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
-        }
-        addView(view, o6f.c(-1.0f, -1));
+    public /* synthetic */ tvb(lwb lwbVar, byte b) {
+        this.a = b;
+        this.b = lwbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        vvb vvbVar = this.a;
-        if (z || this.d) {
-            canvas2 = canvas;
-            float M = bm.M(10.0f);
-            float[] fArr = vvbVar.c;
-            float f = vvbVar.h;
-            boolean z2 = this.c;
-            float f2 = z2 ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = z2 ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.d;
-            float f4 = z3 ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = vvbVar.b;
-            path.rewind();
-            RectF rectF = bm.P;
-            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
-            path2 = vvbVar.b;
-            path2.addRoundRect(rectF, vvbVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = vvbVar.b;
-                canvas2.drawPath(path4, vvbVar.d);
-            }
-            path3 = vvbVar.b;
-            canvas2.drawPath(path3, vvbVar.e);
-        } else {
-            if (this.b) {
-                float f5 = vvbVar.h;
-                float f6 = vvbVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, vvbVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = vvbVar.h;
-            float f8 = vvbVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, vvbVar.e);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        lwb lwbVar = this.b;
+        switch (b) {
+            case 0:
+                lwbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lwbVar.l();
+                zvb zvbVar = lwbVar.s;
+                if (zvbVar != null) {
+                    zvbVar.invalidate();
+                }
+                fn6 fn6Var = lwbVar.E0;
+                if (fn6Var != null) {
+                    fn6Var.F((1.0f - lwbVar.Z) * lwbVar.Y);
+                    break;
+                }
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lwbVar.Y = floatValue;
+                awb awbVar = lwbVar.w;
+                if (awbVar != null && floatValue > 0.6f && dv5.c && awbVar.a) {
+                    awbVar.a(false);
+                }
+                fn6 fn6Var2 = lwbVar.E0;
+                if (fn6Var2 != null) {
+                    fn6Var2.F((1.0f - lwbVar.Z) * lwbVar.Y);
+                }
+                lwbVar.l();
+                zvb zvbVar2 = lwbVar.s;
+                if (zvbVar2 != null) {
+                    zvbVar2.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                lwbVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lwbVar.h0 = Utilities.i(lwbVar.d0 / cn.M(200.0f), 1.0f, 0.0f);
+                bwb bwbVar = lwbVar.r0;
+                jn8 currentPeerView = bwbVar == null ? null : bwbVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
+                }
+                break;
+            default:
+                lwbVar.i0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lwbVar.w.invalidate();
+                break;
         }
-        super.onDraw(canvas2);
-    }
-
-    public void setFilled(boolean z) {
-        this.b = z;
     }
 }

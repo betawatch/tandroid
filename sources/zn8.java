@@ -1,44 +1,15 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zn8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bo8 b;
-
-    public /* synthetic */ zn8(bo8 bo8Var, byte b) {
-        this.a = b;
-        this.b = bo8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bo8 bo8Var = this.b;
-        switch (b) {
-            case 0:
-                ym8 ym8Var = bo8Var.a;
-                RadialProgressView radialProgressView = ym8Var.n;
-                c8 c8Var = ym8Var.r;
-                radialProgressView.setVisibility(4);
-                if (ym8Var.G) {
-                    ym8Var.G = false;
-                    ym8Var.setPlaybackSpeed(ym8Var.F);
-                }
-                c8Var.setEnabled(true);
-                c8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = ym8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.t();
-                    break;
-                }
-                break;
-            default:
-                bo8Var.a.h.setVisibility(4);
-                break;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zn8 {
+    public final ye8 a = new ye8();
+    public final int[] b = new int[256];
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
 }

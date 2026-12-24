@@ -1,27 +1,126 @@
 // default package
 
-import java.io.FileInputStream;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.os.Looper;
+import android.util.Log;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ig4 extends oz2 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ jg4 d;
-    public int e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ig4 {
+    public final byte a;
+    public final hg4 b;
+    public Interpolator c;
+    public long d;
+    public byte e;
+    public float f;
+    public float g;
+    public boolean h;
+    public ValueAnimator i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig4(jg4 jg4Var, oz2 oz2Var) {
-        super(oz2Var);
-        this.d = jg4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ig4(int i, hg4 hg4Var, Interpolator interpolator, long j, float f) {
+        this.a = i;
+        this.b = hg4Var;
+        this.c = interpolator;
+        this.d = j;
+        this.f = f;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return jg4.a(this.d, this);
+    public final void a(float f) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            ff5.i();
+            return;
+        }
+        if (this.h) {
+            b();
+        }
+        float f2 = this.f;
+        byte b = this.a;
+        hg4 hg4Var = this.b;
+        if (f2 == f) {
+            hg4Var.v0(f2, b);
+            return;
+        }
+        if (!this.h) {
+            this.h = true;
+        }
+        float f3 = f - f2;
+        long j = this.d;
+        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+            j = 0;
+        }
+        byte b2 = 0;
+        if (j <= 0) {
+            d(f, 1.0f);
+            if (this.h) {
+                this.h = false;
+            }
+            hg4Var.v0(f, b);
+            return;
+        }
+        this.g = f;
+        DecelerateInterpolator decelerateInterpolator = wp.a;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.i = ofFloat;
+        ofFloat.setDuration(j);
+        this.i.setInterpolator(this.c);
+        this.i.addUpdateListener(new k12(this, f2, f3, (byte) 3));
+        this.i.addListener(new gg4(this, f2, f3, b2));
+        long j2 = this.e;
+        if (j2 != 0) {
+            this.i.setStartDelay(j2);
+        }
+        try {
+            this.i.start();
+        } catch (Throwable th) {
+            Log.e("tgx", "Cannot start animation", th);
+            c(f);
+        }
+    }
+
+    public final boolean b() {
+        if (this.h) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (this.h) {
+                    this.h = false;
+                }
+                ValueAnimator valueAnimator = this.i;
+                if (valueAnimator == null) {
+                    return true;
+                }
+                valueAnimator.cancel();
+                this.i = null;
+                return true;
+            }
+            ff5.i();
+        }
+        return false;
+    }
+
+    public final void c(float f) {
+        boolean b = b();
+        if (d(f, 1.0f) || b) {
+            this.b.v0(f, this.a);
+        }
+    }
+
+    public final boolean d(float f, float f2) {
+        if (this.f == f) {
+            return false;
+        }
+        this.f = f;
+        this.b.w(this.a, f, f2, this);
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ig4(int i, hg4 hg4Var, Interpolator interpolator, long j) {
+        this.a = i;
+        this.b = hg4Var;
+        this.c = interpolator;
+        this.d = j;
     }
 }

@@ -5,106 +5,106 @@ import android.content.pm.PackageManager;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class LogUtils {
-    public static ble zza(long j, int i, String str, String str2, List<zke> list, xvf xvfVar) {
-        rke l = ske.l();
-        kke m = lke.m();
+    public static nue zza(long j, int i, String str, String str2, List<lue> list, h5g h5gVar) {
+        due l = eue.l();
+        wte m = xte.m();
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((lke) m.b).l(str2);
+        ((xte) m.b).l(str2);
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((lke) m.b).j(j);
+        ((xte) m.b).j(j);
         long j2 = i;
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((lke) m.b).n(j2);
+        ((xte) m.b).n(j2);
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((lke) m.b).k(list);
+        ((xte) m.b).k(list);
         ArrayList arrayList = new ArrayList();
-        arrayList.add((lke) m.f());
+        arrayList.add((xte) m.f());
         if (l.c) {
             l.d();
             l.c = false;
         }
-        ((ske) l.b).k(arrayList);
-        uke j3 = vke.j();
-        long j4 = xvfVar.b;
+        ((eue) l.b).k(arrayList);
+        gue j3 = hue.j();
+        long j4 = h5gVar.b;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((vke) j3.b).l(j4);
-        long j5 = xvfVar.a;
+        ((hue) j3.b).l(j4);
+        long j5 = h5gVar.a;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((vke) j3.b).k(j5);
-        long j6 = xvfVar.c;
+        ((hue) j3.b).k(j5);
+        long j6 = h5gVar.c;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((vke) j3.b).m(j6);
-        long j7 = xvfVar.d;
+        ((hue) j3.b).m(j6);
+        long j7 = h5gVar.d;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((vke) j3.b).n(j7);
-        vke vkeVar = (vke) j3.f();
+        ((hue) j3.b).n(j7);
+        hue hueVar = (hue) j3.f();
         if (l.c) {
             l.d();
             l.c = false;
         }
-        ((ske) l.b).j(vkeVar);
-        ske skeVar = (ske) l.f();
-        ale k = ble.k();
+        ((eue) l.b).j(hueVar);
+        eue eueVar = (eue) l.f();
+        mue k = nue.k();
         if (k.c) {
             k.d();
             k.c = false;
         }
-        ((ble) k.b).j(skeVar);
-        return (ble) k.f();
+        ((nue) k.b).j(eueVar);
+        return (nue) k.f();
     }
 
     private static String zzb(Context context) {
         try {
-            return vhd.a(context).b(0, context.getPackageName()).versionName;
+            return lrd.a(context).c(0, context.getPackageName()).versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            q5f.a(e, "Unable to find calling package info for %s", context.getPackageName());
+            fgf.a(e, "Unable to find calling package info for %s", context.getPackageName());
             return null;
         }
     }
 
-    public static cke zza(Context context) {
-        bke k = cke.k();
+    public static ote zza(Context context) {
+        nte k = ote.k();
         String packageName = context.getPackageName();
         if (k.c) {
             k.d();
             k.c = false;
         }
-        ((cke) k.b).j(packageName);
+        ((ote) k.b).j(packageName);
         String zzb = zzb(context);
         if (zzb != null) {
             if (k.c) {
                 k.d();
                 k.c = false;
             }
-            ((cke) k.b).m(zzb);
+            ((ote) k.b).m(zzb);
         }
-        return (cke) k.f();
+        return (ote) k.f();
     }
 }

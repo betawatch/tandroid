@@ -1,27 +1,17 @@
 // default package
 
-import android.os.Build;
+import android.content.SharedPreferences;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m2b implements t45, u45 {
-    public final /* synthetic */ u2b a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class m2b {
+    public final SharedPreferences a;
+    public final LinkedHashSet b;
 
-    @Override // u45
-    public final int i() {
-        return this.a.U0();
-    }
-
-    @Override // t45
-    public final void o(int i) {
-        u2b u2bVar = this.a;
-        wt3 wt3Var = u2bVar.i2;
-        if (Build.VERSION.SDK_INT < 31 || wt3Var == null) {
-            return;
-        }
-        if (q7e.a(i, 4)) {
-            wt3Var.h(u2bVar.V0.e());
-        }
-        wt3Var.e(u2bVar.n2, u2bVar.b.getWidth(), u2bVar.b.getHeight());
+    public m2b(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
+        sharedPreferences.getClass();
+        this.a = sharedPreferences;
+        this.b = linkedHashSet;
     }
 }

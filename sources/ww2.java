@@ -1,36 +1,80 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ww2 extends f6a {
-    public final /* synthetic */ ContactsActivity L;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ww2 extends xw2 {
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final int h;
+    public volatile double i;
 
-    public ww2(ContactsActivity contactsActivity, Context context, kp6 kp6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = kp6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        m6a m6aVar = new m6a(true);
-        this.f = m6aVar;
-        m6aVar.a = new d6a(this);
+    public ww2(String str, double d, double d2, double d3, double d4, int i) {
+        super(str);
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = i;
+        this.i = d;
     }
 
-    @Override // f6a
-    public final void F() {
-        if (this.E || this.f.e() || b() != 0) {
+    @Override // xw2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
+        }
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Double.isNaN(d) || Double.isInfinite(d)) {
+            return false;
+        }
+        double max = Math.max(this.e, Math.min(this.f, d));
+        if (max == this.i || Math.abs(max - this.i) < this.g) {
+            return false;
+        }
+        this.i = max;
+        editor.putLong(e(), Double.doubleToRawLongBits(max));
+        return true;
+    }
+
+    @Override // xw2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h != 2) {
+            return false;
+        }
+        double d = this.i;
+        double d2 = this.d;
+        if (d == d2) {
+            return false;
+        }
+        this.i = d2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // xw2
+    public final void d(SharedPreferences sharedPreferences) {
+        if (!sharedPreferences.contains(e())) {
+            this.i = this.d;
             return;
         }
-        this.L.c.e(false, true);
+        try {
+            try {
+                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
+            } catch (ClassCastException e) {
+                tk4.g(e, true);
+                this.i = this.d;
+            }
+        } catch (ClassCastException unused) {
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.i;
     }
 }

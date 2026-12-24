@@ -1,25 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class z9a extends zd0 implements aaa {
-    @Override // aaa
-    public final long a(long j) {
-        return 0L;
+public final class z9a extends ni0 {
+    public int d;
+
+    @Override // ni0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = qef.a(byteBuffer.get());
     }
 
-    @Override // aaa
-    public final long b() {
-        return -1L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && z9a.class == obj.getClass() && this.d == ((z9a) obj).d;
     }
 
-    @Override // aaa
-    public final long c() {
-        return 0L;
+    public final int hashCode() {
+        return this.d;
     }
 
-    @Override // aaa
-    public final int g() {
-        return -2147483647;
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

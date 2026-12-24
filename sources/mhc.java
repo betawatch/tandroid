@@ -1,64 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mhc implements vpc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bic b;
-    public final /* synthetic */ zpc c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ long g;
-
-    public /* synthetic */ mhc(bic bicVar, zpc zpcVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = bicVar;
-        this.c = zpcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum mhc extends rhc {
+    public mhc() {
+        super("CdataSection", 66);
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        long j = this.g;
-        String str = this.f;
-        int i = this.e;
-        boolean z = this.d;
-        zpc zpcVar = this.c;
-        bic bicVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 == null) {
-                    bicVar.L(j, false);
-                    xw7.e().k(xw7.X4, 1, wi6.M0(bool.booleanValue() ? 2131743424 : 2131743423, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    zpcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
-                    break;
-                }
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 == null) {
-                    bicVar.L(j, false);
-                    xw7.e().k(xw7.X4, 1, wi6.M0(bool2.booleanValue() ? 2131743424 : 2131743423, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    zpcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
-                    break;
-                }
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        String c;
+        StringBuilder sb = bfcVar.h;
+        String[] strArr = on1Var.h;
+        char[] cArr = on1Var.a;
+        int p = on1Var.p("]]>");
+        if (p != -1) {
+            c = on1.c(cArr, strArr, on1Var.e, p);
+            on1Var.e += p;
+        } else {
+            on1Var.b();
+            int i = on1Var.e;
+            c = on1.c(cArr, strArr, i, on1Var.c - i);
+            on1Var.e = on1Var.c;
+        }
+        sb.append(c);
+        if (on1Var.k("]]>") || on1Var.j()) {
+            String sb2 = sb.toString();
+            pec pecVar = new pec(5, (byte) 2);
+            pecVar.e = sb2;
+            bfcVar.g(pecVar);
+            bfcVar.c = rhc.a;
         }
     }
 }

@@ -1,150 +1,77 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_updateStarGiftOnchainPrice;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ebb extends LinearLayout implements tw7 {
-    public final int a;
-    public final owc b;
-    public final dbb c;
-    public final FrameLayout d;
-    public final bwa e;
-    public final long f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ebb implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ meb b;
+    public final /* synthetic */ fa8[] c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
 
-    public ebb(Context context, int i, boolean z, long j, int i2, k0c k0cVar, bwa bwaVar) {
-        super(context);
-        this.e = bwaVar;
-        this.a = i;
-        this.f = j;
-        setOrientation(1);
-        owc owcVar = bwaVar == null ? new owc(context, null) : new ei9(context, k0cVar, bwaVar);
-        this.b = owcVar;
-        dbb dbbVar = new dbb(context, i, z, j, i2, k0cVar);
-        this.c = dbbVar;
-        dbbVar.g = bwaVar == null ? null : (ei9) owcVar;
-        owcVar.setAdapter(dbbVar);
-        View n = owcVar.n(bwaVar == null ? 3 : -2, true);
-        View view = new View(context);
-        r1c.h(p0c.X6, k0cVar, view);
-        if (bwaVar == null) {
-            this.d = null;
-            addView(n, o6f.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(o6f.z(-1.0f), o6f.z(1.0f / bm.p)));
-            setBackgroundColor(p0c.u0(p0c.b5, k0cVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-            frameLayout.addView(n, o6f.e(-1, 48, 48));
-        }
-        addView(owcVar, o6f.o(-1, -1));
+    public /* synthetic */ ebb(meb mebVar, fa8[] fa8VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = mebVar;
+        this.c = fa8VarArr;
+        this.d = tL_starGiftUnique;
     }
 
-    public final void a(boolean z) {
-        owc owcVar = this.b;
-        bwa bwaVar = this.e;
-        dbb dbbVar = this.c;
-        if (bwaVar == null) {
-            dbbVar.i();
-            owcVar.o(z);
-            return;
-        }
-        ArrayList arrayList = dbbVar.i;
-        ArrayList arrayList2 = dbbVar.i;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            i |= 1 << ((ykc) arrayList.get(i2)).A;
-        }
-        View currentView = owcVar.getCurrentView();
-        int i3 = currentView instanceof cbb ? ((cbb) currentView).d : 0;
-        dbbVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((ykc) arrayList2.get(i5)).A;
-        }
-        if (i == i4) {
-            if (z) {
-                return;
-            }
-            owcVar.o(false);
-            return;
-        }
-        owcVar.onTouchEvent(null);
-        int i6 = 0;
-        while (true) {
-            if (i6 >= arrayList2.size()) {
-                i6 = 0;
-                break;
-            } else if (((ykc) arrayList2.get(i6)).A == i3) {
-                break;
-            } else {
-                i6++;
-            }
-        }
-        owcVar.setPosition(i6);
-        owcVar.J();
-        owcVar.o(false);
-        bwaVar.s();
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = xw7.F3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == xw7.J3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public bi9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (currentView instanceof cbb) {
-            return ((cbb) currentView).a;
-        }
-        return null;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public owc getViewPager() {
-        return this.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        a(false);
-        xw7.f(this.a).b(this, this.f == 0 ? xw7.F3 : xw7.J3);
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        xw7.f(this.a).n(this, this.f == 0 ? xw7.F3 : xw7.J3);
-        super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(x45 x45Var) {
-        if (x45Var != null) {
-            dbb dbbVar = this.c;
-            if (dbbVar.h != x45Var) {
-                dbbVar.h = x45Var;
-                owc owcVar = this.b;
-                x45Var.c(owcVar);
-                for (View view : owcVar.getViewPages()) {
-                    if (view instanceof cbb) {
-                        x45Var.b(((cbb) view).a);
-                    }
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        fa8[] fa8VarArr = this.c;
+        meb mebVar = this.b;
+        Long l = (Long) obj;
+        switch (b) {
+            case 0:
+                fa8VarArr[0].dismiss();
+                Context context = mebVar.getContext();
+                int i = mebVar.a;
+                long longValue = l.longValue();
+                h8c h8cVar = mebVar.K0;
+                f81 f81Var = mebVar.e2;
+                Objects.requireNonNull(f81Var);
+                sj7 sj7Var = new sj7(f81Var, (byte) 7);
+                d61 j = mebVar.j();
+                tab tabVar = new tab(mebVar, (byte) 11);
+                HashMap hashMap = z98.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    TLMethod_payments_updateStarGiftOnchainPrice tLMethod_payments_updateStarGiftOnchainPrice = new TLMethod_payments_updateStarGiftOnchainPrice();
+                    tLMethod_payments_updateStarGiftOnchainPrice.slug = tL_starGiftUnique.slug;
+                    tLMethod_payments_updateStarGiftOnchainPrice.amount = longValue;
+                    String j2 = z98.j(tL_starGiftUnique);
+                    z98.s(context, i, tLMethod_payments_updateStarGiftOnchainPrice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, h8cVar, sj7Var, j, new n98(longValue, tL_starGiftUnique, context, i, h8cVar, j2, tabVar), null);
+                    break;
                 }
-            }
+                break;
+            default:
+                fa8VarArr[0].dismiss();
+                Context context2 = mebVar.getContext();
+                int i2 = mebVar.a;
+                long longValue2 = l.longValue();
+                h8c h8cVar2 = mebVar.K0;
+                f81 f81Var2 = mebVar.e2;
+                Objects.requireNonNull(f81Var2);
+                sj7 sj7Var2 = new sj7(f81Var2, (byte) 7);
+                d61 j3 = mebVar.j();
+                tab tabVar2 = new tab(mebVar, (byte) 9);
+                HashMap hashMap2 = z98.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    TLMethod_payments_updateStarGiftOnchainPrice tLMethod_payments_updateStarGiftOnchainPrice2 = new TLMethod_payments_updateStarGiftOnchainPrice();
+                    tLMethod_payments_updateStarGiftOnchainPrice2.slug = tL_starGiftUnique2.slug;
+                    tLMethod_payments_updateStarGiftOnchainPrice2.amount = longValue2;
+                    z98.s(context2, i2, tLMethod_payments_updateStarGiftOnchainPrice2, Boolean.TRUE, h8cVar2, sj7Var2, j3, new n98(tL_starGiftUnique2, longValue2, context2, i2, h8cVar2, z98.j(tL_starGiftUnique2), tabVar2), null);
+                    break;
+                }
+                break;
         }
     }
 }

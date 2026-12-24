@@ -1,39 +1,20 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class p38 implements TextWatcher {
-    public final /* synthetic */ q38 a;
-
-    public p38(q38 q38Var) {
-        this.a = q38Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class p38 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigPicture(icon);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable == null ? "" : editable.toString();
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
-        }
-        boolean z = obj.isEmpty() || ".".equals(obj);
-        ik i = z ? null : ik.i(obj, jk.b);
-        if (z || i != null) {
-            this.a.A0(z ? 0L : i.b);
-        } else {
-            editable.delete(obj.length() - 1, obj.length());
-        }
+    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
+        bigPictureStyle.setContentDescription(charSequence);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
+        bigPictureStyle.showBigPictureWhenCollapsed(z);
     }
 }

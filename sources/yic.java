@@ -1,46 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yic implements lgb {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ djc b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yic {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public yic(djc djcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = djcVar;
-        this.a = inputStickerSet;
+    public yic(String str, String str2) {
+        String str3;
+        if (str2 == null || !str2.startsWith("/topics/")) {
+            str3 = str2;
+        } else {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        }
+        if (str3 == null || !d.matcher(str3).matches()) {
+            wo6.j(yz6.m("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+            throw null;
+        }
+        this.a = str3;
+        this.b = str;
+        this.c = rl4.r(str, "!", str2);
     }
 
-    @Override // lgb
-    public final void a() {
-        djc djcVar = this.b;
-        gi9 adapter = djcVar.n.getAdapter();
-        cjc cjcVar = djcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == cjcVar) {
-            while (i < cjcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) cjcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    cjcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof yic)) {
+            return false;
         }
-        ugb ugbVar = djcVar.w;
-        ArrayList arrayList = ugbVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                ugbVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
+        yic yicVar = (yic) obj;
+        return this.a.equals(yicVar.a) && this.b.equals(yicVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

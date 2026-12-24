@@ -1,34 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xb0 {
-    public final yb0 a;
-    public final ac0 b;
-    public final zb0 c;
+public final class xb0 extends p43 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public xb0(yb0 yb0Var, ac0 ac0Var, zb0 zb0Var) {
-        this.a = yb0Var;
-        this.b = ac0Var;
-        this.c = zb0Var;
+    public xb0(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof xb0)) {
-            return false;
+        if (obj instanceof p43) {
+            xb0 xb0Var = (xb0) ((p43) obj);
+            if (this.a.equals(xb0Var.a) && this.b == xb0Var.b && this.c == xb0Var.c && this.d == xb0Var.d) {
+                return true;
+            }
         }
-        xb0 xb0Var = (xb0) obj;
-        return this.a.equals(xb0Var.a) && this.b.equals(xb0Var.b) && this.c.equals(xb0Var.c);
+        return false;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
     }
 
     public final String toString() {
-        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
+        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
     }
 }

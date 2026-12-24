@@ -1,29 +1,37 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class r5d {
-    public final s5d a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile q5d e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class r5d {
+    public void b(View view, int i, int i2) {
+        aj7 aj7Var = (aj7) view;
+        aj7Var.i();
+        aj7Var.l(false);
+    }
 
-    public r5d(s5d s5dVar, Surface surface, int i) {
-        this.a = s5dVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    public boolean c(int i) {
+        return false;
+    }
+
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

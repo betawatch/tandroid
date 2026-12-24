@@ -1,38 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class r1d extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t1d b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class r1d extends o3 {
+    public static final /* synthetic */ up4 h;
+    public static final /* synthetic */ up4 n;
+    public static final /* synthetic */ up4 r;
+    public int e;
+    public int[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r1d(t1d t1dVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = t1dVar;
+    static {
+        jg4 jg4Var = new jg4(r1d.class, "VideoMediaHeaderBox.java");
+        h = jg4Var.e(jg4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = jg4Var.e(jg4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        jg4Var.e(jg4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        jg4Var.e(jg4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        t1d t1dVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = bm.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                t1dVar.j(canvas, rectF, t1dVar.j0 ? -1 : t1dVar.k0, 1.0f);
-                break;
-            default:
-                RectF rectF2 = bm.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                t1dVar.e(canvas, rectF2, t1dVar.j0 ? -1 : t1dVar.k0, 1.0f);
-                break;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = qef.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = qef.f(byteBuffer);
         }
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        uef.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            uef.d(i, byteBuffer);
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return 12L;
+    }
+
+    public final String toString() {
+        qra b = jg4.b(r, this, this);
+        st9.a().getClass();
+        st9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        ds1.q(jg4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        up4 up4Var = n;
+        ds1.q(jg4.b(up4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        ds1.q(jg4.b(up4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        ds1.q(jg4.b(up4Var, this, this));
+        return xyb.i(sb, this.f[2], "]");
     }
 }

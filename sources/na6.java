@@ -1,20 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class na6 {
-    public da6 a;
-    public ja6 b;
+    public final c8 a;
+    public final byte b;
 
-    public final void a(ma6 ma6Var, ca6 ca6Var) {
-        da6 a = ca6Var.a();
-        da6 da6Var = this.a;
-        da6Var.getClass();
-        if (a.compareTo(da6Var) < 0) {
-            da6Var = a;
-        }
-        this.a = da6Var;
-        this.b.b(ma6Var, ca6Var);
-        this.a = a;
+    /* JADX WARN: Multi-variable type inference failed */
+    public na6(c8 c8Var, int i) {
+        this.a = c8Var;
+        this.b = i;
     }
 }

@@ -1,76 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class iz3 extends ma4 {
-    public final jya X;
-    public final /* synthetic */ jz3 Y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class iz3 {
+    public final int a;
+    public final int b;
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public dz3 h;
+    public t11 i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iz3(jz3 jz3Var) {
-        super(100, true);
-        this.Y = jz3Var;
-        this.X = new jya();
-        this.O = new es0(this, (byte) 4);
-    }
-
-    @Override // ma4
-    public final jya B1(int i) {
-        TLRPC.Document document;
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.PhotoSize y;
-        int i2;
-        int i3;
-        jya jyaVar = this.X;
-        jyaVar.c = false;
-        Object E = this.Y.c.E(i);
-        if (E instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
-                }
-            }
-        } else {
-            if (!(E instanceof TLRPC.Document)) {
-                jyaVar.c = true;
-                return jyaVar;
-            }
-            document = (TLRPC.Document) E;
-            arrayList = document.attributes;
-        }
-        jyaVar.b = 100.0f;
-        jyaVar.a = 100.0f;
-        jyaVar.c = false;
-        if (document != null && (y = uf4.y(document.thumbs, 90, false, null, false)) != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
-            jyaVar.a = i2;
-            jyaVar.b = i3;
-        }
-        if (arrayList != null) {
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    jyaVar.a = documentAttribute.w;
-                    jyaVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return jyaVar;
-    }
-
-    @Override // ni9
-    public final int z() {
-        return A();
+    public iz3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

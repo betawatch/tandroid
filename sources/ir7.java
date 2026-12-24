@@ -1,129 +1,147 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ir7 {
-    public final LinkedHashMap a;
-    public final cq6 b;
+public final /* synthetic */ class ir7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ et7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
 
-    public ir7(LinkedHashMap linkedHashMap, boolean z) {
-        this.a = linkedHashMap;
-        this.b = new cq6(z);
+    public /* synthetic */ ir7(et7 et7Var, long j, long j2, String str, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = str;
     }
 
-    public final Map a() {
-        z78 z78Var;
-        Set<Map.Entry> entrySet = this.a.entrySet();
-        int b = ss6.b(eo2.c(entrySet, 10));
-        if (b < 16) {
-            b = 16;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
-        for (Map.Entry entry : entrySet) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr = (byte[]) value;
-                z78Var = new z78(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
-            } else {
-                z78Var = new z78(entry.getKey(), entry.getValue());
-            }
-            linkedHashMap.put(z78Var.a, z78Var.b);
-        }
-        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
-        unmodifiableMap.getClass();
-        return unmodifiableMap;
-    }
-
-    public final void b() {
-        if (((AtomicBoolean) this.b.b).get()) {
-            cub.b("Do mutate preferences once returned to DataStore.");
-        }
-    }
-
-    public final void c(mu8 mu8Var, Object obj) {
-        mu8Var.getClass();
-        d(mu8Var, obj);
-    }
-
-    public final void d(mu8 mu8Var, Object obj) {
-        mu8Var.getClass();
-        b();
-        LinkedHashMap linkedHashMap = this.a;
-        if (obj == null) {
-            b();
-            linkedHashMap.remove(mu8Var);
-        } else if (obj instanceof Set) {
-            Set unmodifiableSet = DesugarCollections.unmodifiableSet(co2.m((Set) obj));
-            unmodifiableSet.getClass();
-            linkedHashMap.put(mu8Var, unmodifiableSet);
-        } else if (!(obj instanceof byte[])) {
-            linkedHashMap.put(mu8Var, obj);
-        } else {
-            byte[] bArr = (byte[]) obj;
-            linkedHashMap.put(mu8Var, Arrays.copyOf(bArr, bArr.length));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
+    
+        if (r12 != 0) goto L33;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v9 */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof ir7) {
-            LinkedHashMap linkedHashMap = ((ir7) obj).a;
-            LinkedHashMap linkedHashMap2 = this.a;
-            if (linkedHashMap != linkedHashMap2) {
-                if (linkedHashMap.size() == linkedHashMap2.size()) {
-                    if (!linkedHashMap.isEmpty()) {
-                        for (Map.Entry entry : linkedHashMap.entrySet()) {
-                            Object obj2 = linkedHashMap2.get(entry.getKey());
-                            if (obj2 != null) {
-                                Object value = entry.getValue();
-                                if (!(value instanceof byte[])) {
-                                    z = ry5.a(value, obj2);
-                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
-                                    z = true;
+    public final void run() {
+        long j;
+        SQLiteCursor sQLiteCursor;
+        long j2;
+        ?? r5 = 0;
+        switch (this.a) {
+            case 0:
+                et7 et7Var = this.b;
+                long j3 = this.c;
+                long j4 = this.d;
+                String str = this.e;
+                ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor2 = 0;
+                sQLiteCursor2 = 0;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = et7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
+                        while (sQLiteCursor2.next()) {
+                            try {
+                                int intValue = sQLiteCursor2.intValue(r5);
+                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
+                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
+                                if (TLdeserialize != null) {
+                                    j2 = j3;
+                                    try {
+                                        TLdeserialize.readAttachPath(byteBufferValue, hwc.h(et7Var.currentAccount).n);
+                                    } catch (Exception e) {
+                                        e = e;
+                                        j = j2;
+                                        tk4.g(e, true);
+                                        sQLiteCursor = sQLiteCursor2;
+                                        break;
+                                    }
+                                } else {
+                                    j2 = j3;
                                 }
-                                if (z) {
+                                if (km3.n(TLdeserialize.from_id) == j4) {
+                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
+                                    TLdeserialize.from_rank = str;
+                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
                                 }
-                            }
-                            z = false;
-                            if (z) {
+                                j3 = j2;
+                                r5 = 0;
+                            } catch (Exception e2) {
+                                e = e2;
+                                j2 = j3;
+                                j = j2;
+                                tk4.g(e, true);
+                                sQLiteCursor = sQLiteCursor2;
                             }
                         }
+                        j2 = j3;
+                        sQLiteCursor2.dispose();
+                        int i = 0;
+                        while (i < arrayList.size()) {
+                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
+                            TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
+                            SQLitePreparedStatement executeFast = et7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+                            executeFast.requery();
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                            fi7.E5(message);
+                            message.serializeToStream(nativeByteBuffer);
+                            executeFast.bindByteBuffer(1, nativeByteBuffer);
+                            executeFast.bindInteger(2, intValue2);
+                            j = j2;
+                            try {
+                                executeFast.bindLong(3, j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                nativeByteBuffer.reuse();
+                                i++;
+                                j2 = j;
+                            } catch (Exception e3) {
+                                e = e3;
+                                tk4.g(e, true);
+                                sQLiteCursor = sQLiteCursor2;
+                            }
+                        }
+                        j = j2;
+                        sQLiteCursor = sQLiteCursor2;
+                    } catch (Exception e4) {
+                        e = e4;
+                        j = j3;
                     }
+                    sQLiteCursor.dispose();
+                    if (arrayList.size() > 0) {
+                        cn.g3(new ir7(et7Var, j, j4, str, (byte) 1));
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor2 != 0) {
+                        sQLiteCursor2.dispose();
+                    }
+                    throw th;
                 }
-            }
-            return true;
+            default:
+                et7 et7Var2 = this.b;
+                j38.f(et7Var2.currentAccount).k(2, 0);
+                j38.f(et7Var2.currentAccount).k(j38.d4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        Iterator it = this.a.entrySet().iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object value = ((Map.Entry) it.next()).getValue();
-            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return co2.f(this.a.entrySet(), ",\n", "{\n", "\n}", xg4.d, 24);
-    }
-
-    public /* synthetic */ ir7(boolean z) {
-        this(new LinkedHashMap(), z);
     }
 }

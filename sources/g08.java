@@ -1,16 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class g08 extends z7e {
-    public final /* synthetic */ l61 a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public g08(l61 l61Var) {
-        this.a = l61Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g08 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c18 b;
+
+    public /* synthetic */ g08(c18 c18Var, byte b) {
+        this.a = b;
+        this.b = c18Var;
     }
 
-    @Override // z7e, my0
-    public final boolean b() {
-        return !this.a.R;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        c18 c18Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new ar7(c18Var, tLObject, (byte) 22));
+                break;
+            default:
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    c18Var.getClass();
+                    break;
+                } else {
+                    c18Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+        }
     }
 }

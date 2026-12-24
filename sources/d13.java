@@ -1,30 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class d13 extends mi9 {
-    public final t75 a = new t75(2);
-    public final /* synthetic */ k0c b;
-    public final /* synthetic */ f13 c;
+public final /* synthetic */ class d13 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    public d13(f13 f13Var, k0c k0cVar) {
-        this.c = f13Var;
-        this.b = k0cVar;
+    public /* synthetic */ d13(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
-    @Override // mi9
-    public final void g(Canvas canvas, RecyclerView recyclerView) {
-        f13 f13Var = this.c;
-        int max = Math.max(0, bm.M(80.0f) + ((int) f13Var.X1.getTranslationY()) + ((int) f13Var.O1.f));
-        int u0 = p0c.u0(p0c.b5, this.b);
-        t75 t75Var = this.a;
-        t75Var.b(u0);
-        t75Var.setBounds(0, max, recyclerView.getWidth(), bm.M(8.0f) + max);
-        t75Var.draw(canvas);
-        f13Var.U0();
-        f13Var.V0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                break;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    break;
+                }
+                break;
+        }
     }
 }

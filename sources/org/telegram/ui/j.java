@@ -14,13 +14,13 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class j extends FrameLayout implements pyb {
+public final class j extends FrameLayout implements l6c {
     public final i a;
-    public final tcd b;
-    public yw c;
-    public yw d;
+    public final kmd b;
+    public ay c;
+    public ay d;
     public int e;
     public int f;
     public int h;
@@ -28,14 +28,14 @@ public final class j extends FrameLayout implements pyb {
     public int r;
     public boolean s;
     public TL_iv.pageBlockEmbed w;
-    public final ay x;
+    public final dz x;
     public final /* synthetic */ o y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j(o oVar, Activity activity, ay ayVar) {
+    public j(o oVar, Activity activity, dz dzVar) {
         super(activity);
         this.y = oVar;
-        this.x = ayVar;
+        this.x = dzVar;
         byte b = 0;
         setWillNotDraw(false);
         if (Looper.myLooper() != Looper.getMainLooper()) {
@@ -43,10 +43,10 @@ public final class j extends FrameLayout implements pyb {
             this.a = null;
             return;
         }
-        tcd tcdVar = new tcd(activity, false, new nv(this));
-        this.b = tcdVar;
-        addView(tcdVar);
-        oVar.O.add(this);
+        kmd kmdVar = new kmd(activity, false, new pw(this));
+        this.b = kmdVar;
+        addView(kmdVar);
+        oVar.R.add(this);
         i iVar = new i(this, activity);
         this.a = iVar;
         iVar.getSettings().setJavaScriptEnabled(true);
@@ -56,8 +56,8 @@ public final class j extends FrameLayout implements pyb {
         iVar.addJavascriptInterface(new ArticleViewer$BlockEmbedCell$TelegramWebviewProxy(this), "TelegramWebviewProxy");
         iVar.getSettings().setMixedContentMode(0);
         CookieManager.getInstance().setAcceptThirdPartyCookies(iVar, true);
-        iVar.setWebChromeClient(new ov(this, b));
-        iVar.setWebViewClient(new pv(this, b));
+        iVar.setWebChromeClient(new qw(this, b));
+        iVar.setWebViewClient(new rw(this, b));
         addView(iVar);
     }
 
@@ -71,64 +71,64 @@ public final class j extends FrameLayout implements pyb {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                zf4.g(e, true);
+                tk4.g(e, true);
             }
         }
         this.w = null;
-        tcd tcdVar = this.b;
-        if (tcdVar != null) {
-            tcdVar.b();
+        kmd kmdVar = this.b;
+        if (kmdVar != null) {
+            kmdVar.b();
         }
     }
 
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
+    @Override // l6c
+    public final void g(ArrayList arrayList) {
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            arrayList.add(ayVar);
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            arrayList.add(ywVar2);
+        ay ayVar2 = this.d;
+        if (ayVar2 != null) {
+            arrayList.add(ayVar2);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.k(this);
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            ywVar2.k(this);
+        ay ayVar2 = this.d;
+        if (ayVar2 != null) {
+            ayVar2.k(this);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (!this.y.W) {
+        if (!this.y.Z) {
             this.w = null;
         }
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.h(this);
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            ywVar2.h(this);
+        ay ayVar2 = this.d;
+        if (ayVar2 != null) {
+            ayVar2.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.w != null) {
-            yw ywVar = this.c;
+            ay ayVar = this.c;
             o oVar = this.y;
             int i = 0;
-            if (ywVar != null) {
+            if (ayVar != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
                 o.s(oVar, canvas, this, 0);
@@ -150,7 +150,7 @@ public final class j extends FrameLayout implements pyb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(wi6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(xo6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -169,12 +169,12 @@ public final class j extends FrameLayout implements pyb {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        tcd tcdVar = this.b;
-        if (tcdVar == null || tcdVar.getParent() != this) {
+        kmd kmdVar = this.b;
+        if (kmdVar == null || kmdVar.getParent() != this) {
             return;
         }
         int i6 = this.n;
-        tcdVar.layout(i6, 0, tcdVar.getMeasuredWidth() + i6, tcdVar.getMeasuredHeight());
+        kmdVar.layout(i6, 0, kmdVar.getMeasuredWidth() + i6, kmdVar.getMeasuredHeight());
     }
 
     /* JADX WARN: Removed duplicated region for block: B:40:0x013a  */
@@ -189,25 +189,25 @@ public final class j extends FrameLayout implements pyb {
         int i5;
         int i6;
         int M;
-        yw ywVar;
+        ay ayVar;
         int size = View.MeasureSpec.getSize(i);
         TL_iv.pageBlockEmbed pageblockembed = this.w;
         if (pageblockembed != null) {
             if (pageblockembed.level > 0) {
-                int M2 = bm.M(18.0f) + bm.M(r15 * 14);
+                int M2 = cn.M(18.0f) + cn.M(r15 * 14);
                 this.n = M2;
                 this.e = M2;
-                i4 = vu8.C(18.0f, M2, size);
+                i4 = j19.C(18.0f, M2, size);
                 i5 = i4;
             } else {
                 this.n = 0;
-                this.e = bm.M(18.0f);
-                int M3 = size - bm.M(36.0f);
+                this.e = cn.M(18.0f);
+                int M3 = size - cn.M(36.0f);
                 if (this.w.full_width) {
                     i4 = size;
                 } else {
-                    i4 = size - bm.M(36.0f);
-                    this.n = bm.M(18.0f) + this.n;
+                    i4 = size - cn.M(36.0f);
+                    this.n = cn.M(18.0f) + this.n;
                 }
                 i5 = M3;
             }
@@ -216,74 +216,74 @@ public final class j extends FrameLayout implements pyb {
             float f = i7 == 0 ? 1.0f : size / i7;
             int i8 = this.r;
             if (i8 != 0) {
-                i6 = bm.M(i8);
+                i6 = cn.M(i8);
             } else {
                 float f2 = pageblockembed2.h;
                 if (i7 == 0) {
-                    f2 = bm.M(f2);
+                    f2 = cn.M(f2);
                 }
                 i6 = (int) (f2 * f);
             }
             if (i6 == 0) {
-                i6 = bm.M(10.0f);
+                i6 = cn.M(10.0f);
             }
             int i9 = i6;
             i iVar = this.a;
             if (iVar != null) {
                 iVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i9, TLObject.FLAG_30));
             }
-            tcd tcdVar = this.b;
-            if (tcdVar != null && tcdVar.getParent() == this) {
-                tcdVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(10.0f) + i9, TLObject.FLAG_30));
+            kmd kmdVar = this.b;
+            if (kmdVar != null && kmdVar.getParent() == this) {
+                kmdVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(10.0f) + i9, TLObject.FLAG_30));
             }
-            int M4 = bm.M(8.0f) + i9;
+            int M4 = cn.M(8.0f) + i9;
             this.f = M4;
             TL_iv.pageBlockEmbed pageblockembed3 = this.w;
             TL_iv.RichText richText = pageblockembed3.caption.text;
-            HashSet hashSet = o.d1;
+            HashSet hashSet = o.g1;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             o oVar = this.y;
             jVar = this;
-            yw n = o.n(oVar, jVar, null, richText, i5, M4, pageblockembed3, alignment, 0, this.x);
+            ay n = o.n(oVar, jVar, null, richText, i5, M4, pageblockembed3, alignment, 0, this.x);
             jVar.c = n;
             if (n != null) {
-                int height = jVar.c.d.getHeight() + bm.M(4.0f);
+                int height = jVar.c.d.getHeight() + cn.M(4.0f);
                 jVar.h = height;
-                i9 = nu9.w(4.0f, height, i9);
+                i9 = dg9.w(4.0f, height, i9);
             } else {
                 jVar.h = 0;
             }
             TL_iv.pageBlockEmbed pageblockembed4 = jVar.w;
             TL_iv.RichText richText2 = pageblockembed4.caption.credit;
-            if (jVar.x.H) {
-                alignment = gcb.a();
+            if (jVar.x.K) {
+                alignment = ekb.a();
             }
-            yw n2 = o.n(oVar, jVar, null, richText2, i5, 0, pageblockembed4, alignment, 0, jVar.x);
+            ay n2 = o.n(oVar, jVar, null, richText2, i5, 0, pageblockembed4, alignment, 0, jVar.x);
             jVar.d = n2;
             if (n2 != null) {
-                i9 += jVar.d.d.getHeight() + bm.M(4.0f);
-                yw ywVar2 = jVar.d;
-                ywVar2.s = jVar.e;
-                ywVar2.w = jVar.h;
+                i9 += jVar.d.d.getHeight() + cn.M(4.0f);
+                ay ayVar2 = jVar.d;
+                ayVar2.s = jVar.e;
+                ayVar2.w = jVar.h;
             }
-            i3 = bm.M(5.0f) + i9;
+            i3 = cn.M(5.0f) + i9;
             TL_iv.pageBlockEmbed pageblockembed5 = jVar.w;
             int i10 = pageblockembed5.level;
             if (i10 <= 0 || pageblockembed5.bottom) {
                 if (i10 == 0 && jVar.c != null) {
-                    M = bm.M(8.0f);
+                    M = cn.M(8.0f);
                 }
-                ywVar = jVar.c;
-                if (ywVar != null) {
-                    ywVar.s = jVar.e;
-                    ywVar.w = jVar.f;
+                ayVar = jVar.c;
+                if (ayVar != null) {
+                    ayVar.s = jVar.e;
+                    ayVar.w = jVar.f;
                 }
             } else {
-                M = bm.M(8.0f);
+                M = cn.M(8.0f);
             }
             i3 += M;
-            ywVar = jVar.c;
-            if (ywVar != null) {
+            ayVar = jVar.c;
+            if (ayVar != null) {
             }
         } else {
             jVar = this;
@@ -294,11 +294,11 @@ public final class j extends FrameLayout implements pyb {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yw ywVar = this.c;
+        ay ayVar = this.c;
         int i = this.e;
         int i2 = this.f;
         o oVar = this.y;
-        if (o.i(oVar, this.x, motionEvent, this, ywVar, i, i2)) {
+        if (o.i(oVar, this.x, motionEvent, this, ayVar, i, i2)) {
             return true;
         }
         return o.i(oVar, this.x, motionEvent, this, this.d, this.e, this.f + this.h) || super.onTouchEvent(motionEvent);

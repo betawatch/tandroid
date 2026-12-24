@@ -1,64 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class maa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jca b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class maa extends naa implements Iterator {
+    public laa a;
+    public boolean b = true;
+    public final /* synthetic */ oaa c;
 
-    public /* synthetic */ maa(jca jcaVar, byte b) {
-        this.a = b;
-        this.b = jcaVar;
+    public maa(oaa oaaVar) {
+        this.c = oaaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jca jcaVar = this.b;
-        switch (b) {
-            case 0:
-                jcaVar.getClass();
-                HashSet hashSet = op5.a;
-                gz2 gz2Var = fu5.z().p;
-                if (((CountDownLatch) gz2Var.c) == null) {
-                    gz2Var.c = new CountDownLatch(1);
-                }
-                op5.b = true;
-                op5.e = false;
-                op5.g = false;
-                bm.h3(new maa(jcaVar, (byte) 2), 0L);
-                break;
-            case 1:
-                ArrayList arrayList = jcaVar.C1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = jcaVar.D1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = jcaVar.F1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                jcaVar.r0.E(true);
-                break;
-            case 2:
-                jcaVar.W1.start();
-                break;
-            case 3:
-                jcaVar.A(true, true, true);
-                break;
-            default:
-                xw7 e = xw7.e();
-                maa maaVar = jcaVar.T1;
-                e.e.remove(maaVar);
-                xw7.e().d(maaVar);
-                break;
+    @Override // naa
+    public final void a(laa laaVar) {
+        laa laaVar2 = this.a;
+        if (laaVar == laaVar2) {
+            laa laaVar3 = laaVar2.d;
+            this.a = laaVar3;
+            this.b = laaVar3 == null;
         }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        if (this.b) {
+            return this.c.a != null;
+        }
+        laa laaVar = this.a;
+        return (laaVar == null || laaVar.c == null) ? false : true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            this.b = false;
+            laa laaVar = this.c.a;
+            this.a = laaVar;
+            return laaVar;
+        }
+        laa laaVar2 = this.a;
+        laa laaVar3 = laaVar2 != null ? laaVar2.c : null;
+        this.a = laaVar3;
+        return laaVar3;
     }
 }

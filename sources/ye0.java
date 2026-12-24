@@ -1,7 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface ye0 {
-    void a(boolean z);
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public enum ye0 {
+    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
+    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
+    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
+    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
+    n(R.drawable.msg_mention, "MENTION", "Mention"),
+    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+
+    public final String a;
+    public final int b;
+    public final int c;
+
+    ye0(int i, String str, String str2) {
+        this.a = str2;
+        this.b = r2;
+        this.c = i;
+    }
 }

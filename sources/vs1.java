@@ -1,25 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class vs1 extends q37 {
-    public final /* synthetic */ zv1 l;
+public final class vs1 implements g09 {
+    public boolean a = true;
+    public final /* synthetic */ bm9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vs1(zv1 zv1Var, yr1 yr1Var, bs1 bs1Var) {
-        super(yr1Var, bs1Var);
-        this.l = zv1Var;
+    public vs1(bm9 bm9Var) {
+        this.b = bm9Var;
     }
 
-    @Override // q37
-    public final void e(int i) {
-        if (this.l.ub) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
+    @Override // g09
+    public final void a(float f, float f2) {
+        bm9 bm9Var = this.b;
+        if (f == 0.0f && !this.a) {
+            bm9Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            bm9Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
             }
         }
-        this.b = i;
     }
 }

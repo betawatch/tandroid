@@ -1,44 +1,17 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class eq8 implements Parcelable {
-    public static final Parcelable.Creator<eq8> CREATOR = new w47((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface eq8 {
+    void I();
 
-    public eq8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(a57.class.getClassLoader());
-    }
+    void L(int i, boolean z, boolean z2);
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
+    boolean f();
 
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
+    void n();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
-    }
+    void s(Editable editable);
 }

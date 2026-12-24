@@ -1,80 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class kt1 extends hd7 {
-    public final /* synthetic */ zv1 I;
+public final class kt1 extends bo0 {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ yx1 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kt1(zv1 zv1Var, Context context, zv1 zv1Var2, sm0 sm0Var, jc7 jc7Var, TLRPC.User user, TLRPC.Chat chat, int i, dd7 dd7Var, int i2, boolean z) {
-        super(context, zv1Var2, sm0Var, jc7Var, user, chat, i, dd7Var, i2, z);
-        this.I = zv1Var;
+    public /* synthetic */ kt1(yx1 yx1Var, h8c h8cVar, int i, byte b) {
+        super(i, h8cVar);
+        this.s = b;
+        this.w = yx1Var;
     }
 
-    @Override // hd7
-    public final void b() {
-        fc7 fc7Var;
-        ov1 ov1Var;
-        zv1 zv1Var = this.I;
-        ov1 ov1Var2 = zv1Var.E5;
-        if (ov1Var2 == null || (fc7Var = ov1Var2.a) == null || !((ov1Var = zv1Var.y5.d) == null || ov1Var.a == null || fc7Var.i1() == zv1Var.y5.d.a.i1())) {
-            zv1Var.E5 = zv1Var.y5.d;
+    @Override // bo0, ao0
+    public final int B1() {
+        switch (this.s) {
+            case 2:
+                return e().B1();
+            default:
+                return super.B1();
         }
     }
 
-    @Override // hd7
-    public final void c(boolean z) {
+    @Override // bo0, ao0
+    public final int F0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            case 2:
+                return e().F0();
+            default:
+                return super.F0();
+        }
+    }
+
+    public final bo0 e() {
+        wx1 wx1Var;
+        boolean z = yxa.B0;
+        yx1 yx1Var = this.w;
+        return (z && (wx1Var = yx1Var.Ma) != null && wx1Var.a()) ? yx1Var.x : yx1Var.y;
+    }
+
+    @Override // bo0, ao0
+    public final int i() {
         int i;
-        boolean z2;
-        hc7 hc7Var;
-        a(false);
-        zv1 zv1Var = this.I;
-        jc7 jc7Var = zv1Var.y5;
-        if (jc7Var != null) {
-            if (!z) {
-                zv1Var.F5 = true;
-            }
-            hc7 hc7Var2 = jc7Var.b;
-            if (hc7Var2 != null) {
-                int size = hc7Var2.e.size();
-                i = 0;
-                z2 = false;
-                for (int i2 = 0; i2 < size; i2++) {
-                    fc7 fc7Var = (fc7) zv1Var.y5.b.e.get(i2);
-                    if (fc7Var.M4()) {
-                        i = 3;
-                    } else if (fc7Var.c4()) {
-                        if (i != 2) {
-                            i = fc7Var.i4() ? 2 : 1;
-                        }
-                    } else if (fc7Var.J3()) {
-                        z2 = true;
-                    }
-                    zv1Var.p6[0].put(fc7Var.i1(), fc7Var);
+        int i2;
+        byte b = this.s;
+        yx1 yx1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) yx1Var).currentAccount;
+                if (!fie.d(i, yx1Var.Ma)) {
+                    return l8c.E(or2.p(yx1Var.getThemedColor(l8c.De), j38.d4), yx1Var.Ma);
                 }
-            } else {
-                i = 0;
-                z2 = false;
-            }
-            Bundle j = ho4.j(3, "onlySelect", "dialogsType", true);
-            j.putBoolean("quote", !z);
-            boolean z3 = (z || (hc7Var = zv1Var.y5.a) == null || hc7Var.e.isEmpty() || zv1Var.y5.d != null) ? false : true;
-            j.putBoolean("reply_to", z3);
-            if (z3) {
-                zv1Var.Va(j, (fc7) zv1Var.y5.a.e.get(0));
-            }
-            j.putInt("hasPoll", i);
-            j.putBoolean("hasInvoice", z2);
-            hc7 hc7Var3 = zv1Var.y5.b;
-            j.putInt("messagesCount", hc7Var3 != null ? hc7Var3.e.size() : 0);
-            j.putBoolean("canSelectTopics", true);
-            om3 om3Var = new om3(j);
-            om3Var.E2 = zv1Var;
-            zv1Var.presentFragment(om3Var);
+                wx1 wx1Var = yx1Var.Ma;
+                if (wx1Var == null || wx1Var.a()) {
+                    a();
+                    return l8c.E(this.d, yx1Var.Ma);
+                }
+                a();
+                return or2.p(this.d, j38.s3);
+            case 1:
+                return yx1Var.x.i();
+            case 2:
+                return e().i();
+            default:
+                i2 = ((e) yx1Var).currentAccount;
+                if (!fie.d(i2, yx1Var.Ma)) {
+                    return or2.p(yx1Var.getThemedColor(l8c.X5), j38.d4);
+                }
+                wx1 wx1Var2 = yx1Var.Ma;
+                if (wx1Var2 == null || wx1Var2.a()) {
+                    a();
+                    return this.d;
+                }
+                a();
+                return or2.p(this.d, j38.s3);
+        }
+    }
+
+    @Override // bo0, ao0
+    public final int k0() {
+        wx1 wx1Var;
+        switch (this.s) {
+            case 0:
+                int k0 = super.k0();
+                if (k0 == 0 || (wx1Var = this.w.Ma) == null || !wx1Var.a()) {
+                    return k0;
+                }
+                return 385875967;
+            case 1:
+                return 0;
+            case 2:
+                return e().k0();
+            default:
+                return super.k0();
+        }
+    }
+
+    @Override // bo0, ao0
+    public final int m1() {
+        switch (this.s) {
+            case 2:
+                return e().m1();
+            default:
+                return super.m1();
+        }
+    }
+
+    @Override // bo0, ao0
+    public final int y0() {
+        switch (this.s) {
+            case 2:
+                return e().y0();
+            default:
+                return super.y0();
         }
     }
 }

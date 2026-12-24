@@ -1,138 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
 import android.text.TextUtils;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.TreeSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class u77 {
-    public final Context a;
-    public final String b;
+public final class u77 extends MediaRouter2$TransferCallback {
+    public final /* synthetic */ v77 a;
 
-    public u77(Context context) {
-        this.b = Build.VERSION.SDK_INT > 28 ? "date_modified" : "datetaken";
-        this.a = context;
+    public u77(v77 v77Var) {
+        this.a = v77Var;
     }
 
-    public final long[] a(Uri uri, boolean z) {
-        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            int count = query.getCount();
-            long[] jArr = new long[count];
-            int i = 0;
-            while (query.moveToNext() && i < count) {
-                int i2 = i + 1;
-                jArr[i] = (z ? 4294967296L : 0L) | (query.getInt(0) & 4294967295L);
-                i = i2;
-            }
-            if (i != count) {
-                jArr = Arrays.copyOf(jArr, i);
-            }
-            query.close();
-            return jArr;
-        } catch (Throwable th) {
-            if (query == null) {
-                throw th;
-            }
-            try {
-                query.close();
-                throw th;
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-                throw th;
-            }
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        v77 v77Var = this.a;
+        k97 k97Var = (k97) v77Var.w.remove(routingController);
+        if (k97Var == null) {
+            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        vb5 vb5Var = (vb5) v77Var.s.b;
+        if (k97Var != vb5Var.e) {
+            int i = vb5.F;
+            return;
+        }
+        t97 c = vb5Var.c();
+        if (vb5Var.e() != c) {
+            vb5Var.j(c, 2);
         }
     }
 
-    public final ue3 b(String str, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
-        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
-        return new ue3(arrayList.toArray(new sx4[0]), arrayList2.toArray(new sx4[0]), (Object) hashMap, false, (byte) 6);
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        t97 t97Var;
+        v77 v77Var = this.a;
+        v77Var.w.remove(routingController);
+        if (routingController2 == v77Var.r.getSystemController()) {
+            vb5 vb5Var = (vb5) v77Var.s.b;
+            t97 c = vb5Var.c();
+            if (vb5Var.e() != c) {
+                vb5Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = wo6.e(selectedRoutes.get(0)).getId();
+        v77Var.w.put(routingController2, new r77(v77Var, routingController2, id));
+        vb5 vb5Var2 = (vb5) v77Var.s.b;
+        ArrayList arrayList = vb5Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i >= size) {
+                t97Var = null;
+                break;
+            }
+            Object obj = arrayList.get(i);
+            i++;
+            t97Var = (t97) obj;
+            if (t97Var.c() == vb5Var2.r && TextUtils.equals(id, t97Var.b)) {
+                break;
+            }
+        }
+        if (t97Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            vb5Var2.j(t97Var, 3);
+        }
+        v77Var.r(routingController2);
     }
 
-    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
-        int i;
-        int i2;
-        int i3;
-        String str2 = this.b;
-        int i4 = 8;
-        int i5 = 7;
-        int i6 = 6;
-        int i7 = 4;
-        int i8 = 2;
-        int i9 = 5;
-        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            arrayList.ensureCapacity(arrayList.size() + query.getCount());
-            while (query.moveToNext()) {
-                String string = query.getString(3);
-                if (!TextUtils.isEmpty(string)) {
-                    int i10 = query.getInt(1);
-                    if (hashMap.containsKey(Integer.valueOf(i10))) {
-                        i = i8;
-                    } else {
-                        i = i8;
-                        hashMap.put(Integer.valueOf(i10), query.getString(i));
-                    }
-                    int i11 = query.getInt(0);
-                    int i12 = i7;
-                    long j = query.getLong(i12);
-                    if (z) {
-                        i3 = 0;
-                        i2 = i9;
-                    } else {
-                        i2 = i9;
-                        i3 = query.getInt(i2);
-                    }
-                    int i13 = i6;
-                    int i14 = i5;
-                    int i15 = i4;
-                    arrayList.add(new sx4(i11, i10, i3, z ? (int) (query.getLong(i2) / 1000) : 0, query.getInt(i13), query.getInt(i14), j, query.getLong(i15), string, z));
-                    i7 = i12;
-                    i8 = i;
-                    i9 = i2;
-                    i6 = i13;
-                    i5 = i14;
-                    i4 = i15;
-                }
-            }
-            query.close();
-        } finally {
-        }
-    }
-
-    public final je4 d() {
-        if (Build.VERSION.SDK_INT < 30) {
-            return null;
-        }
-        Context context = this.a;
-        TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
-        if (treeSet.size() != 1) {
-            return null;
-        }
-        String str = (String) treeSet.iterator().next();
-        String str2 = str + ":" + MediaStore.getVersion(context, str);
-        long generation = MediaStore.getGeneration(context, str);
-        je4 je4Var = new je4();
-        je4Var.a = str2;
-        je4Var.b = generation;
-        return je4Var;
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

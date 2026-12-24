@@ -1,43 +1,35 @@
 // default package
 
+import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface mr5 {
-    boolean a();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class mr5 {
+    public final long a;
+    public final int b;
 
-    void b(boolean z, boolean z2);
+    public mr5(TLRPC.Message message) {
+        long E0 = fi7.E0(message);
+        int i = message.id;
+        this.a = E0;
+        this.b = i;
+    }
 
-    void d(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && mr5.class == obj.getClass()) {
+            mr5 mr5Var = (mr5) obj;
+            if (this.a == mr5Var.a && this.b == mr5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    float getAlpha();
-
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    fc7 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean i();
-
-    boolean k();
-
-    boolean l();
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    }
 }

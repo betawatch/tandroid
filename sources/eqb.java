@@ -1,50 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class eqb extends IllegalStateException {
-    public final byte a;
-    public final int b;
+import org.telegram.tgnet.tl.TL_stories;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public eqb(int i, int i2) {
-        super(r0);
-        String n;
-        if (i == 0) {
-            n = ho4.n(i2, "Player stuck buffering and not loading for ", " ms");
-        } else if (i == 1) {
-            n = ho4.n(i2, "Player stuck buffering with no progress for ", " ms");
-        } else if (i == 2) {
-            n = ho4.n(i2, "Player stuck playing with no progress for ", " ms");
-        } else if (i == 3) {
-            n = ho4.n(i2, "Player stuck playing without ending for ", " ms");
-        } else {
-            if (i != 4) {
-                cub.a();
-                throw null;
-            }
-            n = ho4.n(i2, "Player stuck suppressed for ", " ms");
-        }
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eqb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fqb b;
+    public final /* synthetic */ TL_stories.PeerStories c;
+
+    public /* synthetic */ eqb(fqb fqbVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = fqbVar;
+        this.c = peerStories;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        fqb fqbVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    fqbVar.l(km3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                break;
+            default:
+                fqbVar.g(km3.n(peerStories.peer), peerStories);
+                break;
         }
-        if (obj == null || eqb.class != obj.getClass()) {
-            return false;
-        }
-        eqb eqbVar = (eqb) obj;
-        return this.a == eqbVar.a && this.b == eqbVar.b;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
     }
 }

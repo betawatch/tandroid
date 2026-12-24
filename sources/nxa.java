@@ -1,400 +1,201 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class nxa {
-    public int[] a;
-    public Object[] b;
-    public int c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nxa extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    public nxa(int i) {
-        this.a = i == 0 ? st3.c : new int[i];
-        this.b = i == 0 ? st3.e : new Object[i << 1];
-    }
-
-    public final int b(Object obj) {
-        int i = this.c << 1;
-        Object[] objArr = this.b;
-        if (obj == null) {
-            for (int i2 = 1; i2 < i; i2 += 2) {
-                if (objArr[i2] == null) {
-                    return i2 >> 1;
-                }
-            }
-            return -1;
-        }
-        for (int i3 = 1; i3 < i; i3 += 2) {
-            if (obj.equals(objArr[i3])) {
-                return i3 >> 1;
-            }
-        }
-        return -1;
-    }
-
-    public final int c(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        int a = st3.a(i2, i, this.a);
-        if (a < 0 || ry5.a(obj, this.b[a << 1])) {
-            return a;
-        }
-        int i3 = a + 1;
-        while (i3 < i2 && this.a[i3] == i) {
-            if (ry5.a(obj, this.b[i3 << 1])) {
-                return i3;
-            }
-            i3++;
-        }
-        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
-            if (ry5.a(obj, this.b[i4 << 1])) {
-                return i4;
-            }
-        }
-        return ~i3;
-    }
-
-    public final void clear() {
-        int i = this.c;
-        if (i > 0) {
-            this.a = st3.c;
-            this.b = st3.e;
-            i = 0;
-            this.c = 0;
-        }
-        if (i <= 0) {
-            return;
-        }
-        vg.b();
-    }
-
-    public final boolean containsKey(Object obj) {
-        return d(obj) >= 0;
-    }
-
-    public final boolean containsValue(Object obj) {
-        return b(obj) >= 0;
-    }
-
-    public final int d(Object obj) {
-        return obj == null ? e() : c(obj.hashCode(), obj);
-    }
-
-    public final int e() {
-        int i = this.c;
-        if (i == 0) {
-            return -1;
-        }
-        int a = st3.a(i, 0, this.a);
-        if (a < 0 || this.b[a << 1] == null) {
-            return a;
-        }
-        int i2 = a + 1;
-        while (i2 < i && this.a[i2] == 0) {
-            if (this.b[i2 << 1] == null) {
-                return i2;
-            }
-            i2++;
-        }
-        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
-            if (this.b[i3 << 1] == null) {
-                return i3;
-            }
-        }
-        return ~i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        try {
-            if (obj instanceof nxa) {
-                int i = this.c;
-                if (i != ((nxa) obj).c) {
-                    return false;
-                }
-                nxa nxaVar = (nxa) obj;
-                for (int i2 = 0; i2 < i; i2++) {
-                    Object f = f(i2);
-                    Object i3 = i(i2);
-                    Object obj2 = nxaVar.get(f);
-                    if (i3 == null) {
-                        if (obj2 != null || !nxaVar.containsKey(f)) {
-                            return false;
-                        }
-                    } else if (!i3.equals(obj2)) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
-                return false;
-            }
-            int i4 = this.c;
-            for (int i5 = 0; i5 < i4; i5++) {
-                Object f2 = f(i5);
-                Object i6 = i(i5);
-                Object obj3 = ((Map) obj).get(f2);
-                if (i6 == null) {
-                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
-                        return false;
-                    }
-                } else if (!i6.equals(obj3)) {
-                    return false;
-                }
-            }
-            return true;
-        } catch (ClassCastException | NullPointerException unused) {
-        }
-        return false;
-    }
-
-    public final Object f(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[i << 1];
-        }
-        ila.j(nu9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final Object g(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.c)) {
-            ila.j(nu9.k(i, "Expected index to be within 0..size()-1, but was "));
-            return null;
-        }
-        Object[] objArr = this.b;
-        int i3 = i << 1;
-        Object obj = objArr[i3 + 1];
-        if (i2 <= 1) {
-            clear();
-            return obj;
-        }
-        int i4 = i2 - 1;
-        int[] iArr = this.a;
-        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
-            if (i < i4) {
-                int i5 = i + 1;
-                st.b(i, i5, i2, iArr, iArr);
-                Object[] objArr2 = this.b;
-                st.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
-            }
-            Object[] objArr3 = this.b;
-            int i6 = i4 << 1;
-            objArr3[i6] = null;
-            objArr3[i6 + 1] = null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nxa(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = y50.e(context, R.drawable.filled_extend_location);
+            this.d = y50.e(context, R.drawable.smallanimationpinleft);
+            this.e = y50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 5) {
+            this.c = y50.e(context, R.drawable.filled_stop_location);
+            this.d = y50.e(context, R.drawable.smallanimationpinleft);
+            this.e = y50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 1) {
+            this.c = y50.e(context, R.drawable.smallanimationpin);
+            this.d = y50.e(context, R.drawable.smallanimationpinleft);
+            this.e = y50.e(context, R.drawable.smallanimationpinright);
         } else {
-            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
-            this.a = Arrays.copyOf(iArr, i7);
-            this.b = Arrays.copyOf(this.b, i7 << 1);
-            if (i2 != this.c) {
-                vg.b();
-                return null;
-            }
-            if (i > 0) {
-                st.b(0, 0, i, iArr, this.a);
-                st.c(0, 0, i3, objArr, this.b);
-            }
-            if (i < i4) {
-                int i8 = i + 1;
-                st.b(i, i8, i2, iArr, this.a);
-                st.c(i3, i8 << 1, i2 << 1, objArr, this.b);
-            }
+            this.c = y50.e(context, R.drawable.animationpin);
+            this.d = y50.e(context, R.drawable.animationpinleft);
+            this.e = y50.e(context, R.drawable.animationpinright);
         }
-        if (i2 == this.c) {
-            this.c = i4;
-            return obj;
-        }
-        vg.b();
-        return null;
     }
 
-    public final Object get(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return this.b[(d << 1) + 1];
-        }
-        return null;
-    }
-
-    public final Object getOrDefault(Object obj, Object obj2) {
-        int d = d(obj);
-        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
-    }
-
-    public final Object h(int i, Object obj) {
-        if (i < 0 || i >= this.c) {
-            ila.j(nu9.k(i, "Expected index to be within 0..size()-1, but was "));
-            return null;
-        }
-        int i2 = (i << 1) + 1;
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i2];
-        objArr[i2] = obj;
-        return obj2;
-    }
-
-    public final int hashCode() {
-        int[] iArr = this.a;
-        Object[] objArr = this.b;
-        int i = this.c;
-        int i2 = 1;
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < i) {
-            Object obj = objArr[i2];
-            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
-            i3++;
-            i2 += 2;
-        }
-        return i4;
-    }
-
-    public final Object i(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[(i << 1) + 1];
-        }
-        ila.j(nu9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final boolean isEmpty() {
-        return this.c <= 0;
-    }
-
-    public final Object put(Object obj, Object obj2) {
-        int e;
+    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float[] fArr;
+        int M;
+        int M2;
+        int M3;
+        int M4;
+        int h;
         int i;
-        int i2 = this.c;
-        if (obj != null) {
-            i = obj.hashCode();
-            e = c(i, obj);
-        } else {
-            e = e();
-            i = 0;
-        }
-        if (e >= 0) {
-            int i3 = (e << 1) + 1;
-            Object[] objArr = this.b;
-            Object obj3 = objArr[i3];
-            objArr[i3] = obj2;
-            return obj3;
-        }
-        int i4 = ~e;
-        int[] iArr = this.a;
-        if (i2 >= iArr.length) {
-            int i5 = 8;
-            if (i2 >= 8) {
-                i5 = (i2 >> 1) + i2;
-            } else if (i2 < 4) {
-                i5 = 4;
+        int i2;
+        int M5;
+        Drawable drawable = this.c;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        byte b = 3;
+        byte b2 = 5;
+        byte b3 = 1;
+        byte b4 = 2;
+        byte b5 = this.f;
+        byte b6 = 4;
+        int M6 = (b5 == 4 || b5 == 5) ? cn.M(24.0f) : b5 == 3 ? cn.M(44.0f) : b5 == 2 ? cn.M(32.0f) : b5 == 1 ? cn.M(30.0f) : cn.M(120.0f);
+        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
+        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
+        int i3 = intrinsicWidth + intrinsicWidth2;
+        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
+        drawable.draw(canvas);
+        int i4 = 0;
+        while (true) {
+            fArr = this.b;
+            if (i4 >= b4) {
+                break;
             }
-            this.a = Arrays.copyOf(iArr, i5);
-            this.b = Arrays.copyOf(this.b, i5 << 1);
-            if (i2 != this.c) {
-                vg.b();
-                return null;
+            float f = fArr[i4];
+            if (f >= 0.0f) {
+                float f2 = (f * 0.5f) + 0.5f;
+                if (b5 == b6 || b5 == b2) {
+                    M = cn.M(2.5f * f2);
+                    M2 = cn.M(f2 * 6.5f);
+                    int M7 = cn.M(fArr[i4] * 6.0f);
+                    M3 = (cn.M(3.0f) + intrinsicWidth2) - M7;
+                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - cn.M(2.0f);
+                    h = ds1.h(3.0f, i3, M7);
+                } else {
+                    if (b5 == b) {
+                        M5 = cn.M(5.0f * f2);
+                        M2 = cn.M(f2 * 18.0f);
+                        int M8 = cn.M(fArr[i4] * 15.0f);
+                        M3 = (cn.M(2.0f) + intrinsicWidth2) - M8;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - cn.M(7.0f);
+                        i2 = ds1.h(2.0f, i3, M8);
+                    } else if (b5 == b4) {
+                        M5 = cn.M(5.0f * f2);
+                        M2 = cn.M(f2 * 18.0f);
+                        int M9 = cn.M(fArr[i4] * 15.0f);
+                        M3 = (cn.M(2.0f) + intrinsicWidth2) - M9;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        i2 = ds1.h(2.0f, i3, M9);
+                    } else if (b5 == b3) {
+                        M = cn.M(2.5f * f2);
+                        M2 = cn.M(f2 * 6.5f);
+                        int M10 = cn.M(fArr[i4] * 6.0f);
+                        M3 = (cn.M(7.0f) + intrinsicWidth2) - M10;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        h = ds1.h(7.0f, i3, M10);
+                    } else {
+                        M5 = cn.M(5.0f * f2);
+                        M2 = cn.M(f2 * 18.0f);
+                        int M11 = cn.M(fArr[i4] * 15.0f);
+                        M3 = (cn.M(42.0f) + intrinsicWidth2) - M11;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - cn.M(7.0f);
+                        i2 = ds1.h(42.0f, i3, M11);
+                    }
+                    i = M5;
+                    float f3 = fArr[i4];
+                    int y = (int) ((f3 >= 0.5f ? f3 / 0.5f : rl4.y(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                    Drawable drawable2 = this.d;
+                    drawable2.setAlpha(y);
+                    int i5 = M4 - M2;
+                    int i6 = M4 + M2;
+                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
+                    drawable2.draw(canvas);
+                    Drawable drawable3 = this.e;
+                    drawable3.setAlpha(y);
+                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
+                    drawable3.draw(canvas);
+                }
+                int i7 = h;
+                i = M;
+                i2 = i7;
+                float f32 = fArr[i4];
+                int y2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : rl4.y(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                Drawable drawable22 = this.d;
+                drawable22.setAlpha(y2);
+                int i52 = M4 - M2;
+                int i62 = M4 + M2;
+                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
+                drawable22.draw(canvas);
+                Drawable drawable32 = this.e;
+                drawable32.setAlpha(y2);
+                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
+                drawable32.draw(canvas);
+            }
+            i4++;
+            b = 3;
+            b2 = 5;
+            b3 = 1;
+            b4 = 2;
+            b6 = 4;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (j > 16) {
+            j = 16;
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (fArr[i8] >= 1.0f) {
+                fArr[i8] = 0.0f;
+            }
+            float f4 = (j / 1300.0f) + fArr[i8];
+            fArr[i8] = f4;
+            if (f4 > 1.0f) {
+                fArr[i8] = 1.0f;
             }
         }
-        if (i4 < i2) {
-            int[] iArr2 = this.a;
-            int i6 = i4 + 1;
-            st.b(i6, i4, i2, iArr2, iArr2);
-            Object[] objArr2 = this.b;
-            st.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
-        }
-        int i7 = this.c;
-        if (i2 == i7) {
-            int[] iArr3 = this.a;
-            if (i4 < iArr3.length) {
-                iArr3[i4] = i;
-                Object[] objArr3 = this.b;
-                int i8 = i4 << 1;
-                objArr3[i8] = obj;
-                objArr3[i8 + 1] = obj2;
-                this.c = i7 + 1;
-                return null;
-            }
-        }
-        vg.b();
-        return null;
+        invalidateSelf();
     }
 
-    public final Object putIfAbsent(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        return obj3 == null ? put(obj, obj2) : obj3;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? cn.M(42.0f) : b == 3 ? cn.M(100.0f) : b == 2 ? cn.M(74.0f) : b == 1 ? cn.M(40.0f) : cn.M(180.0f);
     }
 
-    public final boolean remove(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d < 0 || !ry5.a(obj2, i(d))) {
-            return false;
-        }
-        g(d);
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? cn.M(42.0f) : b == 3 ? cn.M(100.0f) : b == 2 ? cn.M(74.0f) : b == 1 ? cn.M(40.0f) : cn.M(120.0f);
     }
 
-    public final boolean replace(Object obj, Object obj2, Object obj3) {
-        int d = d(obj);
-        if (d < 0 || !ry5.a(obj2, i(d))) {
-            return false;
-        }
-        h(d, obj3);
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final int size() {
-        return this.c;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
     }
 
-    public final String toString() {
-        if (isEmpty()) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.c * 28);
-        sb.append('{');
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            Object f = f(i2);
-            if (f != sb) {
-                sb.append(f);
-            } else {
-                sb.append("(this Map)");
-            }
-            sb.append('=');
-            Object i3 = i(i2);
-            if (i3 != sb) {
-                sb.append(i3);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public final Object remove(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return g(d);
-        }
-        return null;
-    }
-
-    public final Object replace(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0) {
-            return h(d, obj2);
-        }
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

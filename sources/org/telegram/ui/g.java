@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class g extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -19,52 +19,52 @@ public final class g extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.b;
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
-        ArrayList arrayList = oVar.e0;
+        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
+        ArrayList arrayList = oVar.h0;
         if (articleViewer$WindowView.f) {
             ArrayList arrayList2 = new ArrayList();
-            oVar.v0[0].setBackgroundDrawable(null);
-            m[] mVarArr = oVar.v0;
+            oVar.y0[0].setBackgroundDrawable(null);
+            m[] mVarArr = oVar.y0;
             m mVar = mVarArr[1];
             mVarArr[1] = mVarArr[0];
             mVarArr[0] = mVar;
-            oVar.i0.i();
-            oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
-            oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            px pxVar = oVar.L;
-            if (pxVar != null) {
-                pxVar.z();
+            oVar.l0.i();
+            oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
+            oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
+            sy syVar = oVar.O;
+            if (syVar != null) {
+                syVar.z();
             }
             for (int size = arrayList.size() - 1; size > this.a; size--) {
                 arrayList2.add(arrayList.remove(size));
             }
-            oVar.Q0.Q(oVar.v0[0].b);
-            qyb qybVar = oVar.Q0;
-            qybVar.z0 = oVar.v0[0].d;
-            qybVar.e(true);
+            oVar.T0.Q(oVar.y0[0].b);
+            m6c m6cVar = oVar.T0;
+            m6cVar.z0 = oVar.y0[0].d;
+            m6cVar.e(true);
             oVar.g0(false);
             oVar.d0();
-            oVar.v0[1].a();
-            oVar.v0[1].setVisibility(8);
+            oVar.y0[1].a();
+            oVar.y0[1].setVisibility(8);
             int size2 = arrayList2.size();
             int i = 0;
             while (i < size2) {
                 Object obj = arrayList2.get(i);
                 i++;
-                if (obj instanceof ww) {
-                    ((ww) obj).a();
+                if (obj instanceof yx) {
+                    ((yx) obj).a();
                 }
                 if (obj instanceof TLRPC.WebPage) {
-                    dcd.o((TLRPC.WebPage) obj);
+                    sld.o((TLRPC.WebPage) obj);
                 }
             }
         } else {
             oVar.S();
             oVar.K();
         }
-        ArticleViewer$WindowView articleViewer$WindowView2 = oVar.g0;
+        ArticleViewer$WindowView articleViewer$WindowView2 = oVar.j0;
         articleViewer$WindowView2.f = false;
         articleViewer$WindowView2.d = false;
-        oVar.V0 = false;
+        oVar.Y0 = false;
     }
 }

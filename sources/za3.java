@@ -1,31 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.TLObject;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class za3 extends oz2 {
-    public Object a;
-    public Object b;
-    public Serializable c;
-    public mj9 d;
-    public boolean e;
-    public int f;
-    public /* synthetic */ Object h;
-    public final /* synthetic */ eb3 n;
-    public int r;
+public final class za3 implements Closeable {
+    public me9 a;
+    public v9 b;
+    public me9 c;
+    public zp8 d;
+    public me9 e;
+    public me9 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za3(eb3 eb3Var, oz2 oz2Var) {
-        super(oz2Var);
-        this.n = eb3Var;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= TLObject.FLAG_31;
-        return this.n.h(false, this);
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((daa) this.e.get()).close();
     }
 }

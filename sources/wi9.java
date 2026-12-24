@@ -1,22 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wi9 extends x1 {
-    public static final Parcelable.Creator<wi9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wi9 extends TextView {
+    public final /* synthetic */ byte a;
 
-    public wi9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? ni9.class.getClassLoader() : classLoader);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wi9(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                if (getPaddingLeft() > 0) {
+                    canvas.drawCircle((getPaddingLeft() - cn.M(2.5f)) / 2.0f, cn.M(10.0f), cn.M(2.5f), getPaint());
+                }
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(cn.M(26.0f)), TLObject.FLAG_30));
+                break;
+            case 2:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 2:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 3:
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+            case 4:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+        }
     }
 }

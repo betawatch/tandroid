@@ -1,109 +1,47 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ys1 implements no8, uj1 {
-    public final /* synthetic */ zv1 a;
+public final /* synthetic */ class ys1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zs1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ bm9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ pm9 n;
 
-    public /* synthetic */ ys1(zv1 zv1Var) {
-        this.a = zv1Var;
+    public /* synthetic */ ys1(zs1 zs1Var, int i, boolean z, bm9 bm9Var, float f, float f2, pm9 pm9Var, byte b) {
+        this.a = b;
+        this.b = zs1Var;
+        this.c = i;
+        this.d = z;
+        this.e = bm9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = pm9Var;
     }
 
-    @Override // no8
-    public final TextureView D() {
-        return this.a.P8;
-    }
-
-    @Override // uj1
-    public final void G(boolean z) {
-        zb2 zb2Var = this.a.V;
-        zb2Var.e = !z;
-        zb2Var.invalidate();
-    }
-
-    @Override // uj1
-    public final void M(RectF rectF) {
-        rectF.set(this.a.V.r.S.m);
-    }
-
-    @Override // no8
-    public final void R(fc7 fc7Var) {
-        zv1 zv1Var;
-        if (fc7Var == null) {
-            return;
-        }
-        if (MediaController.y().H(fc7Var)) {
-            int i = 0;
-            while (true) {
-                int childCount = this.a.B0.getChildCount();
-                zv1Var = this.a;
-                if (i >= childCount) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                cn.h3(new ys1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
+                break;
+            default:
+                yx1 yx1Var = this.b.s;
+                di0 S6 = yx1Var.S6(this.c, true);
+                if (this.d) {
+                    i = ((e) yx1Var).currentAccount;
+                    lm9.d(yx1Var, this.e, S6, null, this.f, this.h, this.n, i, 1);
+                    lm9.f();
                     break;
                 }
-                if (zv1Var.B0.getChildAt(i) instanceof yd2) {
-                    yd2 yd2Var = (yd2) this.a.B0.getChildAt(i);
-                    if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().i1() == fc7Var.i1()) {
-                        fn l = yd2Var.getPhotoImage().l();
-                        if (l.c0) {
-                            l.stop();
-                        }
-                        Bitmap m = l.m();
-                        if (m != null) {
-                            try {
-                                xs1 xs1Var = this.a.ab;
-                                int width = m.getWidth();
-                                int height = m.getHeight();
-                                po8 po8Var = xs1Var.d;
-                                Bitmap bitmap = po8Var == null ? null : po8Var.b.getBitmap(width, height);
-                                new Canvas(m).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                                bitmap.recycle();
-                            } catch (Throwable th) {
-                                zf4.g(th, true);
-                            }
-                        }
-                    }
-                }
-                i++;
-            }
-            zv1Var.d6(true);
-            MediaController y = MediaController.y();
-            zv1 zv1Var2 = this.a;
-            y.o0(zv1Var2.P8, zv1Var2.O8, zv1Var2.M8, true);
-        }
-        this.a.B0.invalidate();
-    }
-
-    @Override // uj1
-    public final View U() {
-        return this.a.V;
-    }
-
-    @Override // no8
-    public final void g(fc7 fc7Var) {
-        zv1 zv1Var = this.a;
-        zv1Var.B0.P0(true);
-        zv1Var.B0.I0();
-        if (MediaController.y().H(fc7Var)) {
-            zv1Var.n1.removeView(zv1Var.M8);
-            zv1Var.M8 = null;
-            zv1Var.P8 = null;
-            zv1Var.O8 = null;
-        }
-        for (int i = 0; i < zv1Var.B0.getChildCount(); i++) {
-            if (zv1Var.B0.getChildAt(i) instanceof yd2) {
-                yd2 yd2Var = (yd2) zv1Var.B0.getChildAt(i);
-                if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().i1() == fc7Var.i1()) {
-                    yd2Var.getPhotoImage().t0(false, true);
-                }
-            }
+                break;
         }
     }
 }

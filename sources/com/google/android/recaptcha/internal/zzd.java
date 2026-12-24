@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzd extends lsb implements ow4 {
+final class zzd extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzg zzb;
     final /* synthetic */ long zzc;
@@ -10,23 +10,23 @@ final class zzd extends lsb implements ow4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzd(zzg zzgVar, long j, zzxn zzxnVar, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzd(zzg zzgVar, long j, zzxn zzxnVar, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzgVar;
         this.zzc = j;
         this.zzd = zzxnVar;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzd zzdVar = new zzd(this.zzb, this.zzc, this.zzd, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzd zzdVar = new zzd(this.zzb, this.zzc, this.zzd, x13Var);
         zzdVar.zze = obj;
         return zzdVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzd) create((zzgr) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzd) create((zzgr) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:23:0x003e, code lost:
@@ -37,14 +37,14 @@ final class zzd extends lsb implements ow4 {
     
         if (r11 == r4) goto L22;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        emc emcVar = emc.a;
-        j03 j03Var = j03.a;
+        nuc nucVar = nuc.a;
+        t23 t23Var = t23.a;
         try {
         } catch (Exception e) {
             zzg zzgVar = this.zzb;
@@ -53,37 +53,37 @@ final class zzd extends lsb implements ow4 {
             obj = zzgVar.zzf(e, this);
         }
         if (i == 0) {
-            jcf.b(obj);
+            jmf.b(obj);
             zzgr zzgrVar = (zzgr) this.zze;
             zzg zzgVar2 = this.zzb;
             if (zzgVar2.zzi()) {
-                return emcVar;
+                return nucVar;
             }
             long j = this.zzc;
             zzc zzcVar = new zzc(zzgrVar, zzgVar2, this.zzd, null);
             this.zza = 1;
-            obj = zef.a(j, zzcVar, this);
+            obj = wpf.a(j, zzcVar, this);
         } else {
             if (i != 1) {
                 if (i != 2) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    jcf.b(obj);
+                    jmf.b(obj);
                     throw zzcgVar;
                 }
-                jcf.b(obj);
+                jmf.b(obj);
                 zzg zzgVar3 = this.zzb;
                 zzcg zzcgVar2 = (zzcg) obj;
                 this.zze = zzcgVar2;
                 this.zza = 3;
-                if (zzgVar3.zzc(zzcgVar2, this) != j03Var) {
+                if (zzgVar3.zzc(zzcgVar2, this) != t23Var) {
                     throw zzcgVar2;
                 }
-                return j03Var;
+                return t23Var;
             }
-            jcf.b(obj);
+            jmf.b(obj);
         }
-        jcf.b(((bp9) obj).a);
+        jmf.b(((uv9) obj).a);
         this.zzb.zza = true;
-        return emcVar;
+        return nucVar;
     }
 }

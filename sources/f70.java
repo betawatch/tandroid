@@ -1,13 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class f70 implements m08 {
-    public static final f70 a = new f70();
-    public static final pe4 b = pe4.c("profilingTrigger");
+import android.content.res.Resources;
+import android.os.Build;
+import android.util.Base64;
+import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
+import j$.util.Objects;
+import java.util.concurrent.Executors;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        ((n08) obj2).a(b, ((t90) ((v13) obj)).a);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f70 implements vzb {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ f70(byte b) {
+        this.a = b;
+    }
+
+    /* JADX WARN: Unreachable blocks removed: 2, instructions: 4 */
+    @Override // vzb
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(ayc.L("persist.audio.compressed_offload_implicit_aac"), "false"));
+            case 1:
+                return oif.a(Executors.newSingleThreadExecutor());
+            case 2:
+                byte[] bArr = new byte[12];
+                ji3.i.nextBytes(bArr);
+                return Base64.encodeToString(bArr, 10);
+            case 3:
+                return new yh3(new xh0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, er9.h);
+            case 4:
+                String L = ayc.L("ro.vendor.api_level");
+                if (L == null) {
+                    L = "";
+                }
+                return oef.g(L);
+            case 5:
+                Resources system = Resources.getSystem();
+                int i = system.getDisplayMetrics().widthPixels;
+                try {
+                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
+                } catch (Resources.NotFoundException unused) {
+                }
+                return Integer.valueOf(i);
+            case 6:
+                return DefaultVideoFrameProcessor$Factory$Builder.class;
+            default:
+                throw new IllegalStateException();
+        }
     }
 }

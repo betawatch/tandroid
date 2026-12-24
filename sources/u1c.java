@@ -1,38 +1,85 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.s;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class u1c extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u1c implements Vector.TLDeserializer {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeEditorView b;
 
-    public /* synthetic */ u1c(ThemeEditorView themeEditorView, byte b) {
+    public /* synthetic */ u1c(byte b) {
         this.a = b;
-        this.b = themeEditorView;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ThemeEditorView themeEditorView = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
             case 0:
-                s sVar = themeEditorView.c;
-                if (sVar != null) {
-                    sVar.setBackground(null);
-                    themeEditorView.j.removeView(themeEditorView.c);
-                    break;
-                }
-                break;
+                return TLRPC.savedDialog.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_savedReactionTag.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_searchResultsCalendarPeriod.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.TL_searchResultPosition.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_sponsoredMessage.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_stickerKeyword.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_iv.RichMessage.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.MessagePeerVote.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_bankCardOpenUrl.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
             default:
-                p0c.v1(themeEditorView.o, true, false, false);
-                themeEditorView.a();
-                break;
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

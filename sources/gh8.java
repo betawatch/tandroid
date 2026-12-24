@@ -1,31 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class gh8 implements tw7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ cqc b;
-    public final /* synthetic */ tw7[] c;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-    public gh8(int i, cqc cqcVar, tw7[] tw7VarArr) {
-        this.a = i;
-        this.b = cqcVar;
-        this.c = tw7VarArr;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gh8 implements Comparator {
+    public final int a(TLRPC.SecureValueError secureValueError) {
+        if (secureValueError instanceof TLRPC.TL_secureValueError) {
+            return 0;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
+            return 1;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
+            return 2;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
+            return 3;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
+            return 4;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
+            return 5;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
+            return 6;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
+            return 7;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
+            return wh8.p1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
+        }
+        return 100;
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = xw7.x5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                cqc cqcVar = this.b;
-                if (cqcVar != null) {
-                    cqcVar.a(iArr);
-                }
-                xw7.e().n(this.c[0], i3);
-            }
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int a = a((TLRPC.SecureValueError) obj);
+        int a2 = a((TLRPC.SecureValueError) obj2);
+        if (a < a2) {
+            return -1;
         }
+        return a > a2 ? 1 : 0;
     }
 }

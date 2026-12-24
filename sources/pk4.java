@@ -1,91 +1,103 @@
 // default package
 
-import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pk4 extends fqa {
-    public final /* synthetic */ byte m0;
-    public final /* synthetic */ ai9 n0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pk4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qk4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pk4(qk4 qk4Var, Context context) {
-        super(1, null, context);
-        this.m0 = (byte) 0;
-        this.n0 = qk4Var;
+    public /* synthetic */ pk4(qk4 qk4Var, byte b) {
+        this.a = b;
+        this.b = qk4Var;
     }
 
-    @Override // fqa
-    public final boolean d(fc7 fc7Var) {
-        long playlistTopicId;
-        long playlistTopicId2;
-        byte b = this.m0;
-        ai9 ai9Var = this.n0;
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
+    
+        if (r6 < r8) goto L28;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        yj4 yj4Var;
+        int i;
+        int i2;
+        byte b = this.a;
+        qk4 qk4Var = this.b;
         switch (b) {
             case 0:
-                vk4 vk4Var = ((qk4) ai9Var).w;
-                if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
-                    boolean Q = MediaController.y().Q(fc7Var);
-                    MediaController.y().q0(Q ? vk4Var.f : null, false);
-                    return Q;
-                }
-                if (!fc7Var.S3()) {
-                    return false;
-                }
-                String str = vk4Var.R;
-                long j = vk4Var.F;
-                long j2 = vk4Var.I;
-                yv6 yv6Var = new yv6(str, j, j2, j2, vk4Var.E);
-                yv6Var.g = vk4Var.O;
-                yv6Var.h = vk4Var.w;
-                yv6Var.f = vk4Var.P;
-                yv6Var.i = vk4Var.K;
-                return MediaController.y().m0(vk4Var.f, fc7Var, 0L, true, yv6Var, 0L);
-            case 1:
-                hta htaVar = (hta) ai9Var;
-                if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
-                    boolean Q2 = MediaController.y().Q(fc7Var);
-                    MediaController.y().q0(Q2 ? htaVar.d : null, false);
-                    if (fc7Var.q4()) {
-                        MediaController.y().i0(false);
-                    }
-                    return Q2;
-                }
-                if (!fc7Var.S3()) {
-                    return false;
-                }
-                MediaController y = MediaController.y();
-                ArrayList arrayList = htaVar.d;
-                kua kuaVar = htaVar.w;
-                long j3 = kuaVar.S0;
-                playlistTopicId = kuaVar.getPlaylistTopicId();
-                return y.m0(arrayList, fc7Var, j3, true, null, playlistTopicId);
+                qk4Var.b(false);
+                break;
             default:
-                xta xtaVar = (xta) ai9Var;
-                byte b2 = xtaVar.d;
-                kua kuaVar2 = xtaVar.f;
-                if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
-                    boolean Q3 = MediaController.y().Q(fc7Var);
-                    MediaController.y().q0(Q3 ? kuaVar2.f1[b2].a : null, false);
-                    return Q3;
+                boolean z = qk4Var.b;
+                int i3 = qk4Var.a;
+                int f = (z ? pq7.v1(i3).r4.u3 : pq7.v1(i3).r4.v3).f();
+                ((ArrayList) qk4Var.e).clear();
+                if (qk4Var.b && !((ArrayList) qk4Var.d).isEmpty()) {
+                    yj4Var = (yj4) ((ArrayList) qk4Var.d).get(0);
+                    if (yj4Var.j && yj4Var.X0 >= 1048576 && !yj4Var.a && yj4Var.Z != 3) {
+                        if (yj4Var.k) {
+                            long j = yj4Var.b0;
+                            int i4 = yj4Var.K;
+                            if (i4 <= 0) {
+                                i4 = 1048576;
+                            }
+                            break;
+                        }
+                        ((pv3) qk4Var.f).a((pk4) qk4Var.g);
+                        ((pv3) qk4Var.f).c((pk4) qk4Var.g, 250L);
+                        i = 0;
+                        boolean z2 = false;
+                        int i5 = 0;
+                        while (i < ((ArrayList) qk4Var.d).size()) {
+                            yj4 yj4Var2 = i > 0 ? (yj4) ((ArrayList) qk4Var.d).get(i - 1) : null;
+                            yj4 yj4Var3 = (yj4) ((ArrayList) qk4Var.d).get(i);
+                            if (yj4Var == null || yj4Var3 == yj4Var || (yj4Var3.q0 == yj4Var.q0 && mx3.d())) {
+                                if (i > 0 && !z2) {
+                                    if (qk4Var.b && yj4Var2 != null && yj4Var2.j && yj4Var2.X0 >= 1048576 && yj4Var3.X0 <= 0) {
+                                        z2 = true;
+                                    }
+                                    if (i5 > 0 && yj4Var3.X0 == 0) {
+                                        z2 = true;
+                                    }
+                                }
+                                if (yj4Var3.a) {
+                                    f++;
+                                } else {
+                                    if (!z2 && i < f) {
+                                        ((ArrayList) qk4Var.e).add(yj4Var3);
+                                    } else if (yj4Var3.T && !yj4Var3.a0) {
+                                        yj4Var3.j();
+                                    }
+                                    i5 = yj4Var3.X0;
+                                }
+                            } else if (yj4Var3.T && !yj4Var3.a0) {
+                                yj4Var3.j();
+                            }
+                            i++;
+                        }
+                        for (i2 = 0; i2 < ((ArrayList) qk4Var.e).size(); i2++) {
+                            ((yj4) ((ArrayList) qk4Var.e).get(i2)).p();
+                        }
+                        qk4Var.c = false;
+                        break;
+                    }
                 }
-                if (!fc7Var.S3()) {
-                    return false;
+                yj4Var = null;
+                i = 0;
+                boolean z22 = false;
+                int i52 = 0;
+                while (i < ((ArrayList) qk4Var.d).size()) {
                 }
-                MediaController y2 = MediaController.y();
-                ArrayList arrayList2 = kuaVar2.f1[b2].a;
-                long j4 = kuaVar2.S0;
-                playlistTopicId2 = kuaVar2.getPlaylistTopicId();
-                return y2.m0(arrayList2, fc7Var, j4, true, null, playlistTopicId2);
+                while (i2 < ((ArrayList) qk4Var.e).size()) {
+                }
+                qk4Var.c = false;
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pk4(ai9 ai9Var, Context context, k0c k0cVar, byte b) {
-        super(0, k0cVar, context);
-        this.m0 = b;
-        this.n0 = ai9Var;
     }
 }

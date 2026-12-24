@@ -5,15 +5,15 @@ import androidx.car.app.g;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class ProjectedCarAudioRecord extends zd1 {
+public class ProjectedCarAudioRecord extends tf1 {
     private InputStream mInputStream;
 
     public ProjectedCarAudioRecord(g gVar) {
     }
 
-    @Override // zd1
+    @Override // tf1
     public int readInternal(byte[] bArr, int i, int i2) {
         InputStream inputStream = this.mInputStream;
         if (inputStream == null) {
@@ -31,7 +31,7 @@ public class ProjectedCarAudioRecord extends zd1 {
         this.mInputStream = openMicrophoneResponse.getCarMicrophoneInputStream();
     }
 
-    @Override // zd1
+    @Override // tf1
     public void stopRecordingInternal() {
         try {
             InputStream inputStream = this.mInputStream;

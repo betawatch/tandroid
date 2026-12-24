@@ -1,40 +1,96 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.ui.o;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nu implements upc {
-    public final /* synthetic */ o a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ su d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nu extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Map b;
 
-    public /* synthetic */ nu(o oVar, String str, boolean[] zArr, su suVar) {
-        this.a = oVar;
-        this.b = str;
-        this.c = zArr;
-        this.d = suVar;
+    public /* synthetic */ nu(Map map, byte b) {
+        this.a = b;
+        this.b = map;
     }
 
-    @Override // upc
-    public final Object run() {
-        String str = this.b;
-        if (!s11.g(Uri.parse(str), false, this.c)) {
-            return Boolean.FALSE;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (contains(entry)) {
+                    return false;
+                }
+                ((z6b) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                return true;
+            default:
+                return super.add(obj);
         }
-        o oVar = this.a;
-        su suVar = this.d;
-        if (suVar != null) {
-            suVar.c = new ch2(oVar, suVar, (byte) 26);
-        } else {
-            px pxVar = oVar.L;
-            if (pxVar != null) {
-                pxVar.a(true);
-            }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        switch (this.a) {
+            case 1:
+                ((z6b) this.b).clear();
+                break;
+            default:
+                super.clear();
+                break;
         }
-        s11.t(oVar.M, Uri.parse(str), true, true, false, suVar, null, true, true, false, false);
-        return Boolean.TRUE;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                Object obj2 = ((z6b) this.b).get(entry.getKey());
+                Object value = entry.getValue();
+                return obj2 == value || (obj2 != null && obj2.equals(value));
+            default:
+                return super.contains(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return new qu((ru) map);
+            default:
+                return new b7b((z6b) map);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (!contains(entry)) {
+                    return false;
+                }
+                ((z6b) this.b).remove(entry.getKey());
+                return true;
+            default:
+                return super.remove(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return ((ru) map).c;
+            default:
+                return ((z6b) map).size();
+        }
     }
 }

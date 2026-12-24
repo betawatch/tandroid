@@ -1,58 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class elb extends FrameLayout {
-    public final Paint a;
-    public final gn b;
-    public final /* synthetic */ k0c c;
-    public final /* synthetic */ hlb d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class elb implements ai2 {
+    public final /* synthetic */ TLRPC.TL_chatChannelParticipant a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public elb(hlb hlbVar, Context context, k0c k0cVar) {
-        super(context);
-        this.d = hlbVar;
-        this.c = k0cVar;
-        this.a = new Paint(1);
-        this.b = new gn(this, 0L, 350L, a73.h);
+    public elb(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = p0c.u0(p0c.b5, this.c);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        hlb hlbVar = this.d;
-        float max = Math.max(0.0f, hlbVar.z0());
-        boolean z = max < ((float) bm.m);
-        gn gnVar = this.b;
-        float V1 = bm.V1(max, 0.0f, gnVar.e(z));
-        RectF rectF = bm.P;
-        rectF.set(hlbVar.s0, V1, getWidth() - hlbVar.s0, bm.M(14.0f) + getHeight());
-        float M = (1.0f - gnVar.c) * bm.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        hlbVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + V1));
-        canvas.save();
-        canvas.clipRect(hlbVar.s0, bm.M(14.0f) + bm.m, getWidth() - hlbVar.s0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        hlb hlbVar = this.d;
-        if (y >= hlbVar.z0()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // ai2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+        } else {
+            TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant2.admin_rights = tL_chatAdminRights;
+            channelParticipant2.rank = str;
+            if (this.b) {
+                this.c[0] = true;
+            }
         }
-        hlbVar.dismiss();
-        return true;
+    }
+
+    @Override // ai2
+    public final void a(TLRPC.User user) {
     }
 }

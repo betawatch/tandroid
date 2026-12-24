@@ -1,29 +1,17 @@
 // default package
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class pdf {
-    public static int a(int i, int i2, int i3) {
-        return (n2f.m(i) * i2) + i3;
-    }
-
-    public static int b(int i, int i2, int i3, int i4) {
-        return n2f.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return jxf.o(i) + i2 + i3;
+public abstract class pdf {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

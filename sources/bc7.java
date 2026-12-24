@@ -1,14 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+import android.os.Build;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class bc7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
+    public ec7 a;
+
+    public bc7(String str, int i, int i2) {
+        if (str == null) {
+            uod.j("package shouldn't be null");
+            throw null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            wo6.j("packageName should be nonempty");
+            throw null;
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            this.a = new dc7(str, i, i2);
+        } else {
+            this.a = new ec7(str, i, i2);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof bc7) {
+            return this.a.equals(((bc7) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

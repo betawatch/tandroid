@@ -1,73 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zs4 {
+    public final fl0 a;
+    public final jl0 b;
+    public gl0 c;
+    public final int d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zs4 extends FrameLayout implements h0c {
-    public final k0c a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
-
-    public zs4(Context context, k0c k0cVar) {
-        super(context);
-        this.a = k0cVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_arrow_back);
-        addView(imageView, o6f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(wi6.M0(2131751122, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, o6f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public zs4(hl0 hl0Var, jl0 jl0Var, long j, long j2, long j3, long j4, long j5, int i) {
+        this.b = jl0Var;
+        this.d = i;
+        this.a = new fl0(hl0Var, j, j2, j3, j4, j5);
     }
 
-    public final int a(float f) {
-        return fp2.p(p0c.u0(p0c.Fl, this.a), (int) (f * 255.0f));
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.Fl));
-    }
-
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
+    public static int c(xg3 xg3Var, long j, w41 w41Var) {
+        if (j == xg3Var.d) {
+            return 0;
         }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            p0c.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(p0c.d0(a(0.1f), 1, -1));
+        w41Var.a = j;
+        return 1;
+    }
+
+    public final int a(xg3 xg3Var, w41 w41Var) {
+        boolean z;
+        while (true) {
+            gl0 gl0Var = this.c;
+            gl0Var.getClass();
+            long j = gl0Var.f;
+            long j2 = gl0Var.g;
+            long j3 = gl0Var.h;
+            long j4 = j2 - j;
+            long j5 = this.d;
+            jl0 jl0Var = this.b;
+            if (j4 <= j5) {
+                this.c = null;
+                jl0Var.c();
+                return c(xg3Var, j, w41Var);
+            }
+            long j6 = j3 - xg3Var.d;
+            if (j6 < 0 || j6 > 262144) {
+                z = false;
+            } else {
+                xg3Var.i((int) j6, false);
+                z = true;
+            }
+            if (!z) {
+                return c(xg3Var, j3, w41Var);
+            }
+            xg3Var.f = 0;
+            il0 b = jl0Var.b(xg3Var, gl0Var.b);
+            int i = b.a;
+            long j7 = b.b;
+            long j8 = b.c;
+            if (i == -3) {
+                this.c = null;
+                jl0Var.c();
+                return c(xg3Var, j3, w41Var);
+            }
+            if (i == -2) {
+                gl0Var.d = j7;
+                gl0Var.f = j8;
+                gl0Var.h = gl0.a(gl0Var.b, j7, gl0Var.e, j8, gl0Var.g, gl0Var.c);
+            } else {
+                if (i != -1) {
+                    if (i != 0) {
+                        w5c.h("Invalid case");
+                        return 0;
+                    }
+                    long j9 = j8 - xg3Var.d;
+                    if (j9 >= 0 && j9 <= 262144) {
+                        xg3Var.i((int) j9, false);
+                    }
+                    this.c = null;
+                    jl0Var.c();
+                    return c(xg3Var, j8, w41Var);
+                }
+                gl0Var.e = j7;
+                gl0Var.g = j8;
+                gl0Var.h = gl0.a(gl0Var.b, gl0Var.d, j7, gl0Var.f, j8, gl0Var.c);
+            }
+        }
+    }
+
+    public final void d(long j) {
+        gl0 gl0Var = this.c;
+        if (gl0Var == null || gl0Var.a != j) {
+            fl0 fl0Var = this.a;
+            this.c = new gl0(j, fl0Var.a.c(j), fl0Var.c, fl0Var.d, fl0Var.e, fl0Var.f);
         }
     }
 }

@@ -1,88 +1,64 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jm8 extends VideoPlayerRewinder {
-    public final /* synthetic */ PhotoViewer a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class jm8 extends jxa {
+    public final /* synthetic */ jn8 T2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jm8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+    public jm8(jn8 jn8Var, Context context, String str, String str2, boolean z, lx0 lx0Var) {
+        super(context, null, null, str, null, false, str2, null, false, false, z, null, lx0Var);
+        this.T2 = jn8Var;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindCanceled() {
-        tp4 tp4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.i1(obtain);
-        photoViewer.A1.d(false);
-        zo8 zo8Var = photoViewer.W8;
-        if (zo8Var == null || (tp4Var = zo8Var.e) == null) {
-            return;
-        }
-        tp4Var.I.d(false);
+    @Override // jxa, i01
+    public final void D() {
+        super.D();
+        this.T2.D2 = null;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindStart(boolean z) {
-        tp4 tp4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
-        photoViewer.f0.invalidate();
-        zo8 zo8Var = photoViewer.W8;
-        if (zo8Var == null || (tp4Var = zo8Var.e) == null) {
-            return;
-        }
-        jsc jscVar = tp4Var.I;
-        jscVar.c(false);
-        jscVar.b(z2);
-        jscVar.d(true);
-        es1 es1Var = tp4Var.q;
-        if (es1Var != null) {
-            es1Var.invalidate();
-        }
-        lp4 lp4Var = tp4Var.o;
-        if (lp4Var != null) {
-            lp4Var.invalidate();
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        tp4 tp4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
+    @Override // jxa
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
-        }
-        zo8 zo8Var = photoViewer.W8;
-        if (zo8Var == null || (tp4Var = zo8Var.e) == null) {
-            return;
-        }
-        tp4Var.I.e(0L);
-        if (z) {
-            tp4Var.L = f;
-            es1 es1Var = tp4Var.q;
-            if (es1Var != null) {
-                es1Var.invalidate();
+            jn8 jn8Var = this.T2;
+            d61 d61Var = new d61(jn8Var.G0, this.K0);
+            if (mv6Var.m() == 1) {
+                long j = mv6Var.j(0);
+                if (j == hwc.h(this.a).n) {
+                    w51 G = d61Var.G(R.raw.saved_messages, 5000, cn.W2(xo6.a0(null, null, 2131743910, new Object[0])));
+                    G.s = false;
+                    G.j();
+                } else {
+                    int i2 = this.a;
+                    if (j < 0) {
+                        w51 G2 = d61Var.G(R.raw.forward, 5000, cn.W2(xo6.a0(null, null, 2131743923, tL_forumTopic != null ? tL_forumTopic.title : pq7.v1(i2).N0(Long.valueOf(-j)).title)));
+                        G2.s = false;
+                        G2.j();
+                    } else {
+                        w51 G3 = d61Var.G(R.raw.forward, 5000, cn.W2(xo6.a0(null, null, 2131743923, pq7.v1(i2).a2(Long.valueOf(j)).first_name)));
+                        G3.s = false;
+                        G3.j();
+                    }
+                }
+            } else {
+                w51 Q = d61Var.Q(R.raw.forward, 36, cn.W2(xo6.G(mv6Var.m(), "StorySharedToManyChats", Integer.valueOf(mv6Var.m()))));
+                Q.s = false;
+                Q.j();
             }
-            lp4 lp4Var = tp4Var.o;
-            if (lp4Var != null) {
-                lp4Var.invalidate();
+            try {
+                jn8Var.performHapticFeedback(3);
+            } catch (Exception unused) {
             }
         }
+    }
+
+    @Override // jxa
+    public final void I0(View view) {
+        this.T2.V0();
     }
 }

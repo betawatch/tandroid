@@ -1,45 +1,31 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class r9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ ry0[] c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class r9b extends uh6 {
+    public final Paint q;
+    public int r;
+    public final h8c s;
 
-    public /* synthetic */ r9b(ry0[] ry0VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = ry0VarArr;
-        this.b = editTextBoldCursor;
+    public r9b(tn1 tn1Var, h8c h8cVar) {
+        super(tn1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = h8cVar;
+        this.c.setStrokeWidth(cn.O(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ry0[] ry0VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                ry0VarArr[0].s0(true);
-                editTextBoldCursor.requestFocus();
-                bm.g3(new l(editTextBoldCursor, (byte) 6));
-                break;
-            case 1:
-                bm.x1(editTextBoldCursor);
-                ry0VarArr[0].dismiss();
-                break;
-            default:
-                bm.x1(editTextBoldCursor);
-                ry0VarArr[0].dismiss();
-                break;
-        }
-    }
-
-    public /* synthetic */ r9b(EditTextBoldCursor editTextBoldCursor, ry0[] ry0VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = ry0VarArr;
+    @Override // uh6
+    public final void a() {
+        super.a();
+        this.r = or2.f(0.3f, l8c.u0(l8c.X5, this.s), this.m);
     }
 }

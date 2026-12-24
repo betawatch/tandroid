@@ -1,48 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ev7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hv7 b;
-    public final /* synthetic */ g5a c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ev7 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
 
-    public /* synthetic */ ev7(hv7 hv7Var, g5a g5aVar, String str, byte b) {
-        this.a = b;
-        this.b = hv7Var;
-        this.c = g5aVar;
-        this.d = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        g5a g5aVar = this.c;
-        hv7 hv7Var = this.b;
-        switch (b) {
-            case 0:
-                g5aVar.dismiss();
-                bm.g(str);
-                j41.b0(hv7Var.a).i(wi6.M0(2131742673, null)).j();
-                break;
-            case 1:
-                hv7Var.getClass();
-                g5aVar.dismiss();
-                bm.g("@".concat(str));
-                j41.b0(hv7Var.a).i(wi6.M0(2131743142, null)).j();
-                break;
-            case 2:
-                g5aVar.dismiss();
-                bm.g(str);
-                j41.b0(hv7Var.a).i(wi6.M0(2131752528, null)).j();
-                break;
-            default:
-                g5aVar.dismiss();
-                bm.g(str);
-                j41.b0(hv7Var.a).i(wi6.M0(2131745927, null)).j();
-                break;
-        }
+    public ev7(String str, String str2, long j, long j2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
     }
 }

@@ -1,66 +1,25 @@
 // default package
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface ob3 {
+    long B0(long j, long j2);
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ob3 extends View implements h0c {
-    Path a;
-    public Paint b;
-    public boolean c;
+    long K(long j, long j2);
 
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
-    }
+    ik9 M(long j);
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
-    }
+    long O1();
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(13.0f), TLObject.FLAG_30));
-        setTop(this.c);
-    }
+    long W1(long j);
 
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = bm.M(14.0f);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, bm.M(4.0f), getMeasuredWidth(), bm.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        float M2 = bm.M(8.0f);
-        RectF rectF2 = bm.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - bm.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - bm.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
-    }
+    long Y1(long j, long j2);
 
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            this.b.setColor(p0c.v0(null, p0c.X5, false));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
+    long d(long j);
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-    }
+    long l(long j, long j2);
+
+    long u(long j, long j2);
+
+    boolean w1();
 }

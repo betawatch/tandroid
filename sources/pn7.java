@@ -1,64 +1,12 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.function.LongFunction;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pn7 {
-    public final nn7[] a;
-    public final long b;
-
-    public pn7(List list) {
-        this((nn7[]) list.toArray(new nn7[0]));
-    }
-
-    public final pn7 a(nn7... nn7VarArr) {
-        if (nn7VarArr.length == 0) {
-            return this;
-        }
-        String str = spc.a;
-        nn7[] nn7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(nn7VarArr2, nn7VarArr2.length + nn7VarArr.length);
-        System.arraycopy(nn7VarArr, 0, copyOf, nn7VarArr2.length, nn7VarArr.length);
-        return new pn7(this.b, (nn7[]) copyOf);
-    }
-
-    public final pn7 b(pn7 pn7Var) {
-        return pn7Var == null ? this : a(pn7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && pn7.class == obj.getClass()) {
-            pn7 pn7Var = (pn7) obj;
-            if (Arrays.equals(this.a, pn7Var.a) && this.b == pn7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return m7f.b(this.b) + (Arrays.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        sb.append(j == -9223372036854775807L ? "" : j47.n(j, ", presentationTimeUs="));
-        return sb.toString();
-    }
-
-    public pn7(long j, nn7... nn7VarArr) {
-        this.b = j;
-        this.a = nn7VarArr;
-    }
-
-    public pn7(nn7... nn7VarArr) {
-        this(-9223372036854775807L, nn7VarArr);
+public final /* synthetic */ class pn7 implements LongFunction {
+    @Override // java.util.function.LongFunction
+    public final Object apply(long j) {
+        return String.valueOf(j);
     }
 }

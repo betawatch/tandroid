@@ -1,65 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class ek6 extends yh0 {
-    public final Context x;
-    public final k0c y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ek6 implements Comparable {
+    public final Object a;
+    public int b;
+    public final vyc c;
+    public final vyc d;
+    public final wyc e;
+    public final vyc f;
+    public boolean h = false;
 
-    public ek6(k0c k0cVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = k0cVar;
-        new po4(context, null).setIsSingleCell(true);
+    public ek6(int i, Object obj, boolean z) {
+        this.a = obj;
+        this.b = i;
+        this.d = new vyc(z ? 1.0f : 0.0f);
+        this.c = new vyc(i);
+        this.e = new wyc();
+        this.f = new vyc(0.0f);
+        a(false);
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return true;
-    }
-
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-    }
-
-    @Override // gi9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        int i2 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i2 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            ((gk6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
-        } else if (i2 == 1) {
-            ((ec5) view).setText(wi6.M0(2131748421, null));
+    public final void a(boolean z) {
+        this.c.c(z);
+        this.d.c(z);
+        this.e.c(z);
+        this.f.c(z);
+        Object obj = this.a;
+        if (obj instanceof wyc) {
+            ((wyc) obj).c(z);
         }
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        k0c k0cVar = this.y;
-        Context context = this.x;
-        return new lh9(i == 0 ? new gk6(context, k0cVar) : new ec5(context, k0cVar));
+    public final RectF b() {
+        wyc wycVar = this.e;
+        RectF rectF = wycVar.e;
+        rectF.set(wycVar.a.a, wycVar.b.a, wycVar.c.a, wycVar.d.a);
+        return rectF;
+    }
+
+    public final float c() {
+        return qhf.a(this.d.a, 0.0f, 1.0f);
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.b, ((ek6) obj).b);
     }
 }

@@ -1,43 +1,9 @@
 // default package
 
-import java.util.concurrent.Future;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class v1f {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (!future.isDone()) {
-            cub.b(zdf.a("Future was expected to be done: %s", future));
-            return null;
-        }
-        while (true) {
-            try {
-                obj = future.get();
-                break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
-    }
-
-    public static yu5 b(RuntimeException runtimeException) {
-        yu5 yu5Var = new yu5();
-        yu5Var.m(runtimeException);
-        return yu5Var;
-    }
-
-    public static zu5 c(Object obj) {
-        return obj == null ? zu5.b : new zu5(obj);
+    public static final Object a(Object obj) {
+        return obj instanceof ru2 ? jmf.a(((ru2) obj).a) : obj;
     }
 }

@@ -1,19 +1,25 @@
 // default package
 
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class zg4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final rja a;
-    public final aw4 b;
-    public final yv4 c;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-    public zg4(rja rjaVar, aw4 aw4Var, yv4 yv4Var) {
-        this.a = rjaVar;
-        this.b = aw4Var;
-        this.c = yv4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zg4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public zg4(int i) {
+        this.a = i;
     }
 }

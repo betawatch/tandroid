@@ -1,147 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class gw extends View implements pyb, ax {
-    public final up5 a;
-    public final ay b;
-    public yw c;
-    public final int d;
-    public int e;
-    public TL_iv.pageBlockRelatedArticles f;
+public final class gw extends bi5 {
+    public final /* synthetic */ lw S;
 
-    public gw(Activity activity, up5 up5Var, ay ayVar) {
-        super(activity);
-        this.d = bm.M(18.0f);
-        this.a = up5Var;
-        this.b = ayVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gw(lw lwVar) {
+        super(true);
+        this.S = lwVar;
     }
 
-    @Override // ax
-    public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        return vu8.i(this.a, 18.0f, ywVar.m() + ywVar.s);
+    @Override // ai5, di6, gp9
+    public final boolean x0() {
+        return false;
     }
 
-    @Override // ax
-    public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        return vu8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
-    }
-
-    @Override // ax
-    public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        return vu8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return vu8.a(this);
-    }
-
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, ywVar)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        gw gwVar;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
-        if (pageblockrelatedarticles != null) {
-            gwVar = this;
-            yw n = o.n(this.a, gwVar, null, pageblockrelatedarticles.title, size - bm.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
-            gwVar.c = n;
-            if (n != null) {
-                gwVar.e = ((bm.M(32.0f) - gwVar.c.d.getHeight()) / 2) + bm.M(6.0f);
+    @Override // bi5
+    public final boolean z1(int i) {
+        byte b;
+        lw lwVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = lwVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        kw kwVar = lwVar.w;
+        xh7 xh7Var = (xh7) kwVar.b.get(pageBlock);
+        if (xh7Var.a != xh7Var.b && (b = xh7Var.c) == xh7Var.d && b != 0) {
+            int size = kwVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                xh7 xh7Var2 = (xh7) kwVar.a.get(i2);
+                if (xh7Var2 != xh7Var) {
+                    byte b2 = xh7Var2.c;
+                    byte b3 = xh7Var.c;
+                    if (b2 <= b3 && xh7Var2.d >= b3) {
+                        return true;
+                    }
+                }
             }
-        } else {
-            gwVar = this;
         }
-        if (gwVar.c == null) {
-            gwVar.setMeasuredDimension(size, 1);
-            return;
-        }
-        gwVar.setMeasuredDimension(size, bm.M(38.0f));
-        yw ywVar = gwVar.c;
-        ywVar.s = gwVar.d;
-        ywVar.w = gwVar.e;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
-        this.f = pageblockrelatedarticles;
-        requestLayout();
+        return false;
     }
 }

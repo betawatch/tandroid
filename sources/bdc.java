@@ -1,40 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class bdc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ldc b;
+    public final /* synthetic */ kdc b;
 
-    public /* synthetic */ bdc(ldc ldcVar, byte b) {
+    public /* synthetic */ bdc(kdc kdcVar, byte b) {
         this.a = b;
-        this.b = ldcVar;
+        this.b = kdcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        cc6 cc6Var;
         byte b = this.a;
-        ldc ldcVar = this.b;
+        kdc kdcVar = this.b;
         switch (b) {
             case 0:
-                ldcVar.P = null;
-                ldcVar.j();
+                kdcVar.x();
                 break;
-            default:
-                long j = ldcVar.b;
-                if (!ldcVar.d && ldcVar.y > 0.0f && (cc6Var = (cc6) ldcVar.r.getLayoutManager()) != null && cc6Var.M0() >= ldcVar.s.c.size() - 3) {
-                    if (!ldcVar.i()) {
-                        sbc sbcVar = pk7.u1(ldcVar.a).j4;
-                        long j2 = -j;
-                        if (!sbcVar.f(j2)) {
-                            sbcVar.p(j2);
-                            break;
-                        }
-                    } else {
-                        ldcVar.j();
+            case 1:
+                idc idcVar = kdcVar.Q;
+                if (idcVar != null) {
+                    long j = idcVar.a;
+                    if (j > 0) {
+                        kdcVar.L = j;
                         break;
                     }
+                }
+                break;
+            case 2:
+                ddc ddcVar = kdcVar.a;
+                if (ddcVar != null) {
+                    ddcVar.r0();
+                    break;
+                }
+                break;
+            default:
+                ddc ddcVar2 = kdcVar.a;
+                if (ddcVar2 != null) {
+                    ddcVar2.G();
+                    break;
                 }
                 break;
         }

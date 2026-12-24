@@ -1,45 +1,178 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class y1 {
-    public boolean b(ql0 ql0Var) {
-        return this instanceof ul0;
+public abstract class y1 implements n11 {
+    static final /* synthetic */ boolean $assertionsDisabled = false;
+    private static rr6 LOG = rr6.a(y1.class);
+    private ByteBuffer content;
+    long contentStartPosition;
+    lc3 dataSource;
+    long offset;
+    private o03 parent;
+    protected String type;
+    private byte[] userType;
+    long memMapSize = -1;
+    private ByteBuffer deadBytes = null;
+    boolean isRead = true;
+    boolean isParsed = true;
+
+    public y1(String str) {
+        this.type = str;
     }
 
-    public boolean c() {
-        return this instanceof pub;
-    }
-
-    public abstract ql0 e();
-
-    public boolean f() {
-        return this instanceof ul0;
-    }
-
-    public an2 h(ps3 ps3Var) {
-        char charAt;
-        int i = ps3Var.e;
-        String str = ps3Var.a;
-        if (ps3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
-            return null;
+    public final void a(ByteBuffer byteBuffer) {
+        if (b()) {
+            byteBuffer.putInt((int) getSize());
+            byteBuffer.put(p66.e(getType()));
+        } else {
+            byteBuffer.putInt(1);
+            byteBuffer.put(p66.e(getType()));
+            byteBuffer.putLong(getSize());
         }
-        int i2 = ps3Var.c + ps3Var.g;
-        int i3 = i2 + 1;
-        String str2 = ps3Var.a;
-        int i4 = i + 1;
-        if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
-            i3 = i2 + 2;
+        if ("uuid".equals(getType())) {
+            byteBuffer.put(getUserType());
         }
-        return new an2(-1, i3, false);
     }
 
-    public void d() {
+    public final boolean b() {
+        int i = "uuid".equals(getType()) ? 24 : 8;
+        if (!this.isRead) {
+            return this.memMapSize + ((long) i) < 4294967296L;
+        }
+        if (!this.isParsed) {
+            return ((long) (this.content.limit() + i)) < 4294967296L;
+        }
+        long contentSize = getContentSize();
+        ByteBuffer byteBuffer = this.deadBytes;
+        return (contentSize + ((long) (byteBuffer != null ? byteBuffer.limit() : 0))) + ((long) i) < 4294967296L;
     }
 
-    public void a(CharSequence charSequence) {
+    public final synchronized void c() {
+        if (!this.isRead) {
+            try {
+                LOG.b("mem mapping " + getType());
+                throw null;
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
-    public void g(pw5 pw5Var) {
+    @Override // n11
+    public void getBox(WritableByteChannel writableByteChannel) {
+        if (!this.isRead) {
+            ByteBuffer allocate = ByteBuffer.allocate((b() ? 8 : 16) + ("uuid".equals(getType()) ? 16 : 0));
+            a(allocate);
+            writableByteChannel.write((ByteBuffer) allocate.rewind());
+            throw null;
+        }
+        if (!this.isParsed) {
+            ByteBuffer allocate2 = ByteBuffer.allocate((b() ? 8 : 16) + ("uuid".equals(getType()) ? 16 : 0));
+            a(allocate2);
+            writableByteChannel.write((ByteBuffer) allocate2.rewind());
+            writableByteChannel.write((ByteBuffer) this.content.position(0));
+            return;
+        }
+        ByteBuffer allocate3 = ByteBuffer.allocate(zje.a(getSize()));
+        a(allocate3);
+        getContent(allocate3);
+        ByteBuffer byteBuffer = this.deadBytes;
+        if (byteBuffer != null) {
+            byteBuffer.rewind();
+            while (this.deadBytes.remaining() > 0) {
+                allocate3.put(this.deadBytes);
+            }
+        }
+        writableByteChannel.write((ByteBuffer) allocate3.rewind());
+    }
+
+    public long getContentSize() {
+        return 8L;
+    }
+
+    public long getOffset() {
+        return this.offset;
+    }
+
+    @Override // n11
+    public o03 getParent() {
+        return this.parent;
+    }
+
+    public String getPath() {
+        return gi8.a(this, "");
+    }
+
+    @Override // n11
+    public long getSize() {
+        long j;
+        if (!this.isRead) {
+            j = this.memMapSize;
+        } else if (this.isParsed) {
+            j = getContentSize();
+        } else {
+            ByteBuffer byteBuffer = this.content;
+            j = byteBuffer != null ? byteBuffer.limit() : 0;
+        }
+        return j + (j >= 4294967288L ? 8 : 0) + 8 + ("uuid".equals(getType()) ? 16 : 0) + (this.deadBytes != null ? r6.limit() : 0);
+    }
+
+    @Override // n11
+    public String getType() {
+        return this.type;
+    }
+
+    public byte[] getUserType() {
+        return this.userType;
+    }
+
+    public boolean isParsed() {
+        return this.isParsed;
+    }
+
+    public void parse(lc3 lc3Var, ByteBuffer byteBuffer, long j, w11 w11Var) {
+        long position = lc3Var.position();
+        this.contentStartPosition = position;
+        this.offset = position - byteBuffer.remaining();
+        this.memMapSize = j;
+        lc3Var.position();
+        lc3Var.position();
+        this.isRead = false;
+        this.isParsed = false;
+    }
+
+    public final synchronized void parseDetails() {
+        c();
+        LOG.b("parsing details of " + getType());
+        ByteBuffer byteBuffer = this.content;
+        if (byteBuffer != null) {
+            this.isParsed = true;
+            byteBuffer.rewind();
+            _parseDetails(byteBuffer);
+            if (byteBuffer.remaining() > 0) {
+                this.deadBytes = byteBuffer.slice();
+            }
+            this.content = null;
+        }
+    }
+
+    public void setDeadBytes(ByteBuffer byteBuffer) {
+        this.deadBytes = byteBuffer;
+    }
+
+    @Override // n11
+    public void setParent(o03 o03Var) {
+        this.parent = o03Var;
+    }
+
+    public void _parseDetails(ByteBuffer byteBuffer) {
+    }
+
+    public void getContent(ByteBuffer byteBuffer) {
     }
 }

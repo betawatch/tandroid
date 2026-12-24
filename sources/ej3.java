@@ -1,286 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ej3 extends mi9 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ej3 extends zmc {
+    public final boolean J;
+    public final boolean K;
+    public final boolean L;
+    public final boolean M;
+    public boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final SparseArray Q;
+    public final SparseBooleanArray R;
 
-    public /* synthetic */ ej3(byte b) {
-        this.a = b;
+    public ej3(fj3 fj3Var) {
+        d(fj3Var);
+        this.J = fj3Var.w0;
+        this.K = fj3Var.x0;
+        this.L = fj3Var.y0;
+        this.M = fj3Var.z0;
+        this.N = fj3Var.A0;
+        this.O = fj3Var.B0;
+        this.P = fj3Var.C0;
+        SparseArray sparseArray = fj3Var.D0;
+        SparseArray sparseArray2 = new SparseArray();
+        for (int i = 0; i < sparseArray.size(); i++) {
+            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+        }
+        this.Q = sparseArray2;
+        this.R = fj3Var.E0.clone();
     }
 
-    @Override // mi9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        yd2 yd2Var;
-        ac7 currentMessagesGroup;
-        yd2 yd2Var2;
-        ac7 currentMessagesGroup2;
-        yd2 yd2Var3;
-        ac7 currentMessagesGroup3;
-        switch (this.a) {
-            case 0:
-                int V = RecyclerView.V(view);
-                rect.setEmpty();
-                if (V != 1) {
-                    if (V == 2) {
-                        rect.left = bm.M(31.0f) + (-bm.M(85.0f));
-                        break;
-                    }
-                } else {
-                    rect.left = bm.M(31.0f) + (-bm.M(85.0f));
-                    break;
-                }
-                break;
-            case 1:
-                rect.right = bm.M(2.0f);
-                break;
-            case 2:
-                rect.right = bm.M(2.0f);
-                break;
-            case 3:
-                super.d(rect, view, recyclerView, zi9Var);
-                int U = RecyclerView.U(view);
-                rect.left = bm.M(8.0f);
-                if (U == zi9Var.b() - 1) {
-                    rect.right = bm.M(10.0f);
-                }
-                if (U == 0) {
-                    rect.left = bm.M(10.0f);
-                    break;
-                }
-                break;
-            case 4:
-                int M = bm.M(4.0f);
-                rect.top = 0;
-                rect.bottom = M;
-                rect.right = M;
-                rect.left = M;
-                if (RecyclerView.U(view) % 3 != 2) {
-                    rect.right = 0;
-                    break;
-                }
-                break;
-            case 5:
-                int M2 = bm.M(5.0f);
-                rect.right = M2;
-                rect.bottom = M2;
-                break;
-            case 6:
-                rect.top = bm.M(6.0f);
-                break;
-            case 7:
-                rect.bottom = 0;
-                if ((view instanceof yd2) && (currentMessagesGroup = (yd2Var = (yd2) view).getCurrentMessagesGroup()) != null) {
-                    ArrayList arrayList = currentMessagesGroup.e;
-                    xb7 currentPosition = yd2Var.getCurrentPosition();
-                    if (currentPosition != null && currentPosition.m != null) {
-                        Point point = bm.q;
-                        float max = Math.max(point.x, point.y) * 0.5f;
-                        int extraInsetHeight = yd2Var.getExtraInsetHeight();
-                        int i = 0;
-                        while (true) {
-                            if (i >= currentPosition.m.length) {
-                                int round = (Math.round(bm.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
-                                int size = arrayList.size();
-                                while (true) {
-                                    if (r8 < size) {
-                                        xb7 xb7Var = (xb7) arrayList.get(r8);
-                                        byte b = xb7Var.c;
-                                        byte b2 = currentPosition.c;
-                                        if (b != b2 || ((xb7Var.a == currentPosition.a && xb7Var.b == currentPosition.b && b == b2 && xb7Var.d == currentPosition.d) || b != b2)) {
-                                            r8++;
-                                        } else {
-                                            round = nu9.f(4.0f, (int) Math.ceil(max * xb7Var.f), round);
-                                        }
-                                    }
-                                }
-                                rect.bottom = -round;
-                                break;
-                            } else {
-                                extraInsetHeight += (int) Math.ceil(r1[i] * max);
-                                i++;
-                            }
-                        }
-                    }
-                }
-                break;
-            case 8:
-                rect.bottom = 0;
-                if ((view instanceof yd2) && (currentMessagesGroup2 = (yd2Var2 = (yd2) view).getCurrentMessagesGroup()) != null) {
-                    ArrayList arrayList2 = currentMessagesGroup2.e;
-                    xb7 currentPosition2 = yd2Var2.getCurrentPosition();
-                    if (currentPosition2 != null && currentPosition2.m != null) {
-                        Point point2 = bm.q;
-                        float max2 = Math.max(point2.x, point2.y) * 0.5f;
-                        int extraInsetHeight2 = yd2Var2.getExtraInsetHeight();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= currentPosition2.m.length) {
-                                int round2 = (Math.round(bm.p * 7.0f) * (currentPosition2.d - currentPosition2.c)) + extraInsetHeight2;
-                                int size2 = arrayList2.size();
-                                while (true) {
-                                    if (r8 < size2) {
-                                        xb7 xb7Var2 = (xb7) arrayList2.get(r8);
-                                        byte b3 = xb7Var2.c;
-                                        byte b4 = currentPosition2.c;
-                                        if (b3 != b4 || ((xb7Var2.a == currentPosition2.a && xb7Var2.b == currentPosition2.b && b3 == b4 && xb7Var2.d == currentPosition2.d) || b3 != b4)) {
-                                            r8++;
-                                        } else {
-                                            round2 = nu9.f(4.0f, (int) Math.ceil(max2 * xb7Var2.f), round2);
-                                        }
-                                    }
-                                }
-                                rect.bottom = -round2;
-                                break;
-                            } else {
-                                extraInsetHeight2 += (int) Math.ceil(r1[i2] * max2);
-                                i2++;
-                            }
-                        }
-                    }
-                }
-                break;
-            case 9:
-                rect.bottom = 0;
-                if ((view instanceof yd2) && (currentMessagesGroup3 = (yd2Var3 = (yd2) view).getCurrentMessagesGroup()) != null) {
-                    ArrayList arrayList3 = currentMessagesGroup3.e;
-                    xb7 currentPosition3 = yd2Var3.getCurrentPosition();
-                    if (currentPosition3 != null && currentPosition3.m != null) {
-                        Point point3 = bm.q;
-                        float max3 = Math.max(point3.x, point3.y) * 0.5f;
-                        int extraInsetHeight3 = yd2Var3.getExtraInsetHeight();
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= currentPosition3.m.length) {
-                                int round3 = (Math.round(bm.p * 7.0f) * (currentPosition3.d - currentPosition3.c)) + extraInsetHeight3;
-                                int size3 = arrayList3.size();
-                                while (true) {
-                                    if (r8 < size3) {
-                                        xb7 xb7Var3 = (xb7) arrayList3.get(r8);
-                                        byte b5 = xb7Var3.c;
-                                        byte b6 = currentPosition3.c;
-                                        if (b5 != b6 || ((xb7Var3.a == currentPosition3.a && xb7Var3.b == currentPosition3.b && b5 == b6 && xb7Var3.d == currentPosition3.d) || b5 != b6)) {
-                                            r8++;
-                                        } else {
-                                            round3 = nu9.f(4.0f, (int) Math.ceil(max3 * xb7Var3.f), round3);
-                                        }
-                                    }
-                                }
-                                rect.bottom = -round3;
-                                break;
-                            } else {
-                                extraInsetHeight3 += (int) Math.ceil(r1[i3] * max3);
-                                i3++;
-                            }
-                        }
-                    }
-                }
-                break;
-            case 10:
-                if (view.getLayoutParams() instanceof ic5) {
-                    ic5 ic5Var = (ic5) view.getLayoutParams();
-                    if (ic5Var.f == 1) {
-                        int M3 = bm.M(2.3400002f);
-                        int i4 = ic5Var.e;
-                        rect.left = (i4 * M3) / 3;
-                        rect.right = M3 - (((i4 + 1) * M3) / 3);
-                        break;
-                    }
-                }
-                break;
-            case 11:
-                lh9 lh9Var = (lh9) recyclerView.W(view);
-                if (lh9Var == null) {
-                    rect.left = bm.M(4.0f);
-                    rect.right = bm.M(4.0f);
-                    break;
-                } else {
-                    int b7 = lh9Var.b() % 4;
-                    rect.left = b7 == 0 ? 0 : bm.M(4.0f);
-                    rect.right = b7 != 3 ? bm.M(4.0f) : 0;
-                    break;
-                }
-            case 12:
-                lh9 lh9Var2 = (lh9) recyclerView.W(view);
-                if (lh9Var2 == null) {
-                    rect.left = bm.M(4.0f);
-                    rect.right = bm.M(4.0f);
-                    break;
-                } else {
-                    int b8 = lh9Var2.b() % 4;
-                    rect.left = b8 == 0 ? 0 : bm.M(4.0f);
-                    rect.right = b8 != 3 ? bm.M(4.0f) : 0;
-                    break;
-                }
-            case 13:
-                lh9 lh9Var3 = (lh9) recyclerView.W(view);
-                if (lh9Var3 == null) {
-                    rect.left = bm.M(4.0f);
-                    rect.right = bm.M(4.0f);
-                    break;
-                } else if (lh9Var3.f == 5) {
-                    int b9 = lh9Var3.b() % 4;
-                    rect.left = b9 == 0 ? 0 : bm.M(4.0f);
-                    rect.right = b9 != 3 ? bm.M(4.0f) : 0;
-                    break;
-                } else {
-                    rect.right = 0;
-                    rect.left = 0;
-                    break;
-                }
-            case 14:
-                rect.left = 0;
-                rect.right = 0;
-                rect.bottom = 0;
-                rect.top = 0;
-                break;
-            case 15:
-                int U2 = RecyclerView.U(view);
-                rect.left = bm.M(12.0f);
-                rect.top = 0;
-                rect.bottom = 0;
-                if (U2 == zi9Var.b() - 1) {
-                    rect.right = bm.M(12.0f);
-                    break;
-                }
-                break;
-            default:
-                super.d(rect, view, recyclerView, zi9Var);
-                rect.top = 1;
-                break;
-        }
+    @Override // zmc
+    public final void a(xmc xmcVar) {
+        this.H.put(xmcVar.a, xmcVar);
     }
 
-    @Override // mi9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        Canvas canvas2;
-        switch (this.a) {
-            case 16:
-                int width = recyclerView.getWidth();
-                int childCount = recyclerView.getChildCount();
-                int i = childCount - 1;
-                int i2 = 0;
-                while (i2 < i) {
-                    View childAt = recyclerView.getChildAt(i2);
-                    View childAt2 = i2 < childCount + (-2) ? recyclerView.getChildAt(i2 + 1) : null;
-                    if (RecyclerView.U(childAt) < 0 || (childAt instanceof ec5) || (childAt2 instanceof ec5)) {
-                        canvas2 = canvas;
-                    } else {
-                        float bottom = childAt.getBottom();
-                        canvas2 = canvas;
-                        canvas2.drawLine(wi6.a0 ? 0.0f : bm.M(72.0f), bottom, width - (wi6.a0 ? bm.M(72.0f) : 0), bottom, p0c.h0);
-                    }
-                    i2++;
-                    canvas = canvas2;
-                }
-                break;
-        }
+    @Override // zmc
+    public final anc b() {
+        return new fj3(this);
+    }
+
+    @Override // zmc
+    public final zmc c() {
+        super.c();
+        return this;
+    }
+
+    public ej3() {
+        this.Q = new SparseArray();
+        this.R = new SparseBooleanArray();
+        this.J = true;
+        this.K = true;
+        this.L = true;
+        this.M = true;
+        this.N = true;
+        this.O = true;
+        this.P = true;
     }
 }

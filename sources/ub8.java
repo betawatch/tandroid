@@ -1,10 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ub8 {
-    public ArrayList a;
+public final class ub8 extends View {
+    public final Paint a;
     public float b;
+
+    public ub8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(cn.M(2.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + cn.M(cn.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + cn.M(cn.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + cn.M(cn.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + cn.M(cn.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(-5.33f, 0.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
+    }
 }

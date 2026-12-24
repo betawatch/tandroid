@@ -1,109 +1,147 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.Period;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class d39 {
-    public final int a;
-    public boolean b;
-    public f39 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+public final class d39 extends n29 {
+    public final ArrayList K2;
 
-    public d39(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
+    public d39(e eVar, int i, ArrayList arrayList, h8c h8cVar) {
+        super(eVar, i, null, null, null, h8cVar);
+        ArrayList arrayList2 = new ArrayList();
+        this.K2 = arrayList2;
+        arrayList2.addAll(arrayList);
+        b1();
+        this.U0 = false;
+        this.w0 = false;
+        this.u0 = 0;
+        p8 p8Var = new p8(getContext(), this.K0);
+        p8Var.setOnClickListener(new h29(this, (byte) 3));
+        p8Var.setCloseStyle(true);
+        this.b.addView(p8Var, mgf.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        uo9 uo9Var = this.m1;
+        int i2 = this.v0;
+        uo9Var.setPadding(i2, 0, i2, cn.M(64.0f));
+        Context context = getContext();
+        int i3 = c39.f;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        if (arrayList2.size() == 1) {
+            frameLayout.addView(frameLayout2, mgf.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            c39 c39Var = new c39(context, 47.0f);
+            c39Var.d = false;
+            TLRPC.User user = (TLRPC.User) arrayList2.get(0);
+            le0 le0Var = c39Var.e;
+            le0Var.q(user);
+            c39Var.a.g(user, le0Var);
+            frameLayout2.addView(c39Var, 0, mgf.e(94, 94, 17));
         } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
+            frameLayout.addView(frameLayout2, mgf.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            int i4 = 0;
+            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
+                c39 c39Var2 = new c39(context, 41.5f);
+                le0 le0Var2 = c39Var2.e;
+                le0Var2.q(user2);
+                c39Var2.a.g(user2, le0Var2);
+                frameLayout2.addView(c39Var2, 0, mgf.e(83, 83, 17));
+                c39Var2.setTranslationX(cn.M(29.0f) * (-i5));
+                if (i5 == 0 && arrayList2.size() > 3) {
+                    b39 b39Var = c39Var2.b;
+                    b39Var.setAlpha(1.0f);
+                    b39Var.b = arrayList2.size() - 3;
+                }
+                i4++;
+                if (i5 == 2) {
+                    break;
                 }
             }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = g39.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            uz6.e0(i).n0(tL_inputStickerSetShortName, 0, false, false, new dv7((Object) this, (Object) hashSet, (Object) arrayList, (byte) 5));
+            frameLayout.setTranslationX((i4 - 1) * cn.M(14.5f));
         }
-        String str = g39.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        uz6.e0(i).n0(tL_inputStickerSetShortName2, 0, false, false, new w85((Object) this, (Object) str, (byte) 27));
+        this.v2 = frameLayout;
+        E();
     }
 
-    public static d39 c(int i, TLRPC.UserFull userFull, d39 d39Var) {
-        TL_account.TL_birthday tL_birthday;
-        if (!nf6.e(2) || !yk0.d(userFull)) {
-            if (d39Var == null) {
-                return null;
-            }
-            d39Var.b(false);
-            return null;
-        }
-        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-        if (d39Var != null) {
-            if (d39Var.a == years) {
-                return d39Var;
-            }
-            d39Var.b(false);
-        }
-        return new d39(i, years);
-    }
-
-    public final void a() {
-        if (this.b || this.f.size() < this.e.size()) {
+    public static void c1(ArrayList arrayList) {
+        e R = LaunchActivity.R();
+        if (R == null) {
             return;
         }
-        boolean[] zArr = this.g;
-        int i = 0;
-        if (zArr[0] && zArr[1]) {
-            this.b = true;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((Runnable) obj).run();
-            }
-            arrayList.clear();
+        d39 d39Var = new d39(R, hwc.w0, arrayList, R.getResourceProvider());
+        d39Var.D2 = true;
+        d39Var.E2 = true;
+        d39Var.show();
+    }
+
+    @Override // n29
+    public final void U0(int i, View view) {
+        if (i == 0) {
+            view.setOutlineProvider(new tk((byte) 9));
+            view.setClipToOutline(true);
+            n9c.h(l8c.U6, this.K0, view);
+            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -cn.M(6.0f);
         }
     }
 
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
+    @Override // n29
+    public final void V0(z8c z8cVar) {
+        View view = this.v2;
+        ArrayList arrayList = this.K2;
+        z8cVar.addView(view, mgf.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
+    }
+
+    @Override // n29
+    public final void a1(boolean z) {
+        String a0;
+        this.I2[0].setTextSize(1, 20.0f);
+        this.J2.setPadding(cn.M(30.0f), 0, cn.M(30.0f), 0);
+        this.J2.setLineSpacing(cn.M(2.0f), 1.0f);
+        vj6 vj6Var = this.I2[0];
+        ArrayList arrayList = this.K2;
+        vj6Var.setText(xo6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = cn.M(16.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = cn.M(4.0f);
+        int size = arrayList.size();
+        if (size == 1) {
+            a0 = xo6.a0(null, null, 2131749339, xo6.a0(null, null, 2131749341, uwc.k((TLRPC.User) arrayList.get(0), true)));
+        } else if (size == 2) {
+            a0 = xo6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749339, xo6.a0("GiftPremiumUsersTwo", null, 2131749334, uwc.k((TLRPC.User) arrayList.get(0), true), uwc.k((TLRPC.User) arrayList.get(1), true)));
+        } else if (size != 3) {
+            a0 = xo6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", xo6.a0("GiftPremiumUsersThree", null, 2131749335, uwc.k((TLRPC.User) arrayList.get(0), true), uwc.k((TLRPC.User) arrayList.get(1), true), uwc.k((TLRPC.User) arrayList.get(2), true)));
+        } else {
+            a0 = xo6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749339, xo6.a0("GiftPremiumUsersThree", null, 2131749335, uwc.k((TLRPC.User) arrayList.get(0), true), uwc.k((TLRPC.User) arrayList.get(1), true), uwc.k((TLRPC.User) arrayList.get(2), true)));
         }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                return;
-            } else {
-                ((f39) arrayList.get(i)).J();
-                i++;
-            }
+        this.J2.setText(cn.W2(a0));
+        this.J2.append("\n");
+        this.J2.append("\n");
+        int size2 = arrayList.size();
+        vj6 vj6Var2 = this.J2;
+        if (size2 == 1) {
+            vj6Var2.append(cn.W2(xo6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749354, uwc.k((TLRPC.User) arrayList.get(0), true))));
+        } else {
+            vj6Var2.append(cn.W2(xo6.M0(2131749355, "GiftPremiumGiftsSentStatus")));
         }
+    }
+
+    @Override // n29
+    public final void b1() {
+        this.Z1 = 1;
+        this.a2 = 0;
+        this.d2 = 1;
+        int size = this.R1.size();
+        int i = 1 + size;
+        this.e2 = i;
+        this.Z1 = size + 2;
+        this.h2 = i;
     }
 }

@@ -1,58 +1,29 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ve9 extends mi9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hf9 b;
+public final /* synthetic */ class ve9 implements ko9, we {
+    public final /* synthetic */ ProxyListActivity a;
 
-    public /* synthetic */ ve9(hf9 hf9Var, byte b) {
-        this.a = b;
-        this.b = hf9Var;
+    public /* synthetic */ ve9(ProxyListActivity proxyListActivity) {
+        this.a = proxyListActivity;
     }
 
-    @Override // mi9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        byte b = this.a;
-        hf9 hf9Var = this.b;
-        switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, zi9Var);
-                if (!hf9Var.n()) {
-                    int U = RecyclerView.U(view);
-                    if (U == 0) {
-                        rect.left = bm.M(6.0f);
-                    }
-                    rect.right = bm.M(4.0f);
-                    if (U == hf9Var.b0.b() - 1) {
-                        if ((!hf9Var.V.isEmpty() && !pk7.u1(hf9Var.K).P3()) || hf9Var.n()) {
-                            rect.right = bm.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = bm.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
-                    break;
-                }
-                break;
-            default:
-                int U2 = RecyclerView.U(view);
-                if (U2 == 0) {
-                    rect.left = bm.M(8.0f);
-                }
-                if (U2 == hf9Var.b0.b() - 1) {
-                    rect.right = bm.M(8.0f);
-                    break;
-                }
-                break;
+    @Override // ko9
+    public final boolean d(int i, View view) {
+        ProxyListActivity proxyListActivity = this.a;
+        if (i < proxyListActivity.n || i >= proxyListActivity.r) {
+            return false;
         }
+        proxyListActivity.a.N(i);
+        return true;
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        this.a.m0();
     }
 }

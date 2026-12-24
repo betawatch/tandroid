@@ -1,55 +1,36 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ox5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ox5 implements qx5, IInterface {
+    public final IBinder a;
 
-    public /* synthetic */ ox5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public ox5(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        b0a b0aVar;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                b0a b0aVar2 = rVar.S;
-                if (b0aVar2 != null && b0aVar2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                break;
-            default:
-                int i2 = r.N0;
-                c0a c0aVar = rVar.Q;
-                if (c0aVar != null && (b0aVar = rVar.S) != null) {
-                    if (b0aVar.a != 3) {
-                        if (b0aVar.e) {
-                            c0aVar.p();
-                            break;
-                        }
-                    } else {
-                        rVar.r();
-                        break;
-                    }
-                }
-                break;
+    public final Parcel a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            try {
+                this.a.transact(i, parcel, obtain, 0);
+                obtain.readException();
+                return obtain;
+            } catch (RuntimeException e) {
+                obtain.recycle();
+                throw e;
+            }
+        } finally {
+            parcel.recycle();
         }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

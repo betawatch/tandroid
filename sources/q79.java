@@ -1,61 +1,31 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q79 {
-    public static final q79 c = new q79();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final mnd a = new mnd((byte) 1);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class q79 extends o89 {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        in inVar;
+        super.dispatchDraw(canvas);
+        rn rnVar = this.e;
+        if (rnVar == null || (inVar = rnVar.k) == null) {
+            return;
+        }
+        inVar.v0(false);
+    }
 
-    public final z4a a(Class cls) {
-        sa4 sa4Var;
-        z4a w;
-        Class cls2;
-        my5.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        z4a z4aVar = (z4a) concurrentHashMap.get(cls);
-        if (z4aVar != null) {
-            return z4aVar;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!getImageReceiver().D()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+            return;
         }
-        Class cls3 = c5a.a;
-        if (!gz4.class.isAssignableFrom(cls) && (cls2 = c5a.a) != null && !cls2.isAssignableFrom(cls)) {
-            vi6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        wd9 a = ((pr6) this.a.b).a(cls);
-        if ((a.d & 2) == 2) {
-            if (gz4.class.isAssignableFrom(cls)) {
-                w = new ge7(c5a.c, ta4.a, a.a);
-            } else {
-                smc smcVar = c5a.b;
-                sa4 sa4Var2 = ta4.b;
-                if (sa4Var2 == null) {
-                    cub.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                w = new ge7(smcVar, sa4Var2, a.a);
-            }
-        } else if (gz4.class.isAssignableFrom(cls)) {
-            w = kd7.w(a, lt7.b, ne6.b, c5a.c, vu8.F(a.a()) != 1 ? ta4.a : null, vr6.b);
-        } else {
-            kt7 kt7Var = lt7.a;
-            me6 me6Var = ne6.a;
-            smc smcVar2 = c5a.b;
-            if (vu8.F(a.a()) != 1) {
-                sa4 sa4Var3 = ta4.b;
-                if (sa4Var3 == null) {
-                    cub.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                sa4Var = sa4Var3;
-            } else {
-                sa4Var = null;
-            }
-            w = kd7.w(a, kt7Var, me6Var, smcVar2, sa4Var, vr6.a);
-        }
-        z4a z4aVar2 = (z4a) concurrentHashMap.putIfAbsent(cls, w);
-        return z4aVar2 != null ? z4aVar2 : w;
+        accessibilityNodeInfo.setText(xo6.M0(2131754793, null));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xo6.M0(2131747379, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, xo6.M0(2131754813, null)));
     }
 }

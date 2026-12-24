@@ -1,42 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class g90 {
-    public final int a;
-    public final long b;
+public final class g90 implements y68 {
+    public static final g90 a = new g90();
+    public static final jj4 b = jj4.c("content");
 
-    public g90(int i, long j) {
-        if (i == 0) {
-            hed.e("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof g90)) {
-            return false;
-        }
-        g90 g90Var = (g90) obj;
-        return vu8.c(this.a, g90Var.a) && this.b == g90Var.b;
-    }
-
-    public final int hashCode() {
-        int F = (vu8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return j47.p(sb, this.b, "}");
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        ((z68) obj2).a(b, ((ac0) ((s43) obj)).a);
     }
 }

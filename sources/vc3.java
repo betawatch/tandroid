@@ -1,95 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.os.Build;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vc3 {
-    public final Context a;
-    public Boolean b;
+public final class vc3 extends y13 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public fq9 d;
+    public td3 e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ wc3 h;
+    public int n;
 
-    public vc3(Context context) {
-        this.a = context == null ? null : context.getApplicationContext();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vc3(wc3 wc3Var, y13 y13Var) {
+        super(y13Var);
+        this.h = wc3Var;
     }
 
-    public final s10 a(z00 z00Var, is4 is4Var) {
-        Boolean bool;
-        boolean booleanValue;
-        is4Var.getClass();
-        int i = is4Var.P;
-        z00Var.getClass();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 29 || i == -1) {
-            return s10.d;
-        }
-        Boolean bool2 = this.b;
-        if (bool2 != null) {
-            booleanValue = bool2.booleanValue();
-        } else {
-            Context context = this.a;
-            if (context != null) {
-                String parameters = q10.e(context).getParameters("offloadVariableRateSupported");
-                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
-                this.b = bool;
-            } else {
-                bool = Boolean.FALSE;
-                this.b = bool;
-            }
-            booleanValue = bool.booleanValue();
-        }
-        String str = is4Var.t;
-        str.getClass();
-        int c = yn7.c(str, is4Var.l);
-        if (c == 0 || i2 < spc.s(c)) {
-            return s10.d;
-        }
-        int i3 = is4Var.O;
-        if (i3 == -1) {
-            i3 = spc.t(is4Var.N);
-        }
-        if (i3 == 0) {
-            return s10.d;
-        }
-        try {
-            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
-            if (i2 >= 33) {
-                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, z00Var.b());
-                if ((directPlaybackSupport & 1) == 0) {
-                    return s10.d;
-                }
-                r4 = (directPlaybackSupport & 3) == 3;
-                r10 r10Var = new r10();
-                r10Var.a = true;
-                r10Var.b = r4;
-                r10Var.c = booleanValue;
-                return r10Var.a();
-            }
-            if (i2 < 31) {
-                if (!AudioManager.isOffloadedPlaybackSupported(build, z00Var.b())) {
-                    return s10.d;
-                }
-                r10 r10Var2 = new r10();
-                r10Var2.a = true;
-                r10Var2.c = booleanValue;
-                return r10Var2.a();
-            }
-            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, z00Var.b());
-            if (playbackOffloadSupport == 0) {
-                return s10.d;
-            }
-            r10 r10Var3 = new r10();
-            if (i2 > 32 && playbackOffloadSupport == 2) {
-                r4 = true;
-            }
-            r10Var3.a = true;
-            r10Var3.b = r4;
-            r10Var3.c = booleanValue;
-            return r10Var3.a();
-        } catch (IllegalArgumentException unused) {
-            return s10.d;
-        }
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        return this.h.a(null, this);
     }
 }

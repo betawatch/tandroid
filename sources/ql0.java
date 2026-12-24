@@ -1,14 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.app.KeyguardManager;
+import android.content.Intent;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class ql0 extends jq6 {
-    @Override // jq6
-    public final void e(jq6 jq6Var) {
-        if (jq6Var instanceof ql0) {
-            this.b = jq6Var;
-        } else {
-            vi6.i("Parent of block must also be block (can not be inline)");
-        }
+public abstract class ql0 {
+    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
+        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
     }
 }

@@ -1,22 +1,9 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nsa implements View.OnLayoutChangeListener {
-    public final /* synthetic */ kua a;
-
-    public nsa(kua kuaVar) {
-        this.a = kuaVar;
-    }
-
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        t7 t7Var = this.a.b0;
-        if (t7Var == null) {
-            return;
-        }
-        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nsa {
+    public final ia6 serializer() {
+        return msa.a;
     }
 }

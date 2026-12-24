@@ -1,96 +1,85 @@
 // default package
 
-import java.io.InputStream;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getConnectedBots;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class y61 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public fl1 e;
+    public static volatile y61[] g = new y61[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
+    }
+
+    public y61(int i) {
+        this.a = i;
+    }
+
+    public static y61 a(int i) {
+        y61 y61Var;
+        y61 y61Var2 = g[i];
+        if (y61Var2 != null) {
+            return y61Var2;
+        }
+        synchronized (h[i]) {
+            y61Var = g[i];
+            if (y61Var == null) {
+                y61[] y61VarArr = g;
+                y61 y61Var3 = new y61(i);
+                y61VarArr[i] = y61Var3;
+                y61Var = y61Var3;
             }
         }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        fl1 fl1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = fl1Var.c;
-        char[] cArr = fl1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            fl1Var.c = i3 + 1;
+        return y61Var;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(kyc kycVar) {
+        boolean z;
+        if (kycVar != null) {
+            this.d.add(kycVar);
         }
-        f++;
-        return i2;
-    }
-
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
-    }
-
-    public final long c(int i) {
-        if (i > 64) {
-            vi6.i("Can not readByte more then 64 bit");
-            return 0L;
+        if (this.e) {
+            return;
         }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
+        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new ug(this, (byte) 8));
+        } else if (z) {
+            d();
         }
-        return j;
     }
 
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
+    public final void d() {
         int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                j38.f(this.a).k(j38.h4, new Object[0]);
+                return;
+            } else {
+                if (arrayList.get(i) != null) {
+                    ((kyc) arrayList.get(i)).a(this.c);
+                }
+                i++;
+            }
         }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        fl1 fl1Var = this.e;
-        String valueOf = String.valueOf(i - fl1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - fl1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(fl1Var);
-        sb.append(" (" + str2 + ")");
-        fl1Var.c = 0;
     }
 }

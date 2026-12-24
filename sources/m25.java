@@ -1,75 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class m25 extends View {
-    public final l25 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class m25 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q25 b;
 
-    public m25(Context context) {
-        super(context);
-        l25 l25Var = new l25();
-        this.a = l25Var;
-        l25Var.r = this;
-        l25Var.d.n0(this);
+    public /* synthetic */ m25(q25 q25Var, byte b) {
+        this.a = b;
+        this.b = q25Var;
     }
 
-    public l25 getDrawable() {
-        return this.a;
-    }
-
-    public TextPaint getTextPaint() {
-        return this.a.c;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.d.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        l25 l25Var = this.a;
-        l25Var.d.J();
-        bn.release((View) null, l25Var.q);
-        l25Var.q = null;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int paddingLeft = getPaddingLeft();
-        int paddingTop = getPaddingTop();
-        int width = getWidth() - getPaddingRight();
-        int height = getHeight() - getPaddingBottom();
-        l25 l25Var = this.a;
-        l25Var.setBounds(paddingLeft, paddingTop, width, height);
-        l25Var.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        l25 l25Var = this.a;
-        l25Var.b(size);
-        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + l25Var.t, getPaddingBottom() + getPaddingTop() + l25Var.u);
-    }
-
-    public void setMessage(CharSequence charSequence) {
-        l25 l25Var = this.a;
-        l25Var.m = charSequence;
-        l25Var.s = -1;
-        requestLayout();
-    }
-
-    public void setUser(TLObject tLObject) {
-        this.a.c(tLObject);
-        invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        q25 q25Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = q25Var.h0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = q25Var.g0) != null && valueAnimator.isRunning())) {
+                    q25Var.j(q25Var.P);
+                    break;
+                } else {
+                    q25Var.n();
+                    break;
+                }
+                break;
+            default:
+                q25Var.l();
+                break;
+        }
     }
 }

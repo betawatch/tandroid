@@ -1,211 +1,179 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getStickers;
-import org.telegram.tlgen.TLMethod_messages_searchStickerSets;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tgb implements Runnable {
-    public final /* synthetic */ ugb a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class tgb {
+    public final e a;
+    public final long b;
+    public final w51 c;
+    public final q51 d;
+    public final u51 e;
+    public final xgb f;
+    public int g;
+    public long h;
+    public va i;
+    public final ArrayList j = new ArrayList();
+    public final HashSet k = new HashSet();
+    public final long l = System.currentTimeMillis();
+    public boolean m = true;
+    public boolean n;
+    public boolean o;
+    public final sgb p;
 
-    public tgb(ugb ugbVar) {
-        this.a = ugbVar;
+    /* JADX WARN: Type inference failed for: r2v0, types: [java.lang.Runnable, sgb] */
+    public tgb(e eVar, long j) {
+        final byte b = 1;
+        final byte b2 = 0;
+        ?? r2 = new Runnable(this) { // from class: sgb
+            public final /* synthetic */ tgb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                tgb tgbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        tgbVar.a();
+                        break;
+                    default:
+                        if (!tgbVar.n && !tgbVar.o && tgbVar.m) {
+                            tgbVar.n = true;
+                            va vaVar = tgbVar.i;
+                            if (vaVar != null) {
+                                vaVar.a(tgbVar.k);
+                            }
+                            if (tgbVar.e != null) {
+                                tgbVar.c.b();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        this.p = r2;
+        this.a = eVar;
+        this.b = j;
+        Context q = ygb.q(eVar);
+        q51 q51Var = new q51(q, eVar.getResourceProvider());
+        this.d = q51Var;
+        q51Var.a.f(R.raw.stars_topup, 32, 32, null);
+        xgb xgbVar = new xgb(q, eVar.getResourceProvider());
+        this.f = xgbVar;
+        xgbVar.b = 3000L;
+        int i = l8c.pj;
+        h8c resourceProvider = eVar.getResourceProvider();
+        vga vgaVar = new vga((byte) 20);
+        vga vgaVar2 = new vga((byte) 21);
+        int P = n9c.P(i, -1, 0, 0.0f, resourceProvider);
+        vgaVar2.d(P, xgbVar);
+        h9c w = n9c.w(101, xgbVar);
+        w.c(i, -1, 0, 0.0f, resourceProvider);
+        w.n = vgaVar;
+        w.o = vgaVar2;
+        w.m = false;
+        w.g = P;
+        u51 u51Var = new u51(eVar.getResourceProvider(), q, true, false);
+        this.e = u51Var;
+        u51Var.e(xo6.M0(2131744473, null));
+        u51Var.b = new Runnable(this) { // from class: sgb
+            public final /* synthetic */ tgb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                tgb tgbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        tgbVar.a();
+                        break;
+                    default:
+                        if (!tgbVar.n && !tgbVar.o && tgbVar.m) {
+                            tgbVar.n = true;
+                            va vaVar = tgbVar.i;
+                            if (vaVar != null) {
+                                vaVar.a(tgbVar.k);
+                            }
+                            if (tgbVar.e != null) {
+                                tgbVar.c.b();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        u51Var.addView(xgbVar, mgf.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        u51Var.e.setPadding(cn.M(12.0f), cn.M(8.0f), cn.M(30.0f), cn.M(8.0f));
+        q51Var.setButton(u51Var);
+        w51 b3 = d61.b0(eVar).b(q51Var, -1);
+        this.c = b3;
+        b3.s = false;
+        b3.k(true);
+        b3.w = new Runnable(this) { // from class: sgb
+            public final /* synthetic */ tgb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b2;
+                tgb tgbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        tgbVar.a();
+                        break;
+                    default:
+                        if (!tgbVar.n && !tgbVar.o && tgbVar.m) {
+                            tgbVar.n = true;
+                            va vaVar = tgbVar.i;
+                            if (vaVar != null) {
+                                vaVar.a(tgbVar.k);
+                            }
+                            if (tgbVar.e != null) {
+                                tgbVar.c.b();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        cn.r(r2);
+        cn.h3(r2, 3000L);
     }
 
     public final void a() {
-        ugb ugbVar = this.a;
-        if (ugbVar.R) {
+        if (this.n || this.o) {
             return;
         }
-        ugbVar.R = true;
-        ugbVar.J.clear();
-        ugbVar.K.clear();
-        ugbVar.G.clear();
-        ugbVar.F.clear();
-        ugbVar.H.clear();
-        ugbVar.I.clear();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
-    
-        if (r14.charAt(r7) <= 57343) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
-    
-        if (r14.charAt(r7) != 9794) goto L28;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        int C1;
-        HashMap hashMap;
-        int C12;
-        int i3;
-        String str;
-        ugb ugbVar = this.a;
-        HashMap hashMap2 = ugbVar.H;
-        HashMap hashMap3 = ugbVar.I;
-        HashMap hashMap4 = ugbVar.J;
-        ArrayList arrayList = ugbVar.G;
-        ric ricVar = ugbVar.e;
-        int i4 = ugbVar.c;
-        if (TextUtils.isEmpty(ugbVar.S)) {
-            return;
+        this.o = true;
+        ArrayList arrayList = this.j;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        cm2 progressDrawable = ricVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        ugbVar.R = false;
-        int i5 = ugbVar.Q + 1;
-        ugbVar.Q = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = uz6.e0(i4).e0;
-        if (ugbVar.S.length() <= 14) {
-            String str2 = ugbVar.S;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
-                        }
-                    } else {
-                        i3 = length;
-                    }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
-                        }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
-                    }
-                } else {
-                    i3 = length;
-                }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
-                } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
-                }
-            }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
-                }
-                hashMap4.put(arrayList2, ugbVar.S);
-                ugbVar.K.add(arrayList2);
-            }
-        } else {
-            i = i4;
-            i2 = 1;
+        if (this.e != null) {
+            this.c.b();
         }
-        if (hashMap5 != null && !hashMap5.isEmpty() && ugbVar.S.length() > i2) {
-            String[] H0 = bm.H0();
-            if (!Arrays.equals(ricVar.a.b(), H0)) {
-                uz6.e0(i).P(H0, false);
-            }
-            ricVar.a.i(H0);
-            uz6.e0(i).X(ricVar.a.b(), ugbVar.S, false, new wf(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList u0 = uz6.e0(i).u0(0);
-        int size2 = u0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i11);
-            int C13 = bm.C1(tL_messages_stickerSet.set.title, ugbVar.S);
-            if (C13 >= 0) {
-                if (C13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(C13 - 1) != ' ') {
-                    }
-                } else {
-                    hashMap = hashMap4;
-                }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(C13));
-            } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (C12 = bm.C1(str3, ugbVar.S)) >= 0 && (C12 == 0 || tL_messages_stickerSet.set.short_name.charAt(C12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
-                }
-            }
-            i11++;
-            hashMap4 = hashMap;
-        }
-        HashMap hashMap6 = hashMap4;
-        ArrayList u02 = uz6.e0(i).u0(3);
-        int size3 = u02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) u02.get(i12);
-            int C14 = bm.C1(tL_messages_stickerSet2.set.title, ugbVar.S);
-            if (C14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (C1 = bm.C1(str4, ugbVar.S)) >= 0 && (C1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(C1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (C14 == 0 || tL_messages_stickerSet2.set.title.charAt(C14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(C14));
-            }
-        }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            ricVar.b(true);
-        }
-        TLMethod_messages_searchStickerSets tLMethod_messages_searchStickerSets = new TLMethod_messages_searchStickerSets();
-        tLMethod_messages_searchStickerSets.q = ugbVar.S;
-        ugbVar.O = ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_searchStickerSets, new nwa(this, tLMethod_messages_searchStickerSets, (byte) 12));
-        if (sy3.h(ugbVar.S)) {
-            TLMethod_messages_getStickers tLMethod_messages_getStickers = new TLMethod_messages_getStickers();
-            tLMethod_messages_getStickers.emoticon = ugbVar.S;
-            tLMethod_messages_getStickers.hash = 0L;
-            ugbVar.P = ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getStickers, new fv0((Object) this, (Object) tLMethod_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 27));
-        }
-        ugbVar.f();
     }
 }

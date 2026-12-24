@@ -1,64 +1,164 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nj7 implements tw7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ek7 e;
-    public final /* synthetic */ pk7 f;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nj7(pk7 pk7Var, int i, int i2, int i3, long j, ek7 ek7Var) {
-        this.f = pk7Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = ek7Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nj7 extends FrameLayout implements f38, e8c {
+    public static final kj7 n;
+    public static final kj7 r;
+    public final int a;
+    public final yg0 b;
+    public final p5b c;
+    public final TextView d;
+    public final le0 e;
+    public final rlb f;
+    public TLObject h;
+
+    static {
+        int i = l8c.s6;
+        n = new kj7(R.drawable.msg_mini_checks, i);
+        r = new kj7(R.drawable.mini_checklist_done_outline, i);
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = xw7.H;
-        ek7 ek7Var = this.e;
-        int i4 = this.a;
-        pk7 pk7Var = this.f;
-        int i5 = xw7.G;
-        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
-            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
-                pk7Var.getNotificationCenter().n(this, i5);
-                pk7Var.getNotificationCenter().n(this, i3);
-                if (ek7Var != null) {
-                    ek7Var.a();
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int intValue = ((Integer) objArr[1]).intValue();
-        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
-        int intValue2 = ((Integer) objArr[4]).intValue();
-        byte b = this.b;
-        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
-            pk7Var.getNotificationCenter().n(this, i5);
-            pk7Var.getNotificationCenter().n(this, i3);
-            if (ek7Var != null) {
-                ek7Var.e();
-                return;
-            }
-            return;
-        }
-        int i6 = this.c;
-        long j = this.d;
-        if (i6 != 0) {
-            pk7Var.j3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+    public nj7(Context context) {
+        super(context);
+        this.a = hwc.w0;
+        this.e = new le0((h8c) null);
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(18.0f));
+        p5b p5bVar = new p5b(context);
+        this.c = p5bVar;
+        p5bVar.setTextSize(16);
+        p5bVar.setEllipsizeByGradient(!xo6.a0);
+        p5bVar.setImportantForAccessibility(2);
+        n9c.W(p5bVar, l8c.y8, null);
+        p5bVar.setGravity(xo6.a0 ? 5 : 3);
+        this.f = new rlb(this);
+        p5bVar.setDrawablePadding(cn.M(3.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        n9c.X(textView, l8c.s6, null);
+        textView.setGravity(xo6.a0 ? 5 : 3);
+        if (xo6.a0) {
+            addView(yg0Var, mgf.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(p5bVar, mgf.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, mgf.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
         } else {
-            pk7Var.j3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+            addView(yg0Var, mgf.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+            addView(p5bVar, mgf.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+            addView(textView, mgf.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+        }
+    }
+
+    public final void a(TLObject tLObject, int i, boolean z) {
+        this.h = tLObject;
+        pn a = this.f.a(tLObject, l8c.v0(null, l8c.t9, false), false);
+        p5b p5bVar = this.c;
+        p5bVar.i(a);
+        if (tLObject != null) {
+            le0 le0Var = this.e;
+            le0Var.o(tLObject);
+            this.b.m(xz5.m(this.a, 1, tLObject), "50_50", le0Var, tLObject);
+            p5bVar.l(j03.o(tLObject), false);
+        }
+        TextView textView = this.d;
+        if (i <= 0) {
+            textView.setVisibility(8);
+            p5bVar.setTranslationY(cn.M(9.0f));
+        } else {
+            textView.setText(TextUtils.concat((z ? r : n).a(getContext(), null), xo6.O(i)));
+            textView.setVisibility(0);
+            p5bVar.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.t9));
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.v5) {
+            TLRPC.User user = (TLRPC.User) objArr[0];
+            TLObject tLObject = this.h;
+            TLRPC.User user2 = tLObject instanceof TLRPC.User ? (TLRPC.User) tLObject : null;
+            if (user2 == null || user == null || user2.id != user.id) {
+                return;
+            }
+            this.h = user;
+            this.c.i(this.f.a(user, l8c.v0(null, l8c.t9, false), true));
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.a.a();
+        j38.f(this.a).b(this, j38.v5);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a.b();
+        j38.f(this.a).n(this, j38.v5);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String a0 = xo6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
+        TextView textView = this.d;
+        if (textView.getVisibility() == 0) {
+            StringBuilder l = y50.l(a0, " ");
+            l.append((Object) textView.getText());
+            a0 = l.toString();
+        }
+        accessibilityNodeInfo.setText(a0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        rlb rlbVar = this.f;
+        if (rlbVar != null) {
+            try {
+                pn pnVar = rlbVar.a;
+                if (pnVar != null) {
+                    int v0 = l8c.v0(null, l8c.t9, false);
+                    Integer num = pnVar.J;
+                    if (num == null || num.intValue() == v0) {
+                        return;
+                    }
+                    pnVar.k(Integer.valueOf(v0));
+                    p5b p5bVar = this.c;
+                    if (p5bVar != null) {
+                        p5bVar.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
         }
     }
 }

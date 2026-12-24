@@ -1,24 +1,64 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.util.Base64;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public enum nd0 {
-    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
-    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
-    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
-    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
-    n(R.drawable.msg_mention, "MENTION", "Mention"),
-    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
-
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nd0 {
     public final String a;
-    public final int b;
-    public final int c;
+    public final byte[] b;
+    public final v39 c;
 
-    nd0(int i, String str, String str2) {
-        this.a = str2;
-        this.b = r2;
-        this.c = i;
+    public nd0(String str, byte[] bArr, v39 v39Var) {
+        this.a = str;
+        this.b = bArr;
+        this.c = v39Var;
+    }
+
+    public static bb7 a() {
+        bb7 bb7Var = new bb7((byte) 8);
+        bb7Var.d = v39.a;
+        return bb7Var;
+    }
+
+    public final nd0 b(v39 v39Var) {
+        bb7 a = a();
+        a.r0(this.a);
+        if (v39Var == null) {
+            uod.j("Null priority");
+            return null;
+        }
+        a.d = v39Var;
+        a.c = this.b;
+        return a.o();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof nd0) {
+            nd0 nd0Var = (nd0) obj;
+            if (this.a.equals(nd0Var.a) && Arrays.equals(this.b, nd0Var.b) && this.c.equals(nd0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        byte[] bArr = this.b;
+        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
+        StringBuilder sb = new StringBuilder("TransportContext(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.c);
+        sb.append(", ");
+        return y50.k(sb, encodeToString, ")");
     }
 }

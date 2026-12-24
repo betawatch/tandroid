@@ -1,36 +1,55 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ox8 extends us5 {
-    public final String b;
-    public final byte[] c;
+public final class ox8 extends wcc {
+    public static final Object j = new Object();
+    public final s67 e;
+    public final boolean f;
+    public final boolean g;
+    public final m67 h;
+    public final long i;
 
-    public ox8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
+    public ox8(px8 px8Var) {
+        this.e = px8Var.u();
+        this.f = px8Var.c0();
+        this.g = px8Var.u0();
+        this.h = px8Var.P0() ? m67.f : null;
+        this.i = ayc.X(px8Var.z());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ox8.class != obj.getClass()) {
-            return false;
-        }
-        ox8 ox8Var = (ox8) obj;
-        return this.b.equals(ox8Var.b) && Arrays.equals(this.c, ox8Var.c);
+    @Override // wcc
+    public final int b(Object obj) {
+        return j != obj ? -1 : 0;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + xu2.h(527, 31, this.b);
+    @Override // wcc
+    public final tcc f(int i, tcc tccVar, boolean z) {
+        ha haVar = ha.c;
+        Object obj = j;
+        tccVar.h(obj, obj, 0, this.i, 0L, false);
+        return tccVar;
     }
 
-    @Override // us5
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
+    @Override // wcc
+    public final int h() {
+        return 1;
+    }
+
+    @Override // wcc
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override // wcc
+    public final vcc m(int i, vcc vccVar, long j2) {
+        vccVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        vccVar.j = false;
+        return vccVar;
+    }
+
+    @Override // wcc
+    public final int o() {
+        return 1;
     }
 }

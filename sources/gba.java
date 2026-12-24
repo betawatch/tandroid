@@ -1,72 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseIntArray;
+import android.os.Bundle;
+import android.view.View;
 import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class gba extends lba {
-    public final /* synthetic */ int l3;
-    public final /* synthetic */ jca m3;
+public final /* synthetic */ class gba implements jo9, lo9, aq3 {
+    public final /* synthetic */ SaveToGallerySettingsActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gba(jca jcaVar, Context context, int i) {
-        super(jcaVar, context);
-        this.m3 = jcaVar;
-        this.l3 = i;
+    public /* synthetic */ gba(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void p0(int i) {
-        jca jcaVar = this.m3;
-        aba abaVar = jcaVar.g0;
-        if (i == 0) {
-            jcaVar.y1 = false;
-            if (jcaVar.a == -1 || abaVar.getVisibility() != 0 || abaVar.getTranslationY() <= (-bm.M(51.0f))) {
+    @Override // jo9
+    public final boolean G(View view) {
+        return false;
+    }
+
+    @Override // aq3
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // jo9
+    public final void f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            saveToGallerySettingsActivity.j0().a = !r9.a;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+            return;
+        }
+        if (i == saveToGallerySettingsActivity.f) {
+            saveToGallerySettingsActivity.j0().b = !r9.b;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+            return;
+        }
+        if (((iba) arrayList.get(i)).a != 1) {
+            if (((iba) arrayList.get(i)).a == 2) {
+                Bundle bundle = new Bundle();
+                bundle.putLong("dialog_id", ((iba) arrayList.get(i)).c.d);
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
                 return;
             }
-            jcaVar.t(abaVar.getTranslationY() > ((float) (-bm.M(16.0f))) ? 0 : 1, 0);
+            if (((iba) arrayList.get(i)).a == 4) {
+                ef efVar = el.L(saveToGallerySettingsActivity.getParentActivity(), xo6.M0(2131747475, null), xo6.M0(2131747476, null), xo6.M0(2131751521, null), new hy9(saveToGallerySettingsActivity, (byte) 16), null).a;
+                efVar.show();
+                efVar.i();
+                return;
+            }
+            return;
         }
+        Bundle bundle2 = new Bundle();
+        bundle2.putBoolean("onlySelect", true);
+        bundle2.putBoolean("checkCanWrite", false);
+        int i2 = saveToGallerySettingsActivity.a;
+        if (i2 == 2) {
+            bundle2.putInt("dialogsType", 6);
+        } else if (i2 == 4) {
+            bundle2.putInt("dialogsType", 5);
+        } else {
+            bundle2.putInt("dialogsType", 4);
+        }
+        bundle2.putBoolean("allowGlobalSearch", false);
+        gq3 gq3Var = new gq3(bundle2);
+        gq3Var.H2 = new gba(saveToGallerySettingsActivity);
+        saveToGallerySettingsActivity.presentFragment(gq3Var);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        int i2;
-        jca jcaVar = this.m3;
-        jcaVar.f();
-        if (!jcaVar.y1) {
-            int H0 = jcaVar.s0.H0();
-            ArrayList arrayList = jcaVar.E0;
-            SparseIntArray sparseIntArray = jcaVar.x0;
-            if (H0 != -1) {
-                if (H0 > ((arrayList.size() <= 40 || jcaVar.D0) ? arrayList.size() + (jcaVar.O0 ? 1 : 0) : 40) && H0 > jcaVar.J0.size()) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i3);
-                        int valueAt = sparseIntArray.valueAt(i3);
-                        b44 b44Var = valueAt >= 0 ? (b44) jcaVar.N0.get(valueAt) : null;
-                        if (b44Var != null) {
-                            boolean z = b44Var.h;
-                            ArrayList arrayList2 = b44Var.c;
-                            int size = z ? arrayList2.size() : Math.min(24, arrayList2.size());
-                            if (H0 > keyAt && H0 <= keyAt + 1 + size) {
-                                x14 x14Var = jcaVar.e0;
-                                x14Var.j(((x14Var.E == null || !x14Var.b0) ? 0 : 1) + (x14Var.y != null ? 1 : 0) + valueAt, true);
-                            }
-                        }
-                        i3++;
-                    }
-                } else {
-                    jcaVar.e0.j(0, true);
-                }
-            }
+    @Override // aq3
+    public final boolean t(gq3 gq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, qkc qkcVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((dt7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
+    }
+
+    @Override // aq3
+    public final boolean v(gq3 gq3Var) {
+        return false;
+    }
+
+    @Override // lo9
+    public final void e() {
+    }
+
+    @Override // lo9
+    public final void j(float f) {
+    }
+
+    @Override // jo9
+    public final void x(View view, float f, float f2) {
+    }
+
+    @Override // lo9
+    public final boolean f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((iba) arrayList.get(i)).a != 2) {
+            return false;
         }
-        jcaVar.B();
-        bm.X3(jcaVar.f0, jcaVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.l3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6, 1.0f, true, true);
-        jcaVar.k();
+        kba kbaVar = ((iba) arrayList.get(i)).c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, xo6.M0(2131751203, null), false, null);
+        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, xo6.M0(2131751465, null), false, null);
+        int i2 = l8c.j7;
+        c2.d(l8c.v0(null, i2, false), l8c.v0(null, i2, false));
+        o8 N = el.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+        c.setOnClickListener(new wf((Object) saveToGallerySettingsActivity, (Object) N, i, (byte) 14));
+        c2.setOnClickListener(new r75(saveToGallerySettingsActivity, N, kbaVar, (byte) 19));
+        return true;
     }
 }

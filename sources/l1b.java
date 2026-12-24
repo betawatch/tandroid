@@ -1,249 +1,180 @@
 // default package
 
-import android.os.Looper;
-import android.util.AndroidRuntimeException;
-import android.view.Choreographer;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class l1b {
-    public static final qv3 o = new qv3((byte) 1);
-    public static final qv3 p = new qv3((byte) 2);
-    public static final qv3 q = new qv3((byte) 3);
-    public static final qv3 r = new qv3((byte) 4);
-    public static final qv3 s = new qv3((byte) 5);
-    public static final qv3 t = new qv3((byte) 6);
-    public static final qv3 u = new qv3((byte) 7);
-    public static final qv3 v = new qv3((byte) 0);
-    public float a;
-    public float b;
-    public boolean c;
-    public final Object d;
-    public final ro4 e;
-    public boolean f;
-    public float g;
-    public float h;
-    public long i;
-    public float j;
-    public final ArrayList k;
-    public final ArrayList l;
-    public m1b m;
-    public float n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class l1b extends to9 {
+    public final Context c;
+    public final qba d;
+    public boolean h;
+    public kza s;
+    public final /* synthetic */ a2b y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final fka n = new fka(this, 20);
+    public final np9 r = new np9();
+    public final m76 w = new m76(new k40(this, 7));
+    public final HashSet x = new HashSet();
 
-    public l1b(Object obj, ro4 ro4Var, int i) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = obj;
-        this.e = ro4Var;
-        if (ro4Var == s || ro4Var == t || ro4Var == u) {
-            this.j = 0.1f;
-            return;
+    public l1b(a2b a2bVar, Context context) {
+        this.y = a2bVar;
+        this.c = context;
+        qba I1 = a2bVar.k1.getMessagesController().I1();
+        this.d = I1;
+        if (a2bVar.k0()) {
+            I1.g(false);
         }
-        if (ro4Var == v) {
-            this.j = 0.00390625f;
-        } else if (ro4Var == q || ro4Var == r) {
-            this.j = 0.00390625f;
-        } else {
-            this.j = 1.0f;
-        }
+        C(true);
+        F(false);
     }
 
-    public final void a(rv3 rv3Var) {
-        ArrayList arrayList = this.k;
-        if (arrayList.contains(rv3Var)) {
-            return;
-        }
-        arrayList.add(rv3Var);
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return true;
     }
 
-    public final void b(sv3 sv3Var) {
-        if (this.f) {
-            xhc.g("Error: Update listeners must be added beforethe animation.");
-            return;
-        }
-        ArrayList arrayList = this.l;
-        if (arrayList.contains(sv3Var)) {
-            return;
-        }
-        arrayList.add(sv3Var);
-    }
-
-    public final void c(float f) {
-        if (this.f) {
-            this.n = f;
-            return;
-        }
-        m1b m1bVar = this.m;
-        if (m1bVar == null) {
-            m1bVar = new m1b(f);
-            this.m = m1bVar;
-        }
-        m1bVar.i = f;
-        h();
-    }
-
-    public final void d() {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
-        }
-        if (this.f) {
-            e(true);
-        }
-    }
-
-    public final void e(boolean z) {
+    public final void E(View view) {
         ArrayList arrayList;
-        int i = 0;
-        this.f = false;
-        ThreadLocal threadLocal = po.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new po());
-        }
-        po poVar = (po) threadLocal.get();
-        poVar.a.remove(this);
-        ArrayList arrayList2 = poVar.b;
-        int indexOf = arrayList2.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList2.set(indexOf, null);
-            poVar.e = true;
-        }
-        this.i = 0L;
-        this.c = false;
-        while (true) {
-            arrayList = this.k;
-            if (i >= arrayList.size()) {
-                break;
+        pba pbaVar;
+        if (view instanceof cm3) {
+            cm3 cm3Var = (cm3) view;
+            long dialogId = cm3Var.getDialogId();
+            int i = 0;
+            while (true) {
+                arrayList = this.f;
+                if (i >= arrayList.size()) {
+                    pbaVar = null;
+                    break;
+                } else {
+                    if (((pba) arrayList.get(i)).a == dialogId) {
+                        pbaVar = (pba) arrayList.get(i);
+                        break;
+                    }
+                    i++;
+                }
             }
-            if (arrayList.get(i) != null) {
-                ((rv3) arrayList.get(i)).a(this, z, this.b, this.a);
+            if (pbaVar == null) {
+                return;
             }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
+            Long valueOf = Long.valueOf(pbaVar.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = pbaVar.a;
+            a2b a2bVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && a2bVar.r1) {
+                    a2bVar.r1(false);
+                }
+            } else {
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !a2bVar.r1) {
+                    a2bVar.r1(true);
+                    t7 t7Var = a2bVar.l0;
+                    if (t7Var != null) {
+                        t7Var.setVisibility(8);
+                    }
+                    t7 t7Var2 = a2bVar.k0;
+                    if (t7Var2 != null) {
+                        t7Var2.setVisibility(8);
+                    }
+                }
             }
+            a2bVar.p1(hashSet.size(), true);
+            boolean z = hashSet.size() > 0;
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    pba pbaVar2 = (pba) arrayList.get(i2);
+                    if (pbaVar2.a != longValue) {
+                        i2++;
+                    } else if (!pbaVar2.b) {
+                        z = false;
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+            }
+            t7 t7Var3 = a2bVar.m0;
+            if (t7Var3 != null) {
+                t7Var3.setVisibility(z ? 8 : 0);
+            }
+            t7 t7Var4 = a2bVar.n0;
+            if (t7Var4 != null) {
+                t7Var4.setVisibility(z ? 0 : 8);
+            }
+            cm3Var.a0(hashSet.contains(Long.valueOf(pbaVar.a)), true);
         }
     }
 
-    public final void f(float f) {
-        if (f > 0.0f) {
-            this.j = f;
-        } else {
-            vi6.i("Minimum visible change must be positive.");
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
         }
     }
 
-    public final void g(float f) {
-        ArrayList arrayList;
-        this.e.b(this.d, f);
-        int i = 0;
-        while (true) {
-            arrayList = this.l;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((sv3) arrayList.get(i)).a(this, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
+    @Override // zo9
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override // zo9
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((pba) arrayList.get(i)).a;
             }
         }
+        return i;
     }
 
-    public final void h() {
-        m1b m1bVar = this.m;
-        if (m1bVar == null) {
-            xhc.g("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
-            return;
-        }
-        double d = (float) m1bVar.i;
-        if (d > this.g) {
-            xhc.g("Final position of the spring cannot be greater than the max value.");
-            return;
-        }
-        if (d < this.h) {
-            xhc.g("Final position of the spring cannot be less than the min value.");
-            return;
-        }
-        double abs = Math.abs(this.j * 0.75f);
-        m1bVar.d = abs;
-        m1bVar.e = abs * 62.5d;
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be started on the main thread");
-        }
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        this.f = true;
-        if (!this.c) {
-            this.b = this.e.a(this.d);
-        }
-        float f = this.b;
-        if (f > this.g || f < this.h) {
-            vi6.i("Starting value need to be in between min value and max value");
-            return;
-        }
-        ThreadLocal threadLocal = po.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new po());
-        }
-        po poVar = (po) threadLocal.get();
-        ArrayList arrayList = poVar.b;
-        if (arrayList.size() == 0) {
-            b57 b57Var = poVar.d;
-            if (b57Var == null) {
-                b57Var = new b57(poVar.c);
-                poVar.d = b57Var;
-            }
-            ((Choreographer) b57Var.c).postFrameCallback((oo) b57Var.d);
-        }
-        if (arrayList.contains(this)) {
-            return;
-        }
-        arrayList.add(this);
+    @Override // zo9
+    public final int d(int i) {
+        return 13;
     }
 
-    public l1b(Object obj, ro4 ro4Var, float f) {
-        this(obj, ro4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-        this.m = new m1b(f);
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        View view = vp9Var.a;
+        if (view instanceof cm3) {
+            cm3 cm3Var = (cm3) view;
+            ArrayList arrayList = this.f;
+            pba pbaVar = (pba) arrayList.get(i);
+            cm3Var.b0(pbaVar.a, pbaVar.d, pbaVar.c(), false, false);
+            cm3Var.v0 = true;
+            cm3Var.a0(this.x.contains(Long.valueOf(pbaVar.a)), false);
+            cm3Var.v2 = i + 1 < arrayList.size();
+        }
     }
 
-    public l1b(to4 to4Var) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = null;
-        this.e = new sn(to4Var, (byte) 1);
-        this.j = 1.0f;
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-    }
-
-    public l1b(Object obj, ro4 ro4Var) {
-        this(obj, ro4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        a2b a2bVar = this.y;
+        int currentAccount = a2bVar.k1.getCurrentAccount();
+        h8c h8cVar = a2bVar.u1;
+        k1b k1bVar = new k1b(this, this.c, currentAccount, h8cVar);
+        k1bVar.setDialogCellDelegate(a2bVar);
+        k1bVar.u0 = true;
+        n9c.h(l8c.X5, h8cVar, k1bVar);
+        return new eo9(k1bVar);
     }
 }

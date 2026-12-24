@@ -1,20 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class m6b {
+    public int a;
+    public int b;
+    public int[] c = null;
+    public byte d = 1;
+    public eyc e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class m6b extends uy0 {
-    public ArrayList R1;
-    public LimitPreviewView S1;
+    public final int a() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[iArr.length - 1] : this.b;
+    }
 
-    public final void U0(long j) {
-        ArrayList arrayList = this.R1;
-        if (arrayList == null || arrayList.isEmpty()) {
-            return;
-        }
-        this.S1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) o40.h(1, arrayList));
+    public final int b() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[0] : this.a;
     }
 }

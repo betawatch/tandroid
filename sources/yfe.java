@@ -1,120 +1,128 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Bundle;
 import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.IOException;
-import java.util.ArrayDeque;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yfe implements pk9, nre, cod {
-    public Object a;
+public final class yfe extends Fragment {
+    public static final /* synthetic */ int d = 0;
+    public int a;
+    public v9e b;
+    public boolean c;
 
-    public /* synthetic */ yfe(Object obj) {
-        this.a = obj;
-    }
-
-    public final void a() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.a;
-        if (arrayDeque.isEmpty()) {
+    public final void a(Task task) {
+        if (this.c) {
             return;
         }
-        throw new IOException("data item not completed, stackSize: " + arrayDeque.size() + " scope: " + c());
-    }
-
-    @Override // pk9
-    public final void accept(Object obj, Object obj2) {
-        i84 i84Var = (i84) this.a;
-        v5f v5fVar = new v5f((TaskCompletionSource) obj2, (byte) 0);
-        the theVar = (the) ((cjf) obj).k();
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        int i = e0e.a;
-        obtain.writeStrongBinder(v5fVar);
-        obtain.writeInt(1);
-        i84Var.writeToParcel(obtain, 0);
-        theVar.a(obtain, 2);
-    }
-
-    public final void b(long j) {
-        long c = c();
-        if (c != j) {
-            if (c != -1) {
-                if (c != -2) {
+        int i = 1;
+        this.c = true;
+        Activity activity = getActivity();
+        activity.getFragmentManager().beginTransaction().remove(this).commit();
+        int i2 = this.a;
+        if (task == null) {
+            ha0.b(activity, i2, 0, new Intent());
+            return;
+        }
+        int i3 = ha0.b;
+        if (activity.isFinishing()) {
+            if (Log.isLoggable("AutoResolveHelper", 3)) {
+                Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
+                return;
+            }
+            return;
+        }
+        Exception exception = task.getException();
+        if (exception instanceof dv9) {
+            try {
+                ((dv9) exception).getStatus().d(activity, i2);
+                return;
+            } catch (IntentSender.SendIntentException e) {
+                if (Log.isLoggable("AutoResolveHelper", 6)) {
+                    Log.e("AutoResolveHelper", "Error starting pending intent!", e);
                     return;
-                } else {
-                    c = -2;
                 }
-            }
-            StringBuilder o = vu8.o(j, "expected non-string scope or scope ", " but found ");
-            o.append(c);
-            throw new IOException(o.toString());
-        }
-    }
-
-    public final long c() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.a;
-        if (arrayDeque.isEmpty()) {
-            return 0L;
-        }
-        return ((Long) arrayDeque.peek()).longValue();
-    }
-
-    public final void d(int i, Object obj, vzf vzfVar) {
-        jxf jxfVar = (jxf) this.a;
-        jxfVar.i(i, 3);
-        vzfVar.g((lwf) obj, jxfVar.a);
-        jxfVar.i(i, 4);
-    }
-
-    public final void e(int i, Object obj, due dueVar) {
-        ffe ffeVar = (ffe) this.a;
-        ffeVar.m(i, 3);
-        dueVar.b((vae) obj, ffeVar.a);
-        ffeVar.m(i, 4);
-    }
-
-    public final void f(int i, Object obj, vzf vzfVar) {
-        lwf lwfVar = (lwf) obj;
-        jxf jxfVar = (jxf) this.a;
-        jxfVar.j((i << 3) | 2);
-        jxfVar.j(lwfVar.a(vzfVar));
-        vzfVar.g(lwfVar, jxfVar.a);
-    }
-
-    public final void g(int i, Object obj, due dueVar) {
-        vae vaeVar = (vae) obj;
-        ffe ffeVar = (ffe) this.a;
-        ffeVar.o((i << 3) | 2);
-        ffeVar.o(vaeVar.b(dueVar));
-        dueVar.b(vaeVar, ffeVar.a);
-    }
-
-    @Override // cod
-    public final void r(Bitmap bitmap) {
-        ((mzf) this.a).e(3, bitmap);
-    }
-
-    @Override // nre
-    public final xte zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            nre nreVar = ((nre[]) this.a)[i];
-            if (nreVar.zzc(cls)) {
-                return nreVar.zzb(cls);
+                return;
             }
         }
-        xhc.g("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+        Intent intent = new Intent();
+        if (task.isSuccessful()) {
+            qi8 qi8Var = (qi8) task.getResult();
+            qi8Var.getClass();
+            Parcel obtain = Parcel.obtain();
+            qi8Var.writeToParcel(obtain, 0);
+            byte[] marshall = obtain.marshall();
+            obtain.recycle();
+            intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
+            i = -1;
+        } else if (exception instanceof cq) {
+            cq cqVar = (cq) exception;
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(cqVar.getStatusCode(), cqVar.getMessage(), null, null));
+        } else {
+            if (Log.isLoggable("AutoResolveHelper", 6)) {
+                Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
+            }
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
+        }
+        ha0.b(activity, i2, i, intent);
     }
 
-    @Override // nre
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (((nre[]) this.a)[i].zzc(cls)) {
-                return true;
-            }
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a = getArguments().getInt("requestCode");
+        if (ha0.a != getArguments().getLong("initializationElapsedRealtime")) {
+            this.b = null;
+        } else {
+            this.b = (v9e) v9e.e.get(getArguments().getInt("resolveCallId"));
         }
-        return false;
+        boolean z = false;
+        if (bundle != null && bundle.getBoolean("delivered")) {
+            z = true;
+        }
+        this.c = z;
+    }
+
+    @Override // android.app.Fragment
+    public final void onPause() {
+        super.onPause();
+        v9e v9eVar = this.b;
+        if (v9eVar == null || v9eVar.b != this) {
+            return;
+        }
+        v9eVar.b = null;
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        v9e v9eVar = this.b;
+        if (v9eVar != null) {
+            v9eVar.b = this;
+            v9eVar.a();
+        } else {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
+            }
+            a(null);
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        bundle.putBoolean("delivered", this.c);
+        v9e v9eVar = this.b;
+        if (v9eVar == null || v9eVar.b != this) {
+            return;
+        }
+        v9eVar.b = null;
     }
 }

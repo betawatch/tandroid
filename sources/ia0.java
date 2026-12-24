@@ -1,43 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ia0 extends b23 {
-    public final String a;
-    public final String b;
-    public final long c;
+public final class ia0 implements y68 {
+    public static final ia0 a = new ia0();
+    public static final jj4 b = jj4.c("rolloutId");
+    public static final jj4 c = jj4.c("parameterKey");
+    public static final jj4 d = jj4.c("parameterValue");
+    public static final jj4 e = jj4.c("variantId");
+    public static final jj4 f = jj4.c("templateVersion");
 
-    public ia0(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof b23) {
-            ia0 ia0Var = (ia0) ((b23) obj);
-            if (this.a.equals(ia0Var.a) && this.b.equals(ia0Var.b) && this.c == ia0Var.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
-        long j = this.c;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Signal{name=");
-        sb.append(this.a);
-        sb.append(", code=");
-        sb.append(this.b);
-        sb.append(", address=");
-        return j47.p(sb, this.c, "}");
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        m4a m4aVar = (m4a) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((ed0) m4aVar).b);
+        ed0 ed0Var = (ed0) m4aVar;
+        z68Var.a(c, ed0Var.c);
+        z68Var.a(d, ed0Var.d);
+        z68Var.a(e, ed0Var.e);
+        z68Var.g(f, ed0Var.f);
     }
 }

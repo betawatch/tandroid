@@ -1,39 +1,97 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class sc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final md0 d;
+    public final int e;
 
-    public final sc0 a() {
-        sc0 sc0Var = new sc0();
-        sc0Var.c = this.c;
-        sc0Var.d = this.d;
-        sc0Var.e = this.e;
-        sc0Var.f = this.f;
-        sc0Var.b = this.b;
-        return sc0Var;
+    public sc0(String str, String str2, String str3, md0 md0Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = md0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
         if (!(obj instanceof sc0)) {
             return false;
         }
         sc0 sc0Var = (sc0) obj;
-        return this.c == sc0Var.c && this.d == sc0Var.d && this.e == sc0Var.e && this.f == sc0Var.f;
+        String str = sc0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        String str3 = sc0Var.b;
+        String str4 = this.b;
+        if (str4 == null) {
+            if (str3 != null) {
+                return false;
+            }
+        } else if (!str4.equals(str3)) {
+            return false;
+        }
+        String str5 = sc0Var.c;
+        String str6 = this.c;
+        if (str6 == null) {
+            if (str5 != null) {
+                return false;
+            }
+        } else if (!str6.equals(str5)) {
+            return false;
+        }
+        md0 md0Var = sc0Var.d;
+        md0 md0Var2 = this.d;
+        if (md0Var2 == null) {
+            if (md0Var != null) {
+                return false;
+            }
+        } else if (!md0Var2.equals(md0Var)) {
+            return false;
+        }
+        int i = sc0Var.e;
+        int i2 = this.e;
+        return i2 == 0 ? i == 0 : j19.c(i2, i);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
+        String str = this.a;
+        int hashCode = ((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003;
+        String str2 = this.b;
+        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        md0 md0Var = this.d;
+        int hashCode4 = (hashCode3 ^ (md0Var == null ? 0 : md0Var.hashCode())) * 1000003;
+        int i = this.e;
+        return hashCode4 ^ (i != 0 ? j19.F(i) : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
+        sb.append(this.a);
+        sb.append(", fid=");
+        sb.append(this.b);
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
+        sb.append(i != 1 ? i != 2 ? "null" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

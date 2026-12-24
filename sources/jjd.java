@@ -1,25 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jjd extends c4 {
-    public static final Parcelable.Creator<jjd> CREATOR = new w47((byte) 24);
-    public final ArrayList a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class jjd {
+    public final av5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public TLRPC.Document e;
+    public Object f;
+    public boolean g;
 
-    public jjd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = vcf.r(parcel, 20293);
-        vcf.p(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public jjd(av5 av5Var, String str) {
+        this.a = av5Var;
+        this.b = str;
     }
 }

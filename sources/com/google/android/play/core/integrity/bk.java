@@ -3,29 +3,29 @@ package com.google.android.play.core.integrity;
 import android.os.Bundle;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 final class bk extends bi {
     final /* synthetic */ bn c;
-    private final ujd d;
+    private final ktd d;
     private final long e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public bk(bn bnVar, TaskCompletionSource taskCompletionSource, long j) {
         super(bnVar, taskCompletionSource);
         this.c = bnVar;
-        this.d = new ujd("OnRequestIntegrityTokenCallback");
+        this.d = new ktd("OnRequestIntegrityTokenCallback");
         this.e = j;
     }
 
-    @Override // com.google.android.play.core.integrity.bi, kjd
+    @Override // com.google.android.play.core.integrity.bi, atd
     public final void c(Bundle bundle) {
         k kVar;
         String str;
         super.c(bundle);
         this.d.b("onRequestExpressIntegrityToken", new Object[0]);
         kVar = this.c.f;
-        bp a = kVar.a(bundle);
+        cq a = kVar.a(bundle);
         if (a != null) {
             this.a.trySetException(a);
             return;

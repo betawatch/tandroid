@@ -1,22 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class v00 extends View {
-    public final /* synthetic */ float a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class v00 implements Map.Entry, Cloneable {
+    public String a;
+    public String b;
+    public w00 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v00(Context context, float f) {
-        super(context);
-        this.a = f;
+    public final Object clone() {
+        try {
+            return (v00) super.clone();
+        } catch (CloneNotSupportedException e) {
+            w5c.m(e);
+            return null;
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && v00.class == obj.getClass()) {
+            v00 v00Var = (v00) obj;
+            String str = this.a;
+            String str2 = v00Var.a;
+            if (str == null ? str2 != null : !str.equals(str2)) {
+                return false;
+            }
+            String str3 = this.b;
+            String str4 = v00Var.b;
+            if (str3 != null) {
+                return str3.equals(str4);
+            }
+            if (str4 == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return hashCode + (str2 != null ? str2.hashCode() : 0);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        String str;
+        String str2 = (String) obj;
+        w00 w00Var = this.c;
+        String str3 = this.a;
+        int c = w00Var.c(str3);
+        String str4 = "";
+        if (c != -1 && (str = w00Var.c[c]) != null) {
+            str4 = str;
+        }
+        int c2 = w00Var.c(str3);
+        if (c2 != -1) {
+            w00Var.c[c2] = str2;
+        }
+        this.b = str2;
+        return str4;
     }
 }

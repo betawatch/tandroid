@@ -1,154 +1,117 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_updateNotifySettings;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wkc extends wdb {
-    public final int a = znc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+public final class wkc extends e {
+    public ukc a;
+    public uo9 b;
+    public long c;
+    public ArrayList d;
+    public HashSet e;
 
-    public wkc(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new ag0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new v49(this, (byte) 23));
+        this.simpleActionBar.setTitle(xo6.M0(2131747474, null));
+        uo9 uo9Var = new uo9(context, null);
+        this.b = uo9Var;
+        uo9Var.z1();
+        this.b.setSectionsDrawBackground(true);
+        th3 th3Var = new th3();
+        th3Var.C = false;
+        th3Var.m = false;
+        this.b.setItemAnimator(th3Var);
+        this.b.setLayoutManager(new di6());
+        uo9 uo9Var2 = this.b;
+        ukc ukcVar = new ukc(this);
+        this.a = ukcVar;
+        uo9Var2.setAdapter(ukcVar);
+        this.b.setOnItemClickListener(new tkc(this));
+        frameLayout.addView(this.b);
+        return this.fragmentView;
     }
 
-    @Override // wdb
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
+    public final void g0(int i) {
+        w58 w58Var = getNotificationsController().k0;
+        w58Var.getClass();
+        String p = h58.p(this.c, i, true);
+        w58Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
+        TLMethod_account_updateNotifySettings tLMethod_account_updateNotifySettings = new TLMethod_account_updateNotifySettings();
+        tLMethod_account_updateNotifySettings.settings = new TLRPC.TL_inputPeerNotifySettings();
+        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
+        tL_inputNotifyForumTopic.peer = getMessagesController().m1(this.c);
+        tL_inputNotifyForumTopic.top_msg_id = i;
+        tLMethod_account_updateNotifySettings.peer = tL_inputNotifyForumTopic;
+        getConnectionsManager().sendRequest(tLMethod_account_updateNotifySettings, new lj2((byte) 0));
     }
 
-    @Override // wdb
-    public final void c(boolean z) {
-        this.b = z;
+    @Override // org.telegram.ui.ActionBar.e
+    public final uo9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
-    @Override // wdb
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = bm.M(8.5f);
-            i = getBounds().top;
+    public final void h0() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        if (this.isPaused || this.a == null) {
+            arrayList = null;
         } else {
-            M = bm.M(9.3f);
-            i = getBounds().top;
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = p0c.a2;
-            paint.setAlpha(xw7.d4);
-        }
-        float M2 = bm.M(3.0f) + i2;
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(M2, f, fArr[0] * bm.p, paint);
-        canvas.drawCircle(bm.M(9.0f) + i2, f, fArr[1] * bm.p, paint);
-        canvas.drawCircle(bm.M(15.0f) + i2, f, fArr[2] * bm.p, paint);
-        f();
-    }
-
-    @Override // wdb
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (xw7.f(this.a).g() && !this.i) {
-                bm.h3(new eyb(this, (byte) 22), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + j;
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                float[] fArr3 = this.c;
-                if (f2 > 0.0f) {
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (f2 <= 320.0f) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
+        arrayList2.clear();
+        arrayList2.add(new vkc(1, null));
+        ArrayList m = getMessagesController().m4.m(-this.c);
+        int i = 0;
+        if (m != null) {
+            int i2 = 0;
+            while (i < m.size()) {
+                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) m.get(i)).id))) {
+                    arrayList2.add(new vkc(2, (TLRPC.TL_forumTopic) m.get(i)));
+                    i2 = 1;
                 }
+                i++;
             }
-            a();
+            i = i2;
+        }
+        if (i != 0) {
+            arrayList2.add(new vkc(3, null));
+            arrayList2.add(new vkc(4, null));
+        }
+        arrayList2.add(new vkc(3, null));
+        ukc ukcVar = this.a;
+        if (ukcVar != null) {
+            ukcVar.E(arrayList, arrayList2);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.c = this.arguments.getLong("dialog_id");
+        h0();
+        return super.onFragmentCreate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

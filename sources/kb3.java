@@ -1,69 +1,66 @@
 // default package
 
-import android.content.Context;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kb3 extends i71 {
-    public final /* synthetic */ lb3 f0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class kb3 implements tn6 {
+    public final /* synthetic */ nb3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kb3(lb3 lb3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.f0 = lb3Var;
+    public /* synthetic */ kb3(nb3 nb3Var) {
+        this.a = nb3Var;
     }
 
-    @Override // i71
-    public final int b() {
-        return xw7.s3;
+    @Override // tn6
+    public final un6 V(wn6 wn6Var, long j, long j2, IOException iOException, int i) {
+        df8 df8Var = (df8) wn6Var;
+        nb3 nb3Var = this.a;
+        lr lrVar = nb3Var.r;
+        qn6 qn6Var = new qn6(df8Var.a, df8Var.b, j);
+        qlb qlbVar = df8Var.d;
+        qn6Var.d = qlbVar.c;
+        qn6Var.e = qlbVar.d;
+        qn6Var.f = j2;
+        qn6Var.g = qlbVar.b;
+        lrVar.t(new rn6(qn6Var), df8Var.c, iOException, true);
+        nb3Var.n.getClass();
+        nb3Var.y(iOException);
+        return bb7.y;
     }
 
-    @Override // i71
-    public final void c(int i, boolean z) {
-        int i2;
-        nb3 nb3Var = (nb3) this.f0.e;
-        if (!z) {
-            nb3Var.u1();
-            return;
+    public final void a() {
+        long j;
+        nb3 nb3Var = this.a;
+        synchronized (x5e.b) {
+            j = x5e.c ? x5e.d : -9223372036854775807L;
         }
-        if (i < 0 || i >= nb3Var.o3.length) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            mb3[] mb3VarArr = nb3Var.o3;
-            i2 = -1;
-            if (i3 >= mb3VarArr.length) {
-                i3 = -1;
-                break;
-            } else if (mb3VarArr[i3].d == i) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 < nb3Var.k3.size()) {
-                ib3 ib3Var = (ib3) nb3Var.k3.get(i4);
-                if (ib3Var != null && ib3Var.a == 2 && ib3Var.h == i3) {
-                    i2 = i4;
-                    break;
-                }
-                i4++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            nb3Var.l1(new te(i2, (byte) 3), 0, true);
-        } else {
-            nb3Var.u1();
-        }
+        nb3Var.N = j;
+        nb3Var.z(true);
     }
 
-    @Override // i71
-    public final int d() {
-        return 10;
+    @Override // tn6
+    public final void l(wn6 wn6Var, long j, long j2, boolean z) {
+        this.a.x((df8) wn6Var, j, j2);
+    }
+
+    @Override // tn6
+    public final void u(wn6 wn6Var, long j, long j2) {
+        df8 df8Var = (df8) wn6Var;
+        nb3 nb3Var = this.a;
+        qn6 qn6Var = new qn6(df8Var.a, df8Var.b, j);
+        qlb qlbVar = df8Var.d;
+        qn6Var.d = qlbVar.c;
+        qn6Var.e = qlbVar.d;
+        qn6Var.f = j2;
+        qn6Var.g = qlbVar.b;
+        rn6 rn6Var = new rn6(qn6Var);
+        nb3Var.n.getClass();
+        nb3Var.r.q(rn6Var, df8Var.c);
+        nb3Var.N = ((Long) df8Var.f).longValue() - j;
+        nb3Var.z(true);
+    }
+
+    @Override // tn6
+    public final void F(wn6 wn6Var, long j, long j2, int i) {
     }
 }

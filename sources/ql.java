@@ -1,70 +1,25 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface ql {
+    void a(w67 w67Var);
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ql extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+    void i(ye3 ye3Var);
 
-    public /* synthetic */ ql(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
-    }
+    void k(pl plVar, int i, long j);
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            case 3:
-                runnable.run();
-                break;
-            case 4:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
-        }
-    }
+    void m(l3d l3dVar);
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setUnderlineText(false);
-                break;
-        }
-    }
+    void o(jd4 jd4Var);
+
+    void onRenderedFirstFrame(pl plVar);
+
+    void onSeekStarted(pl plVar);
+
+    void t(pl plVar, w67 w67Var);
+
+    void v(pl plVar, int i);
+
+    void x(ae4 ae4Var, bm2 bm2Var);
 }

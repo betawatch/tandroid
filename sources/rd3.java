@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class rd3 {
-    public static final og3 a;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        String str;
-        og3 og3Var;
-        int i = ptb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str != null ? Boolean.parseBoolean(str) : false) {
-            if3 if3Var = es3.a;
-            il5 il5Var = kq6.a;
-            il5 il5Var2 = il5Var.e;
-            og3Var = il5Var;
-            if (il5Var == null) {
-                og3Var = qd3.w;
-            }
-        } else {
-            og3Var = qd3.w;
-        }
-        a = og3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class rd3 extends y13 {
+    public dq9 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ td3 c;
+    public int d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rd3(td3 td3Var, y13 y13Var) {
+        super(y13Var);
+        this.c = td3Var;
+    }
+
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.i(null, false, this);
     }
 }

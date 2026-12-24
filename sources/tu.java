@@ -1,150 +1,347 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getWebPage;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class tu extends pbd {
-    public final /* synthetic */ o C0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class tu implements Collection, Set {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tu(o oVar, Activity activity) {
-        super(activity);
-        this.C0 = oVar;
+    public tu(int i) {
+        this.a = mx3.c;
+        this.b = mx3.e;
+        if (i > 0) {
+            this.a = new int[i];
+            this.b = new Object[i];
+        }
     }
 
-    @Override // pbd
-    public final bcd getInstantViewLoader() {
-        byte b = 0;
-        m mVar = this.C0.v0[0];
-        if (mVar.e()) {
-            qw0 webView = mVar.getWebView();
-            bcd bcdVar = mVar.F;
-            if (webView != null) {
-                if (bcdVar != null && (bcdVar.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
-                    mVar.F.d(mVar.getWebView());
-                    return mVar.F;
-                }
-                if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
-                    return mVar.F;
-                }
-                bcd bcdVar2 = mVar.F;
-                if (bcdVar2 != null) {
-                    bcdVar2.a();
-                    bcd bcdVar3 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage = bcdVar3.j;
-                    if (tL_webPage != null) {
-                        dcd.o(tL_webPage);
-                        bcdVar3.j = null;
-                    }
-                    mVar.F = null;
-                }
-                bcd bcdVar4 = new bcd(mVar.M.Y);
-                mVar.F = bcdVar4;
-                qw0 webView2 = mVar.getWebView();
-                if (!bcdVar4.b) {
-                    bcdVar4.b = true;
-                    bcdVar4.d = webView2.getUrl();
-                    bcdVar4.e = webView2.getProgress();
-                    bcdVar4.f = webView2.b;
-                    bcdVar4.l = dcd.e(webView2, new acd(bcdVar4, b));
-                    TLMethod_messages_getWebPage tLMethod_messages_getWebPage = new TLMethod_messages_getWebPage();
-                    tLMethod_messages_getWebPage.url = bcdVar4.d;
-                    tLMethod_messages_getWebPage.hash = 0;
-                    bcdVar4.k = ConnectionsManager.getInstance(bcdVar4.a).sendRequest(tLMethod_messages_getWebPage, new mca(bcdVar4, (byte) 28));
-                }
-                return mVar.F;
-            }
-            if (bcdVar != null) {
-                bcdVar.a();
-                bcd bcdVar5 = mVar.F;
-                TLRPC.TL_webPage tL_webPage2 = bcdVar5.j;
-                if (tL_webPage2 != null) {
-                    dcd.o(tL_webPage2);
-                    bcdVar5.j = null;
-                }
-                mVar.F = null;
-            }
+    @Override // java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        int i;
+        int a;
+        int i2 = this.c;
+        if (obj == null) {
+            a = pfe.a(this, null, 0);
+            i = 0;
         } else {
-            bcd bcdVar6 = mVar.F;
-            if (bcdVar6 != null) {
-                bcdVar6.a();
-                bcd bcdVar7 = mVar.F;
-                TLRPC.TL_webPage tL_webPage3 = bcdVar7.j;
-                if (tL_webPage3 != null) {
-                    dcd.o(tL_webPage3);
-                    bcdVar7.j = null;
+            int hashCode = obj.hashCode();
+            i = hashCode;
+            a = pfe.a(this, obj, hashCode);
+        }
+        if (a >= 0) {
+            return false;
+        }
+        int i3 = ~a;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i4 = 8;
+            if (i2 >= 8) {
+                i4 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i4 = 4;
+            }
+            Object[] objArr = this.b;
+            int[] iArr2 = new int[i4];
+            this.a = iArr2;
+            this.b = new Object[i4];
+            if (i2 != this.c) {
+                wh.b();
+                return false;
+            }
+            if (iArr2.length != 0) {
+                uu.b(0, 0, iArr.length, iArr, iArr2);
+                uu.d(0, objArr.length, 6, objArr, this.b);
+            }
+        }
+        if (i3 < i2) {
+            int[] iArr3 = this.a;
+            int i5 = i3 + 1;
+            uu.b(i5, i3, i2, iArr3, iArr3);
+            Object[] objArr2 = this.b;
+            uu.c(i5, i3, i2, objArr2, objArr2);
+        }
+        int i6 = this.c;
+        if (i2 == i6) {
+            int[] iArr4 = this.a;
+            if (i3 < iArr4.length) {
+                iArr4[i3] = i;
+                this.b[i3] = obj;
+                this.c = i6 + 1;
+                return true;
+            }
+        }
+        wh.b();
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        collection.getClass();
+        int size = collection.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        boolean z = false;
+        if (iArr.length < size) {
+            Object[] objArr = this.b;
+            int[] iArr2 = new int[size];
+            this.a = iArr2;
+            this.b = new Object[size];
+            if (i > 0) {
+                uu.b(0, 0, i, iArr, iArr2);
+                uu.d(0, this.c, 6, objArr, this.b);
+            }
+        }
+        if (this.c != i) {
+            wh.b();
+            return false;
+        }
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            z |= add(it.next());
+        }
+        return z;
+    }
+
+    public final void c(int i) {
+        int i2 = this.c;
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i2 <= 1) {
+            clear();
+            return;
+        }
+        int i3 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i3) {
+                int i4 = i + 1;
+                uu.b(i, i4, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                uu.c(i, i4, i2, objArr2, objArr2);
+            }
+            this.b[i3] = null;
+        } else {
+            int i5 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            int[] iArr2 = new int[i5];
+            this.a = iArr2;
+            this.b = new Object[i5];
+            if (i > 0) {
+                uu.b(0, 0, i, iArr, iArr2);
+                uu.d(0, i, 6, objArr, this.b);
+            }
+            if (i < i3) {
+                int i6 = i + 1;
+                uu.b(i, i6, i2, iArr, this.a);
+                uu.c(i, i6, i2, objArr, this.b);
+            }
+        }
+        if (i2 == this.c) {
+            this.c = i3;
+        } else {
+            wh.b();
+        }
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final void clear() {
+        int i = this.c;
+        if (i != 0) {
+            this.a = mx3.c;
+            this.b = mx3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i == 0) {
+            return;
+        }
+        wh.b();
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return (obj == null ? pfe.a(this, null, 0) : pfe.a(this, obj, obj.hashCode())) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Set) || this.c != ((Set) obj).size()) {
+            return false;
+        }
+        try {
+            int i = this.c;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (!((Set) obj).contains(this.b[i2])) {
+                    return false;
                 }
-                mVar.F = null;
-                return null;
             }
-        }
-        return null;
-    }
-
-    public final void j(float f) {
-        int f2 = fp2.f(this.b0, this.x, this.E);
-        pe0 pe0Var = this.N;
-        pe0Var.a(f2);
-        pe0Var.b(fp2.f(this.b0, this.x, this.E));
-        this.M.invalidate();
-        o oVar = this.C0;
-        ib ibVar = oVar.j0;
-        if (ibVar != null) {
-            ibVar.setOpenProgress(f);
-        }
-        px pxVar = oVar.L;
-        if (pxVar != null) {
-            pxVar.u();
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
         }
     }
 
-    public final void k(boolean z) {
-        if (this.a0 != z) {
-            ValueAnimator valueAnimator = this.x0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.c;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3];
+        }
+        return i2;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.c <= 0;
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new ou(this);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        int a = obj == null ? pfe.a(this, null, 0) : pfe.a(this, obj, obj.hashCode());
+        if (a < 0) {
+            return false;
+        }
+        c(a);
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        collection.getClass();
+        Iterator it = collection.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            z |= remove(it.next());
+        }
+        return z;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        boolean z;
+        collection.getClass();
+        int i = this.c - 1;
+        boolean z2 = false;
+        while (true) {
+            int i2 = -1;
+            if (-1 >= i) {
+                return z2;
             }
-            this.a0 = z;
-            byte b = 0;
-            cu0 cu0Var = this.c0;
-            if (z) {
-                int i = this.d0;
-                int i2 = hqa.k0;
-                if (i != i2) {
-                    this.d0 = i2;
-                    cu0Var.setHint(wi6.a0(null, null, 2131754344, x6a.a().a));
+            Object obj = this.b[i];
+            Collection collection2 = collection;
+            if (collection2 instanceof Collection) {
+                z = collection2.contains(obj);
+            } else {
+                if (!(collection2 instanceof List)) {
+                    Iterator it = collection2.iterator();
+                    int i3 = 0;
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        Object next = it.next();
+                        if (i3 < 0) {
+                            throw new ArithmeticException("Index overflow has happened.");
+                        }
+                        if (q46.a(obj, next)) {
+                            i2 = i3;
+                            break;
+                        }
+                        i3++;
+                    }
+                } else {
+                    i2 = ((List) collection2).indexOf(obj);
                 }
+                z = i2 >= 0;
             }
-            cu0Var.setVisibility(0);
-            this.N.c(true, (this.v0 || z) ? 0.0f : 1.0f);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b0, z ? 1.0f : 0.0f);
-            this.x0 = ofFloat;
-            ofFloat.addUpdateListener(new p7d(this, (byte) 4));
-            this.x0.addListener(new uma((byte) 16, this, z));
-            this.x0.setInterpolator(a73.h);
-            this.x0.setDuration(360L);
-            this.x0.start();
-            bm.r(new jbd(this, b));
-            bm.h3(new jbd(this, b), this.a0 ? 100L : 0L);
-        }
-        ib ibVar = this.C0.j0;
-        if (ibVar != null) {
-            ibVar.setOpened(z);
+            if (!z) {
+                c(i);
+                z2 = true;
+            }
+            i--;
         }
     }
 
-    @Override // pbd, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) this.C0.j0.getLayoutParams()).topMargin = getMeasuredHeight();
+    @Override // java.util.Collection, java.util.Set
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Object[] objArr = this.b;
+        int i = this.c;
+        objArr.getClass();
+        int length = objArr.length;
+        if (i <= length) {
+            Object[] copyOfRange = Arrays.copyOfRange(objArr, 0, i);
+            copyOfRange.getClass();
+            return copyOfRange;
+        }
+        throw new IndexOutOfBoundsException("toIndex (" + i + ") is greater than size (" + length + ").");
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 14);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object obj = this.b[i2];
+            if (obj != this) {
+                sb.append(obj);
+            } else {
+                sb.append("(this Set)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int i = this.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        } else if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        uu.c(0, 0, this.c, this.b, objArr);
+        return objArr;
     }
 }

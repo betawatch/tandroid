@@ -1,90 +1,65 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ca9 extends View {
-    public final qm a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+public final class ca9 implements yl3 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ u89 c;
 
-    public ca9(qa9 qa9Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        if (document != null) {
-            this.a = qm.l(qa9Var.a, 5, document);
-            this.b = null;
-        } else {
-            this.a = null;
-            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
-            this.b = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    public ca9(u89 u89Var, e eVar, Context context) {
+        this.c = u89Var;
+        this.a = eVar;
+        this.b = context;
+    }
+
+    @Override // yl3
+    public final void k(cm3 cm3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().R1().J(cm3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), cm3Var.getDialogId(), new cqb(this.c));
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qm qmVar = this.a;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
+    @Override // yl3
+    public final boolean l() {
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        qm qmVar = this.a;
-        if (qmVar != null) {
-            qmVar.o(this);
+    @Override // yl3
+    public final void r() {
+        e eVar = this.a;
+        upb R1 = eVar.getMessagesController().R1();
+        ArrayList arrayList = R1.h;
+        if (arrayList.isEmpty()) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f = this.d ? 1.0f : 0.0f;
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = ho4.z(f, f3, 0.35f, f3);
+        boolean z = R1.D(0, km3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = km3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
+            if (!z || R1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
             }
-            this.c = f;
-            invalidate();
         }
-        float interpolation = (1.0f - (a73.g.getInterpolation(this.c) * 0.15f)) * bm.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            ea9.b(canvas, drawable);
-        }
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new cqb(this.c), false);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // yl3
+    public final void o(cm3 cm3Var) {
+    }
+
+    @Override // yl3
+    public final void u(cm3 cm3Var) {
+    }
+
+    @Override // yl3
+    public final void v(cm3 cm3Var) {
     }
 }

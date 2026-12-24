@@ -1,27 +1,18 @@
 // default package
 
-import android.text.Editable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uw3 implements cqc {
-    public final /* synthetic */ zw3 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public final class uw3 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
+    public int e;
 
-    public /* synthetic */ uw3(zw3 zw3Var, int i, int i2) {
-        this.a = zw3Var;
-        this.b = i;
-        this.c = i2;
-    }
-
-    @Override // cqc
-    public final void a(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        zw3 zw3Var = this.a;
-        Editable text = zw3Var.getText();
-        int i = this.b;
-        text.replace(i, this.c, charSequence);
-        zw3Var.setSelection(i, charSequence.length() + i);
+    public uw3(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 }

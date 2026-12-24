@@ -3,36 +3,36 @@ package com.google.android.recaptcha.internal;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzfe extends lsb implements ow4 {
+final class zzfe extends i0c implements q15 {
     final /* synthetic */ zzyg zza;
     final /* synthetic */ zzfp zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfe(zzyg zzygVar, zzfp zzfpVar, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzfe(zzyg zzygVar, zzfp zzfpVar, x13 x13Var) {
+        super(2, x13Var);
         this.zza = zzygVar;
         this.zzb = zzfpVar;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        return new zzfe(this.zza, this.zzb, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        return new zzfe(this.zza, this.zzb, x13Var);
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfe) create((zzgr) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzfe) create((zzgr) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
-    @Override // yg0
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
-        jcf.b(obj);
+        jmf.b(obj);
         try {
             zzyg zzygVar = this.zza;
             List<zzyi> zzk = zzygVar.zzk();
-            int b = ss6.b(eo2.c(zzk, 10));
+            int b = uy6.b(lq2.c(zzk, 10));
             if (b < 16) {
                 b = 16;
             }
@@ -43,7 +43,7 @@ final class zzfe extends lsb implements ow4 {
             zzfp zzfpVar = this.zzb;
             zzfp.zze(zzfpVar).zzb(linkedHashMap);
             zzfp.zzb(zzfpVar).zze(zzygVar);
-            return emc.a;
+            return nuc.a;
         } catch (zzcg e) {
             throw e;
         } catch (Exception e2) {

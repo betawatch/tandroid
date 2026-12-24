@@ -3,154 +3,139 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class td8 extends View {
-    public final Paint E;
-    public boolean F;
-    public boolean G;
-    public int a;
-    public final k0c b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
-    public final fm h;
-    public final fm n;
-    public int r;
-    public int s;
+public final class td8 extends cb4 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
     public int w;
     public int x;
-    public RadialGradient y;
+    public final /* synthetic */ xub y;
 
-    public td8(Context context, k0c k0cVar) {
-        super(context);
-        this.c = 0.0f;
-        a73 a73Var = a73.h;
-        this.h = new fm(this, 350L, a73Var);
-        this.n = new fm(this, 350L, a73Var);
-        this.E = new Paint(1);
-        this.b = k0cVar;
-        this.a = p0c.u0(p0c.m8, k0cVar);
-        b(-1, -1, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public td8(xub xubVar, Context context, oo4 oo4Var) {
+        super(context, oo4Var);
+        this.y = xubVar;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(cn.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
-    public final void b(int i, int i2, boolean z) {
-        gk7 gk7Var;
-        fk7 fk7Var = null;
-        if (i2 >= 0 && i >= 0 && (gk7Var = pk7.u1(i).I3) != null) {
-            fk7Var = gk7Var.d(i2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.y.W1) {
+            return false;
         }
-        c(fk7Var, z);
-    }
-
-    public final void c(fk7 fk7Var, boolean z) {
-        this.d = false;
-        k0c k0cVar = this.b;
-        if (fk7Var == null) {
-            this.d = true;
-            int u0 = p0c.u0(p0c.m8, k0cVar);
-            this.f = u0;
-            this.e = u0;
-        } else {
-            boolean a = k0cVar != null ? k0cVar.a() : p0c.I.o();
-            this.e = fk7Var.c(a);
-            this.f = fk7Var.d(a);
-        }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
         Canvas canvas2;
-        int u0;
-        boolean z = this.d;
-        fm fmVar = this.n;
-        fm fmVar2 = this.h;
-        if (z && (this.e != (u0 = p0c.u0(p0c.m8, this.b)) || this.f != u0)) {
-            this.f = u0;
-            this.e = u0;
-            fmVar2.a(u0, true);
-            fmVar.a(u0, true);
-        }
-        int a = fmVar2.a(this.e, false);
-        int a2 = fmVar.a(this.f, false);
-        RadialGradient radialGradient = this.y;
-        Paint paint = this.E;
-        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
-            this.w = getWidth();
-            this.x = getHeight();
-            float f = this.w;
-            float f2 = f / 2.0f;
-            float f3 = this.x;
-            float f4 = f3 * 0.4f;
-            Typeface typeface = bm.a;
-            float f5 = f - 0.0f;
-            float f6 = f3 - 0.0f;
-            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
-            this.s = a2;
-            this.r = a;
-            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.y = radialGradient2;
-            paint.setShader(radialGradient2);
-            a();
-        }
-        if (this.c >= 1.0f || this.F) {
-            canvas2 = canvas;
+        int measuredWidth;
+        float measuredWidth2;
+        int measuredHeight;
+        float measuredHeight2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        xub xubVar = this.y;
+        jb4 jb4Var = xubVar.n0;
+        if (jb4Var == null || jb4Var.r || !jb4Var.n) {
+            i = 0;
+            i2 = 0;
         } else {
-            canvas2 = canvas;
-            canvas2.drawColor(this.a);
+            i = jb4Var.getStickyX();
+            i2 = xubVar.n0.getStickyY();
         }
-        paint.setAlpha(this.F ? xw7.d4 : (int) (this.c * 255.0f));
-        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-    }
-
-    public int getActionBarButtonColor() {
-        int i = p0c.p8;
-        k0c k0cVar = this.b;
-        return fp2.f(this.c, p0c.u0(i, k0cVar), this.d ? p0c.u0(i, k0cVar) : -1);
-    }
-
-    public int getColor() {
-        return fp2.f(this.c, p0c.u0(p0c.m8, this.b), fp2.f(0.75f, this.h.c, this.n.c));
-    }
-
-    public int getTabsViewBackgroundColor() {
-        int i = p0c.m8;
-        k0c k0cVar = this.b;
-        int u0 = bm.B(p0c.u0(i, k0cVar)) > 0.721f ? p0c.u0(p0c.p8, k0cVar) : p0c.a(0.08f, -0.08f, p0c.u0(i, k0cVar));
-        fm fmVar = this.h;
-        int i2 = fmVar.c;
-        fm fmVar2 = this.n;
-        return fp2.f(this.c, u0, bm.B(fp2.f(0.75f, i2, fmVar2.c)) > 0.721f ? p0c.u0(p0c.p6, k0cVar) : p0c.a(0.08f, -0.08f, fp2.f(0.75f, fmVar.c, fmVar2.c)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.G) {
-            i2 = View.MeasureSpec.makeMeasureSpec(bm.M(230.0f) + bm.m, TLObject.FLAG_30);
+        if (i != 0) {
+            this.w = i;
         }
-        super.onMeasure(i, i2);
-    }
-
-    public void setProgressToGradient(float f) {
-        if (Math.abs(this.c - f) > 0.001f) {
-            this.c = f;
-            a();
+        if (i2 != 0) {
+            this.x = i2;
+        }
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = yz6.A(min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = ds1.v(min, 150.0f, f, 0.0f);
             invalidate();
         }
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = yz6.A(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = ds1.v(min, 150.0f, f2, 0.0f);
+            invalidate();
+        }
+        float f3 = this.s;
+        Paint paint = this.h;
+        if (f3 != 0.0f) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            int i3 = this.x;
+            if (i3 == 1) {
+                measuredHeight = cn.M(64.0f);
+            } else if (i3 == 2) {
+                measuredHeight2 = getMeasuredHeight() / 2.0f;
+                float f4 = measuredHeight2;
+                canvas2 = canvas;
+                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
+            } else {
+                measuredHeight = getMeasuredHeight() - cn.M(64.0f);
+            }
+            measuredHeight2 = measuredHeight;
+            float f42 = measuredHeight2;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f5 = this.r;
+        if (f5 != 0.0f) {
+            paint.setAlpha((int) (f5 * 255.0f));
+            int i4 = this.w;
+            if (i4 == 1) {
+                measuredWidth = cn.M(8.0f);
+            } else {
+                if (i4 == 2) {
+                    measuredWidth2 = getMeasuredWidth() / 2.0f;
+                    float f6 = measuredWidth2;
+                    canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+                }
+                measuredWidth = getMeasuredWidth() - cn.M(8.0f);
+            }
+            measuredWidth2 = measuredWidth;
+            float f62 = measuredWidth2;
+            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
+        }
     }
 
-    public void a() {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        xub xubVar = this.y;
+        td8 td8Var = xubVar.v0;
+        if (xubVar.x1 <= 0) {
+            xubVar.x1 = td8Var.getMeasuredWidth();
+        }
+        if (xubVar.y1 <= 0) {
+            xubVar.y1 = td8Var.getMeasuredHeight();
+        }
+        xubVar.B0();
     }
 }

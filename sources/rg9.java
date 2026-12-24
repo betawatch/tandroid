@@ -1,77 +1,127 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tg9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class rg9 extends View {
+    public final int a;
+    public rn b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public /* synthetic */ rg9(tg9 tg9Var, byte b) {
-        this.a = b;
-        this.b = tg9Var;
+    public rg9(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tg9 tg9Var = this.b;
-        switch (b) {
-            case 0:
-                tg9Var.s0 = false;
-                tg9Var.A0 = false;
-                tg9Var.w0 = SystemClock.elapsedRealtime();
-                tg9Var.v0 = true;
-                tg9Var.x0 = false;
-                tg9Var.K.c(false);
-                tg9Var.L.c(false);
-                tg9Var.M.c(false);
-                ((xmb) tg9Var.a).e(true);
-                break;
-            case 1:
-                tg9Var.R = System.currentTimeMillis();
-                tg9Var.S = 0L;
-                tg9Var.s0 = true;
-                ((xmb) tg9Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!tg9Var.s0 && !tg9Var.b()) {
-                    if (!((xmb) tg9Var.a).a.Z()) {
-                        tg9Var.x0 = false;
-                        tg9Var.K.c(false);
-                        tg9Var.L.c(false);
-                        tg9Var.M.c(false);
-                        break;
-                    } else {
-                        tg9Var.A0 = true;
-                        tg9Var.B0 = true;
-                        ((xmb) tg9Var.a).f(new rg9(tg9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!tg9Var.s0 && !tg9Var.b()) {
-                    cnb cnbVar = ((xmb) tg9Var.a).a.C0;
-                    if (cnbVar != null) {
-                        cnbVar.toggleDual();
-                    }
-                    tg9Var.d(360.0f);
-                    tg9Var.x0 = false;
-                    tg9Var.K.c(false);
-                    tg9Var.L.c(false);
-                    tg9Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                tg9Var.R = System.currentTimeMillis();
-                tg9Var.s0 = true;
-                sg9 sg9Var = tg9Var.a;
-                tg9Var.S = 0L;
-                ((xmb) sg9Var).a.K0.a(0L, true);
-                break;
+    public String getKey() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        rn rnVar = this.b;
+        if (rnVar != null) {
+            rnVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        rn rnVar = this.b;
+        if (rnVar != null) {
+            rnVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        in inVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = rl4.z(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            rn rnVar = this.b;
+            if (rnVar == null || (inVar = rnVar.k) == null || !inVar.A()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            rn rnVar2 = this.b;
+            if (rnVar2 != null) {
+                float f5 = width / 2.0f;
+                rnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                xg9.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+            return;
+        }
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = rn.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
         }
     }
 }

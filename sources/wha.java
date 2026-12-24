@@ -1,40 +1,19 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class wha extends xha {
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wha implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pia b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ TLMethod_messages_editMessage e;
-
-    public /* synthetic */ wha(pia piaVar, TLRPC.TL_error tL_error, e eVar, TLMethod_messages_editMessage tLMethod_messages_editMessage, byte b) {
-        this.a = b;
-        this.b = piaVar;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = tLMethod_messages_editMessage;
+    public wha(ik9 ik9Var, long j, long j2, long j3, long j4) {
+        super(ik9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLMethod_messages_editMessage tLMethod_messages_editMessage = this.e;
-        e eVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        pia piaVar = this.b;
-        switch (b) {
-            case 0:
-                dk.c0(piaVar.currentAccount, tL_error, eVar, tLMethod_messages_editMessage, new Object[0]);
-                break;
-            default:
-                dk.c0(piaVar.currentAccount, tL_error, eVar, tLMethod_messages_editMessage, new Object[0]);
-                break;
-        }
+    @Override // xha
+    public final xha a() {
+        return new wha(this.a, this.b, 0L, this.d, this.e);
     }
 }

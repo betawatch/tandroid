@@ -1,43 +1,28 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gtb implements l96, Serializable {
-    public yv4 a;
-    public volatile Object b;
-    public final Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class gtb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public gtb(yv4 yv4Var) {
-        yv4Var.getClass();
-        this.a = yv4Var;
-        this.b = nm5.d;
-        this.c = this;
-    }
-
-    @Override // l96
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        nm5 nm5Var = nm5.d;
-        if (obj2 != nm5Var) {
-            return obj2;
+    public gtb(h8c h8cVar, Context context, boolean z) {
+        super(context);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        rl4.w(textView, l8c.d5, h8cVar, 1, 20.0f);
+        addView(textView, mgf.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        n9c.X(textView2, l8c.k5, h8cVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, mgf.t(-1, -2, 55, 27, 0, 27, 13));
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == nm5Var) {
-                yv4 yv4Var = this.a;
-                yv4Var.getClass();
-                obj = yv4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
-    }
-
-    public final String toString() {
-        return this.b != nm5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

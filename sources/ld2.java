@@ -1,13 +1,8 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ld2 implements Runnable {
+public final /* synthetic */ class ld2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yd2 b;
 
@@ -18,44 +13,32 @@ public final class ld2 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        boolean H2;
-        switch (this.a) {
+        byte b = this.a;
+        yd2 yd2Var = this.b;
+        switch (b) {
             case 0:
-                rd2 rd2Var = this.b.kb;
-                if (rd2Var != null) {
-                    rd2Var.t();
-                    break;
+                yd2Var.g0 = true;
+                yd2Var.p0();
+                break;
+            case 1:
+                yd2Var.b0 = yd2Var.getMessagesController().N0(Long.valueOf(yd2Var.d0));
+                yd2Var.m0();
+                break;
+            case 2:
+                yd2Var.o0(false);
+                break;
+            case 3:
+                yd2Var.g0 = true;
+                if (yd2Var.b.length() > 0) {
+                    yd2Var.j0(yd2Var.b.getText().toString());
                 }
+                yd2Var.p0();
+                break;
+            case 4:
+                yd2Var.m0();
                 break;
             default:
-                yd2 yd2Var = this.b;
-                ld2 ld2Var = yd2Var.Ob;
-                fc7 fc7Var = yd2Var.T5;
-                if (fc7Var != null && (H2 = yd2Var.H2(fc7Var)) != yd2Var.k3) {
-                    yd2Var.k3 = H2;
-                    if (H2) {
-                        fc7 fc7Var2 = yd2Var.T5;
-                        yd2Var.T5 = null;
-                        yd2Var.K3(fc7Var2, yd2Var.K, yd2Var.F, yd2Var.E, yd2Var.G);
-                    } else {
-                        bm.h3(ld2Var, 1000L);
-                        yd2Var.xb = true;
-                        int M = yd2Var.g7 - bm.M(91.0f);
-                        yd2Var.h3 = new StaticLayout(TextUtils.ellipsize(wi6.M0(2131753951, null), p0c.B2, M, TextUtils.TruncateAt.END), p0c.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    }
-                }
-                if (!yd2Var.k3) {
-                    RectF rectF = yd2Var.f4;
-                    yd2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
-                    if (yd2Var.xb) {
-                        bm.h3(ld2Var, 1000L);
-                        break;
-                    }
-                } else {
-                    yd2Var.invalidate();
-                    yd2Var.xb = false;
-                    break;
-                }
+                yd2Var.o0(true);
                 break;
         }
     }

@@ -1,22 +1,12 @@
 // default package
 
-import java.util.Map;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gp5 extends na {
+    public final String c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class gp5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
-
-    public gp5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
-    }
-
-    public Map a() {
-        return this.c;
+    public gp5(int i, String str) {
+        super(i, true);
+        this.c = str;
     }
 }

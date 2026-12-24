@@ -1,126 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lj5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nj5 b;
-    public final /* synthetic */ String c;
+public final class lj5 implements Runnable {
+    public final /* synthetic */ yl5 a;
 
-    public /* synthetic */ lj5(nj5 nj5Var, String str, byte b) {
-        this.a = b;
-        this.b = nj5Var;
-        this.c = str;
+    public lj5(yl5 yl5Var) {
+        this.a = yl5Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [wi6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v7 */
     @Override // java.lang.Runnable
     public final void run() {
-        String K;
-        String str;
-        ?? r3 = 0;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                nj5 nj5Var = this.b;
-                String str2 = this.c;
-                nj5Var.getClass();
-                bm.g3(new lj5(nj5Var, str2, b));
-                break;
-            case 1:
-                nj5 nj5Var2 = this.b;
-                String str3 = this.c;
-                m6a m6aVar = nj5Var2.f;
-                pj5 pj5Var = nj5Var2.J;
-                m6aVar.g(str3, true, pj5Var.P || pj5Var.Q, true, false, 0L, false, 0, 0);
-                wr3 wr3Var = Utilities.g;
-                lj5 lj5Var = new lj5(nj5Var2, str3, (byte) 2);
-                nj5Var2.h = lj5Var;
-                wr3Var.b(lj5Var);
-                break;
-            default:
-                nj5 nj5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = nj5Var3.r;
-                String lowerCase = str4.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    String S0 = wi6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof TLRPC.User;
-                        if (z) {
-                            TLRPC.User user = (TLRPC.User) tLObject;
-                            str = yx2.m(r3, user.first_name, user.last_name).toLowerCase();
-                            K = moc.p(user);
-                        } else if (tLObject instanceof TLRPC.Chat) {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            String str5 = chat.title;
-                            K = bf2.K(chat, r3);
-                            str = str5;
-                        } else {
-                            i2++;
-                            r3 = 0;
-                        }
-                        String S02 = wi6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z2 = r3;
-                        int i3 = r3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str6 = strArr[i3];
-                                ?? r9 = (str.startsWith(str6) || nu9.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || nu9.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
-                                if (r9 != 0) {
-                                    if (r9 != 1) {
-                                        arrayList3.add(bm.s0(o40.j("@", K), null, "@" + str6));
-                                    } else if (z) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(bm.s0(user2.first_name, user2.last_name, str6));
-                                    } else if (tLObject instanceof TLRPC.Chat) {
-                                        arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str6));
-                                    }
-                                    arrayList2.add(tLObject);
-                                } else {
-                                    z2 = r9;
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r3 = 0;
-                    }
-                    bm.g3(new ui4(nj5Var3, arrayList2, arrayList3, (byte) 23));
-                    break;
-                } else {
-                    bm.g3(new ui4(nj5Var3, new ArrayList(), new ArrayList(), (byte) 23));
-                    break;
+        yl5 yl5Var = this.a;
+        p5b p5bVar = yl5Var.M1;
+        gl5 gl5Var = yl5Var.N1;
+        if (gl5Var == null || yl5Var.L) {
+            return;
+        }
+        fh2 fh2Var = yl5Var.S2;
+        int i = fh2Var != null ? fh2Var.b.schedule_date : yl5Var.b4;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(yl5Var.m1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                gl5Var.l(xo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                gl5Var.l(cn.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && p5bVar.getTag() == null) {
+                    p5bVar.setTag(1);
+                    p5bVar.l(xo6.M0(2131742883, null), false);
                 }
+            }
+            yl5Var.O1.l(xo6.W(3, i, true), false);
+            cn.h3(yl5Var.n4, 1000L);
         }
     }
 }

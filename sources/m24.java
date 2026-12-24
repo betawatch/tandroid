@@ -1,50 +1,20 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m24 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class m24 {
+    public final /* synthetic */ n24 a;
 
-    public /* synthetic */ m24(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    public m24(n24 n24Var) {
+        this.a = n24Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((n54) obj).O(false, z2, z);
-                break;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                break;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                break;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                break;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((vpc) obj, z2, z);
-                break;
-            default:
-                ((awb) ((o2d) obj).c).d(z2, z);
-                break;
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        if ("loaded".equals(str)) {
+            cn.g3(new j24((Object) this, (byte) 1));
         }
     }
 }

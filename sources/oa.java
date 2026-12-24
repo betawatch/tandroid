@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class oa extends ai9 {
+public abstract class oa extends to9 {
     public final ma c = new ma();
 
     public final void E(ArrayList arrayList, ArrayList arrayList2) {
@@ -14,6 +14,6 @@ public abstract class oa extends ai9 {
         ma maVar = this.c;
         maVar.b = arrayList;
         maVar.c = arrayList2;
-        kw7.a(maVar, true).c(this);
+        v28.a(maVar, true).c(this);
     }
 }

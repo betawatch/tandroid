@@ -1,16 +1,55 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tlgen.TLMethod_fragment_getCollectibleInfo;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class w89 {
-    public static final LinkedHashMap a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class w89 extends ClickableSpan {
+    public final /* synthetic */ TLRPC.TL_username a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e99 c;
 
-    static {
-        z78[] z78VarArr = {new z78(n74.r, new i1((byte) 26)), new z78(n74.f, new i1((byte) 0)), new z78(n74.y, new i1((byte) 16)), new z78(n74.s, new i1((byte) 1)), new z78(n74.w, new i1((byte) 3)), new z78(n74.c, new i1((byte) 10)), new z78(n74.n, new i1((byte) 4)), new z78(n74.e, new i1((byte) 12)), new z78(n74.x, new i1((byte) 14)), new z78(n74.b, new i1((byte) 17)), new z78(n74.d, new i1((byte) 22)), new z78(n74.h, new i1((byte) 24))};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(ss6.b(12));
-        ss6.d(linkedHashMap, z78VarArr);
-        a = linkedHashMap;
+    public w89(e99 e99Var, TLRPC.TL_username tL_username, String str) {
+        this.c = e99Var;
+        this.a = tL_username;
+        this.b = str;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        TLRPC.TL_username tL_username = this.a;
+        boolean z = tL_username.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.x5 != this) {
+                profileActivity.T3(this);
+                TLMethod_fragment_getCollectibleInfo tLMethod_fragment_getCollectibleInfo = new TLMethod_fragment_getCollectibleInfo();
+                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                tL_inputCollectibleUsername.username = tL_username.username;
+                tLMethod_fragment_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod_fragment_getCollectibleInfo, new al7(this, tL_username, (byte) 18)), profileActivity.getClassGuid());
+                return;
+            }
+            return;
+        }
+        profileActivity.T3(null);
+        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.I2;
+        if (chat == null || !chat.noforwards) {
+            cn.g(str);
+            profileActivity.P.j(56, 0L, null);
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

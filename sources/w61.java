@@ -1,147 +1,39 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_account_disablePeerConnectedBot;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class w61 implements Iterable, Serializable {
-    public static final w61 c = new w61(my5.b);
-    public static final v61 d;
-    public int a = 0;
-    public final byte[] b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w61 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x61 b;
 
-    static {
-        d = rk.a() ? new gxf((byte) 14) : new rof((byte) 14);
+    public /* synthetic */ w61(x61 x61Var, byte b) {
+        this.a = b;
+        this.b = x61Var;
     }
 
-    public w61(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int i(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        x61 x61Var = this.b;
+        switch (b) {
+            case 0:
+                x61Var.b();
+                break;
+            case 1:
+                TLMethod_account_disablePeerConnectedBot tLMethod_account_disablePeerConnectedBot = new TLMethod_account_disablePeerConnectedBot();
+                int i = x61Var.a;
+                tLMethod_account_disablePeerConnectedBot.peer = pq7.v1(i).m1(x61Var.s);
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_disablePeerConnectedBot, null);
+                pq7.v1(i).c4.edit().remove("dialog_botid" + x61Var.s).remove("dialog_boturl" + x61Var.s).remove("dialog_botflags" + x61Var.s).apply();
+                j38.f(i).k(82, Long.valueOf(x61Var.s));
+                y61.a(i).f = false;
+                break;
+            default:
+                m31.u(x61Var.getContext(), x61Var.y);
+                break;
         }
-        if (i < 0) {
-            xu3.e(ho4.n(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        if (i2 < i) {
-            xu3.e(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
-            return 0;
-        }
-        xu3.e(o40.i(i2, i3, "End index: ", " >= "));
-        return 0;
-    }
-
-    public static w61 j(int i, int i2, byte[] bArr) {
-        i(i, i + i2, bArr.length);
-        return new w61(d.f(i, i2, bArr));
-    }
-
-    public byte c(int i) {
-        return this.b[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof w61) && size() == ((w61) obj).size()) {
-            if (size() == 0) {
-                return true;
-            }
-            if (!(obj instanceof w61)) {
-                return obj.equals(this);
-            }
-            w61 w61Var = (w61) obj;
-            int i = this.a;
-            int i2 = w61Var.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int size = size();
-                if (size > w61Var.size()) {
-                    v3f.b(size, size());
-                    return false;
-                }
-                if (size > w61Var.size()) {
-                    hed.d(w61Var.size(), nu9.m(size, "Ran off end of other: 0, ", ", "));
-                    return false;
-                }
-                byte[] bArr = w61Var.b;
-                int l = l() + size;
-                int l2 = l();
-                int l3 = w61Var.l();
-                while (l2 < l) {
-                    if (this.b[l2] == bArr[l3]) {
-                        l2++;
-                        l3++;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int size = size();
-        int l = l();
-        int i2 = size;
-        for (int i3 = l; i3 < l + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new t61(this);
-    }
-
-    public void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public int l() {
-        return 0;
-    }
-
-    public byte m(int i) {
-        return this.b[i];
-    }
-
-    public int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int size = size();
-        if (size() <= 50) {
-            concat = qef.a(this);
-        } else {
-            int i = i(0, 47, size());
-            concat = qef.a(i == 0 ? c : new u61(this.b, l(), i)).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(size);
-        sb.append(" contents=\"");
-        return o40.l(sb, concat, "\">");
     }
 }

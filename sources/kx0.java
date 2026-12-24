@@ -1,133 +1,77 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.io.File;
-import org.telegram.messenger.NotificationRepeat;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.LaunchActivity;
+import android.app.Activity;
+import java.lang.ref.WeakReference;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kx0 implements Runnable {
+public final class kx0 implements f38, g38 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final Object b;
+    public final Object c;
 
-    public /* synthetic */ kx0(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public kx0(j38 j38Var, f38 f38Var) {
+        this.a = (byte) 2;
+        this.b = new qra(j38Var, this);
+        this.c = new WeakReference(f38Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        File R0;
-        ffd ffdVar;
+    @Override // g38
+    public final void a() {
+        ((qra) this.b).a();
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
         byte b = this.a;
-        char c = 1;
-        int i = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                uz6.e0(i).I0(false, true, null);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onUpdate$13(i);
-                break;
-            case 2:
-                ConnectionsManager.lambda$onSessionCreated$14(i);
-                break;
-            case 3:
-                ConnectionsManager.lambda$onLogout$16(i);
-                break;
-            case 4:
-                try {
-                    en7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-            case 5:
-                String str = LaunchActivity.G1;
-                a.F = true;
-                a.H = 0L;
-                if (VoIPService.getSharedInstance() == null) {
-                    pk7.u1(i).c4 = false;
-                    break;
-                }
-                break;
-            case 6:
-                xw7.f(i).k(29, new Object[0]);
-                break;
-            case 7:
-                int i2 = NotificationRepeat.a;
-                vy7.l0.b(new jy7(vy7.n(i), c == true ? 1 : 0));
-                break;
-            case 8:
-                OpusDred.lambda$prefetch$5(i);
-                break;
-            case 9:
-                OpusDred.lambda$prefetch$6(i);
-                break;
-            case 10:
-                OpusDred.download(i);
-                break;
-            case 11:
-                OpusDred.lambda$prefetch$3(i);
-                break;
-            case 12:
-                PushListenerController.lambda$processRemoteMessage$3(i);
-                break;
-            case 13:
-                PushListenerController.lambda$processRemoteMessage$4(i);
-                break;
-            case 14:
-                long j = i - 864000;
-                try {
-                    R0 = bm.R0();
-                } catch (Throwable th) {
-                    zf4.g(th, true);
-                }
-                if (R0 != null) {
-                    Utilities.clearDir(R0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = pk7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", hqa.G);
-                    edit.apply();
-                    break;
-                }
-                break;
-            case 15:
-                uz6.e0(i).E(5);
-                break;
-            case 16:
-                boolean z = hqa.a;
-                hqa.B0 = i == 1;
-                hqa.E0 = i == 2;
-                pk7.e1().edit().putBoolean("compactMode", hqa.B0).putBoolean("agentBubbles", hqa.E0).apply();
-                p0c.j(false, false);
-                xw7.e().k(xw7.H4, new Object[0]);
-                break;
-            case 17:
-                String q = xr1.q(i, "/");
-                zed.y(q, zed.b.keySet());
-                zed.y(q, zed.c.keySet());
-                zed.y(q, zed.d.keySet());
-                break;
-            default:
-                zed.y(i + "/", zed.b.keySet());
-                for (wed wedVar : zed.a.values()) {
-                    if (wedVar.b == i && wedVar.x.isEmpty() && (ffdVar = wedVar.v) != null) {
-                        ffdVar.n();
-                        ffdVar.f = null;
-                        ffdVar.h = 0;
-                        ffdVar.j = 0;
-                        ffdVar.k = false;
+                if (i == 316) {
+                    int intValue = ((Integer) objArr[0]).intValue();
+                    int[] iArr = (int[]) objArr[2];
+                    if (intValue == 5000) {
+                        j38.e().n(this, j38.m5);
+                        my0 my0Var = (my0) obj2;
+                        if (iArr[0] != 0) {
+                            my0Var.u((jy0) obj, "scan_qr_popup_closed", new JSONObject());
+                            break;
+                        } else {
+                            Activity activity = my0Var.d0;
+                            if (activity != null) {
+                                my0Var.k0 = pd1.q0(activity, 3, new ew6(my0Var));
+                                break;
+                            }
+                        }
                     }
                 }
                 break;
+            case 1:
+                if (i == 284) {
+                    ((ef) obj).dismiss();
+                    j38.e().n(this, i);
+                    cn.h3(new rb5(this, (byte) 29), 100L);
+                    break;
+                }
+                break;
+            default:
+                f38 f38Var = (f38) ((WeakReference) obj2).get();
+                if (f38Var == null) {
+                    tk4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                    a();
+                    break;
+                } else {
+                    f38Var.didReceivedNotification(i, i2, objArr);
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ kx0(f38 f38Var, Object obj, byte b) {
+        this.a = b;
+        this.c = f38Var;
+        this.b = obj;
     }
 }

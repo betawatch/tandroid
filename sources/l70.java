@@ -1,28 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class l70 implements m08 {
-    public static final l70 a = new l70();
-    public static final pe4 b = pe4.c("execution");
-    public static final pe4 c = pe4.c("customAttributes");
-    public static final pe4 d = pe4.c("internalKeys");
-    public static final pe4 e = pe4.c("background");
-    public static final pe4 f = pe4.c("currentProcessDetails");
-    public static final pe4 g = pe4.c("appProcessDetails");
-    public static final pe4 h = pe4.c("uiOrientation");
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        g23 g23Var = (g23) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((ea0) g23Var).a);
-        ea0 ea0Var = (ea0) g23Var;
-        n08Var.a(c, ea0Var.b);
-        n08Var.a(d, ea0Var.c);
-        n08Var.a(e, ea0Var.d);
-        n08Var.a(f, ea0Var.e);
-        n08Var.a(g, ea0Var.f);
-        n08Var.e(h, ea0Var.g);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class l70 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ o70 a;
+
+    public l70(o70 o70Var) {
+        this.a = o70Var;
+    }
+
+    public void onAuthenticationError(int i, CharSequence charSequence) {
+        this.a.a(i, charSequence);
+    }
+
+    public void onAuthenticationFailed() {
+        WeakReference weakReference = ((fm0) this.a).a;
+        if (weakReference.get() == null || !((hm0) weakReference.get()).l) {
+            return;
+        }
+        hm0 hm0Var = (hm0) weakReference.get();
+        px7 px7Var = hm0Var.s;
+        if (px7Var == null) {
+            px7Var = new px7();
+            hm0Var.s = px7Var;
+        }
+        hm0.f(px7Var, Boolean.TRUE);
+    }
+
+    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        BiometricPrompt.CryptoObject cryptoObject;
+        IdentityCredential b;
+        cm0 cm0Var = null;
+        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
+            Cipher d = k93.d(cryptoObject);
+            if (d != null) {
+                cm0Var = new cm0(d);
+            } else {
+                Signature f = k93.f(cryptoObject);
+                if (f != null) {
+                    cm0Var = new cm0(f);
+                } else {
+                    Mac e = k93.e(cryptoObject);
+                    if (e != null) {
+                        cm0Var = new cm0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = l93.b(cryptoObject)) != null) {
+                        cm0Var = new cm0(b);
+                    }
+                }
+            }
+        }
+        int i = Build.VERSION.SDK_INT;
+        int i2 = -1;
+        if (i >= 30) {
+            if (authenticationResult != null) {
+                i2 = n70.a(authenticationResult);
+            }
+        } else if (i != 29) {
+            i2 = 2;
+        }
+        this.a.b(new bm0(cm0Var, i2));
+    }
+
+    public void onAuthenticationHelp(int i, CharSequence charSequence) {
     }
 }

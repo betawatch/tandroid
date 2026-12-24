@@ -1,25 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+import android.text.Layout;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class h2a extends gf3 {
-    @Override // gf3
-    public final void a(Context context, int i, g50 g50Var, Handler handler, j94 j94Var, ArrayList arrayList) {
-        arrayList.add(new g2a(context, this.b, handler, j94Var, g50Var));
+public final class h2a implements nw7 {
+    public final i2a a;
+    public final d3c b;
+
+    public h2a(i2a i2aVar, d3c d3cVar) {
+        this.a = i2aVar;
+        this.b = d3cVar;
     }
 
-    @Override // gf3
-    public final void c(Context context, int i, Handler handler, j94 j94Var, ArrayList arrayList) {
-        vu6 vu6Var = new vu6(context);
-        vu6Var.c = this.b;
-        vu6Var.d = (short) 5000;
-        vu6Var.e = handler;
-        vu6Var.f = j94Var;
-        vu6Var.g = (byte) 50;
-        arrayList.add(new i2a(vu6Var));
+    @Override // nw7
+    public final Layout a() {
+        c3c c3cVar = this.b.b;
+        if (c3cVar == null) {
+            return null;
+        }
+        return c3cVar.a();
+    }
+
+    @Override // nw7
+    public final boolean e() {
+        return this.a.Q;
+    }
+
+    @Override // nw7
+    public final View f() {
+        return null;
+    }
+
+    @Override // nw7
+    public final String g() {
+        return this.a.P;
     }
 }

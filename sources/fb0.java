@@ -1,38 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class fb0 {
-    public final String a;
-    public final ArrayList b;
+public final class fb0 extends e43 {
+    public final int a;
 
-    public fb0(String str, ArrayList arrayList) {
-        if (str == null) {
-            hed.e("Null userAgent");
-            throw null;
-        }
-        this.a = str;
-        this.b = arrayList;
+    public fb0(int i) {
+        this.a = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof fb0)) {
-            return false;
+        if (obj instanceof e43) {
+            if (this.a == ((fb0) ((e43) obj)).a) {
+                return true;
+            }
         }
-        fb0 fb0Var = (fb0) obj;
-        return this.a.equals(fb0Var.a) && this.b.equals(fb0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a;
     }
 
     public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        return xyb.i(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

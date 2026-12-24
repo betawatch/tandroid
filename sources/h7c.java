@@ -1,52 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum h7c extends t9c {
-    public h7c() {
-        super("RCDATAEndTagName", 12);
-    }
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
 
-    public static void e(d7c d7cVar, rl1 rl1Var) {
-        d7cVar.h("</".concat(d7cVar.h.toString()));
-        rl1Var.q();
-        d7cVar.c = t9c.c;
-    }
-
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (rl1Var.o()) {
-            String e = rl1Var.e();
-            d7cVar.i.y(e);
-            d7cVar.h.append(e);
-            return;
-        }
-        char d = rl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (d7cVar.n()) {
-                d7cVar.c = t9c.X;
-                return;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class h7c extends ViewSwitcher {
+    public final void a(CharSequence charSequence, boolean z, boolean z2) {
+        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
+            if (!z) {
+                getCurrentView().setText(charSequence);
             } else {
-                e(d7cVar, rl1Var);
-                return;
+                getNextView().setText(charSequence);
+                showNext();
             }
         }
-        if (d == '/') {
-            if (d7cVar.n()) {
-                d7cVar.c = t9c.f0;
-                return;
-            } else {
-                e(d7cVar, rl1Var);
-                return;
-            }
-        }
-        if (d != '>') {
-            e(d7cVar, rl1Var);
-        } else if (!d7cVar.n()) {
-            e(d7cVar, rl1Var);
+    }
+
+    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        if (view instanceof TextView) {
+            super.addView(view, i, layoutParams);
         } else {
-            d7cVar.k();
-            d7cVar.c = t9c.a;
+            qf8.d();
         }
+    }
+
+    @Override // android.widget.ViewAnimator
+    public TextView getCurrentView() {
+        return (TextView) super.getCurrentView();
+    }
+
+    @Override // android.widget.ViewSwitcher
+    public TextView getNextView() {
+        return (TextView) super.getNextView();
+    }
+
+    public void setText(CharSequence charSequence) {
+        a(charSequence, true, false);
     }
 }

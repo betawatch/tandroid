@@ -1,190 +1,189 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.tlgen.TLMethod_channels_getAdminedPublicChannels;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class pr2 {
-    public static SpannableStringBuilder a(fc7 fc7Var, String str, String str2, boolean z, boolean z2) {
-        TLRPC.Message message = fc7Var.k;
-        TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
-        boolean z3 = qi3.n(message.peer_id) == qi3.n(message.from_id);
-        boolean z4 = tL_messageActionChangeCommunity.community_id == 0;
-        if (z3) {
-            if (z4) {
-                return bm.W2(wi6.M0(z2 ? 2131751824 : z ? 2131751818 : 2131751812, null));
-            }
-            return bm.W2(wi6.a0(null, null, z2 ? 2131751826 : z ? 2131751820 : 2131751814, str));
+public class pr2 extends ReplacementSpan {
+    public int H;
+    public int I;
+    public final byte J;
+    public float K;
+    public float L;
+    public float M;
+    public boolean N;
+    public Paint.FontMetricsInt O;
+    public boolean a;
+    public int b;
+    public Drawable c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public int h;
+    public int n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public int y;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public pr2(int i, Drawable drawable) {
+        this.a = true;
+        this.d = true;
+        this.e = true;
+        this.f = false;
+        this.n = 0;
+        this.x = 1.0f;
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.M = 1.0f;
+        this.c = drawable;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         }
-        if (fc7Var.X3()) {
-            if (z4) {
-                return bm.W2(wi6.M0(z2 ? 2131751822 : z ? 2131751816 : 2131751810, null));
-            }
-            return bm.W2(wi6.a0(null, null, z2 ? 2131751823 : z ? 2131751817 : 2131751811, str));
-        }
-        if (z4) {
-            return bm.W2(wi6.a0(null, null, z2 ? 2131751825 : z ? 2131751819 : 2131751813, str2));
-        }
-        return bm.W2(wi6.a0(null, null, z2 ? 2131751827 : z ? 2131751821 : 2131751815, str2, str));
+        this.J = i;
     }
 
-    public static int b(int i, long j) {
-        TLRPC.Chat M0;
-        long j2;
-        TLRPC.User user;
-        TLRPC.ChatFull N0;
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        if (j > 0) {
-            TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(j));
-            if (Z1 == null) {
-                return 0;
-            }
-            j2 = Z1.linked_community_id;
-            user = Z1;
-            M0 = null;
-        } else {
-            M0 = pk7.u1(i).M0(Long.valueOf(-j));
-            if (M0 == null) {
-                return 0;
-            }
-            j2 = M0.linked_community_id;
-            user = null;
-        }
-        if (j2 != 0 && (N0 = pk7.u1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
-                i2++;
-                TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (qi3.n(communityPeer2.peer) == j) {
-                    return c(M0, user != null ? pk7.u1(i).S0(user.id) : null, user, communityPeer2);
-                }
-            }
-        }
-        return 0;
+    public final void a(int i) {
+        this.h = i;
+        this.e = i < 0;
     }
 
-    public static int c(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        if (user != null) {
-            if (dialog == null) {
-                return 2;
-            }
-        } else {
-            if (chat == null) {
-                return 0;
-            }
-            if (!bf2.j0(chat)) {
-                if (bf2.t0(chat) || communityPeer.can_view_history) {
-                    return 2;
-                }
-                return (!q7e.a(communityPeer.flags, 1) || communityPeer.visible) ? 3 : 4;
+    public final void b(Paint.FontMetricsInt fontMetricsInt) {
+        this.N = true;
+        this.O = fontMetricsInt;
+        if (fontMetricsInt != null) {
+            c(Math.abs(this.O.ascent) + Math.abs(fontMetricsInt.descent));
+            if (this.H == 0) {
+                c(cn.M(20.0f));
             }
         }
-        return 1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006c  */
+    public final void c(int i) {
+        this.H = i;
+        this.c.setBounds(0, 0, i, i);
+    }
+
+    public final void d(float f) {
+        this.r = 0.0f;
+        this.s = f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
+    @Override // android.text.style.ReplacementSpan
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void d(int i, long j, e eVar) {
-        tr5 tr5Var;
-        zv1 zv1Var;
-        int i2;
-        List list = null;
-        if (bm.S1()) {
-            tr5Var = null;
-            zv1Var = null;
-        } else {
-            tr5Var = eVar.getParentLayout();
-            if (tr5Var != null) {
-                List fragmentStack = tr5Var.getFragmentStack();
-                i2 = fragmentStack.size() - 2;
-                while (true) {
-                    if (i2 < 0) {
-                        zv1Var = null;
-                        i2 = -1;
-                        break;
-                    }
-                    e eVar2 = (e) fragmentStack.get(i2);
-                    if (eVar2 instanceof zv1) {
-                        zv1Var = (zv1) eVar2;
-                        if (zv1Var.a() == j) {
-                            break;
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        boolean z;
+        if (this.a) {
+            if (this.d) {
+                int i6 = this.y;
+                if (i6 == 0) {
+                    if (this.f && (paint instanceof TextPaint)) {
+                        i6 = ((TextPaint) paint).linkColor;
+                    } else if (this.e) {
+                        i6 = paint.getColor();
+                        z = true;
+                        if (this.b != i6) {
+                            this.b = i6;
+                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
                         }
+                    } else {
+                        i6 = l8c.v0(null, this.h, false);
                     }
-                    i2--;
                 }
-                list = fragmentStack;
-                boolean U = bf2.U(eVar.getCurrentAccount(), j);
-                if (i2 != -1) {
-                    if (!(eVar instanceof om3)) {
-                        eVar.finishFragment();
-                    }
-                    f(j41.Y(), i, U);
-                    return;
+                z = false;
+                if (this.b != i6) {
                 }
-                for (int size = list.size() - 2; size > i2; size--) {
-                    ((ActionBarLayout) tr5Var).b0((e) list.get(size), false);
-                }
-                eVar.finishFragment();
-                bm.h3(new dq1(i, zv1Var, U), 250L);
-                return;
+            } else {
+                z = false;
             }
-            zv1Var = null;
-        }
-        i2 = -1;
-        boolean U2 = bf2.U(eVar.getCurrentAccount(), j);
-        if (i2 != -1) {
+            canvas.save();
+            Drawable drawable = this.c;
+            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
+            byte b = this.J;
+            if (b != 1) {
+                if (b == 2) {
+                    int h = j19.h(i5, i3, 2, i3);
+                    Drawable drawable2 = this.c;
+                    i7 = h - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
+                } else if (b == 0) {
+                    int i8 = i5 - i3;
+                    int i9 = this.H;
+                    if (i9 == 0) {
+                        i9 = this.c.getIntrinsicHeight();
+                    }
+                    i7 = j19.h(i8, i9, 2, i3) + cn.M(this.n);
+                }
+            }
+            canvas.translate(f + this.r, i7 + this.s);
+            if (this.c != null) {
+                float f2 = this.L;
+                if (f2 != 1.0f || this.M != 1.0f) {
+                    canvas.scale(f2, this.M, 0.0f, r5.getBounds().centerY());
+                }
+                float f3 = this.w;
+                if (f3 != 1.0f) {
+                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
+                }
+                Drawable drawable3 = this.c;
+                if (z) {
+                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
+                } else {
+                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
+                }
+                this.c.draw(canvas);
+            }
+            canvas.restore();
         }
     }
 
-    public static void e(de[] deVarArr, e eVar, int i, TLRPC.Chat chat) {
-        byte b = 0;
-        if (deVarArr[0] != null) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (this.N && this.O != null) {
+            if (fontMetricsInt == null) {
+                fontMetricsInt = new Paint.FontMetricsInt();
+            }
+            Paint.FontMetricsInt fontMetricsInt2 = this.O;
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+            return (int) (Math.abs(this.K) * Math.abs(this.L) * this.H);
         }
-        pk7 u1 = pk7.u1(i);
-        f fVar = new f((Object) deVarArr, (Object) eVar, i, (Object) chat, (byte) 5);
-        TLMethod_channels_getAdminedPublicChannels tLMethod_channels_getAdminedPublicChannels = new TLMethod_channels_getAdminedPublicChannels();
-        tLMethod_channels_getAdminedPublicChannels.for_community_peer = true;
-        int sendRequestTyped = u1.getConnectionsManager().sendRequestTyped(tLMethod_channels_getAdminedPublicChannels, new tc((byte) 0), new xg2(u1, fVar, (byte) 27));
-        ConnectionsManager.getInstance(i).bindRequestToGuid(sendRequestTyped, eVar.getClassGuid());
-        de deVar = new de(3, null, eVar.getContext());
-        deVarArr[0] = deVar;
-        deVar.r(500L);
-        deVarArr[0].setOnCancelListener(new hr2(i, sendRequestTyped, deVarArr, b));
+        int i3 = this.I;
+        float f = this.L;
+        if (i3 != 0) {
+            return (int) (Math.abs(f) * this.I);
+        }
+        float abs = Math.abs(this.K) * Math.abs(f);
+        int i4 = this.H;
+        if (i4 == 0) {
+            i4 = this.c.getIntrinsicWidth();
+        }
+        return (int) (abs * i4);
     }
 
-    public static void f(j41 j41Var, int i, boolean z) {
-        int i2;
-        int i3;
-        String M0;
-        if (i == 2) {
-            i2 = R.raw.timer_toast;
-            i3 = 24;
-        } else {
-            i2 = R.raw.contact_check;
-            i3 = 36;
-        }
-        if (i == 0) {
-            M0 = wi6.M0(2131751899, null);
-        } else if (i == 1) {
-            M0 = wi6.M0(z ? 2131751898 : 2131751897, null);
-        } else {
-            M0 = wi6.M0(2131751896, null);
-        }
-        j41Var.G(i2, i3, M0).j();
+    public pr2(Drawable drawable) {
+        this(0, drawable);
+    }
+
+    public pr2(int i, int i2) {
+        this(i2, a.b.getDrawable(i).mutate());
+    }
+
+    public pr2(int i) {
+        this(i, 0);
     }
 }

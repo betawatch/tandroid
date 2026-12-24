@@ -1,25 +1,22 @@
 // default package
 
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wk9 extends oz2 {
-    public or7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ xk9 c;
-    public int d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wk9 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wk9(xk9 xk9Var, oz2 oz2Var) {
-        super(oz2Var);
-        this.c = xk9Var;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    public wk9(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
+        }
     }
 }

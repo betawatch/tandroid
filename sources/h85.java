@@ -1,89 +1,69 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class h85 implements vpc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h85 implements hg4, ha5, xk0 {
+    public final /* synthetic */ c95 a;
 
-    public /* synthetic */ h85(c cVar, byte b) {
-        this.a = b;
-        this.b = cVar;
+    public /* synthetic */ h85(c95 c95Var) {
+        this.a = c95Var;
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c cVar = this.b;
-        switch (b) {
-            case 0:
-                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
-                cVar.F = -1;
-                if (existingbalance != null) {
-                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
-                    cVar.j = existingbalance.url;
-                }
-                Boolean bool = cVar.i;
-                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
-                    cVar.Z();
-                    break;
-                }
+    @Override // xk0
+    public final void b(bl0 bl0Var, List list) {
+        int i;
+        c95 c95Var = this.a;
+        ArrayList arrayList = c95Var.f2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
                 break;
-            case 1:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                cVar.D = -1;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
-                    sb.append(tL_error != null ? tL_error.text : "NULL_ERROR");
-                    c.o(sb.toString());
-                    cVar.s0();
-                    break;
-                } else {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    if (walletState instanceof TL_wallet.TL_walletState) {
-                        TL_wallet.WalletState walletState2 = cVar.e;
-                        if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
-                            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
-                            TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
-                            if (currentTimeMillis - cVar.k < 30000) {
-                                tL_walletState2.balance = tL_walletState.balance;
-                            } else {
-                                cVar.l = false;
-                            }
-                            cVar.e = walletState;
-                            cVar.b0();
-                            cVar.Z();
-                            cVar.s0();
-                            break;
+            }
+            b69 b69Var = (b69) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    v75 v75Var = (v75) obj;
+                    if (v75Var.h() != null && v75Var.h().equals(b69Var.c)) {
+                        v75Var.h = b69Var;
+                        if (v75Var.f() > j) {
+                            j = v75Var.f();
                         }
                     }
-                    cVar.l = false;
-                    cVar.e = walletState;
-                    cVar.b0();
-                    cVar.Z();
-                    cVar.s0();
                 }
-                break;
-            default:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                cVar.E = -1;
-                if (updates != null) {
-                    Utilities.d.b(new pi4(cVar, updates, (byte) 19));
-                    break;
-                } else {
-                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
-                    sb2.append(tL_error2 != null ? tL_error2.text : "NULL_ERROR");
-                    c.o(sb2.toString());
-                    break;
-                }
+            }
         }
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((v75) obj2).g = j;
+        }
+        cn.g3(new dp4(c95Var, (byte) 26));
+    }
+
+    @Override // ha5
+    public final int i() {
+        return l8c.u0(l8c.V5, this.a.K0);
+    }
+
+    @Override // hg4
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        v4b v4bVar = this.a.u2;
+        if (v4bVar != null) {
+            v4bVar.setTitlesAlpha(f);
+        }
+    }
+
+    @Override // hg4
+    public final void v0(float f, int i) {
     }
 }

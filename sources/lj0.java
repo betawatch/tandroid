@@ -1,9 +1,22 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface lj0 {
-    void b(pj0 pj0Var, List list);
+public abstract class lj0 extends g07 {
+    public int[] H;
+    public final long w;
+    public final long x;
+    public ab7 y;
+
+    public lj0(mc3 mc3Var, sc3 sc3Var, ix4 ix4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(mc3Var, sc3Var, ix4Var, i, obj, j, j2, j5, null);
+        this.w = j3;
+        this.x = j4;
+    }
+
+    public final int d(int i) {
+        int[] iArr = this.H;
+        iArr.getClass();
+        return iArr[i];
+    }
 }

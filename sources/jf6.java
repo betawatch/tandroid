@@ -1,115 +1,82 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class jf6 {
-    public final Thread a;
-    public final ktb b;
-    public final hf6 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    public jf6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, itb itbVar, hf6 hf6Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = hf6Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper == null || itbVar == null || hf6Var == null) {
-            this.b = null;
-        } else {
-            this.b = itbVar.a(looper, new tr3(this, (byte) 1));
-        }
-        this.i = z;
+    public jf6(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
     }
 
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.d.add(new if6(obj));
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
+                break;
+            default:
+                b(false);
+                this.c = true;
+                break;
         }
     }
 
-    public final void b() {
-        if (this.i) {
-            vaf.p(Thread.currentThread() == this.a);
-        }
-        ArrayDeque arrayDeque = this.f;
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        if (this.c != null) {
-            ktb ktbVar = this.b;
-            ktbVar.getClass();
-            Handler handler = ktbVar.a;
-            if (!handler.hasMessages(1)) {
-                jtb a = ktbVar.a(1);
-                Message message = a.a;
-                message.getClass();
-                handler.sendMessageAtFrontOfQueue(message);
-                a.a();
-            }
-        }
-        ArrayDeque arrayDeque2 = this.e;
-        boolean isEmpty = arrayDeque2.isEmpty();
-        arrayDeque2.addAll(arrayDeque);
-        arrayDeque.clear();
-        if (isEmpty) {
-            while (!arrayDeque2.isEmpty()) {
-                ((Runnable) arrayDeque2.peekFirst()).run();
-                arrayDeque2.removeFirst();
-            }
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.J1;
+                        int i2 = launchActivity.I1 + (z ? 1 : -1);
+                        launchActivity.I1 = i2;
+                        if6 if6Var = launchActivity.y0;
+                        if (if6Var != null) {
+                            if6Var.setVisibility(i2 <= 0 ? 0 : 8);
+                        }
+                        launchActivity.getWindow();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    xyc xycVar = (xyc) obj;
+                    if (z) {
+                        i = xycVar.b + 1;
+                        xycVar.b = i;
+                    } else {
+                        i = xycVar.b - 1;
+                        xycVar.b = i;
+                    }
+                    boolean z2 = i > 0;
+                    if (xycVar.a != z2) {
+                        xycVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((red) xycVar.c).b).get();
+                        if (window != null) {
+                            window.getDecorView().setVisibility(z2 ? 8 : 0);
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 
-    public final void c(int i, gf6 gf6Var) {
-        if (this.i) {
-            vaf.p(Thread.currentThread() == this.a);
-        }
-        this.f.add(new ga5((Object) new CopyOnWriteArraySet(this.d), i, (Object) gf6Var, (byte) 6));
-    }
-
-    public final void d() {
-        if (this.i) {
-            vaf.p(Thread.currentThread() == this.a);
-        }
-        synchronized (this.g) {
-            this.h = true;
-        }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            if6 if6Var = (if6) it.next();
-            hf6 hf6Var = this.c;
-            if6Var.d = true;
-            if (hf6Var != null && if6Var.c) {
-                if6Var.c = false;
-                hf6Var.c(if6Var.a, if6Var.b.f());
-            }
-        }
-        this.d.clear();
-    }
-
-    public final void e(int i, gf6 gf6Var) {
-        c(i, gf6Var);
-        b();
-    }
-
-    public jf6(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
+    public jf6(xyc xycVar) {
+        this.d = xycVar;
     }
 }

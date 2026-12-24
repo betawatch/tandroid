@@ -1,70 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qg9 extends FrameLayout {
-    public final ud0 a;
-    public final TextView b;
-    public lg9 c;
+public final class qg9 extends zo9 {
+    public final /* synthetic */ kh9 c;
 
-    public qg9(int i, k0c k0cVar, Context context) {
-        super(context);
-        this.a = new ud0(i, this, bm.M(24.0f), bm.M(10.0f), bm.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        r1c.X(textView, p0c.y8, k0cVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
-        addView(textView, o6f.g());
+    public qg9(kh9 kh9Var) {
+        this.c = kh9Var;
     }
 
-    public final pmc a(e eVar, long j, int i, byte[] bArr, int i2, cqc cqcVar) {
-        lg9 lg9Var = this.c;
-        if (lg9Var != null) {
-            return lg9Var;
+    @Override // zo9
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        kh9 kh9Var = this.c;
+        ug9 ug9Var = (ug9) kh9Var.n.get(kh9Var.f(i));
+        return (ug9Var.b == null || i != ug9Var.d) ? 1 : 0;
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        kh9 kh9Var = this.c;
+        ug9 ug9Var = (ug9) kh9Var.n.get(kh9Var.f(i));
+        int i2 = vp9Var.f;
+        View view = vp9Var.a;
+        if (i2 != 0) {
+            ((rg9) view).set((TLRPC.Document) ug9Var.c.get((i - ug9Var.d) - (ug9Var.b == null ? 0 : 1)));
+            return;
         }
-        pg9 pg9Var = new pg9(eVar.getCurrentAccount(), eVar.getMessagesController().l1(j), i, bArr, new j69(this, (byte) 9), cqcVar);
-        bm.h3(new j69(pg9Var, (byte) 10), 1000L);
-        lg9 lg9Var2 = new lg9(eVar, new kg9(pg9Var, (byte) 0), i2);
-        this.c = lg9Var2;
-        lg9Var2.g3.r = false;
-        lg9Var2.l(new lk1(this, pg9Var, (byte) 10));
-        return this.c;
+        tg9 tg9Var = (tg9) view;
+        String str = ug9Var.b;
+        int i3 = (kh9Var.x || ug9Var.a != 2) ? 0 : 1;
+        TextView textView = tg9Var.b;
+        TextView textView2 = tg9Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(tg9Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = cn.M(15.0f) + (i3 != 0 ? cn.M(6.0f) + cn.M(20.0f) + cn.M(12.0f) + ((int) Math.ceil(j19.e(textView, textView.getPaint()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - bm.M(11.0f);
-        ud0 ud0Var = this.a;
-        ud0Var.setBounds(width - ((int) ud0Var.c.d.f.a), bm.M(12.0f), getWidth() - bm.M(11.0f), bm.M(24.0f) + bm.M(12.0f));
-        ud0Var.c(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View rg9Var;
+        kh9 kh9Var = this.c;
+        if (i == 0) {
+            rg9Var = new tg9(kh9Var, viewGroup.getContext());
+            rg9Var.setLayoutParams(new hp9(-1, cn.M(44.0f)));
+        } else {
+            rg9Var = new rg9(viewGroup.getContext(), kh9Var.a);
+            rg9Var.setLayoutParams(new hp9(-1, -2));
+        }
+        return new pg9(rg9Var);
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class g4c implements nn7 {
-    public final long a;
+public abstract class g4c {
+    public final pg4[] a;
+    public final boolean b;
+    public final char c;
 
-    public g4c(long j) {
-        this.a = j;
-    }
-
-    @Override // nn7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // nn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public g4c(pg4[] pg4VarArr, boolean z, int i) {
+        this.a = pg4VarArr;
+        boolean z2 = false;
+        if (pg4VarArr != null && z) {
+            z2 = true;
         }
-        return obj != null && g4c.class == obj.getClass() && this.a == ((g4c) obj).a;
+        this.b = z2;
+        this.c = i;
     }
 
-    public final int hashCode() {
-        return m7f.b(this.a) + 527;
+    public static f4c b() {
+        f4c f4cVar = new f4c();
+        f4cVar.b = true;
+        f4cVar.d = (char) 0;
+        return f4cVar;
     }
 
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override // nn7
-    public final void b(v07 v07Var) {
-    }
+    public abstract void c(yb5 yb5Var, TaskCompletionSource taskCompletionSource);
 }

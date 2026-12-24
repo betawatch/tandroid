@@ -1,29 +1,32 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.app.Activity;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class xx1 extends View.AccessibilityDelegate {
-    public final /* synthetic */ byte a = 1;
+public final class xx1 extends p5b {
+    public boolean R0;
+    public final /* synthetic */ yx1 S0;
 
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
-                accessibilityNodeInfo.setClickable(true);
-                accessibilityNodeInfo.setLongClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                if (view.isEnabled()) {
-                    accessibilityNodeInfo.addAction(16);
-                    break;
-                }
-                break;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xx1(yx1 yx1Var, Activity activity) {
+        super(activity);
+        this.S0 = yx1Var;
+        this.R0 = true;
+    }
+
+    @Override // p5b
+    public final void d(int i) {
+        super.d(i);
+        if (this.R0 && getVisibility() == 0) {
+            int M = cn.M(4.0f) + getTextWidth();
+            yx1 yx1Var = this.S0;
+            yx1Var.Z2 = M;
+            NumberTextView numberTextView = yx1Var.Y2;
+            if (numberTextView != null) {
+                numberTextView.setTranslationX(M);
+            }
         }
     }
 }

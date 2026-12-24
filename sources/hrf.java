@@ -1,37 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class hrf extends xxf {
-    private static final hrf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
 
-    static {
-        hrf hrfVar = new hrf();
-        zzb = hrfVar;
-        xxf.e(hrf.class, hrfVar);
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class hrf {
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new hrf();
-        }
-        if (i2 == 4) {
-            return new xre(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

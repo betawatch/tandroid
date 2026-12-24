@@ -1,86 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ux4 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
+public abstract class ux4 implements iha {
+    public final iha a;
 
-    public /* synthetic */ ux4(ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = arrayList;
+    public ux4(iha ihaVar) {
+        this.a = ihaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
-    
-        if (r8.a != 0) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
-    
-        if (r8.a != 0) goto L31;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                mv6 mv6Var = (mv6) obj;
-                mv6 mv6Var2 = (mv6) obj2;
-                if (mv6Var.a != 0) {
-                    break;
-                } else {
-                    break;
-                }
-                int indexOf = arrayList.indexOf(mv6Var);
-                int indexOf2 = arrayList.indexOf(mv6Var2);
-                if (indexOf <= indexOf2) {
-                    if (indexOf >= indexOf2) {
-                        return 0;
-                    }
-                    return -1;
-                }
-                return 1;
-            case 1:
-                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
-                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
-                if (indexOf3 > indexOf4) {
-                    return 1;
-                }
-                return indexOf3 < indexOf4 ? -1 : 0;
-            default:
-                qz6 qz6Var = (qz6) obj;
-                qz6 qz6Var2 = (qz6) obj2;
-                int indexOf5 = arrayList.indexOf(qz6Var.a);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (indexOf5 < 0) {
-                    indexOf5 = Integer.MAX_VALUE;
-                }
-                int indexOf6 = arrayList.indexOf(qz6Var2.a);
-                if (indexOf6 >= 0) {
-                    i = indexOf6;
-                }
-                if (indexOf5 >= i) {
-                    if (indexOf5 <= i) {
-                        int length = qz6Var.b.length();
-                        int length2 = qz6Var2.b.length();
-                        if (length >= length2) {
-                            if (length <= length2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
-        }
+    @Override // iha
+    public final boolean c() {
+        return this.a.c();
+    }
+
+    @Override // iha
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override // iha
+    public hha f(long j) {
+        return this.a.f(j);
+    }
+
+    @Override // iha
+    public long h() {
+        return this.a.h();
     }
 }

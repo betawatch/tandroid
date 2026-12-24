@@ -1,38 +1,18 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vt5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wt5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public abstract class vt5 implements cp4 {
+    public final String a;
+    public final List b;
+    public final boolean c;
 
-    public /* synthetic */ vt5(wt5 wt5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = wt5Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                wt5 wt5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = wt5Var.i.u;
-                String str = wt5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                bm.g3(new vt5(wt5Var, j, j2, (byte) 1));
-                break;
-            default:
-                wt5 wt5Var2 = this.b;
-                xw7.f(wt5Var2.h).k(xw7.Z1, wt5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
-        }
+    public vt5(String str, List list, boolean z) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableList(list);
+        this.c = z;
     }
 }

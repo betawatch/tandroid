@@ -1,115 +1,149 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gl5 extends h2 {
-    public static final /* synthetic */ gm3 E;
-    public static final /* synthetic */ gm3 F;
-    public static final /* synthetic */ gm3 G;
-    public static final /* synthetic */ gm3 x;
-    public static final /* synthetic */ gm3 y;
-    public String e;
-    public String f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public long w;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gl5 extends p5b {
+    public LinearGradient R0;
+    public int S0;
+    public final Matrix T0;
+    public float U0;
+    public float V0;
+    public float W0;
+    public float X0;
+    public float Y0;
+    public long Z0;
+    public final /* synthetic */ yl5 a1;
 
-    static {
-        pb4 pb4Var = new pb4(gl5.class, "HandlerBox.java");
-        x = pb4Var.e(pb4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        y = pb4Var.e(pb4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
-        E = pb4Var.e(pb4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
-        F = pb4Var.e(pb4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        pb4Var.e(pb4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        G = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        HashMap hashMap = new HashMap();
-        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
-        hashMap.put("mp7b", "MPEG-7 binary XML");
-        hashMap.put("mp7t", "MPEG-7 XML");
-        hashMap.put("vide", "Video Track");
-        hashMap.put("soun", "Sound Track");
-        hashMap.put("hint", "Hint Track");
-        hashMap.put("appl", "Apple specific");
-        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        DesugarCollections.unmodifiableMap(hashMap);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl5(yl5 yl5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a1 = yl5Var;
+        this.T0 = new Matrix();
+        this.U0 = -1.0f;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.w = q4f.g(byteBuffer);
-        this.e = q4f.b(byteBuffer);
-        this.h = q4f.g(byteBuffer);
-        this.n = q4f.g(byteBuffer);
-        this.r = q4f.g(byteBuffer);
-        if (byteBuffer.remaining() <= 0) {
-            this.s = false;
-            return;
+    @Override // p5b
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.S0) {
+            float f = textWidth;
+            this.Y0 = 1.3f * f;
+            float textHeight = getTextHeight();
+            float f2 = f * 2.0f;
+            int v0 = l8c.v0(null, l8c.Rh, false);
+            int v02 = l8c.v0(null, l8c.Th, false);
+            int i2 = l8c.Sh;
+            this.R0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{v0, v02, l8c.v0(null, i2, false), l8c.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.R0);
+            this.S0 = textWidth;
         }
-        byte[] bArr = new byte[byteBuffer.remaining()];
-        byteBuffer.get(bArr);
-        try {
-            String str = new String(bArr, "UTF-8");
-            this.f = str;
-            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
-                this.s = false;
-            } else {
-                this.f = xu2.l(1, 0, this.f);
-                this.s = true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
+    @Override // p5b, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        long j;
+        float f2;
+        float f3;
+        float i;
+        float f4;
+        if (this.R0 != null) {
+            yl5 yl5Var = this.a1;
+            fh2 fh2Var = yl5Var.S2;
+            if (fh2Var != null && fh2Var.k()) {
+                long currentTimeMillis = (yl5Var.S2.b.schedule_date * 1000) - ConnectionsManager.getInstance(yl5Var.m1.a).getCurrentTimeMillis();
+                if (currentTimeMillis < 0) {
+                    f = 1.0f;
+                } else if (currentTimeMillis < 5000) {
+                    f = 1.0f - (currentTimeMillis / 5000.0f);
+                }
+                Matrix matrix = this.T0;
+                matrix.reset();
+                matrix.postTranslate((-this.S0) * 0.7f * f, 0.0f);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                j = elapsedRealtime - this.Z0;
+                if (j > 20) {
+                    j = 17;
+                }
+                this.Z0 = elapsedRealtime;
+                f2 = this.W0;
+                if (f2 != 0.0f || this.X0 >= f2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    this.W0 = secureRandom.nextInt(j38.d3) + 1500;
+                    this.X0 = 0.0f;
+                    f3 = this.U0;
+                    if (f3 == -1.0f) {
+                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                        this.U0 = f3;
+                    }
+                    this.V0 = f3;
+                    this.U0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                }
+                float f5 = j;
+                i = ax2.i(f5 * 0.02f, yl5Var.H2, 1.0f * f5, this.X0);
+                this.X0 = i;
+                f4 = this.W0;
+                if (i > f4) {
+                    this.X0 = f4;
+                    i = f4;
+                }
+                float interpolation = m93.g.getInterpolation(i / f4);
+                float f6 = this.Y0;
+                float f7 = this.V0;
+                matrix.postTranslate(((((this.U0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
+                this.R0.setLocalMatrix(matrix);
+                invalidate();
             }
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
+            f = 0.0f;
+            Matrix matrix2 = this.T0;
+            matrix2.reset();
+            matrix2.postTranslate((-this.S0) * 0.7f * f, 0.0f);
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            j = elapsedRealtime2 - this.Z0;
+            if (j > 20) {
+            }
+            this.Z0 = elapsedRealtime2;
+            f2 = this.W0;
+            if (f2 != 0.0f) {
+            }
+            SecureRandom secureRandom2 = Utilities.b;
+            this.W0 = secureRandom2.nextInt(j38.d3) + 1500;
+            this.X0 = 0.0f;
+            f3 = this.U0;
+            if (f3 == -1.0f) {
+            }
+            this.V0 = f3;
+            this.U0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
+            float f52 = j;
+            i = ax2.i(f52 * 0.02f, yl5Var.H2, 1.0f * f52, this.X0);
+            this.X0 = i;
+            f4 = this.W0;
+            if (i > f4) {
+            }
+            float interpolation2 = m93.g.getInterpolation(i / f4);
+            float f62 = this.Y0;
+            float f72 = this.V0;
+            matrix2.postTranslate(((((this.U0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
+            this.R0.setLocalMatrix(matrix2);
+            invalidate();
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.w);
-        byteBuffer.put(p06.e(this.e));
-        byteBuffer.putInt((int) this.h);
-        byteBuffer.putInt((int) this.n);
-        byteBuffer.putInt((int) this.r);
-        String str = this.f;
-        if (str != null) {
-            byteBuffer.put(dhf.a(str));
-        }
-        if (this.s) {
-            byteBuffer.put((byte) 0);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        boolean z = this.s;
-        String str = this.f;
-        return z ? dhf.b(str) + 25 : dhf.b(str) + 24;
-    }
-
-    public final String toString() {
-        yja b = pb4.b(G, this, this);
-        ym9.a().getClass();
-        ym9.b(b);
-        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
-        xr1.s(pb4.b(x, this, this));
-        sb.append(this.e);
-        sb.append(";name=");
-        xr1.s(pb4.b(F, this, this));
-        return o40.l(sb, this.f, "]");
+        super.onDraw(canvas);
     }
 }

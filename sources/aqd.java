@@ -1,20 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class aqd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-    public aqd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class aqd extends bqd {
+    public final WindowInsetsAnimation e;
+
+    public aqd(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(j47.o(String.valueOf(obj), "=", String.valueOf(this.c), m0c.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public static b36 e(WindowInsetsAnimation.Bounds bounds) {
+        return b36.c(bounds.getUpperBound());
+    }
+
+    public static b36 f(WindowInsetsAnimation.Bounds bounds) {
+        return b36.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, ppd ppdVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new zpd(ppdVar));
+    }
+
+    @Override // bqd
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // bqd
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // bqd
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // bqd
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

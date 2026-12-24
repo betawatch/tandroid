@@ -1,17 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gw7 extends ag9 {
-    public static final gw7 c;
+import android.content.Context;
 
-    static {
-        gw7 gw7Var = new gw7();
-        c = gw7Var;
-        gw7Var.setStackTrace(ag9.b);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gw7 extends jla {
+    public final /* synthetic */ byte n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gw7(Context context, h8c h8cVar, byte b) {
+        super(context, h8cVar);
+        this.n = b;
     }
 
-    public static gw7 a() {
-        return ag9.a ? new gw7() : c;
+    @Override // jla
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return cn.M(54.0f);
     }
 }

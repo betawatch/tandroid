@@ -1,132 +1,30 @@
 // default package
 
-import android.net.Uri;
-import java.io.File;
-import java.net.URLEncoder;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class btc {
-    public int a;
-    public boolean b;
-    public long c;
-    public Uri d;
-    public long e;
-    public Uri f;
-    public TLRPC.Document g;
-    public TLRPC.Document h;
-    public int i;
-    public int j;
-    public long k;
-    public double l;
-    public String m;
-
-    public static Uri a(int i, int i2, TLRPC.Document document) {
-        StringBuilder m = nu9.m(i, "?account=", "&id=");
-        m.append(document.id);
-        m.append("&hash=");
-        m.append(document.access_hash);
-        m.append("&dc=");
-        m.append(document.dc_id);
-        m.append("&size=");
-        m.append(document.size);
-        m.append("&mime=");
-        m.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-        m.append("&rid=");
-        m.append(i2);
-        m.append("&name=");
-        m.append(URLEncoder.encode(uf4.D(document), "UTF-8"));
-        m.append("&reference=");
-        byte[] bArr = document.file_reference;
-        if (bArr == null) {
-            bArr = new byte[0];
+public final class btc extends atc {
+    @Override // atc
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            w5c.m(e);
+            return null;
         }
-        m.append(Utilities.f(bArr));
-        return Uri.parse("tg://" + uf4.t(null, document) + m.toString());
     }
 
-    public static btc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
-        String str;
-        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
-        String str2;
-        btc btcVar = new btc();
-        int i3 = 0;
-        while (true) {
-            str = null;
-            if (i3 >= document.attributes.size()) {
-                tL_documentAttributeVideo = null;
-                break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
-                break;
-            }
-            i3++;
-        }
-        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
-            str = str2.toLowerCase();
-        }
-        btcVar.a = i;
-        btcVar.g = document;
-        btcVar.c = document.id;
-        btcVar.d = a(i, i2, document);
-        if (document2 != null) {
-            btcVar.h = document2;
-            btcVar.e = document2.id;
-            btcVar.f = a(i, i2, document2);
-        }
-        btcVar.m = str;
-        long j = document.size;
-        btcVar.k = j;
-        if (tL_documentAttributeVideo != null) {
-            double d = tL_documentAttributeVideo.duration;
-            btcVar.i = tL_documentAttributeVideo.w;
-            btcVar.j = tL_documentAttributeVideo.h;
-            btcVar.l = j / d;
-        }
-        return btcVar;
-    }
-
-    public final boolean b() {
-        Uri uri = this.d;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final boolean c() {
-        Uri uri = this.f;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final void e(boolean z) {
-        if (!b() && this.g != null) {
-            uf4.I(this.a);
-            File M = uf4.M(this.g, null, false, z);
-            if (gg4.e(M)) {
-                this.d = Uri.fromFile(M);
-            } else {
-                uf4.I(this.a);
-                File M2 = uf4.M(this.g, null, true, z);
-                if (gg4.e(M2)) {
-                    this.d = Uri.fromFile(M2);
-                }
-            }
-        }
-        if (c() || this.h == null) {
-            return;
-        }
-        uf4.I(this.a);
-        File M3 = uf4.M(this.h, null, false, z);
-        if (gg4.e(M3)) {
-            this.f = Uri.fromFile(M3);
-            return;
-        }
-        uf4.I(this.a);
-        File M4 = uf4.M(this.h, null, true, z);
-        if (gg4.e(M4)) {
-            this.f = Uri.fromFile(M4);
-        }
+    @Override // atc
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

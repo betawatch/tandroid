@@ -1,73 +1,37 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class hu1 extends so {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ gu1 c;
+public final class hu1 extends hy1 {
+    public final /* synthetic */ byte f;
+    public boolean h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hu1(gu1 gu1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = gu1Var;
-                super("progress", (byte) 0);
-                break;
-            case 2:
-                this.c = gu1Var;
-                super("alpha", (byte) 0);
-                break;
-            default:
-                this.c = gu1Var;
-                break;
-        }
+    public /* synthetic */ hu1(Context context, hx5 hx5Var, Bundle bundle, byte b) {
+        super(context, hx5Var, bundle);
+        this.f = b;
     }
 
-    @Override // so
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        gu1 gu1Var = this.c;
-        switch (b) {
+    @Override // hy1
+    public final void a() {
+        switch (this.f) {
             case 0:
-                ((bc7) obj).e = f;
-                View view = gu1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ((bc7) obj).g = f;
-                View view2 = gu1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
                     break;
                 }
                 break;
             default:
-                ((bc7) obj).f = f;
-                View view3 = gu1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((bc7) obj).e);
-            case 1:
-                return Float.valueOf(((bc7) obj).g);
-            default:
-                return Float.valueOf(((bc7) obj).f);
         }
     }
 }

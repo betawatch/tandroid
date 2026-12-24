@@ -1,61 +1,17 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sn1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+public final class sn1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = j38.d4;
 
-    public /* synthetic */ sn1(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                break;
-            case 1:
-                np3[] np3VarArr = DictationAsr.a;
-                zArr[0] = true;
-                break;
-            case 2:
-                np3[] np3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                break;
-            case 3:
-                zArr[0] = true;
-                break;
-            case 4:
-                zArr[0] = true;
-                break;
-            case 5:
-                zArr[0] = true;
-                break;
-            case 6:
-                zArr[0] = true;
-                break;
-            case 7:
-                zArr[0] = true;
-                break;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences e1 = pk7.e1();
-                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
-                    break;
-                }
-                break;
-            default:
-                zArr[0] = true;
-                break;
-        }
+    public sn1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

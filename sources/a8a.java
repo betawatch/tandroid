@@ -1,29 +1,36 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_phone_getGroupParticipants;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class a8a extends si9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ul3 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a8a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final /* synthetic */ e8a a;
 
-    public /* synthetic */ a8a(ul3 ul3Var, byte b) {
-        this.a = b;
-        this.b = ul3Var;
+    public /* synthetic */ a8a(e8a e8aVar) {
+        this.a = e8aVar;
     }
 
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        ul3 ul3Var = this.b;
-        switch (b) {
-            case 0:
-                ul3Var.T();
-                break;
-            default:
-                ul3Var.T();
-                break;
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        e8a e8aVar = this.a;
+        if (e8aVar.S == null) {
+            return;
         }
+        TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
+        tLMethod_phone_getGroupParticipants.call = e8aVar.f;
+        tLMethod_phone_getGroupParticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = yz6.e(iArr[i], i, 1, tLMethod_phone_getGroupParticipants.sources);
+        }
+        ConnectionsManager.getInstance(e8aVar.e).sendRequest(tLMethod_phone_getGroupParticipants, new im7((Object) e8aVar, (Object) iArr, j, (byte) 15));
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

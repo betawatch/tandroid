@@ -1,78 +1,80 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class rca implements TextWatcher {
-    public final gx9 a = new gx9(this, 23);
-    public final /* synthetic */ yca b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class rca extends f73 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    public rca(yca ycaVar) {
-        this.b = ycaVar;
-    }
-
-    public final void a() {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
-        yca ycaVar = this.b;
-        String obj = ycaVar.T1.getText().toString();
-        tL_channelParticipantsSearch.q = obj;
-        xca xcaVar = ycaVar.X1;
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = xcaVar.c;
-        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
-            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
-            z2 = false;
-        } else {
-            z = true;
-            z2 = true;
+    public static Serializable h(int i, ye8 ye8Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(ye8Var.u()));
         }
-        xcaVar.c = tL_channelParticipantsSearch;
-        if (z) {
-            if (z2) {
-                xcaVar.r = false;
-                if (xcaVar.n >= 0) {
-                    ConnectionsManager.getInstance(xcaVar.a).cancelRequest(xcaVar.n, true);
-                    xcaVar.n = -1;
-                }
-                xcaVar.f = false;
-                xcaVar.d.clear();
-                xcaVar.h = false;
-            } else {
-                xcaVar.r = true;
-                xcaVar.h = false;
+        if (i == 1) {
+            return Boolean.valueOf(ye8Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(ye8Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(ye8Var);
             }
-            xcaVar.b();
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(ye8Var.u()));
+                ye8Var.O(2);
+                return date;
+            }
+            int E = ye8Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(ye8Var.A(), ye8Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
         }
-        jmc jmcVar = ycaVar.Z1;
-        if (jmcVar != null) {
-            jmcVar.O(true);
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(ye8Var);
+            int A = ye8Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, ye8Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int length = editable.length();
-        gx9 gx9Var = this.a;
-        if (length <= 0) {
-            bm.r(gx9Var);
-            a();
-        } else {
-            bm.r(gx9Var);
-            bm.h3(gx9Var, 300L);
+    public static HashMap i(ye8 ye8Var) {
+        int E = ye8Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(ye8Var);
+            Serializable h = h(ye8Var.A(), ye8Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
         }
+        return hashMap;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static String j(ye8 ye8Var) {
+        int H = ye8Var.H();
+        int i = ye8Var.b;
+        ye8Var.O(H);
+        return new String(ye8Var.a, i, H);
     }
 }

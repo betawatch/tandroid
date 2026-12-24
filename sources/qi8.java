@@ -1,30 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qi8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ si8 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class qi8 extends c4 {
+    public static final Parcelable.Creator<qi8> CREATOR = new sxd(4);
+    public String a;
+    public gg1 b;
+    public UserAddress c;
+    public zj8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public /* synthetic */ qi8(si8 si8Var, byte b) {
-        this.a = b;
-        this.b = si8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        si8 si8Var = this.b;
-        switch (b) {
-            case 0:
-                si8Var.s = null;
-                break;
-            default:
-                si8Var.w = null;
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.k(parcel, 2, this.b, i);
+        umf.k(parcel, 3, this.c, i);
+        umf.k(parcel, 4, this.d, i);
+        umf.l(parcel, 5, this.e);
+        umf.b(parcel, 6, this.f);
+        umf.l(parcel, 7, this.h);
+        umf.b(parcel, 8, this.n);
+        umf.s(parcel, r);
     }
 }

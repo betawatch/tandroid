@@ -1,40 +1,31 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class a4a extends jo {
-    public boolean s;
-    public final gn w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
+public final /* synthetic */ class a4a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d4a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a4a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new gn(this);
-        getDrawable().K = true;
+    public /* synthetic */ a4a(d4a d4aVar, byte b) {
+        this.a = b;
+        this.b = d4aVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        gn gnVar = this.w;
-        gnVar.f(false, f);
-        int i = p0c.s6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(fp2.f(gnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(p0c.h6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.f(z2, z ? 1.0f : 0.0f);
-            invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d4a d4aVar = this.b;
+        switch (b) {
+            case 0:
+                d4aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d4aVar.g();
+                break;
+            default:
+                d4aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d4aVar.g();
+                break;
         }
     }
 }

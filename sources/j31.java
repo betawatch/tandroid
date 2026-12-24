@@ -1,84 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class j31 extends hf9 {
-    public final /* synthetic */ byte n1 = 1;
-    public final /* synthetic */ Object o1;
+public final /* synthetic */ class j31 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j31(fz2 fz2Var, Context context, int i, k0c k0cVar) {
-        super(4, i, k0cVar, context, null);
-        this.o1 = fz2Var;
+    public /* synthetic */ j31(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // hf9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        b41 b41Var;
-        switch (this.n1) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
             case 0:
-                m31 m31Var = (m31) this.o1;
-                if (motionEvent.getAction() == 0) {
-                    b41 b41Var2 = m31Var.n;
-                    if (b41Var2 != null) {
-                        b41Var2.i(false);
-                    }
-                } else if (motionEvent.getAction() == 1 && (b41Var = m31Var.n) != null) {
-                    b41Var.i(true);
-                }
+                ConnectionsManager.getInstance(hwc.w0).cancelRequest(i, true);
                 break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // hf9
-    public final void g() {
-        switch (this.n1) {
-            case 1:
-                super.g();
-                fz2 fz2Var = (fz2) this.o1;
-                boolean z = getReactionsWindow() != null;
-                WindowManager.LayoutParams layoutParams = fz2Var.x;
-                if (z) {
-                    layoutParams.flags &= -131073;
-                    layoutParams.softInputMode = 16;
-                } else {
-                    layoutParams.flags |= 131072;
-                }
-                try {
-                    ((WindowManager) fz2Var.w.getSystemService("window")).updateViewLayout(fz2Var.y, fz2Var.x);
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
             default:
-                super.g();
-                break;
-        }
-    }
-
-    @Override // hf9
-    public final void j() {
-        switch (this.n1) {
-            case 0:
-                b41 b41Var = b41.x;
-                if (b41Var != null) {
-                    b41Var.i(false);
+                xo6 D0 = xo6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        to6 to6Var = (to6) ((Map.Entry) it.next()).getValue();
+                        if (to6Var.c == i) {
+                            ConnectionsManager.getInstance(to6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            to6Var.a();
+                            break;
+                        }
+                    }
+                    break;
                 }
-                ((m31) this.o1).d.getReactionsWindow().c.setOnClickListener(new k1(this, (byte) 24));
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j31(m31 m31Var, e eVar, Context context, int i, k0c k0cVar) {
-        super(3, i, k0cVar, context, eVar);
-        this.o1 = m31Var;
     }
 }

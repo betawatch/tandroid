@@ -1,36 +1,29 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rc7 implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rc7 implements zc7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bd7 b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ zc7 b;
 
-    public /* synthetic */ rc7(bd7 bd7Var, Context context, byte b) {
+    public /* synthetic */ rc7(zc7 zc7Var, byte b) {
         this.a = b;
-        this.b = bd7Var;
-        this.c = context;
+        this.b = zc7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zc7
+    public final Object n(ib7 ib7Var, ha7 ha7Var, int i) {
         byte b = this.a;
-        Context context = this.c;
-        bd7 bd7Var = this.b;
+        zc7 zc7Var = this.b;
         switch (b) {
             case 0:
-                bd7Var.d0.a(false);
-                bm.g3(new rc7(bd7Var, context, (byte) 1));
-                break;
-            default:
-                if (bm.G1(context)) {
-                    new lv8(43, bd7Var.d0.G, context).show();
-                    break;
+                if (ib7Var != null) {
+                    throw new ClassCastException();
                 }
-                break;
+                cd7.e(null, ha7Var, i, zc7Var, new ri((Object) ha7Var, i, (byte) 14));
+                throw null;
+            default:
+                return cd7.e(ib7Var, ha7Var, i, zc7Var, new xg(ib7Var, ha7Var, i, (byte) 9));
         }
     }
 }

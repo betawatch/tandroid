@@ -1,20 +1,29 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class waa extends lba {
-    public final /* synthetic */ jca l3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public waa(jca jcaVar, Context context) {
-        super(jcaVar, context);
-        this.l3 = jcaVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class waa extends a2 {
+    public waa() {
+        super("stsd");
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        this.l3.f();
+    @Override // a2, n11
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        uef.f(0, allocate);
+        uef.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
+    }
+
+    @Override // a2, n11
+    public final long getSize() {
+        long b = b();
+        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
     }
 }

@@ -1,18 +1,18 @@
 // default package
 
-import android.graphics.Path;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class tyb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public class tyb extends Path {
-    private Path a;
-
-    public tyb(Path path) {
-        this.a = path;
+    public tyb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((tyb) obj).a);
     }
 }

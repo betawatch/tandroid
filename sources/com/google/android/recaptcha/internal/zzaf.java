@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzaf extends lsb implements ow4 {
+final class zzaf extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -14,33 +14,33 @@ final class zzaf extends lsb implements ow4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzajVar;
         this.zzc = str;
         this.zzd = zzhkVar;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, x13Var);
         zzafVar.zze = obj;
         return zzafVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzaf) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
-    @Override // yg0
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
         zzxx zzp;
         List list;
         int i = this.zza;
-        jcf.b(obj);
+        jmf.b(obj);
         if (i == 0) {
-            i03 i03Var = (i03) this.zze;
+            s23 s23Var = (s23) this.zze;
             ArrayList arrayList = new ArrayList();
             zzaj zzajVar = this.zzb;
             String str = this.zzc;
@@ -55,18 +55,18 @@ final class zzaf extends lsb implements ow4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(y8e.b(i03Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(bje.b(s23Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            f26[] f26VarArr = (f26[]) arrayList2.toArray(new f26[0]);
-            f26[] f26VarArr2 = (f26[]) Arrays.copyOf(f26VarArr, f26VarArr.length);
+            h86[] h86VarArr = (h86[]) arrayList2.toArray(new h86[0]);
+            h86[] h86VarArr2 = (h86[]) Arrays.copyOf(h86VarArr, h86VarArr.length);
             this.zza = 1;
-            Object c = y6e.c(f26VarArr2, this);
-            j03 j03Var = j03.a;
-            if (c == j03Var) {
-                return j03Var;
+            Object c = wge.c(h86VarArr2, this);
+            t23 t23Var = t23.a;
+            if (c == t23Var) {
+                return t23Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new bp9(zzp);
+        return new uv9(zzp);
     }
 }

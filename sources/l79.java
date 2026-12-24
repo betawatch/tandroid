@@ -1,21 +1,23 @@
 // default package
 
-import java.util.HashMap;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class l79 {
-    public static final t79 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class l79 extends jxa {
+    public final /* synthetic */ m79 T2;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(l79.class, s80.a);
-        hashMap2.remove(l79.class);
-        hashMap.put(jn7.class, r80.a);
-        hashMap2.remove(jn7.class);
-        hashMap.put(in7.class, q80.a);
-        hashMap2.remove(in7.class);
-        a = new t79(new HashMap(hashMap), new HashMap(hashMap2));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l79(m79 m79Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.T2 = m79Var;
+    }
+
+    @Override // jxa
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            cn.h3(new l49(this, mv6Var, i, (byte) 16), 250L);
+        }
     }
 }

@@ -1,192 +1,32 @@
 // default package
 
-import android.R;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.util.StateSet;
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class kc1 {
-    public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
-    public xz2 a;
-    public final ArrayList b = new ArrayList();
-    public int c;
-    public boolean d;
-    public final tx9 e;
-    public final View f;
-    public final Paint g;
-    public Runnable h;
-    public boolean i;
-    public Runnable j;
-    public final p1 k;
-    public boolean l;
-    public final CornerPathEffect m;
-    public boolean n;
-    public final Paint o;
+public final class kc1 extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public kc1(View view) {
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.k = new p1(this, (byte) 13);
-        float M = bm.M(12.0f);
-        this.f = view;
-        CornerPathEffect cornerPathEffect = new CornerPathEffect(M);
-        this.m = cornerPathEffect;
-        paint.setPathEffect(cornerPathEffect);
-        Paint paint2 = new Paint(1);
-        this.o = paint2;
-        paint2.setFilterBitmap(true);
-        paint2.setPathEffect(new CornerPathEffect(bm.M(12.0f)));
-        paint2.setColor(-1);
-        Paint paint3 = new Paint(1);
-        paint3.setFilterBitmap(true);
-        paint3.setColor(-1);
-        tx9 tx9Var = new tx9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{p0c.v0(null, p0c.c6, false) & 436207615}), null, new jc1(this, paint3));
-        this.e = tx9Var;
-        tx9Var.setCallback(view);
+    static {
+        gtc.h(new kc1());
     }
 
-    public final void a(RectF rectF) {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = this.b;
-        if (i > arrayList.size()) {
-            arrayList.add(new RectF());
-        }
-        ((RectF) arrayList.get(this.c - 1)).set(rectF);
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        lc1 lc1Var = (lc1) view;
+        TLRPC.Chat chat = (TLRPC.Chat) htcVar.H;
+        View.OnClickListener onClickListener = htcVar.E;
+        lc1Var.c = chat;
+        md9 md9Var = lc1Var.b;
+        md9Var.setTag(Long.valueOf(chat.id));
+        lc1Var.a.v(chat, null, null, (!hh2.T(chat) || chat.megagroup) ? chat.has_geo ? xo6.M0(2131748278, null) : !hh2.t0(chat) ? xo6.M0(2131748277, null).toLowerCase() : xo6.M0(2131748274, null).toLowerCase() : !hh2.t0(chat) ? xo6.M0(2131752258, null).toLowerCase() : xo6.M0(2131752247, null).toLowerCase(), false, false);
+        md9Var.setOnClickListener(onClickListener);
     }
 
-    public final boolean b(MotionEvent motionEvent) {
-        Runnable runnable;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        View view = this.f;
-        p1 p1Var = this.k;
-        tx9 tx9Var = this.e;
-        if (action == 0) {
-            for (int i = 0; i < this.c; i++) {
-                float f = x;
-                float f2 = y;
-                if (((RectF) this.b.get(i)).contains(f, f2)) {
-                    this.d = true;
-                    if (tx9Var != null) {
-                        tx9Var.setHotspot(f, f2);
-                        tx9Var.setState(p);
-                    }
-                    bm.r(p1Var);
-                    if (this.l) {
-                        bm.h3(p1Var, ViewConfiguration.getLongPressTimeout());
-                    }
-                    view.invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.d) {
-                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
-                    runnable.run();
-                }
-                view.playSoundEffect(0);
-                if (tx9Var != null) {
-                    tx9Var.setState(StateSet.NOTHING);
-                }
-                this.d = false;
-                view.invalidate();
-            }
-            bm.r(p1Var);
-        } else if (motionEvent.getAction() == 2 && this.d && tx9Var != null) {
-            tx9Var.setHotspot(x, y);
-        }
-        return this.d;
-    }
-
-    public final void c(Canvas canvas, Paint paint) {
-        int i = this.c;
-        CornerPathEffect cornerPathEffect = this.m;
-        tx9 tx9Var = this.e;
-        int i2 = 0;
-        ArrayList arrayList = this.b;
-        if (i <= 1) {
-            if (i == 1) {
-                if (tx9Var != null) {
-                    tx9Var.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
-                }
-                if (!this.n) {
-                    paint.setPathEffect(cornerPathEffect);
-                    canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
-                    return;
-                } else {
-                    paint.setPathEffect(null);
-                    float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
-                    canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
-                    return;
-                }
-            }
-            return;
-        }
-        if (!this.i) {
-            xz2 xz2Var = this.a;
-            if (xz2Var == null) {
-                this.a = new xz2(2);
-            } else {
-                xz2Var.rewind();
-            }
-            int i3 = 0;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                int i7 = this.c;
-                if (i2 >= i7) {
-                    break;
-                }
-                int i8 = i2 + 1;
-                if (i8 < i7) {
-                    float f = ((RectF) arrayList.get(i2)).right;
-                    float f2 = ((RectF) arrayList.get(i8)).right;
-                    if (Math.abs(f - f2) < bm.M(4.0f)) {
-                        RectF rectF = (RectF) arrayList.get(i8);
-                        RectF rectF2 = (RectF) arrayList.get(i2);
-                        float max = Math.max(f, f2);
-                        rectF2.right = max;
-                        rectF.right = max;
-                    }
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
-                    i3 = (int) ((RectF) arrayList.get(i2)).bottom;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
-                    i4 = (int) ((RectF) arrayList.get(i2)).right;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
-                    i5 = (int) ((RectF) arrayList.get(i2)).left;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
-                    i6 = (int) ((RectF) arrayList.get(i2)).top;
-                }
-                this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
-                if (tx9Var != null) {
-                    tx9Var.setBounds(i5, i6, i4, i3);
-                }
-                i2 = i8;
-            }
-            this.a.a();
-            this.i = true;
-        }
-        paint.setPathEffect(cornerPathEffect);
-        xz2 xz2Var2 = this.a;
-        if (xz2Var2 != null) {
-            canvas.drawPath(xz2Var2, paint);
-        }
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new lc1(context);
     }
 }

@@ -1,26 +1,26 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.Callable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class k13 implements Callable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ l13 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class k13 extends o8 {
+    public final /* synthetic */ l13 p;
 
-    public k13(l13 l13Var, long j) {
-        this.b = l13Var;
-        this.a = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k13(l13 l13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = l13Var;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        j47.j(1, "fatal").putLong("timestamp", this.a);
-        ((nm5) this.b.k.a.a).getClass();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        p13 p13Var = this.p.a;
+        p13Var.k = null;
+        p13Var.K = false;
+        if (p13Var.R) {
+            p13Var.b();
         }
-        return null;
     }
 }

@@ -1,107 +1,176 @@
 // default package
 
-import java.math.RoundingMode;
+import android.graphics.Bitmap;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import com.google.firebase.datatransport.TransportRegistrar;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TimestampAligner;
+import org.webrtc.TurnCustomizer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class w5c {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+public final /* synthetic */ class w5c implements b06, NativeLifecycleLock.NativeDisposer, we, k9c, l9c, gc6, Vector.TLDeserializer, pqc, mv2, l45, um0 {
+    public final /* synthetic */ byte a;
 
-    public w5c(long j) {
-        g(j);
+    public /* synthetic */ w5c(byte b) {
+        this.a = b;
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
+    public static /* synthetic */ void e() {
+        throw new IllegalStateException();
     }
 
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = spc.a;
-            long b0 = spc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + b0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
-        }
-        long j6 = j;
-        String str2 = spc.a;
-        return a(spc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    public static /* synthetic */ void g(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = spc.a;
-            long b0 = spc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = b0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
-        }
-        long j5 = j;
-        String str2 = spc.a;
-        return a(spc.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    public static /* synthetic */ void h(String str) {
+        throw new IllegalStateException(str);
     }
 
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
-            j = -9223372036854775807L;
+    public static /* synthetic */ void i(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static /* synthetic */ void k(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static /* synthetic */ void m(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static /* synthetic */ void o() {
+        throw new ClassCastException();
+    }
+
+    public static /* synthetic */ void p(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override // um0
+    public final Object a(Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return null;
         }
-        return j;
+        Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
+        E.setHasAlpha(false);
+        return E;
     }
 
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
-        return this.b != -9223372036854775807L;
-    }
-
-    public final synchronized void g(long j) {
-        this.a = j;
-        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        vaf.p(this.a == 9223372036854775806L);
-        if (f()) {
-            return;
+    @Override // l9c
+    public final void d(int i, View view) {
+        inc incVar = (inc) view;
+        ShapeDrawable shapeDrawable = incVar.m0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            incVar.m0.invalidateSelf();
         }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
-            }
+    }
+
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 11:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 4:
+                TimestampAligner.lambda$dispose$1(j);
+                break;
+            default:
+                TurnCustomizer.lambda$dispose$0(j);
+                break;
+        }
+    }
+
+    @Override // k9c
+    public final int f(View view) {
+        ShapeDrawable shapeDrawable = ((inc) view).m0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
+        return 0;
+    }
+
+    @Override // gc6
+    public final void j(Exception exc) {
+        tk4.g(exc, true);
+    }
+
+    @Override // l45
+    public final Object l(Object obj) {
+        int i = evc.W1;
+        return 0;
+    }
+
+    @Override // b06
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if ((imageReceiver.n0 instanceof cf4) || (imageReceiver.W instanceof cf4) || (imageReceiver.e0 instanceof cf4) || (imageReceiver.q0 instanceof cf4)) {
+            imageReceiver.r1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+        }
+    }
+
+    @Override // mv2
+    public final Object w(rq2 rq2Var) {
+        lqc lambda$getComponents$0;
+        lqc lambda$getComponents$1;
+        lqc lambda$getComponents$2;
+        switch (this.a) {
+            case 13:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(rq2Var);
+                return lambda$getComponents$0;
+            case 14:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(rq2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(rq2Var);
+                return lambda$getComponents$2;
+        }
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        switch (this.a) {
+            case 5:
+                efVar.dismiss();
+                break;
+            case 6:
+                efVar.dismiss();
+                break;
+            default:
+                efVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // pqc
+    public final void c(Exception exc) {
+    }
+
+    @Override // b06
+    public final void r(ImageReceiver imageReceiver) {
+    }
+
+    @Override // b06
+    public final void A(int i, Drawable drawable) {
     }
 }

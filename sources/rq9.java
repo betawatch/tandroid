@@ -1,40 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wq9 b;
+import android.os.Handler;
+import android.os.Looper;
 
-    public /* synthetic */ rq9(wq9 wq9Var, byte b) {
-        this.a = b;
-        this.b = wq9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wq9 wq9Var = this.b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class rq9 extends Handler {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rq9(Looper looper, byte b) {
+        super(looper);
         switch (b) {
-            case 0:
-                vt9 vt9Var = wq9Var.M2;
-                if (vt9Var != null && wq9Var.g2 != null) {
-                    wq9Var.N2 = true;
-                    vt9Var.b().a.m(false);
-                    try {
-                        wq9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((is9) wq9Var.g2).a(wq9Var, wq9Var.M2, true);
-                    break;
-                }
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
                 break;
-            case 1:
-                wq9Var.L();
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
                 break;
             default:
-                wq9Var.Q();
+                Looper.getMainLooper();
                 break;
         }
+    }
+
+    public rq9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

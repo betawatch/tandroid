@@ -1,18 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class oc4 {
-    public final ArrayList a;
-    public final HashSet b;
-    public final rt7 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class oc4 extends c4 {
+    public static final Parcelable.Creator<oc4> CREATOR = new d2e((byte) 12);
+    public String a;
+    public String b;
 
-    public oc4(ArrayList arrayList, HashSet hashSet, rt7 rt7Var) {
-        this.a = new ArrayList(arrayList);
-        this.b = new HashSet(hashSet);
-        this.c = rt7Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof oc4) {
+            oc4 oc4Var = (oc4) obj;
+            if (tjf.a(this.a, oc4Var.a) && tjf.a(this.b, oc4Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.l(parcel, 2, this.b);
+        umf.s(parcel, r);
     }
 }

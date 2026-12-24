@@ -1,17 +1,35 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class z11 extends b21 {
-    @Override // b21
-    public final int b() {
-        return -47814;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z11 {
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+
+    public z11(a5c a5cVar, int i, z11 z11Var, dl3 dl3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = a5cVar;
+        this.b = i;
+        this.a = z;
+        this.f = z11Var;
+        this.g = dl3Var;
     }
 
-    @Override // b21
-    public final int d() {
-        return R.raw.photo_pen;
+    public z11(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

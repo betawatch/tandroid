@@ -1,101 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class vj7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+public final class vj7 extends y24 {
+    public final int[] R;
+    public final /* synthetic */ fk7 S;
 
-    public vj7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vj7(fk7 fk7Var, uj7 uj7Var, int i) {
+        super(i, uj7Var);
+        this.S = fk7Var;
+        this.R = new int[2];
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) pk7.u1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.u2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat M0;
-        int i = k5Var.a;
-        if (!pk7.u1(i).E2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    pk7 u1 = pk7.u1(i);
-                    yx2 r = yx2.r(i);
-                    if ((this.g & 32) == 0 || !u1.r2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            TLRPC.User Z1 = u1.Z1(Long.valueOf(j));
-                            if (Z1 != null) {
-                                if (!Z1.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (M0 = u1.M0(Long.valueOf(-j))) != null) {
-                            if (bf2.Y(M0)) {
-                                int i2 = this.g;
-                                int i3 = pk7.x5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (bf2.X(i, M0) || (!bf2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
-                }
+    @Override // y24
+    public final void g(x24 x24Var) {
+        fk7 fk7Var = this.S;
+        bk7 bk7Var = fk7Var.N;
+        if (x24Var != null) {
+            if (fk7Var.o0 != null) {
+                x24Var.c = true;
+                float f = (y24.f() * cn.p) / 1.3f;
+                float f2 = f / 3.0f;
+                x24Var.d = f2;
+                x24Var.e = f2;
+                x24Var.a = Utilities.i(fk7Var.o0.right - (0.75f * f), cn.q.x - f, 0.0f);
+                x24Var.b = fk7Var.o0.bottom - (f / 2.0f);
+                return;
             }
-            return true;
+            eg2 eg2Var = fk7Var.T;
+            if (eg2Var == null || !eg2Var.isAttachedToWindow() || fk7Var.T.getMessageObject() == null || fk7Var.T.getMessageObject().i1() != fk7Var.U) {
+                return;
+            }
+            fk7Var.T.getLocationOnScreen(this.R);
+            x24Var.c = true;
+            float f3 = (y24.f() * cn.p) / 1.3f;
+            float f4 = f3 / 3.0f;
+            x24Var.d = f4;
+            x24Var.e = f4;
+            float f5 = f3 / 2.0f;
+            x24Var.a = Utilities.i(((bk7Var.getScaleX() * fk7Var.T.getTimeX()) + r9[0]) - f5, cn.q.x - f3, 0.0f);
+            x24Var.b = ((bk7Var.getScaleY() * fk7Var.T.getTimeY()) + r9[1]) - f5;
         }
-        return false;
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = pk7.w5;
-        return (i & 512) > 0;
-    }
-
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
-        }
-        int i = this.g;
-        int i2 = pk7.w5;
-        return (i & 1024) > 0;
     }
 }

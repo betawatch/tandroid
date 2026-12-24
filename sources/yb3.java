@@ -1,39 +1,36 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yb3 {
+    public final xb3 a;
+    public final xb3 b;
+    public final double c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yb3 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-
-    public /* synthetic */ yb3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public yb3(xb3 xb3Var, xb3 xb3Var2, double d) {
+        this.a = xb3Var;
+        this.b = xb3Var2;
+        this.c = d;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 != this.b) {
-                    hqa.v(i2);
-                    break;
-                } else {
-                    hqa.v(-1);
-                    break;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 != this.b) {
-                    hqa.v(i3);
-                    break;
-                } else {
-                    hqa.v(-1);
-                    break;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof yb3)) {
+            return false;
+        }
+        yb3 yb3Var = (yb3) obj;
+        return this.a == yb3Var.a && this.b == yb3Var.b && Double.compare(this.c, yb3Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    }
+
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

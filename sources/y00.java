@@ -1,15 +1,22 @@
 // default package
 
-import android.media.AudioAttributes;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y00 implements hg4, y23 {
+    public final /* synthetic */ k10 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class y00 {
-    public static void a(AudioAttributes.Builder builder, boolean z) {
-        builder.setIsContentSpatialized(z);
+    @Override // y23
+    public final void l(long j) {
+        k10 k10Var = this.a;
+        k10Var.b1(j, k10Var.q2);
     }
 
-    public static void b(AudioAttributes.Builder builder, int i) {
-        builder.setSpatializationBehavior(i);
+    @Override // hg4
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        this.a.a1();
+    }
+
+    @Override // hg4
+    public final void v0(float f, int i) {
     }
 }

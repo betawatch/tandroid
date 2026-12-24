@@ -1,34 +1,30 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class wfc implements Iterator {
-    public final Iterator a;
-
-    public wfc(Iterator it) {
-        it.getClass();
-        this.a = it;
+public enum wfc extends rhc {
+    public wfc() {
+        super("ScriptDataDoubleEscaped", 28);
     }
 
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        this.a.remove();
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char i = on1Var.i();
+        if (i == 0) {
+            bfcVar.m(this);
+            on1Var.a();
+            bfcVar.f((char) 65533);
+        } else if (i == '-') {
+            bfcVar.f(i);
+            bfcVar.a(rhc.W);
+        } else if (i == '<') {
+            bfcVar.f(i);
+            bfcVar.a(rhc.Y);
+        } else if (i != 65535) {
+            bfcVar.h(on1Var.g('-', '<', 0));
+        } else {
+            bfcVar.l(this);
+            bfcVar.c = rhc.a;
+        }
     }
 }

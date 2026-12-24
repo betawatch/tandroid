@@ -1,38 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class rtc extends gy {
-    private final Path h;
-    public final /* synthetic */ ttc n;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class rtc implements Executor {
+    public static final rtc a;
+    public static final Handler b;
+    public static final /* synthetic */ rtc[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rtc(ttc ttcVar, Context context) {
-        super(context);
-        this.n = ttcVar;
-        this.h = new Path();
+    static {
+        rtc rtcVar = new rtc("INSTANCE", 0);
+        a = rtcVar;
+        c = new rtc[]{rtcVar};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public static rtc valueOf(String str) {
+        return (rtc) Enum.valueOf(rtc.class, str);
     }
 
-    @Override // gy, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.h;
-        ttc ttcVar = this.n;
-        ttc.a(path, rectF, ttcVar.R, 0.6f, ttcVar.n);
+    public static rtc[] values() {
+        return (rtc[]) c.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

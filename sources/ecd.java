@@ -1,33 +1,25 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ecd implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ecd implements yp {
+    public final byte a;
 
-    public ecd(byte[] bArr) {
-        this.a = bArr;
+    public ecd(q20 q20Var) {
+        this.a = q20Var.a;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ecd) || !tjf.a(Integer.valueOf(this.a), Integer.valueOf(((ecd) obj).a)) || !tjf.a(1, 1) || !tjf.a(null, null)) {
+            return false;
+        }
+        Boolean bool = Boolean.TRUE;
+        return tjf.a(bool, bool);
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final int getType() {
-        return 1;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

@@ -1,78 +1,25 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pv4 implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* loaded from: classes.dex */
+public final class pv4 extends y13 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ ct4 c;
+    public ct4 d;
+    public jv4 e;
 
-    public /* synthetic */ pv4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pv4(ct4 ct4Var, x13 x13Var) {
+        super(x13Var);
+        this.c = ct4Var;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                sv4 sv4Var = (sv4) obj;
-                if (sv4Var.G.get()) {
-                    long j2 = sv4Var.b;
-                    if (j2 == 0) {
-                        sv4Var.b = j;
-                    } else {
-                        long j3 = j - j2;
-                        int i = sv4Var.a;
-                        if (j3 >= 1000000000) {
-                            sv4Var.c = i;
-                            sv4Var.f = sv4Var.e.getAndSet(0);
-                            sv4Var.a = 0;
-                            sv4Var.b = j;
-                        } else {
-                            sv4Var.a = i + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(sv4Var.d);
-                    break;
-                }
-                break;
-            case 1:
-                as6 as6Var = (as6) obj;
-                as6Var.j = false;
-                as6Var.e();
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                break;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j4 = zVar.v;
-                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
-                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
-                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    break;
-                }
-                break;
-        }
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.e(null, this);
     }
 }

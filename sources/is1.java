@@ -1,224 +1,97 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class is1 implements dz2 {
-    public final /* synthetic */ zv1 a;
+public final class is1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ xx1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ p5b c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ mx1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ yx1 h;
 
-    public is1(zv1 zv1Var) {
-        this.a = zv1Var;
+    public is1(yx1 yx1Var, xx1 xx1Var, boolean z, p5b p5bVar, boolean z2, mx1 mx1Var, boolean z3) {
+        this.h = yx1Var;
+        this.a = xx1Var;
+        this.b = z;
+        this.c = p5bVar;
+        this.d = z2;
+        this.e = mx1Var;
+        this.f = z3;
     }
 
-    @Override // dz2
-    public final boolean B() {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean C(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // dz2
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // dz2
-    public final g16 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // dz2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet != null) {
-            zv1 zv1Var = this.a;
-            if (zv1Var.getParentActivity() != null) {
-                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-                tL_inputStickerSetID.id = inputStickerSet.id;
-                ngb ngbVar = new ngb(zv1Var.getParentActivity(), zv1Var, tL_inputStickerSetID, null, zv1Var.b0, zv1Var.Ia);
-                boolean V7 = zv1Var.V7();
-                ngbVar.g0 = V7;
-                ngbVar.h = V7;
-                ngbVar.Y1 = z;
-                zv1Var.showDialog(ngbVar);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        yx1 yx1Var = this.h;
+        xx1[] xx1VarArr = yx1Var.V2;
+        p5b[] p5bVarArr = yx1Var.W2;
+        yg0[] yg0VarArr = yx1Var.U2;
+        Object tag = yx1Var.Y2.getTag();
+        NumberTextView numberTextView = yx1Var.Y2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int i7 = yx1Var.i7();
+            yx1Var.Y2.a(Math.min(i7 - 1, Math.max(1, i7 - yx1Var.e5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
-    }
-
-    @Override // dz2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // dz2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // dz2
-    public final long a() {
-        return this.a.m6;
-    }
-
-    @Override // dz2
-    public final boolean b() {
-        return this.a.L4();
-    }
-
-    @Override // dz2
-    public final boolean c() {
-        return this.a.h4 == 1;
-    }
-
-    @Override // dz2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // dz2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // dz2
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean k(int i) {
-        return true;
-    }
-
-    @Override // dz2
-    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.b0.e(document, str, obj, null, true, z, i, i2);
-    }
-
-    @Override // dz2
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // dz2
-    public final fc7 y() {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // dz2
-    public final void N() {
-    }
-
-    @Override // dz2
-    public final void P() {
-    }
-
-    @Override // dz2
-    public final void q() {
-    }
-
-    @Override // dz2
-    public final void r() {
-    }
-
-    @Override // dz2
-    public final void A(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void K(iia iiaVar) {
-    }
-
-    @Override // dz2
-    public final void S(String str) {
-    }
-
-    @Override // dz2
-    public final void m(String str) {
-    }
-
-    @Override // dz2
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void s(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void w(String str) {
-    }
-
-    @Override // dz2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // dz2
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // dz2
-    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
-    }
-
-    @Override // dz2
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+        yx1Var.Y2.setTranslationY(0.0f);
+        p5bVarArr[0].setTranslationX(0.0f);
+        p5bVarArr[1].setTranslationX(0.0f);
+        yx1Var.Y2.setTranslationX(yx1Var.Z2 + 0.0f);
+        xx1 xx1Var = this.a;
+        xx1Var.setTranslationY(0.0f);
+        p5b p5bVar = this.c;
+        if (!this.b) {
+            xx1Var.setTranslationY(0.0f);
+            p5bVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        mx1 mx1Var = this.e;
+        if (!z) {
+            mx1Var.setTranslationY(0.0f);
+        }
+        xx1VarArr[0].setTranslationX(0.0f);
+        xx1VarArr[1].setTranslationX(0.0f);
+        yg0VarArr[1].setAlpha(1.0f);
+        yg0VarArr[1].setScaleX(1.0f);
+        yg0VarArr[1].setScaleY(1.0f);
+        yg0VarArr[0].setAlpha(1.0f);
+        yg0VarArr[0].setScaleX(1.0f);
+        yg0VarArr[0].setScaleY(1.0f);
+        p5b p5bVar2 = p5bVarArr[0];
+        p5bVarArr[1] = p5bVar2;
+        p5bVarArr[0] = p5bVar;
+        p5bVar2.setVisibility(4);
+        mx1[] mx1VarArr = yx1Var.X2;
+        mx1 mx1Var2 = mx1VarArr[0];
+        mx1VarArr[1] = mx1Var2;
+        mx1VarArr[0] = mx1Var;
+        mx1Var2.setVisibility(4);
+        xx1 xx1Var2 = xx1VarArr[0];
+        if (xx1Var != xx1Var2) {
+            xx1VarArr[1] = xx1Var2;
+            xx1VarArr[0] = xx1Var;
+            xx1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            yg0VarArr[1].setImageBitmap(null);
+            yg0VarArr[1].setVisibility(4);
+        }
+        yg0 yg0Var = yg0VarArr[1];
+        yg0 yg0Var2 = yg0VarArr[0];
+        yg0VarArr[1] = yg0Var2;
+        yg0VarArr[0] = yg0Var;
+        yg0Var2.setAlpha(1.0f);
+        yg0VarArr[1].setScaleX(1.0f);
+        yg0VarArr[1].setScaleY(1.0f);
+        yg0VarArr[1].setVisibility(4);
+        yx1Var.a3[0] = null;
+        yx1Var.T2 = false;
     }
 }

@@ -1,201 +1,164 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.app.Activity;
+import android.graphics.Typeface;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_photos_uploadProfilePhoto;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class rp3 {
-    public final tp3 a;
-    public final np3 b;
-    public final String c;
-    public final wf d;
-    public final StringBuilder e;
-    public final ArrayList f;
-    public volatile int[] g;
-    public qp3 h;
-    public int i;
-    public final int j;
-    public final int k;
-    public String l;
-    public int m;
-    public boolean n;
-    public volatile boolean o;
-    public volatile boolean p;
-    public volatile int q;
-    public volatile String r;
-    public wq3 s;
-    public lp3 t;
+public final class rp3 implements l06 {
+    public final /* synthetic */ gq3 a;
 
-    public rp3(tp3 tp3Var, ue3 ue3Var, qp3 qp3Var, wf wfVar) {
-        StringBuilder sb = new StringBuilder();
-        this.e = sb;
-        this.f = new ArrayList();
-        this.l = "";
-        this.q = -1;
-        this.a = tp3Var;
-        this.b = (np3) ue3Var.b;
-        this.c = (String) ue3Var.c;
-        this.d = wfVar;
-        if (qp3Var != null && !TextUtils.isEmpty(qp3Var.a)) {
-            sb.append(qp3Var.a);
-            int[] iArr = qp3Var.b;
-            int length = iArr.length;
-            int i = 0;
-            while (i < length) {
-                i = ho4.g(iArr[i], i, 1, this.f);
-            }
-            this.g = qp3Var.b;
-            this.h = qp3Var;
-            this.q = qp3Var.c;
-        }
-        this.j = this.e.length();
-        this.k = this.f.size();
+    public rp3(gq3 gq3Var) {
+        this.a = gq3Var;
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:49:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(String str) {
-        boolean z;
-        if (str == null || str.length() <= 2) {
-            return;
+    @Override // l06
+    public final boolean C() {
+        return true;
+    }
+
+    @Override // l06
+    public final void M(float f) {
+        w51 w51Var = this.a.n4;
+        if (w51Var != null) {
+            ((n51) w51Var.e).setProgress(f * 0.9f);
         }
-        boolean z2 = false;
-        try {
-            JSONArray jSONArray = new JSONArray(str);
-            z = false;
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i);
-                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-                    switch (optString.hashCode()) {
-                        case -1613589672:
-                            if (!optString.equals("language")) {
-                                break;
-                            } else {
-                                String optString2 = jSONObject.optString("lang");
-                                zf4.b("Dictation: tinyasr: language → " + optString2);
-                                if (TextUtils.isEmpty(optString2)) {
-                                    break;
-                                } else {
-                                    this.r = DictationAsr.u(optString2);
-                                    continue;
-                                }
-                            }
-                        case -1354815177:
-                            if (optString.equals("commit")) {
-                                DictationAsr.t(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
-                                break;
-                            } else {
-                                break;
-                            }
-                        case -792934015:
-                            if (optString.equals("partial")) {
-                                StringBuilder sb = new StringBuilder();
-                                this.n = DictationAsr.J(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                                DictationAsr.t(sb, jSONObject.optJSONArray("open"), null, 0);
-                                this.m = sb.length();
-                                DictationAsr.t(sb, jSONObject.optJSONArray("tail"), null, 0);
-                                this.l = sb.toString();
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 1094496948:
-                            if (optString.equals("replace")) {
-                                this.e.setLength(this.j);
-                                while (this.f.size() > this.k) {
-                                    ArrayList arrayList = this.f;
-                                    arrayList.remove(arrayList.size() - 1);
-                                }
-                                DictationAsr.t(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
-                                break;
-                            } else {
-                                break;
-                            }
-                    }
-                    z = true;
-                } catch (Exception e) {
-                    e = e;
-                    z2 = z;
-                    zf4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
-                    z = z2;
-                    if (z) {
-                    }
-                }
-            }
-        } catch (Exception e2) {
-            e = e2;
+    }
+
+    @Override // l06
+    public final void U(boolean z, boolean z2) {
+        h8c h8cVar;
+        h8c h8cVar2;
+        gq3 gq3Var = this.a;
+        w51 w51Var = gq3Var.n4;
+        if (w51Var != null) {
+            w51Var.b();
+            gq3Var.n4 = null;
         }
+        Activity parentActivity = gq3Var.getParentActivity();
+        h8cVar = ((e) gq3Var).resourceProvider;
+        n51 n51Var = new n51(parentActivity, h8cVar);
+        m51 m51Var = new m51(n51Var, parentActivity);
+        n51Var.b = m51Var;
+        m51Var.setWillNotDraw(false);
+        n51Var.addView(m51Var, mgf.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        yg0 yg0Var = new yg0(parentActivity);
+        n51Var.c = yg0Var;
+        yg0Var.setRoundRadius(cn.M(14.0f));
+        m51Var.addView(yg0Var, mgf.e(28, 28, 17));
+        kp kpVar = new kp(parentActivity, false, false, false);
+        n51Var.d = kpVar;
+        kpVar.setTypeface(Typeface.SANS_SERIF);
+        kpVar.setTextSize(cn.M(15.0f));
+        kpVar.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
+        n51Var.addView(kpVar, mgf.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        n51Var.setTextColor(n51Var.getThemedColor(l8c.qj));
+        n51Var.setBackground(n51Var.getThemedColor(l8c.oj));
         if (z) {
-            return;
+            yg0Var.setImageBitmap(gq3Var.k4.r);
+        } else {
+            yg0Var.setImageBitmap(PhotoViewer.r0().E4.m());
         }
-        b(null);
+        Activity parentActivity2 = gq3Var.getParentActivity();
+        h8cVar2 = ((e) gq3Var).resourceProvider;
+        u51 u51Var = new u51(h8cVar2, parentActivity2, true);
+        u51Var.e(xo6.M0(2131743006, null));
+        u51Var.b = new kg3(this, (byte) 11);
+        n51Var.setButton(u51Var);
+        n51Var.getButton().setVisibility(8);
+        kpVar.c(xo6.M0(z2 ? 2131742135 : 2131742137, null), true, true);
+        w51 b = d61.b0(gq3Var).b(n51Var, -1);
+        gq3Var.n4 = b;
+        b.s = false;
+        b.i(false);
+        w51 w51Var2 = gq3Var.n4;
+        w51Var2.t = true;
+        w51Var2.j();
     }
 
-    public final void b(final Runnable runnable) {
-        final String sb = this.e.toString();
-        final String str = this.l;
-        final boolean z = this.n;
-        final int i = this.m;
-        final int max = Math.max(0, this.q);
-        final String w = DictationAsr.w(sb, str, z);
-        int size = this.f.size();
-        final int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) this.f.get(i2)).intValue();
-        }
-        bm.g3(new Runnable() { // from class: pp3
+    @Override // l06
+    public final void b0(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
+        cn.g3(new Runnable() { // from class: qp3
             @Override // java.lang.Runnable
             public final void run() {
+                a aVar;
                 rp3 rp3Var = rp3.this;
-                int[] iArr2 = iArr;
-                int i3 = max;
-                String str2 = w;
-                String str3 = sb;
-                String str4 = str;
-                boolean z2 = z;
-                int i4 = i;
-                Runnable runnable2 = runnable;
-                if (rp3Var.p) {
-                    return;
-                }
-                rp3Var.g = iArr2;
-                if (i3 > 0 && !str2.isEmpty()) {
-                    rp3Var.h = new qp3(i3, str2, iArr2);
-                }
-                wf wfVar = rp3Var.d;
-                fr3 fr3Var = (fr3) wfVar.c;
-                int i5 = wfVar.b;
-                ue3 ue3Var = (ue3) wfVar.d;
-                if (!fr3Var.i && i5 == fr3Var.s) {
-                    String w2 = DictationAsr.w(str3, str4, z2);
-                    fr3Var.r = w2;
-                    if (!w2.trim().isEmpty()) {
-                        rp3 rp3Var2 = fr3Var.o;
-                        String str5 = rp3Var2 != null ? rp3Var2.r : null;
-                        if (str5 == null) {
-                            str5 = ue3Var.s();
-                        }
-                        fr3Var.n(str5);
+                gq3 gq3Var = rp3Var.a;
+                TLRPC.InputFile inputFile3 = inputFile;
+                TLRPC.InputFile inputFile4 = inputFile2;
+                TLRPC.VideoSize videoSize2 = videoSize;
+                if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
+                    gq3Var.l4 = photoSize2.location;
+                    gq3Var.m4 = photoSize.location;
+                } else {
+                    if (gq3Var.l4 == null) {
+                        return;
                     }
-                    int length = i4 <= 0 ? str3.length() : DictationAsr.w(str3, str4.substring(0, i4), z2).length();
-                    if (!fr3Var.h) {
-                        fr3Var.d.h(length, fr3Var.r);
+                    TLMethod_photos_uploadProfilePhoto tLMethod_photos_uploadProfilePhoto = new TLMethod_photos_uploadProfilePhoto();
+                    if (inputFile3 != null) {
+                        tLMethod_photos_uploadProfilePhoto.file = inputFile3;
+                        tLMethod_photos_uploadProfilePhoto.flags |= 1;
                     }
+                    if (inputFile4 != null) {
+                        tLMethod_photos_uploadProfilePhoto.video = inputFile4;
+                        int i = tLMethod_photos_uploadProfilePhoto.flags;
+                        tLMethod_photos_uploadProfilePhoto.video_start_ts = d;
+                        tLMethod_photos_uploadProfilePhoto.flags = i | 6;
+                    }
+                    if (videoSize2 != null) {
+                        tLMethod_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
+                        tLMethod_photos_uploadProfilePhoto.flags |= 16;
+                    }
+                    gq3Var.getConnectionsManager().sendRequest(tLMethod_photos_uploadProfilePhoto, new cm1(rp3Var, str, z, (byte) 2));
                 }
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
+                aVar = ((e) gq3Var).actionBar;
+                aVar.y().requestLayout();
             }
         });
+    }
+
+    @Override // l06
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // l06
+    public final du8 getCloseIntoObject() {
+        gq3 gq3Var = this.a;
+        w51 w51Var = gq3Var.n4;
+        if (w51Var == null) {
+            return null;
+        }
+        n51 n51Var = (n51) w51Var.e;
+        du8 du8Var = new du8();
+        int[] iArr = new int[2];
+        yg0 yg0Var = n51Var.c;
+        yg0 yg0Var2 = n51Var.c;
+        yg0Var.getLocationInWindow(iArr);
+        du8Var.b = iArr[0];
+        du8Var.c = iArr[1];
+        du8Var.d = gq3Var.fragmentView;
+        ImageReceiver imageReceiver = yg0Var2.getImageReceiver();
+        du8Var.a = imageReceiver;
+        du8Var.e = imageReceiver.o();
+        du8Var.i = 0;
+        du8Var.h = du8Var.a.a1;
+        du8Var.k = yg0Var2.getScaleX();
+        return du8Var;
+    }
+
+    @Override // l06
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // l06
+    public final void a0() {
     }
 }

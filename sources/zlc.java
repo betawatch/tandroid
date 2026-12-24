@@ -1,35 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zlc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+public final class zlc extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    public /* synthetic */ zlc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(cn.M(1.0f), (rectF.height() - cn.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, cn.M(14.0f), cn.M(14.0f), this.a);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
-                break;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,48 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class vm1 {
+    public static final um1 b = new um1();
+    public final Object a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vm1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-
-    public /* synthetic */ vm1(zv1 zv1Var, byte b) {
-        this.a = b;
-        this.b = zv1Var;
+    public final boolean equals(Object obj) {
+        if (obj instanceof vm1) {
+            return this.a.equals(((vm1) obj).a);
+        }
+        return false;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1Var.y3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.Yc();
-                break;
-            case 1:
-                zv1Var.ib = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.L7();
-                break;
-            case 2:
-                zv1Var.ib = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.L7();
-                break;
-            case 3:
-                zv1Var.y3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.Yc();
-                break;
-            default:
-                zv1Var.e9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nu1 nu1Var = zv1Var.n1;
-                if (nu1Var != null) {
-                    nu1Var.invalidate();
-                    zv1Var.B0.invalidate();
-                    break;
-                }
-                break;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof tm1) {
+            return ((tm1) obj).toString();
         }
+        return "Value(" + obj + ')';
     }
 }

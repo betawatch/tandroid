@@ -1,76 +1,94 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d7d implements vpc {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d7d implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h7d b;
-    public final /* synthetic */ r11 c;
-    public final /* synthetic */ c d;
+    public final /* synthetic */ r7d b;
 
-    public /* synthetic */ d7d(h7d h7dVar, r11 r11Var, c cVar, byte b) {
+    public /* synthetic */ d7d(r7d r7dVar, byte b) {
         this.a = b;
-        this.b = h7dVar;
-        this.c = r11Var;
-        this.d = cVar;
+        this.b = r7dVar;
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
         byte b = this.a;
-        c cVar = this.d;
-        r11 r11Var = this.c;
-        h7d h7dVar = this.b;
+        int i = 1;
+        r7d r7dVar = this.b;
         switch (b) {
             case 0:
-                j95 j95Var = (j95) obj;
-                String str = (String) obj2;
-                r11Var.c(false);
-                if (j95Var != null) {
-                    o7d o7dVar = new o7d();
-                    o7dVar.h = true;
-                    ArrayList arrayList = o7dVar.a;
-                    arrayList.clear();
-                    if (!j95Var.e()) {
-                        arrayList.addAll(j95Var.g());
-                    }
-                    o7dVar.a0();
-                    o7dVar.f = new c5d(h7dVar, cVar, (byte) 7);
-                    h7dVar.presentFragment(o7dVar);
-                    break;
-                } else {
-                    j41.b0(h7dVar).f0(str != null ? str : "NULL_ERROR", false);
+                if (VoIPService.getSharedInstance() != null) {
+                    cn.r(r7dVar.V0);
+                    r7dVar.U0 = false;
+                    VoIPService.getSharedInstance().hangUp();
                     break;
                 }
+                break;
+            case 1:
+                if (r7dVar.q0 && r7dVar.p0 && System.currentTimeMillis() - r7dVar.N0 > 500) {
+                    cn.r(r7dVar.V0);
+                    r7dVar.U0 = false;
+                    r7dVar.N0 = System.currentTimeMillis();
+                    r7dVar.d0.setRelativePosition(r7dVar.c0);
+                    r7dVar.e0 = true;
+                    r7dVar.K0 = true;
+                    r7dVar.t0 = r7dVar.s0;
+                    r7dVar.y();
+                    break;
+                }
+                break;
+            case 2:
+                if (r7dVar.K0 && System.currentTimeMillis() - r7dVar.N0 > 500) {
+                    cn.r(r7dVar.V0);
+                    r7dVar.U0 = false;
+                    r7dVar.N0 = System.currentTimeMillis();
+                    r7dVar.c0.setRelativePosition(r7dVar.d0);
+                    r7dVar.e0 = false;
+                    r7dVar.K0 = false;
+                    r7dVar.t0 = r7dVar.s0;
+                    r7dVar.y();
+                    break;
+                }
+                break;
+            case 3:
+                if (System.currentTimeMillis() - r7dVar.N0 >= 500) {
+                    r7dVar.N0 = System.currentTimeMillis();
+                    boolean z = r7dVar.F0;
+                    if (!z && r7dVar.E0) {
+                        r7dVar.c(!z);
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                if (System.currentTimeMillis() - r7dVar.N0 >= 500) {
+                    r7dVar.N0 = System.currentTimeMillis();
+                    if (r7dVar.E0) {
+                        r7dVar.c(!r7dVar.F0);
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                if (r7dVar.O.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    r7dVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(r7dVar.b, false, Integer.valueOf(i));
+                    break;
+                }
+                break;
             default:
-                g95 g95Var = (g95) obj;
-                String str2 = (String) obj2;
-                r11Var.c(false);
-                if (g95Var != null) {
-                    if (!h7dVar.f) {
-                        h7dVar.e.add(g95Var);
-                        o7d o7dVar2 = new o7d();
-                        j95 j95Var2 = g95Var.b;
-                        ArrayList arrayList2 = o7dVar2.a;
-                        arrayList2.clear();
-                        if (!j95Var2.e()) {
-                            arrayList2.addAll(j95Var2.g());
-                        }
-                        o7dVar2.a0();
-                        o7dVar2.f = new ptc(h7dVar, cVar, g95Var, (byte) 19);
-                        h7dVar.presentFragment(o7dVar2);
-                        break;
-                    } else {
-                        g95Var.close();
-                        break;
-                    }
-                } else {
-                    j41.b0(h7dVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
+                r7dVar.g();
+                break;
         }
     }
 }

@@ -1,119 +1,179 @@
 // default package
 
-import java.io.File;
-import java.io.Serializable;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class tq7 extends c66 implements aw4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class tq7 extends to9 implements f38 {
+    public hpb H;
+    public final Context c;
+    public final yx1 f;
+    public int h;
+    public int n;
+    public final h8c s;
+    public final int w;
+    public final boolean x;
+    public String y;
+    public final HashSet d = new HashSet();
+    public final ArrayList e = new ArrayList();
+    public final int r = hwc.w0;
+    public final j57 I = new j57(this, 11);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tq7(Serializable serializable, Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = serializable;
-        this.d = obj;
+    public tq7(Context context, yx1 yx1Var, h8c h8cVar, int i, boolean z) {
+        this.s = h8cVar;
+        this.c = context;
+        this.f = yx1Var;
+        this.w = i;
+        this.x = z;
     }
 
-    @Override // aw4
-    public final Object invoke(Object obj) {
-        Object wk1Var;
-        zk1 zk1Var;
-        emc emcVar;
-        byte b = this.b;
-        Object obj2 = this.d;
-        Serializable serializable = this.c;
-        emc emcVar2 = emc.a;
-        nz2 nz2Var = null;
-        switch (b) {
-            case 0:
-                if (ry5.a((String) obj, ((File) serializable).getName())) {
-                    fz8 fz8Var = (fz8) obj2;
-                    Object d = fz8Var.d(emcVar2);
-                    if (!(d instanceof xk1)) {
-                        break;
-                    } else {
-                        Object obj3 = ((yk1) s8e.a(new rj1(fz8Var, nz2Var, (byte) 2))).a;
-                        break;
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        int i = vp9Var.f;
+        return i == 0 || i == 2;
+    }
+
+    public final Object E(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            return arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // zo9
+    public final int b() {
+        return this.e.size() + this.n;
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        return i < this.e.size() ? 0 : 1;
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.G5 && objArr[0] == this.H) {
+            f();
+        }
+    }
+
+    @Override // zo9
+    public final void f() {
+        int b = b();
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        HashSet hashSet = this.d;
+        hashSet.clear();
+        int i = this.w;
+        int i2 = this.r;
+        ArrayList arrayList2 = i == 0 ? x57.e0(i2).c1 : or5.a(i2).b(i).a;
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            fi7 fi7Var = (fi7) arrayList2.get(i4);
+            if ((!fi7Var.J2() || fi7Var.V2) && !hashSet.contains(Integer.valueOf(fi7Var.i1()))) {
+                arrayList.add(fi7Var);
+                hashSet.add(Integer.valueOf(fi7Var.i1()));
+            }
+        }
+        int i5 = this.n;
+        this.h = arrayList.size();
+        if (i != 0) {
+            if (!or5.a(i2).b(i).n && this.h != 0) {
+                i3 = Utilities.j(or5.a(i2).b(i).m - this.h, 3, 0);
+            }
+            this.n = i3;
+        } else {
+            if (!x57.e0(i2).a2() && this.h != 0) {
+                i3 = Utilities.j(x57.e0(i2).l0() - this.h, 3, 0);
+            }
+            this.n = i3;
+        }
+        int b2 = b();
+        if (b >= b2) {
+            super.f();
+            return;
+        }
+        if (i5 > 0) {
+            m(b - i5, i5);
+        }
+        p(b, b2 - b);
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        boolean z;
+        int i2;
+        int i3 = vp9Var.f;
+        View view = vp9Var.a;
+        if (i3 != 0) {
+            if (i3 == 2) {
+                ((sq7) view).a(this.H);
+                return;
+            }
+            return;
+        }
+        cm3 cm3Var = (cm3) view;
+        cm3Var.v2 = true;
+        fi7 fi7Var = (fi7) E(i);
+        long E0 = fi7.E0(fi7Var.k);
+        int i4 = fi7Var.k.date;
+        if (this.x) {
+            cm3Var.u0 = true;
+            long W1 = fi7Var.W1();
+            TLRPC.Message message = fi7Var.k;
+            TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+            if (messageFwdHeader != null) {
+                i2 = messageFwdHeader.date;
+                if (i2 == 0) {
+                    int i5 = messageFwdHeader.saved_date;
+                    if (i5 != 0) {
+                        i2 = i5;
                     }
                 }
-                break;
-            default:
-                Throwable th = (Throwable) obj;
-                ((bb3) serializable).invoke(th);
-                f21 f21Var = (f21) ((yja) obj2).d;
-                f21Var.c(th, false);
-                do {
-                    f21Var.getClass();
-                    Unsafe unsafe = cy.a;
-                    long longVolatile = unsafe.getLongVolatile(f21Var, f21.y);
-                    long longVolatile2 = unsafe.getLongVolatile(f21Var, f21.F);
-                    if (f21Var.r(longVolatile2, true)) {
-                        wk1Var = new wk1(f21Var.k());
-                    } else {
-                        long j = longVolatile2 & 1152921504606846975L;
-                        xk1 xk1Var = yk1.b;
-                        if (longVolatile < j) {
-                            Object obj4 = h21.k;
-                            zk1 zk1Var2 = (zk1) unsafe.getObjectVolatile(f21Var, f21.x);
-                            while (true) {
-                                if (f21Var.s()) {
-                                    wk1Var = new wk1(f21Var.k());
-                                } else {
-                                    long andIncrement = f21.c.getAndIncrement(f21Var);
-                                    long j2 = h21.b;
-                                    long j3 = andIncrement / j2;
-                                    int i = (int) (andIncrement % j2);
-                                    if (zk1Var2.d != j3) {
-                                        zk1 h = f21Var.h(j3, zk1Var2);
-                                        if (h != null) {
-                                            zk1Var = h;
-                                        } else {
-                                            continue;
-                                        }
-                                    } else {
-                                        zk1Var = zk1Var2;
-                                    }
-                                    wk1Var = f21Var.C(zk1Var, i, andIncrement, obj4);
-                                    zk1Var2 = zk1Var;
-                                    if (wk1Var == h21.m) {
-                                        l2d l2dVar = obj4 instanceof l2d ? (l2d) obj4 : null;
-                                        if (l2dVar != null) {
-                                            l2dVar.a(zk1Var2, i);
-                                        }
-                                        f21Var.F(andIncrement);
-                                        zk1Var2.i();
-                                    } else if (wk1Var == h21.o) {
-                                        if (andIncrement < f21Var.o()) {
-                                            zk1Var2.b();
-                                        }
-                                    } else if (wk1Var != h21.n) {
-                                        zk1Var2.b();
-                                    } else {
-                                        cub.b("unexpected");
-                                        wk1Var = null;
-                                    }
-                                }
-                            }
-                        }
-                        wk1Var = xk1Var;
-                    }
-                    if (wk1Var instanceof xk1) {
-                        wk1Var = null;
-                    }
-                    if (wk1Var != null) {
-                        ((ua7) wk1Var).b.P(th == null ? new CancellationException("DataStore scope was cancelled before updateData could complete") : th);
-                        emcVar = emcVar2;
-                    } else {
-                        emcVar = null;
-                    }
-                } while (emcVar != null);
+                z = false;
+                E0 = W1;
+            }
+            i2 = message.date;
+            z = false;
+            E0 = W1;
+        } else {
+            if (fi7Var.a4() || hh2.o0(this.r, E0)) {
+                E0 = fi7Var.d1();
+            }
+            z = true;
+            i2 = i4;
         }
-        return emcVar2;
+        cm3Var.b0(E0, fi7Var, i2, z, false);
+        cm3Var.setDialogCellDelegate(new qq7(this));
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View cm3Var;
+        Context context = this.c;
+        if (i != 0) {
+            h8c h8cVar = this.s;
+            if (i != 1) {
+                cm3Var = i != 2 ? null : new sq7(context, h8cVar);
+            } else {
+                pt4 pt4Var = new pt4(context, h8cVar);
+                pt4Var.setIsSingleCell(true);
+                pt4Var.setViewType(7);
+                cm3Var = pt4Var;
+            }
+        } else {
+            cm3Var = new cm3(null, context, true, this.r, this.s);
+        }
+        return yz6.g(cm3Var, cm3Var, -1, -2);
     }
 }

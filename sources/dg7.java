@@ -1,42 +1,92 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
+public class dg7 {
+    public final Context a;
+    public final qf7 b;
+    public final boolean c;
+    public final int d;
+    public View e;
+    public boolean g;
+    public jg7 h;
+    public ag7 i;
+    public bg7 j;
+    public int f = 8388611;
+    public final bg7 k = new bg7(this);
 
-    public /* synthetic */ dg7(pk7 pk7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = tL_webBrowserSettings;
+    public dg7(Context context, qf7 qf7Var, View view, boolean z, int i, int i2) {
+        this.a = context;
+        this.b = qf7Var;
+        this.e = view;
+        this.c = z;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_webBrowserSettings != null) {
-                    pk7Var.s5 = tL_webBrowserSettings;
-                    pk7Var.getNotificationCenter().k(xw7.Z5, new Object[0]);
-                    break;
-                }
-                break;
-            default:
-                cg7 cg7Var = pk7Var.r5;
-                if (tL_webBrowserSettings != null) {
-                    pk7Var.s5 = tL_webBrowserSettings;
-                    pk7Var.getNotificationCenter().k(xw7.Z5, new Object[0]);
-                }
-                bm.r(cg7Var);
-                bm.h3(cg7Var, 3600010L);
-                break;
+    public final ag7 a() {
+        ag7 ag7Var = this.i;
+        if (ag7Var == null) {
+            Context context = this.a;
+            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
+            Point point = new Point();
+            cg7.a(defaultDisplay, point);
+            int min = Math.min(point.x, point.y);
+            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
+            Context context2 = this.a;
+            if (min >= dimensionPixelSize) {
+                ag7Var = new kg1(context2, this.e, this.d, this.c);
+            } else {
+                ag7Var = new eab(context2, this.b, this.e, this.d, this.c);
+            }
+            ag7Var.l(this.b);
+            ag7Var.r(this.k);
+            ag7Var.n(this.e);
+            ag7Var.h(this.h);
+            ag7Var.o(this.g);
+            ag7Var.p(this.f);
+            this.i = ag7Var;
         }
+        return ag7Var;
+    }
+
+    public final boolean b() {
+        ag7 ag7Var = this.i;
+        return ag7Var != null && ag7Var.a();
+    }
+
+    public void c() {
+        this.i = null;
+        bg7 bg7Var = this.j;
+        if (bg7Var != null) {
+            bg7Var.onDismiss();
+        }
+    }
+
+    public final void d(int i, int i2, boolean z, boolean z2) {
+        ag7 a = a();
+        a.s(z2);
+        if (z) {
+            int i3 = this.f;
+            View view = this.e;
+            WeakHashMap weakHashMap = m4d.a;
+            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
+                i -= this.e.getWidth();
+            }
+            a.q(i);
+            a.t(i2);
+            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
+            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
+        }
+        a.g();
     }
 }

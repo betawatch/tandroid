@@ -1,22 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class r2c {
+    public static final r2c a;
+    public static final r2c b;
+    public static final r2c c;
+    public static final /* synthetic */ r2c[] d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class r2c extends AnimatorListenerAdapter {
-    public final /* synthetic */ k3c a;
-
-    public r2c(k3c k3cVar) {
-        this.a = k3cVar;
+    static {
+        r2c r2cVar = new r2c("LEFT", 0);
+        a = r2cVar;
+        r2c r2cVar2 = new r2c("CENTER", 1);
+        b = r2cVar2;
+        r2c r2cVar3 = new r2c("RIGHT", 2);
+        c = r2cVar3;
+        d = new r2c[]{r2cVar, r2cVar2, r2cVar3};
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        k3c k3cVar = this.a;
-        if (k3cVar.Y0 == null) {
-            k3cVar.L0[0].setVisibility(4);
-        }
+    public static r2c valueOf(String str) {
+        return (r2c) Enum.valueOf(r2c.class, str);
+    }
+
+    public static r2c[] values() {
+        return (r2c[]) d.clone();
     }
 }

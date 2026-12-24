@@ -1,24 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class k26 extends gc1 {
-    public final t26 r;
+public abstract class k26 {
+    public fz6 a;
+    public lw6 b;
+    public String c;
+    public int d;
 
-    public k26(nz2 nz2Var, t26 t26Var) {
-        super(1, nz2Var);
-        this.r = t26Var;
+    public final String a(Pattern pattern) {
+        fz6 fz6Var = this.a;
+        fz6Var.g = this.d;
+        String c = fz6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    @Override // gc1
-    public final Throwable p(t26 t26Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof m26) || (c = ((m26) v).c()) == null) ? v instanceof hs2 ? ((hs2) v).a : t26Var.getCancellationException() : c;
+    public lw6 b() {
+        String a = a(od0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String n = ax2.n(1, 1, a);
+            py5 py5Var = new py5("mailto:".concat(n), str, b);
+            py5Var.b(new a5c(n));
+            return py5Var;
+        }
+        String a2 = a(od0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String n2 = ax2.n(1, 1, a2);
+        py5 py5Var2 = new py5(n2, str, b);
+        py5Var2.b(new a5c(n2));
+        return py5Var2;
     }
 
-    @Override // gc1
-    public final String y() {
-        return "AwaitContinuation";
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        fz6 fz6Var = this.a;
+        fz6Var.g = this.d;
+        fz6Var.c(fz6.k);
+        this.d = this.a.g;
+    }
+
+    public final a5c e(String str) {
+        this.a.getClass();
+        return new a5c(str);
     }
 }

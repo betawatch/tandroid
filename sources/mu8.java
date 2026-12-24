@@ -1,27 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mu8 {
-    public final String a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public mu8(String str) {
-        str.getClass();
-        this.a = str;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class mu8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nu8 b;
+
+    public /* synthetic */ mu8(nu8 nu8Var, byte b) {
+        this.a = b;
+        this.b = nu8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mu8)) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nu8 nu8Var = this.b;
+        switch (b) {
+            case 0:
+                nu8Var.a.n.setVisibility(8);
+                break;
+            default:
+                nu8Var.a.h.setVisibility(8);
+                break;
         }
-        return ry5.a(this.a, ((mu8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

@@ -1,163 +1,82 @@
 // default package
 
-import java.util.NoSuchElementException;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class k1f {
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(jq4 jq4Var, oz2 oz2Var) {
-        ar4 ar4Var;
-        int i;
-        kf3 kf3Var;
-        mj9 mj9Var;
-        j1 e;
-        zq4 zq4Var;
-        Object obj;
-        if (oz2Var instanceof ar4) {
-            ar4Var = (ar4) oz2Var;
-            int i2 = ar4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                ar4Var.d = i2 - TLObject.FLAG_31;
-                Object obj2 = ar4Var.c;
-                i = ar4Var.d;
-                kf3Var = hud.c;
-                if (i != 0) {
-                    jcf.b(obj2);
-                    mj9 mj9Var2 = new mj9();
-                    mj9Var2.a = kf3Var;
-                    zq4 zq4Var2 = new zq4(mj9Var2, (byte) 0);
-                    try {
-                        ar4Var.a = mj9Var2;
-                        ar4Var.b = zq4Var2;
-                        ar4Var.d = 1;
-                        Object e2 = jq4Var.e(zq4Var2, ar4Var);
-                        Object obj3 = j03.a;
-                        if (e2 == obj3) {
-                            return obj3;
-                        }
-                        mj9Var = mj9Var2;
-                    } catch (j1 e3) {
-                        mj9Var = mj9Var2;
-                        e = e3;
-                        zq4Var = zq4Var2;
-                        if (e.a != zq4Var) {
-                            throw e;
-                        }
-                        obj = mj9Var.a;
-                        if (obj == kf3Var) {
-                        }
-                    }
-                } else {
-                    if (i != 1) {
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    zq4Var = ar4Var.b;
-                    mj9Var = ar4Var.a;
-                    try {
-                        jcf.b(obj2);
-                    } catch (j1 e4) {
-                        e = e4;
-                        if (e.a != zq4Var) {
-                        }
-                        obj = mj9Var.a;
-                        if (obj == kf3Var) {
-                        }
-                    }
-                }
-                obj = mj9Var.a;
-                if (obj == kf3Var) {
-                    return obj;
-                }
-                throw new NoSuchElementException("Expected at least one element");
-            }
+    public static Object a(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
-        ar4Var = new ar4(oz2Var);
-        Object obj22 = ar4Var.c;
-        i = ar4Var.d;
-        kf3Var = hud.c;
-        if (i != 0) {
-        }
-        obj = mj9Var.a;
-        if (obj == kf3Var) {
-        }
+        wo6.j(dg9.m(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    public static int b(int i, int i2, int i3) {
+        return (i & (~i3)) | (i2 & i3);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
+    
+        r6 = r6 & r11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x002b, code lost:
+    
+        if (r5 != (-1)) goto L16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
+    
+        e(r1, r6, r12);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
+    
+        return r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
+    
+        r13[r5] = b(r13[r5], r6, r11);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0039, code lost:
+    
+        return r2;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object b(jq4 jq4Var, oz2 oz2Var) {
-        br4 br4Var;
-        int i;
-        mj9 mj9Var;
-        j1 e;
-        zq4 zq4Var;
-        if (oz2Var instanceof br4) {
-            br4Var = (br4) oz2Var;
-            int i2 = br4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                br4Var.d = i2 - TLObject.FLAG_31;
-                Object obj = br4Var.c;
-                i = br4Var.d;
-                if (i != 0) {
-                    jcf.b(obj);
-                    mj9 mj9Var2 = new mj9();
-                    zq4 zq4Var2 = new zq4(mj9Var2, (byte) 1);
-                    try {
-                        br4Var.a = mj9Var2;
-                        br4Var.b = zq4Var2;
-                        br4Var.d = 1;
-                        Object e2 = jq4Var.e(zq4Var2, br4Var);
-                        Object obj2 = j03.a;
-                        if (e2 == obj2) {
-                            return obj2;
-                        }
-                        mj9Var = mj9Var2;
-                    } catch (j1 e3) {
-                        mj9Var = mj9Var2;
-                        e = e3;
-                        zq4Var = zq4Var2;
-                        if (e.a != zq4Var) {
-                        }
-                        return mj9Var.a;
+    public static int c(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int b = tcf.b(obj);
+        int i2 = b & i;
+        int d = d(i2, obj3);
+        if (d != 0) {
+            int i3 = ~i;
+            int i4 = b & i3;
+            int i5 = -1;
+            while (true) {
+                int i6 = d - 1;
+                int i7 = iArr[i6];
+                if ((i7 & i3) != i4 || !pjf.a(obj, objArr[i6]) || (objArr2 != null && !pjf.a(obj2, objArr2[i6]))) {
+                    int i8 = i7 & i;
+                    if (i8 == 0) {
+                        break;
                     }
-                } else {
-                    if (i != 1) {
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    zq4Var = br4Var.b;
-                    mj9Var = br4Var.a;
-                    try {
-                        jcf.b(obj);
-                    } catch (j1 e4) {
-                        e = e4;
-                        if (e.a != zq4Var) {
-                            throw e;
-                        }
-                        return mj9Var.a;
-                    }
+                    i5 = i6;
+                    d = i8;
                 }
-                return mj9Var.a;
             }
         }
-        br4Var = new br4(oz2Var);
-        Object obj3 = br4Var.c;
-        i = br4Var.d;
-        if (i != 0) {
+        return -1;
+    }
+
+    public static int d(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? ((short[]) obj)[i] & 65535 : ((int[]) obj)[i];
+    }
+
+    public static void e(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
-        return mj9Var.a;
     }
 }

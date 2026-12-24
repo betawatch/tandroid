@@ -1,63 +1,29 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jxc implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ kxc c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jxc extends ewc {
+    public final h8c f0;
+    public sr2 g0;
+    public boolean h0;
 
-    public jxc(kxc kxcVar, boolean z) {
-        this.c = kxcVar;
-        this.b = z;
+    public jxc(Context context, h8c h8cVar) {
+        super(6, 0, h8cVar, context, false, false);
+        this.f0 = h8cVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-cn.O(0.33f));
+        this.c.setTranslationY(-cn.O(0.67f));
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        gxc gxcVar;
-        if (this.a != null && (gxcVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(gxcVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!vu8.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    gxc gxcVar2 = this.c.r;
-                    if (z) {
-                        gxcVar2.b(surfaceTexture, true);
-                    } else {
-                        gxcVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    gxc gxcVar3 = this.c.r;
-                    if (z2) {
-                        gxcVar3.c(gxcVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        gxcVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
-                }
-            }
+    @Override // ewc
+    public final void i(int i) {
+        sr2 sr2Var;
+        super.i(i);
+        if (!this.h0 || (sr2Var = this.g0) == null) {
+            return;
         }
+        this.a.setImageDrawable(sr2Var);
     }
 }

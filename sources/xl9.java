@@ -1,23 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xl9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    public xl9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xl9 extends ImageReceiver {
+    public final /* synthetic */ byte Q1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xl9(View view, byte b) {
+        super(view);
+        this.Q1 = b;
     }
 
-    public xl9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.Q1) {
+            case 0:
+                if (drawable instanceof vj9) {
+                    ((vj9) drawable).J(0, false, true);
+                }
+                return super.g0(drawable, str, i, z, i2);
+            default:
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (g0 && (drawable instanceof vj9)) {
+                    vj9 vj9Var = (vj9) drawable;
+                    vj9Var.J(0, false, true);
+                    vj9Var.stop();
+                }
+                return g0;
+        }
     }
 }

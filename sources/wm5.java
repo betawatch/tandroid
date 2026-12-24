@@ -1,49 +1,52 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wm5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+public final class wm5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ym5 b;
 
-    public wm5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / bm.r;
-        textPaint.setTypeface(bm.o());
-        textPaint.setColor(-1);
-        int o = hqa.o();
-        if (o == 0) {
-            f = 0.25f;
-            this.b = 0.25f;
-        } else if (o != 1) {
-            f = 0.75f;
-            this.b = 0.75f;
-        } else {
-            f = 0.5f;
-            this.b = 0.5f;
+    public /* synthetic */ wm5(ym5 ym5Var, byte b) {
+        this.a = b;
+        this.b = ym5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ym5 ym5Var = this.b;
+        switch (b) {
+            case 0:
+                ym5Var.I = false;
+                ym5Var.invalidate();
+                break;
+            case 1:
+                xm5 xm5Var = ym5Var.e0;
+                float f = ym5Var.c0 ? 0.0f : 1.0f;
+                ym5Var.d0 = f;
+                xm5Var.setAlpha(f);
+                xm5Var.setVisibility(ym5Var.c0 ? 8 : 0);
+                ym5Var.a.invalidate();
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                ym5Var.K0 = null;
+                um5 um5Var = ym5Var.a;
+                um5Var.setRotationY(0.0f);
+                if (!ym5Var.L0) {
+                    um5Var.d.a();
+                    break;
+                }
+                break;
+            case 3:
+                ym5Var.I = false;
+                break;
+            default:
+                ym5Var.I = false;
+                break;
         }
-        textPaint.setTextSize(bm.M(f * 24.0f));
-        paint.setColor(-1);
     }
 }

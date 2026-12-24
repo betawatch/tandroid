@@ -1,32 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ri4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
+public final /* synthetic */ class ri4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xg b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), p0c.h0);
-        }
+    public /* synthetic */ ri4(xg xgVar, byte b) {
+        this.a = b;
+        this.b = xgVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xg xgVar = this.b;
+        switch (b) {
+            case 0:
+                ((zi4) xgVar.c).a(xgVar.b, -4, (ArrayList) xgVar.d);
+                break;
+            case 1:
+                ((zi4) xgVar.c).a(xgVar.b, -3, (ArrayList) xgVar.d);
+                break;
+            default:
+                ((zi4) xgVar.c).a(xgVar.b, -4, (ArrayList) xgVar.d);
+                break;
+        }
     }
 }

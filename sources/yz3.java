@@ -1,118 +1,332 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Timer;
-import org.telegram.tgnet.TLRPC;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.PhotoViewer;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class yz3 extends vz3 {
-    public qe9 i;
-    public qe9 j;
-    public int k;
-    public final gn l;
-    public Timer m;
-    public final emb n;
-    public final ArrayList o;
-    public final /* synthetic */ zz3 p;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yz3 implements SensorEventListener {
+    public byte H;
+    public int I;
+    public int J;
+    public long K;
+    public boolean M;
+    public boolean N;
+    public float P;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public m2d s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long L = 0;
+    public float O = -100.0f;
+    public final float[] Q = new float[3];
+    public final float[] R = new float[3];
+    public final float[] S = new float[3];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yz3(zz3 zz3Var) {
-        super(zz3Var);
-        ArrayList arrayList;
-        this.p = zz3Var;
-        this.i = new qe9(zz3Var);
-        this.j = new qe9(zz3Var);
-        this.l = new gn(zz3Var);
-        this.n = new emb(zz3Var);
-        this.o = new ArrayList();
-        this.a = (byte) 3;
-        this.b = bm.M(44.0f);
-        this.c = bm.M(36.0f);
-        b04 b04Var = zz3Var.f;
-        int i = b04.y1;
-        ArrayList arrayList2 = uz6.e0(b04Var.a).h;
-        int i2 = 0;
-        while (true) {
-            int min = Math.min(arrayList2.size(), 8);
-            arrayList = this.o;
-            if (i2 >= min) {
-                break;
+    public yz3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (g41.a) {
+                tk4.b("gravity or linear sensor not found");
             }
-            arrayList.add(vf9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
-            i2++;
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
         }
-        Collections.sort(arrayList, new t23((byte) 15));
-        if (!this.o.isEmpty()) {
-            this.i.e((vf9) this.o.get(this.k));
-        }
-        this.l.f(true, 1.0f);
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
     }
 
-    @Override // vz3
-    public final void a(Canvas canvas, float f, float f2) {
-        float M = f2 - bm.M(4.0f);
-        float f3 = (int) f;
-        float f4 = (int) M;
-        float f5 = this.b;
-        float f6 = (int) (f + f5);
-        float f7 = (int) (M + f5);
-        RectF rectF = this.f;
-        rectF.set(f3, f4, f6, f7);
-        float a = this.g.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        int i = (int) rectF.left;
-        int i2 = (int) rectF.top;
-        int i3 = (int) rectF.right;
-        int i4 = (int) rectF.bottom;
-        emb embVar = this.n;
-        embVar.setBounds(i, i2, i3, i4);
-        embVar.draw(canvas);
-        float M2 = bm.M(30.0f);
-        Rect rect = bm.Q;
-        float f8 = M2 / 2.0f;
-        rect.set((int) (rectF.centerX() - f8), (int) (rectF.centerY() - f8), (int) (rectF.centerX() + f8), (int) (rectF.centerY() + f8));
-        float f9 = this.l.f(false, 1.0f);
-        this.j.c(rect);
-        this.i.c(rect);
-        if (f9 == 1.0f) {
-            this.i.a(canvas);
+    public final void a() {
+        m2d m2dVar = this.s;
+        if (m2dVar == null) {
+            return;
+        }
+        m2dVar.w0(this.r ? 0 : 3);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x02b9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x02c8  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x02da  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x031b  */
+    /* JADX WARN: Removed duplicated region for block: B:72:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        Sensor sensor;
+        byte b;
+        byte b2;
+        byte b3;
+        long j;
+        Sensor sensor2;
+        double d;
+        byte b4;
+        byte b5;
+        boolean z;
+        PowerManager.WakeLock wakeLock;
+        if (!this.n || VoIPService.getSharedInstance() != null) {
+            return;
+        }
+        int type = sensorEvent.sensor.getType();
+        Sensor sensor3 = this.f;
+        Sensor sensor4 = this.e;
+        float[] fArr = this.S;
+        float[] fArr2 = this.Q;
+        Sensor sensor5 = this.d;
+        float[] fArr3 = this.R;
+        if (type == 8) {
+            if (g41.a) {
+                tk4.b("proximity changed to " + sensorEvent.values[0] + " max value = " + sensorEvent.sensor.getMaximumRange());
+            }
+            float f = this.O;
+            float f2 = sensorEvent.values[0];
+            if (f != f2) {
+                this.N = true;
+            }
+            this.O = f2;
+            if (this.N) {
+                this.M = f2 < 5.0f && f2 != this.c.getMaximumRange();
+            }
+            sensor2 = sensor3;
+            b = 1;
+            b2 = 0;
+            b3 = 2;
+            j = 0;
         } else {
-            canvas.save();
-            float f10 = 1.0f - f9;
-            canvas.scale(f10, f10, rectF.centerX(), rectF.top);
-            qe9 qe9Var = this.j;
-            qe9Var.h = f10;
-            qe9Var.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(f9, f9, rectF.centerX(), rectF.bottom);
-            qe9 qe9Var2 = this.i;
-            qe9Var2.h = f9;
-            qe9Var2.a(canvas);
-            canvas.restore();
+            Sensor sensor6 = sensorEvent.sensor;
+            if (sensor6 == sensor5) {
+                if (this.L == 0) {
+                    d = 0.9800000190734863d;
+                    b = 1;
+                    b3 = 2;
+                } else {
+                    b = 1;
+                    b3 = 2;
+                    d = 1.0d / (((sensorEvent.timestamp - r8) / 1.0E9d) + 1.0d);
+                }
+                this.L = sensorEvent.timestamp;
+                double d2 = 1.0d - d;
+                float[] fArr4 = sensorEvent.values;
+                j = 0;
+                b2 = 0;
+                float f3 = (float) ((fArr4[0] * d2) + (fArr2[0] * d));
+                fArr2[0] = f3;
+                sensor = sensor3;
+                float f4 = (float) ((fArr4[b == true ? 1 : 0] * d2) + (fArr2[b == true ? 1 : 0] * d));
+                fArr2[b == true ? 1 : 0] = f4;
+                float f5 = (float) ((d2 * fArr4[b3]) + (d * fArr2[b3]));
+                fArr2[b3] = f5;
+                fArr3[0] = (fArr4[0] * 0.19999999f) + (f3 * 0.8f);
+                fArr3[b == true ? 1 : 0] = (fArr4[b == true ? 1 : 0] * 0.19999999f) + (f4 * 0.8f);
+                fArr3[b3] = (fArr4[b3] * 0.19999999f) + (f5 * 0.8f);
+                fArr[0] = fArr4[0] - fArr2[0];
+                fArr[b == true ? 1 : 0] = fArr4[b == true ? 1 : 0] - fArr2[b == true ? 1 : 0];
+                fArr[b3] = fArr4[b3] - fArr2[b3];
+            } else {
+                sensor = sensor3;
+                b = 1;
+                b2 = 0;
+                b3 = 2;
+                j = 0;
+                if (sensor6 == sensor4) {
+                    float[] fArr5 = sensorEvent.values;
+                    fArr[0] = fArr5[0];
+                    fArr[1] = fArr5[1];
+                    fArr[2] = fArr5[2];
+                } else {
+                    sensor2 = sensor;
+                    if (sensor6 == sensor2) {
+                        float[] fArr6 = sensorEvent.values;
+                        float f6 = fArr6[0];
+                        fArr2[0] = f6;
+                        fArr3[0] = f6;
+                        float f7 = fArr6[1];
+                        fArr2[1] = f7;
+                        fArr3[1] = f7;
+                        float f8 = fArr6[2];
+                        fArr2[2] = f8;
+                        fArr3[2] = f8;
+                    }
+                }
+            }
+            sensor2 = sensor;
         }
-        canvas.restore();
+        Sensor sensor7 = sensorEvent.sensor;
+        if (sensor7 == sensor4 || sensor7 == sensor2 || sensor7 == sensor5) {
+            float f9 = (fArr2[b3] * fArr[b3]) + (fArr2[b] * fArr[b]) + (fArr2[b2] * fArr[b2]);
+            int i = this.I;
+            if (i != 6 && ((f9 > 0.0f && this.P > 0.0f) || (f9 < 0.0f && this.P < 0.0f))) {
+                if (f9 > 0.0f) {
+                    b4 = f9 > 15.0f ? b : b2;
+                    b5 = b;
+                } else {
+                    b4 = f9 < -15.0f ? b : b2;
+                    b5 = b3;
+                }
+                byte b6 = this.H;
+                if (b6 != 0 && b6 != b5) {
+                    int i2 = this.y;
+                    if (i2 != 6 || b4 == 0) {
+                        if (b4 == 0) {
+                            this.J++;
+                        }
+                        if (this.J == 10 || i2 != 6 || i != 0) {
+                            this.y = 0;
+                            this.H = (byte) 0;
+                            this.I = 0;
+                            this.J = 0;
+                        }
+                    } else if (i < 6) {
+                        int i3 = i + 1;
+                        this.I = i3;
+                        if (i3 == 6) {
+                            byte b7 = b2;
+                            this.y = b7;
+                            this.H = b7;
+                            this.J = b7;
+                            this.K = System.currentTimeMillis();
+                            boolean z2 = g41.a;
+                        }
+                    }
+                } else if (b4 != 0 && i == 0 && (b6 == 0 || b6 == b5)) {
+                    int i4 = this.y;
+                    if (i4 < 6 && !this.M) {
+                        this.H = b5;
+                        int i5 = i4 + 1;
+                        this.y = i5;
+                        if (i5 == 6) {
+                            this.J = 0;
+                        }
+                    }
+                } else {
+                    if (b4 == 0) {
+                        this.J++;
+                    }
+                    if (b6 != b5 || this.J == 10 || this.y != 6 || i != 0) {
+                        this.I = 0;
+                        this.y = 0;
+                        this.H = (byte) 0;
+                        this.J = 0;
+                    }
+                }
+            }
+            this.P = f9;
+            this.w = (fArr3[b] <= 2.5f || Math.abs(fArr3[b3]) >= 4.0f || Math.abs(fArr3[0]) <= 1.5f) ? false : b;
+        }
+        if (this.I == 6 || this.w) {
+            this.x = System.currentTimeMillis();
+        }
+        if (this.I == 6 || this.w || System.currentTimeMillis() - this.x < 60) {
+            try {
+                for (AudioDeviceInfo audioDeviceInfo : this.b.getDevices(b3)) {
+                    int type2 = audioDeviceInfo.getType();
+                    if ((type2 == 8 || type2 == 7 || type2 == 26 || type2 == 27 || type2 == 4 || type2 == 3) && audioDeviceInfo.isSink()) {
+                        break;
+                    }
+                }
+            } catch (Exception e) {
+                tk4.g(e, b);
+            }
+            if (!VoIPService.isAnyKindOfCallActive() && !PhotoViewer.r0().W0()) {
+                z = true;
+                wakeLock = this.h;
+                if (wakeLock != null && !Build.MANUFACTURER.equalsIgnoreCase("samsung")) {
+                    if (wakeLock.isHeld()) {
+                        if (z) {
+                            if (g41.a) {
+                                tk4.b("wake lock acquiring");
+                            }
+                            wakeLock.acquire();
+                        }
+                    } else if (!z) {
+                        if (g41.a) {
+                            tk4.b("wake lock releasing");
+                        }
+                        wakeLock.release();
+                    }
+                }
+                if (this.M) {
+                    if (z) {
+                        if (!this.r) {
+                            this.r = true;
+                            a();
+                        }
+                        this.I = 0;
+                        this.y = 0;
+                        this.H = (byte) 0;
+                        this.J = 0;
+                    } else if ((sensor5 == null || sensor4 == null) && sensor2 == null && !VoIPService.isAnyKindOfCallActive()) {
+                        if (!this.r) {
+                            this.r = true;
+                            a();
+                        }
+                    }
+                    if (this.K == j || this.I != 6 || Math.abs(System.currentTimeMillis() - this.K) <= 1000) {
+                        return;
+                    }
+                    this.I = 0;
+                    this.y = 0;
+                    this.H = (byte) 0;
+                    this.J = 0;
+                    this.K = j;
+                    return;
+                }
+                if (!this.M && this.r) {
+                    this.r = false;
+                    a();
+                }
+                if (this.K == j) {
+                    return;
+                } else {
+                    return;
+                }
+            }
+        }
+        z = false;
+        wakeLock = this.h;
+        if (wakeLock != null) {
+            if (wakeLock.isHeld()) {
+            }
+        }
+        if (this.M) {
+        }
+        if (!this.M) {
+            this.r = false;
+            a();
+        }
+        if (this.K == j) {
+        }
     }
 
-    @Override // vz3
-    public final void b(boolean z) {
-        this.i.b(z);
-        this.j.b(z);
-        Timer timer = this.m;
-        if (timer != null) {
-            timer.cancel();
-            this.m = null;
-        }
-        if (z) {
-            Timer timer2 = new Timer();
-            this.m = timer2;
-            timer2.schedule(new xz3(this, (byte) 0), 2000L, 2000L);
-        }
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

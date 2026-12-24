@@ -1,23 +1,18 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class q5f {
-    public static void a(Exception exc, String str, Object... objArr) {
-        if (Log.isLoggable("Vision", 6)) {
-            if (Log.isLoggable("Vision", 3)) {
-                Log.e("Vision", String.format(str, objArr), exc);
-                return;
-            }
-            String format = String.format(str, objArr);
-            String valueOf = String.valueOf(exc);
-            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
-            sb.append(format);
-            sb.append(": ");
-            sb.append(valueOf);
-            Log.e("Vision", sb.toString());
-        }
+public final class q5f implements y68 {
+    public static final q5f a = new q5f();
+    public static final jj4 b = new jj4("maxLabels", y50.o(ide.h(bde.class, new tbe(1))));
+    public static final jj4 c = new jj4("confidenceThreshold", y50.o(ide.h(bde.class, new tbe(2))));
+    public static final jj4 d = new jj4("customLocalModelOptions", y50.o(ide.h(bde.class, new tbe(3))));
+
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, null);
+        z68Var.a(c, ((xpf) obj).a);
+        z68Var.a(d, null);
     }
 }

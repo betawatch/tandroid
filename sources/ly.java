@@ -1,57 +1,195 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.Iterator;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ly implements Runnable {
-    public static Handler f;
-    public final /* synthetic */ zmd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final oo7 a = new oo7(this, new no7(this, 0));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ly implements zt8 {
+    public final TLRPC.WebPage a;
+    public final List b;
+    public final /* synthetic */ o c;
 
-    public ly(zmd zmdVar) {
-        this.e = zmdVar;
+    public ly(o oVar, TLRPC.WebPage webPage, List list) {
+        this.c = oVar;
+        this.a = webPage;
+        this.b = list;
     }
 
-    public final void a() {
-        zmd zmdVar = this.e;
-        Iterator it = zmdVar.j.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (((s65) it.next()).a(zmdVar)) {
-                i++;
+    @Override // zt8
+    public final boolean a(int i) {
+        return i < this.b.size() && i >= 0 && cz.g(this.a, get(i));
+    }
+
+    @Override // zt8
+    public final File b(int i) {
+        TLRPC.Document a;
+        TLRPC.PhotoSize y;
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                TLRPC.Photo e = cz.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                if (e != null && (y = ok4.y(e.sizes, cn.b1(false), false, null, false)) != null) {
+                    return cz.c(y);
+                }
+            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = cz.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+                return cz.c(a);
             }
         }
-        try {
-            zmdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
-        }
+        return null;
     }
 
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (ly.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
+    @Override // zt8
+    public final String c(int i) {
+        TLObject d = d(i);
+        if (d instanceof TLRPC.Photo) {
+            d = ok4.y(((TLRPC.Photo) d).sizes, cn.b1(false), false, null, false);
+        }
+        return ok4.t(null, d);
+    }
+
+    @Override // zt8
+    public final TLObject d(int i) {
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                return cz.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+            }
+            if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                return cz.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
             }
         }
-        handler.post(new y4e((Object) this, obj, false, (byte) 7));
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.e.a();
+    @Override // zt8
+    public final boolean e(int i) {
+        if (i < this.b.size() && i >= 0 && !cz.g(this.a, get(i))) {
+            dz dzVar = this.c.y0[0].c;
+            TL_iv.PageBlock pageBlock = get(i);
+            dzVar.getClass();
+            if (dz.I(pageBlock) == 5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // zt8
+    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
+        TLRPC.PhotoSize y;
+        if (!(tLObject instanceof TLRPC.Photo)) {
+            if (!(tLObject instanceof TLRPC.Document) || (y = ok4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+                return null;
+            }
+            int i = y.size;
+            iArr[0] = i;
+            if (i == 0) {
+                iArr[0] = -1;
+            }
+            return y;
+        }
+        TLRPC.PhotoSize y2 = ok4.y(((TLRPC.Photo) tLObject).sizes, cn.b1(false), false, null, false);
+        if (y2 == null) {
+            iArr[0] = -1;
+            return null;
+        }
+        int i2 = y2.size;
+        iArr[0] = i2;
+        if (i2 == 0) {
+            iArr[0] = -1;
+        }
+        return y2;
+    }
+
+    @Override // zt8
+    public final Object g() {
+        return this.a;
+    }
+
+    @Override // zt8
+    public final TL_iv.PageBlock get(int i) {
+        return (TL_iv.PageBlock) this.b.get(i);
+    }
+
+    @Override // zt8
+    public final List getAll() {
+        return this.b;
+    }
+
+    @Override // zt8
+    public final void h(TL_iv.PageBlock pageBlock) {
+        o oVar = this.c;
+        int childCount = oVar.y0[0].b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = oVar.y0[0].b.getChildAt(i);
+            if (childAt instanceof ox) {
+                ox oxVar = (ox) childAt;
+                int indexOf = oxVar.e.items.indexOf(pageBlock);
+                if (indexOf != -1) {
+                    oxVar.b.x(indexOf, false);
+                    return;
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
+    @Override // zt8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence i(int i) {
+        SpannableStringBuilder spannableStringBuilder;
+        TL_iv.PageBlock pageBlock = get(i);
+        Object[] objArr = 0;
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            String str = ((TL_iv.pageBlockPhoto) pageBlock).url;
+            if (!TextUtils.isEmpty(str)) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+                spannableStringBuilder.setSpan(new ky(this, str, objArr == true ? 1 : 0), 0, str.length(), 34);
+                if (spannableStringBuilder == null) {
+                    return spannableStringBuilder;
+                }
+                o oVar = this.c;
+                oVar.getClass();
+                TL_iv.RichText t = o.t(2, pageBlock);
+                CharSequence z = o.z(oVar, this.a, null, t, t, pageBlock, -cn.M(100.0f));
+                if (!(z instanceof Spannable)) {
+                    return z;
+                }
+                Spannable spannable = (Spannable) z;
+                a6c[] a6cVarArr = (a6c[]) spannable.getSpans(0, z.length(), a6c.class);
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
+                if (a6cVarArr != null && a6cVarArr.length > 0) {
+                    for (int i2 = 0; i2 < a6cVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new ky(this, a6cVarArr[i2].b, (byte) 1), spannable.getSpanStart(a6cVarArr[i2]), spannable.getSpanEnd(a6cVarArr[i2]), 33);
+                    }
+                }
+                return spannableStringBuilder2;
+            }
+        }
+        spannableStringBuilder = null;
+        if (spannableStringBuilder == null) {
+        }
+    }
+
+    @Override // zt8
+    public final int j() {
+        return this.b.size();
     }
 }

@@ -1,176 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.ParcelFileDescriptor;
-import android.system.ErrnoException;
-import android.system.Os;
-import android.system.OsConstants;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class pkc extends pgf {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class pkc extends j76 {
+    public boolean e;
+    public final /* synthetic */ qkc f;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            cub.c(e2);
+    public pkc(qkc qkcVar) {
+        this.f = qkcVar;
+    }
+
+    @Override // j76
+    public final void a(RecyclerView recyclerView, vp9 vp9Var) {
+        super.a(recyclerView, vp9Var);
+        vp9Var.a.setPressed(false);
+    }
+
+    @Override // j76
+    public final int f(RecyclerView recyclerView, vp9 vp9Var) {
+        qkc qkcVar = this.f;
+        ArrayList arrayList = qkcVar.b;
+        int m = j76.m(0, 0);
+        int b = vp9Var.b();
+        if (b >= 0 && b < arrayList.size() && ((jkc) arrayList.get(b)).c != null && hh2.y(15, qkcVar.e())) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((jkc) arrayList.get(b)).c;
+            if (qkcVar.e0.isEmpty()) {
+                View view = vp9Var.a;
+                if ((view instanceof nkc) && tL_forumTopic.id == 1) {
+                    this.e = true;
+                    ((nkc) view).setSliding(true);
+                    return j76.m(0, 4);
+                }
+            }
+            if (tL_forumTopic.pinned) {
+                return j76.m(3, 0);
+            }
+        }
+        return m;
+    }
+
+    @Override // j76
+    public final boolean l() {
+        return !this.f.e0.isEmpty();
+    }
+
+    @Override // j76
+    public final boolean o(RecyclerView recyclerView, vp9 vp9Var, vp9 vp9Var2) {
+        int b;
+        qkc qkcVar = this.f;
+        ArrayList arrayList = qkcVar.b;
+        if (vp9Var.f != vp9Var2.f || (b = vp9Var2.b()) < 0 || b >= arrayList.size() || ((jkc) arrayList.get(b)).c == null || !((jkc) arrayList.get(b)).c.pinned) {
             return false;
         }
+        ikc ikcVar = qkcVar.r;
+        int b2 = vp9Var.b();
+        int b3 = vp9Var2.b();
+        qkc qkcVar2 = ikcVar.d;
+        ArrayList arrayList2 = qkcVar2.b;
+        arrayList2.add(b3, (jkc) arrayList2.remove(b2));
+        ep9 itemAnimator = qkcVar2.R.getItemAnimator();
+        fkc fkcVar = qkcVar2.M0;
+        if (itemAnimator != fkcVar) {
+            qkcVar2.R.setItemAnimator(fkcVar);
+        }
+        ikcVar.j(b2, b3);
+        return true;
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
+    @Override // j76
+    public final void q(vp9 vp9Var, int i) {
+        qkc qkcVar = this.f;
+        if (i != 0) {
+            qkcVar.R.P0(false);
+            vp9Var.a.setPressed(true);
             return;
         }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
+        ArrayList arrayList = qkcVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((jkc) arrayList.get(i2)).c;
+            if (tL_forumTopic != null && tL_forumTopic.pinned) {
+                arrayList2.add(Integer.valueOf(tL_forumTopic.id));
+            }
         }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+        qkcVar.getMessagesController().m4.x(arrayList2, qkcVar.a);
     }
 
-    @Override // pgf
-    public Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (bs4 bs4Var : as4Var.a) {
-                File c2 = qgf.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (qgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
+    @Override // j76
+    public final void r(vp9 vp9Var) {
+        if (vp9Var != null) {
+            nkc nkcVar = (nkc) vp9Var.a;
+            TLRPC.TL_forumTopic tL_forumTopic = nkcVar.Q;
+            qkc qkcVar = this.f;
+            if (tL_forumTopic != null) {
+                qjc qjcVar = qkcVar.getMessagesController().m4;
+                long j = qkcVar.a;
+                TLRPC.TL_forumTopic tL_forumTopic2 = nkcVar.Q;
+                qjcVar.B(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
             }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                cub.c(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            cub.c(e3);
-            return null;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // pgf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public Typeface b(Context context, es4[] es4VarArr, int i) {
-        File file;
-        File c2;
-        Typeface createFromFile;
-        String readlink;
-        if (es4VarArr.length >= 1) {
-            try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(pgf.e(es4VarArr, i).a, "r", null);
-                if (openFileDescriptor != null) {
-                    try {
-                        try {
-                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
-                        } finally {
-                        }
-                    } catch (ErrnoException unused) {
-                    }
-                    try {
-                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                            file = new File(readlink);
-                            if (file == null && file.canRead()) {
-                                Typeface createFromFile2 = Typeface.createFromFile(file);
-                                openFileDescriptor.close();
-                                return createFromFile2;
-                            }
-                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = qgf.c(context);
-                            if (c2 != null) {
-                                try {
-                                } catch (RuntimeException unused2) {
-                                } catch (Throwable th) {
-                                    c2.delete();
-                                    throw th;
-                                }
-                                if (qgf.b(c2, fileInputStream)) {
-                                    createFromFile = Typeface.createFromFile(c2.getPath());
-                                    c2.delete();
-                                    fileInputStream.close();
-                                    openFileDescriptor.close();
-                                    return createFromFile;
-                                }
-                                c2.delete();
-                            }
-                            createFromFile = null;
-                            fileInputStream.close();
-                            openFileDescriptor.close();
-                            return createFromFile;
-                        }
-                        c2 = qgf.c(context);
-                        if (c2 != null) {
-                        }
-                        createFromFile = null;
-                        fileInputStream.close();
-                        openFileDescriptor.close();
-                        return createFromFile;
-                    } finally {
-                    }
-                    file = null;
-                    if (file == null) {
-                    }
-                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                } else if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                    return null;
-                }
-            } catch (IOException unused3) {
+            qkcVar.g1 = nkcVar;
+            dkc dkcVar = qkcVar.R;
+            boolean z = !nkcVar.Q.hidden;
+            int i = okc.r3;
+            dkcVar.J1(z, nkcVar);
+            qkcVar.h1(true, true);
+            TLRPC.TL_forumTopic tL_forumTopic3 = nkcVar.f5;
+            if (tL_forumTopic3 != null) {
+                nkcVar.setTopicIcon(tL_forumTopic3);
             }
         }
-        return null;
     }
 }

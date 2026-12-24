@@ -1,66 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fr1 extends r11 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ yd2 f;
-    public final /* synthetic */ zv1 g;
+public final /* synthetic */ class fr1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    public /* synthetic */ fr1(zv1 zv1Var, int i, yd2 yd2Var, byte b) {
-        this.d = b;
-        this.g = zv1Var;
-        this.e = i;
-        this.f = yd2Var;
+    public /* synthetic */ fr1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
-    @Override // r11
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    bm.h3(new be((Object) this, this.e, (byte) 16), 240L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    bm.h3(new be((Object) this, this.e, (byte) 19), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    bm.h3(new be((Object) this, this.e, (byte) 20), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // r11
-    public final void d() {
-        byte b = this.d;
-        yd2 yd2Var = this.f;
-        int i = this.e;
-        zv1 zv1Var = this.g;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
         switch (b) {
             case 0:
-                zv1Var.Ac = i;
-                zv1Var.Bc = 6;
-                yd2Var.invalidate();
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
                 break;
             case 1:
-                zv1Var.Ac = i;
-                zv1Var.Bc = 5;
-                zv1Var.Dc = null;
-                yd2Var.invalidate();
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                break;
+            case 2:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
                 break;
             default:
-                zv1Var.Ac = i;
-                zv1Var.Bc = 7;
-                yd2Var.invalidate();
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
                 break;
         }
     }

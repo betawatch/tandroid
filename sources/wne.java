@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class wne implements m08 {
-    public static final wne a = new wne();
+public abstract class wne {
+    public static final Class a;
+    public static final zqe b;
+    public static final zqe c;
+    public static final zqe d;
 
     static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new zqe();
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void a(zqe zqeVar, mbe mbeVar, mbe mbeVar2) {
+        zqeVar.getClass();
+        tqe tqeVar = mbeVar.zzjp;
+        tqe tqeVar2 = mbeVar2.zzjp;
+        if (!tqeVar2.equals(tqe.e)) {
+            int i = tqeVar.a + tqeVar2.a;
+            int[] copyOf = Arrays.copyOf(tqeVar.b, i);
+            System.arraycopy(tqeVar2.b, 0, copyOf, tqeVar.a, tqeVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(tqeVar.c, i);
+            System.arraycopy(tqeVar2.c, 0, copyOf2, tqeVar.a, tqeVar2.a);
+            tqeVar = new tqe(i, copyOf, copyOf2, true);
         }
-        throw null;
+        mbeVar.zzjp = tqeVar;
+    }
+
+    public static zqe b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (zqe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

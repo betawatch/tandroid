@@ -1,37 +1,62 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.RectF;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class p00 extends d6 {
-    public final /* synthetic */ TL_stars.StarGift a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ k0c c;
+public final class p00 {
+    public float B;
+    public int C;
+    public float D;
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public int K;
+    public Object M;
+    public Object N;
+    public int a;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public float j;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public boolean r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public int w;
+    public boolean x;
+    public float z;
+    public final int[] b = new int[2];
+    public final float[] k = new float[2];
+    public final RectF y = new RectF();
+    public final RectF A = new RectF();
+    public float[] I = new float[48];
+    public float[] J = new float[48];
+    public int L = -1;
 
-    public p00(k0c k0cVar, Context context, TL_stars.StarGift starGift) {
-        this.a = starGift;
-        this.b = context;
-        this.c = k0cVar;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        Context context = this.b;
-        TL_stars.StarGift starGift = this.a;
-        if (i != 3 && i != 2) {
-            if (i == 4) {
-                q00.X0(this.c, context, starGift);
-                return;
-            }
-            return;
+    public final void a(float f) {
+        int i = this.K;
+        float[] fArr = this.I;
+        if (i == fArr.length) {
+            this.I = Arrays.copyOf(fArr, i << 1);
+            this.J = Arrays.copyOf(this.J, this.K << 1);
         }
-        String str = pk7.u1(znc.t0).P2 + "/auction/" + starGift.auction_slug;
-        if (i == 3) {
-            bm.g(str);
-        } else {
-            tpa.C0(context, null, str, false, str).show();
-        }
+        float[] fArr2 = this.I;
+        int i2 = this.K;
+        this.K = i2 + 1;
+        fArr2[i2] = f;
     }
 }

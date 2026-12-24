@@ -1,205 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.RippleDrawable;
-import android.net.Uri;
-import android.util.AttributeSet;
-import android.widget.ImageButton;
-import android.widget.ImageView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class jq extends ImageButton {
-    public final xy4 a;
-    public final kq b;
+public final class jq extends c4 {
+    public static final Parcelable.Creator<jq> CREATOR = g61.b;
+    public static final jq d;
+    public final vu2 a;
+    public final boolean b;
     public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jq(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        z5c.a(context);
-        this.c = false;
-        x3c.a(getContext(), this);
-        xy4 xy4Var = new xy4(this);
-        this.a = xy4Var;
-        xy4Var.h(attributeSet, i);
-        kq kqVar = new kq(this);
-        this.b = kqVar;
-        kqVar.u(attributeSet, i);
+    static {
+        jq jqVar = new jq(null, false);
+        jqVar.c = false;
+        d = jqVar;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.b();
-        }
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            kqVar.c();
-        }
+    public jq(vu2 vu2Var, boolean z) {
+        this.a = vu2Var;
+        this.b = z;
     }
 
-    public ColorStateList getSupportBackgroundTintList() {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            return xy4Var.f();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jq)) {
+            return false;
         }
-        return null;
+        jq jqVar = (jq) obj;
+        return tjf.a(this.a, jqVar.a) && this.c == jqVar.c && this.b == jqVar.b;
     }
 
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            return xy4Var.g();
-        }
-        return null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Boolean.valueOf(this.c), Boolean.valueOf(this.b)});
     }
 
-    public ColorStateList getSupportImageTintList() {
-        b64 b64Var;
-        kq kqVar = this.b;
-        if (kqVar == null || (b64Var = (b64) kqVar.d) == null) {
-            return null;
-        }
-        return (ColorStateList) b64Var.c;
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        return yz6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
-    public PorterDuff.Mode getSupportImageTintMode() {
-        b64 b64Var;
-        kq kqVar = this.b;
-        if (kqVar == null || (b64Var = (b64) kqVar.d) == null) {
-            return null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        if (this.c) {
+            parcel.setDataPosition(parcel.dataPosition() - 4);
+            parcel.setDataSize(parcel.dataSize() - 4);
+            return;
         }
-        return (PorterDuff.Mode) b64Var.d;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean hasOverlappingRendering() {
-        return !(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering();
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.i();
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.j(i);
-        }
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageBitmap(Bitmap bitmap) {
-        super.setImageBitmap(bitmap);
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            kqVar.c();
-        }
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageDrawable(Drawable drawable) {
-        kq kqVar = this.b;
-        if (kqVar != null && drawable != null && !this.c) {
-            kqVar.b = drawable.getLevel();
-        }
-        super.setImageDrawable(drawable);
-        if (kqVar != null) {
-            kqVar.c();
-            if (this.c) {
-                return;
-            }
-            ImageView imageView = (ImageView) kqVar.c;
-            if (imageView.getDrawable() != null) {
-                imageView.getDrawable().setLevel(kqVar.b);
-            }
-        }
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageLevel(int i) {
-        super.setImageLevel(i);
-        this.c = true;
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageResource(int i) {
-        kq kqVar = this.b;
-        ImageView imageView = (ImageView) kqVar.c;
-        if (i != 0) {
-            Drawable a = q5e.a(imageView.getContext(), i);
-            if (a != null) {
-                fu3.a(a);
-            }
-            imageView.setImageDrawable(a);
-        } else {
-            imageView.setImageDrawable(null);
-        }
-        kqVar.c();
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageURI(Uri uri) {
-        super.setImageURI(uri);
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            kqVar.c();
-        }
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        xy4 xy4Var = this.a;
-        if (xy4Var != null) {
-            xy4Var.q(mode);
-        }
-    }
-
-    public void setSupportImageTintList(ColorStateList colorStateList) {
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            b64 b64Var = (b64) kqVar.d;
-            if (b64Var == null) {
-                b64Var = new b64();
-                kqVar.d = b64Var;
-            }
-            b64Var.c = colorStateList;
-            b64Var.b = true;
-            kqVar.c();
-        }
-    }
-
-    public void setSupportImageTintMode(PorterDuff.Mode mode) {
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            b64 b64Var = (b64) kqVar.d;
-            if (b64Var == null) {
-                b64Var = new b64();
-                kqVar.d = b64Var;
-            }
-            b64Var.d = mode;
-            b64Var.a = true;
-            kqVar.c();
-        }
+        parcel.writeInt(-204102970);
+        int r = umf.r(parcel, 20293);
+        umf.k(parcel, 1, this.a, i);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        umf.s(parcel, r);
     }
 }

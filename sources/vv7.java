@@ -1,56 +1,54 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class vv7 implements ot7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wv7 b;
-
-    public /* synthetic */ vv7(wv7 wv7Var, byte b) {
-        this.a = b;
-        this.b = wv7Var;
+    public vv7(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = -1L;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wv7 wv7Var = this.b;
-        switch (b) {
-            case 0:
-                wv7Var.f = null;
-                Utilities.e.b(new im7(wv7Var, new ArrayList(wv7Var.b.entrySet()), (byte) 21));
-                break;
-            default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = wv7Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        int readInt32 = serializedData.readInt32(false) == 1 ? serializedData.readInt32(false) : 0;
-                        for (int i = 0; i < readInt32; i++) {
-                            String readString = serializedData.readString(false);
-                            xv7 xv7Var = new xv7();
-                            xv7Var.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            xv7Var.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, xv7Var);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                }
-                bm.g3(new im7(wv7Var, linkedHashMap, (byte) 22));
-                break;
+    @Override // ot7
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override // ot7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof vv7)) {
+            return false;
+        }
+        vv7 vv7Var = (vv7) obj;
+        return this.a == vv7Var.a && this.b == vv7Var.b && this.c == vv7Var.c;
+    }
+
+    public final int hashCode() {
+        return ghf.b(this.c) + ((ghf.b(this.b) + ((ghf.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    public vv7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
+
+    @Override // ot7
+    public final void b(y67 y67Var) {
     }
 }

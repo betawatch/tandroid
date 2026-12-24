@@ -1,70 +1,35 @@
 // default package
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g94 implements gf6, kz4, cw2, NativeLifecycleLock.NativePointerCallable, xw4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class g94 extends mmb {
+    public final /* synthetic */ byte S;
 
-    public /* synthetic */ g94(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ g94(Context context, boolean z, h8c h8cVar, byte b) {
+        super(h8cVar, context, z);
+        this.S = b;
     }
 
-    @Override // xw4
-    public final b41 a(j41 j41Var) {
-        return j41Var.k(this.b);
-    }
-
-    @Override // cw2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        br8 br8Var = (br8) obj;
-        switch (b) {
-            case 3:
-                br8Var.V(z);
-                break;
-            case 4:
-                br8Var.o0(z);
-                break;
-            default:
-                br8Var.v(z);
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override // gf6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        oq8 oq8Var = (oq8) obj;
-        switch (b) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.S) {
             case 0:
-                oq8Var.v(z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), TLObject.FLAG_30));
+                break;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), TLObject.FLAG_30));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), TLObject.FLAG_30));
                 break;
             default:
-                oq8Var.h(z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), TLObject.FLAG_30));
                 break;
         }
-    }
-
-    @Override // kz4
-    public final Object k(Object obj) {
-        Bundle j = xu2.j("afterSignup", this.b);
-        qq6 qq6Var = new qq6();
-        qq6Var.u0(j);
-        return qq6Var;
     }
 }

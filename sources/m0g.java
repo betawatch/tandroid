@@ -1,37 +1,6 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class m0g extends vvf {
-    public final transient c1g h;
-    public final transient v0g n;
-
-    public m0g(c1g c1gVar, v0g v0gVar) {
-        super((byte) 2);
-        this.h = c1gVar;
-        this.n = v0gVar;
-    }
-
-    @Override // dsd
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+public abstract class m0g {
 }

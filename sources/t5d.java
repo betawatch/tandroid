@@ -1,28 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t5d implements sv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y5d b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ t5d(y5d y5dVar, byte b) {
-        this.a = b;
-        this.b = y5dVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class t5d extends ei6 {
+    public final /* synthetic */ dk2 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t5d(dk2 dk2Var, Context context) {
+        super(context);
+        this.r = dk2Var;
     }
 
-    @Override // sv3
-    public final void a(l1b l1bVar, float f, float f2) {
-        byte b = this.a;
-        y5d y5dVar = this.b;
-        switch (b) {
-            case 0:
-                y5dVar.c.setScaleX(f);
-                y5dVar.c.setScaleY(f);
-                break;
-            default:
-                y5dVar.Q = f2;
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((cn.M(21.0f) + r6.getRight()) > ((y5d) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // ei6, rp9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, qp9 qp9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - cn.M(21.0f) < 0)) {
+            j += cn.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= cn.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(j38.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            qp9Var.b(-j, -k, max, this.j);
         }
     }
 }

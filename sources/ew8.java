@@ -1,82 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PremiumPreviewFragment;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ew8 extends xv6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ew8 extends bi9 {
-    public final Paint f3;
-    private Path g3;
-    public final /* synthetic */ hw8 h3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ew8(hw8 hw8Var, Context context) {
-        super(context, null);
-        this.h3 = hw8Var;
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        paint.setColor(p0c.v0(null, p0c.b5, false));
-        this.g3 = new Path();
-    }
-
-    @Override // bi9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        this.g3.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.g3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-        int v0 = p0c.v0(null, p0c.b5, false);
-        Paint paint = this.f3;
-        paint.setColor(v0);
-        canvas.drawPath(this.g3, paint);
-        canvas.save();
-        canvas.clipPath(this.g3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // bi9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    public ew8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 > i || i6 + i4 > i2) {
+            wo6.j("Crop rectangle does not fit within image data.");
+            throw null;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    @Override // xv6
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i == i3) {
+            System.arraycopy(null, i5, bArr, 0, i4);
+            throw null;
+        }
+        if (i2 <= 0) {
+            return bArr;
+        }
+        System.arraycopy(null, i5, bArr, 0, i);
+        throw null;
     }
 
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 >= arrayList.size()) {
-                premiumPreviewFragment.P = i6;
-                return;
-            }
-            premiumPreviewFragment.N.a((jw8) arrayList.get(i5), false);
-            premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            ((jw8) arrayList.get(i5)).h = i6;
-            i6 += premiumPreviewFragment.N.getMeasuredHeight();
-            i5++;
+    @Override // xv6
+    public final byte[] b(int i, byte[] bArr) {
+        if (i < 0 || i >= this.b) {
+            throw new IllegalArgumentException(dg9.m(i, "Requested row is outside the image: "));
         }
+        int i2 = this.a;
+        if (bArr == null || bArr.length < i2) {
+            bArr = new byte[i2];
+        }
+        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+        throw null;
     }
 }

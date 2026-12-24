@@ -1,9 +1,30 @@
 // default package
 
-import android.R;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uc9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xc9 b;
+    public final /* synthetic */ int c;
 
-/* loaded from: classes.dex */
-public abstract class uc9 {
-    public static final int[] a = {R.attr.name, R.attr.id, R.attr.tag};
-    public static final int[] b = {R.attr.name, R.attr.tag};
+    public /* synthetic */ uc9(xc9 xc9Var, int i, byte b) {
+        this.a = b;
+        this.b = xc9Var;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        xc9 xc9Var = this.b;
+        switch (b) {
+            case 0:
+                xc9Var.b.f(i, xc9Var.d.i(i));
+                break;
+            default:
+                xc9Var.b.f(i, xc9Var.d.i(i));
+                break;
+        }
+    }
 }

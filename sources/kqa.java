@@ -1,32 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kqa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mqa b;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ kqa(mqa mqaVar, byte b) {
-        this.a = b;
-        this.b = mqaVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class kqa extends lp9 {
+    public final /* synthetic */ m02 a;
+
+    public kqa(m02 m02Var) {
+        this.a = m02Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        mqa mqaVar = this.b;
-        switch (b) {
-            case 0:
-                mqaVar.post(new kqa(mqaVar, b2));
-                break;
-            default:
-                mqaVar.c0.N0 = true;
-                mqaVar.I.clear();
-                mqaVar.J.clear();
-                mqaVar.K.clear();
-                mqaVar.invalidate();
-                break;
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        m02 m02Var = this.a;
+        View view = m02Var.v;
+        boolean z = m02Var.x.H0() != 0;
+        Boolean bool = m02Var.y;
+        if (bool == null || z != bool.booleanValue()) {
+            view.animate().cancel();
+            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
+            m02Var.y = Boolean.valueOf(z);
         }
     }
 }

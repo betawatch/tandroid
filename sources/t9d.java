@@ -1,21 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class t9d {
-    public final mp5 a;
-    public final String b;
-    public String c;
-    public final ArrayList d = new ArrayList();
-    public TLRPC.Document e;
-    public Object f;
-    public boolean g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t9d implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u9d b;
 
-    public t9d(mp5 mp5Var, String str) {
-        this.a = mp5Var;
-        this.b = str;
+    public /* synthetic */ t9d(u9d u9dVar, byte b) {
+        this.a = b;
+        this.b = u9dVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u9d u9dVar = this.b;
+        switch (b) {
+            case 0:
+                u9dVar.getClass();
+                u9dVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u9dVar.a(u9dVar.V, u9dVar.W);
+                break;
+            default:
+                u9dVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u9dVar.invalidate();
+                break;
+        }
     }
 }

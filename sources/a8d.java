@@ -1,63 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.app.Activity;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class a8d extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public c8d h;
-    public c8d n;
-    public final /* synthetic */ d8d r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a8d implements we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ Intent c;
 
-    public a8d(d8d d8dVar, String str, boolean z, boolean z2) {
-        this.r = d8dVar;
-        this.a = str;
-        this.b = z ? d8dVar.Q : "";
-        this.c = z2;
+    public /* synthetic */ a8d(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
     }
 
-    public final int a() {
-        return Math.round((d8d.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                break;
+            default:
+                activity.startActivity(intent);
+                break;
         }
-        float f2 = f - this.d;
-        c8d c8dVar = this.n;
-        if (c8dVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            c8dVar.b(canvas2, paint2, this.b, f2, i6);
-        } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
-        }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
     }
 }

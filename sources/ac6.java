@@ -1,70 +1,49 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ac6 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    public final void a(View view) {
-        int a;
-        int size = this.k.size();
-        View view2 = null;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((cj9) this.k.get(i2)).a;
-            oi9 oi9Var = (oi9) view3.getLayoutParams();
-            if (view3 != view && !oi9Var.a.j() && (a = (oi9Var.a() - this.d) * this.e) >= 0 && a < i) {
-                view2 = view3;
-                if (a == 0) {
-                    break;
-                } else {
-                    i = a;
-                }
-            }
-        }
-        if (view2 == null) {
-            this.d = -1;
-        } else {
-            this.d = ((oi9) view2.getLayoutParams()).a();
-        }
+    static {
+        String str = ayc.a;
+        c = "0";
+        d = "1";
     }
 
-    public final boolean b(zi9 zi9Var) {
-        int i = this.d;
-        return i >= 0 && i < zi9Var.b();
+    public ac6(String str, String str2) {
+        this.a = ayc.Y(str);
+        this.b = str2;
     }
 
-    public final View c(yj2 yj2Var) {
-        List list = this.k;
-        if (list == null) {
-            View view = yj2Var.k(this.d, Long.MAX_VALUE).a;
-            this.d += this.e;
-            return view;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            View view2 = ((cj9) this.k.get(i)).a;
-            oi9 oi9Var = (oi9) view2.getLayoutParams();
-            if (!oi9Var.a.j() && this.d == oi9Var.a()) {
-                a(view2);
-                return view2;
+        if (obj != null && ac6.class == obj.getClass()) {
+            ac6 ac6Var = (ac6) obj;
+            if (Objects.equals(this.a, ac6Var.a) && Objects.equals(this.b, ac6Var.b)) {
+                return true;
             }
         }
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        return hashCode + (str != null ? str.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return y50.k(sb, this.b, "' }");
     }
 }

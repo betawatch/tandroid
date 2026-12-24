@@ -1,25 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nq8 {
-    public final go4 a;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-    public nq8(go4 go4Var) {
-        this.a = go4Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nq8 extends FrameLayout {
+    public gq8 a;
+    public FrameLayout b;
+    public a c;
+    public uo9 d;
+    public int e;
+    public final /* synthetic */ oq8 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nq8(oq8 oq8Var, Context context) {
+        super(context);
+        this.f = oq8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        nq8 nq8Var;
+        super.setTranslationX(f);
+        oq8 oq8Var = this.f;
+        nq8[] nq8VarArr = oq8Var.n;
+        if (oq8Var.s && (nq8Var = nq8VarArr[0]) == this) {
+            oq8Var.h.j(Math.abs(nq8Var.getTranslationX()) / nq8VarArr[0].getMeasuredWidth(), nq8VarArr[1].e);
         }
-        if (obj instanceof nq8) {
-            return this.a.equals(((nq8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

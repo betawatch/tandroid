@@ -1,53 +1,46 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.widget.LinearLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mk5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ok5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class mk5 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ h68 b;
+    public final /* synthetic */ ik5 c;
+    public final /* synthetic */ jk5 d;
 
-    public /* synthetic */ mk5(ok5 ok5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = ok5Var;
-        this.c = str;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mk5(LaunchActivity launchActivity, h68 h68Var, ik5 ik5Var, jk5 jk5Var) {
+        super(launchActivity);
+        this.b = h68Var;
+        this.c = ik5Var;
+        this.d = jk5Var;
+        this.a = false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                ok5 ok5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (ok5Var.e != null) {
-                    ok5Var.e = null;
-                    bm.g3(new mk5(ok5Var, str, i, (byte) 1));
-                    break;
-                }
-                break;
-            default:
-                ok5 ok5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                ok5Var2.e = null;
-                if (!bf2.T(ok5Var2.x.L1) && ok5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(ok5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new rw6((Object) ok5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
-                } else {
-                    ok5Var2.h = false;
-                }
-                ok5Var2.d.g(str2, bf2.w(3, ok5Var2.x.L1), false, true, false, bf2.T(ok5Var2.x.L1) ? ok5Var2.x.L1.id : 0L, false, 2, i2);
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        h68 h68Var = this.b;
+        h68Var.setItemCount(5);
+        ik5 ik5Var = this.c;
+        ik5Var.setItemCount(5);
+        jk5 jk5Var = this.d;
+        jk5Var.setItemCount(5);
+        h68Var.getLayoutParams().height = cn.M(54.0f) * 5;
+        ik5Var.getLayoutParams().height = cn.M(54.0f) * 5;
+        jk5Var.getLayoutParams().height = cn.M(54.0f) * 5;
+        this.a = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
+        super.requestLayout();
     }
 }

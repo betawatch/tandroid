@@ -1,60 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tlgen.TLMethod_messages_getCustomEmojiDocuments;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lm implements Runnable {
+public final /* synthetic */ class lm implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mm b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ lm(mm mmVar, ArrayList arrayList, TLObject tLObject, byte b) {
+    public /* synthetic */ lm(Object obj, byte b) {
         this.a = b;
-        this.b = mmVar;
-        this.c = arrayList;
-        this.d = tLObject;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
         byte b = this.a;
-        TLObject tLObject = this.d;
-        ArrayList arrayList = this.c;
-        mm mmVar = this.b;
-        byte b2 = 1;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                bm.g3(new lm(mmVar, arrayList, tLObject, b2));
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                ((CountDownLatch) obj).countDown();
                 break;
             default:
-                int i = mmVar.e;
-                HashSet hashSet = new HashSet(arrayList);
-                if (tLObject instanceof Vector) {
-                    ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    en7.a0(i).a.b(new im(mmVar, arrayList2, b2));
-                    mmVar.d(arrayList2);
-                    byte b3 = 0;
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
-                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
-                        }
-                    }
-                    if (!hashSet.isEmpty()) {
-                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                        TLMethod_messages_getCustomEmojiDocuments tLMethod_messages_getCustomEmojiDocuments = new TLMethod_messages_getCustomEmojiDocuments();
-                        tLMethod_messages_getCustomEmojiDocuments.document_id = arrayList3;
-                        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getCustomEmojiDocuments, new km(mmVar, arrayList3, b3));
-                        break;
-                    }
-                }
+                ((Runnable) obj).run();
                 break;
         }
     }

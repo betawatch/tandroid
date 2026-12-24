@@ -1,40 +1,28 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class o13 {
-    public static final gpe c = new gpe();
-    public final d48 a;
-    public final AtomicReference b = new AtomicReference(null);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class o13 extends LinearLayout {
+    public final yg0 a;
+    public final p5b b;
+    public final h8c c;
+    public TLRPC.StickerSetCovered d;
 
-    public o13(d48 d48Var) {
-        this.a = d48Var;
-        d48Var.a(new uv2(this, (byte) 3));
-    }
-
-    public final gpe a() {
-        o13 o13Var = (o13) this.b.get();
-        return o13Var == null ? c : o13Var.a();
-    }
-
-    public final boolean b() {
-        o13 o13Var = (o13) this.b.get();
-        return o13Var != null && o13Var.b();
-    }
-
-    public final boolean c() {
-        o13 o13Var = (o13) this.b.get();
-        return o13Var != null && o13Var.c();
-    }
-
-    public final void d(String str, long j, xb0 xb0Var) {
-        String j2 = o40.j("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", j2, null);
-        }
-        this.a.a(new ut0((Object) str, j, (Object) xb0Var, (byte) 1));
+    public o13(Context context, h8c h8cVar) {
+        super(context);
+        this.c = h8cVar;
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        p5b p5bVar = new p5b(context);
+        this.b = p5bVar;
+        p5bVar.setTextSize(16);
+        p5bVar.setTextColor(-1);
+        setOrientation(0);
+        addView(yg0Var, mgf.t(24, 24, 17, 17, 0, 17, 0));
+        addView(p5bVar, mgf.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

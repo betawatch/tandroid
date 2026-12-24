@@ -1,86 +1,89 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class at0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public final /* synthetic */ bt0 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class at0 extends li0 {
+    public static volatile at0[] b = new at0[4];
+    public final LongSparseLongArray a;
 
-    public at0(bt0 bt0Var) {
-        this.e = bt0Var;
+    public at0(int i) {
+        super(i);
+        this.a = new LongSparseLongArray();
     }
 
-    public final void a() {
-        if (this.b != null) {
-            bt0 bt0Var = this.e;
-            if (bt0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = this.c;
-                if (fArr == null) {
-                    fArr = new float[9];
-                    this.c = fArr;
-                }
-                float[] fArr2 = this.d;
-                if (fArr2 == null) {
-                    fArr2 = new float[4];
-                    this.d = fArr2;
-                }
-                float[] fArr3 = this.b;
-                if (fArr3.length > 4) {
-                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
-                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
-                } else {
-                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
-                }
-                SensorManager.getOrientation(this.c, new float[3]);
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("absolute", false);
-                    jSONObject.put("alpha", -r2[0]);
-                    jSONObject.put("beta", -r2[1]);
-                    jSONObject.put("gamma", r2[2]);
-                    bt0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                } catch (Exception unused) {
+    public static at0 b(int i) {
+        at0 at0Var;
+        at0 at0Var2 = b[i];
+        if (at0Var2 != null) {
+            return at0Var2;
+        }
+        synchronized (vs0.class) {
+            at0Var = b[i];
+            if (at0Var == null) {
+                at0[] at0VarArr = b;
+                at0 at0Var3 = new at0(i);
+                at0VarArr[i] = at0Var3;
+                at0Var = at0Var3;
+            }
+        }
+        return at0Var;
+    }
+
+    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
+        this.a.get(j2, 0L);
+        getNotificationCenter().k(j38.Z5, new zs0(j, joinChatBotResult));
+        HashSet hashSet = sz0.e1;
+        if (hashSet != null) {
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                sz0 sz0Var = (sz0) it.next();
+                ind indVar = sz0Var.A0;
+                if (indVar != null && indVar.g == 5) {
+                    long j3 = indVar.b;
+                    if (j3 == j || j3 == 0) {
+                        TLObject tLObject = indVar.q;
+                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
+                            sz0Var.m(false);
+                            return;
+                        }
+                    }
                 }
             }
         }
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        bt0 bt0Var = this.e;
-        ys0 ys0Var = bt0Var.s;
-        if (ys0Var != null) {
-            bm.r(ys0Var);
-            bt0Var.s = null;
-        }
-        if (bt0Var.l || bt0Var.k == null) {
+    public final void c(long j, long j2, long j3, boolean z) {
+        e R;
+        if (LaunchActivity.O1 == null || (R = LaunchActivity.R()) == null) {
             return;
         }
-        long currentTimeMillis = System.currentTimeMillis() - this.a;
-        long j = bt0Var.j;
-        if (currentTimeMillis < j) {
-            ys0 ys0Var2 = new ys0(this, (byte) 1);
-            bt0Var.s = ys0Var2;
-            bm.h3(ys0Var2, j - currentTimeMillis);
-        } else {
-            if (sensorEvent.sensor.getType() == 15) {
-                this.b = sensorEvent.values;
+        TLRPC.User a2 = getMessagesController().a2(Long.valueOf(j2));
+        if (!z) {
+            if (nnf.b(this.currentAccount, j2) || getMessagesController().Y3.contains(Long.valueOf(j2))) {
+                c(j, j2, j3, true);
+                return;
+            } else {
+                el.n(R, a2, new ys0(this, j, j2, j3), new wd((byte) 10));
+                return;
             }
-            a();
         }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+        this.a.put(j3, j2);
+        e R2 = LaunchActivity.R();
+        ind b2 = ind.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        b2.d = j3;
+        sz0 sz0Var = new sz0(LaunchActivity.O1, null);
+        sz0Var.B(false);
+        sz0Var.F0 = true;
+        sz0Var.p0 = LaunchActivity.O1;
+        sz0Var.x(R2, b2);
+        sz0Var.show();
     }
 }

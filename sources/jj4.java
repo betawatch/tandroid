@@ -1,44 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jj4 extends ReplacementSpan {
-    public final k0c a;
-    public final Paint b;
-    public final int c;
-    public final dxb d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class jj4 {
+    public final String a;
+    public final Map b;
 
-    public jj4(String str, int i, k0c k0cVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = k0cVar;
-        this.c = i;
-        this.d = new dxb(str, 9.33f, bm.o());
-        paint.setStyle(Paint.Style.FILL);
+    public jj4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int u0 = p0c.u0(this.c, this.a);
-        int p1 = p0c.p1(0.15f, u0);
-        Paint paint2 = this.b;
-        paint2.setColor(p1);
-        float f2 = (i5 + i3) / 2.0f;
-        float M = bm.M(14.66f);
-        RectF rectF = bm.P;
-        float f3 = M / 2.0f;
-        rectF.set(f, f2 - f3, this.d.j() + f + bm.M(9.33f), f3 + f2);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint2);
-        this.d.c(f + bm.M(4.66f), f2, 1.0f, u0, canvas);
+    public static bm2 a(String str) {
+        return new bm2(str);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (this.d.j() + bm.M(9.33f));
+    public static jj4 c(String str) {
+        return new jj4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof jj4)) {
+            return false;
+        }
+        jj4 jj4Var = (jj4) obj;
+        return this.a.equals(jj4Var.a) && this.b.equals(jj4Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

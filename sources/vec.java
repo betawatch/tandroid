@@ -1,35 +1,28 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vec {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public vec(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+public final class vec extends wec {
+    @Override // wec
+    /* renamed from: B */
+    public final wec s() {
+        super.s();
+        this.m = new w00();
+        return this;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || vec.class != obj.getClass()) {
-            return false;
-        }
-        vec vecVar = (vec) obj;
-        return this.a == vecVar.a && this.c == vecVar.c && this.d == vecVar.d && Arrays.equals(this.b, vecVar.b);
+    @Override // wec, j76
+    public final /* bridge */ /* synthetic */ j76 s() {
+        s();
+        return this;
     }
 
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    @Override // j76
+    public final String toString() {
+        w00 w00Var = this.m;
+        if (w00Var == null || w00Var.a <= 0) {
+            return "<" + z() + ">";
+        }
+        return "<" + z() + " " + this.m.toString() + ">";
     }
 }

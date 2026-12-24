@@ -1,15 +1,39 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
+import android.graphics.drawable.Animatable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class vo {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+public final class vo extends uee {
+    public final /* synthetic */ byte a;
+    public final Animatable b;
 
-    static {
-        new DecelerateInterpolator(1.78f);
-        new OvershootInterpolator(3.2f);
+    public /* synthetic */ vo(Animatable animatable, byte b) {
+        this.a = b;
+        this.b = animatable;
+    }
+
+    @Override // uee
+    public final void c() {
+        switch (this.a) {
+            case 0:
+                this.b.start();
+                break;
+            default:
+                ((op) this.b).start();
+                break;
+        }
+    }
+
+    @Override // uee
+    public final void d() {
+        switch (this.a) {
+            case 0:
+                this.b.stop();
+                break;
+            default:
+                ((op) this.b).stop();
+                break;
+        }
     }
 }

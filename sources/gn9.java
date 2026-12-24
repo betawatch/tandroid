@@ -1,36 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class gn9 extends zv1 {
-    public boolean be;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique ce;
-    public final /* synthetic */ long de;
+public final class gn9 extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gn9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        super(bundle);
-        this.ce = tL_starGiftUnique;
-        this.de = j;
-        this.be = false;
+    static {
+        gtc.h(new gn9());
     }
 
-    @Override // zv1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.be) {
-            return;
-        }
-        this.be = true;
-        b41 O = j41.b0(this).O(this.ce.getDocument(), wi6.M0(2131752860, null), wi6.a0(null, null, 2131752861, qi3.r(this.currentAccount, this.de)));
-        O.s = false;
-        O.j();
-        on4 on4Var = this.N9;
-        if (on4Var != null) {
-            on4Var.c(true);
-        }
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        nj7 nj7Var = (nj7) view;
+        nj7Var.a((TLObject) htcVar.H, htcVar.A, true);
+        nj7Var.setOnClickListener(htcVar.E);
+    }
+
+    @Override // gtc
+    public final boolean c(htc htcVar, htc htcVar2) {
+        return htcVar.C == htcVar2.C;
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        nj7 nj7Var = new nj7(context);
+        nj7Var.setBackground(l8c.L0(false));
+        return nj7Var;
+    }
+
+    @Override // gtc
+    public final boolean e(htc htcVar, htc htcVar2) {
+        return htcVar.C == htcVar2.C;
     }
 }

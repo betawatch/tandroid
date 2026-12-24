@@ -1,47 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class i7f extends gle {
-    private static final i7f zzb;
-    private int zzd;
-    private eme zze = rte.e;
-    private String zzf = "";
-    private boolean zzg;
+public final class i7f extends g8f {
+    public final long a;
 
-    static {
-        i7f i7fVar = new i7f();
-        zzb = i7fVar;
-        gle.k(i7f.class, i7fVar);
+    public i7f(long j) {
+        this.a = j;
     }
 
-    public static /* synthetic */ void n(i7f i7fVar, boolean z) {
-        i7fVar.zzd |= 2;
-        i7fVar.zzg = z;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        g8f g8fVar = (g8f) obj;
+        if (zza() != g8fVar.zza()) {
+            return zza() - g8fVar.zza();
+        }
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((i7f) g8fVar).a);
+        if (abs < abs2) {
+            return -1;
+        }
+        return abs > abs2 ? 1 : 0;
     }
 
-    public static i7f o() {
-        return zzb;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && i7f.class == obj.getClass() && this.a == ((i7f) obj).a;
     }
 
-    @Override // gle
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xte(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", y6f.class, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new i7f();
-        }
-        if (i2 == 4) {
-            return new i6f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // g8f
+    public final int zza() {
+        return g8f.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

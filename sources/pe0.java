@@ -1,153 +1,130 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pe0 extends Drawable {
-    public final Paint a;
-    public boolean b;
-    public long c;
-    public float d;
-    public float e;
-    public int f;
-    public final boolean g;
-    public final DecelerateInterpolator h;
-    public int i;
-    public int j;
-    public float k;
-    public short l;
+public final class pe0 extends FrameLayout {
+    public final yg0 a;
+    public final RadialProgress2 b;
+    public boolean c;
+    public ValueAnimator d;
+    public ValueAnimator e;
+    public final int f;
 
-    public pe0(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.h = new DecelerateInterpolator();
-        this.i = -1;
-        this.j = -9079435;
-        this.k = 300.0f;
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        paint2.setColor(-65536);
-        this.g = z;
+    public pe0(Context context, h8c h8cVar) {
+        super(context);
+        this.f = cn.M(64.0f);
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        yg0Var.setAspectFit(true);
+        yg0Var.setRoundRadius(cn.M(12.0f));
+        addView(yg0Var, mgf.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, h8cVar);
+        this.b = radialProgress2;
+        radialProgress2.E = 0.0f;
+        radialProgress2.setIcon(10, false, false);
+        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
     }
 
-    public final void a(int i) {
-        this.i = i;
-        invalidateSelf();
-    }
-
-    public final void b(int i) {
-        this.j = i;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z, float f) {
-        this.c = 0L;
-        float f2 = this.e;
-        if (f2 == 1.0f) {
-            this.b = true;
-        } else if (f2 == 0.0f) {
-            this.b = false;
-        }
-        this.c = 0L;
-        if (z) {
-            float f3 = this.k;
-            if (f2 < f) {
-                this.f = (int) (f2 * f3);
-            } else {
-                this.f = (int) ((1.0f - f2) * f3);
-            }
-            this.c = System.currentTimeMillis();
-            this.d = f;
-        } else {
-            this.e = f;
-            this.d = f;
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.e != this.d) {
-            if (this.c != 0) {
-                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
-                this.f = currentTimeMillis;
-                float f = currentTimeMillis;
-                float f2 = this.k;
-                if (f >= f2) {
-                    this.e = this.d;
-                } else {
-                    float f3 = this.e;
-                    float f4 = this.d;
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    float f5 = f / f2;
-                    if (f3 < f4) {
-                        this.e = decelerateInterpolator.getInterpolation(f5) * this.d;
-                    } else {
-                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f5);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.c) {
+            Drawable s = this.a.getImageReceiver().s();
+            boolean z = s instanceof ho;
+            final byte b = 1;
+            RadialProgress2 radialProgress2 = this.b;
+            if (z && ((ho) s).d[4] > 0) {
+                ValueAnimator valueAnimator = this.e;
+                final byte b2 = 0;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    if ((radialProgress2.c ? radialProgress2.j : radialProgress2.i).w < 1.0f) {
+                        radialProgress2.n(true, 1.0f);
                     }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) this.e.getAnimatedValue()).floatValue(), 0.0f);
+                    this.d = ofFloat;
+                    ofFloat.addListener(new g0(this, (byte) 21));
+                    this.d.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: oe0
+                        public final /* synthetic */ pe0 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                            byte b3 = b2;
+                            pe0 pe0Var = this.b;
+                            switch (b3) {
+                                case 0:
+                                    pe0Var.invalidate();
+                                    break;
+                                default:
+                                    pe0Var.invalidate();
+                                    break;
+                            }
+                        }
+                    });
+                    this.d.setDuration(250L);
+                    this.d.start();
+                } else {
+                    this.c = false;
                 }
+            } else if (this.e == null) {
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.e = ofFloat2;
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: oe0
+                    public final /* synthetic */ pe0 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                        byte b3 = b;
+                        pe0 pe0Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                pe0Var.invalidate();
+                                break;
+                            default:
+                                pe0Var.invalidate();
+                                break;
+                        }
+                    }
+                });
+                this.e.setStartDelay(250L);
+                this.e.setDuration(250L);
+                this.e.start();
             }
-            this.c = System.currentTimeMillis();
-            invalidateSelf();
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                radialProgress2.draw(canvas);
+                return;
+            }
+            ValueAnimator valueAnimator3 = this.e;
+            if (valueAnimator3 != null) {
+                radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                radialProgress2.draw(canvas);
+            }
         }
-        int f6 = fp2.f(this.e, this.i, this.j);
-        Paint paint = this.a;
-        paint.setColor(f6);
-        canvas.save();
-        canvas.translate(bm.M(24.0f) / 2.0f, bm.M(24.0f) / 2.0f);
-        short s = this.l;
-        if (s != 0) {
-            canvas.rotate(s);
-        }
-        float f7 = this.e;
-        canvas.translate(-bm.M(0.66f), 0.0f);
-        float f8 = this.e;
-        boolean z = this.b;
-        if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : xw7.J2)) + 135.0f);
-            f7 = 1.0f;
-        } else {
-            canvas.rotate(f8 * (z ? -225 : xw7.S1));
-        }
-        float f9 = 1.0f - f7;
-        canvas.drawLine(bm.M(bm.V1(-6.75f, -8.0f, f7)), 0.0f, bm.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
-        float M = bm.M(-0.25f);
-        float M2 = bm.M(bm.V1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
-        float M3 = bm.M(bm.V1(-7.25f, 0.0f, f7));
-        canvas.drawLine(M3, -M, 0.0f, -M2, paint);
-        canvas.drawLine(M3, M, 0.0f, M2, paint);
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth() / 2;
+        int height = getHeight() / 2;
+        int i5 = this.f;
+        this.b.o(width - i5, height - i5, width + i5, height + i5);
     }
 }

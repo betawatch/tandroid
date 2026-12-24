@@ -1,21 +1,56 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nr5 extends ActionBarLayout {
-    public final /* synthetic */ m0 z1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nr5 {
+    public final int c;
+    public fec e;
+    public boolean f;
+    public int g;
+    public int h;
+    public TLRPC.Peer i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nr5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
+    public nr5(int i) {
+        this.c = i;
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, tr5
-    public final ry0 getBottomSheet() {
-        return ((ry0[]) this.z1.b)[0];
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
+        }
+        fec fecVar = this.e;
+        if (fecVar != null) {
+            fecVar.run();
+            this.e = null;
+        }
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
+    }
+
+    public final int b() {
+        int i = this.l >= this.a.size() - 1 ? 0 : 1;
+        return this.l > 0 ? i | 2 : i;
     }
 }

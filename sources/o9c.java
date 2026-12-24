@@ -1,35 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum o9c extends t9c {
-    public o9c() {
-        super("CdataSection", 66);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface o9c {
+    void a(float f);
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        String c;
-        StringBuilder sb = d7cVar.h;
-        String[] strArr = rl1Var.h;
-        char[] cArr = rl1Var.a;
-        int p = rl1Var.p("]]>");
-        if (p != -1) {
-            c = rl1.c(cArr, strArr, rl1Var.e, p);
-            rl1Var.e += p;
-        } else {
-            rl1Var.b();
-            int i = rl1Var.e;
-            c = rl1.c(cArr, strArr, i, rl1Var.c - i);
-            rl1Var.e = rl1Var.c;
-        }
-        sb.append(c);
-        if (rl1Var.k("]]>") || rl1Var.j()) {
-            String sb2 = sb.toString();
-            r6c r6cVar = new r6c(5, (byte) 2);
-            r6cVar.e = sb2;
-            d7cVar.g(r6cVar);
-            d7cVar.c = t9c.a;
-        }
-    }
+    void b();
 }

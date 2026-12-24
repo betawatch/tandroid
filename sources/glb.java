@@ -1,85 +1,103 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class glb extends ai9 {
-    public final /* synthetic */ hlb c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class glb extends LinearLayout implements e8c {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public glb(hlb hlbVar) {
-        this.c = hlbVar;
-    }
-
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return cj9Var.f == 2;
-    }
-
-    @Override // gi9
-    public final int b() {
-        return this.c.i1.size() + 2;
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return i == 1 ? 1 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // gi9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(cj9 cj9Var, int i) {
-        boolean z;
-        hlb hlbVar = this.c;
-        int i2 = hlbVar.h1;
-        if (cj9Var.f == 2) {
-            amb ambVar = (amb) cj9Var.a;
-            ambVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) hlbVar.i1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                ambVar.setUser(znc.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                ambVar.setUser(pk7.u1(i2).Z1(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                ambVar.a(0, pk7.u1(i2).M0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                ambVar.a(0, pk7.u1(i2).M0(Long.valueOf(inputPeer.channel_id)));
+    public glb(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout j = dg9.j(context, 0);
+            for (int i4 = 0; i4 < 2; i4++) {
+                LinearLayout j2 = dg9.j(context, 1);
+                LinearLayout j3 = dg9.j(context, 0);
+                int i5 = (i3 << 1) + i4;
+                this.a[i5] = new TextView(context);
+                this.b[i5] = new TextView(context);
+                this.c[i5] = new TextView(context);
+                this.a[i5].setTypeface(cn.o());
+                this.a[i5].setTextSize(1, 17.0f);
+                this.c[i5].setTextSize(1, 13.0f);
+                this.c[i5].setGravity(3);
+                this.b[i5].setTextSize(1, 13.0f);
+                this.b[i5].setPadding(cn.M(4.0f), 0, 0, 0);
+                j3.addView(this.a[i5]);
+                j3.addView(this.b[i5]);
+                j2.addView(j3);
+                j2.addView(this.c[i5]);
+                j.addView(j2, mgf.l(1.0f, -1, -2));
             }
-            ambVar.f.setVisibility(8);
-            ambVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = hlbVar.j1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? znc.h(hlbVar.h1).e() : qi3.m(inputPeer2)) != (z2 ? znc.h(hlbVar.h1).e() : qi3.m(inputPeer))) {
-                    z = false;
-                    ambVar.c(z, false);
-                    ambVar.setDivider(i != b() - 1);
-                }
-            }
-            z = true;
-            ambVar.c(z, false);
-            ambVar.setDivider(i != b() - 1);
+            addView(j, mgf.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
         }
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        View view;
-        hlb hlbVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(hlbVar.getContext());
-            view.setLayoutParams(new oi9(-1, i == 0 ? (bm.q.y + bm.m) - bm.M(306.0f) : bm.M(54.0f)));
-        } else {
-            view = new amb(hlbVar.getContext(), hlbVar.H0);
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
+    }
+
+    public void setData(ilb ilbVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(ilbVar.b);
+        textViewArr[1].setText(ilbVar.f);
+        textViewArr[2].setText(ilbVar.j);
+        textViewArr[3].setText(ilbVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(ilbVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(ilbVar.d ? l8c.r6 : l8c.j7));
+        textViewArr2[1].setText(ilbVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(ilbVar.h ? l8c.r6 : l8c.j7));
+        textViewArr2[2].setText(ilbVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(ilbVar.l ? l8c.r6 : l8c.j7));
+        textViewArr2[3].setText(ilbVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(ilbVar.p ? l8c.r6 : l8c.j7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(ilbVar.a);
+        textViewArr3[1].setText(ilbVar.e);
+        textViewArr3[2].setText(ilbVar.i);
+        textViewArr3[3].setText(ilbVar.m);
+        updateColors();
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
+            return;
         }
-        return new lh9(view);
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = l8c.A6;
+            textView.setTextColor(l8c.v0(null, i2, false));
+            textViewArr2[i].setTextColor(l8c.v0(null, l8c.t6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(l8c.v0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(l8c.v0(null, i2, false));
+            }
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

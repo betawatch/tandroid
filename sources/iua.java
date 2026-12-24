@@ -2,29 +2,19 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class iua extends hua {
-    public final /* synthetic */ jua H;
+public final class iua extends q99 {
+    public final /* synthetic */ rua K;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iua(jua juaVar, Context context, int i) {
-        super(juaVar.d, context, i, false);
-        this.H = juaVar;
+    public iua(rua ruaVar, rua ruaVar2, Context context) {
+        super(ruaVar2, context);
+        this.K = ruaVar;
     }
 
-    @Override // hua, gi9
+    @Override // zo9
     public final void f() {
-        super.f();
-        jua juaVar = this.H;
-        kua kuaVar = juaVar.d;
-        int i = juaVar.a;
-        int[] iArr = kua.f2;
-        gta Q = kuaVar.Q(i);
-        if (Q != null) {
-            dsa dsaVar = Q.r;
-            rhb rhbVar = this.s;
-            dsaVar.e(rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0)), true);
-        }
+        this.K.c.j3.O(true);
     }
 }

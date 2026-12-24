@@ -1,47 +1,108 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class b95 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TL_wallet.nftItem d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ vpc f;
-    public final /* synthetic */ c h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class b95 extends Drawable {
+    public final int a;
+    public final RectF b;
+    public final Path c;
+    public final Paint d;
+    public final ojb e;
+    public boolean f;
+    public dp4 g;
+    public lq3 h;
+    public boolean i;
 
-    public b95(c cVar, String str, TL_wallet.nftItem nftitem, String str2, vpc vpcVar) {
-        this.h = cVar;
-        this.c = str;
-        this.d = nftitem;
-        this.e = str2;
-        this.f = vpcVar;
+    public b95(int i, int i2, boolean z) {
+        this.b = new RectF();
+        this.c = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = i;
+        paint.setColor(i2);
+        if (!z || Build.VERSION.SDK_INT < 29) {
+            this.e = null;
+        } else {
+            this.e = new ojb(1, 25);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final synchronized void run() {
-        try {
-            try {
-                if (this.a) {
-                    return;
-                }
-                WalletEngine2 walletEngine2 = this.h.b;
-                String str = this.c;
-                TL_wallet.nftItem nftitem = this.d;
-                String str2 = nftitem.address;
-                String str3 = this.e;
-                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new sv0((Object) this, (Object) nftitem, (Object) str3, (Object) this.f, (byte) 6));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+    public final void a() {
+        boolean z = this.e != null && this.i && ol6.e(131072);
+        if (this.f == z) {
+            return;
         }
+        this.f = z;
+        if (z) {
+            zl2 e = zl2.e();
+            dp4 dp4Var = new dp4(this, (byte) 29);
+            this.g = dp4Var;
+            e.a(15, dp4Var);
+        } else {
+            zl2.e().h(this.g);
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.c, this.d);
+        ojb ojbVar = this.e;
+        if (ojbVar != null) {
+            if (this.f || !this.i) {
+                canvas.save();
+                canvas.clipPath(this.c);
+                if (this.g == null) {
+                    ojbVar.d();
+                }
+                ojbVar.a(canvas, this.a);
+                canvas.restore();
+                if (this.g == null) {
+                    invalidateSelf();
+                }
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float min = Math.min(rect.width(), rect.height()) / 2.0f;
+        RectF rectF = this.b;
+        rectF.set(rect);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
+        ojb ojbVar = this.e;
+        if (ojbVar != null) {
+            ojbVar.g(rectF);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public b95(int i) {
+        this(or2.p(i, 128), i, true);
     }
 }

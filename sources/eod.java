@@ -1,40 +1,56 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eod implements ct2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class eod extends fod {
+    public final Picture e;
+    public boolean f;
 
-    public /* synthetic */ eod(se1 se1Var) {
-        this.a = (byte) 3;
+    public eod(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
-    @Override // ct2
-    public final Object K(ko2 ko2Var) {
-        switch (this.a) {
-            case 0:
-                return new mo7((byte) 0);
-            default:
-                return new vk9(ko2Var.F(uk9.class));
+    @Override // fod
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    }
+
+    @Override // fod
+    public final void b() {
+        if (this.f) {
+            d();
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    @Override // fod
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (this.f || f <= 0.0f) {
+            return;
+        }
+        int i = this.b;
+        int i2 = this.a;
+        if (f < 1.0f) {
+            canvas2 = canvas;
+            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        } else {
+            canvas2 = canvas;
+            save = canvas2.save();
+        }
+        canvas2.translate(i2, i);
+        canvas2.drawPicture(this.e);
+        canvas2.restoreToCount(save);
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        rif.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public /* synthetic */ eod(byte b) {
-        this.a = b;
+    @Override // fod
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

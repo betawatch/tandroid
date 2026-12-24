@@ -1,33 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class mr6 implements nc6 {
-    public final /* synthetic */ oc6 a;
-    public final /* synthetic */ nr6 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public enum mr6 implements de9 {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6);
 
-    public mr6(nr6 nr6Var, oc6 oc6Var) {
-        this.b = nr6Var;
-        this.a = oc6Var;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    mr6(int i) {
+        this.a = i;
     }
 
-    @Override // nc6
-    public final void d() {
-        this.b.d.k0();
-    }
-
-    @Override // nc6
-    public final void f() {
-        or6 or6Var = this.b.d;
-        or6Var.m0 = new a06(this.a.getContext(), or6Var.e, or6Var.d, or6Var.l0, or6Var, or6Var.n, true, or6Var.h);
-        or6Var.m0.show();
-    }
-
-    @Override // nc6
-    public final void a() {
-    }
-
-    @Override // nc6
-    public final void g() {
+    @Override // de9
+    public final int a() {
+        return this.a;
     }
 }

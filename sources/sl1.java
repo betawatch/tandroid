@@ -1,96 +1,72 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum sl1 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(new int[]{0, 2}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(new int[]{1, 3}, "ISO-8859-1"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(4, "ISO-8859-2"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59(5, "ISO-8859-3"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF73(6, "ISO-8859-4"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF87(7, "ISO-8859-5"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF106(8, "ISO-8859-6"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF125(9, "ISO-8859-7"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF144(10, "ISO-8859-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(11, "ISO-8859-9"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF180(12, "ISO-8859-10"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF197(13, "ISO-8859-11"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF218(15, "ISO-8859-13"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF237(16, "ISO-8859-14"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF256(17, "ISO-8859-15"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF277(18, "ISO-8859-16"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF296(20, "Shift_JIS"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF315(21, "windows-1250"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF334(22, "windows-1251"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF353(23, "windows-1252"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF372(24, "windows-1256"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF393(25, "UTF-16BE", "UnicodeBig"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF412(26, "UTF-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF437(new int[]{27, xw7.z2}, "US-ASCII"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF457(new int[]{28}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF480(29, "GB2312", "EUC_CN", "GBK"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF499(30, "EUC-KR");
+public final class sl1 {
+    public final int a;
+    public final int b;
+    public final float[] c;
+    public final boolean d;
+    public final boolean e;
 
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
-    public final int[] a;
-    public final String[] b;
-
-    static {
-        for (sl1 sl1Var : values()) {
-            if (Charset.isSupported(sl1Var.name())) {
-                for (int i : sl1Var.a) {
-                    c.put(Integer.valueOf(i), sl1Var);
-                }
-                d.put(sl1Var.name(), sl1Var);
-                for (String str : sl1Var.b) {
-                    d.put(str, sl1Var);
-                }
+    public sl1(int i, int i2, float[] fArr) {
+        boolean z = false;
+        alf.e("Input channel count must be positive.", i > 0);
+        alf.e("Output channel count must be positive.", i2 > 0);
+        alf.e("Coefficient array length is invalid.", fArr.length == i * i2);
+        this.a = i;
+        this.b = i2;
+        for (int i3 = 0; i3 < fArr.length; i3++) {
+            if (fArr[i3] < 0.0f) {
+                wo6.j(rl4.p(i3, "Coefficient at index ", " is negative."));
+                throw null;
             }
         }
+        this.c = fArr;
+        int i4 = 0;
+        boolean z2 = true;
+        boolean z3 = true;
+        boolean z4 = true;
+        while (i4 < i) {
+            int i5 = 0;
+            while (i5 < i2) {
+                float f = this.c[(this.b * i4) + i5];
+                boolean z5 = i4 == i5;
+                if (f != 1.0f && z5) {
+                    z4 = false;
+                }
+                if (f != 0.0f) {
+                    z2 = false;
+                    if (!z5) {
+                        z3 = false;
+                    }
+                }
+                i5++;
+            }
+            i4++;
+        }
+        this.d = z2;
+        if (this.a == this.b && z3 && z4) {
+            z = true;
+        }
+        this.e = z;
     }
 
-    sl1(int i, String... strArr) {
-        this.a = new int[]{i};
-        this.b = strArr;
-    }
-
-    public static sl1 a(Charset charset) {
-        return (sl1) d.get(charset.name());
-    }
-
-    sl1(int[] iArr, String... strArr) {
-        this.a = iArr;
-        this.b = strArr;
+    public static sl1 a(int i, int i2) {
+        float[] fArr;
+        if (i == i2) {
+            fArr = new float[i2 * i2];
+            for (int i3 = 0; i3 < i2; i3++) {
+                fArr[(i2 * i3) + i3] = 1.0f;
+            }
+        } else if (i == 1 && i2 == 2) {
+            fArr = new float[]{1.0f, 1.0f};
+        } else {
+            if (i != 2 || i2 != 1) {
+                throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+            }
+            fArr = new float[]{0.5f, 0.5f};
+        }
+        return new sl1(i, i2, fArr);
     }
 }

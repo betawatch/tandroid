@@ -1,219 +1,187 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getHistory;
-import org.telegram.tlgen.TLMethod_messages_getReplies;
-import org.telegram.tlgen.TLMethod_messages_getSavedHistory;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ch7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ long i;
-    public final /* synthetic */ int j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ int l;
-    public final /* synthetic */ int m;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ long o;
-    public final /* synthetic */ int p;
-    public final /* synthetic */ boolean q;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ boolean t;
-    public final /* synthetic */ TLMethod u;
+public final class ch7 extends TLObject {
+    public final TLRPC.Message a;
+    public int b;
 
-    public /* synthetic */ ch7(pk7 pk7Var, long j, int i, int i2, int i3, long j2, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLMethod tLMethod, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.h = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.i = j2;
-        this.f = i4;
-        this.g = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
-        this.u = tLMethod;
+    public ch7(TLRPC.Message message) {
+        this.b = 0;
+        this.a = message;
+        int i = message.voiceTranscription != null ? 1 : 0;
+        this.b = i;
+        int i2 = i | (message.voiceTranscriptionForce ? 2 : 0);
+        this.b = i2;
+        int i3 = i2 | (message.originalLanguage != null ? 4 : 0);
+        this.b = i3;
+        int i4 = i3 | (message.translatedToLanguage != null ? 8 : 0);
+        this.b = i4;
+        int i5 = i4 | (message.translatedText != null ? 16 : 0);
+        this.b = i5;
+        int i6 = i5 | (message.translatedPoll != null ? 32 : 0);
+        this.b = i6;
+        int i7 = i6 | (message.errorAllowedPriceStars != 0 ? 64 : 0);
+        this.b = i7;
+        int i8 = i7 | (message.errorNewPriceStars != 0 ? 128 : 0);
+        this.b = i8;
+        int i9 = i8 | (message.translatedVoiceTranscription != null ? 256 : 0);
+        this.b = i9;
+        int flag = TLObject.setFlag(i9, 1024, message.summaryText != null);
+        this.b = flag;
+        int flag2 = TLObject.setFlag(flag, 2048, message.translatedSummaryText != null);
+        this.b = flag2;
+        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_12, message.translatedSummaryLanguage != null);
+        this.b = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_13, message.translatedRichMessage != null);
+        this.b = flag4;
+        TLRPC.MessageAction messageAction = message.action;
+        int flag5 = TLObject.setFlag(flag4, TLObject.FLAG_14, (messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing);
+        this.b = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32768, message.voiceTranscriptionLocal);
+        this.b = flag6;
+        int flag7 = TLObject.setFlag(flag6, 65536, message.voiceTranscriptionWords != null);
+        this.b = flag7;
+        int flag8 = TLObject.setFlag(flag7, 131072, message.voiceTranscriptionExpanded);
+        this.b = flag8;
+        this.b = TLObject.setFlag(flag8, 262144, message.videoSpeechLanguage != null);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        int i2;
-        byte b = this.a;
-        TLMethod tLMethod = this.u;
-        int i3 = this.d;
-        switch (b) {
-            case 0:
-                TLMethod_messages_getSavedHistory tLMethod_messages_getSavedHistory = (TLMethod_messages_getSavedHistory) tLMethod;
-                pk7 pk7Var = this.b;
-                int i4 = this.f;
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                    long j = this.h;
-                    pk7Var.s4(arrayList, j);
-                    int size = messages_messages.messages.size();
-                    int i5 = this.c;
-                    if (size > i5) {
-                        messages_messages.messages.remove(0);
-                    }
-                    int i6 = this.e;
-                    if (i6 != 0 && !messages_messages.messages.isEmpty()) {
-                        i3 = ((TLRPC.Message) o40.h(1, messages_messages.messages)).id;
-                        int size2 = messages_messages.messages.size() - 1;
-                        while (true) {
-                            if (size2 >= 0) {
-                                TLRPC.Message message = messages_messages.messages.get(size2);
-                                if (message.date > i6) {
-                                    i3 = message.id;
-                                } else {
-                                    size2--;
-                                }
-                            }
-                        }
-                    }
-                    pk7Var.X3(messages_messages, messages_messages.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                    break;
-                } else {
-                    bm.g3(new cb6(pk7Var, i4, tLMethod_messages_getSavedHistory, tL_error, (byte) 8));
-                    break;
-                }
-            case 1:
-                TLMethod_messages_getReplies tLMethod_messages_getReplies = (TLMethod_messages_getReplies) tLMethod;
-                pk7 pk7Var2 = this.b;
-                int i7 = this.j;
-                if (tLObject == null) {
-                    bm.g3(new cb6(pk7Var2, i7, tLMethod_messages_getReplies, tL_error, (byte) 7));
-                    break;
-                } else {
-                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    int size3 = messages_messages2.messages.size();
-                    int i8 = this.c;
-                    if (size3 > i8) {
-                        messages_messages2.messages.remove(0);
-                    }
-                    boolean isEmpty = messages_messages2.messages.isEmpty();
-                    int i9 = this.e;
-                    int i10 = this.g;
-                    if (!isEmpty) {
-                        if (i9 == 0) {
-                            int i11 = this.f;
-                            if (i11 != 0 && i10 == 2 && i3 > 0) {
-                                for (int size4 = messages_messages2.messages.size() - 1; size4 >= 0; size4--) {
-                                    TLRPC.Message message2 = messages_messages2.messages.get(size4);
-                                    int i12 = message2.id;
-                                    if (i12 > i11 && !message2.out) {
-                                        i2 = i3;
-                                        i = i12;
-                                        pk7Var2.X3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                                        break;
-                                    }
-                                }
-                            }
-                        } else {
-                            int i13 = ((TLRPC.Message) o40.h(1, messages_messages2.messages)).id;
-                            int size5 = messages_messages2.messages.size() - 1;
-                            while (true) {
-                                if (size5 >= 0) {
-                                    TLRPC.Message message3 = messages_messages2.messages.get(size5);
-                                    if (message3.date > i9) {
-                                        i3 = message3.id;
-                                    } else {
-                                        size5--;
-                                    }
-                                } else {
-                                    i3 = i13;
-                                }
-                            }
-                        }
-                    }
-                    i = 0;
-                    i2 = i3;
-                    pk7Var2.X3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                }
-                break;
-            default:
-                TLMethod_messages_getHistory tLMethod_messages_getHistory = (TLMethod_messages_getHistory) tLMethod;
-                pk7 pk7Var3 = this.b;
-                int i14 = this.f;
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages3 = (TLRPC.messages_Messages) tLObject;
-                    ArrayList<TLRPC.Message> arrayList2 = messages_messages3.messages;
-                    long j2 = this.h;
-                    pk7Var3.s4(arrayList2, j2);
-                    int size6 = messages_messages3.messages.size();
-                    int i15 = this.c;
-                    if (size6 > i15) {
-                        messages_messages3.messages.remove(0);
-                    }
-                    int i16 = this.e;
-                    if (i16 != 0 && !messages_messages3.messages.isEmpty()) {
-                        i3 = ((TLRPC.Message) o40.h(1, messages_messages3.messages)).id;
-                        int size7 = messages_messages3.messages.size() - 1;
-                        while (true) {
-                            if (size7 >= 0) {
-                                TLRPC.Message message4 = messages_messages3.messages.get(size7);
-                                if (message4.date > i16) {
-                                    i3 = message4.id;
-                                } else {
-                                    size7--;
-                                }
-                            }
-                        }
-                    }
-                    pk7Var3.X3(messages_messages3, messages_messages3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                    break;
-                } else {
-                    bm.g3(new cb6(pk7Var3, i14, tLMethod_messages_getHistory, tL_error, (byte) 6));
-                    break;
-                }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        TLRPC.Message message = this.a;
+        TLRPC.MessageAction messageAction = message.action;
+        if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
+            TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
+            tL_messageActionGramTransfer.comment_encrypted_preparing = !tL_messageActionGramTransfer.comment_encrypted && TLObject.hasFlag(readInt32, TLObject.FLAG_14);
         }
+        if ((this.b & 1) != 0) {
+            message.voiceTranscription = inputSerializedData.readString(z);
+        }
+        int i = this.b;
+        message.voiceTranscriptionForce = (i & 2) != 0;
+        message.summarizedOpen = (i & 512) != 0;
+        message.voiceTranscriptionOpen = inputSerializedData.readBool(z);
+        message.voiceTranscriptionFinal = inputSerializedData.readBool(z);
+        message.voiceTranscriptionRated = inputSerializedData.readBool(z);
+        message.voiceTranscriptionId = inputSerializedData.readInt64(z);
+        message.premiumEffectWasPlayed = inputSerializedData.readBool(z);
+        if ((this.b & 4) != 0) {
+            message.originalLanguage = inputSerializedData.readString(z);
+        }
+        if ((this.b & 8) != 0) {
+            message.translatedToLanguage = inputSerializedData.readString(z);
+        }
+        if ((this.b & 16) != 0) {
+            message.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 32) != 0) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            message.translatedPoll = (eqc) TLObject.TLdeserialize(eqc.class, 613759672 != readInt322 ? null : new eqc(), inputSerializedData, readInt322, z);
+        }
+        if ((this.b & 64) != 0) {
+            message.errorAllowedPriceStars = inputSerializedData.readInt64(z);
+        }
+        if ((this.b & 128) != 0) {
+            message.errorNewPriceStars = inputSerializedData.readInt64(z);
+        }
+        if ((this.b & 256) != 0) {
+            message.translatedVoiceTranscription = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, 1024)) {
+            message.summaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, 2048)) {
+            message.translatedSummaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
+            message.translatedSummaryLanguage = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
+            message.translatedRichMessage = TL_iv.RichMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        message.voiceTranscriptionLocal = TLObject.hasFlag(this.b, 32768);
+        message.voiceTranscriptionExpanded = TLObject.hasFlag(this.b, 131072);
+        if (TLObject.hasFlag(this.b, 65536)) {
+            int readInt323 = inputSerializedData.readInt32(z);
+            message.voiceTranscriptionWords = new int[readInt323];
+            for (int i2 = 0; i2 < readInt323; i2++) {
+                message.voiceTranscriptionWords[i2] = inputSerializedData.readInt32(z);
+            }
+        } else {
+            message.voiceTranscriptionWords = null;
+        }
+        message.videoSpeechLanguage = TLObject.hasFlag(this.b, 262144) ? inputSerializedData.readString(z) : null;
     }
 
-    public /* synthetic */ ch7(pk7 pk7Var, int i, int i2, int i3, int i4, int i5, long j, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLMethod_messages_getReplies tLMethod_messages_getReplies) {
-        this.a = (byte) 1;
-        this.b = pk7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = j;
-        this.i = j2;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
-        this.u = tLMethod_messages_getReplies;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        TLRPC.Message message = this.a;
+        boolean z = message.voiceTranscriptionForce;
+        int i = this.b;
+        int i2 = z ? i | 2 : i & (-3);
+        this.b = i2;
+        int i3 = message.summarizedOpen ? i2 | 512 : i2 & (-513);
+        this.b = i3;
+        outputSerializedData.writeInt32(i3);
+        if ((this.b & 1) != 0) {
+            outputSerializedData.writeString(message.voiceTranscription);
+        }
+        outputSerializedData.writeBool(message.voiceTranscriptionOpen);
+        outputSerializedData.writeBool(message.voiceTranscriptionFinal);
+        outputSerializedData.writeBool(message.voiceTranscriptionRated);
+        outputSerializedData.writeInt64(message.voiceTranscriptionId);
+        outputSerializedData.writeBool(message.premiumEffectWasPlayed);
+        if ((this.b & 4) != 0) {
+            outputSerializedData.writeString(message.originalLanguage);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(message.translatedToLanguage);
+        }
+        if ((this.b & 16) != 0) {
+            message.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 32) != 0) {
+            message.translatedPoll.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 64) != 0) {
+            outputSerializedData.writeInt64(message.errorAllowedPriceStars);
+        }
+        if ((this.b & 128) != 0) {
+            outputSerializedData.writeInt64(message.errorNewPriceStars);
+        }
+        if ((this.b & 256) != 0) {
+            message.translatedVoiceTranscription.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 1024)) {
+            message.summaryText.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 2048)) {
+            message.translatedSummaryText.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
+            outputSerializedData.writeString(message.translatedSummaryLanguage);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
+            message.translatedRichMessage.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 65536)) {
+            outputSerializedData.writeInt32(message.voiceTranscriptionWords.length);
+            for (int i4 : message.voiceTranscriptionWords) {
+                outputSerializedData.writeInt32(i4);
+            }
+        }
+        if (TLObject.hasFlag(this.b, 262144)) {
+            outputSerializedData.writeString(message.videoSpeechLanguage);
+        }
     }
 }

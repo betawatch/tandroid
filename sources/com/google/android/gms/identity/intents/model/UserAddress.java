@@ -4,12 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class UserAddress extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<UserAddress> CREATOR = new psd(11);
-    public String E;
-    public String F;
+    public static final Parcelable.Creator<UserAddress> CREATOR = new d2e(11);
+    public String H;
+    public String I;
     public String a;
     public String b;
     public String c;
@@ -26,24 +26,24 @@ public final class UserAddress extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.l(parcel, 4, this.c);
-        vcf.l(parcel, 5, this.d);
-        vcf.l(parcel, 6, this.e);
-        vcf.l(parcel, 7, this.f);
-        vcf.l(parcel, 8, this.h);
-        vcf.l(parcel, 9, this.n);
-        vcf.l(parcel, 10, this.r);
-        vcf.l(parcel, 11, this.s);
-        vcf.l(parcel, 12, this.w);
-        vcf.l(parcel, 13, this.x);
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        umf.l(parcel, 4, this.c);
+        umf.l(parcel, 5, this.d);
+        umf.l(parcel, 6, this.e);
+        umf.l(parcel, 7, this.f);
+        umf.l(parcel, 8, this.h);
+        umf.l(parcel, 9, this.n);
+        umf.l(parcel, 10, this.r);
+        umf.l(parcel, 11, this.s);
+        umf.l(parcel, 12, this.w);
+        umf.l(parcel, 13, this.x);
         boolean z = this.y;
-        vcf.q(parcel, 14, 4);
+        umf.q(parcel, 14, 4);
         parcel.writeInt(z ? 1 : 0);
-        vcf.l(parcel, 15, this.E);
-        vcf.l(parcel, 16, this.F);
-        vcf.s(parcel, r);
+        umf.l(parcel, 15, this.H);
+        umf.l(parcel, 16, this.I);
+        umf.s(parcel, r);
     }
 }

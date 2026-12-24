@@ -1,8 +1,9 @@
 // default package
 
-import android.app.Service;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class xd1 extends Service {
+public interface xd1 extends x13 {
+    e36 b(Object obj, s15 s15Var);
+
+    void e(Object obj);
 }

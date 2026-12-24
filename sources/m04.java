@@ -1,17 +1,63 @@
 // default package
 
-import android.text.Editable;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class m04 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile m04 b;
-    public static Class c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class m04 extends ShapeDrawable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    @Override // android.text.Editable.Factory
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        return cls != null ? new a0b(cls, charSequence) : super.newEditable(charSequence);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m04(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
+        super(rectShape);
+        this.b = editTextBoldCursor;
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                super.draw(canvas);
+                editTextBoldCursor.K0 = true;
+                break;
+            default:
+                if (!editTextBoldCursor.h1) {
+                    super.draw(canvas);
+                    break;
+                } else {
+                    editTextBoldCursor.K0 = true;
+                    break;
+                }
+        }
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return cn.M(this.b.m0 + 20);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return cn.M(this.b.I0);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    public m04(EditTextBoldCursor editTextBoldCursor) {
+        this.b = editTextBoldCursor;
     }
 }

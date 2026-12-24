@@ -2,34 +2,19 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class btd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xtd b;
+public final class btd implements xr4 {
+    public static final hk0 b = new hk0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final wrd a;
 
-    public /* synthetic */ btd(xtd xtdVar, byte b) {
-        this.a = b;
-        this.b = xtdVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xtd xtdVar = this.b;
-        switch (b) {
-            case 0:
-                awb awbVar = xtdVar.e;
-                u37 u37Var = (u37) awbVar.c;
-                if (u37Var == null) {
-                    u37Var = u37.d((Context) awbVar.b);
-                    awbVar.c = u37Var;
-                }
-                u37Var.h(xtdVar);
-                break;
-            default:
-                xtdVar.n();
-                break;
-        }
+    public btd(Context context, wrd wrdVar, j73 j73Var, usd usdVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = wrdVar;
+        uzb uzbVar = new uzb();
+        mi3 mi3Var = xv3.a;
+        t2f.c(uzbVar, mw6.a);
     }
 }

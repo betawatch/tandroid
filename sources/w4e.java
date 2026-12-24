@@ -1,19 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class w4e implements m08 {
-    public static final w4e a = new w4e();
+import java.util.Iterator;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class w4e implements Iterator {
+    public final /* synthetic */ byte a;
+    public Iterator b;
+
+    public w4e(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                break;
+            default:
+                it.getClass();
+                this.b = it;
+                break;
+        }
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
         }
-        throw null;
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public w4e(q9g q9gVar) {
+        this.a = (byte) 4;
+        this.b = q9gVar.a.iterator();
     }
 }

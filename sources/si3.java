@@ -1,16 +1,23 @@
 // default package
 
+import android.graphics.Insets;
+import android.view.WindowInsetsAnimation;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class si3 implements Interpolator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class si3 {
+    public static /* synthetic */ WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
+        return new WindowInsetsAnimation.Bounds(insets, insets2);
+    }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        byte b = this.a;
-        float f2 = f - 1.0f;
-        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
+    public static /* synthetic */ WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+
+    public static /* synthetic */ void c() {
+    }
+
+    public static /* synthetic */ void d() {
     }
 }

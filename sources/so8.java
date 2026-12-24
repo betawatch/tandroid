@@ -1,32 +1,20 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class so8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uo8 b;
+public final class so8 extends View {
+    public int a;
 
-    public /* synthetic */ so8(uo8 uo8Var, byte b) {
-        this.a = b;
-        this.b = uo8Var;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.a;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        uo8 uo8Var = this.b;
-        switch (b) {
-            case 0:
-                uo8Var.getClass();
-                uo8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uo8Var.invalidate();
-                break;
-            default:
-                uo8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uo8Var.invalidate();
-                break;
-        }
+    public void setItemSize(int i) {
+        this.a = i;
     }
 }

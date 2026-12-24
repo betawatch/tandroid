@@ -1,29 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class s31 extends w21 {
-    public float a;
-    public r31 b;
-    public mf0 c;
-    public jo d;
-    public boolean e;
-
-    @Override // f31
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+public final class s31 extends v31 {
+    @Override // v31
+    public final float a() {
+        return 0.7f;
     }
 
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(a73.h).start();
+    @Override // v31
+    public final int b() {
+        return -13318311;
+    }
+
+    @Override // v31
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // v31
+    public final int d() {
+        return R.raw.photo_neon;
+    }
+
+    @Override // v31
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override // v31
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override // v31
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskLight";
         }
-        this.a = f;
-        this.b.invalidate();
+        if (i == 1) {
+            return "compositeWithMaskLight";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brushLight";
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    @Override // v31
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override // v31
+    public final int k() {
+        return R.drawable.paint_neon_brush;
     }
 }

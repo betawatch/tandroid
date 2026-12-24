@@ -1,264 +1,251 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class vr0 extends LinearLayout implements bw5, tl9 {
-    public final k0c a;
-    public final FrameLayout b;
-    public TLRPC.TL_replyKeyboardMarkup c;
-    public sr0 d;
-    public int e;
-    public boolean f;
-    public int h;
-    public final ArrayList n;
-    public final ScrollView r;
-    public int s;
-    public final GradientDrawable w;
-    public int x;
-    public final ul9 y;
+public final class vr0 {
+    public final Runnable a;
+    public boolean b;
+    public float c;
+    public int d;
+    public float e;
+    public int f;
+    public int g;
+    public z4c h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public ht0 j;
+    public ft0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public do6 r;
+    public l4a s;
+    public Drawable t;
+    public rn u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
 
-    public vr0(Context context, k0c k0cVar) {
-        super(context);
-        this.n = new ArrayList();
-        this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new ul9(this, a73.h, 320L);
-        this.a = k0cVar;
-        setOrientation(1);
-        ScrollView scrollView = new ScrollView(context);
-        this.r = scrollView;
-        scrollView.setClipToPadding(false);
-        addView(scrollView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        scrollView.addView(frameLayout);
-        e();
+    public vr0(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override // bw5
-    public final void b(int i) {
-        if (this.s == i) {
-            return;
-        }
-        this.s = i;
-        ScrollView scrollView = this.r;
-        if (scrollView.getPaddingBottom() != i) {
-            scrollView.setPadding(0, 0, 0, i);
-        }
-        invalidate();
-    }
-
-    @Override // tl9
-    public final void d(ul9 ul9Var) {
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            de6 de6Var = (de6) it.next();
-            float c = de6Var.c();
-            Object obj = de6Var.a;
-            float V1 = bm.V1(0.7f, 1.0f, c);
-            ((ur0) obj).setAlpha(c);
-            ((ur0) obj).setScaleX(V1);
-            ((ur0) obj).setScaleY(V1);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float T0 = bm.T0(this.s);
-        if (T0 > 0.0f) {
-            int p1 = p0c.p1(T0, p0c.u0(p0c.tf, this.a));
-            int i = this.x;
-            GradientDrawable gradientDrawable = this.w;
-            if (i != p1) {
-                gradientDrawable.setColors(new int[]{p1, p0c.p1(0.66f, p1), fp2.p(p1, 0)});
-                this.x = p1;
-            }
-            gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
-            gradientDrawable.draw(canvas);
-        }
-    }
-
-    public final void e() {
-        bm.y3(this.r, p0c.u0(p0c.tf, this.a));
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i >= arrayList.size()) {
-                invalidate();
-                return;
-            } else {
-                ((tr0) arrayList.get(i)).a();
-                i++;
-            }
-        }
-    }
-
-    public int getKeyboardHeight() {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup = this.c;
-        if (tL_replyKeyboardMarkup == null) {
-            return 0;
-        }
-        if (this.f) {
-            return this.e;
-        }
-        return nu9.y(4.0f, this.c.rows.size() - 1, bm.M(16.0f) + (bm.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0040, code lost:
-    
-        if (r4 <= 0) goto L78;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004a, code lost:
-    
-        if (r6.readByte(true) != r7.readByte(true)) goto L79;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004c, code lost:
-    
-        r4 = r4 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:?, code lost:
-    
-        return;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x028d  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x02a7  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x02c6  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x02e6  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x0290  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void setButtons(TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup) {
-        int objectSize;
-        int objectSize2;
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup2 = this.c;
-        if (tL_replyKeyboardMarkup != tL_replyKeyboardMarkup2) {
-            if (tL_replyKeyboardMarkup != null && tL_replyKeyboardMarkup2 != null && (objectSize = tL_replyKeyboardMarkup.getObjectSize()) == (objectSize2 = tL_replyKeyboardMarkup2.getObjectSize())) {
-                try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(objectSize);
-                    tL_replyKeyboardMarkup.serializeToStream(nativeByteBuffer);
-                    nativeByteBuffer.rewind();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(objectSize2);
-                    tL_replyKeyboardMarkup2.serializeToStream(nativeByteBuffer2);
-                    nativeByteBuffer2.rewind();
-                    while (true) {
-                        if (objectSize < 8) {
-                            break;
-                        } else if (nativeByteBuffer.readInt64(true) != nativeByteBuffer2.readInt64(true)) {
-                            break;
-                        } else {
-                            objectSize -= 8;
-                        }
-                    }
-                } catch (Throwable th) {
-                    cub.c(th);
-                    return;
+    public final boolean a(Canvas canvas, RectF rectF, boolean z, boolean z2, boolean z3, h8c h8cVar, ora oraVar) {
+        float f;
+        float b = b();
+        canvas.save();
+        if (b != 1.0f) {
+            canvas.scale(b, b, rectF.centerX(), rectF.centerY());
+        }
+        float M = cn.M(Math.min(6.75f, yxa.U0));
+        float[] fArr = this.q;
+        Arrays.fill(fArr, M);
+        if (z3) {
+            Arrays.fill(fArr, cn.M(yxa.U0));
+        } else if ((this.g & 9) == 9) {
+            float M2 = cn.M(yxa.U0);
+            fArr[7] = M2;
+            fArr[6] = M2;
+        }
+        if ((this.g & 10) == 10) {
+            float M3 = cn.M(yxa.U0);
+            fArr[5] = M3;
+            fArr[4] = M3;
+        }
+        this.n.rewind();
+        this.n.addRoundRect(rectF, fArr, Path.Direction.CW);
+        boolean z4 = true;
+        canvas.drawPath(this.n, oraVar.b(1.0f, 1));
+        ft0 ft0Var = this.k;
+        int a = ft0Var != null ? ft0Var.a() : 1;
+        if (a != 1) {
+            int F = j19.F(a);
+            Paint paint = this.o;
+            if (F == 1) {
+                paint.setColor(l8c.q1(0.7f, l8c.u0(l8c.Ml, h8cVar)));
+            } else if (F == 2) {
+                paint.setColor(l8c.q1(0.7f, l8c.u0(l8c.Ol, h8cVar)));
+            } else if (F == 3) {
+                paint.setColor(l8c.q1(0.7f, l8c.u0(l8c.Nl, h8cVar)));
+            }
+            canvas.drawPath(this.n, paint);
+        }
+        canvas.save();
+        canvas.clipPath(this.n);
+        do6 do6Var = this.r;
+        if (z) {
+            if (do6Var == null) {
+                do6 do6Var2 = new do6();
+                this.r = do6Var2;
+                do6Var2.k(5.5f);
+                do6 do6Var3 = this.r;
+                do6Var3.D = true;
+                do6Var3.x.setStrokeWidth(cn.O(1.25f));
+            } else if (do6Var.c() || this.r.d()) {
+                do6 do6Var4 = this.r;
+                do6Var4.b = -1L;
+                do6Var4.c = -1L;
+            }
+        } else if (do6Var != null && !do6Var.d() && !this.r.c()) {
+            this.r.a();
+        }
+        do6 do6Var5 = this.r;
+        int i = j38.d4;
+        if (do6Var5 == null || !(z || do6Var5.d())) {
+            z4 = false;
+        } else {
+            RectF rectF2 = this.p;
+            rectF2.set(rectF);
+            rectF2.inset(cn.O(0.625f), cn.O(0.625f));
+            this.r.j(fArr);
+            this.r.f(rectF2);
+            if (z3) {
+                int i2 = l8c.Ba;
+                l8c.q1(0.125f, l8c.u0(i2, h8cVar));
+                int u0 = l8c.u0(i2, h8cVar);
+                this.r.h(l8c.q1(0.03f, u0), l8c.q1(0.07f, u0), l8c.q1(0.12f, u0), l8c.q1(0.28f, u0));
+            } else {
+                int u02 = l8c.u0(l8c.Yc, h8cVar);
+                this.r.h(l8c.q1(1.0f, u02), l8c.q1(2.5f, u02), l8c.q1(3.0f, u02), l8c.q1(10.0f, u02));
+            }
+            this.r.setAlpha(j38.d4);
+            this.r.draw(canvas);
+        }
+        l4a l4aVar = this.s;
+        if (l4aVar != null) {
+            l4aVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.s.setAlpha(j38.d4);
+            this.s.draw(canvas);
+        }
+        canvas.restore();
+        canvas.save();
+        float M4 = (this.t == null && this.u == null) ? 0 : cn.M(26.0f);
+        float x = ds1.x(rectF.width() - (this.h.j() + (this.t != null ? cn.M(4.0f) : 0)), M4, 2.0f, rectF.left);
+        if (this.u == null) {
+            f = 3.0f;
+            if (this.t != null) {
+                int centerY = (int) (rectF.centerY() - (cn.M(24.0f) / 2.0f));
+                int i3 = (int) x;
+                this.t.setBounds(i3, centerY, cn.M(24.0f) + i3, cn.M(24.0f) + centerY);
+                Drawable drawable = this.t;
+                if (this.m) {
+                    i = 128;
                 }
+                drawable.setAlpha(i);
+                this.t.draw(canvas);
             }
-            this.c = tL_replyKeyboardMarkup;
-            ArrayList arrayList = this.n;
-            arrayList.clear();
-            ScrollView scrollView = this.r;
-            float scrollY = scrollView.getScrollY();
-            ul9 ul9Var = this.y;
-            Iterator it = ul9Var.iterator();
-            while (it.hasNext()) {
-                ur0 ur0Var = (ur0) ((de6) it.next()).a;
-                ur0Var.setTranslationY(ur0Var.getTranslationY() - scrollY);
+            this.h.p = Math.max(1.0f, (rectF.width() - cn.M(15.0f)) - M4);
+            this.h.f(canvas, x, rectF.centerY(), !this.m ? 0.5f : 1.0f);
+            canvas.restore();
+            TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) p1c.a(this.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
+            int M5 = cn.M(f);
+            if (z3) {
+                M5 = Math.max(M5, Math.round(cn.O(1.5f) + (cn.M(yxa.U0) * 0.29289323f)));
             }
-            int i = 0;
-            scrollView.scrollTo(0, 0);
-            if (tL_replyKeyboardMarkup == null || this.c.rows.isEmpty()) {
-                ul9Var.a.m(null, true);
+            if (this.j == null) {
+                if (this.m) {
+                    Drawable S0 = l8c.S0("drawableBotLock", h8cVar);
+                    di0.p(S0, (((int) rectF.right) - M5) - S0.getIntrinsicWidth(), rectF.top + M5);
+                    S0.draw(canvas);
+                }
+            } else if (p1c.b(this.i)) {
+                Drawable S02 = l8c.S0("drawableBotWebView", h8cVar);
+                di0.p(S02, (((int) rectF.right) - M5) - S02.getIntrinsicWidth(), rectF.top + M5);
+                S02.draw(canvas);
+            } else if (tL_inlineButtonTypeUrl != null) {
+                Drawable S03 = kj6.r(tL_inlineButtonTypeUrl.url) ? l8c.S0("drawableBotWebView", h8cVar) : this.l ? l8c.S0("drawable_botInvite", h8cVar) : l8c.S0("drawableBotLink", h8cVar);
+                di0.p(S03, (((int) rectF.right) - M5) - S03.getIntrinsicWidth(), rectF.top + M5);
+                S03.draw(canvas);
+            } else if (p1c.c(this.i, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) || p1c.c(this.i, TL_keyboard.TL_buttonTypeRequestPeer.class)) {
+                Drawable S04 = l8c.S0("drawableBotInline", h8cVar);
+                di0.p(S04, (((int) rectF.right) - M5) - S04.getIntrinsicWidth(), rectF.top + M5);
+                S04.draw(canvas);
+            } else if (p1c.c(this.i, TL_keyboard.TL_inlineButtonTypeBuy.class) && z2) {
+                di0.p(l8c.q4, yz6.y(2.0f, (int) rectF.right, M5) - l8c.q4.getIntrinsicWidth(), rectF.top + cn.M(1.0f) + M5);
+                l8c.q4.draw(canvas);
+            }
+            canvas.restore();
+            return z4;
+        }
+        int centerY2 = (int) (rectF.centerY() - (cn.M(20.0f) / 2.0f));
+        int i4 = (int) x;
+        f = 3.0f;
+        this.u.setBounds(i4, centerY2, cn.M(20.0f) + i4, cn.M(20.0f) + centerY2);
+        rn rnVar = this.u;
+        if (this.m) {
+            i = 128;
+        }
+        rnVar.setAlpha(i);
+        this.u.draw(canvas);
+        x += M4;
+        this.h.p = Math.max(1.0f, (rectF.width() - cn.M(15.0f)) - M4);
+        this.h.f(canvas, x, rectF.centerY(), !this.m ? 0.5f : 1.0f);
+        canvas.restore();
+        TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl2 = (TL_keyboard.TL_inlineButtonTypeUrl) p1c.a(this.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
+        int M52 = cn.M(f);
+        if (z3) {
+        }
+        if (this.j == null) {
+        }
+        canvas.restore();
+        return z4;
+    }
+
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / cn.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
+            }
+        }
+        return rl4.z(1.0f, this.w, 0.04f, 0.96f);
+    }
+
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (z) {
                 return;
             }
-            ur0 ur0Var2 = new ur0(getContext());
-            ur0Var2.setOrientation(1);
-            float f = 0.0f;
-            ur0Var2.setAlpha(0.0f);
-            this.b.addView(ur0Var2);
-            boolean z = tL_replyKeyboardMarkup.resize;
-            this.f = !z;
-            float f2 = 4.0f;
-            this.h = z ? 44 : (int) Math.max(44.0f, (((this.e - bm.M(16.0f)) - (bm.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / bm.p);
-            int i2 = 0;
-            while (i2 < tL_replyKeyboardMarkup.rows.size()) {
-                TL_keyboard.KeyboardButtonRow keyboardButtonRow = tL_replyKeyboardMarkup.rows.get(i2);
-                LinearLayout linearLayout = new LinearLayout(getContext());
-                linearLayout.setOrientation(i);
-                ur0Var2.addView(linearLayout, o6f.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
-                float size = 1.0f / keyboardButtonRow.buttons.size();
-                int i3 = i;
-                while (i3 < keyboardButtonRow.buttons.size()) {
-                    tr0 tr0Var = new tr0(this, getContext(), keyboardButtonRow.buttons.get(i3));
-                    boolean z2 = i3 == 0;
-                    boolean z3 = i2 == 0;
-                    boolean z4 = i3 == keyboardButtonRow.buttons.size() - 1;
-                    boolean z5 = i2 == tL_replyKeyboardMarkup.rows.size() - 1;
-                    tr0Var.d = z2;
-                    tr0Var.e = z3;
-                    tr0Var.f = z4;
-                    tr0Var.h = z5;
-                    tr0Var.a();
-                    FrameLayout frameLayout = new FrameLayout(getContext());
-                    frameLayout.addView(tr0Var, o6f.c(-1.0f, -1));
-                    linearLayout.addView(frameLayout, o6f.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
-                    tr0Var.setOnClickListener(new k1(this, (byte) 19));
-                    cdf.b(tr0Var, 0.02f, 1.5f);
-                    arrayList.add(tr0Var);
-                    tr0Var.a();
-                    i3++;
-                }
-                i2++;
-                i = 0;
-                f = 0.0f;
-                f2 = 4.0f;
-            }
-            ul9Var.c(ur0Var2, true);
-        }
-    }
-
-    public void setDelegate(sr0 sr0Var) {
-        this.d = sr0Var;
-    }
-
-    public void setPanelHeight(int i) {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup;
-        this.e = i;
-        if (!this.f || (tL_replyKeyboardMarkup = this.c) == null || tL_replyKeyboardMarkup.rows.isEmpty()) {
-            return;
-        }
-        int max = !this.f ? 44 : (int) Math.max(44.0f, (((this.e - bm.M(16.0f)) - (bm.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / bm.p);
-        this.h = max;
-        int M = bm.M(max);
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            de6 de6Var = (de6) it.next();
-            int childCount = ((ur0) de6Var.a).getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = ((ur0) de6Var.a).getChildAt(i2);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                if (layoutParams.height != M) {
-                    layoutParams.height = M;
-                    childAt.setLayoutParams(layoutParams);
-                }
+            float f = this.w;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 18));
+                this.x.addListener(new g0(this, (byte) 26));
+                y50.p(2.0f, this.x);
+                this.x.setDuration(350L);
+                this.x.start();
             }
         }
-    }
-
-    @Override // tl9
-    public final void a() {
-    }
-
-    @Override // bw5
-    public final void c(float f) {
     }
 }

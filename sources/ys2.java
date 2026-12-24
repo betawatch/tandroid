@@ -1,448 +1,438 @@
 // default package
 
-import android.content.Intent;
-import android.content.res.Configuration;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Trace;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.CopyOnWriteArraySet;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ys2 extends xs2 implements mvc, ml5, p4a {
-    public final CopyOnWriteArrayList E;
-    public final CopyOnWriteArrayList F;
-    public final CopyOnWriteArrayList G;
-    public final CopyOnWriteArrayList H;
-    public boolean I;
-    public boolean J;
-    public final gz2 b;
-    public final ue3 c;
-    public final oa6 d;
-    public final oy e;
-    public lvc f;
-    public q4a h;
-    public t18 n;
-    public final ws2 r;
-    public final oy s;
-    public final AtomicInteger w;
-    public final ss2 x;
-    public final CopyOnWriteArrayList y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ys2 extends FrameLayout implements e8c {
+    public static final /* synthetic */ int L = 0;
+    public int H;
+    public vs2 I;
+    public long J;
+    public long K;
+    public final h8c a;
+    public final int b;
+    public final yg0 c;
+    public final TextView d;
+    public final yg0 e;
+    public final TextView f;
+    public final TextView h;
+    public final TextView n;
+    public final f81 r;
+    public final pr2 s;
+    public final lb5 w;
+    public final io0 x;
+    public boolean y;
 
-    public ys2() {
-        gz2 gz2Var = new gz2();
-        this.b = gz2Var;
-        this.c = new ue3(new pe2(this, (byte) 11));
-        oa6 oa6Var = new oa6(this);
-        this.d = oa6Var;
-        oy oyVar = new oy(this);
-        this.e = oyVar;
-        this.n = null;
-        ws2 ws2Var = new ws2(this);
-        this.r = ws2Var;
-        byte b = 0;
-        this.s = new oy(ws2Var, new ps2(this, b));
-        this.w = new AtomicInteger();
-        this.x = new ss2(this);
-        this.y = new CopyOnWriteArrayList();
-        this.E = new CopyOnWriteArrayList();
-        this.F = new CopyOnWriteArrayList();
-        this.G = new CopyOnWriteArrayList();
-        this.H = new CopyOnWriteArrayList();
-        this.I = false;
-        this.J = false;
-        oa6Var.a(new ts2(this, b));
-        oa6Var.a(new ts2(this, (byte) 1));
-        oa6Var.a(new ts2(this, (byte) 2));
-        oyVar.f();
-        yvd.b(this);
-        if (Build.VERSION.SDK_INT <= 23) {
-            ts2 ts2Var = new ts2();
-            ts2Var.b = this;
-            oa6Var.a(ts2Var);
+    public ys2(int i, h8c h8cVar, Context context) {
+        super(context);
+        ko0 ko0Var;
+        this.H = n9c.b;
+        this.a = h8cVar;
+        this.b = i;
+        final byte b = 1;
+        if (Build.VERSION.SDK_INT >= 31) {
+            lb5 lb5Var = new lb5(null);
+            this.w = lb5Var;
+            lb5Var.n(cn.M(7.0f), m00.g());
+            lb5Var.n = true;
+            ko0Var = new ko0(lb5Var, lb5Var, lb5Var);
+        } else {
+            this.w = null;
+            hb5 hb5Var = new hb5();
+            hb5Var.a(-16777216);
+            ko0Var = new ko0(hb5Var, hb5Var, hb5Var);
         }
-        ((op) oyVar.d).f("android:support:activity-result", new qs2(this, b));
-        rs2 rs2Var = new rs2(this, b);
-        if (((ys2) gz2Var.c) != null) {
-            rs2Var.a();
-        }
-        ((CopyOnWriteArraySet) gz2Var.b).add(rs2Var);
-    }
+        FrameLayout frameLayout = new FrameLayout(context);
+        yg0 yg0Var = new yg0(context);
+        this.c = yg0Var;
+        final byte b2 = 2;
+        yg0Var.setRoundRadius(cn.M(52.0f) / 2);
+        addView(yg0Var, mgf.d(52, 52.0f, 51, 11.0f, 9.0f, 0.0f, 0.0f));
+        final byte b3 = 0;
+        pr2 pr2Var = new pr2(R.drawable.mini_user_channels_10, 0);
+        this.s = pr2Var;
+        pr2Var.r = cn.M(2.0f);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTypeface(cn.o());
+        textView.setVisibility(8);
+        textView.setTextSize(1, 9.33f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        textView.setPadding(cn.M(1.0f), 0, cn.M(5.0f), 0);
+        frameLayout.addView(textView, mgf.e(-2, -1, 81));
+        addView(frameLayout, mgf.n(14.33f, 52, 48, 11, 48, 0, 0));
+        io0 c = ko0Var.c(textView, null, false);
+        no0 no0Var = new no0(h8cVar);
+        no0Var.e = new a00((byte) 24);
+        no0Var.f(1627389951, 1358954495);
+        no0Var.e(603979776, 603979776);
+        no0Var.d(0, 0);
+        no0Var.n = 0.0f;
+        no0Var.r = 0.0f;
+        float O = cn.O(0.43f);
+        float O2 = cn.O(0.43f);
+        no0Var.f = O;
+        no0Var.h = O2;
+        c.q(no0Var);
+        c.s(cn.M(7.0f));
+        this.x = c;
+        textView.setBackground(c);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTypeface(cn.o());
+        textView2.setTextSize(1, 16.0f);
+        textView2.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, mgf.k(0.0f, 10.0f, 0.0f, 1.33f, -1, -2));
+        yg0 yg0Var2 = new yg0(context);
+        this.e = yg0Var2;
+        yg0Var2.setRoundRadius(cn.M(8.0f));
+        yg0Var2.setOnClickListener(new View.OnClickListener(this) { // from class: us2
+            public final /* synthetic */ ys2 b;
 
-    @Override // android.app.Activity
-    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        q();
-        this.r.a(getWindow().getDecorView());
-        super.addContentView(view, layoutParams);
-    }
+            {
+                this.b = this;
+            }
 
-    @Override // ml5
-    public final kvc c() {
-        q4a q4aVar = this.h;
-        if (q4aVar == null) {
-            q4aVar = new q4a(getApplication(), this, getIntent() != null ? getIntent().getExtras() : null);
-            this.h = q4aVar;
-        }
-        return q4aVar;
-    }
-
-    @Override // ml5
-    public final fr7 d() {
-        fr7 fr7Var = new fr7();
-        LinkedHashMap linkedHashMap = (LinkedHashMap) fr7Var.a;
-        if (getApplication() != null) {
-            linkedHashMap.put(jvc.I, getApplication());
-        }
-        linkedHashMap.put(yvd.a, this);
-        linkedHashMap.put(yvd.b, this);
-        if (getIntent() != null && getIntent().getExtras() != null) {
-            linkedHashMap.put(yvd.c, getIntent().getExtras());
-        }
-        return fr7Var;
-    }
-
-    @Override // mvc
-    public final lvc f() {
-        if (getApplication() == null) {
-            cub.b("Your activity is not yet attached to the Application instance. You can't request ViewModel before onCreate call.");
-            return null;
-        }
-        lvc lvcVar = this.f;
-        if (lvcVar != null) {
-            return lvcVar;
-        }
-        vs2 vs2Var = (vs2) getLastNonConfigurationInstance();
-        if (vs2Var != null) {
-            this.f = vs2Var.a;
-        }
-        lvc lvcVar2 = this.f;
-        if (lvcVar2 != null) {
-            return lvcVar2;
-        }
-        lvc lvcVar3 = new lvc();
-        this.f = lvcVar3;
-        return lvcVar3;
-    }
-
-    @Override // p4a
-    public final op g() {
-        return (op) this.e.d;
-    }
-
-    @Override // ma6
-    public final oa6 m() {
-        return this.d;
-    }
-
-    public final void o(dw2 dw2Var) {
-        this.y.add(dw2Var);
-    }
-
-    @Override // android.app.Activity
-    public void onActivityResult(int i, int i2, Intent intent) {
-        if (this.x.a(i, i2, intent)) {
-            return;
-        }
-        super.onActivityResult(i, i2, intent);
-    }
-
-    @Override // android.app.Activity
-    public void onBackPressed() {
-        p().a();
-    }
-
-    @Override // android.app.Activity, android.content.ComponentCallbacks
-    public void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            ((dw2) it.next()).accept(configuration);
-        }
-    }
-
-    @Override // xs2, android.app.Activity
-    public void onCreate(Bundle bundle) {
-        this.e.g(bundle);
-        gz2 gz2Var = this.b;
-        gz2Var.getClass();
-        gz2Var.c = this;
-        Iterator it = ((CopyOnWriteArraySet) gz2Var.b).iterator();
-        while (it.hasNext()) {
-            ((rs2) it.next()).a();
-        }
-        super.onCreate(bundle);
-        int i = pm9.b;
-        nm9.b(this);
-    }
-
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i != 0) {
-            return true;
-        }
-        super.onCreatePanelMenu(i, menu);
-        getMenuInflater();
-        Iterator it = ((CopyOnWriteArrayList) this.c.d).iterator();
-        while (it.hasNext()) {
-            ((au4) it.next()).a.k();
-        }
-        return true;
-    }
-
-    @Override // android.app.Activity, android.view.Window.Callback
-    public boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        if (super.onMenuItemSelected(i, menuItem)) {
-            return true;
-        }
-        if (i == 0) {
-            Iterator it = ((CopyOnWriteArrayList) this.c.d).iterator();
-            while (it.hasNext()) {
-                if (((au4) it.next()).a.p()) {
-                    return true;
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b3;
+                ys2 ys2Var = this.b;
+                switch (b4) {
+                    case 0:
+                        vs2 vs2Var = ys2Var.I;
+                        if (vs2Var != null) {
+                            long j = ys2Var.K;
+                            xt2 xt2Var = ((yt2) vs2Var).h;
+                            if (xt2Var != null) {
+                                xt2Var.q(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        vs2 vs2Var2 = ys2Var.I;
+                        if (vs2Var2 != null) {
+                            long j2 = ys2Var.K;
+                            xt2 xt2Var2 = ((yt2) vs2Var2).h;
+                            if (xt2Var2 != null) {
+                                xt2Var2.q(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        vs2 vs2Var3 = ys2Var.I;
+                        if (vs2Var3 != null) {
+                            ((yt2) vs2Var3).g(ys2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        vs2 vs2Var4 = ys2Var.I;
+                        if (vs2Var4 != null) {
+                            ((yt2) vs2Var4).g(ys2Var.J, true);
+                            break;
+                        }
+                        break;
                 }
             }
-        }
-        return false;
-    }
+        });
+        addView(yg0Var2, mgf.d(16, 16.0f, 51, 75.0f, 35.0f, 0.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.h = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: us2
+            public final /* synthetic */ ys2 b;
 
-    @Override // android.app.Activity
-    public final void onMultiWindowModeChanged(boolean z, Configuration configuration) {
-        this.I = true;
-        try {
-            super.onMultiWindowModeChanged(z, configuration);
-            this.I = false;
-            Iterator it = this.G.iterator();
-            while (it.hasNext()) {
-                dw2 dw2Var = (dw2) it.next();
-                configuration.getClass();
-                dw2Var.accept(new sq7(z));
+            {
+                this.b = this;
             }
-        } catch (Throwable th) {
-            this.I = false;
-            throw th;
-        }
-    }
 
-    @Override // android.app.Activity
-    public void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        Iterator it = this.F.iterator();
-        while (it.hasNext()) {
-            ((dw2) it.next()).accept(intent);
-        }
-    }
-
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final void onPanelClosed(int i, Menu menu) {
-        Iterator it = ((CopyOnWriteArrayList) this.c.d).iterator();
-        while (it.hasNext()) {
-            ((au4) it.next()).a.q();
-        }
-        super.onPanelClosed(i, menu);
-    }
-
-    @Override // android.app.Activity
-    public void onPictureInPictureModeChanged(boolean z, Configuration configuration) {
-        this.J = true;
-        try {
-            super.onPictureInPictureModeChanged(z, configuration);
-            this.J = false;
-            Iterator it = this.H.iterator();
-            while (it.hasNext()) {
-                dw2 dw2Var = (dw2) it.next();
-                configuration.getClass();
-                dw2Var.accept(new eo8(z));
-            }
-        } catch (Throwable th) {
-            this.J = false;
-            throw th;
-        }
-    }
-
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean onPreparePanel(int i, View view, Menu menu) {
-        if (i != 0) {
-            return true;
-        }
-        super.onPreparePanel(i, view, menu);
-        Iterator it = ((CopyOnWriteArrayList) this.c.d).iterator();
-        while (it.hasNext()) {
-            ((au4) it.next()).a.t();
-        }
-        return true;
-    }
-
-    @Override // android.app.Activity
-    public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
-        if (this.x.a(i, -1, new Intent().putExtra("androidx.activity.result.contract.extra.PERMISSIONS", strArr).putExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS", iArr))) {
-            return;
-        }
-        super.onRequestPermissionsResult(i, strArr, iArr);
-    }
-
-    @Override // android.app.Activity
-    public final Object onRetainNonConfigurationInstance() {
-        vs2 vs2Var;
-        lvc lvcVar = this.f;
-        if (lvcVar == null && (vs2Var = (vs2) getLastNonConfigurationInstance()) != null) {
-            lvcVar = vs2Var.a;
-        }
-        if (lvcVar == null) {
-            return null;
-        }
-        vs2 vs2Var2 = new vs2();
-        vs2Var2.a = lvcVar;
-        return vs2Var2;
-    }
-
-    @Override // xs2, android.app.Activity
-    public void onSaveInstanceState(Bundle bundle) {
-        oa6 oa6Var = this.d;
-        if (oa6Var != null) {
-            oa6Var.d("setCurrentState");
-            oa6Var.f(da6.c);
-        }
-        super.onSaveInstanceState(bundle);
-        this.e.h(bundle);
-    }
-
-    @Override // android.app.Activity, android.content.ComponentCallbacks2
-    public final void onTrimMemory(int i) {
-        super.onTrimMemory(i);
-        Iterator it = this.E.iterator();
-        while (it.hasNext()) {
-            ((dw2) it.next()).accept(Integer.valueOf(i));
-        }
-    }
-
-    public final t18 p() {
-        if (this.n == null) {
-            this.n = new t18(new p1(this, (byte) 20));
-            this.d.a(new ts2(this, (byte) 3));
-        }
-        return this.n;
-    }
-
-    public final void q() {
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
-        View decorView2 = getWindow().getDecorView();
-        decorView2.getClass();
-        decorView2.setTag(R.id.view_tree_view_model_store_owner, this);
-        View decorView3 = getWindow().getDecorView();
-        decorView3.getClass();
-        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
-        View decorView4 = getWindow().getDecorView();
-        decorView4.getClass();
-        decorView4.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
-        View decorView5 = getWindow().getDecorView();
-        decorView5.getClass();
-        decorView5.setTag(R.id.report_drawn, this);
-    }
-
-    @Override // android.app.Activity
-    public final void reportFullyDrawn() {
-        try {
-            if (dgf.b()) {
-                dgf.a("reportFullyDrawn() for ComponentActivity");
-            }
-            super.reportFullyDrawn();
-            oy oyVar = this.s;
-            synchronized (oyVar.c) {
-                oyVar.b = true;
-                ArrayList arrayList = (ArrayList) oyVar.d;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((yv4) obj).invoke();
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b;
+                ys2 ys2Var = this.b;
+                switch (b4) {
+                    case 0:
+                        vs2 vs2Var = ys2Var.I;
+                        if (vs2Var != null) {
+                            long j = ys2Var.K;
+                            xt2 xt2Var = ((yt2) vs2Var).h;
+                            if (xt2Var != null) {
+                                xt2Var.q(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        vs2 vs2Var2 = ys2Var.I;
+                        if (vs2Var2 != null) {
+                            long j2 = ys2Var.K;
+                            xt2 xt2Var2 = ((yt2) vs2Var2).h;
+                            if (xt2Var2 != null) {
+                                xt2Var2.q(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        vs2 vs2Var3 = ys2Var.I;
+                        if (vs2Var3 != null) {
+                            ((yt2) vs2Var3).g(ys2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        vs2 vs2Var4 = ys2Var.I;
+                        if (vs2Var4 != null) {
+                            ((yt2) vs2Var4).g(ys2Var.J, true);
+                            break;
+                        }
+                        break;
                 }
-                ((ArrayList) oyVar.d).clear();
             }
-        } finally {
-            Trace.endSection();
+        });
+        TextView l = dg9.l(linearLayout, textView3, mgf.k(20.0f, 0.0f, 0.0f, 1.33f, -1, -2), context);
+        this.n = l;
+        l.setTextSize(1, 13.0f);
+        int M = cn.M(12.0f);
+        int i2 = l8c.x6;
+        ShapeDrawable Z = l8c.Z(M, l8c.q1(0.14f, l8c.u0(i2, h8cVar)));
+        j9c K = n9c.K(0.14f, i2);
+        l.setBackground(Z);
+        n9c.j(l, Z, K, null, h8cVar);
+        l.setPadding(cn.M(4.0f), cn.M(1.0f), cn.M(8.0f), cn.M(1.66f));
+        l.setSingleLine(true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new pr2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) xo6.M0(2131751822, null));
+        l.setText(spannableStringBuilder);
+        l.setVisibility(8);
+        linearLayout.addView(l, mgf.k(0.0f, 7.0f, 0.0f, 1.33f, -2, -2));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setClipChildren(false);
+        f81 f81Var = new f81(h8cVar, context, true);
+        this.r = f81Var;
+        f81Var.setUseWrapContent(true);
+        f81Var.setPadding(cn.M(15.0f), 0, cn.M(15.0f), 0);
+        f81Var.f();
+        f81Var.e();
+        int i3 = l8c.t6;
+        f81Var.setColor(l8c.q1(0.14f, l8c.u0(i3, h8cVar)));
+        f81Var.setTextColor(l8c.v0(null, l8c.A6, false));
+        if (f81Var.getBackground() != null) {
+            Drawable background = f81Var.getBackground();
+            j9c K2 = n9c.K(0.14f, i3);
+            f81Var.setBackground(background);
+            n9c.j(f81Var, background, K2, null, h8cVar);
         }
+        f81Var.i(xo6.M0(2131751527, null), false, true);
+        f81Var.setOnClickListener(new View.OnClickListener(this) { // from class: us2
+            public final /* synthetic */ ys2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b2;
+                ys2 ys2Var = this.b;
+                switch (b4) {
+                    case 0:
+                        vs2 vs2Var = ys2Var.I;
+                        if (vs2Var != null) {
+                            long j = ys2Var.K;
+                            xt2 xt2Var = ((yt2) vs2Var).h;
+                            if (xt2Var != null) {
+                                xt2Var.q(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        vs2 vs2Var2 = ys2Var.I;
+                        if (vs2Var2 != null) {
+                            long j2 = ys2Var.K;
+                            xt2 xt2Var2 = ((yt2) vs2Var2).h;
+                            if (xt2Var2 != null) {
+                                xt2Var2.q(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        vs2 vs2Var3 = ys2Var.I;
+                        if (vs2Var3 != null) {
+                            ((yt2) vs2Var3).g(ys2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        vs2 vs2Var4 = ys2Var.I;
+                        if (vs2Var4 != null) {
+                            ((yt2) vs2Var4).g(ys2Var.J, true);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        linearLayout2.addView(f81Var, mgf.q(-2, 30, 0.0f, 16, 0, 0, 4, 0));
+        f81 f81Var2 = new f81(h8cVar, context, true);
+        f81Var2.setUseWrapContent(true);
+        f81Var2.setPadding(cn.M(15.0f), 0, cn.M(15.0f), 0);
+        f81Var2.f();
+        f81Var2.i(xo6.M0(2131754479, null), false, true);
+        final byte b4 = 3;
+        f81Var2.setOnClickListener(new View.OnClickListener(this) { // from class: us2
+            public final /* synthetic */ ys2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b42 = b4;
+                ys2 ys2Var = this.b;
+                switch (b42) {
+                    case 0:
+                        vs2 vs2Var = ys2Var.I;
+                        if (vs2Var != null) {
+                            long j = ys2Var.K;
+                            xt2 xt2Var = ((yt2) vs2Var).h;
+                            if (xt2Var != null) {
+                                xt2Var.q(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        vs2 vs2Var2 = ys2Var.I;
+                        if (vs2Var2 != null) {
+                            long j2 = ys2Var.K;
+                            xt2 xt2Var2 = ((yt2) vs2Var2).h;
+                            if (xt2Var2 != null) {
+                                xt2Var2.q(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        vs2 vs2Var3 = ys2Var.I;
+                        if (vs2Var3 != null) {
+                            ((yt2) vs2Var3).g(ys2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        vs2 vs2Var4 = ys2Var.I;
+                        if (vs2Var4 != null) {
+                            ((yt2) vs2Var4).g(ys2Var.J, true);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        linearLayout2.addView(f81Var2, mgf.q(-2, 30, 0.0f, 16, 4, 0, 0, 0));
+        linearLayout.addView(linearLayout2, mgf.t(-1, -2, 0, 0, 10, 0, 0));
+        addView(linearLayout, mgf.d(-1, -2.0f, 48, 75.0f, 0.0f, 0.0f, 13.0f));
+        updateColors();
     }
 
-    public final y9 s(u9 u9Var, w9 w9Var) {
-        String str = "activity_rq#" + this.w.getAndIncrement();
-        ss2 ss2Var = this.x;
-        HashMap hashMap = ss2Var.c;
-        oa6 oa6Var = this.d;
-        if (oa6Var.b.compareTo(da6.d) >= 0) {
-            StringBuilder sb = new StringBuilder("LifecycleOwner ");
-            sb.append(this);
-            da6 da6Var = oa6Var.b;
-            sb.append(" is attempting to register while current state is ");
-            sb.append(da6Var);
-            sb.append(". LifecycleOwners must call register before they are STARTED.");
-            throw new IllegalStateException(sb.toString());
-        }
-        ss2Var.d(str);
-        aa aaVar = (aa) hashMap.get(str);
-        if (aaVar == null) {
-            aaVar = new aa(oa6Var);
-        }
-        x9 x9Var = new x9(ss2Var, str, u9Var, w9Var);
-        aaVar.a.a(x9Var);
-        aaVar.b.add(x9Var);
-        hashMap.put(str, aaVar);
-        return new y9(ss2Var, str, w9Var, (byte) 0);
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.A6));
     }
 
-    @Override // android.app.Activity
-    public final void setContentView(int i) {
-        q();
-        this.r.a(getWindow().getDecorView());
-        super.setContentView(i);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i = this.H;
+        int i2 = n9c.b;
+        if (i != i2) {
+            this.H = i2;
+            try {
+                f81 f81Var = this.r;
+                if (f81Var != null) {
+                    f81Var.setTextColor(l8c.v0(null, l8c.A6, false));
+                }
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
+        }
+        if (this.y) {
+            canvas2 = canvas;
+            canvas2.drawLine(cn.M(76.0f), getHeight() - 1, getMeasuredWidth(), getHeight() - 1, l8c.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
     }
 
-    @Override // android.app.Activity
-    public void setContentView(View view) {
-        q();
-        this.r.a(getWindow().getDecorView());
-        super.setContentView(view);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        lb5 lb5Var;
+        yg0 yg0Var;
+        if (Build.VERSION.SDK_INT >= 31 && (lb5Var = this.w) != null && view == (yg0Var = this.c)) {
+            int M = cn.M(9.0f);
+            int left = yg0Var.getLeft() - M;
+            int top = yg0Var.getTop() - M;
+            int M2 = cn.M(52.0f) + (M << 1);
+            RecordingCanvas j2 = lb5Var.j(M2, M2);
+            j2.translate(-left, -top);
+            j2.drawColor(l8c.u0(l8c.X5, this.a));
+            j2.save();
+            float f = M2 / 2.0f;
+            j2.scale(1.125f, 1.125f, f, f);
+            super.drawChild(j2, view, j);
+            j2.restore();
+            j2.drawColor(TLObject.FLAG_29);
+            lb5Var.k();
+        }
+        return super.drawChild(canvas, view, j);
     }
 
-    @Override // android.app.Activity
-    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        q();
-        this.r.a(getWindow().getDecorView());
-        super.setContentView(view, layoutParams);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.x.i(cn.M(9.0f) + this.d.getLeft(), cn.M(48.0f));
     }
 
-    @Override // android.app.Activity
-    public void onMultiWindowModeChanged(boolean z) {
-        if (this.I) {
-            return;
-        }
-        Iterator it = this.G.iterator();
-        while (it.hasNext()) {
-            ((dw2) it.next()).accept(new sq7(z));
-        }
-    }
-
-    @Override // android.app.Activity
-    public final void onPictureInPictureModeChanged(boolean z) {
-        if (this.J) {
-            return;
-        }
-        Iterator it = this.H.iterator();
-        while (it.hasNext()) {
-            ((dw2) it.next()).accept(new eo8(z));
-        }
+    @Override // e8c
+    public final void updateColors() {
+        int i = l8c.A6;
+        h8c h8cVar = this.a;
+        this.f.setTextColor(l8c.u0(i, h8cVar));
+        int i2 = l8c.t6;
+        this.h.setTextColor(l8c.u0(i2, h8cVar));
+        this.n.setTextColor(l8c.u0(i2, h8cVar));
     }
 }

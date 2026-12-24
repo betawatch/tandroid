@@ -1,195 +1,130 @@
 // default package
 
-import android.app.Notification;
-import android.content.res.ColorStateList;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.TextAppearanceSpan;
-import java.util.ArrayList;
-import java.util.Locale;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class sx7 extends tx7 {
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ih8 g;
-    public String h;
-    public Boolean i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class sx7 extends FrameLayout {
+    public final FrameLayout a;
+    public final View b;
+    public final ImageView c;
+    public final er0 d;
+    public boolean e;
+    public ValueAnimator f;
+    public boolean h;
+    public float n;
+    public ValueAnimator r;
 
-    public sx7() {
-        ih8 ih8Var = new ih8();
-        ih8Var.a = "";
-        ih8Var.b = null;
-        ih8Var.c = null;
-        ih8Var.d = null;
-        ih8Var.e = false;
-        ih8Var.f = false;
-        this.g = ih8Var;
+    public sx7(Context context, bo0 bo0Var) {
+        super(context);
+        anf.a(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        sxb sxbVar = new sxb();
+        sxbVar.a = bo0Var;
+        sxbVar.a();
+        sxbVar.g.setColor(-14670806);
+        sxbVar.invalidateSelf();
+        sxbVar.f = cn.M(1.0f);
+        frameLayout.setBackground(sxbVar);
+        addView(frameLayout, mgf.e(40, 40, 17));
+        View view = new View(context);
+        this.b = view;
+        view.setBackground(l8c.I(cn.M(40.0f), -13522392));
+        frameLayout.addView(view, mgf.e(38, 38, 17));
+        view.setAlpha(0.0f);
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
+        er0 er0Var = new er0(context);
+        this.d = er0Var;
+        addView(er0Var, mgf.e(42, 42, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.75f);
+        imageView.setScaleY(0.75f);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, mgf.e(40, 40, 17));
+        b(false, false);
     }
 
-    @Override // tx7
-    public final void a(Bundle bundle) {
-        super.a(bundle);
-        ih8 ih8Var = this.g;
-        bundle.putCharSequence("android.selfDisplayName", ih8Var.a);
-        bundle.putBundle("android.messagingStyleUser", ih8Var.b());
-        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
-        if (this.h != null && this.i.booleanValue()) {
-            bundle.putCharSequence("android.conversationTitle", this.h);
-        }
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            bundle.putParcelableArray("android.messages", rx7.a(arrayList));
-        }
-        ArrayList arrayList2 = this.f;
-        if (!arrayList2.isEmpty()) {
-            bundle.putParcelableArray("android.messages.historic", rx7.a(arrayList2));
-        }
-        Boolean bool = this.i;
-        if (bool != null) {
-            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0125  */
-    @Override // tx7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(w41 w41Var) {
-        boolean booleanValue;
-        rx7 rx7Var;
-        boolean z;
-        int size;
-        Notification.Builder builder = (Notification.Builder) w41Var.c;
-        kx7 kx7Var = this.a;
-        int i = 0;
-        if (kx7Var == null || kx7Var.a.getApplicationInfo().targetSdkVersion >= 28 || this.i != null) {
-            Boolean bool = this.i;
-            if (bool != null) {
-                booleanValue = bool.booleanValue();
-            }
-            booleanValue = false;
-        } else {
-            if (this.h != null) {
-                booleanValue = true;
-            }
-            booleanValue = false;
-        }
-        this.i = Boolean.valueOf(booleanValue);
-        int i2 = Build.VERSION.SDK_INT;
-        ArrayList arrayList = this.e;
-        if (i2 >= 24) {
-            ih8 ih8Var = this.g;
-            Notification.MessagingStyle a = i2 >= 28 ? ox7.a(gp.G(ih8Var)) : mx7.b(ih8Var.a);
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                mx7.a(a, ((rx7) obj).b());
-            }
-            if (Build.VERSION.SDK_INT >= 26) {
-                ArrayList arrayList2 = this.f;
-                int size3 = arrayList2.size();
-                while (i < size3) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    nx7.a(a, ((rx7) obj2).b());
-                }
-            }
-            if (this.i.booleanValue() || Build.VERSION.SDK_INT >= 28) {
-                mx7.c(a, this.h);
-            }
-            if (Build.VERSION.SDK_INT >= 28) {
-                ox7.b(a, this.i.booleanValue());
-            }
-            a.setBuilder(builder);
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z && z2) {
             return;
         }
-        int size4 = arrayList.size() - 1;
-        while (true) {
-            if (size4 >= 0) {
-                rx7Var = (rx7) arrayList.get(size4);
-                if (!TextUtils.isEmpty(rx7Var.c.a)) {
-                    break;
-                } else {
-                    size4--;
-                }
-            } else {
-                rx7Var = !arrayList.isEmpty() ? (rx7) o40.h(1, arrayList) : null;
-            }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
         }
-        if (this.h != null && this.i.booleanValue()) {
-            builder.setContentTitle(this.h);
-        } else if (rx7Var != null) {
-            builder.setContentTitle("");
-            builder.setContentTitle(rx7Var.c.a);
-        }
-        if (rx7Var != null) {
-            builder.setContentText(this.h != null ? d(rx7Var) : rx7Var.a);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (this.h == null) {
-            for (int size5 = arrayList.size() - 1; size5 >= 0; size5--) {
-                if (((rx7) arrayList.get(size5)).c.a != null) {
-                }
-            }
-            z = false;
-            for (size = arrayList.size() - 1; size >= 0; size--) {
-                rx7 rx7Var2 = (rx7) arrayList.get(size);
-                CharSequence d = z ? d(rx7Var2) : rx7Var2.a;
-                if (size != arrayList.size() - 1) {
-                    spannableStringBuilder.insert(0, (CharSequence) "\n");
-                }
-                spannableStringBuilder.insert(0, d);
-            }
-            new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
-        }
-        z = true;
-        while (size >= 0) {
-        }
-        new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
-    }
-
-    @Override // tx7
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$MessagingStyle";
-    }
-
-    public final SpannableStringBuilder d(rx7 rx7Var) {
-        String str = cj0.b;
-        cj0 cj0Var = TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1 ? cj0.e : cj0.d;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence charSequence = rx7Var.c.a;
-        int i = -16777216;
-        if (TextUtils.isEmpty(charSequence)) {
-            charSequence = this.g.a;
-            int i2 = this.a.w;
-            if (i2 != 0) {
-                i = i2;
-            }
-        }
-        SpannableStringBuilder c = cj0Var.c(charSequence);
-        spannableStringBuilder.append((CharSequence) c);
-        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
-        CharSequence charSequence2 = rx7Var.a;
-        if (charSequence2 == null) {
-            charSequence2 = "";
-        }
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) cj0Var.c(charSequence2));
-        return spannableStringBuilder;
-    }
-
-    public sx7(ih8 ih8Var) {
-        if (!TextUtils.isEmpty(ih8Var.a)) {
-            this.g = ih8Var;
+        boolean z3 = true;
+        er0 er0Var = this.d;
+        if (z2) {
+            er0Var.setVisibility(0);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(er0Var.getAlpha(), z ? 0.0f : 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new rx7(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(m93.h);
+            this.f.start();
         } else {
-            vi6.i("User's name must not be empty.");
-            throw null;
+            er0Var.setAlpha(z ? 0.0f : 1.0f);
+            er0Var.setVisibility(z ? 8 : 0);
         }
+        if (!this.h && z) {
+            z3 = false;
+        }
+        c(z3, z2);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.h = z;
+        int i = R.drawable.msg_voice_unmuted;
+        ImageView imageView = this.c;
+        if (z2) {
+            if (z) {
+                i = R.drawable.msg_voice_muted;
+            }
+            imageView.setImageResource(i);
+        } else {
+            if (z) {
+                i = R.drawable.msg_voice_muted;
+            }
+            cn.P3(imageView, i);
+        }
+        c(z || !this.e, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
+        }
+        if (z2) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+            this.r = ofFloat;
+            ofFloat.addUpdateListener(new rx7(this, (byte) 1));
+            this.r.setInterpolator(m93.h);
+            this.r.setDuration(420L);
+            this.r.start();
+            return;
+        }
+        float f = z ? 1.0f : 0.0f;
+        this.n = f;
+        View view = this.b;
+        view.setAlpha(1.0f - f);
+        view.setScaleX(1.0f - this.n);
+        view.setScaleY(1.0f - this.n);
+        this.c.setColorFilter(new PorterDuffColorFilter(or2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+        this.a.invalidate();
     }
 }

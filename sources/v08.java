@@ -1,36 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class v08 extends c4 {
-    public static final Parcelable.Creator<v08> CREATOR = new zyf((byte) 3);
-    public final int a;
-    public final String b;
-    public final CommonWalletObject c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class v08 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final float c;
+    public float d;
+    public final float e;
 
-    public v08(int i, String str, String str2, CommonWalletObject commonWalletObject) {
-        this.a = i;
-        this.b = str2;
-        if (i >= 3) {
-            this.c = commonWalletObject;
-            return;
-        }
-        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
-        commonWalletObject2.a = str;
-        this.c = commonWalletObject2;
+    public v08(float f, float f2, int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new RectF();
+        paint.setColor(i);
+        this.c = f;
+        this.e = f2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.k(parcel, 4, this.c, i);
-        vcf.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float M = cn.M(4.0f) / this.e;
+        int q1 = l8c.q1(this.d, 318767104);
+        Paint paint = this.a;
+        paint.setShadowLayer(M, 0.0f, 0.0f, q1);
+        float f = this.d;
+        float f2 = this.c;
+        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

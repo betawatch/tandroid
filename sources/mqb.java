@@ -1,240 +1,113 @@
 // default package
 
-import android.graphics.Color;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public abstract class mqb {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b;
+public final class mqb extends mb8 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ lwb d;
+    public final /* synthetic */ cb3 e;
+    public final /* synthetic */ bwb f;
 
-    static {
-        String[] strArr = {"get", "has", "literal", "match", "case", "coalesce", "interpolate", "step", "zoom", "geometry-type", "in", "boolean", "number", "string", "to-string", "to-number", "to-boolean", "!", "==", "!=", "<", "<=", ">", ">=", "all", "any", "+", "-", "*", "/", "%", "min", "max", "upcase", "downcase", "concat", "to-color", "id"};
-        for (int i = 0; i < 38; i++) {
-            a.put(strArr[i], 0);
-        }
-        b = new HashMap();
+    public mqb(bwb bwbVar, Context context, lwb lwbVar, cb3 cb3Var) {
+        this.f = bwbVar;
+        this.c = context;
+        this.d = lwbVar;
+        this.e = cb3Var;
     }
 
-    public static mqb a(Object obj) {
-        String optString;
-        double d = 1.0d;
-        int i = 0;
-        if (!(obj instanceof JSONArray)) {
-            if (obj instanceof JSONObject) {
-                JSONObject jSONObject = (JSONObject) obj;
-                if (jSONObject.has("stops")) {
-                    JSONArray optJSONArray = jSONObject.optJSONArray("stops");
-                    int length = optJSONArray == null ? 0 : optJSONArray.length();
-                    double[] dArr = new double[length];
-                    mqb[] mqbVarArr = new mqb[length];
-                    for (int i2 = 0; i2 < length; i2++) {
-                        JSONArray optJSONArray2 = optJSONArray.optJSONArray(i2);
-                        dArr[i2] = optJSONArray2.optDouble(0);
-                        mqbVarArr[i2] = a(optJSONArray2.opt(1));
-                    }
-                    return new hqb(new lqb(), jSONObject.optDouble("base", 1.0d), dArr, mqbVarArr);
-                }
-            }
-            if (!(obj instanceof String)) {
-                return new iqb(e(obj));
-            }
-            String str = (String) obj;
-            gqb d2 = (str.startsWith("#") || str.startsWith("rgb") || str.startsWith("hsl")) ? d(str) : null;
-            if (d2 != null) {
-                obj = d2;
-            }
-            return new iqb(obj);
-        }
-        JSONArray jSONArray = (JSONArray) obj;
-        if (jSONArray.length() <= 0 || !(jSONArray.opt(0) instanceof String) || !a.containsKey(jSONArray.optString(0))) {
-            return new iqb(e(jSONArray));
-        }
-        optString = jSONArray.optString(0);
-        optString.getClass();
-        switch (optString) {
-            case "interpolate":
-                JSONArray optJSONArray3 = jSONArray.optJSONArray(1);
-                if (optJSONArray3 != null && "exponential".equals(optJSONArray3.optString(0))) {
-                    d = optJSONArray3.optDouble(1, 1.0d);
-                }
-                double d3 = d;
-                mqb a2 = a(jSONArray.opt(2));
-                int length2 = (jSONArray.length() - 3) / 2;
-                double[] dArr2 = new double[length2];
-                mqb[] mqbVarArr2 = new mqb[length2];
-                while (i < length2) {
-                    int i3 = i << 1;
-                    dArr2[i] = jSONArray.optDouble(i3 + 3);
-                    mqbVarArr2[i] = a(jSONArray.opt(i3 + 4));
-                    i++;
-                }
-                return new hqb(a2, d3, dArr2, mqbVarArr2);
-            case "step":
-                mqb a3 = a(jSONArray.opt(1));
-                mqb a4 = a(jSONArray.opt(2));
-                int length3 = (jSONArray.length() - 3) / 2;
-                double[] dArr3 = new double[length3];
-                mqb[] mqbVarArr3 = new mqb[length3];
-                while (i < length3) {
-                    int i4 = i << 1;
-                    dArr3[i] = jSONArray.optDouble(i4 + 3);
-                    mqbVarArr3[i] = a(jSONArray.opt(i4 + 4));
-                    i++;
-                }
-                return new kqb(a3, a4, dArr3, mqbVarArr3);
-            case "zoom":
-                return new lqb();
-            case "match":
-                mqb a5 = a(jSONArray.opt(1));
-                int length4 = (jSONArray.length() - 3) / 2;
-                Object[][] objArr = new Object[length4][];
-                mqb[] mqbVarArr4 = new mqb[length4];
-                for (int i5 = 0; i5 < length4; i5++) {
-                    int i6 = i5 << 1;
-                    Object opt = jSONArray.opt(i6 + 2);
-                    if (opt instanceof JSONArray) {
-                        JSONArray jSONArray2 = (JSONArray) opt;
-                        objArr[i5] = new Object[jSONArray2.length()];
-                        for (int i7 = 0; i7 < jSONArray2.length(); i7++) {
-                            objArr[i5][i7] = e(jSONArray2.opt(i7));
-                        }
-                    } else {
-                        objArr[i5] = new Object[]{e(opt)};
-                    }
-                    mqbVarArr4[i5] = a(jSONArray.opt(i6 + 3));
-                }
-                return new jqb(a5, objArr, mqbVarArr4, a(jSONArray.opt(jSONArray.length() - 1)));
-            case "literal":
-                return new iqb(e(jSONArray.opt(1)));
-            default:
-                mqb[] mqbVarArr5 = new mqb[jSONArray.length() - 1];
-                for (int i8 = 1; i8 < jSONArray.length(); i8++) {
-                    mqbVarArr5[i8 - 1] = a(jSONArray.opt(i8));
-                }
-                return new fqb(optString, mqbVarArr5);
-        }
+    @Override // mb8
+    public final void a(j5d j5dVar, Object obj) {
+        FrameLayout frameLayout = (FrameLayout) obj;
+        j5dVar.removeView(frameLayout);
+        jn8 jn8Var = (jn8) frameLayout.getChildAt(0);
+        cn.F2(jn8Var);
+        this.f.T0.add(jn8Var);
     }
 
-    public static boolean b(Object obj, Object obj2) {
-        return (obj == null || obj2 == null) ? obj == obj2 : ((obj instanceof Double) && (obj2 instanceof Double)) ? ((Double) obj).doubleValue() == ((Double) obj2).doubleValue() : obj.equals(obj2);
+    @Override // mb8
+    public final int b() {
+        bwb bwbVar = this.f;
+        ArrayList arrayList = bwbVar.B0;
+        return arrayList != null ? arrayList.size() : bwbVar.E0.size();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0195  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static gqb d(String str) {
-        String lowerCase;
-        int i;
-        gqb gqbVar;
-        gqb gqbVar2;
-        HashMap hashMap = b;
-        synchronized (hashMap) {
-            gqb gqbVar3 = (gqb) hashMap.get(str);
-            if (gqbVar3 != null) {
-                return gqbVar3;
+    @Override // mb8
+    public final Object e(j5d j5dVar, int i) {
+        jn8 lqbVar;
+        Context context = this.c;
+        bwb bwbVar = this.f;
+        nqb nqbVar = new nqb(bwbVar, context);
+        ArrayList arrayList = bwbVar.T0;
+        boolean isEmpty = arrayList.isEmpty();
+        lwb lwbVar = this.d;
+        if (isEmpty) {
+            lqbVar = new lqb(this, this.c, lwbVar, bwbVar.L0, this.e);
+        } else {
+            lqbVar = (jn8) arrayList.remove(0);
+            lqbVar.S0.a.getImageReceiver().u0(true, true);
+            if (lqbVar.I1 != null) {
+                lqbVar.F1.F1();
+                lqbVar.F1.setAlpha(1.0f - lqbVar.H3);
             }
-            gqb gqbVar4 = null;
-            try {
-                lowerCase = str.trim().toLowerCase(Locale.ROOT);
-            } catch (Exception unused) {
+            bm9 bm9Var = lqbVar.J1;
+            if (bm9Var != null) {
+                bm9Var.k();
             }
-            if (!lowerCase.startsWith("#")) {
-                if (lowerCase.startsWith("rgb")) {
-                    String[] split = lowerCase.substring(lowerCase.indexOf(40) + 1, lowerCase.indexOf(41)).split(",");
-                    gqbVar = new gqb(Color.argb(Math.round((split.length > 3 ? Float.parseFloat(split[3].trim()) : 1.0f) * 255.0f), Math.round(Float.parseFloat(split[0].trim())), Math.round(Float.parseFloat(split[1].trim())), Math.round(Float.parseFloat(split[2].trim()))));
-                } else if (lowerCase.startsWith("hsl")) {
-                    String[] split2 = lowerCase.substring(lowerCase.indexOf(40) + 1, lowerCase.indexOf(41)).split(",");
-                    gqbVar2 = new gqb((fp2.a(new float[]{Float.parseFloat(split2[0].trim()), Float.parseFloat(split2[1].trim().replace("%", "")) / 100.0f, Float.parseFloat(split2[2].trim().replace("%", "")) / 100.0f}) & 16777215) | (Math.round((split2.length > 3 ? Float.parseFloat(split2[3].trim()) : 1.0f) * 255.0f) << 24));
-                } else if ("transparent".equals(lowerCase)) {
-                    gqbVar = new gqb(0);
-                } else {
-                    if (!"white".equals(lowerCase)) {
-                        if ("black".equals(lowerCase)) {
-                            gqbVar = new gqb(-16777216);
-                        }
-                        if (gqbVar4 != null) {
-                        }
-                        return gqbVar4;
-                    }
-                    gqbVar = new gqb(-1);
-                }
-                gqbVar4 = gqbVar;
-                if (gqbVar4 != null) {
-                }
-                return gqbVar4;
+            bm9 bm9Var2 = lqbVar.V2;
+            if (bm9Var2 != null) {
+                bm9Var2.k();
             }
-            String substring = lowerCase.substring(1);
-            if (substring.length() == 3 || substring.length() == 4) {
-                StringBuilder sb = new StringBuilder();
-                for (char c : substring.toCharArray()) {
-                    sb.append(c);
-                    sb.append(c);
-                }
-                substring = sb.toString();
+            s sVar = lqbVar.n2;
+            if (sVar != null) {
+                cn.F2(sVar);
+                lqbVar.n2.v();
+                lqbVar.n2 = null;
             }
-            if (substring.length() != 6) {
-                if (substring.length() == 8) {
-                    long parseLong = Long.parseLong(substring, 16);
-                    gqbVar4 = new gqb((int) (((255 & parseLong) << 24) | (parseLong >> 8)));
-                }
-                if (gqbVar4 != null) {
-                    HashMap hashMap2 = b;
-                    synchronized (hashMap2) {
-                        hashMap2.put(str, gqbVar4);
-                    }
-                }
-                return gqbVar4;
-            }
-            gqbVar2 = new gqb(((int) Long.parseLong(substring, 16)) | (-16777216));
-            gqbVar4 = gqbVar2;
-            if (gqbVar4 != null) {
-            }
-            return gqbVar4;
+            lqbVar.setActive(false);
+            lqbVar.setIsVisible(false);
+            lqbVar.p2 = false;
+            lqbVar.s2.f(false, 0.0f);
+            lqbVar.P0 = null;
+            lqbVar.M2 = false;
+            lqbVar.Z();
         }
+        nqbVar.a = lqbVar;
+        lqbVar.setAccount(bwbVar.C0);
+        lqbVar.setDelegate(bwbVar.F0);
+        lqbVar.setLongpressed(lwbVar.d1);
+        nqbVar.setTag(Integer.valueOf(i));
+        ArrayList arrayList2 = bwbVar.B0;
+        if (arrayList2 != null) {
+            if (lwbVar.U0) {
+                i = (arrayList2.size() - 1) - i;
+            }
+            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
+            nqbVar.c = arrayList3;
+            mpb mpbVar = lwbVar.R0;
+            if ((mpbVar instanceof hpb) || (mpbVar instanceof opb)) {
+                fi7 f = mpbVar.f(((Integer) arrayList3.get(0)).intValue());
+                nqbVar.b = f == null ? bwbVar.A0 : fi7.E0(f.k);
+            } else {
+                nqbVar.b = bwbVar.A0;
+            }
+        } else {
+            nqbVar.c = null;
+            nqbVar.b = ((Long) bwbVar.E0.get(i)).longValue();
+        }
+        nqbVar.addView(lqbVar);
+        lqbVar.requestLayout();
+        j5dVar.addView(nqbVar);
+        return nqbVar;
     }
 
-    public static Object e(Object obj) {
-        if (obj == null || obj == JSONObject.NULL) {
-            return null;
-        }
-        if (obj instanceof Number) {
-            return Double.valueOf(((Number) obj).doubleValue());
-        }
-        if (!(obj instanceof JSONArray)) {
-            return obj;
-        }
-        JSONArray jSONArray = (JSONArray) obj;
-        ArrayList arrayList = new ArrayList(jSONArray.length());
-        for (int i = 0; i < jSONArray.length(); i++) {
-            arrayList.add(e(jSONArray.opt(i)));
-        }
-        return arrayList;
-    }
-
-    public static float f(Object obj, float f) {
-        return obj instanceof Double ? ((Double) obj).floatValue() : obj instanceof Boolean ? ((Boolean) obj).booleanValue() ? 1.0f : 0.0f : f;
-    }
-
-    public static String g(Object obj) {
-        if (!(obj instanceof Double)) {
-            return String.valueOf(obj);
-        }
-        double doubleValue = ((Double) obj).doubleValue();
-        return (doubleValue != Math.rint(doubleValue) || Math.abs(doubleValue) >= 1.0E15d) ? Double.toString(doubleValue) : Long.toString((long) doubleValue);
-    }
-
-    public static boolean h(Object obj) {
-        return obj instanceof Boolean ? ((Boolean) obj).booleanValue() : obj instanceof Double ? ((Double) obj).doubleValue() != 0.0d : obj instanceof String ? !((String) obj).isEmpty() : obj != null;
-    }
-
-    public Object c(r15 r15Var) {
-        return Double.valueOf(r15Var.a);
+    @Override // mb8
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

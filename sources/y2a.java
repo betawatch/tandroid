@@ -1,31 +1,111 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-import com.google.android.gms.common.data.DataHolder;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class y2a extends c4 {
-    public static final Parcelable.Creator<y2a> CREATOR = new t0f((byte) 8);
-    public String a;
-    public DataHolder b;
-    public ParcelFileDescriptor c;
-    public long d;
-    public byte[] e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class y2a implements w6c {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.k(parcel, 3, this.b, i);
-        vcf.k(parcel, 4, this.c, i);
-        long j = this.d;
-        vcf.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        vcf.c(parcel, 6, this.e);
-        vcf.s(parcel, r);
-        this.c = null;
+    public /* synthetic */ y2a(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // w6c, nw7
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((w6c) obj).a();
+        }
+    }
+
+    @Override // w6c
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // w6c
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((w6c) this.b).getPrefix();
+        }
+    }
+
+    @Override // w6c
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((w6c) this.b).getRow();
+        }
+    }
+
+    @Override // w6c
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((w6c) obj).getText();
+        }
+    }
+
+    @Override // w6c
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((w6c) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // w6c
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((w6c) this.b).getY() + this.d;
+        }
     }
 }

@@ -1,40 +1,8 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import org.telegram.ui.Components.r;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qx5 extends mf0 {
-    public final qf1 H;
-    public final /* synthetic */ Paint I;
-    public final /* synthetic */ r J;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new qf1();
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.J.o0) {
-            float min = Math.min(getWidth(), getHeight()) * 0.5f;
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, min, min, this.I);
-            rectF.inset(bm.M(1.0f), bm.M(1.0f));
-            int width = getWidth();
-            qf1 qf1Var = this.H;
-            qf1Var.f = width;
-            qf1Var.a(min, canvas, rectF, null);
-            invalidate();
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface qx5 extends IInterface {
 }

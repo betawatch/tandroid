@@ -1,36 +1,21 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class y09 implements tc3 {
+    public final tc3 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class y09 extends Paint {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ y09(Object obj, byte b) {
-        super(1);
-        this.a = b;
-        this.b = obj;
+    public y09(tc3 tc3Var) {
+        this.a = tc3Var;
     }
 
-    @Override // android.graphics.Paint
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.setAlpha(i);
-                ((ProfileActivity) obj).fragmentView.invalidate();
-                break;
-            default:
-                super.setAlpha(i);
-                gz9 gz9Var = (gz9) obj;
-                gz9Var.a.setAlpha(Math.round(i * 0.2f));
-                gz9Var.invalidate();
-                break;
-        }
+    @Override // tc3
+    public final Object a(q15 q15Var, y13 y13Var) {
+        return this.a.a(new x09(q15Var, null, (byte) 0), y13Var);
+    }
+
+    @Override // tc3
+    public final iv4 getData() {
+        return this.a.getData();
     }
 }

@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public abstract class mcf {
-    public static void a(yl9 yl9Var, k0c k0cVar) {
-        yl9Var.p(p0c.u0(p0c.xi, k0cVar), k0cVar != null ? k0cVar.a() : p0c.I.o());
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class mcf implements y68 {
+    public static final mcf a = new mcf();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
-    public static int b(vl0 vl0Var) {
-        if (vl0Var == null) {
-            return 0;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return c(vl0Var) + (Math.max(0, vl0Var.c) > 0 ? bm.M(xr1.l(r4, 1, 24, 28)) : 0);
-    }
-
-    public static int c(vl0 vl0Var) {
-        if ((vl0Var == null ? 0 : vl0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return bm.M(((r1 - 1) << 4) + 12);
-    }
-
-    public static int d(vl0 vl0Var) {
-        if ((vl0Var == null ? 0 : vl0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return bm.M(((r1 - 1) << 4) + 8);
+        throw null;
     }
 }

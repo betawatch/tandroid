@@ -1,76 +1,17 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.util.Log;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class s6e extends hid {
-    public rh0 b;
-    public final int c;
+public abstract class s6e {
+    public static final pg4 a;
+    public static final pg4 b;
+    public static final pg4[] c;
 
-    public s6e(rh0 rh0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = rh0Var;
-        this.c = i;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
-    
-        if (r5.a >= r9.a) goto L24;
-     */
-    @Override // hid
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            int readInt = parcel.readInt();
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            Bundle bundle = (Bundle) rzd.a(parcel, Bundle.CREATOR);
-            rzd.c(parcel);
-            saf.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt, readStrongBinder, bundle, this.c);
-            this.b = null;
-        } else if (i == 2) {
-            parcel.readInt();
-            rzd.c(parcel);
-            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
-        } else {
-            if (i != 3) {
-                return false;
-            }
-            int readInt2 = parcel.readInt();
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            a6f a6fVar = (a6f) rzd.a(parcel, a6f.CREATOR);
-            rzd.c(parcel);
-            rh0 rh0Var = this.b;
-            saf.i(rh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            saf.h(a6fVar);
-            rh0Var.B = a6fVar;
-            if (rh0Var.x()) {
-                mv2 mv2Var = a6fVar.d;
-                vx9 a0 = vx9.a0();
-                wx9 wx9Var = mv2Var == null ? null : mv2Var.a;
-                synchronized (a0) {
-                    if (wx9Var == null) {
-                        wx9Var = vx9.d;
-                    } else {
-                        wx9 wx9Var2 = (wx9) a0.b;
-                        if (wx9Var2 != null) {
-                        }
-                    }
-                    a0.b = wx9Var;
-                }
-            }
-            Bundle bundle2 = a6fVar.a;
-            saf.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
-            this.b = null;
-        }
-        parcel2.writeNoException();
-        return true;
+    static {
+        pg4 pg4Var = new pg4("CLIENT_TELEMETRY", 1L);
+        a = pg4Var;
+        pg4 pg4Var2 = new pg4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        b = pg4Var2;
+        c = new pg4[]{pg4Var, pg4Var2};
     }
 }

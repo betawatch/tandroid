@@ -2,100 +2,61 @@
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ted implements jfd {
-    public final jz2 a;
-    public final String b;
-    public final ffd c;
-    public final k0c d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public kfd h;
-    public int n;
-    public boolean r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ted extends pr2 {
+    public final /* synthetic */ ved P;
 
-    public ted(jz2 jz2Var, int i, TLRPC.BotInlineResult botInlineResult, k0c k0cVar) {
-        this.a = jz2Var;
-        this.d = k0cVar;
-        String w = zed.w(i, botInlineResult);
-        this.b = w;
-        this.c = zed.h(w);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ted(ved vedVar) {
+        super(R.drawable.wallet_gram_large, 0);
+        this.P = vedVar;
     }
 
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        ffd ffdVar = this.c;
-        if (ffdVar == null || (i = this.n) <= 0) {
+    @Override // pr2, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        ved vedVar = this.P;
+        FrameLayout.LayoutParams layoutParams = vedVar.U;
+        if (vedVar.n0) {
             return;
         }
-        int min = Math.min(zed.c(this.b, ffdVar, i), bm.M(320.0f));
-        float M = bm.M(hqa.V0);
-        canvas.save();
-        canvas.translate(f, f2);
-        this.f.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, this.n, min);
-        this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.clipPath(this.f);
-        int u0 = p0c.u0(p0c.lb, this.d) | (-16777216);
-        Paint paint = this.e;
-        paint.setColor(u0);
-        canvas.drawRect(rectF, paint);
-        kfd kfdVar = this.h;
-        if (kfdVar != null && kfdVar.c(canvas, this.n)) {
-            this.a.postInvalidateOnAnimation();
+        this.x = 1.0f;
+        if (vedVar.a) {
+            float max = Math.max(0.0f, Math.min(1.0f, vedVar.b0));
+            if (max == 0.0f) {
+                float intrinsicWidth = this.c.getIntrinsicWidth() * vedVar.b;
+                float intrinsicHeight = this.c.getIntrinsicHeight();
+                float f2 = vedVar.b;
+                float f3 = intrinsicHeight * f2;
+                float f4 = (f2 * f) + layoutParams.leftMargin;
+                float height = ((vedVar.R.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
+                vedVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
+            }
+            if (max < 1.0f) {
+                if (vedVar.m0 == null) {
+                    vedVar.m0 = new efd(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
+                    vedVar.n();
+                }
+                Drawable drawable = this.c;
+                vedVar.m0.setBounds(drawable.getBounds());
+                efd efdVar = vedVar.m0;
+                efdVar.i = vedVar.k0.c;
+                this.c = efdVar;
+                this.d = false;
+                this.x = 1.0f - max;
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                this.c = drawable;
+                this.d = true;
+            }
+            this.x = max;
+            if (max == 0.0f) {
+                return;
+            }
         }
-        canvas.restore();
-    }
-
-    public final void c(int i) {
-        ffd ffdVar = this.c;
-        if (ffdVar == null || i <= 0) {
-            return;
-        }
-        this.n = i;
-        ffdVar.m(i);
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        ffdVar.k(rfd.a(this.d, true));
-        kfd kfdVar = this.h;
-        if (kfdVar == null) {
-            kfdVar = new kfd(this, bm.p);
-            this.h = kfdVar;
-        }
-        kfdVar.b(ffdVar);
-        this.h.q(true);
-        zed.u(ffdVar);
-    }
-
-    @Override // jfd
-    public final void i() {
-        this.a.invalidate();
-    }
-
-    @Override // jfd
-    public final void j() {
-        jz2 jz2Var = this.a;
-        jz2Var.requestLayout();
-        jz2Var.invalidate();
-    }
-
-    @Override // jfd
-    public final void d() {
-    }
-
-    @Override // jfd
-    public final void b(boolean z) {
-    }
-
-    @Override // jfd
-    public final void setCursor(String str) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

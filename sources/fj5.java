@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fj5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ fj5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class fj5 extends lp9 {
+    public final /* synthetic */ yl5 a;
+
+    public fj5(yl5 yl5Var) {
+        this.a = yl5Var;
+    }
+
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

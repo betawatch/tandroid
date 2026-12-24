@@ -1,59 +1,6 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class w0g {
-    public final /* synthetic */ we1 a;
-
-    public w0g(we1 we1Var) {
-        this.a = we1Var;
-    }
-
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((w0g) it.next()).a();
-        }
-    }
-
-    public final void b(int i) {
-        we1 we1Var = this.a;
-        we1.g(we1Var, i);
-        we1Var.d(i);
-        Iterator it = new HashSet(we1Var.d).iterator();
-        while (it.hasNext()) {
-            ((w0g) it.next()).b(i);
-        }
-    }
-
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((w0g) it.next()).c();
-        }
-    }
-
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((w0g) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((w0g) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((w0g) it.next()).f();
-        }
-    }
+public abstract class w0g {
 }

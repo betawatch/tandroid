@@ -1,64 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zh6 extends hr7 {
-    public final zmd l;
-    public ma6 m;
-    public t41 n;
+public final class zh6 {
+    public uw2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
 
-    public zh6(zmd zmdVar) {
-        this.l = zmdVar;
-        if (zmdVar.a == null) {
-            zmdVar.a = this;
-        } else {
-            cub.b("There is already a listener registered");
-            throw null;
-        }
+    public final void a() {
+        boolean z = this.d;
+        uw2 uw2Var = this.a;
+        this.c = z ? uw2Var.f() : uw2Var.j();
     }
 
-    @Override // hr7
-    public final void e() {
-        zmd zmdVar = this.l;
-        zmdVar.b = true;
-        zmdVar.d = false;
-        zmdVar.c = false;
-        zmdVar.i.drainPermits();
-        zmdVar.c();
-    }
-
-    @Override // hr7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // hr7
-    public final void h(p08 p08Var) {
-        super.h(p08Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        ma6 ma6Var = this.m;
-        t41 t41Var = this.n;
-        if (ma6Var == null || t41Var == null) {
+    public final void b(int i, View view) {
+        uw2 uw2Var = this.a;
+        int k = Integer.MIN_VALUE == uw2Var.a ? 0 : uw2Var.k() - uw2Var.a;
+        if (k >= 0) {
+            boolean z = this.d;
+            uw2 uw2Var2 = this.a;
+            if (z) {
+                int a = uw2Var2.a(view);
+                uw2 uw2Var3 = this.a;
+                this.c = (Integer.MIN_VALUE != uw2Var3.a ? uw2Var3.k() - uw2Var3.a : 0) + a;
+            } else {
+                this.c = uw2Var2.d(view);
+            }
+            this.b = i;
             return;
         }
-        super.h(t41Var);
-        d(ma6Var, t41Var);
+        this.b = i;
+        boolean z2 = this.d;
+        uw2 uw2Var4 = this.a;
+        if (!z2) {
+            int d = uw2Var4.d(view);
+            int j = d - this.a.j();
+            this.c = d;
+            if (j > 0) {
+                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+                if (f < 0) {
+                    this.c -= Math.min(j, -f);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int f2 = (uw2Var4.f() - k) - this.a.a(view);
+        this.c = this.a.f() - f2;
+        if (f2 > 0) {
+            int b = this.c - this.a.b(view);
+            int j2 = this.a.j();
+            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
+            if (min < 0) {
+                this.c = Math.min(f2, -min) + this.c;
+            }
+        }
+    }
+
+    public final void c() {
+        this.b = -1;
+        this.c = TLObject.FLAG_31;
+        this.d = false;
+        this.e = false;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

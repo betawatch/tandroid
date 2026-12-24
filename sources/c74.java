@@ -1,33 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public interface c74 {
-    void A(e74 e74Var);
+public final class c74 extends d94 {
+    public final /* synthetic */ p94 L;
 
-    void B(boolean z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c74(p94 p94Var, Context context) {
+        super(p94Var, context, 0);
+        this.L = p94Var;
+    }
 
-    void C();
-
-    void d(boolean z);
-
-    void e(boolean z);
-
-    void f();
-
-    void g();
-
-    boolean i(e74 e74Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(e74 e74Var);
-
-    void x();
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.L.B0.invalidate();
+        }
+    }
 }

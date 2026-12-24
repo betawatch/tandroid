@@ -1,165 +1,766 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gre implements m08 {
-    public static final gre a = new gre();
-    public static final pe4 b = new pe4("systemInfo", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("eventName", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("isThickClient", o40.o(m0c.q(q3e.class, new i2e(37))));
-    public static final pe4 e = new pe4("clientType", o40.o(m0c.q(q3e.class, new i2e(61))));
-    public static final pe4 f = new pe4("modelDownloadLogEvent", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 g = new pe4("customModelLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(20))));
-    public static final pe4 h = new pe4("customModelInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(4))));
-    public static final pe4 i = new pe4("customModelCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(29))));
-    public static final pe4 j = new pe4("onDeviceFaceDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(5))));
-    public static final pe4 k = new pe4("onDeviceFaceLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(59))));
-    public static final pe4 l = new pe4("onDeviceTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(6))));
-    public static final pe4 m = new pe4("onDeviceTextDetectionLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(79))));
-    public static final pe4 n = new pe4("onDeviceBarcodeDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(7))));
-    public static final pe4 o = new pe4("onDeviceBarcodeLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(58))));
-    public static final pe4 p = new pe4("onDeviceImageLabelCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(48))));
-    public static final pe4 q = new pe4("onDeviceImageLabelLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(49))));
-    public static final pe4 r = new pe4("onDeviceImageLabelDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(18))));
-    public static final pe4 s = new pe4("onDeviceObjectCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(26))));
-    public static final pe4 t = new pe4("onDeviceObjectLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(27))));
-    public static final pe4 u = new pe4("onDeviceObjectInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(28))));
-    public static final pe4 v = new pe4("onDevicePoseDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(44))));
-    public static final pe4 w = new pe4("onDeviceSegmentationLogEvent", o40.o(m0c.q(q3e.class, new i2e(45))));
-    public static final pe4 x = new pe4("onDeviceSmartReplyLogEvent", o40.o(m0c.q(q3e.class, new i2e(19))));
-    public static final pe4 y = new pe4("onDeviceLanguageIdentificationLogEvent", o40.o(m0c.q(q3e.class, new i2e(21))));
-    public static final pe4 z = new pe4("onDeviceTranslationLogEvent", o40.o(m0c.q(q3e.class, new i2e(22))));
-    public static final pe4 A = new pe4("cloudFaceDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(8))));
-    public static final pe4 B = new pe4("cloudCropHintDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(9))));
-    public static final pe4 C = new pe4("cloudDocumentTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(10))));
-    public static final pe4 D = new pe4("cloudImagePropertiesDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(11))));
-    public static final pe4 E = new pe4("cloudImageLabelDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(12))));
-    public static final pe4 F = new pe4("cloudLandmarkDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(13))));
-    public static final pe4 G = new pe4("cloudLogoDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(14))));
-    public static final pe4 H = new pe4("cloudSafeSearchDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(15))));
-    public static final pe4 I = new pe4("cloudTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(16))));
-    public static final pe4 J = new pe4("cloudWebSearchDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(17))));
-    public static final pe4 K = new pe4("automlImageLabelingCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(23))));
-    public static final pe4 L = new pe4("automlImageLabelingLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(24))));
-    public static final pe4 M = new pe4("automlImageLabelingInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(25))));
-    public static final pe4 N = new pe4("isModelDownloadedLogEvent", o40.o(m0c.q(q3e.class, new i2e(39))));
-    public static final pe4 O = new pe4("deleteModelLogEvent", o40.o(m0c.q(q3e.class, new i2e(40))));
-    public static final pe4 P = new pe4("aggregatedAutomlImageLabelingInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(30))));
-    public static final pe4 Q = new pe4("aggregatedCustomModelInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(31))));
-    public static final pe4 R = new pe4("aggregatedOnDeviceFaceDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(32))));
-    public static final pe4 S = new pe4("aggregatedOnDeviceBarcodeDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(33))));
-    public static final pe4 T = new pe4("aggregatedOnDeviceImageLabelDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(34))));
-    public static final pe4 U = new pe4("aggregatedOnDeviceObjectInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(35))));
-    public static final pe4 V = new pe4("aggregatedOnDeviceTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(36))));
-    public static final pe4 W = new pe4("aggregatedOnDevicePoseDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(46))));
-    public static final pe4 X = new pe4("aggregatedOnDeviceSegmentationLogEvent", o40.o(m0c.q(q3e.class, new i2e(47))));
-    public static final pe4 Y = new pe4("pipelineAccelerationInferenceEvents", o40.o(m0c.q(q3e.class, new i2e(69))));
-    public static final pe4 Z = new pe4("remoteConfigLogEvent", o40.o(m0c.q(q3e.class, new i2e(42))));
-    public static final pe4 a0 = new pe4("inputImageConstructionLogEvent", o40.o(m0c.q(q3e.class, new i2e(50))));
-    public static final pe4 b0 = new pe4("leakedHandleEvent", o40.o(m0c.q(q3e.class, new i2e(51))));
-    public static final pe4 c0 = new pe4("cameraSourceLogEvent", o40.o(m0c.q(q3e.class, new i2e(52))));
-    public static final pe4 d0 = new pe4("imageLabelOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(53))));
-    public static final pe4 e0 = new pe4("languageIdentificationOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(54))));
-    public static final pe4 f0 = new pe4("faceDetectionOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(60))));
-    public static final pe4 g0 = new pe4("nlClassifierOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(55))));
-    public static final pe4 h0 = new pe4("nlClassifierClientLibraryLogEvent", o40.o(m0c.q(q3e.class, new i2e(56))));
-    public static final pe4 i0 = new pe4("accelerationAllowlistLogEvent", o40.o(m0c.q(q3e.class, new i2e(57))));
-    public static final pe4 j0 = new pe4("toxicityDetectionCreateEvent", o40.o(m0c.q(q3e.class, new i2e(62))));
-    public static final pe4 k0 = new pe4("toxicityDetectionLoadEvent", o40.o(m0c.q(q3e.class, new i2e(63))));
-    public static final pe4 l0 = new pe4("toxicityDetectionInferenceEvent", o40.o(m0c.q(q3e.class, new i2e(64))));
-    public static final pe4 m0 = new pe4("barcodeDetectionOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(65))));
-    public static final pe4 n0 = new pe4("customImageLabelOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(66))));
-    public static final pe4 o0 = new pe4("codeScannerScanApiEvent", o40.o(m0c.q(q3e.class, new i2e(67))));
-    public static final pe4 p0 = new pe4("codeScannerOptionalModuleEvent", o40.o(m0c.q(q3e.class, new i2e(68))));
-    public static final pe4 q0 = new pe4("onDeviceExplicitContentCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(70))));
-    public static final pe4 r0 = new pe4("onDeviceExplicitContentLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(71))));
-    public static final pe4 s0 = new pe4("onDeviceExplicitContentInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(72))));
-    public static final pe4 t0 = new pe4("aggregatedOnDeviceExplicitContentLogEvent", o40.o(m0c.q(q3e.class, new i2e(73))));
-    public static final pe4 u0 = new pe4("onDeviceSelfieFaceCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(74))));
-    public static final pe4 v0 = new pe4("onDeviceSelfieFaceLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(75))));
-    public static final pe4 w0 = new pe4("onDeviceSelfieFaceLogEvent", o40.o(m0c.q(q3e.class, new i2e(76))));
-    public static final pe4 x0 = new pe4("aggregatedOnDeviceSelfieFaceLogEvent", o40.o(m0c.q(q3e.class, new i2e(77))));
-    public static final pe4 y0 = new pe4("smartReplyOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(78))));
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.internal.BinderWrapper;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        scf scfVar = (scf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, scfVar.a);
-        n08Var.a(c, scfVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, scfVar.c);
-        n08Var.a(f, null);
-        n08Var.a(g, null);
-        n08Var.a(h, null);
-        n08Var.a(i, null);
-        n08Var.a(j, null);
-        n08Var.a(k, null);
-        n08Var.a(l, null);
-        n08Var.a(m, null);
-        n08Var.a(n, null);
-        n08Var.a(o, null);
-        n08Var.a(p, null);
-        n08Var.a(q, scfVar.d);
-        n08Var.a(r, scfVar.e);
-        n08Var.a(s, null);
-        n08Var.a(t, null);
-        n08Var.a(u, null);
-        n08Var.a(v, null);
-        n08Var.a(w, null);
-        n08Var.a(x, null);
-        n08Var.a(y, null);
-        n08Var.a(z, null);
-        n08Var.a(A, null);
-        n08Var.a(B, null);
-        n08Var.a(C, null);
-        n08Var.a(D, null);
-        n08Var.a(E, null);
-        n08Var.a(F, null);
-        n08Var.a(G, null);
-        n08Var.a(H, null);
-        n08Var.a(I, null);
-        n08Var.a(J, null);
-        n08Var.a(K, null);
-        n08Var.a(L, null);
-        n08Var.a(M, null);
-        n08Var.a(N, null);
-        n08Var.a(O, null);
-        n08Var.a(P, null);
-        n08Var.a(Q, null);
-        n08Var.a(R, null);
-        n08Var.a(S, null);
-        n08Var.a(T, scfVar.f);
-        n08Var.a(U, null);
-        n08Var.a(V, null);
-        n08Var.a(W, null);
-        n08Var.a(X, null);
-        n08Var.a(Y, null);
-        n08Var.a(Z, null);
-        n08Var.a(a0, null);
-        n08Var.a(b0, null);
-        n08Var.a(c0, null);
-        n08Var.a(d0, null);
-        n08Var.a(e0, null);
-        n08Var.a(f0, null);
-        n08Var.a(g0, null);
-        n08Var.a(h0, null);
-        n08Var.a(i0, null);
-        n08Var.a(j0, null);
-        n08Var.a(k0, null);
-        n08Var.a(l0, null);
-        n08Var.a(m0, null);
-        n08Var.a(n0, null);
-        n08Var.a(o0, null);
-        n08Var.a(p0, null);
-        n08Var.a(q0, null);
-        n08Var.a(r0, null);
-        n08Var.a(s0, null);
-        n08Var.a(t0, null);
-        n08Var.a(u0, null);
-        n08Var.a(v0, null);
-        n08Var.a(w0, null);
-        n08Var.a(x0, null);
-        n08Var.a(y0, null);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gre implements Parcelable.Creator {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ gre(byte b) {
+        this.a = b;
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final Object createFromParcel(Parcel parcel) {
+        long j = 0;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        boolean z = false;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        int i11 = 0;
+        int i12 = 0;
+        boolean z2 = false;
+        int i13 = 0;
+        int i14 = 0;
+        String str = null;
+        String str2 = null;
+        ArrayList arrayList = null;
+        byte[] bArr = null;
+        String str3 = null;
+        String str4 = null;
+        Status status = null;
+        tkf[] tkfVarArr = null;
+        aie aieVar = null;
+        String str5 = null;
+        String str6 = null;
+        f7e f7eVar = null;
+        String str7 = null;
+        ArrayList arrayList2 = null;
+        String str8 = null;
+        String str9 = null;
+        String str10 = null;
+        String str11 = null;
+        String str12 = null;
+        switch (this.a) {
+            case 0:
+                int z3 = tmf.z(parcel);
+                while (parcel.dataPosition() < z3) {
+                    tmf.y(parcel, parcel.readInt());
+                }
+                tmf.m(parcel, z3);
+                return new d26();
+            case 1:
+                int z4 = tmf.z(parcel);
+                String str13 = null;
+                String str14 = null;
+                String str15 = null;
+                String str16 = null;
+                jh0 jh0Var = null;
+                jh0 jh0Var2 = null;
+                while (parcel.dataPosition() < z4) {
+                    int readInt = parcel.readInt();
+                    switch ((char) readInt) {
+                        case 2:
+                            str = tmf.h(parcel, readInt);
+                            break;
+                        case 3:
+                            str13 = tmf.h(parcel, readInt);
+                            break;
+                        case 4:
+                            str14 = tmf.h(parcel, readInt);
+                            break;
+                        case 5:
+                            str15 = tmf.h(parcel, readInt);
+                            break;
+                        case 6:
+                            str16 = tmf.h(parcel, readInt);
+                            break;
+                        case 7:
+                            jh0Var = (jh0) tmf.g(parcel, readInt, jh0.CREATOR);
+                            break;
+                        case '\b':
+                            jh0Var2 = (jh0) tmf.g(parcel, readInt, jh0.CREATOR);
+                            break;
+                        default:
+                            tmf.y(parcel, readInt);
+                            break;
+                    }
+                }
+                tmf.m(parcel, z4);
+                kh0 kh0Var = new kh0();
+                kh0Var.a = str;
+                kh0Var.b = str13;
+                kh0Var.c = str14;
+                kh0Var.d = str15;
+                kh0Var.e = str16;
+                kh0Var.f = jh0Var;
+                kh0Var.h = jh0Var2;
+                return kh0Var;
+            case 2:
+                int z5 = tmf.z(parcel);
+                boolean z6 = true;
+                r3g r3gVar = null;
+                byte[] bArr2 = null;
+                int[] iArr = null;
+                String[] strArr = null;
+                int[] iArr2 = null;
+                byte[][] bArr3 = null;
+                pe4[] pe4VarArr = null;
+                while (parcel.dataPosition() < z5) {
+                    int readInt2 = parcel.readInt();
+                    switch ((char) readInt2) {
+                        case 2:
+                            r3gVar = (r3g) tmf.g(parcel, readInt2, r3g.CREATOR);
+                            break;
+                        case 3:
+                            bArr2 = tmf.b(parcel, readInt2);
+                            break;
+                        case 4:
+                            iArr = tmf.d(parcel, readInt2);
+                            break;
+                        case 5:
+                            strArr = tmf.i(parcel, readInt2);
+                            break;
+                        case 6:
+                            iArr2 = tmf.d(parcel, readInt2);
+                            break;
+                        case 7:
+                            bArr3 = tmf.c(parcel, readInt2);
+                            break;
+                        case '\b':
+                            z6 = tmf.n(parcel, readInt2);
+                            break;
+                        case '\t':
+                            pe4VarArr = (pe4[]) tmf.k(parcel, readInt2, pe4.CREATOR);
+                            break;
+                        default:
+                            tmf.y(parcel, readInt2);
+                            break;
+                    }
+                }
+                tmf.m(parcel, z5);
+                return new dme(r3gVar, bArr2, iArr, strArr, iArr2, bArr3, z6, pe4VarArr);
+            case 3:
+                int z7 = tmf.z(parcel);
+                ArrayList arrayList3 = new ArrayList();
+                String str17 = null;
+                while (parcel.dataPosition() < z7) {
+                    int readInt3 = parcel.readInt();
+                    char c = (char) readInt3;
+                    if (c == 2) {
+                        str12 = tmf.h(parcel, readInt3);
+                    } else if (c == 3) {
+                        str17 = tmf.h(parcel, readInt3);
+                    } else if (c != 4) {
+                        tmf.y(parcel, readInt3);
+                    } else {
+                        arrayList3 = tmf.l(parcel, readInt3, bc6.CREATOR);
+                    }
+                }
+                tmf.m(parcel, z7);
+                cc6 cc6Var = new cc6();
+                cc6Var.a = str12;
+                cc6Var.b = str17;
+                cc6Var.c = arrayList3;
+                return cc6Var;
+            case 4:
+                int z8 = tmf.z(parcel);
+                int i15 = 0;
+                while (parcel.dataPosition() < z8) {
+                    int readInt4 = parcel.readInt();
+                    char c2 = (char) readInt4;
+                    if (c2 == 1) {
+                        str11 = tmf.h(parcel, readInt4);
+                    } else if (c2 == 2) {
+                        i = tmf.u(parcel, readInt4);
+                    } else if (c2 != 3) {
+                        tmf.y(parcel, readInt4);
+                    } else {
+                        i15 = tmf.u(parcel, readInt4);
+                    }
+                }
+                tmf.m(parcel, z8);
+                return new nef(str11, i, i15);
+            case 5:
+                int z9 = tmf.z(parcel);
+                byte[] bArr4 = null;
+                String str18 = null;
+                while (parcel.dataPosition() < z9) {
+                    int readInt5 = parcel.readInt();
+                    char c3 = (char) readInt5;
+                    if (c3 == 2) {
+                        i14 = tmf.u(parcel, readInt5);
+                    } else if (c3 == 3) {
+                        str10 = tmf.h(parcel, readInt5);
+                    } else if (c3 == 4) {
+                        bArr4 = tmf.b(parcel, readInt5);
+                    } else if (c3 != 5) {
+                        tmf.y(parcel, readInt5);
+                    } else {
+                        str18 = tmf.h(parcel, readInt5);
+                    }
+                }
+                tmf.m(parcel, z9);
+                return new xxe(i14, str10, str18, bArr4);
+            case 6:
+                int z10 = tmf.z(parcel);
+                double d = 0.0d;
+                double d2 = 0.0d;
+                while (parcel.dataPosition() < z10) {
+                    int readInt6 = parcel.readInt();
+                    char c4 = (char) readInt6;
+                    if (c4 == 2) {
+                        d = tmf.q(parcel, readInt6);
+                    } else if (c4 != 3) {
+                        tmf.y(parcel, readInt6);
+                    } else {
+                        d2 = tmf.q(parcel, readInt6);
+                    }
+                }
+                tmf.m(parcel, z10);
+                return new LatLng(d, d2);
+            case 7:
+                int z11 = tmf.z(parcel);
+                while (parcel.dataPosition() < z11) {
+                    tmf.y(parcel, parcel.readInt());
+                }
+                tmf.m(parcel, z11);
+                return new e26();
+            case 8:
+                int z12 = tmf.z(parcel);
+                while (parcel.dataPosition() < z12) {
+                    int readInt7 = parcel.readInt();
+                    if (((char) readInt7) != 2) {
+                        tmf.y(parcel, readInt7);
+                    } else {
+                        str9 = tmf.h(parcel, readInt7);
+                    }
+                }
+                tmf.m(parcel, z12);
+                return new hre(str9);
+            case 9:
+                int z13 = tmf.z(parcel);
+                String str19 = null;
+                String str20 = null;
+                while (parcel.dataPosition() < z13) {
+                    int readInt8 = parcel.readInt();
+                    char c5 = (char) readInt8;
+                    if (c5 == 2) {
+                        i13 = tmf.u(parcel, readInt8);
+                    } else if (c5 == 3) {
+                        str8 = tmf.h(parcel, readInt8);
+                    } else if (c5 == 4) {
+                        str19 = tmf.h(parcel, readInt8);
+                    } else if (c5 != 5) {
+                        tmf.y(parcel, readInt8);
+                    } else {
+                        str20 = tmf.h(parcel, readInt8);
+                    }
+                }
+                tmf.m(parcel, z13);
+                nh0 nh0Var = new nh0();
+                nh0Var.a = i13;
+                nh0Var.b = str8;
+                nh0Var.c = str19;
+                nh0Var.d = str20;
+                return nh0Var;
+            case 10:
+                int z14 = tmf.z(parcel);
+                boolean z15 = true;
+                int i16 = 0;
+                while (parcel.dataPosition() < z14) {
+                    int readInt9 = parcel.readInt();
+                    char c6 = (char) readInt9;
+                    if (c6 == 1) {
+                        arrayList2 = tmf.e(parcel, readInt9);
+                    } else if (c6 == 2) {
+                        z15 = tmf.n(parcel, readInt9);
+                    } else if (c6 == 3) {
+                        z2 = tmf.n(parcel, readInt9);
+                    } else if (c6 != 4) {
+                        tmf.y(parcel, readInt9);
+                    } else {
+                        i16 = tmf.u(parcel, readInt9);
+                    }
+                }
+                tmf.m(parcel, z14);
+                hg1 hg1Var = new hg1();
+                hg1Var.a = arrayList2;
+                hg1Var.b = z15;
+                hg1Var.c = z2;
+                hg1Var.d = i16;
+                return hg1Var;
+            case 11:
+                int z16 = tmf.z(parcel);
+                while (parcel.dataPosition() < z16) {
+                    int readInt10 = parcel.readInt();
+                    if (((char) readInt10) != 2) {
+                        tmf.y(parcel, readInt10);
+                    } else {
+                        i12 = tmf.u(parcel, readInt10);
+                    }
+                }
+                tmf.m(parcel, z16);
+                return new jre(i12);
+            case 12:
+                int z17 = tmf.z(parcel);
+                byte[] bArr5 = null;
+                byte[] bArr6 = null;
+                while (parcel.dataPosition() < z17) {
+                    int readInt11 = parcel.readInt();
+                    char c7 = (char) readInt11;
+                    if (c7 == 1) {
+                        bArr5 = tmf.b(parcel, readInt11);
+                    } else if (c7 != 2) {
+                        tmf.y(parcel, readInt11);
+                    } else {
+                        bArr6 = tmf.b(parcel, readInt11);
+                    }
+                }
+                tmf.m(parcel, z17);
+                return new mre(bArr5 == null ? null : e3f.o(bArr5.length, bArr5), bArr6 != null ? e3f.o(bArr6.length, bArr6) : null);
+            case 13:
+                int z18 = tmf.z(parcel);
+                boolean z19 = false;
+                String str21 = null;
+                while (parcel.dataPosition() < z18) {
+                    int readInt12 = parcel.readInt();
+                    char c8 = (char) readInt12;
+                    if (c8 == 2) {
+                        str7 = tmf.h(parcel, readInt12);
+                    } else if (c8 == 3) {
+                        str21 = tmf.h(parcel, readInt12);
+                    } else if (c8 == 4) {
+                        i11 = tmf.u(parcel, readInt12);
+                    } else if (c8 != 5) {
+                        tmf.y(parcel, readInt12);
+                    } else {
+                        z19 = tmf.n(parcel, readInt12);
+                    }
+                }
+                tmf.m(parcel, z18);
+                return new o1f(i11, str7, str21, z19);
+            case 14:
+                int z20 = tmf.z(parcel);
+                while (parcel.dataPosition() < z20) {
+                    int readInt13 = parcel.readInt();
+                    char c9 = (char) readInt13;
+                    if (c9 == 2) {
+                        i10 = tmf.u(parcel, readInt13);
+                    } else if (c9 != 3) {
+                        tmf.y(parcel, readInt13);
+                    } else {
+                        f7eVar = (f7e) tmf.g(parcel, readInt13, f7e.CREATOR);
+                    }
+                }
+                tmf.m(parcel, z20);
+                return new a2f(i10, f7eVar);
+            case 15:
+                int z21 = tmf.z(parcel);
+                String str22 = null;
+                while (parcel.dataPosition() < z21) {
+                    int readInt14 = parcel.readInt();
+                    char c10 = (char) readInt14;
+                    if (c10 == 2) {
+                        str6 = tmf.h(parcel, readInt14);
+                    } else if (c10 == 3) {
+                        str22 = tmf.h(parcel, readInt14);
+                    } else if (c10 != 4) {
+                        tmf.y(parcel, readInt14);
+                    } else {
+                        j = tmf.w(parcel, readInt14);
+                    }
+                }
+                tmf.m(parcel, z21);
+                return new k2f(j, str6, str22);
+            case 16:
+                int z22 = tmf.z(parcel);
+                while (parcel.dataPosition() < z22) {
+                    int readInt15 = parcel.readInt();
+                    char c11 = (char) readInt15;
+                    if (c11 == 2) {
+                        i9 = tmf.u(parcel, readInt15);
+                    } else if (c11 != 3) {
+                        tmf.y(parcel, readInt15);
+                    } else {
+                        str5 = tmf.h(parcel, readInt15);
+                    }
+                }
+                tmf.m(parcel, z22);
+                return new y2f(i9, str5);
+            case 17:
+                int z23 = tmf.z(parcel);
+                while (parcel.dataPosition() < z23) {
+                    int readInt16 = parcel.readInt();
+                    char c12 = (char) readInt16;
+                    if (c12 == 2) {
+                        i8 = tmf.u(parcel, readInt16);
+                    } else if (c12 != 3) {
+                        tmf.y(parcel, readInt16);
+                    } else {
+                        aieVar = (aie) tmf.g(parcel, readInt16, aie.CREATOR);
+                    }
+                }
+                tmf.m(parcel, z23);
+                return new k3f(i8, aieVar);
+            case 18:
+                int z24 = tmf.z(parcel);
+                while (parcel.dataPosition() < z24) {
+                    int readInt17 = parcel.readInt();
+                    if (((char) readInt17) != 2) {
+                        tmf.y(parcel, readInt17);
+                    } else {
+                        i7 = tmf.u(parcel, readInt17);
+                    }
+                }
+                tmf.m(parcel, z24);
+                return new i4f(i7);
+            case 19:
+                int z25 = tmf.z(parcel);
+                String str23 = null;
+                Account account = null;
+                while (parcel.dataPosition() < z25) {
+                    int readInt18 = parcel.readInt();
+                    char c13 = (char) readInt18;
+                    if (c13 == 1) {
+                        tkfVarArr = (tkf[]) tmf.k(parcel, readInt18, tkf.CREATOR);
+                    } else if (c13 == 2) {
+                        str23 = tmf.h(parcel, readInt18);
+                    } else if (c13 == 3) {
+                        z = tmf.n(parcel, readInt18);
+                    } else if (c13 != 4) {
+                        tmf.y(parcel, readInt18);
+                    } else {
+                        account = (Account) tmf.g(parcel, readInt18, Account.CREATOR);
+                    }
+                }
+                tmf.m(parcel, z25);
+                return new lye(tkfVarArr, str23, z, account);
+            case 20:
+                int z26 = tmf.z(parcel);
+                while (parcel.dataPosition() < z26) {
+                    int readInt19 = parcel.readInt();
+                    if (((char) readInt19) != 1) {
+                        tmf.y(parcel, readInt19);
+                    } else {
+                        status = (Status) tmf.g(parcel, readInt19, Status.CREATOR);
+                    }
+                }
+                tmf.m(parcel, z26);
+                return new mye(status);
+            case 21:
+                int z27 = tmf.z(parcel);
+                int i17 = 0;
+                int i18 = 0;
+                while (parcel.dataPosition() < z27) {
+                    int readInt20 = parcel.readInt();
+                    char c14 = (char) readInt20;
+                    if (c14 == 2) {
+                        i6 = tmf.u(parcel, readInt20);
+                    } else if (c14 == 3) {
+                        i17 = tmf.u(parcel, readInt20);
+                    } else if (c14 != 4) {
+                        tmf.y(parcel, readInt20);
+                    } else {
+                        i18 = tmf.u(parcel, readInt20);
+                    }
+                }
+                tmf.m(parcel, z27);
+                return new vy5(i6, i17, i18);
+            case 22:
+                int z28 = tmf.z(parcel);
+                while (parcel.dataPosition() < z28) {
+                    int readInt21 = parcel.readInt();
+                    if (((char) readInt21) != 2) {
+                        tmf.y(parcel, readInt21);
+                    } else {
+                        str4 = tmf.h(parcel, readInt21);
+                    }
+                }
+                tmf.m(parcel, z28);
+                return new ky6(str4);
+            case 23:
+                int z29 = tmf.z(parcel);
+                String str24 = null;
+                byte[] bArr7 = null;
+                byte[][] bArr8 = null;
+                byte[][] bArr9 = null;
+                byte[][] bArr10 = null;
+                byte[][] bArr11 = null;
+                int[] iArr3 = null;
+                byte[][] bArr12 = null;
+                while (parcel.dataPosition() < z29) {
+                    int readInt22 = parcel.readInt();
+                    switch ((char) readInt22) {
+                        case 2:
+                            str24 = tmf.h(parcel, readInt22);
+                            break;
+                        case 3:
+                            bArr7 = tmf.b(parcel, readInt22);
+                            break;
+                        case 4:
+                            bArr8 = tmf.c(parcel, readInt22);
+                            break;
+                        case 5:
+                            bArr9 = tmf.c(parcel, readInt22);
+                            break;
+                        case 6:
+                            bArr10 = tmf.c(parcel, readInt22);
+                            break;
+                        case 7:
+                            bArr11 = tmf.c(parcel, readInt22);
+                            break;
+                        case '\b':
+                            iArr3 = tmf.d(parcel, readInt22);
+                            break;
+                        case '\t':
+                            bArr12 = tmf.c(parcel, readInt22);
+                            break;
+                        default:
+                            tmf.y(parcel, readInt22);
+                            break;
+                    }
+                }
+                tmf.m(parcel, z29);
+                return new pe4(str24, bArr7, bArr8, bArr9, bArr10, bArr11, iArr3, bArr12);
+            case 24:
+                int z30 = tmf.z(parcel);
+                String str25 = null;
+                String str26 = null;
+                String str27 = null;
+                String str28 = null;
+                String str29 = null;
+                String str30 = null;
+                String str31 = null;
+                String str32 = null;
+                String str33 = null;
+                String str34 = null;
+                String str35 = null;
+                String str36 = null;
+                String str37 = null;
+                while (parcel.dataPosition() < z30) {
+                    int readInt23 = parcel.readInt();
+                    String str38 = str37;
+                    switch ((char) readInt23) {
+                        case 2:
+                            str3 = tmf.h(parcel, readInt23);
+                            break;
+                        case 3:
+                            str26 = tmf.h(parcel, readInt23);
+                            break;
+                        case 4:
+                            str27 = tmf.h(parcel, readInt23);
+                            break;
+                        case 5:
+                            str28 = tmf.h(parcel, readInt23);
+                            break;
+                        case 6:
+                            str29 = tmf.h(parcel, readInt23);
+                            break;
+                        case 7:
+                            str30 = tmf.h(parcel, readInt23);
+                            break;
+                        case '\b':
+                            str31 = tmf.h(parcel, readInt23);
+                            break;
+                        case '\t':
+                            str32 = tmf.h(parcel, readInt23);
+                            break;
+                        case '\n':
+                            str33 = tmf.h(parcel, readInt23);
+                            break;
+                        case 11:
+                            str34 = tmf.h(parcel, readInt23);
+                            break;
+                        case '\f':
+                            str35 = tmf.h(parcel, readInt23);
+                            break;
+                        case '\r':
+                            str36 = tmf.h(parcel, readInt23);
+                            break;
+                        case 14:
+                            str37 = tmf.h(parcel, readInt23);
+                            continue;
+                        case 15:
+                            str25 = tmf.h(parcel, readInt23);
+                            break;
+                        default:
+                            tmf.y(parcel, readInt23);
+                            break;
+                    }
+                    str37 = str38;
+                }
+                tmf.m(parcel, z30);
+                mh0 mh0Var = new mh0();
+                mh0Var.a = str3;
+                mh0Var.b = str26;
+                mh0Var.c = str27;
+                mh0Var.d = str28;
+                mh0Var.e = str29;
+                mh0Var.f = str30;
+                mh0Var.h = str31;
+                mh0Var.n = str32;
+                mh0Var.r = str33;
+                mh0Var.s = str34;
+                mh0Var.w = str35;
+                mh0Var.x = str36;
+                mh0Var.y = str37;
+                mh0Var.H = str25;
+                return mh0Var;
+            case 25:
+                return new BinderWrapper(parcel);
+            case 26:
+                int z31 = tmf.z(parcel);
+                int i19 = 0;
+                while (parcel.dataPosition() < z31) {
+                    int readInt24 = parcel.readInt();
+                    char c15 = (char) readInt24;
+                    if (c15 == 1) {
+                        i5 = tmf.u(parcel, readInt24);
+                    } else if (c15 == 2) {
+                        i19 = tmf.u(parcel, readInt24);
+                    } else if (c15 != 3) {
+                        tmf.y(parcel, readInt24);
+                    } else {
+                        bArr = tmf.b(parcel, readInt24);
+                    }
+                }
+                tmf.m(parcel, z31);
+                return new g5f(i5, i19, bArr);
+            case 27:
+                int z32 = tmf.z(parcel);
+                int i20 = 0;
+                while (parcel.dataPosition() < z32) {
+                    int readInt25 = parcel.readInt();
+                    char c16 = (char) readInt25;
+                    if (c16 == 2) {
+                        i4 = tmf.u(parcel, readInt25);
+                    } else if (c16 != 3) {
+                        tmf.y(parcel, readInt25);
+                    } else {
+                        i20 = tmf.u(parcel, readInt25);
+                    }
+                }
+                tmf.m(parcel, z32);
+                return new s5f(i4, i20);
+            case 28:
+                int z33 = tmf.z(parcel);
+                while (parcel.dataPosition() < z33) {
+                    int readInt26 = parcel.readInt();
+                    char c17 = (char) readInt26;
+                    if (c17 == 2) {
+                        i3 = tmf.u(parcel, readInt26);
+                    } else if (c17 == 3) {
+                        j = tmf.w(parcel, readInt26);
+                    } else if (c17 != 4) {
+                        tmf.y(parcel, readInt26);
+                    } else {
+                        arrayList = tmf.l(parcel, readInt26, k2f.CREATOR);
+                    }
+                }
+                tmf.m(parcel, z33);
+                return new k6f(i3, j, arrayList);
+            default:
+                int z34 = tmf.z(parcel);
+                float f = 0.0f;
+                String str39 = null;
+                while (parcel.dataPosition() < z34) {
+                    int readInt27 = parcel.readInt();
+                    char c18 = (char) readInt27;
+                    if (c18 == 2) {
+                        str39 = tmf.h(parcel, readInt27);
+                    } else if (c18 == 3) {
+                        f = tmf.r(parcel, readInt27);
+                    } else if (c18 == 4) {
+                        str2 = tmf.h(parcel, readInt27);
+                    } else if (c18 != 5) {
+                        tmf.y(parcel, readInt27);
+                    } else {
+                        i2 = tmf.u(parcel, readInt27);
+                    }
+                }
+                tmf.m(parcel, z34);
+                return new r4f(f, i2, str2, str39);
+        }
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new d26[i];
+            case 1:
+                return new kh0[i];
+            case 2:
+                return new dme[i];
+            case 3:
+                return new cc6[i];
+            case 4:
+                return new nef[i];
+            case 5:
+                return new xxe[i];
+            case 6:
+                return new LatLng[i];
+            case 7:
+                return new e26[i];
+            case 8:
+                return new hre[i];
+            case 9:
+                return new nh0[i];
+            case 10:
+                return new hg1[i];
+            case 11:
+                return new jre[i];
+            case 12:
+                return new mre[i];
+            case 13:
+                return new o1f[i];
+            case 14:
+                return new a2f[i];
+            case 15:
+                return new k2f[i];
+            case 16:
+                return new y2f[i];
+            case 17:
+                return new k3f[i];
+            case 18:
+                return new i4f[i];
+            case 19:
+                return new lye[i];
+            case 20:
+                return new mye[i];
+            case 21:
+                return new vy5[i];
+            case 22:
+                return new ky6[i];
+            case 23:
+                return new pe4[i];
+            case 24:
+                return new mh0[i];
+            case 25:
+                return new BinderWrapper[i];
+            case 26:
+                return new g5f[i];
+            case 27:
+                return new s5f[i];
+            case 28:
+                return new k6f[i];
+            default:
+                return new r4f[i];
+        }
     }
 }

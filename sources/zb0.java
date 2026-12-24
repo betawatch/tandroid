@@ -1,91 +1,61 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zb0 {
-    public final int a;
+public final class zb0 extends r43 {
+    public final Double a;
     public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public zb0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str == null) {
-            hed.e("Null model");
-            throw null;
-        }
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-        this.e = z;
-        this.f = i3;
-        if (str2 == null) {
-            hed.e("Null manufacturer");
-            throw null;
-        }
-        if (str3 != null) {
-            return;
-        }
-        hed.e("Null modelClass");
-        throw null;
+    public zb0(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof zb0)) {
-            return false;
+        if (obj instanceof r43) {
+            r43 r43Var = (r43) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((zb0) r43Var).a) : ((zb0) r43Var).a == null) {
+                zb0 zb0Var = (zb0) r43Var;
+                if (this.b == zb0Var.b && this.c == zb0Var.c && this.d == zb0Var.d && this.e == zb0Var.e && this.f == zb0Var.f) {
+                    return true;
+                }
+            }
         }
-        zb0 zb0Var = (zb0) obj;
-        if (this.a != zb0Var.a) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!str.equals(str) || this.b != zb0Var.b || this.c != zb0Var.c || this.d != zb0Var.d || this.e != zb0Var.e || this.f != zb0Var.f) {
-            return false;
-        }
-        String str2 = Build.MANUFACTURER;
-        if (!str2.equals(str2)) {
-            return false;
-        }
-        String str3 = Build.PRODUCT;
-        return str3.equals(str3);
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
-        long j = this.c;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.d;
-        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        Double d = this.a;
+        int hashCode = ((((((((d == null ? 0 : d.hashCode()) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ (this.c ? 1231 : 1237)) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        long j2 = this.f;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
         sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
+        sb.append(", batteryVelocity=");
         sb.append(this.b);
-        sb.append(", totalRam=");
+        sb.append(", proximityOn=");
         sb.append(this.c);
-        sb.append(", diskSpace=");
+        sb.append(", orientation=");
         sb.append(this.d);
-        sb.append(", isEmulator=");
+        sb.append(", ramUsed=");
         sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return o40.l(sb, Build.PRODUCT, "}");
+        sb.append(", diskUsed=");
+        return yz6.p(sb, this.f, "}");
     }
 }

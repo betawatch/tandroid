@@ -1,33 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cn1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+import java.util.Arrays;
 
-    public /* synthetic */ cn1(zv1 zv1Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = j;
-        this.d = j2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class cn1 {
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
+
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1Var.T9(j2, j);
-                break;
-            default:
-                zv1Var.r9(j2, j);
-                break;
+    public final void b() {
+        bn1 bn1Var = bn1.c;
+        char[] cArr = this.b;
+        bn1Var.getClass();
+        cArr.getClass();
+        synchronized (bn1Var) {
+            int i = bn1Var.b;
+            if (cArr.length + i < su.a) {
+                bn1Var.b = i + cArr.length;
+                bn1Var.a.addLast(cArr);
+            }
         }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

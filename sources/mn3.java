@@ -1,201 +1,260 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Process;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_clickSponsoredMessage;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mn3 extends FrameLayout implements h0c {
-    public final LinearLayout a;
-    public final LinearLayout b;
-    public final an c;
-    public final ud6 d;
-    public final ImageView e;
-    public final ImageView f;
-    public final mf0 h;
-    public final sd0 n;
-    public boolean r;
+public final /* synthetic */ class mn3 implements jo9, ko9, mp4, we, ga5, x78, ha5, sxa, yn9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gq3 b;
 
-    public mn3(Context context) {
-        super(context);
-        setWillNotDraw(false);
-        setPadding(bm.M(9.0f), bm.M(5.0f), bm.M(9.0f), bm.M(7.0f));
-        sd0 sd0Var = new sd0(context, false);
-        this.n = sd0Var;
-        sd0Var.setStepFactor(0.56790125f);
-        sd0Var.setVisibility(8);
-        sd0Var.setCount(0);
-        mf0 mf0Var = new mf0(context);
-        this.h = mf0Var;
-        mf0Var.setVisibility(8);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(wi6.a0 ? bm.M(24.0f) : 0, 0, wi6.a0 ? 0 : bm.M(24.0f), 0);
-        an anVar = new an(context);
-        this.c = anVar;
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        anVar.setEllipsize(truncateAt);
-        anVar.setTextSize(1, 14.0f);
-        anVar.setTypeface(bm.o());
-        anVar.setMaxLines(5);
-        linearLayout.addView(anVar, o6f.p(-2, -2, 0.0f, (wi6.a0 ? 5 : 3) | 48));
-        ud6 ud6Var = new ud6(context, null);
-        this.d = ud6Var;
-        ud6Var.setTextSize(1, 13.0f);
-        ud6Var.setEllipsize(truncateAt);
-        ud6Var.setMaxLines(5);
-        linearLayout.addView(ud6Var, o6f.p(-1, -2, 0.0f, 48));
-        xw7.i(anVar);
-        xw7.i(ud6Var);
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.a = linearLayout2;
-        linearLayout2.setOrientation(0);
-        if (wi6.a0) {
-            linearLayout2.addView(linearLayout, o6f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
-            linearLayout2.addView(sd0Var, o6f.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
-            linearLayout2.addView(mf0Var, o6f.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
-        } else {
-            linearLayout2.addView(mf0Var, o6f.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(sd0Var, o6f.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(linearLayout, o6f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
-        }
-        addView(linearLayout2, o6f.c(-1.0f, -1));
-        linearLayout2.setClipChildren(false);
-        linearLayout2.setClipToPadding(false);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.arrow_newchat);
-        addView(imageView, o6f.d(16, 16.0f, (wi6.a0 ? 3 : 5) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setImageResource(R.drawable.msg_close);
-        imageView2.setPadding(bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f));
-        addView(imageView2, o6f.d(36, 36.0f, (wi6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
-        imageView2.setVisibility(8);
-        setClipToPadding(false);
-        setClipChildren(false);
-        updateColors();
+    public /* synthetic */ mn3(gq3 gq3Var, byte b) {
+        this.a = b;
+        this.b = gq3Var;
     }
 
-    public final void a(int i, ArrayList arrayList) {
-        int min = Math.min(3, arrayList == null ? 0 : arrayList.size());
-        sd0 sd0Var = this.n;
-        boolean z = min != sd0Var.a.n;
-        if (min <= 1) {
-            sd0Var.setAvatarsTextSize(bm.M(22.0f));
-            sd0Var.setSize(bm.M(36.0f));
-        } else {
-            sd0Var.setAvatarsTextSize(bm.M(20.0f));
-            sd0Var.setSize(bm.M(30.0f));
+    @Override // x78
+    public final rqd A1(View view, rqd rqdVar) {
+        gq3 gq3Var = this.b;
+        gq3Var.w.j(rqdVar);
+        b36 J0 = cn.J0(rqdVar, false);
+        gq3Var.o4 = J0.b;
+        gq3Var.p4 = J0.d;
+        int i = rqdVar.a.f(8).d;
+        if (gq3Var.q4 != i) {
+            gq3Var.q4 = i;
+            gq3Var.fragmentView.requestLayout();
         }
-        sd0Var.setCount(min);
-        sd0Var.setVisibility(min <= 0 ? 8 : 0);
-        sd0Var.getLayoutParams().width = min <= 1 ? bm.M(36.0f) : bm.M(xr1.l(min, 1, 18, 30));
-        if (z) {
-            this.a.requestLayout();
-        }
-        if (arrayList != null) {
-            int i2 = 0;
-            while (i2 < 3) {
-                sd0Var.b(i2, i, i2 >= arrayList.size() ? null : (TLObject) arrayList.get(i2));
-                i2++;
+        gq3Var.J0.setPadding(0, gq3Var.o4, 0, 0);
+        gq3Var.C5();
+        for (UndoView undoView : gq3Var.C0) {
+            if (undoView != null) {
+                int i2 = gq3Var.p4 + gq3Var.r4;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
+                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                    marginLayoutParams.bottomMargin = i2;
+                    undoView.setLayoutParams(marginLayoutParams);
+                }
             }
         }
-        sd0Var.a(false);
+        yo3 yo3Var = gq3Var.K3;
+        if (yo3Var != null) {
+            m4d.b(yo3Var, rqdVar);
+        }
+        return rqd.b;
     }
 
-    public final void b(CharSequence charSequence, CharSequence charSequence2) {
-        c(charSequence, charSequence2, true, false);
+    @Override // jo9
+    public final boolean G(View view) {
+        byte b = this.a;
+        return false;
     }
 
-    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z, boolean z2) {
-        int i;
-        this.r = z2;
-        int i2 = TextUtils.isEmpty(charSequence) ? 8 : 0;
-        an anVar = this.c;
-        anVar.setVisibility(i2);
-        anVar.setText(charSequence);
-        anVar.setCompoundDrawables(null, null, null, null);
-        this.d.setText(charSequence2);
-        this.e.setVisibility(z ? 0 : 8);
-        this.f.setVisibility(8);
-        int M = z ? bm.M(24.0f) : 0;
-        if (wi6.a0) {
-            i = M;
-            M = 0;
+    @Override // ko9
+    public final boolean d(int i, View view) {
+        this.b.V3(i);
+        return false;
+    }
+
+    @Override // yn9
+    public final void e() {
+        gq3 gq3Var = this.b;
+        gq3Var.U = true;
+        gq3Var.fragmentView.invalidate();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
+    @Override // jo9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void f(float f, float f2, int i, View view) {
+        TLRPC.Chat chat;
+        byte b = this.a;
+        gq3 gq3Var = this.b;
+        switch (b) {
+            case 0:
+                htc G = gq3Var.G0.p0.G(i);
+                Object obj = G != null ? G.H : null;
+                if (!(obj instanceof TLRPC.Chat)) {
+                    if (obj instanceof fi7) {
+                        fi7 fi7Var = (fi7) obj;
+                        Bundle bundle = new Bundle();
+                        long E0 = fi7.E0(fi7Var.k);
+                        TLRPC.Message message = fi7Var.k;
+                        if (E0 >= 0) {
+                            bundle.putLong("user_id", fi7.E0(message));
+                        } else {
+                            bundle.putLong("chat_id", -fi7.E0(message));
+                        }
+                        bundle.putInt("message_id", fi7Var.i1());
+                        yx1 yx1Var = new yx1(bundle);
+                        gq3.J3(yx1Var, fi7Var);
+                        gq3Var.presentFragment(yx1Var);
+                        break;
+                    }
+                } else {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("chat_id", ((TLRPC.Chat) obj).id);
+                    yx1 yx1Var2 = new yx1(bundle2);
+                    nfa nfaVar = gq3Var.G0.p0;
+                    nfaVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    while (true) {
+                        i++;
+                        if (i >= nfaVar.H.size()) {
+                            yx1Var2.ic = arrayList;
+                            gq3Var.presentFragment(yx1Var2);
+                            break;
+                        } else {
+                            htc G2 = nfaVar.G(i);
+                            if (G2 != null) {
+                                Object obj2 = G2.H;
+                                if (obj2 instanceof TLRPC.Chat) {
+                                    chat = (TLRPC.Chat) obj2;
+                                    if (chat == null) {
+                                        arrayList.add(chat);
+                                    }
+                                }
+                            }
+                            chat = null;
+                            if (chat == null) {
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+                gq3Var.U3(i);
+                break;
+            default:
+                Object I = gq3Var.G0.h0.I(i);
+                if (!(I instanceof TLRPC.TL_sponsoredPeer)) {
+                    if (view instanceof tc9) {
+                        tc9 tc9Var = (tc9) view;
+                        if (tc9Var.r0) {
+                            gq3Var.q5(tc9Var.getDialogId(), view);
+                            break;
+                        }
+                    }
+                    int i2 = gq3Var.W0;
+                    np3 np3Var = gq3Var.G0;
+                    if (i2 != 10) {
+                        gq3Var.K4(view, i, np3Var.h0);
+                        break;
+                    } else {
+                        bea beaVar = np3Var.e0;
+                        gq3Var.L4(view, i, f, np3Var.h0);
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) I;
+                    gq3Var.presentFragment(yx1.na(km3.n(tL_sponsoredPeer.peer)));
+                    lfa lfaVar = gq3Var.G0.h0;
+                    lfaVar.getClass();
+                    TLMethod_messages_clickSponsoredMessage tLMethod_messages_clickSponsoredMessage = new TLMethod_messages_clickSponsoredMessage();
+                    tLMethod_messages_clickSponsoredMessage.random_id = tL_sponsoredPeer.random_id;
+                    ConnectionsManager.getInstance(lfaVar.w0).sendRequest(tLMethod_messages_clickSponsoredMessage, null);
+                    break;
+                }
+        }
+    }
+
+    public final void g(int i) {
+        oo3 oo3Var = this.b.G1;
+        if (oo3Var == null) {
+            return;
+        }
+        if (i == 0) {
+            oo3Var.U0(true);
         } else {
-            i = 0;
+            oo3Var.s2(true, false);
         }
-        this.b.setPadding(i, 0, M, 0);
-        updateColors();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Point point = bm.q;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
-        LinearLayout linearLayout = this.b;
-        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight(), TLObject.FLAG_30));
-        this.f.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-        this.n.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-        this.h.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-        this.e.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
+    public final void h(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        this.b.B5(z, arrayList, arrayList2, z2, true);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() < 0.5f) {
-            return false;
+    @Override // ha5
+    public final int i() {
+        return this.b.getThemedColor(l8c.X5);
+    }
+
+    @Override // ga5
+    public final void l(int i) {
+        this.b.K3(i);
+    }
+
+    @Override // jo9
+    public final void x(View view, float f, float f2) {
+        byte b = this.a;
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        gq3 gq3Var = this.b;
+        switch (b) {
+            case 5:
+                gq3Var.o4();
+                break;
+            case 6:
+            case 7:
+            default:
+                gq3Var.getMessagesController().j2();
+                gq3Var.H3(false);
+                break;
+            case 8:
+                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
+                intent.setPackage("com.miui.securitycenter");
+                intent.putExtra("extra_package_uid", Process.myUid());
+                intent.putExtra("extra_pkgname", a.b.getPackageName());
+                try {
+                    try {
+                        gq3Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        gq3Var.getParentActivity().startActivity(intent2);
+                        return;
+                    }
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            case 9:
+                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
+                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                try {
+                    gq3Var.getParentActivity().startActivity(intent3);
+                    break;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
+                }
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        super.setOnClickListener(new bh3(this, onClickListener, (byte) 7));
+    private final void a(View view, float f, float f2) {
     }
 
-    public void setOnCloseListener(View.OnClickListener onClickListener) {
-        this.e.setVisibility(4);
-        ImageView imageView = this.f;
-        imageView.setVisibility(0);
-        imageView.setOnClickListener(onClickListener);
+    private final void b(View view, float f, float f2) {
     }
 
-    @Override // h0c
-    public final void updateColors() {
-        this.c.setTextColor(p0c.v0(null, this.r ? p0c.k7 : p0c.A6, false));
-        int i = p0c.s6;
-        int v0 = p0c.v0(null, i, false);
-        ud6 ud6Var = this.d;
-        ud6Var.setTextColor(v0);
-        ud6Var.setLinkTextColor(p0c.v0(null, p0c.Rc, false));
-        int v02 = p0c.v0(null, i, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        this.e.setColorFilter(v02, mode);
-        int v03 = p0c.v0(null, i, false);
-        ImageView imageView = this.f;
-        imageView.setColorFilter(v03, mode);
-        imageView.setBackground(g0c.c(null, g0c.b(p0c.v0(null, g0c.a, false))));
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void setCompact(boolean z) {
+    private final void c(View view, float f, float f2) {
     }
 }

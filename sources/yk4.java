@@ -1,233 +1,144 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yk4 extends ry0 implements tw7 {
-    public static final /* synthetic */ int s1 = 0;
-    public int h1;
-    public final cv i1;
-    public final o82 j1;
-    public final TextView k1;
-    public AnimatorSet l1;
-    public final View m1;
-    public int n1;
-    public boolean o1;
-    public uv2 p1;
-    public final ArrayList q1;
-    public final ArrayList r1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yk4 implements Runnable {
+    public final /* synthetic */ bl4 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yk4(om3 om3Var, ArrayList arrayList) {
-        super(om3Var.getParentActivity(), false);
-        byte b = 0;
-        F();
-        this.r1 = arrayList;
-        this.q1 = new ArrayList(om3Var.getMessagesController().I0);
-        int i = 0;
-        while (i < this.q1.size()) {
-            if (((vj7) this.q1.get(i)).d()) {
-                this.q1.remove(i);
-                i--;
-            }
-            i++;
-        }
-        Activity parentActivity = om3Var.getParentActivity();
-        qc2 qc2Var = new qc2(this, parentActivity);
-        this.b = qc2Var;
-        qc2Var.setWillNotDraw(false);
-        ViewGroup viewGroup = this.b;
-        int i2 = this.s0;
-        viewGroup.setPadding(i2, 0, i2, 0);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1(), 51);
-        layoutParams.topMargin = bm.M(48.0f);
-        View view = new View(parentActivity);
-        this.m1 = view;
-        r1c.h(p0c.P5, null, view);
-        view.setAlpha(0.0f);
-        view.setVisibility(4);
-        view.setTag(1);
-        this.b.addView(view, layoutParams);
-        cv cvVar = new cv((byte) 20, (Context) parentActivity, (Object) this);
-        this.i1 = cvVar;
-        cvVar.setTag(14);
-        getContext();
-        cvVar.setLayoutManager(new cc6(1, false));
-        o82 o82Var = new o82(this, parentActivity, (byte) 4);
-        this.j1 = o82Var;
-        cvVar.setAdapter(o82Var);
-        cvVar.setVerticalScrollBarEnabled(false);
-        cvVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-        cvVar.setClipToPadding(false);
-        r1c.l(cvVar, 21, p0c.u5, null);
-        cvVar.setOnScrollListener(new zq2(this, (byte) 13));
-        cvVar.setOnItemClickListener(new wk4(this, b));
-        this.b.addView(cvVar, o6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(parentActivity);
-        this.k1 = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        r1c.X(textView, p0c.d5, null);
-        textView.setTextSize(1, 20.0f);
-        r1c.G(textView, p0c.e5, null);
-        r1c.C(textView, p0c.f5, null);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
-        textView.setGravity(16);
-        textView.setText(wi6.M0(2131750749, null));
-        textView.setTypeface(bm.o());
-        this.b.addView(textView, o6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
-        xw7.e().b(this, xw7.q4);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ yk4(bl4 bl4Var, long j, int i, int i2, String str, int i3) {
+        this.a = bl4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
     }
 
-    public static ArrayList z0(e eVar, vj7 vj7Var, ArrayList arrayList, boolean z, boolean z2) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (qi3.B(longValue)) {
-                TLRPC.EncryptedChat a1 = eVar.getMessagesController().a1(Integer.valueOf((int) (longValue & 4294967295L)));
-                if (a1 != null) {
-                    longValue = a1.user_id;
-                    if (arrayList2.contains(Long.valueOf(longValue))) {
-                        continue;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            if (vj7Var != null) {
-                if (z) {
-                    if (vj7Var.h.contains(Long.valueOf(longValue))) {
-                        continue;
-                    }
-                } else if (vj7Var.i.contains(Long.valueOf(longValue))) {
-                    continue;
-                }
-            }
-            arrayList2.add(Long.valueOf(longValue));
-            if (z2) {
-                break;
-            }
-        }
-        return arrayList2;
-    }
-
-    @Override // ry0
-    public final boolean A() {
-        return false;
-    }
-
-    public final void A0(boolean z) {
-        Integer num;
-        View view = this.m1;
-        Object tag = view.getTag();
-        if (z) {
-            if (tag == null) {
-                return;
-            } else {
-                num = null;
-            }
-        } else if (tag != null) {
-            return;
-        } else {
-            num = 1;
-        }
-        view.setTag(num);
-        byte b = 0;
-        if (z) {
-            view.setVisibility(0);
-        }
-        AnimatorSet animatorSet = this.l1;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.l1 = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
-        this.l1.setDuration(150L);
-        this.l1.addListener(new xk4(b, this, z));
-        this.l1.start();
-    }
-
-    public final void B0() {
-        cv cvVar = this.i1;
-        int childCount = cvVar.getChildCount();
-        View view = this.m1;
-        TextView textView = this.k1;
-        if (childCount <= 0) {
-            int paddingTop = cvVar.getPaddingTop();
-            this.n1 = paddingTop;
-            cvVar.setTopGlowOffset(paddingTop);
-            textView.setTranslationY(this.n1);
-            view.setTranslationY(this.n1);
-            this.b.invalidate();
+    /* JADX WARN: Removed duplicated region for block: B:33:0x013c  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0141  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLitePreparedStatement sQLitePreparedStatement2;
+        File parentFile;
+        boolean z = this.f;
+        bl4 bl4Var = this.a;
+        ConcurrentHashMap concurrentHashMap = bl4Var.f;
+        boolean z2 = g41.a;
+        StringBuilder sb = new StringBuilder("put file path id=");
+        long j = this.b;
+        sb.append(j);
+        sb.append(" dc=");
+        int i = this.c;
+        sb.append(i);
+        sb.append(" type=");
+        byte b = this.d;
+        sb.append((int) b);
+        sb.append(" path=");
+        String str = this.e;
+        sb.append(str);
+        tk4.b(sb.toString());
+        bl4Var.c();
+        SQLiteDatabase sQLiteDatabase = bl4Var.c;
+        if (sQLiteDatabase == null) {
             return;
         }
-        int i = 0;
-        View childAt = cvVar.getChildAt(0);
-        lh9 lh9Var = (lh9) cvVar.J(childAt);
-        int top = childAt.getTop();
-        if (top < 0 || lh9Var == null || lh9Var.b() != 0) {
-            A0(true);
-        } else {
-            A0(false);
-            i = top;
-        }
-        if (this.n1 != i) {
-            this.n1 = i;
-            cvVar.setTopGlowOffset(i);
-            textView.setTranslationY(this.n1);
-            view.setTranslationY(this.n1);
-            this.b.invalidate();
-        }
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.q4) {
-            bm.e0(this.i1, new hn0((byte) 11));
-        }
-    }
-
-    @Override // ry0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        xw7.e().n(this, xw7.q4);
-    }
-
-    @Override // ry0
-    public final void l0() {
-        super.l0();
-        cv cvVar = this.i1;
-        if (cvVar != null) {
-            try {
-                int u0 = p0c.u0(p0c.xi, this.H0);
-                if (u0 != this.h1) {
-                    this.h1 = u0;
-                    for (int i = 0; i < cvVar.getChildCount(); i++) {
-                        View childAt = cvVar.getChildAt(i);
-                        if ((childAt instanceof ly0) && ((ly0) childAt).getTextView() != null) {
-                            ((ly0) childAt).getTextView().setEmojiColor(u0);
+        SQLitePreparedStatement sQLitePreparedStatement3 = null;
+        r10 = null;
+        SQLitePreparedStatement sQLitePreparedStatement4 = null;
+        SQLitePreparedStatement sQLitePreparedStatement5 = null;
+        sQLitePreparedStatement3 = null;
+        try {
+            if (str != null) {
+                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("DELETE FROM paths WHERE path = ?");
+                try {
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    sQLitePreparedStatement4 = bl4Var.c.executeFast("REPLACE INTO paths VALUES(?, ?, ?, ?, ?)");
+                    sQLitePreparedStatement4.requery();
+                    sQLitePreparedStatement4.bindLong(1, j);
+                    sQLitePreparedStatement4.bindInteger(2, i);
+                    sQLitePreparedStatement4.bindInteger(3, b);
+                    sQLitePreparedStatement4.bindString(4, str);
+                    sQLitePreparedStatement4.bindInteger(5, z ? 1 : 0);
+                    sQLitePreparedStatement4.step();
+                    sQLitePreparedStatement4.dispose();
+                    concurrentHashMap.put(j + "_" + i + "_" + ((int) b), str);
+                    File parentFile2 = new File(str).getParentFile();
+                    if (parentFile2 != null) {
+                        bl4.j.remove(parentFile2.getAbsolutePath());
+                    }
+                    sQLitePreparedStatement2 = sQLitePreparedStatement4;
+                    sQLitePreparedStatement5 = executeFast;
+                } catch (SQLiteException e) {
+                    e = e;
+                    sQLitePreparedStatement = sQLitePreparedStatement4;
+                    sQLitePreparedStatement3 = executeFast;
+                    try {
+                        tk4.g(e, true);
+                        if (sQLitePreparedStatement3 != null) {
+                            sQLitePreparedStatement3.dispose();
                         }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (sQLitePreparedStatement3 != null) {
+                            sQLitePreparedStatement3.dispose();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
                     }
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLitePreparedStatement = sQLitePreparedStatement4;
+                    sQLitePreparedStatement3 = executeFast;
+                    if (sQLitePreparedStatement3 != null) {
+                    }
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    throw th;
                 }
-            } catch (Exception e) {
-                zf4.g(e, true);
+            } else {
+                sQLiteDatabase.executeFast("DELETE FROM paths WHERE document_id = " + j + " AND dc_id = " + i + " AND type = " + ((int) b)).stepThis().dispose();
+                String str2 = (String) concurrentHashMap.put(j + "_" + i + "_" + ((int) b), "~null~");
+                if (str2 != null && str2 != "~null~" && (parentFile = new File(str2).getParentFile()) != null) {
+                    bl4.j.remove(parentFile.getAbsolutePath());
+                }
+                sQLitePreparedStatement2 = null;
             }
+            if (sQLitePreparedStatement5 != null) {
+                sQLitePreparedStatement5.dispose();
+            }
+            if (sQLitePreparedStatement2 != null) {
+                sQLitePreparedStatement2.dispose();
+            }
+        } catch (SQLiteException e2) {
+            e = e2;
+            sQLitePreparedStatement = null;
+        } catch (Throwable th3) {
+            th = th3;
+            sQLitePreparedStatement = null;
         }
     }
 }

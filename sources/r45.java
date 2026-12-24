@@ -1,28 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.view.GestureDetector;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class r45 implements Runnable {
-    public int a;
-    public int b;
-    public final /* synthetic */ h9a c;
-    public final /* synthetic */ x45 d;
-
-    public r45(x45 x45Var, h9a h9aVar) {
-        this.d = x45Var;
-        this.c = h9aVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        h9a h9aVar = this.c;
-        int scrollX = h9aVar.getScrollX();
-        int scrollY = h9aVar.getScrollY();
-        x45 x45Var = this.d;
-        x45Var.k = (scrollX - this.a) + x45Var.k;
-        x45Var.l = (scrollY - this.b) + x45Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        x45Var.g++;
-    }
+public abstract class r45 extends GestureDetector.SimpleOnGestureListener {
+    public abstract boolean a();
 }

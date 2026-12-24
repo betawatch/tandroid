@@ -1,55 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pz5 implements View.OnClickListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pz5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ ai9 h;
+    public final /* synthetic */ rz5 b;
+    public final /* synthetic */ Boolean c;
 
-    public /* synthetic */ pz5(ai9 ai9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+    public /* synthetic */ pz5(rz5 rz5Var, Boolean bool, byte b) {
         this.a = b;
-        this.h = ai9Var;
-        this.b = user;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
+        this.b = rz5Var;
+        this.c = bool;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        k0c k0cVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ai9 ai9Var = this.h;
+        Boolean bool = this.c;
+        rz5 rz5Var = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                a06 a06Var = ((vz5) ai9Var).c;
-                gwb.b(a06Var.getContext(), a06Var.a, -a06Var.W1, this.b, this.c, this.d, this.e, this.f, a06Var.H0);
-                break;
-            case 1:
-                ProfileActivity profileActivity = ((n29) ai9Var).e;
-                Activity parentActivity = profileActivity.getParentActivity();
-                i = ((e) profileActivity).currentAccount;
-                long a = profileActivity.a();
-                k0cVar = ((e) profileActivity).resourceProvider;
-                gwb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, k0cVar);
+                rz5Var.h.u.remove(rz5Var.a.e);
+                cn.g3(new pz5(rz5Var, bool, b2));
                 break;
             default:
-                kua kuaVar = ((ysa) ai9Var).f;
-                gwb.b(kuaVar.getContext(), kuaVar.h1.getCurrentAccount(), kuaVar.Z0, this.b, this.c, this.d, this.e, this.f, kuaVar.r1);
-                break;
+                boolean booleanValue = bool.booleanValue();
+                kz5 kz5Var = rz5Var.a;
+                if (!booleanValue) {
+                    j38.f(kz5Var.o).k(j38.b2, kz5Var.e, 2);
+                    break;
+                } else {
+                    j38.f(kz5Var.o).k(j38.a2, kz5Var.e, kz5Var.p);
+                    break;
+                }
         }
     }
 }

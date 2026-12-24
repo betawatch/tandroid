@@ -1,31 +1,47 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tzc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AudioManager b;
+public final class tzc extends c4 {
+    public static final Parcelable.Creator<tzc> CREATOR = new wa7((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public /* synthetic */ tzc(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+    public tzc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                break;
-            default:
-                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof tzc)) {
+            return false;
+        }
+        tzc tzcVar = (tzc) obj;
+        return this.a == tzcVar.a && q46.a(this.b, tzcVar.b) && this.c == tzcVar.c;
+    }
+
+    public final int hashCode() {
+        return ax2.k(this.a * 31, 31, this.b) + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.l(parcel, 2, this.b);
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        umf.s(parcel, r);
     }
 }

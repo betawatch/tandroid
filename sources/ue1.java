@@ -1,58 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import androidx.mediarouter.app.MediaRouteButton;
-import java.lang.reflect.Field;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class ue1 extends MediaRouteButton {
-    public boolean a;
+public final /* synthetic */ class ue1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xe1 b;
 
-    public final void a() {
-        boolean b = b();
-        if (this.a != b) {
-            this.a = b;
-            c(b);
+    public /* synthetic */ ue1(xe1 xe1Var, byte b) {
+        this.a = b;
+        this.b = xe1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xe1 xe1Var = this.b;
+        switch (b) {
+            case 0:
+                if (xe1Var.r1) {
+                    xe1Var.r1 = false;
+                    xe1Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                xe1Var.setVisibility(8);
+                break;
         }
-    }
-
-    public final boolean b() {
-        Field declaredField;
-        try {
-            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
-            declaredField.setAccessible(true);
-        } catch (Exception unused) {
-        }
-        return ((Integer) declaredField.get(this)).intValue() > 0;
-    }
-
-    public abstract void c(boolean z);
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        a();
-    }
-
-    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
     }
 }

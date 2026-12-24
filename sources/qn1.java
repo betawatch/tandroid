@@ -1,48 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qn1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ g5a c;
-    public final /* synthetic */ String d;
+import java.nio.charset.Charset;
 
-    public /* synthetic */ qn1(zv1 zv1Var, g5a g5aVar, String str, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = g5aVar;
-        this.d = str;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class qn1 {
+    public static final Charset a;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        g5a g5aVar = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                g5aVar.dismiss();
-                bm.g(str);
-                j41.b0(zv1Var).i(wi6.M0(2131745927, null)).j();
-                break;
-            case 1:
-                zv1Var.getClass();
-                g5aVar.dismiss();
-                bm.g(str);
-                j41.b0(zv1Var).i(wi6.M0(2131742673, null)).j();
-                break;
-            case 2:
-                g5aVar.dismiss();
-                bm.g("@".concat(str));
-                j41.b0(zv1Var).i(wi6.M0(2131743142, null)).j();
-                break;
-            default:
-                g5aVar.dismiss();
-                bm.g(str);
-                j41.b0(zv1Var).i(wi6.M0(2131752528, null)).j();
-                break;
-        }
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

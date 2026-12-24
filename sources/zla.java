@@ -1,34 +1,42 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_resetAuthorization;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class zla extends UndoView {
-    public final /* synthetic */ SessionsActivity k0;
+public final class zla extends iea {
+    public aha f;
+    public final /* synthetic */ mma h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zla(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public zla(mma mmaVar, Context context, cb3 cb3Var) {
+        super(context, 13.0f, cb3Var);
+        this.h = mmaVar;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
-            tLMethod_account_resetAuthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_resetAuthorization, new ze7(this, tL_authorization, (byte) 24));
+    @Override // iea
+    public final void a(String str) {
+        aha ahaVar = this.f;
+        if (ahaVar != null) {
+            cn.r(ahaVar);
         }
-        super.d(i, z);
+        this.f = new aha(this, str, (byte) 4);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        aha ahaVar2 = this.f;
+        if (isEmpty) {
+            ahaVar2.run();
+        } else {
+            cn.h3(ahaVar2, 300L);
+        }
+        if (this.f != null) {
+            mma mmaVar = this.h;
+            if (mmaVar.U) {
+                return;
+            }
+            mmaVar.U = true;
+            mmaVar.x.E();
+            mmaVar.y.g1(0, -mmaVar.r.getPaddingTop());
+        }
     }
 }

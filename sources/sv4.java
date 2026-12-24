@@ -1,302 +1,166 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Looper;
-import android.view.Choreographer;
-import android.view.FrameMetrics;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.Locale;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.ui.LaunchActivity;
+import java.io.Serializable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class sv4 extends View {
-    public View E;
-    public qv4 F;
-    public final AtomicBoolean G;
-    public final AtomicBoolean H;
-    public final Handler I;
-    public final gx3 J;
-    public int a;
-    public long b;
-    public int c;
-    public pv4 d;
-    public final AtomicInteger e;
-    public int f;
-    public final Paint h;
-    public final Paint n;
-    public WindowManager r;
-    public WindowManager.LayoutParams s;
-    public Window w;
-    public HandlerThread x;
-    public ov4 y;
+public final class sv4 implements jv4 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ jv4 b;
+    public final /* synthetic */ Serializable c;
 
-    public sv4(LaunchActivity launchActivity) {
-        super(launchActivity.getApplicationContext());
-        this.a = 0;
-        this.b = 0L;
-        this.c = 0;
-        this.e = new AtomicInteger(0);
-        this.f = 0;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        Paint paint2 = new Paint(1);
-        this.n = paint2;
-        this.G = new AtomicBoolean(false);
-        this.H = new AtomicBoolean(false);
-        this.I = new Handler(Looper.getMainLooper());
-        this.J = new gx3(this, (byte) 11);
-        paint.setColor(-1342177280);
-        paint2.setColor(-1);
-        paint2.setTextSize(bm.M(9.0f));
-        paint2.setFakeBoldText(true);
-        paint2.setTypeface(bm.r1("fonts/rmono.ttf"));
-        setWillNotDraw(false);
+    public sv4(jv4 jv4Var, fq9 fq9Var) {
+        this.b = jv4Var;
+        this.c = fq9Var;
     }
 
-    public static sv4 a(LaunchActivity launchActivity, kd kdVar) {
-        sv4 sv4Var = new sv4(launchActivity);
-        sv4Var.setObservedView(kdVar);
-        sv4Var.r = (WindowManager) launchActivity.getSystemService("window");
-        sv4Var.w = launchActivity.getWindow();
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-2, -2, 2, 792, -3);
-        sv4Var.s = layoutParams;
-        layoutParams.gravity = 8388627;
-        int M = bm.M(12.0f);
-        WindowManager.LayoutParams layoutParams2 = sv4Var.s;
-        layoutParams2.x = M;
-        layoutParams2.y = M;
-        layoutParams2.width = bm.M(260.0f);
-        sv4Var.r.addView(sv4Var, sv4Var.s);
-        sv4Var.H.set(true);
-        if (sv4Var.G.getAndSet(true)) {
-            return sv4Var;
-        }
-        HandlerThread handlerThread = new HandlerThread("FrameMetrics");
-        sv4Var.x = handlerThread;
-        handlerThread.start();
-        Handler handler = new Handler(sv4Var.x.getLooper());
-        ov4 ov4Var = new ov4();
-        sv4Var.y = ov4Var;
-        sv4Var.w.addOnFrameMetricsAvailableListener(ov4Var, handler);
-        byte b = 0;
-        sv4Var.d = new pv4(sv4Var, b);
-        Choreographer.getInstance().postFrameCallback(sv4Var.d);
-        View view = sv4Var.E;
-        if (view != null) {
-            sv4Var.F = new qv4(sv4Var, b);
-            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-            if (viewTreeObserver.isAlive()) {
-                viewTreeObserver.addOnDrawListener(sv4Var.F);
-            }
-        }
-        sv4Var.I.post(sv4Var.J);
-        return sv4Var;
-    }
-
-    public static void c(FrameMetrics frameMetrics) {
-        for (rv4 rv4Var : rv4.values()) {
-            if (Build.VERSION.SDK_INT >= rv4Var.c) {
-                long metric = frameMetrics.getMetric(rv4Var.a);
-                rv4Var.d = metric;
-                if (metric >= 0) {
-                    double d = metric / 1000000.0d;
-                    double d2 = rv4Var.e;
-                    if (d2 != 0.0d) {
-                        d = ((d - d2) * 0.05d) + d2;
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
+    
+        if (r11.c(r10, r0) == r3) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:?, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
+    
+        if (r11 != r3) goto L19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0072  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0094  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
+    /* JADX WARN: Type inference failed for: r9v14 */
+    @Override // jv4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(Object obj, x13 x13Var) {
+        rv4 rv4Var;
+        int i;
+        wv4 wv4Var;
+        Object obj2;
+        int i2;
+        ?? r9;
+        sv4 sv4Var;
+        byte b = this.a;
+        Object obj3 = nuc.a;
+        Object obj4 = t23.a;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                try {
+                    if (x13Var instanceof rv4) {
+                        rv4Var = (rv4) x13Var;
+                        int i3 = rv4Var.d;
+                        if ((i3 & TLObject.FLAG_31) != 0) {
+                            rv4Var.d = i3 - TLObject.FLAG_31;
+                            Object obj5 = rv4Var.b;
+                            i = rv4Var.d;
+                            if (i != 0) {
+                                jmf.b(obj5);
+                                jv4 jv4Var = this.b;
+                                rv4Var.a = this;
+                                rv4Var.d = 1;
+                                Object c = jv4Var.c(obj, rv4Var);
+                                this = c;
+                                if (c == obj4) {
+                                    obj3 = obj4;
+                                    this = c;
+                                }
+                            } else {
+                                if (i != 1) {
+                                    w5c.h("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                sv4 sv4Var2 = rv4Var.a;
+                                jmf.b(obj5);
+                                this = sv4Var2;
+                            }
+                            return obj3;
+                        }
                     }
-                    rv4Var.e = d;
-                }
-            } else {
-                rv4Var.d = Long.MIN_VALUE;
-            }
-        }
-    }
-
-    public final void b() {
-        ov4 ov4Var;
-        this.G.set(false);
-        this.I.removeCallbacks(this.J);
-        Window window = this.w;
-        if (window != null && (ov4Var = this.y) != null) {
-            window.removeOnFrameMetricsAvailableListener(ov4Var);
-        }
-        if (this.d != null) {
-            Choreographer.getInstance().removeFrameCallback(this.d);
-            this.d = null;
-        }
-        View view = this.E;
-        if (view != null && this.F != null) {
-            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-            if (viewTreeObserver.isAlive()) {
-                viewTreeObserver.removeOnDrawListener(this.F);
-            }
-            this.F = null;
-        }
-        HandlerThread handlerThread = this.x;
-        if (handlerThread != null) {
-            handlerThread.quitSafely();
-        }
-        if (this.r != null && this.H.getAndSet(false)) {
-            try {
-                this.r.removeViewImmediate(this);
-            } catch (Throwable unused) {
-            }
-        }
-        this.r = null;
-        this.s = null;
-        this.w = null;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        String format;
-        double d;
-        sv4 sv4Var = this;
-        float M = bm.M(8.0f);
-        float M2 = bm.M(11.0f);
-        canvas.drawRoundRect(0.0f, 0.0f, sv4Var.getWidth() > 0 ? sv4Var.getWidth() : bm.M(260.0f), ((rv4.values().length + 9) * M2) + (2.0f * M), bm.M(10.0f), bm.M(10.0f), sv4Var.h);
-        float f = M + M2;
-        rv4[] values = rv4.values();
-        int length = values.length;
-        double d2 = 0.0d;
-        double d3 = 0.0d;
-        double d4 = 0.0d;
-        double d5 = 0.0d;
-        float f2 = M2;
-        long j = 0;
-        int i = 0;
-        long j2 = 0;
-        long j3 = 0;
-        long j4 = 0;
-        while (true) {
-            float f3 = f2;
-            Paint paint = sv4Var.n;
-            if (i >= length) {
-                long j5 = j4;
-                long max = Math.max(j, Math.max(j2, j3));
-                double d6 = d4;
-                long j6 = j3;
-                double d7 = d5;
-                long j7 = j2;
-                double d8 = d3;
-                double max2 = Math.max(d8, Math.max(d7, d6));
-                float f4 = f + f3;
-                Locale locale = Locale.US;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "ui", Double.valueOf(j / 1000000.0d), Double.valueOf(d8)), M, f4, paint);
-                float f5 = f4 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "rt", Double.valueOf(j7 / 1000000.0d), Double.valueOf(d7)), M, f5, paint);
-                float f6 = f5 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "gpu", Double.valueOf(j6 / 1000000.0d), Double.valueOf(d6)), M, f6, paint);
-                float f7 = f6 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "other", Double.valueOf(j5 / 1000000.0d), Double.valueOf(d2)), M, f7, paint);
-                float f8 = f7 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "frame", Double.valueOf(max / 1000000.0d), Double.valueOf(max2)), M, f8, paint);
-                float f9 = f8 + f3 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %d /s", "vsync", Integer.valueOf(this.c)), M, f9, paint);
-                canvas.drawText(String.format(locale, "%-16s : %d /s", this.E != null ? "onDraw" : "onDraw (none)", Integer.valueOf(this.f)), M, f9 + f3, paint);
-                return;
-            }
-            int i2 = length;
-            rv4 rv4Var = values[i];
-            int i3 = i;
-            boolean z = Build.VERSION.SDK_INT >= rv4Var.c;
-            String str = rv4Var.b;
-            long j8 = j4;
-            if (z) {
-                long j9 = rv4Var.d;
-                if (j9 >= 0) {
-                    format = String.format(Locale.US, "%-16s : %5.2f / %5.2f ms", str, Double.valueOf(j9 / 1000000.0d), Double.valueOf(rv4Var.e));
-                    switch (rv4Var.ordinal()) {
-                        case 0:
-                        case 7:
-                            j4 = j8 + rv4Var.d;
-                            d2 += rv4Var.e;
-                            break;
-                        case 1:
-                        case 2:
-                        case 3:
-                        case 4:
-                            j += rv4Var.d;
-                            d3 += rv4Var.e;
-                            j4 = j8;
-                            break;
-                        case 5:
-                            long j10 = rv4Var.d;
-                            j += j10;
-                            d = rv4Var.e;
-                            d3 += d;
-                            j2 += j10;
-                            d5 += d;
-                            j4 = j8;
-                            break;
-                        case 6:
-                            j2 += rv4Var.d;
-                            d = rv4Var.e;
-                            d5 += d;
-                            j4 = j8;
-                            break;
-                        case 8:
-                            j3 += rv4Var.d;
-                            d4 += rv4Var.e;
-                            j4 = j8;
-                            break;
-                        default:
-                            j4 = j8;
-                            break;
+                    if (i != 0) {
                     }
-                    canvas.drawText(format, M, f, paint);
-                    f += f3;
-                    i = i3 + 1;
-                    sv4Var = this;
-                    f2 = f3;
-                    length = i2;
+                    return obj3;
+                } catch (Throwable th) {
+                    ((fq9) this.c).a = th;
+                    throw th;
                 }
-            }
-            format = String.format(Locale.US, "%-16s : n/a", str);
-            j4 = j8;
-            canvas.drawText(format, M, f, paint);
-            f += f3;
-            i = i3 + 1;
-            sv4Var = this;
-            f2 = f3;
-            length = i2;
+                rv4Var = new rv4(this, x13Var);
+                Object obj52 = rv4Var.b;
+                i = rv4Var.d;
+            default:
+                if (x13Var instanceof wv4) {
+                    wv4Var = (wv4) x13Var;
+                    int i4 = wv4Var.c;
+                    if ((i4 & TLObject.FLAG_31) != 0) {
+                        wv4Var.c = i4 - TLObject.FLAG_31;
+                        obj2 = wv4Var.b;
+                        i2 = wv4Var.c;
+                        if (i2 != 0) {
+                            jmf.b(obj2);
+                            ad3 ad3Var = (ad3) this.c;
+                            wv4Var.a = this;
+                            wv4Var.e = obj;
+                            wv4Var.c = 1;
+                            obj2 = ad3Var.invoke(obj, wv4Var);
+                            this = this;
+                            break;
+                        } else {
+                            if (i2 != 1) {
+                                if (i2 != 2) {
+                                    w5c.h("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                sv4 sv4Var3 = wv4Var.a;
+                                jmf.b(obj2);
+                                sv4Var = sv4Var3;
+                                if (z) {
+                                    return obj3;
+                                }
+                                throw new i1(sv4Var);
+                            }
+                            obj = wv4Var.e;
+                            sv4 sv4Var4 = wv4Var.a;
+                            jmf.b(obj2);
+                            r9 = sv4Var4;
+                        }
+                        if (!((Boolean) obj2).booleanValue()) {
+                            jv4 jv4Var2 = r9.b;
+                            wv4Var.a = r9;
+                            wv4Var.e = null;
+                            wv4Var.c = 2;
+                            sv4Var = r9;
+                            break;
+                        } else {
+                            z = false;
+                            sv4Var = r9;
+                        }
+                        if (z) {
+                        }
+                    }
+                }
+                wv4Var = new wv4(this, x13Var);
+                obj2 = wv4Var.b;
+                i2 = wv4Var.c;
+                if (i2 != 0) {
+                }
+                if (!((Boolean) obj2).booleanValue()) {
+                }
+                if (z) {
+                }
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(210.0f), ((rv4.values().length + 9) * bm.M(11.0f)) + (bm.M(8.0f) << 1));
-    }
-
-    public void setObservedView(View view) {
-        View view2;
-        View view3 = this.E;
-        if (view3 != null && this.F != null) {
-            ViewTreeObserver viewTreeObserver = view3.getViewTreeObserver();
-            if (viewTreeObserver.isAlive()) {
-                viewTreeObserver.removeOnDrawListener(this.F);
-            }
-            this.F = null;
-        }
-        this.E = view;
-        if (!this.G.get() || (view2 = this.E) == null) {
-            return;
-        }
-        this.F = new qv4(this, (byte) 0);
-        ViewTreeObserver viewTreeObserver2 = view2.getViewTreeObserver();
-        if (viewTreeObserver2.isAlive()) {
-            viewTreeObserver2.addOnDrawListener(this.F);
-        }
+    public sv4(ad3 ad3Var, jv4 jv4Var) {
+        this.c = ad3Var;
+        this.b = jv4Var;
     }
 }

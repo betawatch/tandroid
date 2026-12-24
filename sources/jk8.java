@@ -1,88 +1,42 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import java.util.AbstractList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jk8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-    public final /* synthetic */ rn8 c;
+public final class jk8 extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ jk8(PhotoViewer photoViewer, rn8 rn8Var, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = rn8Var;
+    static {
+        gtc.h(new jk8());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        asa asaVar;
-        AbstractList abstractList;
-        AbstractList abstractList2;
-        byte b = this.a;
-        rn8 rn8Var = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.i0.setImageBitmap(null);
-                if (rn8Var != null && !bm.S1() && (asaVar = rn8Var.m) != null) {
-                    asaVar.setImageBitmap(null);
-                }
-                try {
-                    if (photoViewer.h0.getParent() != null) {
-                        ((WindowManager) photoViewer.E.getSystemService("window")).removeView(photoViewer.h0);
-                        photoViewer.b1();
-                        break;
-                    }
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                photoViewer.o4 = null;
-                photoViewer.f0.setLayerType(0, null);
-                photoViewer.m4 = (byte) 0;
-                photoViewer.I0();
-                photoViewer.d1(rn8Var);
-                MediaController.y().D0();
-                if (photoViewer.C7 && !photoViewer.D7 && (abstractList = photoViewer.g7) != null && !(abstractList instanceof iy4)) {
-                    for (Object obj : abstractList) {
-                        if (obj instanceof xv6) {
-                            ((xv6) obj).g();
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.o4 = null;
-                mn8 mn8Var = photoViewer.f0;
-                if (mn8Var != null) {
-                    mn8Var.setLayerType(0, null);
-                    photoViewer.m4 = (byte) 0;
-                    photoViewer.d1(rn8Var);
-                    photoViewer.f0.setScaleX(1.0f);
-                    photoViewer.f0.setScaleY(1.0f);
-                    MediaController.y().D0();
-                    if (photoViewer.C7 && !photoViewer.D7 && (abstractList2 = photoViewer.g7) != null && !(abstractList2 instanceof iy4)) {
-                        for (Object obj2 : abstractList2) {
-                            if (obj2 instanceof xv6) {
-                                ((xv6) obj2).g();
-                            }
-                        }
-                        break;
-                    }
-                }
-                break;
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        kk8 kk8Var = (kk8) view;
+        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) htcVar.H;
+        x85 x85Var = kk8Var.h;
+        t85 t85Var = kk8Var.e;
+        kk8Var.a = savedStarGift.gift.id;
+        kk8Var.setPadding(0, 0, 0, 0);
+        kk8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
+        kk8Var.b = (TL_stars.starGiftAttributeBackdrop) ygb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        kk8Var.c = (TL_stars.starGiftAttributePattern) ygb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
+        t85Var.d(kk8Var.b);
+        t85Var.e(kk8Var.c);
+        if (x85Var != null) {
+            x85Var.setBackdrop(kk8Var.b);
+            String concat = "#".concat(xo6.E(savedStarGift.gift.num, ','));
+            x85Var.b = concat;
+            x85Var.a.h(9, concat, false);
         }
+        kk8Var.b(htcVar.e, false);
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new kk8(h8cVar, context, true);
     }
 }

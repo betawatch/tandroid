@@ -1,32 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ul extends ClickableSpan {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Runnable b;
+public final /* synthetic */ class ul implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wl b;
 
-    public ul(int i, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
+    public /* synthetic */ ul(wl wlVar, byte b) {
+        this.a = b;
+        this.b = wlVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wl wlVar = this.b;
+        switch (b) {
+            case 0:
+                wlVar.a.unregisterReceiver(wlVar.d);
+                break;
+            case 1:
+                wlVar.a();
+                break;
+            default:
+                Uri uri = wl.g;
+                wlVar.b();
+                break;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
     }
 }

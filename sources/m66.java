@@ -1,66 +1,25 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class m66 extends l86 {
+    public static final /* synthetic */ long f = ez.a.objectFieldOffset(m66.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final c15 e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m66 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ti6 b;
-
-    public /* synthetic */ m66(ti6 ti6Var, byte b) {
-        this.a = b;
-        this.b = ti6Var;
+    public m66(c15 c15Var) {
+        this.e = c15Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        ti6 ti6Var = this.b;
-        ti6 ti6Var2 = (ti6) obj;
-        ti6 ti6Var3 = (ti6) obj2;
-        switch (b) {
-            case 0:
-                if (ti6Var2 != ti6Var) {
-                    if (ti6Var3 != ti6Var) {
-                        int i = ti6Var2.k;
-                        int i2 = ti6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (ti6Var2 != ti6Var) {
-                    if (ti6Var3 != ti6Var) {
-                        List list = bic.O;
-                        int indexOf = list.indexOf(ti6Var2.f);
-                        int indexOf2 = list.indexOf(ti6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = ti6Var2.k;
-                            int i4 = ti6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
+    @Override // l86
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // l86
+    public final void l(Throwable th) {
+        if (ez.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
         }
-        return -1;
     }
 }

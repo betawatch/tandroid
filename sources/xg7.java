@@ -1,189 +1,168 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ TLRPC.TL_messages_peerDialogs f;
-    public final /* synthetic */ kp6 h;
-    public final /* synthetic */ TLRPC.TL_messages_dialogs n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xg7 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public eg2 m;
 
-    public /* synthetic */ xg7(pk7 pk7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, kp6 kp6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = kp6Var;
-        this.n = tL_messages_dialogs;
+    public final void a() {
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        int i = bounds.left;
+        float f = (i - centerX) * (i - centerX);
+        int i2 = bounds.top;
+        this.g = (float) Math.ceil(Math.sqrt(rl4.z(i2, centerY, i2 - centerY, f)));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x0162  */
-    @Override // java.lang.Runnable
+    public final float b() {
+        float f = this.d;
+        return (f <= 0.0f || f >= 1.0f) ? f : this.e ? m93.h.getInterpolation(f) : 1.0f - m93.h.getInterpolation(1.0f - f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
+    
+        if (r7 < 0.0f) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
+    
+        if (r7 < 0.0f) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        boolean z;
-        int i;
-        int i2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i3;
-        switch (this.a) {
-            case 0:
-                bm.g3(new xg7(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1));
-                break;
-            default:
-                pk7 pk7Var = this.b;
-                ArrayList arrayList3 = pk7Var.y;
-                kp6 kp6Var = pk7Var.T;
-                SparseIntArray sparseIntArray = pk7Var.j2;
-                int i4 = this.c;
-                sparseIntArray.delete(i4);
-                ArrayList arrayList4 = this.d;
-                pk7Var.n(arrayList4);
-                ArrayList W0 = pk7Var.W0(i4);
-                int i5 = 0;
-                int i6 = 0;
-                boolean z2 = false;
-                int i7 = this.e;
-                while (i5 < W0.size()) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(i5);
-                    if (!(dialog instanceof TLRPC.TL_dialogFolder)) {
-                        if (qi3.B(dialog.id)) {
-                            if (i7 < arrayList4.size()) {
-                                arrayList4.add(i7, dialog);
-                            } else {
-                                arrayList4.add(dialog);
-                            }
-                            i7++;
-                        } else if (dialog.pinned) {
-                            i6 = Math.max(dialog.pinnedNum, i6);
-                            dialog.pinned = false;
-                            dialog.pinnedNum = 0;
-                            i7++;
-                            z2 = true;
-                        } else if (dialog.id != pk7Var.u2) {
-                            ArrayList arrayList5 = new ArrayList();
-                            if (arrayList4.isEmpty()) {
-                                TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = this.f;
-                                pk7Var.m4(tL_messages_peerDialogs.users, false);
-                                pk7Var.f4(tL_messages_peerDialogs.chats, false);
-                                ArrayList arrayList6 = new ArrayList();
-                                ArrayList arrayList7 = new ArrayList();
-                                int size = arrayList4.size();
-                                int i8 = 0;
-                                z = false;
-                                ArrayList arrayList8 = arrayList4;
-                                while (i8 < size) {
-                                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList8.get(i8);
-                                    dialog2.pinnedNum = (size - i8) + i6;
-                                    ArrayList arrayList9 = arrayList7;
-                                    arrayList5.add(Long.valueOf(dialog2.id));
-                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) kp6Var.f(dialog2.id);
-                                    if (dialog3 != null) {
-                                        dialog3.pinned = true;
-                                        dialog3.pinnedNum = dialog2.pinnedNum;
-                                        arrayList6.add(Long.valueOf(dialog2.id));
-                                        arrayList7 = arrayList9;
-                                        arrayList7.add(Integer.valueOf(dialog2.pinnedNum));
-                                        arrayList = arrayList8;
-                                        i = size;
-                                        i2 = i8;
-                                    } else {
-                                        i = size;
-                                        arrayList7 = arrayList9;
-                                        i2 = i8;
-                                        kp6Var.k(dialog2.id, dialog2);
-                                        ArrayList arrayList10 = (ArrayList) this.h.f(dialog2.id);
-                                        pk7Var.U.k(dialog2.id, arrayList10);
-                                        if (arrayList10 != null) {
-                                            int i9 = 0;
-                                            arrayList8 = arrayList8;
-                                            while (i9 < arrayList10.size()) {
-                                                fc7 fc7Var = (fc7) arrayList10.get(i9);
-                                                if (fc7Var != null) {
-                                                    i3 = i9;
-                                                    if (fc7Var.k.peer_id.channel_id == 0) {
-                                                        pk7Var.X.put(fc7Var.i1(), fc7Var);
-                                                        pk7Var.O = Math.min(pk7Var.O, fc7Var.k.date);
-                                                        long j = fc7Var.k.random_id;
-                                                        if (j != 0) {
-                                                            arrayList2 = arrayList8;
-                                                            pk7Var.V.k(j, fc7Var);
-                                                        }
-                                                    }
-                                                    arrayList2 = arrayList8;
-                                                } else {
-                                                    arrayList2 = arrayList8;
-                                                    i3 = i9;
-                                                }
-                                                i9 = i3 + 1;
-                                                arrayList8 = arrayList2;
-                                            }
-                                        }
-                                        arrayList = arrayList8;
-                                        pk7Var.l4.d(dialog2.id);
-                                        z = true;
-                                    }
-                                    i8 = i2 + 1;
-                                    size = i;
-                                    arrayList8 = arrayList;
-                                    z2 = true;
-                                }
-                                en7 messagesStorage = pk7Var.getMessagesStorage();
-                                messagesStorage.a.b(new ll7(messagesStorage, arrayList6, arrayList7, (byte) 1));
-                            } else {
-                                z = false;
-                            }
-                            if (z2) {
-                                if (z) {
-                                    arrayList3.clear();
-                                    int m = kp6Var.m();
-                                    for (int i10 = 0; i10 < m; i10++) {
-                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) kp6Var.n(i10);
-                                        if (pk7Var.w0.h(dialog4.id) < 0) {
-                                            arrayList3.add(dialog4);
-                                        }
-                                    }
-                                }
-                                pk7Var.k5(null);
-                                pk7Var.getNotificationCenter().k(3, new Object[0]);
-                            }
-                            en7 messagesStorage2 = pk7Var.getMessagesStorage();
-                            messagesStorage2.a.b(new ol7(messagesStorage2, arrayList5, i4));
-                            pk7Var.getMessagesStorage().h1(this.n, 1);
-                            pk7Var.getUserConfig().x(i4, true);
-                            pk7Var.getUserConfig().u(false);
-                            break;
-                        }
-                    }
-                    i5++;
-                    i7 = i7;
-                }
-                ArrayList arrayList52 = new ArrayList();
-                if (arrayList4.isEmpty()) {
-                }
-                if (z2) {
-                }
-                en7 messagesStorage22 = pk7Var.getMessagesStorage();
-                messagesStorage22.a.b(new ol7(messagesStorage22, arrayList52, i4));
-                pk7Var.getMessagesStorage().h1(this.n, 1);
-                pk7Var.getUserConfig().x(i4, true);
-                pk7Var.getUserConfig().u(false);
+    public final void draw(Canvas canvas) {
+        float f;
+        eg2 eg2Var;
+        Paint paint = this.a;
+        float f2 = this.d;
+        if (f2 == 1.0f) {
+            Rect bounds = getBounds();
+            Paint paint2 = this.b;
+            if (paint2 != null) {
+                paint = paint2;
+            }
+            canvas.drawRect(bounds, paint);
+        } else if (f2 != 0.0f) {
+            float interpolation = this.e ? m93.h.getInterpolation(f2) : 1.0f - m93.h.getInterpolation(1.0f - f2);
+            Rect bounds2 = getBounds();
+            float centerX = bounds2.centerX();
+            float centerY = bounds2.centerY();
+            float f3 = this.j;
+            if (f3 >= 0.0f) {
+                f = this.k;
+            }
+            f3 = this.h;
+            if (f3 >= 0.0f) {
+                f = this.i;
+            }
+            f = centerY;
+            f3 = centerX;
+            float f4 = 1.0f - interpolation;
+            float z = rl4.z(f3, centerX, f4, centerX);
+            float z2 = rl4.z(f, centerY, f4, centerY);
+            float f5 = this.g * interpolation;
+            Paint paint3 = this.b;
+            if (paint3 != null) {
+                paint = paint3;
+            }
+            canvas.drawCircle(z, z2, f5, paint);
         }
+        if (!this.f) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        if (j > 20) {
+            j = 17;
+        }
+        this.c = elapsedRealtime;
+        boolean z3 = this.e;
+        float f6 = this.d;
+        if (z3) {
+            float f7 = (j / 240.0f) + f6;
+            this.d = f7;
+            if (f7 >= 1.0f) {
+                this.d = 1.0f;
+                this.h = -1.0f;
+                this.i = -1.0f;
+                this.j = -1.0f;
+                this.k = -1.0f;
+                this.f = false;
+            }
+            eg2Var = this.m;
+            if (eg2Var == null) {
+                eg2Var.invalidate();
+                if (eg2Var.getParent() != null) {
+                    ((ViewGroup) eg2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        float f8 = f6 - (j / 240.0f);
+        this.d = f8;
+        if (f8 <= 0.0f) {
+            this.d = 0.0f;
+            this.h = -1.0f;
+            this.i = -1.0f;
+            this.j = -1.0f;
+            this.k = -1.0f;
+            this.f = false;
+        }
+        eg2Var = this.m;
+        if (eg2Var == null) {
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

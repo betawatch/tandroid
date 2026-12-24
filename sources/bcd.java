@@ -1,85 +1,223 @@
 // default package
 
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.os.WorkSource;
+import android.util.Log;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class bcd {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
+    public static volatile ScheduledExecutorService n;
+    public static final Object o = new Object();
+    public final Object a;
+    public final PowerManager.WakeLock b;
+    public int c;
+    public ScheduledFuture d;
+    public long e;
+    public final HashSet f;
     public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public sn1 l;
-    public final ArrayList m = new ArrayList();
+    public a4e h;
+    public final vrf i;
+    public final String j;
+    public final HashMap k;
+    public final AtomicInteger l;
+    public final ScheduledExecutorService m;
 
-    public bcd(int i) {
-        this.a = i;
+    public bcd(Context context) {
+        String packageName = context.getPackageName();
+        this.a = new Object();
+        this.c = 0;
+        this.f = new HashSet();
+        this.g = true;
+        this.i = vrf.c;
+        this.k = new HashMap();
+        this.l = new AtomicInteger(0);
+        zkf.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        context.getApplicationContext();
+        WorkSource workSource = null;
+        this.h = null;
+        if ("com.google.android.gms".equals(context.getPackageName())) {
+            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
+        } else {
+            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
+        }
+        PowerManager powerManager = (PowerManager) context.getSystemService("power");
+        if (powerManager == null) {
+            StringBuilder sb = new StringBuilder(29);
+            sb.append((CharSequence) "expected a non-null reference", 0, 29);
+            throw new su2(sb.toString());
+        }
+        this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
+        if (krd.b(context)) {
+            int i = cxb.a;
+            packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
+            if (context.getPackageManager() != null && packageName != null) {
+                try {
+                    ApplicationInfo applicationInfo = lrd.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
+                    if (applicationInfo == null) {
+                        Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
+                    } else {
+                        int i2 = applicationInfo.uid;
+                        workSource = new WorkSource();
+                        krd.a(workSource, i2, packageName);
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
+                }
+            }
+            if (workSource != null) {
+                try {
+                    this.b.setWorkSource(workSource);
+                } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+                    Log.wtf("WakeLock", e.toString());
+                }
+            }
+        }
+        ScheduledExecutorService scheduledExecutorService = n;
+        if (scheduledExecutorService == null) {
+            synchronized (o) {
+                scheduledExecutorService = n;
+                if (scheduledExecutorService == null) {
+                    scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
+                    n = scheduledExecutorService;
+                }
+            }
+        }
+        this.m = scheduledExecutorService;
     }
 
     public final void a() {
-        sn1 sn1Var;
-        if (this.c) {
-            return;
+        this.l.incrementAndGet();
+        synchronized (this.a) {
+            if (!b()) {
+                this.h = a4e.a;
+                this.b.acquire();
+                this.i.getClass();
+                SystemClock.elapsedRealtime();
+            }
+            this.c++;
+            u9e u9eVar = (u9e) this.k.get(null);
+            if (u9eVar == null) {
+                u9eVar = new u9e();
+                this.k.put(null, u9eVar);
+            }
+            u9eVar.a++;
+            this.i.getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = Long.MAX_VALUE - elapsedRealtime > 60000 ? elapsedRealtime + 60000 : Long.MAX_VALUE;
+            if (j > this.e) {
+                this.e = j;
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                }
+                this.d = this.m.schedule(new l3b(this, (byte) 27), 60000L, TimeUnit.MILLISECONDS);
+            }
         }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-        }
-        if (this.i || (sn1Var = this.l) == null) {
-            return;
-        }
-        sn1Var.run();
     }
 
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!hqa.r0 && (webPage = this.h) != null) {
-            return webPage;
+    public final boolean b() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.c > 0;
         }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
+        return z;
     }
 
     public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+        if (this.l.decrementAndGet() < 0) {
+            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
+        }
+        synchronized (this.a) {
+            if (this.k.containsKey(null)) {
+                u9e u9eVar = (u9e) this.k.get(null);
+                if (u9eVar != null) {
+                    int i = u9eVar.a - 1;
+                    u9eVar.a = i;
+                    if (i == 0) {
+                        this.k.remove(null);
+                    }
+                }
+            } else {
+                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+            }
+            e();
         }
     }
 
-    public final void d(qw0 qw0Var) {
-        if (this.c) {
+    public final void d() {
+        HashSet hashSet = this.f;
+        if (hashSet.isEmpty()) {
             return;
         }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            dcd.o(tL_webPage);
-            this.j = null;
+        ArrayList arrayList = new ArrayList(hashSet);
+        hashSet.clear();
+        if (arrayList.size() <= 0) {
+            return;
         }
-        this.i = false;
-        this.d = qw0Var.getUrl();
-        this.e = qw0Var.getProgress();
-        this.f = qw0Var.b;
-        sn1 sn1Var = this.l;
-        if (sn1Var != null) {
-            sn1Var.run();
+        arrayList.get(0).getClass();
+        w5c.o();
+    }
+
+    public final void e() {
+        synchronized (this.a) {
+            if (b()) {
+                if (this.g) {
+                    int i = this.c - 1;
+                    this.c = i;
+                    if (i > 0) {
+                        return;
+                    }
+                } else {
+                    this.c = 0;
+                }
+                d();
+                Iterator it = this.k.values().iterator();
+                while (it.hasNext()) {
+                    ((u9e) it.next()).a = 0;
+                }
+                this.k.clear();
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                    this.d = null;
+                    this.e = 0L;
+                }
+                try {
+                    if (this.b.isHeld()) {
+                        try {
+                            this.b.release();
+                        } catch (RuntimeException e) {
+                            if (!e.getClass().equals(RuntimeException.class)) {
+                                throw e;
+                            }
+                            Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
+                            if (this.h != null) {
+                                this.h = null;
+                            }
+                        }
+                    } else {
+                        Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
+                    }
+                } finally {
+                    if (this.h != null) {
+                        this.h = null;
+                    }
+                }
+            }
         }
-        this.l = dcd.e(qw0Var, new acd(this, (byte) 1));
     }
 }

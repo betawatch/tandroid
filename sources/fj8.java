@@ -1,80 +1,36 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fj8 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ an0 b;
-    public final /* synthetic */ jj8 c;
+public final class fj8 implements wj8 {
+    public final /* synthetic */ p a;
 
-    public fj8(jj8 jj8Var, boolean z, an0 an0Var) {
-        this.c = jj8Var;
-        this.a = z;
-        this.b = an0Var;
+    public fj8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        jj8 jj8Var = this.c;
-        TextureView textureView = jj8Var.j0;
-        if (jj8Var.m0 != null || surfaceTexture == null) {
-            return;
-        }
-        oj4 oj4Var = new oj4(surfaceTexture, jj8Var.D0, jj8Var.I0, jj8Var.x0, this.a, this.b, i, i2);
-        jj8Var.m0 = oj4Var;
-        if (!this.a) {
-            oj4Var.f(jj8Var.K0, jj8Var.L0);
-            oj4 oj4Var2 = jj8Var.m0;
-            Matrix transform = textureView.getTransform(null);
-            int width = textureView.getWidth();
-            int height = textureView.getHeight();
-            fn0 fn0Var = oj4Var2.J;
-            if (fn0Var != null) {
-                Matrix matrix = fn0Var.v;
-                transform.invert(matrix);
-                float f = width;
-                float f2 = height;
-                matrix.preScale(f, f2);
-                matrix.postScale(1.0f / f, 1.0f / f2);
-                fn0Var.c(matrix);
-                oj4Var2.b(false, false, false);
-            }
-        }
-        jj8Var.m0.c(jj8Var);
-        oj4 oj4Var3 = jj8Var.m0;
-        oj4Var3.getClass();
-        oj4Var3.postRunnable(new lj4(oj4Var3, i, i2, (byte) 1));
-        jj8Var.m0.b(true, true, false);
+    @Override // wj8
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        jj8 jj8Var = this.c;
-        oj4 oj4Var = jj8Var.m0;
-        if (oj4Var == null) {
-            return true;
-        }
-        oj4Var.postRunnable(new mj4(oj4Var, (byte) 0));
-        jj8Var.m0 = null;
-        return true;
+    @Override // wj8
+    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.M0 = tLMethod_payments_validateRequestedInfo;
+        pVar.P0(tLMethod_payments_validateRequestedInfo.info);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        jj8 jj8Var = this.c;
-        oj4 oj4Var = jj8Var.m0;
-        if (oj4Var != null) {
-            oj4Var.postRunnable(new lj4(oj4Var, i, i2, (byte) 1));
-            jj8Var.m0.b(false, true, false);
-            jj8Var.m0.postRunnable(new a58(this, (byte) 19));
-        }
+    @Override // wj8
+    public final void b() {
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // wj8
+    public final void a(TL_account.Password password) {
     }
 }

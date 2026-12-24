@@ -1,10 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.hardware.biometrics.BiometricPrompt;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class sl0 extends ql0 {
-    @Override // jq6
-    public final void a(t4e t4eVar) {
-        t4eVar.a(this);
+public abstract class sl0 {
+    public static void a(BiometricPrompt.Builder builder, boolean z) {
+        builder.setConfirmationRequired(z);
+    }
+
+    public static void b(BiometricPrompt.Builder builder, boolean z) {
+        builder.setDeviceCredentialAllowed(z);
     }
 }

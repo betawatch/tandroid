@@ -1,185 +1,98 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_messages_importChatInvite;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class g55 implements y97 {
-    public final oh0 a;
-    public final im0 b;
-    public final k0c c;
-    public final int d;
-    public FrameLayout e;
-    public View f;
-    public mxa h;
-    public boolean n;
+public final /* synthetic */ class g55 implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public g55(oh0 oh0Var, im0 im0Var, k0c k0cVar, int i) {
-        this.a = oh0Var;
-        this.b = im0Var;
-        this.c = k0cVar;
-        this.d = i;
+    public /* synthetic */ g55(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override // y97
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // y97
-    public final void b(mxa mxaVar, t7 t7Var) {
-        boolean z = mxaVar != null;
-        this.n = z;
-        this.e.setVisibility(z ? 4 : 0);
-    }
-
-    @Override // y97
-    public final boolean c(t7 t7Var, RectF rectF) {
-        int i = this.d;
-        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
-        return true;
-    }
-
-    public final boolean d(FrameLayout frameLayout, View view, mxa mxaVar, g16 g16Var) {
-        FrameLayout frameLayout2;
-        if (mxaVar == null || mxaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(g16Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
-            return false;
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        TLRPC.Updates updates = null;
+        long j = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((ii) obj3).a(((m55) obj4).b(j), (TLRPC.TL_error) obj2);
+                break;
+            case 1:
+                l96 l96Var = (l96) obj4;
+                TLMethod_messages_importChatInvite tLMethod_messages_importChatInvite = (TLMethod_messages_importChatInvite) obj3;
+                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
+                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
+                    pq7.v1(l96Var.a).d4(updates, false);
+                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
+                    cn.g3(new g96(l96Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
+                }
+                cn.g3(new xi5((Object) l96Var, (Object) tL_error, (Object) updates, (Object) tLMethod_messages_importChatInvite, (byte) 7));
+                break;
+            case 2:
+                pq7 pq7Var = (pq7) obj4;
+                vt2 vt2Var = (vt2) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (bool != null) {
+                    pq7Var.i3(0, j, true);
+                }
+                vt2Var.a(bool, tL_error2);
+                break;
+            case 3:
+                pq7 pq7Var2 = (pq7) obj4;
+                vt2 vt2Var2 = (vt2) obj3;
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (bool2 != null) {
+                    pq7Var2.i3(0, j, true);
+                }
+                vt2Var2.a(bool2, tL_error3);
+                break;
+            case 4:
+                xu6 xu6Var = (xu6) obj3;
+                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                ((ef) obj4).dismiss();
+                if (tL_error4 == null) {
+                    xu6Var.a(Long.valueOf(j), auth_authorization, null);
+                    break;
+                } else {
+                    xu6Var.a(Long.valueOf(j), null, tL_error4.text);
+                    break;
+                }
+            case 5:
+                yu9 yu9Var = (yu9) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                pdb pdbVar = (pdb) obj;
+                l31 l31Var = (l31) obj2;
+                l31Var.d();
+                ygb.u(yu9Var.a, pdbVar.a).f(pdbVar.b, tL_starGiftUnique, this.b, null, true, new o((Object) yu9Var, (Object) l31Var, (Object) tL_starGiftUnique, (byte) 27));
+                break;
+            default:
+                ((nib) obj4).U0((htc) obj3, this.b, (Boolean) obj, (String) obj2);
+                break;
         }
-        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
-            frameLayout2.setVisibility(0);
-        }
-        this.e = frameLayout;
-        this.f = view;
-        this.h = mxaVar;
-        g16Var.p = new gy0(mxaVar, (byte) 2);
-        mxaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) g16Var.H);
-        return true;
     }
 
-    @Override // y97
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // y97
-    public final boolean f(t7 t7Var) {
-        return false;
-    }
-
-    @Override // y97
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // y97
-    public final int getButtonsGlassBackgroundColor() {
-        return this.b.j();
-    }
-
-    @Override // y97
-    public final im0 getButtonsGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override // y97
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // y97
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // y97
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // y97
-    public final im0 getMenuGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override // y97
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override // y97
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // y97
-    public final k0c getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override // y97
-    public final int getMenuRise() {
-        return bm.M(8.0f);
-    }
-
-    @Override // y97
-    public final int getMenuShiftX() {
-        return 0;
-    }
-
-    @Override // y97
-    public final int getMenuShiftY() {
-        return 0;
-    }
-
-    @Override // y97
-    public final View getMenuView() {
-        return this.f;
-    }
-
-    @Override // y97
-    public final mxa getOpenMenuOverlay() {
-        if (this.n) {
-            return this.h;
-        }
-        return null;
-    }
-
-    @Override // y97
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // y97
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // y97
-    public final boolean j(t7 t7Var) {
-        return true;
-    }
-
-    @Override // y97
-    public final qm0 k(mxa mxaVar) {
-        qm0 c = this.a.e.c(mxaVar, null, false);
-        c.q(this.b);
-        vu8.s(c, bm.M(23.0f), 6.0f);
-        return c;
-    }
-
-    @Override // y97
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // y97
-    public final void setMenuGlassFrostedProgress(float f) {
-        v55 v55Var = this.a.f;
-        if (v55Var != null) {
-            v55Var.l(f);
-        }
+    public /* synthetic */ g55(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

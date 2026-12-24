@@ -1,39 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class e34 extends ImageView {
-    public final /* synthetic */ n54 a;
+public final class e34 extends bmf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e34(n54 n54Var, Context context) {
-        super(context);
-        this.a = n54Var;
+    public /* synthetic */ e34(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        o44 o44Var;
-        int action = motionEvent.getAction();
-        n54 n54Var = this.a;
-        if (action == 0) {
-            n54Var.Q1 = true;
-            n54Var.R1 = false;
-            bm.h3(new d33((Object) n54Var, xw7.U5, (byte) 6), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            n54Var.Q1 = false;
-            if (!n54Var.R1 && (o44Var = n54Var.u1) != null && o44Var.l()) {
-                try {
-                    n54Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
+    @Override // bmf
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((h34) obj).m3 = false;
+                break;
+            case 1:
+                ((c18) obj).m2();
+                break;
+            case 2:
+                ((kh9) obj).w = false;
+                break;
+            default:
+                ((xja) obj).B1 = false;
+                break;
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+    }
+
+    @Override // bmf
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((h34) obj).m3 = true;
+                break;
+            case 3:
+                ((xja) obj).B1 = true;
+                break;
+        }
     }
 }

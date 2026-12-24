@@ -1,53 +1,7 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fyc implements n4 {
-    public final /* synthetic */ hyc a;
-
-    public fyc(hyc hycVar) {
-        this.a = hycVar;
-    }
-
-    public final void a() {
-        hyc hycVar = this.a;
-        if (hycVar.p0 != 17) {
-            if (hycVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                hycVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    hycVar.i(new hsc(this, (byte) 14));
-                    return;
-                }
-                return;
-            }
-        }
-        Intent intent = new Intent(hycVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", hycVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", hycVar.U0);
-        intent.putExtra("can_video_call", hycVar.U0);
-        intent.putExtra("account", hycVar.a);
-        try {
-            hycVar.b.startService(intent);
-        } catch (Throwable th) {
-            zf4.g(th, true);
-        }
-    }
-
-    public final void b() {
-        hyc hycVar = this.a;
-        if (hycVar.p0 == 17) {
-            hycVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            hycVar.u0.b();
-        }
-    }
+public interface fyc {
+    void a(Object obj, Object obj2, Object obj3);
 }

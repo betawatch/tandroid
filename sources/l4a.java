@@ -1,9 +1,22 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.graphics.Canvas;
+import android.graphics.drawable.RippleDrawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class l4a extends hvc {
-    public final LinkedHashMap b = new LinkedHashMap();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class l4a extends RippleDrawable {
+    @Override // android.graphics.drawable.RippleDrawable, android.graphics.drawable.LayerDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int save = canvas.save();
+        try {
+            try {
+                super.draw(canvas);
+            } catch (Exception e) {
+                tk4.e("probably forgot to put setCallback", e);
+            }
+        } finally {
+            canvas.restoreToCount(save);
+        }
+    }
 }

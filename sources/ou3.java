@@ -1,15 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface ou3 {
-    void I(int i, f77 f77Var);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ou3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xu3 b;
 
-    void N(int i, f77 f77Var, bm2 bm2Var);
+    public /* synthetic */ ou3(xu3 xu3Var, byte b) {
+        this.a = b;
+        this.b = xu3Var;
+    }
 
-    void a(int i, f77 f77Var, Exception exc);
-
-    void n(int i, f77 f77Var, int i2);
-
-    void y(int i, f77 f77Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xu3 xu3Var = this.b;
+        switch (b) {
+            case 0:
+                xu3Var.h = true;
+                xu3Var.d(null);
+                break;
+            case 1:
+                xu3Var.d(null);
+                break;
+            case 2:
+                xu3Var.d(null);
+                break;
+            default:
+                xu3Var.f(2, "I recorded it this morning on my way to the office.");
+                break;
+        }
+    }
 }

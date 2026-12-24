@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class TLMethod_upload_reuploadCdnFile extends TLMethod<Vector<TLRPC.TL_fileHash>> {
     public byte[] file_token;
@@ -14,7 +14,7 @@ public class TLMethod_upload_reuploadCdnFile extends TLMethod<Vector<TLRPC.TL_fi
 
     @Override // org.telegram.tgnet.TLMethod
     public Vector<TLRPC.TL_fileHash> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new xtb((byte) 20));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new u1c((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLObject

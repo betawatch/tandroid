@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class pze {
-    public static de4 a(long j, int i, long j2, float f, float f2, float f3, float f4, ce4 ce4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 <= 0.0f || max >= min) {
-            return null;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pze extends a0f {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public pze(String str, String str2) {
+        super(new dze(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        if (charArray.length == 64) {
+            return;
         }
-        float f6 = f2 - f;
-        if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new de4(j, i, j2, max - f, min - f, f6, f5, ce4Var);
-        }
-        return null;
+        qf8.d();
+        throw null;
     }
 
-    public static String b(String str, boolean z) {
-        if (str == null) {
-            return null;
+    @Override // a0f
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        vtf.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            dze dzeVar = this.a;
+            char[] cArr = dzeVar.b;
+            char[] cArr2 = dzeVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
         }
-        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
-        String lowerCase2 = str.toLowerCase();
-        if (str.startsWith("@") || lowerCase.equals("tg")) {
-            return "in_app";
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
         }
-        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
-            return null;
-        }
-        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
     }
 }

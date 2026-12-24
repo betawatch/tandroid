@@ -1,49 +1,27 @@
 // default package
 
-import java.util.List;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class n90 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public long g;
-    public String h;
-    public List i;
-    public byte j;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class n90 {
+    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
 
-    public final o90 a() {
-        String str;
-        if (this.j == 63 && (str = this.b) != null) {
-            return new o90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
+    public static void a(File file, ArrayList arrayList) {
+        File[] listFiles;
+        if (file == null || (listFiles = file.listFiles()) == null) {
+            return;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" pid");
+        for (File file2 : listFiles) {
+            if (file2.isDirectory()) {
+                a(file2, arrayList);
+            } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
+                arrayList.add(new m90(file2));
+            }
         }
-        if (this.b == null) {
-            sb.append(" processName");
-        }
-        if ((this.j & 2) == 0) {
-            sb.append(" reasonCode");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" pss");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" rss");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" timestamp");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
     }
 }

@@ -1,40 +1,26 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g13 implements FilenameFilter {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class g13 extends o8 {
+    public final /* synthetic */ l13 p;
 
-    public /* synthetic */ g13(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g13(l13 l13Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = l13Var;
     }
 
-    @Override // java.io.FilenameFilter
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                return str.startsWith("event") && !str.endsWith("_");
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        p13 p13Var = this.p.a;
+        p13Var.k = null;
+        p13Var.K = false;
+        if (p13Var.R) {
+            p13Var.b();
         }
     }
 }

@@ -1,69 +1,35 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class h8d implements View.OnClickListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class h8d implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m8d b;
+    public final /* synthetic */ k8d b;
 
-    public /* synthetic */ h8d(m8d m8dVar, byte b) {
+    public /* synthetic */ h8d(k8d k8dVar, byte b) {
         this.a = b;
-        this.b = m8dVar;
+        this.b = k8dVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        m8d m8dVar = this.b;
+        k8d k8dVar = this.b;
         switch (b) {
             case 0:
-                if (m8dVar.y != null) {
-                    bm.x1(m8dVar.O);
-                    m8dVar.m0(m8dVar.y, null);
-                    break;
-                }
-                break;
-            case 1:
-                if (m8dVar.y != null) {
-                    bm.x1(m8dVar.O);
-                    m8dVar.m0(m8dVar.y, null);
-                    break;
-                }
-                break;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) m8dVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(m8dVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            m8dVar.O.setText(coerceToText.toString().trim());
-                            n7 n7Var = m8dVar.O;
-                            n7Var.setSelection(n7Var.length());
-                            break;
-                        } else {
-                            m8dVar.T = false;
-                            m8dVar.q0(true);
-                            break;
-                        }
-                    } else {
-                        m8dVar.T = false;
-                        m8dVar.q0(true);
-                        break;
-                    }
-                } else {
-                    m8dVar.T = false;
-                    m8dVar.q0(true);
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = k8dVar.d;
+                layoutParams.x = (int) floatValue;
+                cn.R3(k8dVar.c, k8dVar.a, layoutParams);
                 break;
             default:
-                m8dVar.i0();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = k8dVar.d;
+                layoutParams2.y = (int) floatValue2;
+                cn.R3(k8dVar.c, k8dVar.a, layoutParams2);
                 break;
         }
     }

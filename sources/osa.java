@@ -1,43 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class osa {
+    public static final nsa Companion = new nsa();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class osa implements lqa {
-    public final /* synthetic */ kua a;
-
-    public osa(kua kuaVar) {
-        this.a = kuaVar;
-    }
-
-    @Override // lqa
-    public final void a(TLRPC.WebPage webPage, fc7 fc7Var) {
-        kua kuaVar = this.a;
-        ly3.E0(kuaVar.h1, fc7Var, kuaVar.d1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override // lqa
-    public final boolean b() {
-        return !this.a.o1;
-    }
-
-    @Override // lqa
-    public final void c(String str, boolean z) {
-        kua kuaVar = this.a;
-        e eVar = kuaVar.h1;
-        if (!z) {
-            kuaVar.e1(str);
-            return;
+    public /* synthetic */ osa(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            wkf.a(i, 15, msa.a.d());
+            throw null;
         }
-        ry0 j = vu8.j(eVar.getParentActivity(), false, 1, null);
-        j.O = str;
-        j.P = false;
-        CharSequence[] charSequenceArr = {wi6.M0(2131747410, "Open"), wi6.M0(2131751723, "Copy")};
-        ii iiVar = new ii((Object) this, (Object) str, (byte) 13);
-        j.L = charSequenceArr;
-        j.K = iiVar;
-        eVar.showDialog(j);
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof osa)) {
+            return false;
+        }
+        osa osaVar = (osa) obj;
+        return q46.a(this.a, osaVar.a) && q46.a(this.b, osaVar.b) && this.c == osaVar.c && this.d == osaVar.d;
+    }
+
+    public final int hashCode() {
+        int k = (ax2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return k + ((int) (j ^ (j >>> 32)));
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public osa(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

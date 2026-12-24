@@ -1,76 +1,45 @@
 // default package
 
-import java.security.MessageDigest;
-import java.util.Arrays;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wr6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zr6 b;
-    public final /* synthetic */ xr6 c;
-    public final /* synthetic */ byte[] d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wr6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ev6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ wr6(zr6 zr6Var, xr6 xr6Var, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = zr6Var;
-        this.c = xr6Var;
-        this.d = bArr;
+    public /* synthetic */ wr6(ev6 ev6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = ev6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    private final void a() {
-        byte[] bArr;
-        zr6 zr6Var = this.b;
-        xr6 xr6Var = this.c;
-        byte[] bArr2 = this.d;
-        synchronized (zr6Var) {
-            if (xr6Var.e) {
-                byte[] bArr3 = (byte[]) zr6Var.p.get(Long.valueOf(xr6Var.c));
-                try {
-                    bArr = MessageDigest.getInstance("SHA-256").digest(bArr2);
-                } catch (Exception unused) {
-                    bArr = new byte[0];
-                }
-                if (Arrays.equals(bArr3, bArr)) {
-                    zr6Var.m(xr6Var, bArr2);
-                } else {
-                    zr6Var.k = false;
-                    zr6Var.d(xr6Var, "RETRY_CDN_HASH");
-                }
-            }
-        }
-    }
-
-    private final void b() {
-        zr6 zr6Var = this.b;
-        xr6 xr6Var = this.c;
-        byte[] bArr = this.d;
-        synchronized (zr6Var) {
-            if (xr6Var.e) {
-                zr6Var.i(xr6Var, bArr, false);
-            }
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
         switch (this.a) {
             case 0:
-                a();
-                return;
-            case 1:
-                b();
-                return;
+                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                break;
             default:
-                zr6 zr6Var = this.b;
-                xr6 xr6Var = this.c;
-                byte[] bArr = this.d;
-                synchronized (zr6Var) {
-                    if (xr6Var.e) {
-                        zr6Var.i(xr6Var, bArr, true);
-                    }
-                }
-                return;
+                this.b.K1(this.c, this.d, this.e, this.f, (taa) obj);
+                break;
         }
+    }
+
+    public /* synthetic */ wr6(ev6 ev6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = ev6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

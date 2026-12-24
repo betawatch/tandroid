@@ -1,44 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class zkf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = clf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    vi6.i(nu9.k(i2, "negative size: "));
-                    return;
-                }
-                a = clf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        wo6.j(str);
+    }
+
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        qf8.d();
+    }
+
+    public static void c(boolean z, String str, Object... objArr) {
+        if (!z) {
+            throw new IllegalArgumentException(String.format(str, objArr));
         }
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            xu3.e(d(i, i2, "index"));
+    public static void d(Handler handler) {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != handler.getLooper()) {
+            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
+            String name2 = handler.getLooper().getThread().getName();
+            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
+            yz6.v(sb, "Must be called on ", name2, " thread, but got ", name);
+            w5c.k(sb, ".");
         }
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : clf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public static void e(String str) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            return;
+        }
+        w5c.h(str);
+    }
+
+    public static void f(String str) {
+        if (TextUtils.isEmpty(str)) {
+            wo6.j("Given String is empty or null");
         }
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return clf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static void g(String str, String str2) {
+        if (TextUtils.isEmpty(str)) {
+            wo6.j(str2);
         }
-        if (i2 >= 0) {
-            return clf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+    }
+
+    public static void h(Object obj) {
+        if (obj != null) {
+            return;
         }
-        vi6.i(nu9.k(i2, "negative size: "));
-        return null;
+        uod.j("null reference");
+    }
+
+    public static void i(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        uod.j(str);
+    }
+
+    public static void j(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        w5c.h(str);
+    }
+
+    public static void k(boolean z) {
+        if (z) {
+            return;
+        }
+        w5c.e();
     }
 }

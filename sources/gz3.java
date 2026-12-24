@@ -1,203 +1,31 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gz3 implements dz2 {
-    @Override // dz2
-    public final boolean B() {
-        return false;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gz3 {
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final SparseArray j;
 
-    @Override // dz2
-    public final boolean C(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // dz2
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // dz2
-    public final g16 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // dz2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // dz2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // dz2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // dz2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // dz2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // dz2
-    public final boolean j() {
-        return true;
-    }
-
-    @Override // dz2
-    public final boolean k(int i) {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // dz2
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // dz2
-    public final fc7 y() {
-        return null;
-    }
-
-    @Override // dz2
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // dz2
-    public final void N() {
-    }
-
-    @Override // dz2
-    public final void P() {
-    }
-
-    @Override // dz2
-    public final void q() {
-    }
-
-    @Override // dz2
-    public final void r() {
-    }
-
-    @Override // dz2
-    public final void A(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void K(iia iiaVar) {
-    }
-
-    @Override // dz2
-    public final void S(String str) {
-    }
-
-    @Override // dz2
-    public final void m(String str) {
-    }
-
-    @Override // dz2
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void s(TLRPC.Document document) {
-    }
-
-    @Override // dz2
-    public final void w(String str) {
-    }
-
-    @Override // dz2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // dz2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // dz2
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // dz2
-    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
-    }
-
-    @Override // dz2
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // dz2
-    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public gz3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = sparseArray;
     }
 }

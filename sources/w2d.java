@@ -1,61 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w2d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s8b b;
+    public final /* synthetic */ ye3 c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class w2d extends s5d {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w2d(j7d j7dVar, Context context, j6d j6dVar) {
-        super(context, j6dVar, 0);
-        this.F = j7dVar;
+    public /* synthetic */ w2d(s8b s8bVar, ye3 ye3Var, byte b) {
+        this.a = b;
+        this.b = s8bVar;
+        this.c = ye3Var;
     }
 
-    @Override // s5d
-    public final void a() {
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                x2d x2dVar = (x2d) obj;
-                x2dVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                x2dVar.a.invalidate();
+                s8b s8bVar = this.b;
+                ye3 ye3Var = this.c;
+                x2d x2dVar = (x2d) s8bVar.c;
+                String str = ayc.a;
+                nf3 nf3Var = ((ud4) x2dVar).a.s;
+                pl U = nf3Var.U();
+                nf3Var.V(U, 1015, new jf3(U, ye3Var, (byte) 28));
                 break;
             default:
-                setPaused(true);
-                setVisibility(8);
-                ((j7d) obj).a.setVisibility(0);
-                break;
-        }
-    }
-
-    @Override // s5d, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.E) {
-            case 1:
-                ImageView imageView = ((j7d) this.F).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    break;
+                s8b s8bVar2 = this.b;
+                ye3 ye3Var2 = this.c;
+                synchronized (ye3Var2) {
                 }
-                break;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
+                x2d x2dVar2 = (x2d) s8bVar2.c;
+                String str2 = ayc.a;
+                ae4 ae4Var = ((ud4) x2dVar2).a;
+                nf3 nf3Var2 = ae4Var.s;
+                pl R = nf3Var2.R((fd7) nf3Var2.d.e);
+                nf3Var2.V(R, 1020, new wq2(R, ye3Var2, (byte) 18));
+                ae4Var.S = null;
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w2d(x2d x2dVar, Context context, t2d t2dVar) {
-        super(context, t2dVar, 2);
-        this.F = x2dVar;
     }
 }

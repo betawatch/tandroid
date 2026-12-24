@@ -1,147 +1,34 @@
 // default package
 
-import android.net.Uri;
-import java.io.InterruptedIOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import android.graphics.RectF;
+import java.util.function.IntSupplier;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class b79 implements vh6 {
-    public final /* synthetic */ e79 E;
-    public final Uri b;
-    public final udb c;
-    public final b57 d;
-    public final e79 e;
-    public final cu2 f;
-    public volatile boolean n;
-    public long s;
-    public wec x;
-    public boolean y;
-    public final b31 h = new b31();
-    public boolean r = true;
-    public final long a = qh6.h.getAndIncrement();
-    public da3 w = b(0, null);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b79 implements IntSupplier {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f38 b;
 
-    public b79(e79 e79Var, Uri uri, x93 x93Var, b57 b57Var, e79 e79Var2, cu2 cu2Var) {
-        this.E = e79Var;
-        this.b = uri;
-        this.c = new udb(x93Var);
-        this.d = b57Var;
-        this.e = e79Var2;
-        this.f = cu2Var;
+    public /* synthetic */ b79(f38 f38Var, byte b) {
+        this.a = b;
+        this.b = f38Var;
     }
 
-    @Override // vh6
-    public final void a() {
-        p93 p93Var;
-        za4 za4Var;
-        int i;
-        int i2 = 0;
-        String str = null;
-        while (i2 == 0 && !this.n) {
-            try {
-                long j = this.h.a;
-                da3 b = b(j, str);
-                this.w = b;
-                long open = this.c.open(b);
-                if (this.n) {
-                    return;
+    @Override // java.util.function.IntSupplier
+    public final int getAsInt() {
+        byte b = this.a;
+        f38 f38Var = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                t99 t99Var = ((ProfileActivity) f38Var).g1;
+                if (t99Var == null || !t99Var.c) {
+                    return 0;
                 }
-                List list = (List) this.c.a.getResponseHeaders().get("ETag");
-                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
-                if (open != -1) {
-                    open += j;
-                    e79 e79Var = this.E;
-                    e79Var.I.post(new y69(e79Var, (byte) 0));
-                }
-                long j2 = open;
-                this.E.K = ps5.d(this.c.a.getResponseHeaders());
-                udb udbVar = this.c;
-                ps5 ps5Var = this.E.K;
-                if (ps5Var == null || (i = ps5Var.f) == -1) {
-                    p93Var = udbVar;
-                } else {
-                    p93Var = new ns5(udbVar, i, this);
-                    wec A = this.E.A(new d79(0, true));
-                    this.x = A;
-                    A.g(e79.m0);
-                }
-                this.d.Y(p93Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
-                if (this.E.K != null && (za4Var = (za4) this.d.c) != null) {
-                    za4 a = za4Var.a();
-                    if (a instanceof ip7) {
-                        ((ip7) a).t = true;
-                    }
-                }
-                if (this.r) {
-                    b57 b57Var = this.d;
-                    long j3 = this.s;
-                    za4 za4Var2 = (za4) b57Var.c;
-                    za4Var2.getClass();
-                    za4Var2.d(j, j3);
-                    this.r = false;
-                }
-                while (i2 == 0 && !this.n) {
-                    try {
-                        cu2 cu2Var = this.f;
-                        synchronized (cu2Var) {
-                            while (!cu2Var.b) {
-                                cu2Var.a.getClass();
-                                cu2Var.wait();
-                            }
-                        }
-                        b57 b57Var2 = this.d;
-                        b31 b31Var = this.h;
-                        za4 za4Var3 = (za4) b57Var2.c;
-                        za4Var3.getClass();
-                        sd3 sd3Var = (sd3) b57Var2.d;
-                        sd3Var.getClass();
-                        i2 = za4Var3.b(sd3Var, b31Var);
-                        long O = this.d.O();
-                        if (O > this.E.s + j) {
-                            this.f.d();
-                            e79 e79Var2 = this.E;
-                            e79Var2.I.post(e79Var2.H);
-                            j = O;
-                        }
-                    } catch (InterruptedException unused) {
-                        throw new InterruptedIOException();
-                    }
-                }
-                if (i2 == 1) {
-                    i2 = 0;
-                } else if (this.d.O() != -1) {
-                    this.h.a = this.d.O();
-                }
-                pve.a(this.c);
-            } finally {
-                if (i2 != 1 && this.d.O() != -1) {
-                    this.h.a = this.d.O();
-                }
-                pve.a(this.c);
-            }
+                return t99Var.f;
+            default:
+                return or2.f(((f9a) f38Var).X, -1290001879, 1375731712);
         }
-    }
-
-    public final da3 b(long j, String str) {
-        Map map = e79.l0;
-        if (str != null && !str.startsWith("W/")) {
-            kq kqVar = new kq(4);
-            kqVar.y(map.entrySet());
-            kqVar.x("If-Range", str);
-            map = kqVar.e();
-        }
-        Map map2 = Collections.EMPTY_MAP;
-        String str2 = this.E.r;
-        Uri uri = this.b;
-        vaf.l(uri, "The uri must be set.");
-        return new da3(uri, 1, null, map, j, -1L, str2, 6);
-    }
-
-    @Override // vh6
-    public final void c() {
-        this.n = true;
     }
 }

@@ -1,121 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xo2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public byte c;
-    public int d;
-    public final /* synthetic */ dp2 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class xo2 extends wo2 {
+    public SpannableStringBuilder c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xo2(dp2 dp2Var, Context context) {
-        super(context);
-        this.e = dp2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
+    @Override // wo2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanEnd(obj) : spannableStringBuilder.getSpanEnd(obj);
     }
 
-    public final void a() {
-        int argb;
-        int argb2;
-        byte b = this.c;
-        dp2 dp2Var = this.e;
-        if (b != 1) {
-            int i = dp2Var.l1;
-            if (b != 2) {
-                argb = Color.argb(xw7.d4, 0, Color.green(i), Color.blue(dp2Var.l1));
-                argb2 = Color.argb(xw7.d4, xw7.d4, Color.green(dp2Var.l1), Color.blue(dp2Var.l1));
-            } else {
-                argb = Color.argb(xw7.d4, Color.red(i), Color.green(dp2Var.l1), 0);
-                argb2 = Color.argb(xw7.d4, Color.red(dp2Var.l1), Color.green(dp2Var.l1), xw7.d4);
-            }
-        } else {
-            argb = Color.argb(xw7.d4, Color.red(dp2Var.l1), 0, Color.blue(dp2Var.l1));
-            argb2 = Color.argb(xw7.d4, Color.red(dp2Var.l1), xw7.d4, Color.blue(dp2Var.l1));
-        }
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
+    @Override // wo2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanFlags(obj) : spannableStringBuilder.getSpanFlags(obj);
     }
 
-    public final void b(float f) {
-        int argb;
-        float M = bm.M(6.0f);
-        float a = u7f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        byte b = this.c;
-        dp2 dp2Var = this.e;
-        if (b != 1) {
-            int i = dp2Var.l1;
-            argb = b != 2 ? Color.argb(xw7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(dp2Var.l1)) : Color.argb(xw7.d4, Color.red(i), Color.green(dp2Var.l1), (int) (a * 255.0f));
-        } else {
-            argb = Color.argb(xw7.d4, Color.red(dp2Var.l1), (int) (a * 255.0f), Color.blue(dp2Var.l1));
-        }
-        dp2Var.A0(fp2.p(argb, Color.alpha(dp2Var.l1)), 4);
-        invalidate();
+    @Override // wo2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanStart(obj) : spannableStringBuilder.getSpanStart(obj);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int green;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = bm.M(6.0f);
-        RectF rectF = bm.P;
-        rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
-        byte b = this.c;
-        dp2 dp2Var = this.e;
-        if (b != 1) {
-            int i = dp2Var.l1;
-            green = b != 2 ? Color.red(i) : Color.blue(i);
-        } else {
-            green = Color.green(dp2Var.l1);
-        }
-        float f = green / 255.0f;
-        float M2 = bm.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        k58.I1(max, height, strokeWidth, this.d, canvas);
+    @Override // wo2, android.text.SpannableString, android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpans(i, i2, cls) : spannableStringBuilder.getSpans(i, i2, cls);
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            } else if (actionMasked != 2) {
-                if (actionMasked == 3) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
-                }
-            }
-            return true;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+    @Override // wo2, android.text.SpannableString, android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.nextSpanTransition(i, i2, cls) : spannableStringBuilder.nextSpanTransition(i, i2, cls);
     }
 }

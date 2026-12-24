@@ -1,16 +1,18 @@
 // default package
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final class my9 {
-    public final ByteBuffer a;
-    public final MediaCodec.BufferInfo b;
+    public static final my9 e = new my9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public my9(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = byteBuffer;
-        this.b = bufferInfo;
+    public my9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

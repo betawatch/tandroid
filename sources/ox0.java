@@ -1,51 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ox0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ by0 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ox0 extends gq3 {
+    public final /* synthetic */ boolean[] M4;
+    public final /* synthetic */ jy0 N4;
+    public final /* synthetic */ my0 O4;
 
-    public ox0(by0 by0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = by0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ox0(my0 my0Var, Bundle bundle, boolean[] zArr, jy0 jy0Var) {
+        super(bundle);
+        this.O4 = my0Var;
+        this.M4 = zArr;
+        this.N4 = jy0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        by0 by0Var = this.f;
-        tx0 tx0Var = by0Var.E;
-        yx0 yx0Var = by0Var.Y;
-        sx0 sx0Var = by0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        by0Var.i0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    @Override // gq3, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.M4;
+        if (zArr[0]) {
+            return;
         }
-        by0Var.h0 = floatValue;
-        yx0Var.setAlpha(1.0f - floatValue);
-        yx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * by0Var.h0);
-        float f = this.b;
-        float f2 = by0Var.i0;
-        float f3 = this.c;
-        sx0Var.setTranslationY(bm.V1(f, f3, f2));
-        sx0Var.setTranslationX(bm.V1(this.d, 0.0f, by0Var.i0));
-        by0Var.n0.setTranslationX(bm.V1(this.e, 0.0f, by0Var.i0));
-        by0Var.o0.setAlpha(by0Var.h0);
-        by0Var.f.invalidate();
-        tx0Var.setViewPortHeightOffset(sx0Var.getTranslationY() - f3);
-        tx0Var.l(false, false);
-        by0Var.H();
+        zArr[0] = true;
+        try {
+            jSONObject = new JSONObject();
+        } catch (Exception unused) {
+            jSONObject = null;
+        }
+        this.O4.u(this.N4, "requested_chat_failed", jSONObject);
     }
 }

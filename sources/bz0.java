@@ -1,108 +1,132 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import java.io.File;
+import org.telegram.messenger.NotificationRepeat;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bz0 extends ia4 {
-    public final RectF o;
-    public final Rect p;
-    public final /* synthetic */ dz0 q;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bz0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bz0(dz0 dz0Var, dz0 dz0Var2) {
-        super(dz0Var2);
-        this.q = dz0Var;
-        this.o = new RectF();
-        this.p = new Rect();
+    public /* synthetic */ bz0(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // ia4
-    public final int g(float f, float f2) {
-        az0 c;
-        dz0 dz0Var = this.q;
-        if (!dz0Var.b) {
-            return -1;
-        }
-        ArrayList<cz0> tabs = dz0Var.getTabs();
-        if (tabs.isEmpty() || (c = dz0Var.c(tabs.get(0))) == null) {
-            return -1;
-        }
-        float c2 = c.c();
-        RectF rectF = this.o;
-        dz0Var.d(rectF, c2);
-        Rect bounds = c.l.getBounds();
-        if (bounds.isEmpty() || !bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
-            return rectF.contains(f, f2) ? 1 : -1;
-        }
-        return 2;
-    }
-
-    @Override // ia4
-    public final void h(ArrayList arrayList) {
-        dz0 dz0Var = this.q;
-        if (dz0Var.b) {
-            ArrayList<cz0> tabs = dz0Var.getTabs();
-            if (tabs.isEmpty() || dz0Var.c(tabs.get(0)) == null) {
-                return;
-            }
-            arrayList.add(1);
-            arrayList.add(2);
-        }
-    }
-
-    @Override // ia4
-    public final boolean k(int i, int i2) {
-        if (i2 == 16) {
-            dz0 dz0Var = this.q;
-            ArrayList<cz0> tabs = dz0Var.getTabs();
-            if (!tabs.isEmpty()) {
-                cz0 cz0Var = tabs.get(0);
-                if (i == 1) {
-                    dz0Var.b();
-                    return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        File R0;
+        wod wodVar;
+        byte b = this.a;
+        char c = 1;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                x57.e0(i).I0(false, true, null);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onUpdate$13(i);
+                break;
+            case 2:
+                ConnectionsManager.lambda$onSessionCreated$14(i);
+                break;
+            case 3:
+                ConnectionsManager.lambda$onLogout$16(i);
+                break;
+            case 4:
+                try {
+                    et7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
                 }
-                if (i == 2) {
-                    dz0Var.g(cz0Var, new hn0((byte) 2));
-                    return true;
+            case 5:
+                String str = LaunchActivity.J1;
+                a.I = true;
+                a.K = 0L;
+                if (VoIPService.getSharedInstance() == null) {
+                    pq7.v1(i).f4 = false;
+                    break;
                 }
-            }
-        }
-        return false;
-    }
-
-    @Override // ia4
-    public final void l(int i, v4 v4Var) {
-        dz0 dz0Var = this.q;
-        ArrayList<cz0> tabs = dz0Var.getTabs();
-        cz0 cz0Var = tabs.isEmpty() ? null : tabs.get(0);
-        az0 c = cz0Var == null ? null : dz0Var.c(cz0Var);
-        v4Var.i("android.widget.Button");
-        v4Var.b(s4.e);
-        Rect rect = this.p;
-        if (c == null) {
-            rect.set(0, 0, 1, 1);
-            v4Var.h(rect);
-            v4Var.j("");
-            v4Var.p(false);
-            return;
-        }
-        float c2 = c.c();
-        RectF rectF = this.o;
-        dz0Var.d(rectF, c2);
-        String b = cz0Var.b() != null ? cz0Var.b() : "";
-        if (i != 2) {
-            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? wi6.M0(2131747410, null) : o40.l(new StringBuilder(wi6.M0(2131747410, null)), ", ", b));
-        } else {
-            Rect bounds = c.l.getBounds();
-            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
-            v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? wi6.M0(2131751997, null) : o40.l(new StringBuilder(wi6.M0(2131751997, null)), ", ", b));
+                break;
+            case 6:
+                j38.f(i).k(29, new Object[0]);
+                break;
+            case 7:
+                int i2 = NotificationRepeat.a;
+                h58.o0.b(new v48(h58.n(i), c == true ? 1 : 0));
+                break;
+            case 8:
+                OpusDred.lambda$prefetch$5(i);
+                break;
+            case 9:
+                OpusDred.lambda$prefetch$6(i);
+                break;
+            case 10:
+                OpusDred.download(i);
+                break;
+            case 11:
+                OpusDred.lambda$prefetch$3(i);
+                break;
+            case 12:
+                PushListenerController.lambda$processRemoteMessage$3(i);
+                break;
+            case 13:
+                PushListenerController.lambda$processRemoteMessage$4(i);
+                break;
+            case 14:
+                long j = i - 864000;
+                try {
+                    R0 = cn.R0();
+                } catch (Throwable th) {
+                    tk4.g(th, true);
+                }
+                if (R0 != null) {
+                    Utilities.clearDir(R0.getAbsolutePath(), 0, j, false);
+                    SharedPreferences.Editor edit = pq7.f1().edit();
+                    edit.putInt("lastLogsCheckTime", yxa.G);
+                    edit.apply();
+                    break;
+                }
+                break;
+            case 15:
+                x57.e0(i).E(5);
+                break;
+            case 16:
+                boolean z = yxa.a;
+                yxa.B0 = i == 1;
+                pq7.f1().edit().putBoolean("compactMode", yxa.B0).apply();
+                l8c.j(false, false);
+                j38.e().k(j38.I4, new Object[0]);
+                break;
+            case 17:
+                String o = ds1.o(i, "/");
+                ood.y(o, ood.b.keySet());
+                ood.y(o, ood.c.keySet());
+                ood.y(o, ood.d.keySet());
+                break;
+            default:
+                ood.y(i + "/", ood.b.keySet());
+                for (lod lodVar : ood.a.values()) {
+                    if (lodVar.b == i && lodVar.x.isEmpty() && (wodVar = lodVar.v) != null) {
+                        wodVar.n();
+                        wodVar.f = null;
+                        wodVar.h = 0;
+                        wodVar.j = 0;
+                        wodVar.k = false;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,64 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mmd extends k65 {
-    public final xwb F;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mmd implements RequestTimeDelegate {
+    public final /* synthetic */ omd a;
+    public final /* synthetic */ nmd b;
 
-    public mmd(Context context, Looper looper, eh4 eh4Var, xwb xwbVar, q65 q65Var, r65 r65Var) {
-        super(xw7.s4, eh4Var, q65Var, r65Var, context, looper);
-        this.F = xwbVar;
+    public /* synthetic */ mmd(omd omdVar, nmd nmdVar) {
+        this.a = omdVar;
+        this.b = nmdVar;
     }
 
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof emd ? (emd) queryLocalInterface : new emd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override // rh0
-    public final vb4[] f() {
-        return bxd.c;
-    }
-
-    @Override // rh0
-    public final Bundle h() {
-        xwb xwbVar = this.F;
-        xwbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = xwbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        cn.g3(new wya((Object) this.a, (Object) this.b, j, (byte) 20));
     }
 }

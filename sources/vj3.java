@@ -1,43 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vj3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ om3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vj3 implements z0d {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ vj3(om3 om3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = om3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public /* synthetic */ vj3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
+    @Override // z0d
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                this.b.Z3(this.d, this.c, this.e, this.f);
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                dy6 dy6Var = ((y4c) obj).d;
+                dy6Var.getClass();
+                dy6Var.x();
+                re3.c();
+                break;
+            case 2:
+                ((dy6) obj).J();
                 break;
             default:
-                this.b.L4(this.c, this.d, false, this.e, this.f);
+                ((sv2) obj).e();
                 break;
         }
-    }
-
-    public /* synthetic */ vj3(om3 om3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = om3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

@@ -1,75 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class w9e {
-    public static void a(long j, m88 m88Var, wec[] wecVarArr) {
-        int i;
-        while (true) {
-            if (m88Var.a() <= 1) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                if (m88Var.a() == 0) {
-                    i = -1;
-                    break;
-                }
-                int A = m88Var.A();
-                i2 += A;
-                if (A != 255) {
-                    i = i2;
-                    break;
-                }
-            }
-            int i3 = 0;
-            while (true) {
-                if (m88Var.a() == 0) {
-                    i3 = -1;
-                    break;
-                }
-                int A2 = m88Var.A();
-                i3 += A2;
-                if (A2 != 255) {
-                    break;
-                }
-            }
-            int i4 = m88Var.b + i3;
-            if (i3 == -1 || i3 > m88Var.a()) {
-                rtd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                i4 = m88Var.c;
-            } else if (i == 4 && i3 >= 8) {
-                int A3 = m88Var.A();
-                int H = m88Var.H();
-                int m = H == 49 ? m88Var.m() : 0;
-                int A4 = m88Var.A();
-                if (H == 47) {
-                    m88Var.O(1);
-                }
-                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
-                if (H == 49) {
-                    z &= m == 1195456820;
-                }
-                if (z) {
-                    b(j, m88Var, wecVarArr);
-                }
-            }
-            m88Var.N(i4);
+public final class w9e extends c4 {
+    public static final Parcelable.Creator<w9e> CREATOR = new z8e(24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final e4e e;
+    public final String f;
+    public final Bundle h;
+
+    public w9e(String str, String str2, String str3, String str4, e4e e4eVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = e4eVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
+        } else {
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
+        }
+        ClassLoader classLoader = w9e.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
+        } else {
+            StringBuilder sb = new StringBuilder(29);
+            sb.append((CharSequence) "expected a non-null reference", 0, 29);
+            throw new su2(sb.toString());
         }
     }
 
-    public static void b(long j, m88 m88Var, wec[] wecVarArr) {
-        int A = m88Var.A();
-        if ((A & 64) != 0) {
-            m88Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = m88Var.b;
-            for (wec wecVar : wecVarArr) {
-                m88Var.N(i2);
-                wecVar.e(i, m88Var);
-                vaf.p(j != -9223372036854775807L);
-                wecVar.a(j, 1, i, 0, null);
-            }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
+        sb.append(this.a);
+        sb.append("' } { objectName: '");
+        sb.append(this.b);
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            j19.A("{ objectSameAs: '", str, "' } ", sb);
         }
+        e4e e4eVar = this.e;
+        if (e4eVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(e4eVar.toString());
+            sb.append("' } ");
+        }
+        String str2 = this.f;
+        if (str2 != null) {
+            j19.A("{ actionStatus: '", str2, "' } ", sb);
+        }
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
+        }
+        sb.append("}");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.l(parcel, 2, this.b);
+        umf.l(parcel, 3, this.c);
+        umf.l(parcel, 4, this.d);
+        umf.k(parcel, 5, this.e, i);
+        umf.l(parcel, 6, this.f);
+        umf.b(parcel, 7, this.h);
+        umf.s(parcel, r);
     }
 }

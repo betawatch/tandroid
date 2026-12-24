@@ -1,33 +1,23 @@
 // default package
 
-import android.widget.FrameLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_startHistoryImport;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class upa extends ad0 {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ FrameLayout N;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class upa implements RequestDelegate {
+    public final /* synthetic */ TLMethod_messages_startHistoryImport a;
+    public final /* synthetic */ vpa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ upa(FrameLayout frameLayout, k0c k0cVar, byte b) {
-        super(k0cVar);
-        this.M = b;
-        this.N = frameLayout;
+    public upa(vpa vpaVar, TLMethod_messages_startHistoryImport tLMethod_messages_startHistoryImport) {
+        this.b = vpaVar;
+        this.a = tLMethod_messages_startHistoryImport;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.M;
-        FrameLayout frameLayout = this.N;
-        switch (b) {
-            case 0:
-                super.invalidateSelf();
-                ((wpa) frameLayout).a.invalidate();
-                break;
-            default:
-                super.invalidateSelf();
-                ((dqa) frameLayout).a.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        cn.g3(new dd9(this, tL_error, this.a, (byte) 26));
     }
 }

@@ -1,142 +1,82 @@
 // default package
 
-import android.text.Editable;
+import java.lang.ref.Reference;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class gq9 implements vq9 {
-    public final /* synthetic */ jq9 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gq9 implements Iterator {
+    public int a;
+    public Object b;
+    public final /* synthetic */ hq9 c;
 
-    public gq9(jq9 jq9Var) {
-        this.a = jq9Var;
+    public gq9(hq9 hq9Var) {
+        this.c = hq9Var;
+        this.a = hq9Var.b.size();
     }
 
-    @Override // vq9
-    public final boolean E0(wq9 wq9Var) {
-        jq9 jq9Var = this.a;
-        if (jq9Var.h == null || jq9Var.f == null || wq9Var.length() != 0) {
-            return false;
-        }
-        jq9Var.h.a(jq9Var.f);
-        return true;
-    }
-
-    @Override // vq9
-    public final void F0() {
-        vl0 vl0Var;
-        jq9 jq9Var = this.a;
-        qs9 qs9Var = jq9Var.h;
-        if (qs9Var == null || (vl0Var = jq9Var.f) == null) {
-            return;
-        }
-        qs9Var.a(vl0Var);
-    }
-
-    @Override // vq9
-    public final void H1(Editable editable) {
-        jq9 jq9Var = this.a;
-        vl0 vl0Var = jq9Var.f;
-        if (vl0Var != null) {
-            vl0Var.s = true;
-            vl0Var.r = jq9Var.d.r2;
-        }
-        if (vl0Var != null) {
-            TL_iv.PageBlock pageBlock = vl0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) pageBlock).title = fx9.f(editable);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
+                }
+            }
+            if (obj == null) {
+                hq9 hq9Var = this.c;
+                if (hq9Var.a) {
+                    ArrayList arrayList2 = hq9Var.b;
+                    ArrayList arrayList3 = hq9Var.d;
+                    ArrayList arrayList4 = hq9Var.c;
+                    if (!hq9Var.e) {
+                        throw new IllegalStateException();
+                    }
+                    hq9Var.e = false;
+                    if (!arrayList4.isEmpty()) {
+                        arrayList2.removeAll(arrayList4);
+                        arrayList4.clear();
+                    }
+                    if (!arrayList3.isEmpty()) {
+                        arrayList2.addAll(arrayList3);
+                        arrayList3.clear();
+                    }
+                }
             }
         }
-        qs9 qs9Var = jq9Var.h;
-        if (qs9Var == null || jq9Var.f == null) {
-            return;
+        if (this.b != null) {
+            return true;
         }
-        ht9 ht9Var = qs9Var.a;
-        wr9 wr9Var = ht9Var.R3;
-        if (wr9Var != null) {
-            wr9Var.g();
+        Semaphore semaphore = this.c.f;
+        if (semaphore != null) {
+            semaphore.release();
         }
-        ht9Var.p3.onContentChanged();
-    }
-
-    @Override // vq9
-    public final void J(wq9 wq9Var, int i, int i2) {
-        qs9 qs9Var;
-        qyb textSelectionHelper;
-        jq9 jq9Var = this.a;
-        if (jq9Var.n || i == i2 || (qs9Var = jq9Var.h) == null || (textSelectionHelper = qs9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (textSelectionHelper.w() && textSelectionHelper.W == jq9Var) {
-            return;
-        }
-        jq9Var.post(new n01((Object) this, (Object) wq9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
-    }
-
-    @Override // vq9
-    public final boolean S(wq9 wq9Var) {
         return false;
     }
 
-    @Override // vq9
-    public final void T1(wq9 wq9Var) {
-        vl0 vl0Var;
-        ht9 ht9Var;
-        ArrayList arrayList;
-        int indexOf;
-        jq9 jq9Var = this.a;
-        qs9 qs9Var = jq9Var.h;
-        if (qs9Var == null || (vl0Var = jq9Var.f) == null || (indexOf = (arrayList = (ht9Var = qs9Var.a).t3).indexOf(vl0Var)) < 0) {
-            return;
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
         }
-        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) vl0Var.b;
-        if (!pageblockdetails.open) {
-            pageblockdetails.open = true;
-            ht9Var.g3.O(true);
-        }
-        int i = indexOf + 1;
-        if (i >= arrayList.size() || ((vl0) arrayList.get(i)).i || ht9.B3((vl0) arrayList.get(i))) {
-            return;
-        }
-        ht9Var.post(new ds9(ht9Var, (vl0) arrayList.get(i), (byte) 25));
-    }
-
-    @Override // vq9
-    public final boolean b2(boolean z) {
-        return false;
-    }
-
-    @Override // vq9
-    public final void d(wq9 wq9Var) {
-        qs9 qs9Var = this.a.h;
-        if (qs9Var != null) {
-            ht9 ht9Var = qs9Var.a;
-            ht9Var.q4(wq9Var);
-            ht9Var.p3.x(wq9Var, true);
-        }
-    }
-
-    @Override // vq9
-    public final void i1(CharSequence charSequence) {
-        qs9 qs9Var = this.a.h;
-        if (qs9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
-        }
-        qs9Var.a.C4(charSequence.toString());
-    }
-
-    @Override // vq9
-    public final boolean m() {
-        jq9 jq9Var = this.a;
-        qs9 qs9Var = jq9Var.h;
-        if (qs9Var == null || jq9Var.f == null) {
-            return false;
-        }
-        return qs9Var.a.d5();
-    }
-
-    @Override // vq9
-    public final void y(int i, int i2) {
+        ff5.o();
+        return null;
     }
 }

@@ -1,57 +1,31 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ya9 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hb9 b;
-    public final /* synthetic */ String c;
+public final /* synthetic */ class ya9 implements hg4, eyc {
+    public final /* synthetic */ dza a;
 
-    public /* synthetic */ ya9(hb9 hb9Var, String str, byte b) {
-        this.a = b;
-        this.b = hb9Var;
-        this.c = str;
+    public /* synthetic */ ya9(dza dzaVar) {
+        this.a = dzaVar;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        hb9 hb9Var = this.b;
-        s99 s99Var = (s99) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(hb9Var.d, str)) {
-                    boolean z = hb9Var.u0 == null;
-                    hb9Var.u0 = s99Var;
-                    if (!hb9Var.w0) {
-                        if (!z) {
-                            hb9Var.i1(s99Var);
-                            break;
-                        } else {
-                            hb9Var.t0.a(s99Var);
-                            hb9Var.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (TextUtils.equals(hb9Var.e, str)) {
-                    hb9Var.v0 = s99Var;
-                    if (hb9Var.w0 && hb9Var.x0 && hb9Var.B0) {
-                        hb9Var.B0 = false;
-                        hb9Var.A0 = System.currentTimeMillis() + 60000;
-                        hb9Var.C2 = -1;
-                    }
-                    if (hb9Var.w0) {
-                        hb9Var.i1(s99Var);
-                        break;
-                    }
-                }
-                break;
+    @Override // eyc
+    public final Object i(Integer num, Object obj) {
+        dza dzaVar = this.a;
+        dzaVar.j();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
         }
+        dzaVar.i(new xa9(dzaVar, (byte) 1), null);
+        return Boolean.TRUE;
+    }
+
+    @Override // hg4
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        this.a.o();
+    }
+
+    @Override // hg4
+    public final void v0(float f, int i) {
     }
 }

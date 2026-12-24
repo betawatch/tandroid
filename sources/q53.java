@@ -1,23 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q53 extends g53 {
-    public final Context e;
-    public w43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final f43 i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class q53 implements TextWatcher {
+    public final /* synthetic */ a03 a;
+    public final /* synthetic */ o53 b;
 
-    public q53(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new f43(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public q53(a03 a03Var, o53 o53Var) {
+        this.a = a03Var;
+        this.b = o53Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.run();
+        this.b.run();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

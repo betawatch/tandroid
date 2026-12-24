@@ -1,50 +1,28 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class b62 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final /* synthetic */ c62 b;
+public final class b62 extends ei6 {
+    public final /* synthetic */ c62 r;
 
-    public b62(c62 c62Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = c62Var;
-        this.a = surfaceTextureListener;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b62(c62 c62Var, Context context) {
+        super(context);
+        this.r = c62Var;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
+    @Override // ei6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        n62 n62Var = (n62) this.r.V;
+        return dg9.f(8.0f, n62Var.O.getPaddingTop() - n62Var.d.W.c, k);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        c62 c62Var = this.b;
-        if (c62Var.S && x45.f().a) {
-            c62Var.o();
-        }
+    @Override // ei6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

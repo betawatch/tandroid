@@ -1,37 +1,38 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fm3 implements Runnable {
+public final class fm3 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hm3 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ fm3(hm3 hm3Var, byte b) {
+    public /* synthetic */ fm3(Object obj, byte b) {
         this.a = b;
-        this.b = hm3Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        hm3 hm3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                om3 om3Var = hm3Var.f0;
-                Context context = hm3Var.getContext();
-                i = ((e) om3Var).currentAccount;
-                om3Var.showDialog(new qb6(3, i, null, context, om3Var));
+                hm3 hm3Var = (hm3) obj;
+                Dialog dialog = hm3Var.z0;
+                if (dialog != null) {
+                    hm3Var.onDismiss(dialog);
+                    break;
+                }
                 break;
             default:
-                om3 om3Var2 = hm3Var.f0;
-                hl3 hl3Var = om3Var2.N0;
-                if (hl3Var != null) {
-                    hl3Var.dismiss();
-                    om3Var2.N0 = null;
+                ImageView imageView = ((PhotoViewer) obj).H3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new aq8(this, (byte) 3)).setDuration(150L).start();
                     break;
                 }
                 break;

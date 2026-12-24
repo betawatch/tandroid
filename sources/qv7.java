@@ -1,21 +1,27 @@
 // default package
 
-import android.app.Activity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qv7 extends vgc {
-    public final /* synthetic */ rv7 x;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class qv7 {
+    public final nmc a;
+    public final wmc b;
+    public final vmc c;
+    public final mrc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public ix4 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qv7(rv7 rv7Var, Activity activity, k0c k0cVar) {
-        super(activity, k0cVar);
-        this.x = rv7Var;
-    }
-
-    @Override // vgc, h0c
-    public final void updateColors() {
-        super.updateColors();
-        this.c.setTextColor(p0c.u0(p0c.F6, this.x.getResourceProvider()));
+    public qv7(nmc nmcVar, wmc wmcVar, vmc vmcVar) {
+        this.a = nmcVar;
+        this.b = wmcVar;
+        this.c = vmcVar;
+        int i = nmcVar.b;
+        ix4 ix4Var = nmcVar.g;
+        this.e = i == 2;
+        this.f = Objects.equals(ix4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(ix4Var.t) ? new mrc() : null;
     }
 }

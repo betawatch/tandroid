@@ -1,80 +1,63 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ut implements cqc {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ut extends BroadcastReceiver {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
 
-    public /* synthetic */ ut(o oVar, byte b) {
+    public /* synthetic */ ut(byte b) {
         this.a = b;
-        this.b = oVar;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
             case 0:
-                b6 b6Var = oVar.r0;
-                float f = -((Integer) obj).intValue();
-                oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * bm.M(51.0f)) + f);
+                try {
+                    a.c = a.e.getActiveNetworkInfo();
+                } catch (Throwable unused) {
+                }
+                boolean p = a.p();
+                for (int i = 0; i < 4; i++) {
+                    ConnectionsManager.getInstance(i).checkConnection();
+                    ok4.N.b(new gwc((byte) 17, ok4.I(i), p));
+                }
                 break;
             case 1:
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    oVar.i0.c0.setText(str);
-                    cu0 cu0Var = oVar.i0.c0;
-                    cu0Var.setSelection(cu0Var.getText().length());
-                    bm.I3(oVar.i0.c0);
+                ol6.h(intent);
+                break;
+            case 2:
+                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
+                    MediaController.x().P(MediaController.x().y0, true);
                     break;
                 }
                 break;
-            case 2:
-                String str2 = (String) obj;
-                if (oVar.M != null && str2 != null) {
-                    oVar.i0.k(false);
-                    if (!s11.g(Uri.parse(str2), false, null)) {
-                        if (!s11.n(oVar.M, str2, false)) {
-                            m mVar = oVar.v0[0];
-                            if (mVar != null && mVar.getWebView() != null) {
-                                oVar.v0[0].getWebView().loadUrl(str2);
-                                break;
-                            } else {
-                                s11.p(str2);
-                                break;
-                            }
-                        }
-                    } else {
-                        px pxVar = oVar.L;
-                        if (pxVar != null) {
-                            pxVar.a(true);
-                        }
-                        s11.m(oVar.M, str2, false, false, null);
-                        break;
+            case 3:
+                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
+                    if (g41.a) {
+                        tk4.b("screen off");
                     }
+                    ConnectionsManager.getInstance(hwc.w0).setAppPaused(true, true);
+                    a.w = false;
+                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
+                    if (g41.a) {
+                        tk4.b("screen on");
+                    }
+                    ConnectionsManager.getInstance(hwc.w0).setAppPaused(false, true);
+                    a.w = true;
                 }
+                j38.e().k(j38.T4, new Object[0]);
                 break;
             default:
-                t11 t11Var = (t11) obj;
-                if (oVar.M != null && t11Var != null) {
-                    oVar.i0.k(false);
-                    m mVar2 = oVar.v0[0];
-                    if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.v0[0].getWebView().d(t11Var.c, t11Var.d);
-                        break;
-                    } else {
-                        s11.p(t11Var.c);
-                        break;
-                    }
-                }
+                Utilities.d.b(new hz6((byte) 27));
                 break;
         }
     }

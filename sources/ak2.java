@@ -1,81 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ak2 {
-    public ArrayList a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ak2 implements ai2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ qk2 d;
 
-    public ak2(zj2 zj2Var) {
-        ArrayList arrayList = new ArrayList(1);
-        this.a = arrayList;
-        arrayList.add(zj2Var);
+    public ak2(qk2 qk2Var, TLObject tLObject, long j, boolean z) {
+        this.d = qk2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str = (String) obj;
-            if (str == null) {
-                vi6.i("category must not be null");
-                return;
-            }
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                this.a = arrayList2;
-            }
-            if (!arrayList2.contains(str)) {
-                this.a.add(str);
-            }
-        }
+    @Override // ai2
+    public final void a(TLRPC.User user) {
+        this.d.E0(user);
     }
 
-    public final m37 b() {
-        if (this.a == null) {
-            return m37.c;
+    @Override // ai2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
         }
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("controlCategories", this.a);
-        return new m37(bundle, this.a);
-    }
-
-    public final zj2 c(int i) {
-        return (zj2) this.a.get(i);
-    }
-
-    public final ArrayList d(int i, int i2, int i3, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.a;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        int size = arrayList3.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList3.get(i4);
-            i4++;
-            int[] iArr = (int[]) obj;
-            if (!z || iArr[2] != 0) {
-                if (i3 != 0) {
-                    if (iArr[2] <= i3) {
-                        arrayList.add(iArr);
-                        arrayList2.remove(iArr);
-                    }
-                } else if (iArr[0] == i) {
-                    if (i2 != 0 && iArr[1] != i2) {
-                    }
-                    arrayList.add(iArr);
-                    arrayList2.remove(iArr);
-                }
+        qk2 qk2Var = this.d;
+        jk2 jk2Var = qk2Var.p1;
+        if (jk2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                jk2Var.b(j);
+            } else {
+                jk2Var.c(j, tLObject);
             }
         }
-        return arrayList;
+        if (this.c) {
+            qk2Var.removeSelfFromStack();
+        }
     }
 }

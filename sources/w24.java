@@ -1,79 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class w24 extends di9 {
-    public boolean g3;
-    public final /* synthetic */ n54 h3;
+public final class w24 implements b06 {
+    public final /* synthetic */ x24 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ fi7 c;
+    public final /* synthetic */ y24 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w24(n54 n54Var, Context context) {
-        super(context, null);
-        this.h3 = n54Var;
+    public w24(y24 y24Var, x24 x24Var, boolean z, fi7 fi7Var) {
+        this.d = y24Var;
+        this.a = x24Var;
+        this.b = z;
+        this.c = fi7Var;
     }
 
-    @Override // di9, bi9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.h3.m2.g();
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        n54 n54Var = this.h3;
-        if (n54Var.f) {
-            return false;
-        }
-        fz2 e = fz2.e();
-        w24 w24Var = n54Var.E0;
-        n54Var.getMeasuredHeight();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, w24Var, n54Var.g2, this.o2);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        n54 n54Var = this.h3;
-        if (n54Var.J0 && n54Var.z0.b() > 0) {
-            this.g3 = true;
-            n54Var.F0.g1(0, 0);
-            n54Var.J0 = false;
-            this.g3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        n54Var.n(true);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        n54 n54Var = this.h3;
-        i54 i54Var = n54Var.A0;
-        byte b = 0;
-        if (n54Var.D0 != null) {
-            n54Var.C0.setUnderlineHeight(n54Var.E0.canScrollVertically(-1) ? bm.i1() : 0);
-        }
-        if (i54Var != null && getAdapter() == i54Var && i54Var.d == 0) {
-            i54 i54Var2 = i54Var.P.x;
-            if (i54Var2.R.H0.G || i54Var2.E) {
-                return;
-            }
-            if (n54Var.F0.M0() + 50 > i54Var.b()) {
-                h54 h54Var = i54Var.P;
-                Objects.requireNonNull(h54Var);
-                bm.g3(new v24(h54Var, b));
+    @Override // b06
+    public final void r(ImageReceiver imageReceiver) {
+        fi7 fi7Var;
+        if (this.b && (fi7Var = this.c) != null && fi7Var.P2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
+            try {
+                this.d.K.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
             }
         }
     }
 
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3) {
-            return;
+    @Override // b06
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.x() != null) {
+            imageReceiver2.x().J(0, false, true);
         }
-        super.requestLayout();
+    }
+
+    @Override // b06
+    public final void A(int i, Drawable drawable) {
     }
 }

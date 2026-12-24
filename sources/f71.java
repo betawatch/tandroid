@@ -1,166 +1,158 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.content.Context;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class f71 {
-    public final int a;
-    public boolean b = false;
-    public final int[] c = {-1, -1, -1, -1};
+public final class f71 extends a52 {
+    public final /* synthetic */ byte Q4;
+    public final /* synthetic */ Object R4;
 
-    public f71(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f71(Context context, e eVar, h8c h8cVar, zq1 zq1Var) {
+        super(context, eVar, false, false, true, h8cVar);
+        this.Q4 = (byte) 2;
+        this.R4 = zq1Var;
     }
 
-    public static long a(int i) {
-        if (i == 0) {
-            return 604800L;
-        }
-        if (i == 1) {
-            return 2592000L;
-        }
-        if (i == 3) {
-            return 86400L;
-        }
-        if (i == 6) {
-            return 172800L;
-        }
-        if (i != 5) {
-            return Long.MAX_VALUE;
-        }
-        boolean z = l21.a;
-        return Long.MAX_VALUE;
-    }
-
-    public static int b(int i) {
-        if (i == 0) {
-            return 2;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        if (i == 2) {
-            return 0;
-        }
-        if (i == 3) {
-            return 6;
-        }
-        return hqa.E;
-    }
-
-    public static String f(int i) {
-        return i == 5 ? wi6.G(1, "Minutes", new Object[0]) : i == 3 ? wi6.G(1, "Days", new Object[0]) : i == 6 ? wi6.G(2, "Days", new Object[0]) : i == 0 ? wi6.G(1, "Weeks", new Object[0]) : i == 1 ? wi6.G(1, "Months", new Object[0]) : wi6.M0(2131753837, null);
-    }
-
-    public final int c(int i) {
-        boolean z = this.b;
-        int[] iArr = this.c;
-        if (!z) {
-            this.b = true;
-            for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = hqa.q().getInt(nu9.k(i2, "keep_media_type_"), b(i2));
-            }
-        }
-        int i3 = iArr[i];
-        return i3 == -1 ? hqa.E : i3;
-    }
-
-    public final ArrayList d(int i) {
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        String string = znc.h(this.a).j().getString("keep_media_exceptions_" + i, "");
-        if (TextUtils.isEmpty(string)) {
-            return arrayList;
-        }
-        ByteBuffer wrap = ByteBuffer.wrap(Utilities.v(string));
-        int i2 = wrap.getInt();
-        for (int i3 = 0; i3 < i2; i3++) {
-            long j = wrap.getLong();
-            d71 d71Var = new d71(j, wrap.getInt());
-            if (!hashSet.contains(Long.valueOf(j))) {
-                hashSet.add(Long.valueOf(j));
-                arrayList.add(d71Var);
-            }
-        }
-        wrap.clear();
-        return arrayList;
-    }
-
-    public final LongSparseArray e() {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        for (int i = 0; i < 3; i++) {
-            ArrayList d = d(i);
-            for (int i2 = 0; i2 < d.size(); i2++) {
-                longSparseArray.put(((d71) d.get(i2)).a, (d71) d.get(i2));
-            }
-        }
-        return longSparseArray;
-    }
-
-    public final void g(ArrayList arrayList) {
+    @Override // a52, o00
+    public final void d() {
         int i;
-        int i2 = this.a;
-        gg4 gg4Var = uf4.I(i2).d;
-        gg4Var.getClass();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        LongSparseArray longSparseArray = new LongSparseArray();
-        gg4Var.i(new hp1(gg4Var, arrayList, longSparseArray, countDownLatch, (byte) 16));
-        try {
-            countDownLatch.await();
-        } catch (InterruptedException e) {
-            zf4.g(e, true);
-        }
-        LongSparseArray e2 = e();
-        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
-            long keyAt = longSparseArray.keyAt(i3);
-            ArrayList arrayList2 = (ArrayList) longSparseArray.valueAt(i3);
-            if (keyAt >= 0) {
-                i = 0;
-            } else {
-                long j = -keyAt;
-                TLRPC.Chat M0 = pk7.u1(i2).M0(Long.valueOf(j));
-                if (M0 == null) {
-                    M0 = en7.a0(i2).Q(j);
+        int i2;
+        byte b = this.Q4;
+        Object obj = this.R4;
+        switch (b) {
+            case 0:
+                g71 g71Var = (g71) obj;
+                f71 f71Var = g71Var.P;
+                if (f71Var != null && f71Var.isShowing()) {
+                    Activity parentActivity = g71Var.getParentActivity();
+                    i = ((e) g71Var).classGuid;
+                    cn.Z2(parentActivity, i);
                 }
-                i = M0 == null ? -1 : bf2.T(M0) ? 2 : 1;
-            }
-            d71 d71Var = (d71) e2.get(keyAt);
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                e71 e71Var = (e71) arrayList2.get(i4);
-                if (i >= 0) {
-                    e71Var.c = i;
+                super.d();
+                break;
+            case 1:
+                yx1 yx1Var = (yx1) obj;
+                f71 f71Var2 = yx1Var.c2;
+                if (f71Var2 != null && (f71Var2.isShowing() || this.G1)) {
+                    Activity parentActivity2 = yx1Var.getParentActivity();
+                    i2 = ((e) yx1Var).classGuid;
+                    cn.Z2(parentActivity2, i2);
                 }
-                if (d71Var != null) {
-                    e71Var.b = d71Var.b;
+                super.d();
+                yx1Var.pa(false, true);
+                lw1 lw1Var = yx1Var.q1;
+                if (lw1Var != null) {
+                    WeakHashMap weakHashMap = m4d.a;
+                    c4d.c(lw1Var);
+                    break;
                 }
-            }
+                break;
+            case 2:
+                super.d();
+                zq1 zq1Var = (zq1) obj;
+                if (zq1Var != null) {
+                    zq1Var.run();
+                    break;
+                }
+                break;
+            default:
+                super.d();
+                break;
         }
     }
 
-    public final void h(int i, ArrayList arrayList) {
-        String k = nu9.k(i, "keep_media_exceptions_");
-        boolean isEmpty = arrayList.isEmpty();
-        int i2 = this.a;
-        if (isEmpty) {
-            znc.h(i2).j().edit().remove(k).apply();
-            return;
+    @Override // o00
+    public final void p() {
+        int i;
+        int i2;
+        lu1 lu1Var;
+        byte b = this.Q4;
+        Object obj = this.R4;
+        switch (b) {
+            case 0:
+                g71 g71Var = (g71) obj;
+                f71 f71Var = g71Var.P;
+                if (f71Var != null) {
+                    f71Var.u(false, false);
+                }
+                f71 f71Var2 = g71Var.P;
+                if (f71Var2 != null && f71Var2.isShowing()) {
+                    Activity parentActivity = g71Var.getParentActivity();
+                    i = ((e) g71Var).classGuid;
+                    cn.Z2(parentActivity, i);
+                    break;
+                }
+                break;
+            case 1:
+                yx1 yx1Var = (yx1) obj;
+                boolean z = this.G1;
+                boolean Y = this.K1.Y();
+                if (!Y) {
+                    yx1Var.W3 = false;
+                    lu1 lu1Var2 = yx1Var.e0;
+                    if (lu1Var2 != null) {
+                        if (!z) {
+                            lu1Var2.W();
+                        }
+                        if (yx1Var.e0.getEditField() != null) {
+                            yx1Var.e0.getEditField().clearFocus();
+                        }
+                    }
+                }
+                if (!z) {
+                    f71 f71Var3 = yx1Var.c2;
+                    if (f71Var3 != null) {
+                        f71Var3.u(false, false);
+                    }
+                    if (Y && (lu1Var = yx1Var.e0) != null && lu1Var.getEditField() != null) {
+                        yx1Var.e0.getEditField().requestFocus();
+                    }
+                    f71 f71Var4 = yx1Var.c2;
+                    if (f71Var4 != null && f71Var4.isShowing()) {
+                        Activity parentActivity2 = yx1Var.getParentActivity();
+                        i2 = ((e) yx1Var).classGuid;
+                        cn.Z2(parentActivity2, i2);
+                    }
+                    yx1Var.pa(false, false);
+                    lw1 lw1Var = yx1Var.q1;
+                    if (lw1Var != null) {
+                        WeakHashMap weakHashMap = m4d.a;
+                        c4d.c(lw1Var);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                jn8 jn8Var = (jn8) obj;
+                f71 f71Var5 = jn8Var.m2;
+                if (f71Var5 != null) {
+                    f71Var5.u(false, false);
+                }
+                dm8 dm8Var = jn8Var.F1;
+                if (dm8Var != null && dm8Var.getEditField() != null) {
+                    jn8Var.F1.getEditField().requestFocus();
+                    break;
+                }
+                break;
         }
-        int size = arrayList.size();
-        ByteBuffer allocate = ByteBuffer.allocate((size * 12) + 4);
-        allocate.putInt(size);
-        for (int i3 = 0; i3 < size; i3++) {
-            allocate.putLong(((d71) arrayList.get(i3)).a);
-            allocate.putInt(((d71) arrayList.get(i3)).b);
-        }
-        znc.h(i2).j().edit().putString(k, Utilities.f(allocate.array())).apply();
-        allocate.clear();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f71(e eVar, Activity activity, e eVar2, h8c h8cVar, byte b) {
+        super(activity, eVar2, false, false, true, h8cVar);
+        this.Q4 = b;
+        this.R4 = eVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f71(jn8 jn8Var, Context context, cb3 cb3Var) {
+        super(context, null, false, false, true, cb3Var);
+        this.Q4 = (byte) 3;
+        this.R4 = jn8Var;
     }
 }

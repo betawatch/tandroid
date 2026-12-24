@@ -1,28 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vt0 implements vpc {
+public final /* synthetic */ class vt0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fu0 b;
+    public final /* synthetic */ du0 b;
 
-    public /* synthetic */ vt0(fu0 fu0Var, byte b) {
+    public /* synthetic */ vt0(du0 du0Var, byte b) {
         this.a = b;
-        this.b = fu0Var;
+        this.b = du0Var;
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        du0 du0Var = this.b;
+        switch (b) {
             case 0:
-                this.b.q0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
+                cza czaVar = du0Var.J;
+                gpb gpbVar = du0Var.a;
+                czaVar.a(gpbVar == null ? "" : gpbVar.E);
                 break;
             default:
-                this.b.p0((ArrayList) obj);
+                du0Var.J.b(du0Var.a.E);
                 break;
         }
     }

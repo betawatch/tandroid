@@ -1,44 +1,39 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ov2 implements Runnable {
+public final /* synthetic */ class ov2 implements ne9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConnectionsManager b;
-    public final /* synthetic */ int c;
 
-    public /* synthetic */ ov2(ConnectionsManager connectionsManager, int i, byte b) {
+    public /* synthetic */ ov2(byte b) {
         this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
+    @Override // ne9
+    public final Object get() {
+        switch (this.a) {
             case 0:
-                connectionsManager.lambda$failNotRunningRequest$1(i);
-                break;
+                return Collections.EMPTY_SET;
             case 1:
-                connectionsManager.lambda$cancelRequestsForGuid$11(i);
-                break;
+                return ExecutorsRegistrar.a();
             case 2:
-                connectionsManager.cancelRequest(i, true);
-                break;
+                nf6 nf6Var = ExecutorsRegistrar.a;
+                return new pk3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new sa3("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
             case 3:
-                connectionsManager.cancelRequest(i, true);
-                break;
+                nf6 nf6Var2 = ExecutorsRegistrar.a;
+                return new pk3(Executors.newCachedThreadPool(new sa3("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
             case 4:
-                connectionsManager.cancelRequest(i, true);
-                break;
+                nf6 nf6Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new sa3("Firebase Scheduler", 0, null));
+            case 5:
             default:
-                connectionsManager.cancelRequest(i, true);
-                break;
+                return null;
         }
     }
 }

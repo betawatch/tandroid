@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzkv implements zzkt {
     private final zzku zza;
@@ -15,11 +15,11 @@ public final class zzkv implements zzkt {
     private final zzzo zzb(String str, List list) {
         zzkq zzkqVar;
         if (str.length() == 0) {
-            v3f.d(3, 17, null);
+            uod.e(3, 17, null);
             return null;
         }
         try {
-            long zza = this.zza.zza(co2.l(list));
+            long zza = this.zza.zza(jq2.l(list));
             zzkqVar = zzkr.zza;
             zzkr zzkrVar = new zzkr(zza, 255L, zzkqVar);
             StringBuilder sb = new StringBuilder(str.length());
@@ -28,7 +28,7 @@ public final class zzkv implements zzkt {
             }
             return zzzo.zzg(zzpp.zzh().zzj(sb.toString()));
         } catch (Exception e) {
-            v3f.d(3, 18, e);
+            uod.e(3, 18, e);
             return null;
         }
     }

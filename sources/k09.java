@@ -1,41 +1,27 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k09 implements vm7, pw2 {
-    public final /* synthetic */ ProfileActivity a;
-    public final /* synthetic */ TLRPC.User b;
+public final /* synthetic */ class k09 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n09 b;
 
-    public /* synthetic */ k09(ProfileActivity profileActivity, TLRPC.User user) {
-        this.a = profileActivity;
-        this.b = user;
+    public /* synthetic */ k09(n09 n09Var, byte b) {
+        this.a = b;
+        this.b = n09Var;
     }
 
-    @Override // pw2
-    public final void b() {
-        RectF rectF = ProfileActivity.g7;
-        this.a.U2(this.b);
-    }
-
-    @Override // vm7
-    public final void p(boolean z) {
-        RectF rectF = ProfileActivity.g7;
-        ProfileActivity profileActivity = this.a;
-        if (profileActivity.getParentLayout() != null) {
-            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
-            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) xr1.p(2, fragmentStack)) instanceof zv1) {
-                ((ActionBarLayout) profileActivity.getParentLayout()).Z(fragmentStack.size() - 2);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n09 n09Var = this.b;
+        switch (b) {
+            case 0:
+                n09Var.a(true);
+                break;
+            default:
+                n09Var.d();
+                break;
         }
-        profileActivity.N1 = true;
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(xw7.L2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 }

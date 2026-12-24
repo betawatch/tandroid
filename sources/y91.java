@@ -1,75 +1,71 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y91 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ta1 b;
-    public final /* synthetic */ de c;
-    public final /* synthetic */ HashSet d;
-    public final /* synthetic */ TLRPC.TL_inputGroupCallInviteMessage e;
-    public final /* synthetic */ boolean f;
+public final class y91 extends na {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    public /* synthetic */ y91(ta1 ta1Var, de deVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
-        this.a = b;
-        this.b = ta1Var;
-        this.c = deVar;
-        this.d = hashSet;
-        this.e = tL_inputGroupCallInviteMessage;
-        this.f = z;
+    public y91(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final ta1 ta1Var = this.b;
-                ta1Var.getClass();
-                final byte b = 0;
-                final de deVar = this.c;
-                final HashSet hashSet = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
-                final boolean z = this.f;
-                bm.g3(new Runnable() { // from class: aa1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        switch (b) {
-                            case 0:
-                                ta1Var.i0(deVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                break;
-                            default:
-                                ta1Var.h0(deVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                break;
-                        }
+    public static y91 b(int i, long j, String str, int i2) {
+        y91 y91Var = new y91(11);
+        y91Var.f = i;
+        y91Var.d = str;
+        y91Var.g = j;
+        y91Var.h = i2;
+        y91Var.j = false;
+        return y91Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj == null || y91.class != obj.getClass()) {
+                return false;
+            }
+            y91 y91Var = (y91) obj;
+            int i = this.a;
+            if (i != y91Var.a) {
+                return false;
+            }
+            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                if (i == 3) {
+                    return Objects.equals(this.d, y91Var.d);
+                }
+                if (i == 1) {
+                    return Objects.equals(this.e, y91Var.e);
+                }
+                if (i == 11) {
+                    if (this.f != y91Var.f || this.g != y91Var.g) {
+                        return false;
                     }
-                });
-                break;
-            default:
-                final byte b2 = 1;
-                final ta1 ta1Var2 = this.b;
-                final de deVar2 = this.c;
-                final HashSet hashSet2 = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
-                final boolean z2 = this.f;
-                bm.g3(new Runnable() { // from class: aa1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        switch (b2) {
-                            case 0:
-                                ta1Var2.i0(deVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                break;
-                            default:
-                                ta1Var2.h0(deVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                break;
-                        }
-                    }
-                });
-                break;
+                } else if (i != 7 || this.c != y91Var.c) {
+                    return false;
+                }
+            }
         }
+        return true;
+    }
+
+    public y91(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public y91(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

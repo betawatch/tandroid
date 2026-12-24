@@ -1,35 +1,35 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vy3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wy3 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vy3 {
-    public float a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public boolean i;
-    public sm j;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public float o;
-    public int p;
-    public TLRPC.Document q;
-    public final ImageReceiver r;
-    public String s;
+    public /* synthetic */ vy3(wy3 wy3Var, byte b) {
+        this.a = b;
+        this.b = wy3Var;
+    }
 
-    public vy3() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.r = imageReceiver;
-        imageReceiver.z1 = true;
-        imageReceiver.b = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wy3 wy3Var = this.b;
+        switch (b) {
+            case 0:
+                if (wy3Var.O > 0) {
+                    wy3Var.dualToggleShape();
+                    try {
+                        wy3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                wy3Var.focusToPoint((int) wy3Var.M, (int) wy3Var.N);
+                break;
+        }
     }
 }

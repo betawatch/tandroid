@@ -1,69 +1,38 @@
 // default package
 
-import java.util.Collections;
-import java.util.HashSet;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ns2 {
-    public String a = null;
-    public final HashSet b;
-    public final HashSet c;
-    public byte d;
-    public boolean e;
-    public ct2 f;
-    public final HashSet g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ns2 implements iyc, jyc, x78, vs7 {
+    public final /* synthetic */ qs2 a;
 
-    public ns2(Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(kb9.a(cls));
-        for (Class cls2 : clsArr) {
-            waf.a(cls2, "Null interface");
-            this.b.add(kb9.a(cls2));
-        }
+    public /* synthetic */ ns2(qs2 qs2Var) {
+        this.a = qs2Var;
     }
 
-    public final void a(ih3 ih3Var) {
-        if (this.b.contains(ih3Var.a)) {
-            vi6.i("Components are not allowed to depend on interfaces they themselves provide.");
-        } else {
-            this.c.add(ih3Var);
-        }
+    @Override // x78
+    public final rqd A1(View view, rqd rqdVar) {
+        b36 f = rqdVar.a.f(519);
+        this.a.e.setPadding(0, f.b, 0, f.d);
+        return rqd.b;
     }
 
-    public final os2 b() {
-        if (!(this.f != null)) {
-            cub.b("Missing required property: factory.");
-            return null;
-        }
-        return new os2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    @Override // jyc
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.k0(htcVar, view));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i) {
-        if (this.d == 0) {
-            this.d = i;
-        } else {
-            cub.b("Instantiation type has already been set.");
-        }
+    @Override // iyc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.j0((htc) obj);
     }
 
-    public ns2(kb9 kb9Var, kb9... kb9VarArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(kb9Var);
-        for (kb9 kb9Var2 : kb9VarArr) {
-            waf.a(kb9Var2, "Null interface");
-        }
-        Collections.addAll(this.b, kb9VarArr);
+    @Override // vs7
+    public final void p(boolean z) {
+        qs2 qs2Var = this.a;
+        qs2Var.finishFragment();
+        qs2Var.getNotificationCenter().k(j38.L2, Long.valueOf(-qs2Var.c), null, qs2Var.M, Boolean.valueOf(z));
     }
 }

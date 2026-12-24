@@ -1,93 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class hhe {
-    public static final hhe e = new hhe(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public boolean d;
+public final class hhe implements y68 {
+    public static final hhe a = new hhe();
 
-    public hhe(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.d = z;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
     }
 
-    public static hhe b() {
-        return new hhe(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.d) {
-            hed.b();
-            return;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof hhe)) {
-            return false;
-        }
-        hhe hheVar = (hhe) obj;
-        int i = this.a;
-        if (i == hheVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = hheVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = hheVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        throw null;
     }
 }

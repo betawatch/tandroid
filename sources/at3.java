@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class at3 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public int e;
+import org.telegram.ui.Dictation.DictationAsr;
 
-    public at3(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class at3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ft3 b;
+
+    public /* synthetic */ at3(ft3 ft3Var, byte b) {
+        this.a = b;
+        this.b = ft3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ft3 ft3Var = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.e0(ft3Var);
+                break;
+            default:
+                DictationAsr.e0(ft3Var);
+                break;
+        }
     }
 }

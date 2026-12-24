@@ -1,24 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class njd extends c4 {
-    public static final Parcelable.Creator<njd> CREATOR = new w47((byte) 25);
-    public final String a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class njd {
+    public final xyc a;
+    public int b;
+    public Bitmap c;
 
-    public njd(String str) {
-        str.getClass();
-        this.a = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public njd(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new xyc();
+                break;
+            default:
+                this.a = new xyc();
+                this.b = -1;
+                break;
+        }
     }
 }

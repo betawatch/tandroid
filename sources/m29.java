@@ -1,118 +1,78 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.b0;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class m29 extends ona {
-    public final /* synthetic */ n29 h;
+public final class m29 extends a29 {
+    public final /* synthetic */ byte r = 0;
+    public final /* synthetic */ to9 s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m29(n29 n29Var, Context context, k0c k0cVar) {
-        super(context);
-        this.h = n29Var;
-        this.f = znc.t0;
-        final byte b = 1;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        xu2.r(textView, 1, 15.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((wi6.a0 ? 5 : 3) | 16);
-        r1c.X(textView, p0c.F6, k0cVar);
-        addView(textView, o6f.t(-1, -2, (wi6.a0 ? 5 : 3) | 48, 21, 15, 21, 0));
-        ud6 ud6Var = new ud6(context, k0cVar);
-        this.b = ud6Var;
-        r1c.X(ud6Var, p0c.A6, k0cVar);
-        ud6Var.setTextSize(1, 14.0f);
-        r1c.G(ud6Var, p0c.D6, k0cVar);
-        r1c.C(ud6Var, p0c.E6, k0cVar);
-        final byte b2 = 0;
-        ud6Var.setMovementMethod(new xl((byte) 0));
-        ud6Var.setGravity(wi6.a0 ? 5 : 3);
-        addView(ud6Var, o6f.t(-2, -2, wi6.a0 ? 5 : 3, 21, 14, 21, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, o6f.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
-        int i = 0;
-        while (i < 2) {
-            TextView textView2 = new TextView(context);
-            textView2.setBackground(g0c.f(p0c.xi, 8.0f));
-            cdf.b(textView2, 0.02f, 1.5f);
-            textView2.setLines(1);
-            textView2.setSingleLine(true);
-            textView2.setGravity(1);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setGravity(17);
-            xu2.s(textView2, p0c.Bi, k0cVar, 1, 14.0f);
-            linearLayout.addView(textView2, o6f.m(0.5f, 0, 44, i == 0 ? 0 : 4, i == 0 ? 4 : 0, 0));
-            if (i == 0) {
-                this.c = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: nna
-                    public final /* synthetic */ m29 b;
+    public m29(b0 b0Var, Context context) {
+        super(context, null);
+        this.s = b0Var;
+    }
 
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b2;
-                        m29 m29Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                bm.g3(new cm7(m29Var, m29Var.e, (byte) 12));
-                                break;
-                            default:
-                                int i2 = m29Var.e;
-                                ProfileActivity profileActivity = m29Var.h.e;
-                                if (i2 != 0) {
-                                    profileActivity.presentFragment(new lkc(8, null));
-                                    break;
-                                } else {
-                                    profileActivity.presentFragment(new x8(3));
-                                    break;
-                                }
-                        }
-                    }
-                });
-            } else {
-                this.d = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: nna
-                    public final /* synthetic */ m29 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        m29 m29Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                bm.g3(new cm7(m29Var, m29Var.e, (byte) 12));
-                                break;
-                            default:
-                                int i2 = m29Var.e;
-                                ProfileActivity profileActivity = m29Var.h.e;
-                                if (i2 != 0) {
-                                    profileActivity.presentFragment(new lkc(8, null));
-                                    break;
-                                } else {
-                                    profileActivity.presentFragment(new x8(3));
-                                    break;
-                                }
-                        }
-                    }
-                });
-            }
-            i++;
+    @Override // a29, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        h8c h8cVar;
+        boolean o;
+        h8c h8cVar2;
+        byte b = this.r;
+        to9 to9Var = this.s;
+        ImageView imageView = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = cn.P;
+                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                n29 n29Var = (n29) ((j01) to9Var).d;
+                n29Var.j2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, n29Var.Y1);
+                canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), n29Var.j2.f);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                float M = cn.M(10.0f);
+                RectF rectF2 = cn.P;
+                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) to9Var).c;
+                premiumPreviewFragment.W.reset();
+                premiumPreviewFragment.W.postScale(1.0f, premiumPreviewFragment.R / 100.0f, 0.0f, 0.0f);
+                premiumPreviewFragment.W.postTranslate(0.0f, -this.f.e);
+                premiumPreviewFragment.V.setLocalMatrix(premiumPreviewFragment.W);
+                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.X);
+                h8cVar = ((e) premiumPreviewFragment).resourceProvider;
+                if (h8cVar != null) {
+                    h8cVar2 = ((e) premiumPreviewFragment).resourceProvider;
+                    o = h8cVar2.a();
+                } else {
+                    o = l8c.I.o();
+                }
+                if (o) {
+                    float M2 = cn.M(1.0f);
+                    premiumPreviewFragment.U.setStrokeWidth(M2);
+                    canvas.save();
+                    canvas.translate(rectF2.left, rectF2.top);
+                    rectF2.offset(-rectF2.left, -rectF2.top);
+                    float f = M2 / 2.0f;
+                    rectF2.inset(f, f);
+                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
+                    canvas.restore();
+                }
+                super.dispatchDraw(canvas);
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m29(j01 j01Var, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.s = j01Var;
     }
 }

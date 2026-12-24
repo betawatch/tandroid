@@ -1,19 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class rfe implements m08 {
-    public static final rfe a = new rfe();
+import java.util.Iterator;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class rfe extends dbe {
+    public final transient Object s;
+
+    public rfe(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // dbe
+    public final oae A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            u8e u8eVar = oae.n;
+            if (objArr[i] == null) {
+                uod.j(dg9.m(i, "at index "));
+                return null;
+            }
         }
-        throw null;
+        return oae.A(1, objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override // dbe, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new xce(this.s);
+    }
+
+    @Override // esd
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return yz6.m("[", this.s.toString(), "]");
+    }
+
+    @Override // esd
+    public final fvc u() {
+        return new xce(this.s);
     }
 }

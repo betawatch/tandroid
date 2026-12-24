@@ -1,30 +1,93 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class eo4 {
-    public final ArrayList a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class eo4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public h8c s;
+    public String w;
 
-    public eo4(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new ArrayList();
-                break;
-            default:
-                this.a = new ArrayList();
-                break;
+    public eo4(int i) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(cn.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(cn.M(i < 0 ? 12.0f : i));
+    }
+
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, cn.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
     }
 
-    public final void a(StringBuilder sb) {
-        sb.append(((Boolean) ho4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    @Override // android.text.style.ReplacementSpan
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        if (this.n) {
+            this.f = l8c.u0(this.r, this.s);
+        }
+        int i6 = this.f;
+        if (i6 == 0) {
+            i6 = paint.getColor();
+        }
+        Paint paint2 = this.b;
+        paint2.setColor(i6);
+        int i7 = cn.B(i6) > 0.721f ? -16777216 : -1;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i7);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float M = f + cn.M(2.0f);
+        float M2 = (i4 - this.e) + cn.M(1.0f);
+        RectF rectF = cn.P;
+        rectF.set(M, M2, this.d + M, this.e + M2);
+        float M3 = cn.M(4.4f);
+        rectF.inset(cn.M(-4.0f), cn.M(this.h == 8 ? -3.66f : -2.33f));
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        canvas.save();
+        canvas.translate(M, M2);
+        this.c.draw(canvas);
+        canvas.restore();
     }
 
-    public final void b(StringBuilder sb) {
-        while (!this.a.isEmpty()) {
-            a(sb);
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (cn.M(10.0f) + this.d);
+    }
+
+    public eo4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(cn.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(cn.M(10.0f));
     }
 }

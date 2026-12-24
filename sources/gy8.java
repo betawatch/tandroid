@@ -1,45 +1,44 @@
 // default package
 
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gy8 implements kz4, rh9, kj5 {
-    public final /* synthetic */ iy8 a;
+public final class gy8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ImageReceiver b;
 
-    public /* synthetic */ gy8(iy8 iy8Var) {
-        this.a = iy8Var;
+    public /* synthetic */ gy8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
     }
 
-    @Override // kj5
-    public final void b(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.H();
+                break;
+            default:
+                imageReceiver.H();
+                break;
         }
-        this.a.a0();
     }
 
-    @Override // rh9
-    public final boolean e(int i, View view) {
-        iy8 iy8Var = this.a;
-        if (i < iy8Var.r || i >= iy8Var.s) {
-            return false;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.J();
+                break;
+            default:
+                imageReceiver.J();
+                break;
         }
-        if (!iy8Var.E) {
-            throw null;
-        }
-        iy8Var.Z(Long.valueOf(iy8Var.getMessagesController().z0.keyAt(i - iy8Var.r)), view);
-        return true;
-    }
-
-    @Override // kz4
-    public final Object k(Object obj) {
-        if (((Integer) obj).intValue() == this.a.x) {
-            return Integer.valueOf(p0c.p1(0.12f, p0c.v0(null, p0c.j7, false)));
-        }
-        return null;
     }
 }

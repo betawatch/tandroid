@@ -1,51 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i78 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k78 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class i78 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ j78 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i78(j78 j78Var, Context context) {
-        super(context);
-        this.b = j78Var;
-        this.a = new Path();
+    public /* synthetic */ i78(k78 k78Var, byte b) {
+        this.a = b;
+        this.b = k78Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        j78 j78Var = this.b;
-        if (j78Var.h != null) {
-            if (j78Var.f) {
-                if (view == j78Var.d) {
-                    f = j78Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == j78Var.c) {
-                f = 1.0f - j78Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k78 k78Var = this.b;
+        switch (b) {
+            case 0:
+                k78Var.j0();
+                break;
+            default:
+                k78Var.i0();
+                break;
         }
-        return super.drawChild(canvas, view, j);
     }
 }

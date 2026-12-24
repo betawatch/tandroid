@@ -1,36 +1,17 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public abstract class c6e {
-    public static int a(rk0 rk0Var, qk0 qk0Var) {
-        byte b = rk0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (qk0Var != null) {
-            return 15;
-        }
-        return xw7.d4;
-    }
+    public static final Object a = new Object();
 
-    public static boolean b(int i) {
-        return (i & 32768) != 0;
-    }
-
-    public static boolean c(int i) {
-        if (i == 15 || i == 255) {
-            return true;
+    public static final Object a(v7b v7bVar, int i) {
+        Object obj;
+        v7bVar.getClass();
+        int a2 = mx3.a(v7bVar.c, i, v7bVar.a);
+        if (a2 < 0 || (obj = v7bVar.b[a2]) == a) {
+            return null;
         }
-        if (i == 32768) {
-            return Build.VERSION.SDK_INT >= 30;
-        }
-        if (i != 32783) {
-            return i == 33023 || i == 0;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        return i2 < 28 || i2 > 29;
+        return obj;
     }
 }

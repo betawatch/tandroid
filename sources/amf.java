@@ -1,43 +1,13 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class amf {
-    public final String a;
-    public final String b;
-    public final boolean c;
-
-    public amf(String str, String str2, boolean z) {
-        saf.f(str);
-        this.a = str;
-        saf.f(str2);
-        this.b = str2;
-        this.c = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+public abstract class amf {
+    public static e46 a(int i, int i2) {
+        if (i2 > Integer.MIN_VALUE) {
+            return new e46(i, i2 - 1, 1);
         }
-        if (!(obj instanceof amf)) {
-            return false;
-        }
-        amf amfVar = (amf) obj;
-        return p9f.a(this.a, amfVar.a) && p9f.a(this.b, amfVar.b) && p9f.a(null, null) && this.c == amfVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
-        }
-        saf.h(null);
-        throw null;
+        e46 e46Var = e46.d;
+        return e46.d;
     }
 }

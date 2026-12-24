@@ -1,169 +1,425 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mf7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class mf7 extends FrameLayout implements f38 {
+    public final Rect H;
+    private Path I;
+    public Paint J;
+    public Integer K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public final j57 O;
+    public g9b P;
+    public boolean Q;
+    public float R;
+    public boolean S;
+    public int T;
+    public ArrayList U;
+    public final if7 V;
+    public io0 W;
+    public final h8c a;
+    private final Path a0;
+    public final lf7 b;
+    public final RectF b0;
+    public final dk2 c;
+    public final ff7 d;
+    public final lb8 e;
+    public final cf7 f;
+    public final e h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public k0 x;
+    public jf7 y;
 
-    public /* synthetic */ mf7(pk7 pk7Var, long j, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = j;
+    public mf7(Context context, long j, long j2, e eVar, h8c h8cVar) {
+        super(context);
+        this.H = new Rect();
+        this.L = false;
+        this.M = false;
+        this.N = false;
+        this.O = new j57(this, (byte) 4);
+        this.Q = false;
+        this.R = 0.0f;
+        this.S = false;
+        this.V = new if7(this);
+        this.a0 = new Path();
+        this.b0 = new RectF();
+        this.h = eVar;
+        this.a = h8cVar;
+        setVisibility(8);
+        setWillNotDraw(false);
+        setClipToOutline(true);
+        this.w = (int) Math.min(cn.M(126.0f), cn.q.y * 0.22f);
+        lf7 lf7Var = new lf7(this, context, h8cVar);
+        this.b = lf7Var;
+        dk2 dk2Var = new dk2((byte) 3, this, false);
+        this.c = dk2Var;
+        dk2Var.i1(1);
+        ff7 ff7Var = new ff7(this);
+        this.d = ff7Var;
+        ff7Var.O = new gf7(this);
+        th3 th3Var = new th3();
+        th3Var.c = (short) 150;
+        th3Var.e = (short) 150;
+        th3Var.f = (short) 150;
+        th3Var.g = (short) 150;
+        th3Var.d = (short) 150;
+        th3Var.o = m93.f;
+        th3Var.C = false;
+        lf7Var.setItemAnimator(th3Var);
+        lf7Var.setClipToPadding(false);
+        lf7Var.setLayoutManager(dk2Var);
+        cf7 cf7Var = new cf7(context, j, j2, new hf7(this, eVar), h8cVar, h());
+        this.f = cf7Var;
+        lb8 lb8Var = new lb8();
+        lb8Var.d = null;
+        lb8Var.f = false;
+        ei5 ei5Var = new ei5(lb8Var, (byte) 1);
+        lb8Var.c = cf7Var;
+        cf7Var.B(ei5Var);
+        this.e = lb8Var;
+        lf7Var.setAdapter(lb8Var);
+        lf7Var.setTranslationY(cn.M(6.0f));
+        addView(lf7Var, mgf.c(-1.0f, -1));
+        setReversed(false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
-    
-        if (r6 == null) goto L40;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
-    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r6v0, types: [pk7, zg0] */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v9 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Throwable th;
-        SQLiteCursor sQLiteCursor;
-        byte b = this.a;
-        long j = this.c;
-        ?? r6 = this.b;
-        switch (b) {
-            case 0:
-                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
-                return;
-            case 1:
-                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
-                return;
-            case 2:
-                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
-                return;
-            case 3:
-                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
-                return;
-            case 4:
-                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
-                return;
-            case 5:
-                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
-                return;
-            case 6:
-                r6.g3(0, j, true);
-                return;
-            case 7:
-                long j2 = -j;
-                r6.R0.delete(j2);
-                r6.s0.delete(j2);
-                r6.t0.e(j2);
-                r6.u0.delete(j2);
-                r6.v0.e(j2);
-                return;
-            case 8:
-                r6.getNotificationCenter().k(82, Long.valueOf(j));
-                return;
-            case 9:
-                long j3 = this.c;
-                pk7 pk7Var = this.b;
-                SQLiteCursor sQLiteCursor2 = null;
-                r1 = null;
-                r1 = null;
-                r1 = null;
-                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
-                try {
-                    try {
-                        sQLiteCursor = pk7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
-                        try {
-                            boolean next = sQLiteCursor.next();
-                            r6 = sQLiteCursor;
-                            if (next) {
-                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                                r6 = sQLiteCursor;
-                                if (byteBufferValue != null) {
-                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                                    r6 = sQLiteCursor;
-                                }
-                            }
-                        } catch (Exception e) {
-                            e = e;
-                            zf4.g(e, true);
-                            r6 = sQLiteCursor;
-                            break;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        sQLiteCursor2 = r6;
-                        if (sQLiteCursor2 != null) {
-                            throw th;
-                        }
-                        sQLiteCursor2.dispose();
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (sQLiteCursor2 != null) {
-                    }
-                }
-                r6.dispose();
-                bm.g3(new kx6((Object) pk7Var, (Object) messages_savedreactiontags, j3, (byte) 3));
-                return;
-            case 10:
-                r6.n.remove(Long.valueOf(j));
-                return;
-            case 11:
-                r6.getNotificationCenter().k(28, Long.valueOf(j));
-                return;
-            case 12:
-                r6.getNotificationCenter().k(256, Long.valueOf(j));
-                return;
-            case 13:
-                r6.g3(0, j, true);
-                return;
-            case 14:
-                r6.g3(0, j, true);
-                return;
-            case 15:
-                r6.getNotificationCenter().k(xw7.f5, Long.valueOf(j), 0L);
-                return;
-            case 16:
-                bm.g3(new mf7(r6, j, (byte) 5));
-                return;
-            case 17:
-                r6.g3(0, j, true);
-                return;
-            case 18:
-                bm.g3(new mf7(r6, j, (byte) 23));
-                return;
-            case 19:
-                r6.g3(0, j, true);
-                return;
-            case 20:
-                r6.g3(0, j, true);
-                return;
-            case 21:
-                r6.g3(0, j, true);
-                return;
-            case 22:
-                r6.g3(0, j, true);
-                return;
-            default:
-                r6.getNotificationsController().N(j);
-                return;
+    public boolean a() {
+        return true;
+    }
+
+    public final void b() {
+        ff7 ff7Var;
+        cf7 cf7Var;
+        lf7 lf7Var = this.b;
+        if (lf7Var == null || this.c == null) {
+            return;
         }
+        boolean g = g();
+        this.s = 0.0f;
+        lb8 lb8Var = this.e;
+        if (g) {
+            float min = Math.min(Math.max(0.0f, lf7Var.getTranslationY() + (lb8Var.f ? lb8Var.e.getTop() : getHeight())) + this.s, (1.0f - this.R) * getHeight());
+            this.n = 0.0f;
+            this.r = min;
+        } else {
+            this.n = Math.max(Math.max(0.0f, lf7Var.getTranslationY() + (lb8Var.f ? lb8Var.e.getBottom() : 0)) - this.s, this.R * getHeight());
+            this.r = getMeasuredHeight();
+        }
+        io0 io0Var = this.W;
+        if (io0Var != null) {
+            io0Var.setBounds(0, ((int) this.n) - cn.M(5.0f), getMeasuredWidth(), cn.M(5.0f) + ((int) this.r));
+            this.a0.rewind();
+            Rect rect = this.W.V.m;
+            RectF rectF = this.b0;
+            rectF.set(rect);
+            if (lf7Var == null || (ff7Var = this.d) == null || lf7Var.getLayoutManager() != ff7Var || (cf7Var = this.f) == null || cf7Var.V == null) {
+                this.a0.addRoundRect(rectF, cn.M(22.0f), cn.M(22.0f), Path.Direction.CW);
+            } else {
+                rectF.inset(cn.M(2.0f), cn.M(2.0f));
+                this.a0.addRoundRect(rectF, cn.M(20.0f), cn.M(20.0f), Path.Direction.CW);
+            }
+            this.a0.close();
+            invalidate();
+        }
+    }
+
+    public final void c() {
+        int i;
+        ff7 ff7Var;
+        cf7 cf7Var;
+        lf7 lf7Var = this.b;
+        if (lf7Var == null || this.c == null) {
+            return;
+        }
+        boolean z = (lf7Var == null || (ff7Var = this.d) == null || lf7Var.getLayoutManager() != ff7Var || (cf7Var = this.f) == null || cf7Var.V == null) ? false : true;
+        if (this.W == null) {
+            lf7Var.setPadding(0, 0, 0, 0);
+            return;
+        }
+        float f = 5.0f;
+        int M = cn.M(z ? 7.0f : 5.0f);
+        if (z) {
+            i = cn.M(2.0f);
+            f = 7.0f;
+        } else {
+            i = 0;
+        }
+        lf7Var.setPadding(M, i, cn.M(f), z ? cn.M(2.0f) : 0);
+    }
+
+    public final float d() {
+        if (getVisibility() != 0 || g()) {
+            return 0.0f;
+        }
+        return getMeasuredHeight() - this.n;
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.r4) {
+            cn.e0(this.b, new ap0((byte) 17));
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float min;
+        io0 io0Var = this.W;
+        if (io0Var != null) {
+            io0Var.draw(canvas);
+            canvas.save();
+            canvas.clipPath(this.a0);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        boolean g = g();
+        cf7 cf7Var = this.f;
+        this.s = cn.M((((cf7Var.N() || cf7Var.V != null) && (cf7Var.B0 || cf7Var.E0 != null) && cf7Var.I() == null && cf7Var.Y == null) ? 2 : 0) + 2);
+        canvas.save();
+        float M = cn.M(6.0f);
+        float f = this.n;
+        lb8 lb8Var = this.e;
+        lf7 lf7Var = this.b;
+        Rect rect = this.H;
+        if (g) {
+            float min2 = Math.min(Math.max(0.0f, lf7Var.getTranslationY() + (lb8Var.f ? lb8Var.e.getTop() : getHeight())) + this.s, (1.0f - this.R) * getHeight());
+            this.n = 0.0f;
+            int measuredWidth = getMeasuredWidth();
+            this.r = min2;
+            rect.set(0, 0, measuredWidth, (int) min2);
+            min = Math.min(M, Math.abs(getMeasuredHeight() - this.r));
+            if (min > 0.0f) {
+                canvas.clipRect(0, 0, getWidth(), getHeight());
+                rect.top -= (int) min;
+            }
+        } else {
+            if (lf7Var.getLayoutManager() == this.d) {
+                this.s += cn.M(2.0f);
+                M += cn.M(2.0f);
+            }
+            float max = Math.max(0.0f, lf7Var.getTranslationY() + (lb8Var.f ? lb8Var.e.getBottom() : 0)) - this.s;
+            this.n = max;
+            float max2 = Math.max(max, this.R * getHeight());
+            this.n = max2;
+            int measuredWidth2 = getMeasuredWidth();
+            float measuredHeight = getMeasuredHeight();
+            this.r = measuredHeight;
+            rect.set(0, (int) max2, measuredWidth2, (int) measuredHeight);
+            min = Math.min(M, Math.abs(this.n));
+            if (min > 0.0f) {
+                canvas.clipRect(0, 0, getWidth(), getHeight());
+                rect.bottom += (int) min;
+            }
+        }
+        if (Math.abs(f - this.n) > 0.1f) {
+            i();
+        }
+        if (this.J == null) {
+            Paint paint = new Paint(1);
+            this.J = paint;
+            paint.setShadowLayer(cn.M(4.0f), 0.0f, 0.0f, 503316480);
+        }
+        Paint paint2 = this.J;
+        Integer num = this.K;
+        paint2.setColor(num != null ? num.intValue() : l8c.u0(l8c.De, this.a));
+        f(canvas, rect, min);
+        canvas.clipRect(rect);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    public final float e() {
+        if (getVisibility() == 0 && g()) {
+            return this.r;
+        }
+        return 0.0f;
+    }
+
+    public void f(Canvas canvas, Rect rect, float f) {
+        RectF rectF = cn.P;
+        rectF.set(rect);
+        canvas.drawRoundRect(rectF, f, f, this.J);
+    }
+
+    public final boolean g() {
+        gp9 layoutManager = this.b.getLayoutManager();
+        dk2 dk2Var = this.c;
+        return layoutManager == dk2Var && dk2Var.t;
+    }
+
+    public cf7 getAdapter() {
+        return this.f;
+    }
+
+    public di6 getCurrentLayoutManager() {
+        gp9 layoutManager = this.b.getLayoutManager();
+        dk2 dk2Var = this.c;
+        return layoutManager == dk2Var ? dk2Var : this.d;
+    }
+
+    public lf7 getListView() {
+        return this.b;
+    }
+
+    public di6 getNeededLayoutManager() {
+        cf7 cf7Var = this.f;
+        return ((cf7Var.N() || cf7Var.V != null) && (cf7Var.B0 || cf7Var.E0 != null)) ? this.d : this.c;
+    }
+
+    public boolean h() {
+        return this instanceof fm8;
+    }
+
+    public final void o(boolean z) {
+        if (z) {
+            boolean g = g();
+            if (!this.N) {
+                this.M = true;
+                lf7 lf7Var = this.b;
+                gp9 layoutManager = lf7Var.getLayoutManager();
+                dk2 dk2Var = this.c;
+                if (layoutManager == dk2Var) {
+                    dk2Var.g1(0, g ? -100000 : 100000);
+                }
+                if (getVisibility() == 8) {
+                    this.R = 1.0f;
+                    lf7Var.setTranslationY(g ? -(this.w + cn.M(12.0f)) : lf7Var.computeVerticalScrollOffset() + this.w);
+                }
+            }
+            setVisibility(0);
+        } else {
+            this.M = false;
+        }
+        this.N = z;
+        j57 j57Var = this.O;
+        cn.r(j57Var);
+        g9b g9bVar = this.P;
+        if (g9bVar != null) {
+            g9bVar.d();
+        }
+        e eVar = this.h;
+        cn.h3(j57Var, (eVar == null || !eVar.getFragmentBeginToShow()) ? 100L : 0L);
+        if (z) {
+            m();
+        } else {
+            j();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        j38.e().b(this, j38.r4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        j38.e().n(this, j38.r4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        c();
+        super.onMeasure(i, i2);
+    }
+
+    public final void p(jf7 jf7Var) {
+        this.y = jf7Var;
+        lf7 listView = getListView();
+        k0 k0Var = new k0(this, jf7Var, (byte) 16);
+        this.x = k0Var;
+        listView.setOnItemClickListener(k0Var);
+        getListView().setOnTouchListener(new c7(this, (byte) 9));
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.L) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setBackgroundDrawable(io0 io0Var) {
+        this.W = io0Var;
+        io0Var.s(cn.M(22.0f));
+        this.W.r(cn.M(5.0f));
+        c();
+    }
+
+    public void setDialogId(long j) {
+        cf7 cf7Var = this.f;
+        if (cf7Var.n != j) {
+            cf7Var.n = j;
+        }
+    }
+
+    public void setIgnoreLayout(boolean z) {
+        this.L = z;
+    }
+
+    public void setOverrideColor(int i) {
+        this.K = Integer.valueOf(i);
+        invalidate();
+    }
+
+    public void setReversed(boolean z) {
+        if (z != g()) {
+            this.M = true;
+            this.c.j1(z);
+            cf7 cf7Var = this.f;
+            if (cf7Var.P0 != z) {
+                cf7Var.P0 = z;
+                int i = cf7Var.Q0;
+                if (i > 0) {
+                    cf7Var.g(0);
+                }
+                if (i > 1) {
+                    cf7Var.g(i - 1);
+                }
+            }
+        }
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void m() {
+    }
+
+    public void k(TLRPC.BotInlineResult botInlineResult) {
+    }
+
+    public void l(boolean z) {
+    }
+
+    public void n(boolean z) {
     }
 }

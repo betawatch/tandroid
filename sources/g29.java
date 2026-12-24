@@ -1,14 +1,54 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class g29 extends qxb {
-    @Override // qxb
-    public final int a(int i) {
-        RectF rectF = ProfileActivity.g7;
-        return i;
+public final /* synthetic */ class g29 implements uj6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
+
+    public /* synthetic */ g29(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
+    }
+
+    @Override // uj6
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                n29 n29Var = (n29) callback;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(n29Var.w2);
+                mx0 mx0Var = new mx0(n29Var, (byte) 10);
+                e eVar = n29Var.n2;
+                if (eVar != null) {
+                    mx0Var.setParentFragment(eVar);
+                }
+                new k29(n29Var, mx0Var, n29Var.getContext(), n29Var.K0, arrayList).show();
+                break;
+            case 1:
+                w4c w4cVar = (w4c) callback;
+                if (!(clickableSpan instanceof URLSpan)) {
+                    clickableSpan.onClick(w4cVar.a);
+                    break;
+                } else {
+                    m31.o(w4cVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
+                    break;
+                }
+            default:
+                gpc gpcVar = (gpc) callback;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(gpcVar.b);
+                    break;
+                }
+                break;
+        }
     }
 }

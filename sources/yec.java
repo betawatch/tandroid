@@ -1,48 +1,46 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yec {
-    public static final String c;
-    public static final String d;
-    public final sec a;
-    public final lv5 b;
+public enum yec implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
 
-    static {
-        String str = spc.a;
-        c = "0";
-        d = "1";
+    public static final Parcelable.Creator<yec> CREATOR = new d2e((byte) 8);
+    public final String a;
+
+    yec(String str) {
+        this.a = str;
     }
 
-    public yec(sec secVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= secVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = secVar;
-        this.b = lv5.q(list);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yec.class == obj.getClass()) {
-            yec yecVar = (yec) obj;
-            if (this.a.equals(yecVar.a) && this.b.equals(yecVar.b)) {
-                return true;
+    public static yec a(String str) {
+        for (yec yecVar : values()) {
+            if (str.equals(yecVar.a)) {
+                return yecVar;
             }
         }
-        return false;
+        throw new zec(yz6.m("TokenBindingStatus ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public yec(sec secVar, int i) {
-        this(secVar, lv5.u(Integer.valueOf(i)));
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

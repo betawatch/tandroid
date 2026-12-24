@@ -1,95 +1,73 @@
 // default package
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class jw3 implements uz3 {
+    public final /* synthetic */ byte a = 1;
+    public String b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jw3 extends EdgeEffect {
-    public final byte a;
-    public final iw3 b;
-    public final RecyclerView c;
-    public final uf3 d;
-    public boolean e;
-    public boolean f;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public jw3(RecyclerView recyclerView, int i, iw3 iw3Var) {
-        super(recyclerView.getContext());
-        this.d = new uf3(this, (byte) 17);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = iw3Var;
+    public jw3(String str) {
+        this.b = str;
     }
 
-    public final void a() {
-        boolean b;
-        if (this.f || this.e == (b = b())) {
-            return;
+    public static jw3 c(ye8 ye8Var) {
+        String str;
+        ye8Var.O(2);
+        int A = ye8Var.A();
+        int i = A >> 1;
+        int A2 = ((A & 1) << 5) | ((ye8Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
+            }
+            str = "dav1";
         }
-        this.e = b;
-        iw3 iw3Var = this.b;
-        if (iw3Var != null) {
-            iw3Var.a(this.a, b);
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new jw3(sb.toString());
+    }
+
+    @Override // uz3
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override // uz3
+    public final boolean b(int i) {
+        return false;
+    }
+
+    @Override // uz3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // uz3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // uz3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b;
+            default:
+                return super.toString();
         }
     }
 
-    public final boolean b() {
-        if (isFinished()) {
-            return false;
-        }
-        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
+    public /* synthetic */ jw3() {
     }
 }

@@ -1,319 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.os.Build;
 import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class cc7 implements jq7 {
-    public float E;
-    public fc7 F;
-    public int G;
-    public b61 H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public String L;
-    public dxb M;
-    public int N;
-    public boolean O;
-    public int P;
-    public Drawable Q;
-    public dxb R;
-    public int S;
-    public tx9 T;
-    public Paint U;
-    public boolean V;
-    public Paint W;
-    public boolean a;
-    public boolean b;
-    public int c;
-    public StaticLayout e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public byte x;
-    public final AtomicReference d = new AtomicReference();
-    public final ArrayList y = new ArrayList();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class cc7 {
+    public gc7 a;
 
-    public static String b(String str) {
+    public cc7(String str, int i, int i2) {
         if (str == null) {
-            return null;
+            uod.j("package shouldn't be null");
+            throw null;
         }
-        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
-        replaceAll.getClass();
-        switch (replaceAll) {
-            case "actionscript":
-                return "ActionScript";
-            case "aspnet":
-                return "ASP.NET";
-            case "bbcode":
-                return "BBCode";
-            case "csharp":
-            case "cs":
-                return "C#";
-            case "fsharp":
-                return "F#";
-            case "matlab":
-            case "r":
-            case "tl":
-            case "asm":
-            case "css":
-            case "csv":
-            case "ini":
-            case "jsx":
-            case "php":
-            case "qml":
-            case "sql":
-            case "tsx":
-            case "xml":
-            case "yml":
-            case "glsl":
-            case "hlsl":
-            case "html":
-            case "http":
-            case "json":
-            case "less":
-            case "nasm":
-            case "sass":
-            case "scss":
-            case "wasm":
-            case "yaml":
-            case "cobol":
-            case "json5":
-            case "jsonp":
-                return str.toUpperCase();
-            case "python":
-            case "py":
-                return "Python";
-            case "typescript":
-            case "ts":
-                return "TypeScript";
-            case "js":
-            case "javascript":
-                return "JavaScript";
-            case "md":
-            case "markdown":
-                return "Markdown";
-            case "rb":
-            case "ruby":
-                return "Ruby";
-            case "cpp":
-                return "C++";
-            case "tlb":
-            case "tl-b":
-                return "TL-B";
-            case "func":
-                return "FunC";
-            case "objc":
-            case "objectivec":
-                return "Objective-C";
-            case "vbnet":
-                return "VB.NET";
-            case "autohotkey":
-                return "AutoHotKey";
-            case "visual-basic":
-                return "Visual Basic";
-            case "gdscript":
-                return "GDScript";
-            default:
-                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+        if (TextUtils.isEmpty(str)) {
+            wo6.j("packageName should be nonempty");
+            throw null;
         }
-    }
-
-    @Override // jq7
-    public final Layout a() {
-        return this.e;
-    }
-
-    public final int c() {
-        return bm.M(this.V ? 28.0f : 15.0f);
-    }
-
-    public final float d(fe2 fe2Var) {
-        boolean h;
-        if (fe2Var.f3) {
-            HashSet hashSet = fe2Var.e3;
-            h = true;
-            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
-                h = false;
-            }
-        } else {
-            h = h();
+        if (Build.VERSION.SDK_INT < 28) {
+            this.a = new gc7(str, i, i2);
+            return;
         }
-        return bm.V1(h ? 1.0f : 0.0f, h() ? 1.0f : 0.0f, fe2Var.L1);
+        fc7 fc7Var = new fc7(str, i, i2);
+        qf5.b(i, i2, str);
+        this.a = fc7Var;
     }
 
-    @Override // jq7
-    public final boolean e() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof cc7) {
+            return this.a.equals(((cc7) obj).a);
+        }
         return false;
     }
 
-    @Override // jq7
-    public final View f() {
-        return null;
-    }
-
-    @Override // jq7
-    public final String g() {
-        return null;
-    }
-
-    public final boolean h() {
-        HashSet hashSet;
-        fc7 fc7Var = this.F;
-        return fc7Var == null || (hashSet = fc7Var.K0) == null || !hashSet.contains(Integer.valueOf(this.c));
-    }
-
-    public final int i() {
-        return bm.M(this.M != null ? 32.0f : 12.0f);
-    }
-
-    public final int j() {
-        StaticLayout staticLayout;
-        return (this.M != null || (staticLayout = this.e) == null || staticLayout.getLineCount() == 0) ? bm.M(8.0f) + (-i()) : Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (bm.M(18.0f) / 2.0f));
-    }
-
-    public final void k(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
-        Canvas canvas2;
-        int i3;
-        float f3;
-        Paint paint = this.W;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.W = paint;
-        }
-        paint.setColor(p0c.p1(f2, i));
-        RectF rectF = bm.P;
-        rectF.set(0.0f, -i(), f, bm.M(12.0f) + this.w);
-        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.W);
-        int M = this.O ? bm.M(28.0f) : 0;
-        dxb dxbVar = this.M;
-        if (dxbVar != null) {
-            dxbVar.p = j47.x(26.0f, (int) f, M);
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-            dxbVar.c(bm.M(14.0f), bm.M(17.0f) + (-i()), f3, i3, canvas2);
-        } else {
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-        }
-        if (this.O) {
-            if (this.P != i3) {
-                Drawable drawable = this.Q;
-                this.P = i3;
-                drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-            }
-            this.Q.setAlpha((int) (f3 * 255.0f * (z ? 0.5f : 1.0f)));
-            int M2 = ((int) f) - bm.M(10.0f);
-            int j = j();
-            this.Q.setBounds(M2 - bm.M(18.0f), j, M2, bm.M(18.0f) + j);
-            this.Q.draw(canvas2);
-        }
-    }
-
-    public final int l(fe2 fe2Var) {
-        boolean z = this.K;
-        int i = this.w;
-        if (!z) {
-            return i;
-        }
-        return bm.Y1(d(fe2Var), i, this.G);
-    }
-
-    public final boolean m(float f, float f2, float f3) {
-        if (!this.O || f < f3 - bm.M(38.0f) || f > f3 || f2 < (-i())) {
-            return false;
-        }
-        return f2 <= ((float) (bm.M(26.0f) + j()));
-    }
-
-    public final boolean n() {
-        byte b = this.x;
-        return (b & 1) != 0 && (b & 2) == 0;
-    }
-
-    public final void o(int i, String str, boolean z) {
-        boolean z2 = i >= 75 && !z;
-        this.O = z2;
-        if (z2) {
-            this.R = new dxb(wi6.M0(2131751721, null).toUpperCase(), hqa.T0 - 3, bm.o());
-            Drawable e = o40.e(a.b, R.drawable.msg_copy);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = p0c.Y(this.S, 0, 0, Math.min(5, hqa.V0), 0);
-            this.U = new Paint(1);
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.L = null;
-            this.M = null;
-            return;
-        }
-        this.L = str;
-        String b = b(str);
-        int i2 = hqa.T0 - 1;
-        mx8 mx8Var = wm2.a;
-        dxb dxbVar = new dxb(b, i2 - ((i <= 120 ? i > 50 ? 3 : 2 : 5) / 2), bm.o());
-        this.M = dxbVar;
-        this.N = bm.M(4.0f) + ((int) (dxbVar.a.getTextSize() * 1.714f));
-    }
-
-    public final void p(String str, boolean z) {
-        this.V = true;
-        this.O = !z;
-        if (!z) {
-            Drawable e = o40.e(a.b, R.drawable.msg_copy);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = p0c.Y(this.S, 0, 0, Math.min(5, hqa.V0), 0);
-        }
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        this.L = str;
-        this.M = str != null ? new dxb(str, Math.max(8, hqa.T0 - 4), null) : null;
-        this.N = 0;
-    }
-
-    public final float q(ArrayList arrayList) {
-        cc7 cc7Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (cc7Var = (cc7) arrayList.get(i2)) != this; i2++) {
-            i += ((cc7Var.K && cc7Var.h()) ? cc7Var.G : cc7Var.w) + cc7Var.f + cc7Var.h;
-        }
-        return i;
-    }
-
-    public final float r(ArrayList arrayList, fe2 fe2Var) {
-        cc7 cc7Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (cc7Var = (cc7) arrayList.get(i2)) != this; i2++) {
-            i += cc7Var.l(fe2Var) + cc7Var.f + cc7Var.h;
-        }
-        return i;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

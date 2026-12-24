@@ -1,155 +1,90 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class oua extends FrameLayout implements h0c {
-    public lua[] a;
-    public fc7[] b;
-    public int[] c;
-    public mua d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
+public final class oua extends LinearLayout implements e8c {
+    public final h8c a;
+    public final bj7 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public boolean n;
     public boolean r;
-    public int s;
 
-    public static int a(int i) {
-        if (bm.S1()) {
-            return (bm.M(490.0f) - (bm.M(2.0f) * (i - 1))) / i;
-        }
-        return (bm.q.x - (bm.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        lua luaVar = this.a[i];
-        FrameLayout frameLayout = luaVar.f;
-        yi2 yi2Var = luaVar.e;
-        if (yi2Var.getVisibility() != 0) {
-            yi2Var.setVisibility(0);
-        }
-        yi2Var.a(z, true);
-        AnimatorSet animatorSet = luaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            luaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        luaVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        luaVar.h.setDuration(200L);
-        luaVar.h.addListener(new o29(luaVar, (byte) 23));
-        luaVar.h.start();
-    }
-
-    public final void c(int i, int i2, fc7 fc7Var) {
-        fc7[] fc7VarArr = this.b;
-        fc7VarArr[i] = fc7Var;
-        this.c[i] = i2;
-        lua[] luaVarArr = this.a;
-        if (fc7Var != null) {
-            luaVarArr[i].setVisibility(0);
-            luaVarArr[i].setMessageObject(fc7Var);
+    public oua(Context context, h8c h8cVar) {
+        super(context);
+        this.n = true;
+        this.a = h8cVar;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        bj7 bj7Var = new bj7((byte) 1);
+        this.b = bj7Var;
+        frameLayout.setBackground(bj7Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, mgf.e(24, 24, 17));
+        LinearLayout j = dg9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView l = dg9.l(j, textView, mgf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = l;
+        l.setTextSize(1, 13.0f);
+        TextView l2 = dg9.l(j, l, mgf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
+        this.h = l2;
+        l2.setTextSize(1, 16.0f);
+        if (xo6.a0) {
+            addView(l2, mgf.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(j, mgf.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
+            addView(frameLayout, mgf.t(28, 28, 21, 0, 0, 18, 0));
         } else {
-            luaVarArr[i].clearAnimation();
-            luaVarArr[i].setVisibility(4);
-            fc7VarArr[i] = null;
+            addView(frameLayout, mgf.t(28, 28, 19, 18, 0, 0, 0));
+            addView(j, mgf.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
+            addView(l2, mgf.t(-2, -2, 16, 0, 0, 20, 0));
         }
+        updateColors();
     }
 
-    public mua getDelegate() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (bm.M(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : bm.M(2.0f);
-            layoutParams.leftMargin = (bm.M(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (bm.S1()) {
-                layoutParams.width = bm.M(490.0f) - ((bm.M(2.0f) + size) * (this.e - 1));
-            } else {
-                layoutParams.width = bm.q.x - ((bm.M(2.0f) + size) * (this.e - 1));
-            }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : bm.M(2.0f)) + size, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(mua muaVar) {
-        this.d = muaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        lua[] luaVarArr = this.a;
-        int i2 = 0;
-        while (i2 < luaVarArr.length) {
-            luaVarArr[i2].clearAnimation();
-            luaVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
-        }
-        this.e = i;
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            this.n.setColor(p0c.v0(null, p0c.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // h0c
+    @Override // e8c
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.A6));
+        hashSet.add(Integer.valueOf(l8c.s6));
+        hashSet.add(Integer.valueOf(l8c.h6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.h;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        int i = l8c.A6;
+        h8c h8cVar = this.a;
+        this.e.setTextColor(l8c.u0(i, h8cVar));
+        this.f.setTextColor(l8c.u0(l8c.s6, h8cVar));
+        this.h.setTextColor(l8c.u0(l8c.h6, h8cVar));
+        this.b.b = this.n && (h8cVar == null ? l8c.I.o() : h8cVar.a());
     }
 }

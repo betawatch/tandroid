@@ -1,42 +1,29 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class hc0 extends y43 {
+    public final String a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hc0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc0 b;
-
-    public /* synthetic */ hc0(xc0 xc0Var, byte b) {
-        this.a = b;
-        this.b = xc0Var;
+    public hc0(String str) {
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xc0 xc0Var = this.b;
-        switch (b) {
-            case 0:
-                if (!xc0Var.T) {
-                    if (xc0Var.N <= 0.0f) {
-                        xc0Var.n0(!xc0Var.a.w, true, false);
-                        break;
-                    } else {
-                        if (xc0Var.M != null) {
-                            xc0Var.F = 1.0f;
-                            xc0Var.G = true;
-                        }
-                        bm.x1(xc0Var.fragmentView);
-                        break;
-                    }
-                }
-                break;
-            default:
-                xc0Var.getClass();
-                xc0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof y43)) {
+            return false;
+        }
+        return this.a.equals(((hc0) ((y43) obj)).a);
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return y50.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

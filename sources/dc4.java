@@ -1,94 +1,22 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class dc4 extends ec4 {
+    public final ndc c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class dc4 extends ox4 {
-    public final /* synthetic */ byte j0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dc4(hw8 hw8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
+    public dc4(long j, ndc ndcVar) {
+        super(j);
+        this.c = ndcVar;
     }
 
-    @Override // ox4
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = l21.a;
-                break;
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
     }
 
-    @Override // ox4
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                break;
-            default:
-                super.n();
-                break;
-        }
-    }
-
-    @Override // ox4, android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // ox4, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dc4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
-
-    private final void p() {
+    @Override // ec4
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

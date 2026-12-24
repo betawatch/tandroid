@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zp7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gq7 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zp7 {
+    public final int a;
+    public final int b;
 
-    public /* synthetic */ zp7(gq7 gq7Var, byte b) {
-        this.a = b;
-        this.b = gq7Var;
+    public zp7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gq7 gq7Var = this.b;
-        switch (b) {
-            case 0:
-                gq7Var.dismiss();
-                break;
-            case 1:
-                gq7Var.X0(true, false);
-                break;
-            default:
-                gq7Var.X0(true, false);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zp7)) {
+            return false;
         }
+        zp7 zp7Var = (zp7) obj;
+        return this.a == zp7Var.a && this.b == zp7Var.b;
     }
 }

@@ -1,205 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wo5 extends HorizontalScrollView {
-    public static final RectF w = new RectF();
-    public final k0c a;
-    public final gn b;
-    public final gn c;
-    public final LinearLayout d;
-    public final Paint e;
-    public final TextPaint f;
-    public boolean h;
-    public int n;
-    private final Path r;
-    private final Path s;
+public final class wo5 implements View.OnKeyListener {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ e c;
 
-    public wo5(Context context, k0c k0cVar) {
-        super(context);
-        final byte b = 1;
-        this.e = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.r = new Path();
-        this.s = new Path();
-        this.a = k0cVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        final byte b2 = 0;
-        linearLayout.setLayerType(0, null);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, o6f.x(-1, -1, 8388611));
-        textPaint.setTextSize(bm.M(13.0f));
-        textPaint.setTypeface(bm.o());
-        gn gnVar = new gn(new Runnable(this) { // from class: vo5
-            public final /* synthetic */ wo5 b;
+    public /* synthetic */ wo5(e eVar, byte b) {
+        this.a = b;
+        this.c = eVar;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                int i = 0;
-                wo5 wo5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        wo5Var.invalidate();
-                        LinearLayout linearLayout2 = wo5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        e eVar = this.c;
+        switch (b) {
+            case 0:
+                ep5 ep5Var = (ep5) eVar;
+                if (i == 67) {
+                    if (keyEvent.getAction() != 0) {
+                        if (keyEvent.getAction() == 1 && this.b && !ep5Var.e0.isEmpty()) {
+                            ep5Var.h.c((lp5) y50.g(1, ep5Var.e0));
+                            ep5Var.F0();
+                            ep5Var.t0();
+                            break;
                         }
-                        break;
-                    default:
-                        wo5Var.invalidate();
-                        LinearLayout linearLayout3 = wo5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
+                    } else {
+                        this.b = ep5Var.f.r.length() == 0;
+                    }
                 }
-            }
-        });
-        this.b = gnVar;
-        gnVar.g = 180L;
-        gn gnVar2 = new gn(new Runnable(this) { // from class: vo5
-            public final /* synthetic */ wo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b;
-                int i = 0;
-                wo5 wo5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        wo5Var.invalidate();
-                        LinearLayout linearLayout2 = wo5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
+                break;
+            default:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
+                ArrayList arrayList = usersSelectActivity.T;
+                if (i == 67) {
+                    if (keyEvent.getAction() != 0) {
+                        if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
+                            lp5 lp5Var = (lp5) y50.g(1, arrayList);
+                            usersSelectActivity.b.b(lp5Var);
+                            if (usersSelectActivity.y == 2) {
+                                if (lp5Var.getUid() == -9223372036854775800L) {
+                                    usersSelectActivity.O &= -2;
+                                } else if (lp5Var.getUid() == -9223372036854775799L) {
+                                    usersSelectActivity.O &= -3;
+                                } else if (lp5Var.getUid() == Long.MIN_VALUE) {
+                                    usersSelectActivity.O &= -5;
+                                } else if (lp5Var.getUid() == -9223372036854775807L) {
+                                    usersSelectActivity.O &= -9;
+                                }
+                            } else if (lp5Var.getUid() == Long.MIN_VALUE) {
+                                int i2 = usersSelectActivity.O;
+                                int i3 = pq7.A5;
+                                usersSelectActivity.O = i2 & (-2);
+                            } else if (lp5Var.getUid() == -9223372036854775807L) {
+                                int i4 = usersSelectActivity.O;
+                                int i5 = pq7.A5;
+                                usersSelectActivity.O = i4 & (-3);
+                            } else if (lp5Var.getUid() == -9223372036854775806L) {
+                                int i6 = usersSelectActivity.O;
+                                int i7 = pq7.A5;
+                                usersSelectActivity.O = i6 & (-5);
+                            } else if (lp5Var.getUid() == -9223372036854775805L) {
+                                int i8 = usersSelectActivity.O;
+                                int i9 = pq7.A5;
+                                usersSelectActivity.O = i8 & (-9);
+                            } else if (lp5Var.getUid() == -9223372036854775804L) {
+                                int i10 = usersSelectActivity.O;
+                                int i11 = pq7.A5;
+                                usersSelectActivity.O = i10 & (-17);
+                            } else if (lp5Var.getUid() == -9223372036854775803L) {
+                                int i12 = usersSelectActivity.O;
+                                int i13 = pq7.A5;
+                                usersSelectActivity.O = i12 & (-33);
+                            } else if (lp5Var.getUid() == -9223372036854775802L) {
+                                int i14 = usersSelectActivity.O;
+                                int i15 = pq7.A5;
+                                usersSelectActivity.O = i14 & (-65);
+                            } else if (lp5Var.getUid() == -9223372036854775801L) {
+                                int i16 = usersSelectActivity.O;
+                                int i17 = pq7.A5;
+                                usersSelectActivity.O = i16 & (-129);
+                            }
+                            usersSelectActivity.k0();
+                            usersSelectActivity.h0();
+                            break;
                         }
-                        break;
-                    default:
-                        wo5Var.invalidate();
-                        LinearLayout linearLayout3 = wo5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
+                    } else {
+                        this.b = usersSelectActivity.c.length() == 0;
+                    }
                 }
-            }
-        });
-        this.c = gnVar2;
-        gnVar2.g = 180L;
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
-    }
-
-    public final void a(int i, boolean z) {
-        this.n = i;
-        LinearLayout linearLayout = this.d;
-        boolean z2 = !z;
-        this.b.f(z2, linearLayout.getChildAt(i).getLeft());
-        this.c.f(z2, linearLayout.getChildAt(i).getRight());
-    }
-
-    public final void b(ArrayList arrayList, xm7 xm7Var) {
-        LinearLayout linearLayout = this.d;
-        linearLayout.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            CharSequence charSequence = (CharSequence) arrayList.get(i);
-            wb wbVar = new wb(getContext(), (byte) 16);
-            wbVar.setDrawingCacheEnabled(false);
-            wbVar.setOnClickListener(new ue((Object) this, i, (Object) xm7Var, (byte) 8));
-            wbVar.setPadding(bm.M(12.0f), bm.M(5.0f), bm.M(12.0f), bm.M(5.0f));
-            LinearLayout.LayoutParams o = o6f.o(-2, -2);
-            if (i < arrayList.size() - 1) {
-                o.rightMargin = bm.M(4.0f);
-            }
-            wbVar.b = new dxb(charSequence, this.f);
-            linearLayout.addView(wbVar, o);
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float c = this.b.c();
-        float c2 = this.c.c();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = w;
-        rectF.set(c, 0.0f, c2, measuredHeight);
-        this.r.rewind();
-        Path path = this.r;
-        float M = bm.M(13.0f);
-        float M2 = bm.M(13.0f);
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, M, M2, direction);
-        this.r.close();
-        this.s.rewind();
-        Path path2 = this.s;
-        LinearLayout linearLayout = this.d;
-        path2.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
-        this.s.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CCW);
-        this.s.close();
-        boolean z = this.h;
-        k0c k0cVar = this.a;
-        int p1 = z ? p0c.p1(0.1f, p0c.u0(p0c.xi, k0cVar)) : p0c.u0(p0c.s6, k0cVar) & 520093695;
-        Paint paint = this.e;
-        paint.setColor(p1);
-        canvas.drawPath(this.r, paint);
-        int u0 = p0c.u0(p0c.s6, k0cVar);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(u0);
-        canvas.save();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        textPaint.setColor(this.h ? p0c.u0(p0c.xi, k0cVar) : p0c.u0(p0c.S8, k0cVar));
-        canvas.save();
-        canvas.clipPath(this.r);
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
-                canvas.save();
-                canvas.translate(childAt.getLeft(), childAt.getTop());
-                childAt.draw(canvas);
-                canvas.restore();
-            }
-        }
-        canvas.restore();
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a(this.n, false);
-    }
-
-    public void setAccent(boolean z) {
-        this.h = z;
+        return true;
     }
 }

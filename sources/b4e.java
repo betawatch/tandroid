@@ -1,14 +1,6 @@
 // default package
 
-import java.io.IOException;
-
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class b4e extends IOException {
-    public static b4e a() {
-        return new b4e("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
-
-    public static b4e b() {
-        return new b4e("Failed to parse the message.");
-    }
+public final class b4e extends yrd {
 }

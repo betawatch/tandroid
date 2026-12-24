@@ -1,60 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pka {
-    public static final oka Companion = new oka();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
+public final class pka implements oka {
+    public final Object a;
 
-    public /* synthetic */ pka(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 != (i & 31)) {
-            qaf.a(i, 31, nka.a.d());
-            throw null;
+    public final Object a() {
+        if (c7e.b == null) {
+            c7e.b = new p60();
         }
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        synchronized (c7e.a) {
         }
-        if (!(obj instanceof pka)) {
-            return false;
-        }
-        pka pkaVar = (pka) obj;
-        return ry5.a(this.a, pkaVar.a) && ry5.a(this.b, pkaVar.b) && ry5.a(this.c, pkaVar.c) && ry5.a(this.d, pkaVar.d) && ry5.a(this.e, pkaVar.e);
-    }
-
-    public final int hashCode() {
-        Boolean bool = this.a;
-        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
-        Double d = this.b;
-        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
-        Integer num = this.c;
-        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
-        Integer num2 = this.d;
-        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
-        Long l = this.e;
-        return hashCode4 + (l != null ? l.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public pka(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
     }
 }

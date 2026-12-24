@@ -1,43 +1,204 @@
 // default package
 
+import android.util.Log;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ri3 implements im3, ax2 {
-    public final /* synthetic */ vi3 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ri3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ ri3(vi3 vi3Var) {
-        this.a = vi3Var;
+    public ri3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    @Override // im3
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // ax2
-    public final void b(TLRPC.User user) {
-        this.a.r0(user);
-    }
-
-    @Override // im3
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, scc sccVar) {
+    public final void a(ArrayList arrayList, boolean z) {
+        if (hz4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
+        }
+        ListIterator listIterator = arrayList.listIterator(arrayList.size());
+        if (listIterator.hasPrevious()) {
+            throw null;
+        }
+        if (hz4.K(2)) {
+            Log.v("FragmentManager", "Executing operations from null to null");
+        }
         if (arrayList.isEmpty()) {
-            return true;
+            throw new NoSuchElementException("List is empty.");
         }
-        long j = ((dn7) arrayList.get(0)).a;
-        if (!qi3.D(j)) {
-            return true;
-        }
-        vi3 vi3Var = this.a;
-        vi3Var.r0(vi3Var.getMessagesController().Z1(Long.valueOf(j)));
-        return true;
+        throw null;
     }
 
-    @Override // im3
-    public final boolean t(om3 om3Var) {
-        return false;
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                a8b a8bVar = (a8b) obj;
+                if (!this.b.isEmpty()) {
+                    throw null;
+                }
+                a8bVar.getClass();
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                a8b a8bVar2 = (a8b) obj2;
+                if (this.d) {
+                    if (hz4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + a8bVar2);
+                    }
+                    a8bVar2.b();
+                    throw null;
+                }
+                if (hz4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + a8bVar2);
+                }
+                a8bVar2.a(this.a);
+                this.d = false;
+                this.c.add(a8bVar2);
+            }
+            if (this.b.isEmpty()) {
+                return;
+            }
+            e();
+            ArrayList arrayList2 = new ArrayList(this.b);
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.clear();
+            this.c.addAll(arrayList2);
+            if (hz4.K(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+            }
+            a(arrayList2, this.e);
+            throw null;
+        }
+    }
+
+    public final void c() {
+        String str;
+        String str2;
+        if (hz4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((a8b) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                a8b a8bVar = (a8b) obj2;
+                if (hz4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + a8bVar);
+                }
+                a8bVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((a8b) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                a8b a8bVar2 = (a8b) obj4;
+                if (hz4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + a8bVar2);
+                }
+                a8bVar2.a(this.a);
+            }
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() > 0) {
+            throw null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((a8b) obj).getClass();
+            pq2.d(null, arrayList2);
+        }
+        List k = jq2.k(jq2.m(arrayList2));
+        int size2 = k.size();
+        for (int i2 = 0; i2 < size2; i2++) {
+            z7b z7bVar = (z7b) k.get(i2);
+            z7bVar.getClass();
+            ViewGroup viewGroup = this.a;
+            viewGroup.getClass();
+            if (!z7bVar.a) {
+                z7bVar.c(viewGroup);
+            }
+            z7bVar.a = true;
+        }
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((a8b) obj).getClass();
+        }
     }
 }

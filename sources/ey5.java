@@ -1,52 +1,53 @@
 // default package
 
-import java.util.Iterator;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ey5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+public final class ey5 implements ot7 {
+    public final byte[] a;
+    public final String b;
+    public final String c;
 
-    public ey5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+    public ey5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
+        this.b = str;
+        this.c = str2;
+    }
+
+    @Override // ot7
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override // ot7
+    public final void b(y67 y67Var) {
+        String str = this.b;
+        if (str != null) {
+            y67Var.a = str;
         }
-        this.c = z;
-        this.d = z ? i : i2;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.c;
+    @Override // ot7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (this.c) {
-            this.c = false;
-            return i;
+        if (obj == null || ey5.class != obj.getClass()) {
+            return false;
         }
-        ad5.n();
-        return 0;
+        return Arrays.equals(this.a, ((ey5) obj).a);
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return xyb.i(xyb.l("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

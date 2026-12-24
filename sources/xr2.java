@@ -1,38 +1,25 @@
 // default package
 
-import java.util.Comparator;
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xr2 extends yr2 {
-    public final int d;
+public abstract class xr2 {
+    public static final Map a;
 
-    public xr2(int i) {
-        this.d = i;
-    }
-
-    @Override // yr2
-    public final int e() {
-        return this.d;
-    }
-
-    @Override // yr2
-    public final yr2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override // yr2
-    public final yr2 c(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // yr2
-    public final yr2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // yr2
-    public final yr2 b(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    static {
+        Map map;
+        try {
+            Field declaredField = ou5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
+        }
+        a = map;
     }
 }

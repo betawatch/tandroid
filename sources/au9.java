@@ -1,156 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class au9 extends sp9 implements h0c, pyb {
-    public ns9 E;
-    public boolean F;
-    public final int[] G;
-    public final k0c n;
-    public final Paint r;
-    public final HorizontalScrollView s;
-    public final ImageView w;
-    public Bitmap x;
-    public int y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class au9 extends yx1 {
+    public boolean ie;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique je;
+    public final /* synthetic */ long ke;
 
-    public au9(Context context, k0c k0cVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.y = 0;
-        this.G = new int[4];
-        this.n = k0cVar;
-        setWillNotDraw(false);
-        f(bm.M(16.0f), bm.M(6.0f), bm.M(16.0f), bm.M(6.0f));
-        ImageView imageView = new ImageView(context);
-        this.w = imageView;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
-        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
-        this.s = horizontalScrollView;
-        horizontalScrollView.setHorizontalScrollBarEnabled(false);
-        horizontalScrollView.setClipToPadding(false);
-        horizontalScrollView.setPadding(0, 0, 0, 0);
-        horizontalScrollView.setFillViewport(true);
-        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, o6f.e(-1, -2, 16));
-        updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public au9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        super(bundle);
+        this.je = tL_starGiftUnique;
+        this.ke = j;
+        this.ie = false;
     }
 
-    private String getSource() {
-        vl0 vl0Var = this.a;
-        if (vl0Var == null) {
-            return null;
-        }
-        TL_iv.PageBlock pageBlock = vl0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockMath) {
-            return ((TL_iv.pageBlockMath) pageBlock).source;
-        }
-        return null;
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.fg));
-        hashSet.add(Integer.valueOf(p0c.A6));
-    }
-
-    public final void g(vl0 vl0Var, ns9 ns9Var) {
-        s66 a;
-        this.a = vl0Var;
-        this.E = ns9Var;
-        c(vl0Var);
-        this.x = null;
-        this.s.scrollTo(0, 0);
-        String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = s66.a(source, bm.M(hqa.T0 + 4), false)) != null) {
-            this.x = a.a;
-        }
-        this.w.setImageBitmap(this.x);
-        invalidate();
-    }
-
-    public vl0 getRow() {
-        return this.a;
-    }
-
-    public final void i(int[] iArr) {
-        int paddingTop = getPaddingTop();
-        int height = getHeight() - getPaddingBottom();
-        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
-            iArr[0] = getPaddingLeft();
-            iArr[1] = paddingTop;
-            iArr[2] = getWidth() - getPaddingRight();
-            iArr[3] = height;
+    @Override // yx1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.ie) {
             return;
         }
-        Bitmap bitmap = this.x;
-        int width = bitmap != null ? bitmap.getWidth() : Math.max(1, getWidth() / 2);
-        int width2 = (getWidth() - width) / 2;
-        iArr[0] = width2 - bm.M(4.0f);
-        iArr[1] = paddingTop;
-        iArr[2] = bm.M(4.0f) + width2 + width;
-        iArr[3] = height;
-    }
-
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        int[] iArr = this.G;
-        i(iArr);
-        arrayList.add(ncf.a(iArr[0], iArr[1], iArr[2], iArr[3]));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ns9 ns9Var;
-        qyb textSelectionHelper;
-        if (this.y != p0c.u0(p0c.A6, this.n)) {
-            updateColors();
+        this.ie = true;
+        w51 O = d61.b0(this).O(this.je.getDocument(), xo6.M0(2131752828, null), xo6.a0(null, null, 2131752829, km3.r(this.currentAccount, this.ke)));
+        O.s = false;
+        O.j();
+        ps4 ps4Var = this.R9;
+        if (ps4Var != null) {
+            ps4Var.c(true);
         }
-        if (this.x == null || (ns9Var = this.E) == null || (textSelectionHelper = ns9Var.a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
-            return;
-        }
-        ((RecyclerView) getParent()).getClass();
-        int U = RecyclerView.U(this);
-        if (U < 0 || U < textSelectionHelper.p0 || U > textSelectionHelper.s0) {
-            return;
-        }
-        i(this.G);
-        canvas.drawRoundRect(r0[0], r0[1], r0[2], r0[3], bm.M(4.0f), bm.M(4.0f), this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        int i = p0c.fg;
-        k0c k0cVar = this.n;
-        this.r.setColor(p0c.u0(i, k0cVar));
-        int u0 = p0c.u0(p0c.A6, k0cVar);
-        if (!this.F || u0 != this.y) {
-            this.F = true;
-            this.y = u0;
-            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
     }
 }

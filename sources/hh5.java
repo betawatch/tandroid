@@ -1,51 +1,50 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hh5 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hh5 implements f38 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jh5 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ hh5(jh5 jh5Var, byte b) {
+    public /* synthetic */ hh5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = jh5Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
         byte b = this.a;
-        jh5 jh5Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                jh5Var.F = false;
-                jh5Var.invalidate();
-                break;
-            case 1:
-                ih5 ih5Var = jh5Var.b0;
-                float f = jh5Var.W ? 0.0f : 1.0f;
-                jh5Var.a0 = f;
-                ih5Var.setAlpha(f);
-                ih5Var.setVisibility(jh5Var.W ? 8 : 0);
-                jh5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                jh5Var.H0 = null;
-                fh5 fh5Var = jh5Var.a;
-                fh5Var.setRotationY(0.0f);
-                if (!jh5Var.I0) {
-                    fh5Var.d.a();
+                c cVar = (c) obj3;
+                eh5 eh5Var = (eh5) obj2;
+                Runnable[] runnableArr = (Runnable[]) obj;
+                if (((int[]) obj4)[0] == 2 && cVar.C() >= eh5Var.c) {
+                    runnableArr[0].run();
                     break;
                 }
                 break;
-            case 3:
-                jh5Var.F = false;
-                break;
             default:
-                jh5Var.F = false;
+                j38 j38Var = (j38) obj3;
+                f38[] f38VarArr = (f38[]) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (((lf5) obj4).d() != null) {
+                    j38Var.n(f38VarArr[0], j38.k4);
+                    runnable.run();
+                    break;
+                }
                 break;
         }
     }

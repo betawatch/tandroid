@@ -1,89 +1,216 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lj1 extends fd9 {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ Object s;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lj1 extends ClickableSpan {
+    public final /* synthetic */ byte a = 1;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lj1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public lj1(rj1 rj1Var, int i, ew0 ew0Var) {
+        this.d = rj1Var;
+        this.b = i;
+        this.c = ew0Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                super.invalidate();
-                ((pj1) obj).f.invalidate();
+                final ew0 ew0Var = (ew0) this.c;
+                g76 K = g76.K((rj1) obj, view);
+                final byte b2 = 0;
+                char c = 1;
+                int i = this.b;
+                K.h(new Runnable() { // from class: kj1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ew0 ew0Var2 = ew0Var;
+                        switch (b3) {
+                            case 0:
+                                if (ew0Var2.g != 3) {
+                                    ew0Var2.g = 3;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (ew0Var2.g != 2) {
+                                    ew0Var2.g = 2;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (ew0Var2.g != 1) {
+                                    ew0Var2.g = 1;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }, xo6.M0(2131752415, null), i == 3);
+                final byte b3 = 2;
+                boolean z = i == 2;
+                String M0 = xo6.M0(2131752413, null);
+                final char c2 = c == true ? 1 : 0;
+                K.h(new Runnable() { // from class: kj1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = c2;
+                        ew0 ew0Var2 = ew0Var;
+                        switch (b32) {
+                            case 0:
+                                if (ew0Var2.g != 3) {
+                                    ew0Var2.g = 3;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (ew0Var2.g != 2) {
+                                    ew0Var2.g = 2;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (ew0Var2.g != 1) {
+                                    ew0Var2.g = 1;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }, M0, z);
+                K.h(new Runnable() { // from class: kj1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ew0 ew0Var2 = ew0Var;
+                        switch (b32) {
+                            case 0:
+                                if (ew0Var2.g != 3) {
+                                    ew0Var2.g = 3;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (ew0Var2.g != 2) {
+                                    ew0Var2.g = 2;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (ew0Var2.g != 1) {
+                                    ew0Var2.g = 1;
+                                    ew0Var2.c = 0;
+                                    ew0Var2.d = false;
+                                    ew0Var2.i = false;
+                                    ew0Var2.f = 0L;
+                                    ew0Var2.j = null;
+                                    ew0Var2.h = false;
+                                    ew0Var2.a();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }, xo6.M0(2131752414, null), i == 1);
+                K.Y(5);
+                K.t = false;
+                K.s = (short) 0;
+                K.d0(cn.M(24.0f), -cn.M(24.0f));
+                K.c0();
                 break;
-            case 1:
             default:
-                super.invalidate();
-                break;
-            case 2:
-                super.invalidate();
-                ((og5) obj).invalidate();
-                break;
-            case 3:
-                super.invalidate();
-                ((uj5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate();
-                ((nn6) obj).h.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (!((vg2) this.s).C1) {
-                    accessibilityNodeInfo.setText(wi6.M0(2131754745, null));
-                    break;
-                } else {
-                    accessibilityNodeInfo.setText(wi6.M0(2131754746, null));
+                Runnable runnable = (Runnable) obj;
+                if (runnable != null) {
+                    runnable.run();
                     break;
                 }
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((pj1) obj).f.invalidate();
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
                 break;
-            case 1:
-            case 2:
             default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((uj5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((nn6) obj).h.invalidate();
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(l8c.u0(this.b, (h8c) this.c));
                 break;
         }
+    }
+
+    public lj1(int i, h8c h8cVar, Runnable runnable) {
+        this.b = i;
+        this.c = h8cVar;
+        this.d = runnable;
     }
 }

@@ -1,49 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class jb5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ lb5 c;
-    public final /* synthetic */ ls7 d;
+import android.graphics.Canvas;
 
-    public /* synthetic */ jb5(boolean[] zArr, lb5 lb5Var, ls7 ls7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = lb5Var;
-        this.d = ls7Var;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jb5 implements cb5 {
+    public static final jb5 a = new jb5();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ls7 ls7Var = this.d;
-        lb5 lb5Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (!lb5Var.m) {
-                        ls7Var.dismiss();
-                        break;
-                    } else {
-                        bm.h3(this, 1000L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    if (!lb5Var.m) {
-                        ls7Var.dismiss();
-                        break;
-                    } else {
-                        bm.h3(this, 1000L);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // cb5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
     }
 }

@@ -1,22 +1,64 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gj4 extends x1 {
+    public final fj4 a;
+    public String b;
+    public final StringBuilder c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gj4 extends ej4 {
-    public final /* synthetic */ hj4 F;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gj4(hj4 hj4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = hj4Var;
+    public gj4(char c, int i, int i2) {
+        fj4 fj4Var = new fj4();
+        this.a = fj4Var;
+        this.c = new StringBuilder();
+        fj4Var.g = c;
+        fj4Var.h = i;
+        fj4Var.i = i2;
     }
 
-    @Override // ej4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.s0(tL_exportedChatlistInvite);
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
+        }
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override // x1
+    public final void d() {
+        String a = wb4.a(this.b.trim());
+        fj4 fj4Var = this.a;
+        fj4Var.j = a;
+        fj4Var.k = this.c.toString();
+    }
+
+    @Override // x1
+    public final in0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final hp2 h(iw3 iw3Var) {
+        int i = iw3Var.e;
+        int i2 = iw3Var.b;
+        String str = iw3Var.a;
+        int i3 = iw3Var.g;
+        fj4 fj4Var = this.a;
+        if (i3 < 4) {
+            char c = fj4Var.g;
+            int i4 = fj4Var.h;
+            int b = ckf.b(c, str, i, str.length()) - i;
+            if (b >= i4 && ckf.c(i + b, str.length(), str) == str.length()) {
+                return new hp2(-1, -1, true);
+            }
+        }
+        int length = str.length();
+        for (int i5 = fj4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return hp2.a(i2);
     }
 }

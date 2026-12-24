@@ -1,12 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.SQLite.SQLiteCursor;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class j6a implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ m6a b;
@@ -22,32 +17,18 @@ public final /* synthetic */ class j6a implements Runnable {
         m6a m6aVar = this.b;
         switch (b) {
             case 0:
-                try {
-                    SQLiteCursor queryFinalized = en7.a0(m6aVar.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    HashMap hashMap = new HashMap();
-                    while (queryFinalized.next()) {
-                        k6a k6aVar = new k6a();
-                        k6aVar.a = queryFinalized.stringValue(0);
-                        k6aVar.b = queryFinalized.intValue(1);
-                        arrayList.add(k6aVar);
-                        hashMap.put(k6aVar.a, k6aVar);
-                    }
-                    queryFinalized.dispose();
-                    Collections.sort(arrayList, new wt7((byte) 25));
-                    bm.g3(new za9(m6aVar, arrayList, hashMap, (byte) 18));
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
+                m6aVar.c();
+                break;
             default:
+                m6aVar.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(m93.h).setDuration(280L).start();
+                m6aVar.c = System.currentTimeMillis();
+                m6aVar.invalidate();
                 try {
-                    en7.a0(m6aVar.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
+                    m6aVar.performHapticFeedback(3);
+                } catch (Exception unused) {
                 }
+                cn.h3(m6aVar.h, 59500L);
+                break;
         }
     }
 }

@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum jqe {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class jqe implements y68 {
+    public static final jqe a = new jqe();
 
-    public final byte a;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    jqe(int i) {
-        this.a = i;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

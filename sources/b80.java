@@ -1,15 +1,13 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class b80 implements y68 {
+    public static final b80 a = new b80();
+    public static final jj4 b = jj4.c("logRequest");
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class b80 extends e71 {
-    public final long e;
-
-    public b80(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        ((z68) obj2).a(b, ((sa0) ((wj0) obj)).a);
     }
 }

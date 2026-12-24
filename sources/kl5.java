@@ -1,39 +1,38 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class kl5 implements Executor {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kl5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ ll5 b;
 
-    public kl5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new yj9(looper, (byte) 4);
+    public /* synthetic */ kl5(ll5 ll5Var, byte b) {
+        this.a = b;
+        this.b = ll5Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        ll5 ll5Var = this.b;
         switch (b) {
             case 0:
-                ((yj9) obj).post(runnable);
+                wb wbVar = ll5Var.b;
+                if (wbVar != null) {
+                    wbVar.setVisibility(0);
+                }
+                cn.h3(new kl5(ll5Var, (byte) 2), 16L);
                 break;
             case 1:
-                ((ExecutorService) obj).execute(new i3a(runnable, (byte) 0));
+                wb wbVar2 = ll5Var.b;
+                if (wbVar2 != null) {
+                    wbVar2.setVisibility(4);
+                    break;
+                }
                 break;
             default:
-                ((yj9) obj).post(runnable);
+                ll5Var.b();
                 break;
         }
-    }
-
-    public /* synthetic */ kl5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
     }
 }

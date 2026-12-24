@@ -1,138 +1,177 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ma3 extends lsb implements ow4 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ma3 extends ViewGroup {
+    public final ka3 a;
+    public EditText b;
+    public final View[] c;
+    public View d;
+    public boolean e;
+    public boolean f;
+    public final ja3 h;
+    public boolean n;
+    public final ja3 r;
+    public int s;
+    public int w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ma3(Object obj, nz2 nz2Var, byte b) {
-        super(2, nz2Var);
-        this.a = b;
-        this.c = obj;
-    }
-
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ma3 ma3Var = new ma3((acb) obj2, nz2Var, (byte) 0);
-                ma3Var.b = obj;
-                return ma3Var;
-            case 1:
-                ma3 ma3Var2 = new ma3((ps2) obj2, nz2Var, (byte) 1);
-                ma3Var2.b = obj;
-                return ma3Var2;
-            case 2:
-                ma3 ma3Var3 = new ma3((aw4) obj2, nz2Var, (byte) 2);
-                ma3Var3.b = obj;
-                return ma3Var3;
-            default:
-                ma3 ma3Var4 = new ma3((Set) obj2, nz2Var, (byte) 3);
-                ma3Var4.b = obj;
-                return ma3Var4;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ma3(Context context) {
+        super(context);
+        String str;
+        this.c = new View[12];
+        int i = 0;
+        Object[] objArr = 0;
+        this.h = new ja3(this, (byte) 0);
+        byte b = 1;
+        this.r = new ja3(this, (byte) 1);
+        int i2 = 0;
+        while (i2 < 11) {
+            if (i2 != 9) {
+                switch (i2) {
+                    case 1:
+                        str = "ABC";
+                        break;
+                    case 2:
+                        str = "DEF";
+                        break;
+                    case 3:
+                        str = "GHI";
+                        break;
+                    case 4:
+                        str = "JKL";
+                        break;
+                    case 5:
+                        str = "MNO";
+                        break;
+                    case 6:
+                        str = "PQRS";
+                        break;
+                    case 7:
+                        str = "TUV";
+                        break;
+                    case 8:
+                        str = "WXYZ";
+                        break;
+                    case 9:
+                    default:
+                        str = "";
+                        break;
+                    case 10:
+                        str = "+";
+                        break;
+                }
+                String valueOf = String.valueOf(i2 != 10 ? i2 + 1 : 0);
+                this.c[i2] = new la3(context, valueOf, str);
+                this.c[i2].setOnClickListener(new ve1((Object) this, (Object) valueOf, (byte) 28));
+                addView(this.c[i2]);
+            }
+            i2++;
+        }
+        ka3 ka3Var = new ka3(this, context, new lo4(context, new r52(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)), objArr == true ? 1 : 0);
+        this.a = ka3Var;
+        ka3Var.setImageResource(R.drawable.msg_clear_input);
+        n9c.s(ka3Var, l8c.A6, null, PorterDuff.Mode.SRC_ATOP);
+        int M = cn.M(11.0f);
+        ka3Var.setPadding(M, M, M, M);
+        ka3Var.setOnClickListener(new q30(b));
+        this.c[11] = ka3Var;
+        addView(ka3Var);
+        while (true) {
+            View[] viewArr = this.c;
+            if (i >= viewArr.length) {
+                return;
+            }
+            View view = viewArr[i];
+            if (view != null) {
+                anf.b(view, 0.02f, 1.2f);
+                a(i, view);
+            }
+            i++;
         }
     }
 
-    @Override // ow4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        emc emcVar = emc.a;
-        switch (b) {
-            case 0:
-                return ((ma3) create((acb) obj, (nz2) obj2)).invokeSuspend(emcVar);
-            case 1:
-                ((ma3) create((i03) obj, (nz2) obj2)).invokeSuspend(emcVar);
-                return emcVar;
-            case 2:
-                ((ma3) create((ir7) obj, (nz2) obj2)).invokeSuspend(emcVar);
-                return emcVar;
-            default:
-                return ((ma3) create((ir7) obj, (nz2) obj2)).invokeSuspend(emcVar);
+    public static void a(int i, View view) {
+        boolean z = i < 3;
+        int i2 = i % 3;
+        boolean z2 = i2 == 0;
+        boolean z3 = i2 == 2;
+        boolean z4 = i > 8;
+        int i3 = l8c.c6;
+        int v0 = l8c.v0(null, i3, false);
+        int p = or2.p(l8c.v0(null, i3, false), 30);
+        float f = 12.0f;
+        int M = cn.M((z2 && z) ? 24.0f : 12.0f);
+        int M2 = cn.M((z3 && z) ? 24.0f : 12.0f);
+        int M3 = cn.M((z3 && z4) ? 24.0f : 12.0f);
+        if (z2 && z4) {
+            f = 24.0f;
+        }
+        l4a h0 = l8c.h0(M, M2, M3, cn.M(f), v0, p, p);
+        j9c M4 = n9c.M(i3);
+        j9c g = n9c.g(i3, 30);
+        view.setBackground(h0);
+        n9c.j(view, h0, M4, g, null);
+    }
+
+    @Override // android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int E = j19.E(32.0f, getWidth(), 3);
+        int E2 = j19.E(42.0f, getHeight(), 4);
+        int i5 = 0;
+        while (true) {
+            View[] viewArr = this.c;
+            if (i5 >= viewArr.length) {
+                return;
+            }
+            int M = cn.M(6.0f) + E;
+            int M2 = cn.M(10.0f) + (M * (i5 % 3));
+            int M3 = cn.M(6.0f) + E2;
+            int M4 = cn.M(10.0f) + (M3 * (i5 / 3));
+            View view = viewArr[i5];
+            if (view != null) {
+                view.layout(M2, M4, M2 + E, M4 + E2);
+            }
+            i5++;
         }
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        Unsafe unsafe;
-        long j;
-        int intVolatile;
-        byte b = this.a;
-        emc emcVar = emc.a;
-        boolean z = false;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                jcf.b(obj);
-                acb acbVar = (acb) this.b;
-                if ((acbVar instanceof a93) && acbVar.a <= ((acb) obj2).a) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                jcf.b(obj);
-                a03 c = ((i03) this.b).c();
-                ps2 ps2Var = (ps2) obj2;
-                try {
-                    b4c b4cVar = new b4c();
-                    b4cVar.f = y4f.c(y4f.b(c), true, b4cVar);
-                    try {
-                        do {
-                            unsafe = cy.a;
-                            j = b4c.h;
-                            intVolatile = unsafe.getIntVolatile(b4cVar, j);
-                            if (intVolatile != 0) {
-                                if (intVolatile != 2 && intVolatile != 3) {
-                                    b4c.n(intVolatile);
-                                    throw null;
-                                }
-                            }
-                            ps2Var.invoke();
-                            return emcVar;
-                        } while (!unsafe.compareAndSwapInt(b4cVar, j, intVolatile, 0));
-                        ps2Var.invoke();
-                        return emcVar;
-                    } finally {
-                        b4cVar.m();
-                    }
-                } catch (InterruptedException e) {
-                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
-                }
-            case 2:
-                jcf.b(obj);
-                ((aw4) obj2).invoke((ir7) this.b);
-                return emcVar;
-            default:
-                jcf.b(obj);
-                Set keySet = ((ir7) this.b).a().keySet();
-                ArrayList arrayList = new ArrayList(eo2.c(keySet, 10));
-                Iterator it = keySet.iterator();
-                while (it.hasNext()) {
-                    arrayList.add(((mu8) it.next()).a);
-                }
-                Set set = (Set) obj2;
-                if (set != uua.a) {
-                    if (!set.isEmpty()) {
-                        Iterator it2 = set.iterator();
-                        while (it2.hasNext()) {
-                            if (!arrayList.contains((String) it2.next())) {
-                            }
-                        }
-                    }
-                    return Boolean.valueOf(z);
-                }
-                z = true;
-                return Boolean.valueOf(z);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int E = j19.E(32.0f, getWidth(), 3);
+        int E2 = j19.E(42.0f, getHeight(), 4);
+        for (View view : this.c) {
+            if (view != null) {
+                view.measure(View.MeasureSpec.makeMeasureSpec(E, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(E2, TLObject.FLAG_30));
+            }
         }
+    }
+
+    public void setDispatchBackWhenEmpty(boolean z) {
+        this.e = z;
+    }
+
+    public void setEditText(EditText editText) {
+        this.b = editText;
+        this.e = false;
+    }
+
+    public void setViewToFindFocus(View view) {
+        this.d = view;
     }
 }

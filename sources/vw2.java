@@ -1,81 +1,31 @@
 // default package
 
-import java.nio.charset.Charset;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vw2 extends uw2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vw2 implements vd, NativeLifecycleLock.NativeDisposer, xfc, gf6 {
-    public final /* synthetic */ byte a;
-
-    @Override // xfc
-    public final Object apply(Object obj) {
-        fb3.b.getClass();
-        return s23.a.t((q23) obj).getBytes(Charset.forName("UTF-8"));
+    public final ww2 u(ix2 ix2Var) {
+        double d = this.d;
+        r(d >= this.e && d <= this.f, Double.valueOf(d));
+        ww2 ww2Var = new ww2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(ix2Var, ww2Var);
+        return ww2Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override // gf6
-    public final void invoke(Object obj) {
-        pk pkVar = (pk) obj;
-        switch (this.a) {
-            case 17:
-                pkVar.getClass();
-                break;
-            case 18:
-                pkVar.getClass();
-                break;
-            case 19:
-                pkVar.getClass();
-                break;
-            case 20:
-                pkVar.getClass();
-                break;
-            case 21:
-                pkVar.getClass();
-                break;
-            case 22:
-                pkVar.getClass();
-                break;
-            case 23:
-                pkVar.getClass();
-                break;
-            case 24:
-                pkVar.getClass();
-                break;
-            case 25:
-                pkVar.getClass();
-                break;
-            case 26:
-                pkVar.getClass();
-                break;
-            case 27:
-                pkVar.getClass();
-                break;
-            case 28:
-                pkVar.getClass();
-                break;
-            default:
-                pkVar.getClass();
-                break;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+        } else {
+            throw new IllegalArgumentException("precision " + d);
         }
     }
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        deVar.dismiss();
-    }
-
-    public /* synthetic */ vw2(byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ vw2(ok okVar, String str, long j, long j2) {
-        this.a = (byte) 23;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

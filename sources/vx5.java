@@ -1,18 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface vx5 {
-    void G(xv6 xv6Var, fsc fscVar, boolean z, int i, boolean z2, long j);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public interface vx5 extends IInterface {
+    void A(long j, boolean z);
 
-    int getClassGuid();
+    void D(long j, float f);
 
-    View getFragmentView();
+    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, xx5 xx5Var);
 
-    Activity getParentActivity();
+    void H(long j);
 
-    boolean z();
+    void K(long j, int i, float f, float f2, int i2);
+
+    void L();
+
+    void M(long j, byte[] bArr);
+
+    void k(long j, float f, boolean z, boolean z2, boolean z3);
+
+    void l(long j, long j2, int i, byte[] bArr);
+
+    void r(long j);
+
+    void s(long j, byte[] bArr);
+
+    void u(long j, byte[] bArr);
+
+    void v(IBinder iBinder);
+
+    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
 }

@@ -1,19 +1,10 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class m1d {
-    public final String a;
-    public final ArrayList b;
-    public final int c;
-    public final ir2 d;
-
-    public m1d(String str, ArrayList arrayList, int i, ir2 ir2Var) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = i;
-        this.d = ir2Var;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface m1d {
+    o1d a(Context context, tq2 tq2Var, n1d n1dVar, Executor executor, long j, boolean z);
 }

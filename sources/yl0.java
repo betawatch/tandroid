@@ -1,26 +1,11 @@
 // default package
 
-import java.util.concurrent.locks.LockSupport;
+import android.hardware.biometrics.BiometricManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yl0 extends c2 {
-    public final Thread e;
-    public final v74 f;
-
-    public yl0(a03 a03Var, Thread thread, v74 v74Var) {
-        super(a03Var, true);
-        this.e = thread;
-        this.f = v74Var;
-    }
-
-    @Override // t26
-    public final void f(Object obj) {
-        Thread currentThread = Thread.currentThread();
-        Thread thread = this.e;
-        if (ry5.a(currentThread, thread)) {
-            return;
-        }
-        LockSupport.unpark(thread);
+public abstract class yl0 {
+    public static int a(BiometricManager biometricManager, int i) {
+        return biometricManager.canAuthenticate(i);
     }
 }

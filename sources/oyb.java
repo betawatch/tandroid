@@ -1,31 +1,24 @@
 // default package
 
-import android.view.Menu;
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oyb implements g66, f66 {
-    public final /* synthetic */ ww3 a;
-    public final /* synthetic */ Menu b;
+public final class oyb {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
 
-    public /* synthetic */ oyb(ww3 ww3Var, Menu menu) {
-        this.a = ww3Var;
-        this.b = menu;
-    }
-
-    @Override // g66
-    public final void a(String str) {
-        ww3 ww3Var = this.a;
-        ww3Var.b = str;
-        ww3Var.b(this.b);
-    }
-
-    @Override // f66
-    public final void l(Exception exc) {
-        zf4.d("mlkit: failed to detect language in selection");
-        zf4.g(exc, true);
-        ww3 ww3Var = this.a;
-        ww3Var.b = null;
-        ww3Var.b(this.b);
+    public oyb(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 }

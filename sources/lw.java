@@ -1,46 +1,220 @@
 // default package
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class lw extends View {
-    public final /* synthetic */ mw a;
+public final class lw extends FrameLayout implements l6c {
+    public final ew a;
+    public final iw b;
+    public ay c;
+    public ay d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public TL_iv.pageBlockCollage s;
+    public final kw w;
+    public final dz x;
+    public final /* synthetic */ o y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lw(mw mwVar, Activity activity) {
+    public lw(o oVar, Activity activity, dz dzVar) {
         super(activity);
-        this.a = mwVar;
+        this.y = oVar;
+        this.w = new kw(this);
+        this.x = dzVar;
+        ew ewVar = new ew((byte) 0, (Context) activity, (Object) this);
+        this.a = ewVar;
+        ewVar.i(new fw(this));
+        gw gwVar = new gw(this);
+        gwVar.O = new hw(this);
+        ewVar.setLayoutManager(gwVar);
+        iw iwVar = new iw(this);
+        this.b = iwVar;
+        ewVar.setAdapter(iwVar);
+        addView(ewVar, mgf.c(-2.0f, -1));
+        setWillNotDraw(false);
+    }
+
+    @Override // l6c
+    public final void g(ArrayList arrayList) {
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            arrayList.add(ayVar);
+        }
+        ay ayVar2 = this.d;
+        if (ayVar2 != null) {
+            arrayList.add(ayVar2);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.k(this);
+        }
+        ay ayVar2 = this.d;
+        if (ayVar2 != null) {
+            ayVar2.k(this);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.h(this);
+        }
+        ay ayVar2 = this.d;
+        if (ayVar2 != null) {
+            ayVar2.h(this);
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float i;
-        mw mwVar = this.a;
-        if (mwVar.e == null) {
-            return;
+        if (this.s != null) {
+            ay ayVar = this.c;
+            o oVar = this.y;
+            int i = 0;
+            if (ayVar != null) {
+                canvas.save();
+                canvas.translate(this.f, this.h);
+                o.s(oVar, canvas, this, 0);
+                this.c.d(canvas, this);
+                canvas.restore();
+                i = 1;
+            }
+            if (this.d != null) {
+                canvas.save();
+                canvas.translate(this.f, this.h + this.n);
+                o.s(oVar, canvas, this, i);
+                this.d.d(canvas, this);
+                canvas.restore();
+            }
         }
-        int b = mwVar.c.b();
-        int M = bm.M(4.0f) + nu9.y(6.0f, b - 1, bm.M(7.0f) * b);
-        float f = mwVar.x + mwVar.w;
-        if (M < getMeasuredWidth()) {
-            i = (getMeasuredWidth() - M) / 2.0f;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        StringBuilder sb = new StringBuilder(xo6.M0(2131754891, null));
+        if (this.c != null) {
+            sb.append(", ");
+            sb.append(this.c.d.getText());
+        }
+        if (this.d != null) {
+            sb.append(", ");
+            sb.append(this.d.d.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.e;
+        int M = cn.M(8.0f);
+        int i6 = this.e;
+        ew ewVar = this.a;
+        ewVar.layout(i5, M, ewVar.getMeasuredWidth() + i6, cn.M(8.0f) + ewVar.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        lw lwVar;
+        int M;
+        int i3;
+        int i4 = 1;
+        this.r = true;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockCollage pageblockcollage = this.s;
+        if (pageblockcollage != null) {
+            if (pageblockcollage.level > 0) {
+                int M2 = cn.M(18.0f) + cn.M(r15 * 14);
+                this.e = M2;
+                this.f = M2;
+                i3 = j19.C(18.0f, M2, size);
+                M = i3;
+            } else {
+                this.e = 0;
+                this.f = cn.M(18.0f);
+                M = size - cn.M(36.0f);
+                i3 = size;
+            }
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+            ew ewVar = this.a;
+            ewVar.measure(makeMeasureSpec, 0);
+            int measuredHeight = ewVar.getMeasuredHeight();
+            int M3 = cn.M(8.0f) + measuredHeight;
+            this.h = M3;
+            TL_iv.pageBlockCollage pageblockcollage2 = this.s;
+            TL_iv.RichText richText = pageblockcollage2.caption.text;
+            HashSet hashSet = o.g1;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            o oVar = this.y;
+            lwVar = this;
+            ay n = o.n(oVar, lwVar, null, richText, M, M3, pageblockcollage2, alignment, 0, this.x);
+            lwVar.c = n;
+            if (n != null) {
+                int height = lwVar.c.d.getHeight() + cn.M(4.0f);
+                lwVar.n = height;
+                measuredHeight = dg9.w(4.0f, height, measuredHeight);
+                ay ayVar = lwVar.c;
+                ayVar.s = lwVar.f;
+                ayVar.w = lwVar.h;
+            } else {
+                lwVar.n = 0;
+            }
+            TL_iv.pageBlockCollage pageblockcollage3 = lwVar.s;
+            TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
+            if (lwVar.x.K) {
+                alignment = ekb.a();
+            }
+            ay n2 = o.n(oVar, lwVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, lwVar.x);
+            lwVar.d = n2;
+            if (n2 != null) {
+                measuredHeight += lwVar.d.d.getHeight() + cn.M(4.0f);
+                ay ayVar2 = lwVar.d;
+                ayVar2.s = lwVar.f;
+                ayVar2.w = lwVar.h + lwVar.n;
+            }
+            int M4 = cn.M(16.0f) + measuredHeight;
+            TL_iv.pageBlockCollage pageblockcollage4 = lwVar.s;
+            i4 = (pageblockcollage4.level <= 0 || pageblockcollage4.bottom) ? M4 : cn.M(8.0f) + M4;
         } else {
-            float M2 = bm.M(4.0f);
-            int M3 = bm.M(13.0f);
-            i = M2 - (Utilities.i(f - (((getMeasuredWidth() - bm.M(8.0f)) / 2) / M3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * M3);
+            lwVar = this;
         }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i2 = 0; i2 < mwVar.e.items.size(); i2++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
-            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(bm.M(4.0f) + i + (bm.M(13.0f) * i2), getMeasuredHeight() / 2.0f, (bm.M(1.0f) * max) + bm.M(2.0f), o.D1);
+        lwVar.setMeasuredDimension(size, i4);
+        lwVar.r = false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ay ayVar = this.c;
+        int i = this.f;
+        int i2 = this.h;
+        o oVar = this.y;
+        if (o.i(oVar, this.x, motionEvent, this, ayVar, i, i2)) {
+            return true;
         }
-        canvas.restore();
+        return o.i(oVar, this.x, motionEvent, this, this.d, this.f, this.h + this.n) || super.onTouchEvent(motionEvent);
     }
 }

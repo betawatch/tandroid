@@ -1,46 +1,14 @@
 // default package
 
-import android.os.LocaleList;
-import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bj6 implements aj6 {
-    public final LocaleList a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface bj6 {
+    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
 
-    public bj6(Object obj) {
-        this.a = (LocaleList) obj;
-    }
+    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
 
-    @Override // aj6
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override // aj6
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((aj6) obj).b());
-    }
-
-    @Override // aj6
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override // aj6
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
+    void c(TLObject tLObject);
 }

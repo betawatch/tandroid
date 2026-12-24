@@ -1,55 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
+import android.webkit.ValueCallback;
+import android.webkit.WebView;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.web.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mld extends dkd implements q65, r65 {
-    public static final oy5 l = rld.a;
-    public final Context c;
-    public final yj9 d;
-    public final oy5 e;
-    public final Set f;
-    public final eh4 i;
-    public cwa j;
-    public ald k;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mld implements ValueCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public mld(Context context, yj9 yj9Var, eh4 eh4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = yj9Var;
-        this.i = eh4Var;
-        this.f = (Set) eh4Var.b;
-        this.e = l;
+    public /* synthetic */ mld(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // dkd
-    public final void U(gmd gmdVar) {
-        this.d.post(new y4e((Object) this, (Object) gmdVar, false, (byte) 13));
-    }
-
-    @Override // q65
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // r65
-    public final void onConnectionFailed(kv2 kv2Var) {
-        this.k.b(kv2Var);
-    }
-
-    @Override // q65
-    public final void onConnectionSuspended(int i) {
-        ald aldVar = this.k;
-        ykd ykdVar = (ykd) aldVar.f.s.get(aldVar.b);
-        if (ykdVar != null) {
-            if (ykdVar.k) {
-                ykdVar.k(new kv2(17, null, null));
-            } else {
-                ykdVar.onConnectionSuspended(i);
-            }
+    @Override // android.webkit.ValueCallback
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                sld sldVar = (sld) this.b;
+                hy0 hy0Var = (hy0) this.c;
+                File file = (File) this.d;
+                hy0Var.saveWebArchive(file.getAbsolutePath(), false, new mld(sldVar, hy0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                sld sldVar2 = (sld) this.b;
+                hy0 hy0Var2 = (hy0) this.c;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                hy0Var2.evaluateJavascript(cn.z2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new qx0());
+                try {
+                    qra qraVar = new qra(file2);
+                    sldVar2.b = qraVar;
+                    if (!((ArrayList) qraVar.c).isEmpty()) {
+                        aVar.a(((aw6) ((ArrayList) sldVar2.b.c).get(0)).a());
+                        return;
+                    }
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                }
+                aVar.a(null);
+                return;
+            default:
+                smd smdVar = (smd) this.b;
+                d0d d0dVar = (d0d) this.c;
+                WebView webView = (WebView) this.d;
+                f86 f86Var = (f86) this.e;
+                String str = (String) obj;
+                cn.r(d0dVar);
+                synchronized (smdVar.a) {
+                    if (smdVar.u || smdVar.o != webView || smdVar.p != f86Var || smdVar.r) {
+                        return;
+                    }
+                    if (!"true".equals(str)) {
+                        tk4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                        smdVar.q();
+                        return;
+                    } else {
+                        if (!smdVar.j(webView)) {
+                            smdVar.h();
+                            return;
+                        }
+                        smdVar.s = false;
+                        smdVar.r = true;
+                        tk4.b("WEB proxy: Base64 bridge ready");
+                        smdVar.n(16, 0, new byte[]{1});
+                        return;
+                    }
+                }
         }
     }
 }

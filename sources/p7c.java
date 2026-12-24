@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum p7c extends t9c {
-    public p7c() {
-        super("ScriptDataEscapeStart", 19);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p7c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r7c b;
+    public final /* synthetic */ q7c c;
+
+    public /* synthetic */ p7c(r7c r7cVar, q7c q7cVar, byte b) {
+        this.a = b;
+        this.b = r7cVar;
+        this.c = q7cVar;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (!rl1Var.m('-')) {
-            d7cVar.c = t9c.f;
-        } else {
-            d7cVar.f('-');
-            d7cVar.a(t9c.K);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q7c q7cVar = this.c;
+        r7c r7cVar = this.b;
+        switch (b) {
+            case 0:
+                r7cVar.a(q7cVar);
+                break;
+            case 1:
+                r7cVar.a(q7cVar);
+                break;
+            default:
+                r7cVar.a(q7cVar);
+                break;
         }
     }
 }

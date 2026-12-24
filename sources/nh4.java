@@ -1,86 +1,233 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nh4 extends jg4 {
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(Object obj, oz2 oz2Var) {
-        mh4 mh4Var;
-        int i;
-        FileOutputStream fileOutputStream;
-        FileOutputStream fileOutputStream2;
-        if (oz2Var instanceof mh4) {
-            mh4Var = (mh4) oz2Var;
-            int i2 = mh4Var.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                mh4Var.e = i2 - TLObject.FLAG_31;
-                Object obj2 = mh4Var.c;
-                i = mh4Var.e;
-                emc emcVar = emc.a;
-                if (i != 0) {
-                    jcf.b(obj2);
-                    if (this.c.get()) {
-                        cub.b("This scope has already been closed.");
-                        return null;
-                    }
-                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
-                    try {
-                        rja rjaVar = this.b;
-                        llc llcVar = new llc(fileOutputStream3);
-                        mh4Var.a = fileOutputStream3;
-                        mh4Var.b = fileOutputStream3;
-                        mh4Var.e = 1;
-                        rjaVar.h(obj, llcVar);
-                        j03 j03Var = j03.a;
-                        if (emcVar == j03Var) {
-                            return j03Var;
-                        }
-                        fileOutputStream2 = fileOutputStream3;
-                        fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream3;
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    fileOutputStream2 = mh4Var.b;
-                    fileOutputStream = mh4Var.a;
-                    try {
-                        jcf.b(obj2);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            throw th;
-                        } catch (Throwable th3) {
-                            nae.a(fileOutputStream, th);
-                            throw th3;
-                        }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nh4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ nh4(g76 g76Var, RectF rectF) {
+        this.a = (byte) 27;
+        this.b = g76Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                xh4 xh4Var = (xh4) obj;
+                xh4Var.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xh4Var.requestLayout();
+                xh4Var.invalidate();
+                break;
+            case 1:
+                ph4 ph4Var = (ph4) obj;
+                ph4Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ph4Var.invalidate();
+                break;
+            case 2:
+                mi4 mi4Var = (mi4) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < mi4Var.getChildCount()) {
+                    mi4Var.getChildAt(i).setAlpha(floatValue);
+                    i++;
+                }
+                break;
+            case 3:
+                mi4 mi4Var2 = (mi4) ((fi4) obj).d;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mi4Var2.L = floatValue2;
+                float min = Math.min(1.0f, floatValue2 * 1.4f);
+                while (i < mi4Var2.getChildCount()) {
+                    mi4Var2.getChildAt(i).setAlpha(min);
+                    mi4Var2.getChildAt(i).setTranslationY((1.0f - mi4Var2.L) * cn.M(6.0f));
+                    i++;
+                }
+                mi4Var2.requestLayout();
+                break;
+            case 4:
+                hi4 hi4Var = (hi4) obj;
+                hi4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hi4Var.b();
+                hi4Var.invalidate();
+                break;
+            case 5:
+                ao4 ao4Var = (ao4) obj;
+                ao4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ao4Var.invalidate();
+                break;
+            case 6:
+                ((bp4) obj).f(valueAnimator);
+                break;
+            case 7:
+                bp4 bp4Var = ((to4) obj).F;
+                bp4Var.J.invalidate();
+                bp4Var.invalidate();
+                break;
+            case 8:
+                cq4 cq4Var = (cq4) obj;
+                cq4Var.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ImageView imageView = cq4Var.c;
+                imageView.setAlpha(floatValue3);
+                float f = (floatValue3 * 0.5f) + 0.5f;
+                imageView.setScaleX(f);
+                imageView.setScaleY(f);
+                View view = cq4Var.f;
+                float f2 = 1.0f - floatValue3;
+                view.setAlpha(f2);
+                float f3 = (f2 * 0.5f) + 0.5f;
+                view.setScaleX(f3);
+                view.setScaleY(f3);
+                break;
+            case 9:
+                nt4 nt4Var = (nt4) obj;
+                nt4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nt4Var.i();
+                break;
+            case 10:
+                ot4 ot4Var = (ot4) obj;
+                ot4Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ot4Var.invalidate();
+                break;
+            case 11:
+                ((su4) obj).p.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 12:
+                ((q35) obj).k1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 13:
+                b65 b65Var = (b65) obj;
+                b65Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b65Var.invalidate();
+                break;
+            case 14:
+                q65 q65Var = (q65) obj;
+                q65Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q65Var.invalidateSelf();
+                break;
+            case 15:
+                d75 d75Var = (d75) obj;
+                d75Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d75Var.invalidate();
+                dp4 dp4Var = d75Var.x;
+                if (dp4Var != null) {
+                    dp4Var.run();
+                    break;
+                }
+                break;
+            case 16:
+                yl5 yl5Var = (yl5) obj;
+                yl5Var.N2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yl5Var.F1(true);
+                yl5Var.n1.invalidate();
+                yl5Var.I1.invalidate();
+                break;
+            case 17:
+                ll5 ll5Var = (ll5) obj;
+                ll5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ll5Var.a.invalidate();
+                break;
+            case 18:
+                ol5 ol5Var = (ol5) obj;
+                ol5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yl5 yl5Var2 = ol5Var.L;
+                yl5Var2.I1.invalidate();
+                yl5Var2.S3.invalidate();
+                yl5Var2.b.invalidate();
+                yl5Var2.B1();
+                break;
+            case 19:
+                fn5 fn5Var = (fn5) obj;
+                dn5 dn5Var = fn5Var.a;
+                if (!fn5Var.K) {
+                    float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    fn5Var.g0 = floatValue4;
+                    fn5Var.Z.setPinnedProgress(floatValue4);
+                    dn5Var.setScaleX(1.0f - (fn5Var.g0 * 0.6f));
+                    dn5Var.setScaleY(1.0f - (fn5Var.g0 * 0.6f));
+                    if (fn5Var.b0) {
+                        fn5Var.j();
+                        break;
                     }
                 }
-                fileOutputStream2.getFD().sync();
-                nae.a(fileOutputStream, null);
-                return emcVar;
-            }
+                break;
+            case 20:
+                mn5 mn5Var = (mn5) obj;
+                mn5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mn5Var.d();
+                break;
+            case 21:
+                mp5 mp5Var = (mp5) obj;
+                yg0 yg0Var = mp5Var.a;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f4 = mp5Var.L ? 1.0f - (0.18f * floatValue5) : 0.82f + (0.18f * floatValue5);
+                yg0Var.setScaleX(f4);
+                yg0Var.setScaleY(f4);
+                if (!mp5Var.L) {
+                    floatValue5 = 1.0f - floatValue5;
+                }
+                mp5Var.M = floatValue5;
+                mp5Var.invalidate();
+                break;
+            case 22:
+                ws5 ws5Var = (ws5) obj;
+                ws5Var.D0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ws5Var.invalidate();
+                break;
+            case 23:
+                n06 n06Var = (n06) obj;
+                n06Var.getClass();
+                n06Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 24:
+                k66 k66Var = (k66) obj;
+                k66Var.a2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k66Var.b.invalidate();
+                break;
+            case 25:
+                k66 k66Var2 = ((j66) obj).e;
+                k66Var2.d2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                k66Var2.b.invalidate();
+                break;
+            case 26:
+                ((c76) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 27:
+                g76 g76Var = (g76) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c76 c76Var = g76Var.E;
+                if (c76Var != null) {
+                    c76Var.setProgress(floatValue6);
+                }
+                g76Var.y(floatValue6);
+                break;
+            case 28:
+                p96 p96Var = (p96) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p96Var.s = floatValue7;
+                p96Var.d(floatValue7);
+                break;
+            default:
+                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
+                int i2 = LimitPreviewView.s0;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                limitPreviewView.f0 = floatValue8 < 0.5f ? (floatValue8 / 0.5f) * (-7.0f) : (1.0f - ((floatValue8 - 0.5f) / 0.5f)) * (-7.0f);
+                break;
         }
-        mh4Var = new mh4(this, oz2Var);
-        Object obj22 = mh4Var.c;
-        i = mh4Var.e;
-        emc emcVar2 = emc.a;
-        if (i != 0) {
-        }
-        fileOutputStream2.getFD().sync();
-        nae.a(fileOutputStream, null);
-        return emcVar2;
+    }
+
+    public /* synthetic */ nh4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,43 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nmb implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nmb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xnb b;
+    public final /* synthetic */ omb b;
 
-    public /* synthetic */ nmb(xnb xnbVar, byte b) {
+    public /* synthetic */ nmb(omb ombVar, byte b) {
         this.a = b;
-        this.b = xnbVar;
+        this.b = ombVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        xnb xnbVar = this.b;
+        omb ombVar = this.b;
         switch (b) {
             case 0:
-                xnbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ombVar.s.setVisibility(8);
                 break;
             case 1:
-                xnbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                xnbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                xnbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                xnbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ombVar.s.setVisibility(8);
                 break;
             default:
-                xnbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xnbVar.m();
-                xnbVar.r.invalidate();
-                xnbVar.n.invalidate();
+                ombVar.s.setVisibility(8);
                 break;
         }
     }

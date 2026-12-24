@@ -1,10 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wu extends iza {
-    @Override // dc6
-    public final int p() {
-        return -1;
+public final /* synthetic */ class wu implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
+
+    public /* synthetic */ wu(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
+    }
+
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                b6 b6Var = oVar.u0;
+                float f = -((Integer) obj).intValue();
+                oVar.t0 = f;
+                b6Var.setTranslationY(((1.0f - oVar.d1) * cn.M(51.0f)) + f);
+                break;
+            case 1:
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    oVar.l0.f0.setText(str);
+                    ad adVar = oVar.l0.f0;
+                    adVar.setSelection(adVar.getText().length());
+                    cn.I3(oVar.l0.f0);
+                    break;
+                }
+                break;
+            case 2:
+                String str2 = (String) obj;
+                if (oVar.P != null && str2 != null) {
+                    oVar.l0.k(false);
+                    if (!m31.g(Uri.parse(str2), false, null)) {
+                        if (!m31.n(oVar.P, str2, false)) {
+                            m mVar = oVar.y0[0];
+                            if (mVar != null && mVar.getWebView() != null) {
+                                oVar.y0[0].getWebView().loadUrl(str2);
+                                break;
+                            } else {
+                                m31.p(str2);
+                                break;
+                            }
+                        }
+                    } else {
+                        sy syVar = oVar.O;
+                        if (syVar != null) {
+                            syVar.a(true);
+                        }
+                        m31.m(oVar.P, str2, false, false, null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                n31 n31Var = (n31) obj;
+                if (oVar.P != null && n31Var != null) {
+                    oVar.l0.k(false);
+                    m mVar2 = oVar.y0[0];
+                    if (mVar2 != null && mVar2.getWebView() != null) {
+                        oVar.y0[0].getWebView().d(n31Var.c, n31Var.d);
+                        break;
+                    } else {
+                        m31.p(n31Var.c);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

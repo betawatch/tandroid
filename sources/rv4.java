@@ -1,45 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum rv4 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(0, "unknown delay"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(1, "input"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(2, "animation"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF37(3, "layout"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(4, "draw"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF57(5, "sync"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF67(6, "cmd issue"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF81(7, "swap buffers"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(31, "GPU_DURATION", "gpu"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF115(8, "total");
+public final class rv4 extends y13 {
+    public sv4 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ sv4 c;
+    public int d;
 
-    public final byte a;
-    public final String b;
-    public final byte c;
-    public long d;
-    public double e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rv4(int i, String str, String str2) {
-        this.d = Long.MIN_VALUE;
-        this.e = 0.0d;
-        this.a = r4;
-        this.b = str2;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rv4(sv4 sv4Var, x13 x13Var) {
+        super(x13Var);
+        this.c = sv4Var;
     }
 
-    rv4(int i, String str) {
-        this(24, r7, str);
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.c(null, this);
     }
 }

@@ -1,42 +1,30 @@
 // default package
 
-import org.telegram.tlgen.TLMethod_account_declinePasswordReset;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a85 implements vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TwoStepVerificationActivity b;
+public final class a85 extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ a85(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    static {
+        gtc.h(new a85());
     }
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.presentFragment(new lkc(6, null));
-                break;
-            case 1:
-                twoStepVerificationActivity.finishFragment();
-                break;
-            case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TLMethod_account_declinePasswordReset(), new xjc(twoStepVerificationActivity, (byte) 0));
-                break;
-            case 3:
-                twoStepVerificationActivity.d0();
-                break;
-            case 4:
-                twoStepVerificationActivity.A0();
-                break;
-            default:
-                twoStepVerificationActivity.A0();
-                break;
-        }
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        rla rlaVar = (rla) view;
+        TLRPC.Chat chat = (TLRPC.Chat) htcVar.H;
+        rlaVar.h(chat.participants_count, chat);
+        rlaVar.setDivider(z);
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        rla rlaVar = new rla(context, false, false, h8cVar, false);
+        rlaVar.setCellBackgroundVisible(false);
+        return rlaVar;
     }
 }

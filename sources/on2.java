@@ -1,64 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class on2 extends FrameLayout {
-    public final ex a;
-    public kn2 b;
-    public cqc c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+    public final View a;
+    public final TextView b;
 
-    public on2(Activity activity, no4 no4Var) {
+    public on2(Activity activity) {
         super(activity);
-        ex exVar = new ex(this, activity);
-        this.a = exVar;
-        exVar.setAdapter(new mn2(this, activity, no4Var, (byte) 0));
-        exVar.setLayoutManager(new cc6(0, false));
-        exVar.setClipToPadding(false);
-        exVar.setVisibility(8);
-        exVar.setWillNotDraw(false);
-        exVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(exVar, o6f.c(56.0f, -1));
+        View view = new View(activity);
+        this.a = view;
+        int M = cn.M(4.0f);
+        int i = l8c.xi;
+        int v0 = l8c.v0(null, i, false);
+        int i2 = l8c.zi;
+        int v02 = l8c.v0(null, i2, false);
+        Drawable h0 = l8c.h0(M, M, M, M, v0, v02, v02);
+        j9c M2 = n9c.M(i);
+        j9c M3 = n9c.M(i2);
+        view.setBackground(h0);
+        n9c.j(view, h0, M2, M3, null);
+        addView(view, mgf.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        rl4.w(textView, l8c.Bi, null, 1, 14.0f);
+        addView(textView, mgf.e(-2, -2, 17));
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        ex exVar = this.a;
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            exVar.invalidate();
-            exVar.setVisibility(z ? 0 : 8);
-            return;
-        }
-        exVar.setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new a02(this, (byte) 15));
-        this.f.addListener(new a8((byte) 20, (Object) this, z));
-        this.f.setInterpolator(a73.h);
-        this.f.setDuration(340L);
-        this.f.start();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), TLObject.FLAG_30));
     }
 
-    public void setOnLayoutClick(cqc cqcVar) {
-        this.c = cqcVar;
-    }
-
-    public void setSelected(kn2 kn2Var) {
-        this.b = kn2Var;
-        bm.Z3(this.a);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

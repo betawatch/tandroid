@@ -1,71 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class iuc extends AsyncTask {
-    public int a = 0;
-    public final /* synthetic */ luc b;
+public final /* synthetic */ class iuc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UndoView b;
 
-    public iuc(luc lucVar) {
-        this.b = lucVar;
+    public /* synthetic */ iuc(UndoView undoView, byte b) {
+        this.a = b;
+        this.b = undoView;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        luc lucVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = lucVar.r.getFrameAtTime(lucVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(lucVar.E, lucVar.F, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(lucVar.E / frameAtTime.getWidth(), lucVar.F / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((lucVar.E - width) / 2, (lucVar.F - height) / 2, width, height), (Paint) null);
-                    frameAtTime.recycle();
-                    return createBitmap;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        UndoView undoView = this.b;
+        switch (b) {
+            case 0:
+                int i = UndoView.m0;
+                if (undoView.a()) {
+                    undoView.d(1, false);
+                    break;
                 }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                zf4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        luc lucVar = this.b;
-        lucVar.w.add(bitmap);
-        lucVar.invalidate();
-        int i = this.a;
-        if (i < lucVar.G) {
-            lucVar.b(i + 1);
-        } else {
-            lucVar.P = true;
+                break;
+            default:
+                int i2 = UndoView.m0;
+                undoView.d(1, false);
+                break;
         }
     }
 }

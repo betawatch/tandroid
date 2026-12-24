@@ -1,32 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.ArrayList;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class g4e implements Executor {
-    public static final g4e a;
-    public static final /* synthetic */ g4e[] b;
+public interface g4e {
+    ArrayList e(x26 x26Var);
 
-    static {
-        g4e g4eVar = new g4e("INSTANCE", 0);
-        a = g4eVar;
-        b = new g4e[]{g4eVar};
-    }
+    void zzb();
 
-    public static g4e[] values() {
-        return (g4e[]) b.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
-    }
+    void zzc();
 }

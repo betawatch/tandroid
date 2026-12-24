@@ -1,126 +1,41 @@
 // default package
 
-import android.graphics.Color;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class jm0 implements im0 {
-    public final k0c a;
-    public final int b;
-    public final float c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+public final class jm0 extends TLObject {
+    public static final /* synthetic */ int b = 0;
+    public ArrayList a = new ArrayList();
 
-    public jm0(float f, int i, k0c k0cVar) {
-        this.n = -1;
-        this.r = r1c.b;
-        this.a = k0cVar;
-        this.b = i;
-        this.c = f;
-        d();
-    }
-
-    @Override // im0
-    public int H0() {
-        if (b()) {
-            return p0c.u0(this.n, this.a);
-        }
-        return 0;
-    }
-
-    @Override // im0
-    public int P0() {
-        a();
-        if (!b() || Color.alpha(p0c.u0(this.n, this.a)) == 0) {
-            return this.h;
-        }
-        return 0;
-    }
-
-    @Override // im0
-    public int P1() {
-        a();
-        return b() ? p0c.u0(p0c.ra, this.a) : this.e;
-    }
-
-    @Override // im0
-    public final float S0() {
-        if (b()) {
-            return bm.O(1.0f);
-        }
-        return -1.0f;
-    }
-
-    @Override // im0
-    public final float T0() {
-        if (b()) {
-            return bm.O(2.25f);
-        }
-        return -1.0f;
-    }
-
-    public final void a() {
-        if (this.r != r1c.b) {
-            d();
-        }
-    }
-
-    public final boolean b() {
-        return this.n >= 0 && p0c.g1(this.a);
-    }
-
-    public boolean c() {
-        return bm.B(p0c.u0(this.b, this.a)) < 0.721f;
-    }
-
-    public final void d() {
-        this.r = r1c.b;
-        this.d = p0c.p1(this.c, p0c.u0(this.b, this.a));
-        if (c()) {
-            this.f = 687865855;
-            this.h = 352321535;
-            this.e = 0;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (readInt32 != 481674261) {
+            if (z) {
+                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
+            }
         } else {
-            this.f = -1;
-            this.h = -1;
-            this.e = TLObject.FLAG_29;
+            int readInt322 = inputSerializedData.readInt32(z);
+            for (int i = 0; i < readInt322; i++) {
+                this.a.add(TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
+            }
         }
     }
 
-    @Override // im0
-    public int j() {
-        a();
-        return this.d;
-    }
-
-    @Override // im0
-    public int r0() {
-        a();
-        if (!b() || Color.alpha(p0c.u0(this.n, this.a)) == 0) {
-            return this.f;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TL_account.contactBirthdays.constructor);
+        outputSerializedData.writeInt32(Vector.constructor);
+        int size = this.a.size();
+        outputSerializedData.writeInt32(size);
+        for (int i = 0; i < size; i++) {
+            ((TL_account.TL_contactBirthday) this.a.get(i)).serializeToStream(outputSerializedData);
         }
-        return 0;
-    }
-
-    @Override // im0
-    public final float x1() {
-        return bm.O(0.6f);
-    }
-
-    @Override // im0
-    public int y1() {
-        if (b()) {
-            return p0c.u0(p0c.sa, this.a);
-        }
-        return 0;
-    }
-
-    public jm0(int i, k0c k0cVar) {
-        this(nf6.e(262144) ? 0.85f : 0.76f, i, k0cVar);
     }
 }

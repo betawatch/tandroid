@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface ko5 {
-    q88 e(go5 go5Var, co5 co5Var);
+import android.graphics.Canvas;
 
-    q88 q();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ko5 extends qn {
+    @Override // qn, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(cn.M(-2.0f), cn.M(0.0f));
+        super.draw(canvas);
+        canvas.restore();
+    }
 }

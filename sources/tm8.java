@@ -1,105 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class tm8 extends fn8 {
-    public final /* synthetic */ byte p0;
-    public final /* synthetic */ tw7 q0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tm8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lwb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tm8(tw7 tw7Var, Context context, in8 in8Var, FrameLayout frameLayout, byte b) {
-        super(context, in8Var, frameLayout);
-        this.p0 = b;
-        this.q0 = tw7Var;
+    public /* synthetic */ tm8(lwb lwbVar, byte b) {
+        this.a = b;
+        this.b = lwbVar;
     }
 
-    @Override // fn8
-    public final boolean D() {
-        switch (this.p0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        lwb lwbVar = this.b;
+        switch (b) {
             case 0:
-                return !((PhotoViewer) this.q0).s;
-            default:
-                return super.D();
-        }
-    }
-
-    @Override // fn8
-    public final void E() {
-        switch (this.p0) {
+                lwbVar.U();
+                break;
             case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.K && getScrollY() <= 0) {
-                    bm.h3(secretMediaViewer.q1, 3000L);
+                lwbVar.g0 = true;
+                lwbVar.k(true);
+                break;
+            case 2:
+                if (lwbVar.J != null) {
+                    awb awbVar = lwbVar.w;
+                    if (awbVar != null) {
+                        dv5.c = true;
+                        awbVar.setLayerType(2, null);
+                    }
+                    lwbVar.J.addListener(new uvb(lwbVar, b2));
+                    lwbVar.J.setDuration(320L);
+                    lwbVar.J.setInterpolator(m93.h);
+                    lwbVar.J.start();
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // fn8
-    public final void F() {
-        switch (this.p0) {
-            case 1:
-                bm.r(((SecretMediaViewer) this.q0).q1);
+            case 3:
+                lwbVar.z0 = null;
+                lwbVar.U();
                 break;
-        }
-    }
-
-    @Override // fn8
-    public final void G() {
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.J0 == null) {
-                    secretMediaViewer.l(((float) getScrollY()) < ((float) getMeasuredHeight()) / 3.0f && secretMediaViewer.j0, true);
-                    break;
+            case 4:
+                lwbVar.P(true);
+                break;
+            case 5:
+                lwbVar.W();
+                iwb iwbVar = lwbVar.w0;
+                ImageReceiver imageReceiver = iwbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.u0(false, true);
                 }
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.p0) {
-            case 0:
-                super.invalidate();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                ul8[] ul8VarArr = photoViewer.X0;
-                ImageView[] imageViewArr = photoViewer.y3;
-                if (photoViewer.K) {
-                    int scrollY = getScrollY();
-                    float translationY = photoViewer.R1.getTranslationY();
-                    boolean z = scrollY == 0 && translationY == 0.0f;
-                    boolean z2 = scrollY == 0 && translationY == 0.0f;
-                    if (!z) {
-                        int b = ul8VarArr[0].b() + ul8VarArr[0].j;
-                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + (D() ? bm.m : 0))) - bm.M(12.0f);
-                        boolean z3 = top > bm.M(32.0f) + ((int) imageViewArr[0].getY());
-                        z = top > b;
-                        z2 = z3;
-                    }
-                    if (photoViewer.z3) {
-                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
-                            imageViewArr[0].setTag(2);
-                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new t58(this, (byte) 15)).start();
-                        } else if (imageViewArr[0].getTag() == null && !z2) {
-                            imageViewArr[0].setTag(3);
-                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
-                        }
-                    }
-                    ul8VarArr[0].e(2, z ? 1.0f : 0.0f, true);
+                ImageReceiver imageReceiver2 = iwbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.u0(false, true);
                     break;
                 }
                 break;
             default:
-                super.invalidate();
+                lwbVar.i();
                 break;
         }
     }

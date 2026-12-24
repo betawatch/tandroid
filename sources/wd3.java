@@ -1,71 +1,18 @@
 // default package
 
-import android.util.Base64OutputStream;
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.Callable;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wd3 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xd3 b;
-
-    public /* synthetic */ wd3(xd3 xd3Var, byte b) {
-        this.a = b;
-        this.b = xd3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wd3 extends MetricAffectingSpan {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
     }
 
-    private final Object a() {
-        String byteArrayOutputStream;
-        xd3 xd3Var = this.b;
-        synchronized (xd3Var) {
-            rm5 rm5Var = (rm5) xd3Var.a.get();
-            ArrayList b = rm5Var.b();
-            rm5Var.a();
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < b.size(); i++) {
-                fb0 fb0Var = (fb0) b.get(i);
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("agent", fb0Var.a);
-                jSONObject.put("dates", new JSONArray((Collection) fb0Var.b));
-                jSONArray.put(jSONObject);
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("heartbeats", jSONArray);
-            jSONObject2.put("version", "2");
-            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
-            try {
-                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
-                try {
-                    gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
-                    gZIPOutputStream.close();
-                    base64OutputStream.close();
-                    byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
-                } finally {
-                }
-            } finally {
-            }
-        }
-        return byteArrayOutputStream;
-    }
-
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return a();
-            default:
-                xd3 xd3Var = this.b;
-                synchronized (xd3Var) {
-                    ((rm5) xd3Var.a.get()).i(System.currentTimeMillis(), ((fg3) xd3Var.c.get()).a());
-                }
-                return null;
-        }
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
     }
 }

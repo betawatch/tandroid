@@ -1,14 +1,28 @@
 // default package
 
-import java.util.function.IntSupplier;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i1a implements IntSupplier {
-    public final /* synthetic */ int a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class i1a implements b06 {
+    public final /* synthetic */ j1a a;
 
-    @Override // java.util.function.IntSupplier
-    public final int getAsInt() {
-        return this.a;
+    public i1a(j1a j1aVar) {
+        this.a = j1aVar;
+    }
+
+    @Override // b06
+    public final void r(ImageReceiver imageReceiver) {
+        j1a j1aVar = this.a;
+        j1aVar.m(j1aVar.W, true);
+    }
+
+    @Override // b06
+    public final void A(int i, Drawable drawable) {
+    }
+
+    @Override // b06
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

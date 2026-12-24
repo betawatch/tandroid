@@ -1,109 +1,202 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class k45 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+    public final j45 a;
+    public final int[] b;
 
-    public k45(int i) {
-        bw1.l();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        bw1.l();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(fz.o());
-        bw1.l();
-        this.g = new RenderNode("glass-frosted-" + i);
-        bw1.l();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(m45.v));
-        bw1.l();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public k45(j45 j45Var, int[] iArr) {
+        if (iArr.length == 0) {
+            qf8.d();
+            throw null;
+        }
+        this.a = j45Var;
+        int length = iArr.length;
+        int i = 1;
+        if (length <= 1 || iArr[0] != 0) {
+            this.b = iArr;
+            return;
+        }
+        while (i < length && iArr[i] == 0) {
+            i++;
+        }
+        if (i == length) {
+            this.b = new int[]{0};
+            return;
+        }
+        int i2 = length - i;
+        int[] iArr2 = new int[i2];
+        this.b = iArr2;
+        System.arraycopy(iArr, i, iArr2, 0, i2);
     }
 
-    public final RenderNode a(int i) {
-        int F = vu8.F(i);
-        if (F == 0) {
-            return this.e;
+    public final k45 a(k45 k45Var) {
+        j45 j45Var = k45Var.a;
+        j45 j45Var2 = this.a;
+        if (!j45Var2.equals(j45Var)) {
+            wo6.j("GenericGFPolys do not have same GenericGF field");
+            return null;
         }
-        if (F == 1) {
-            return this.f;
+        if (e()) {
+            return k45Var;
         }
-        if (F == 2) {
-            return this.g;
+        if (k45Var.e()) {
+            return this;
         }
-        if (F == 3) {
-            return this.i;
+        int[] iArr = k45Var.b;
+        int[] iArr2 = this.b;
+        if (iArr2.length > iArr.length) {
+            iArr = iArr2;
+            iArr2 = iArr;
         }
-        vi6.i("Unknown source index: ".concat(ho4.B(i)));
-        return null;
+        int[] iArr3 = new int[iArr.length];
+        int length = iArr.length - iArr2.length;
+        System.arraycopy(iArr, 0, iArr3, 0, length);
+        for (int i = length; i < iArr.length; i++) {
+            iArr3[i] = iArr2[i - length] ^ iArr[i];
+        }
+        return new k45(j45Var2, iArr3);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i, int i2, int i3) {
-        if (this.o != i) {
-            this.o = i;
-            float O = bm.O(7.0f);
-            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+    public final int b(int i) {
+        if (i == 0) {
+            return c(0);
         }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = bm.O(36.0f);
-            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
-            this.t = max2;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        }
-        this.q = i3;
-    }
-
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = m45.v;
+        int[] iArr = this.b;
+        if (i != 1) {
+            int i2 = iArr[0];
+            int length = iArr.length;
+            for (int i3 = 1; i3 < length; i3++) {
+                i2 = this.a.c(i, i2) ^ iArr[i3];
             }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+            return i2;
         }
+        int i4 = 0;
+        for (int i5 : iArr) {
+            j45 j45Var = j45.h;
+            i4 ^= i5;
+        }
+        return i4;
+    }
+
+    public final int c(int i) {
+        return this.b[(r1.length - 1) - i];
+    }
+
+    public final int d() {
+        return this.b.length - 1;
+    }
+
+    public final boolean e() {
+        return this.b[0] == 0;
+    }
+
+    public final k45 f(int i) {
+        j45 j45Var = this.a;
+        if (i == 0) {
+            return j45Var.c;
+        }
+        if (i == 1) {
+            return this;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            iArr2[i2] = j45Var.c(iArr[i2], i);
+        }
+        return new k45(j45Var, iArr2);
+    }
+
+    public final k45 g(k45 k45Var) {
+        j45 j45Var = k45Var.a;
+        j45 j45Var2 = this.a;
+        if (!j45Var2.equals(j45Var)) {
+            wo6.j("GenericGFPolys do not have same GenericGF field");
+            return null;
+        }
+        if (e() || k45Var.e()) {
+            return j45Var2.c;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = k45Var.b;
+        int length2 = iArr2.length;
+        int[] iArr3 = new int[(length + length2) - 1];
+        for (int i = 0; i < length; i++) {
+            int i2 = iArr[i];
+            for (int i3 = 0; i3 < length2; i3++) {
+                int i4 = i + i3;
+                iArr3[i4] = iArr3[i4] ^ j45Var2.c(i2, iArr2[i3]);
+            }
+        }
+        return new k45(j45Var2, iArr3);
+    }
+
+    public final k45 h(int i, int i2) {
+        if (i < 0) {
+            qf8.d();
+            return null;
+        }
+        j45 j45Var = this.a;
+        if (i2 == 0) {
+            return j45Var.c;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[i + length];
+        for (int i3 = 0; i3 < length; i3++) {
+            iArr2[i3] = j45Var.c(iArr[i3], i2);
+        }
+        return new k45(j45Var, iArr2);
+    }
+
+    public final String toString() {
+        if (e()) {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder(d() << 3);
+        for (int d = d(); d >= 0; d--) {
+            int c = c(d);
+            if (c != 0) {
+                if (c < 0) {
+                    if (d == d()) {
+                        sb.append("-");
+                    } else {
+                        sb.append(" - ");
+                    }
+                    c = -c;
+                } else if (sb.length() > 0) {
+                    sb.append(" + ");
+                }
+                if (d == 0 || c != 1) {
+                    j45 j45Var = this.a;
+                    if (c == 0) {
+                        j45Var.getClass();
+                        qf8.d();
+                        return null;
+                    }
+                    int i = j45Var.b[c];
+                    if (i == 0) {
+                        sb.append('1');
+                    } else if (i == 1) {
+                        sb.append('a');
+                    } else {
+                        sb.append("a^");
+                        sb.append(i);
+                    }
+                }
+                if (d != 0) {
+                    if (d == 1) {
+                        sb.append('x');
+                    } else {
+                        sb.append("x^");
+                        sb.append(d);
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

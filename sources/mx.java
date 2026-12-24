@@ -1,43 +1,53 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mx implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ px b;
+public final class mx extends mb8 {
+    public final /* synthetic */ ox c;
 
-    public /* synthetic */ mx(px pxVar, byte b) {
-        this.a = b;
-        this.b = pxVar;
+    public mx(ox oxVar) {
+        this.c = oxVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        px pxVar = this.b;
-        switch (b) {
-            case 0:
-                pxVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pxVar.c.invalidate();
-                pxVar.u();
-                pxVar.r();
-                break;
-            case 1:
-                pxVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pxVar.A();
-                pxVar.u();
-                pxVar.r();
-                break;
-            default:
-                pxVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!pxVar.n) {
-                    pxVar.A();
-                }
-                pxVar.u();
-                pxVar.r();
-                break;
+    @Override // mb8
+    public final int b() {
+        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
+        if (pageblockslideshow == null) {
+            return 0;
         }
+        return pageblockslideshow.items.size();
+    }
+
+    @Override // mb8
+    public final int c(Object obj) {
+        return this.c.e.items.contains(((lx) obj).a) ? -1 : -2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mb8
+    public final Object e(j5d j5dVar, int i) {
+        wx wxVar;
+        ox oxVar = this.c;
+        dz dzVar = oxVar.y;
+        o oVar = oxVar.H;
+        TL_iv.PageBlock pageBlock = oxVar.e.items.get(i);
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            bx bxVar = new bx(oxVar.getContext(), oVar, dzVar, 1);
+            bxVar.a((TL_iv.pageBlockPhoto) pageBlock, dzVar.I.cached_page, false, true);
+            wxVar = bxVar;
+        } else {
+            wx wxVar2 = new wx(oxVar.getContext(), oVar, dzVar, 1);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            wxVar2.b(pageblockvideo, (xx) oVar.H.f(pageblockvideo.video_id), false, true);
+            wxVar = wxVar2;
+        }
+        j5dVar.addView(wxVar);
+        lx lxVar = new lx();
+        lxVar.b = wxVar;
+        lxVar.a = pageBlock;
+        return lxVar;
     }
 }

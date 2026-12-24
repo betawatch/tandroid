@@ -1,40 +1,17 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class wj4 {
+    public long a;
+    public long b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wj4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ck4 b;
-
-    public /* synthetic */ wj4(ck4 ck4Var, byte b) {
-        this.a = b;
-        this.b = ck4Var;
+    public wj4(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ck4 ck4Var = this.b;
-        switch (b) {
-            case 0:
-                if (ck4Var.D0 == animator) {
-                    ck4Var.D0 = null;
-                    break;
-                }
-                break;
-            default:
-                ck4Var.W = ck4Var.e0;
-                ck4Var.d0 = ck4Var.h0;
-                ck4Var.a0 = ck4Var.f0;
-                ck4Var.b0 = ck4Var.g0;
-                ck4Var.e0 = -1;
-                ck4Var.f0 = -1;
-                ck4Var.g0 = -1;
-                ck4Var.h0 = -1;
-                break;
-        }
+    public final String toString() {
+        return "Range{start=" + this.a + ", end=" + this.b + '}';
     }
 }

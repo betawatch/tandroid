@@ -1,64 +1,104 @@
 // default package
 
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ppd extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class ppd {
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public rqd a;
+    public final FrameLayout b;
+    public int c;
+    public final hq9 d = new hq9(0, false);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ppd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((oqd) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
+    public ppd(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = m4d.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            aqd.g(frameLayout, this);
+            return;
+        }
+        PathInterpolator pathInterpolator = ypd.e;
+        View.OnApplyWindowInsetsListener xpdVar = new xpd(frameLayout, this);
+        frameLayout.setTag(R.id.tag_window_insets_animation_callback, xpdVar);
+        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(xpdVar);
         }
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public static rqd a(rqd rqdVar, View view, View view2) {
+        if (view == null || view2 == null || rqdVar == null) {
+            return null;
+        }
+        RectF rectF = e;
+        if (!c6d.c(view, view2, rectF)) {
+            return null;
+        }
+        Rect rect = f;
+        rectF.round(rect);
+        int i = rect.left;
+        int i2 = rect.top;
+        int width = view2.getWidth() - rect.right;
+        int height = view2.getHeight() - rect.bottom;
+        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+            return rqdVar;
+        }
+        return rqdVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+    public void b(cqd cqdVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((opd) it.next()).V();
+                }
+            }
+        }
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
+    public final void d(rqd rqdVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((cqd) it.next()).a.c();
+        }
+        if (the.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                opd opdVar = (opd) it2.next();
+                rqd a = a(rqdVar, opdVar.X(), this.b);
+                if (a != null) {
+                    opdVar.q(a);
+                }
+            }
+        }
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
+    public e6b e(cqd cqdVar, e6b e6bVar) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((opd) it.next()).z();
+            }
+        }
+        this.c++;
+        return e6bVar;
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ppd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    public void c(cqd cqdVar) {
     }
 }

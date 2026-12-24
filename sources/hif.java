@@ -1,39 +1,21 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class hif {
-    public static aif a;
+public final class hif {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            djd djdVar = (djd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", djdVar.a);
-            bundle.putLong("event_timestamp", djdVar.b);
-            arrayList2.add(bundle);
-        }
-        return arrayList2;
-    }
-
-    public static synchronized wgf b(kff kffVar) {
-        wgf wgfVar;
-        synchronized (hif.class) {
-            aif aifVar = a;
-            if (aifVar == null) {
-                aifVar = new aif((byte) 0);
-                a = aifVar;
-            }
-            wgfVar = (wgf) aifVar.c(kffVar);
-        }
-        return wgfVar;
+    public /* synthetic */ hif(vhf vhfVar) {
+        this.a = vhfVar.a;
+        this.b = vhfVar.b;
+        this.c = vhfVar.c;
+        this.d = vhfVar.d;
+        this.e = vhfVar.e;
+        this.f = vhfVar.f;
     }
 }

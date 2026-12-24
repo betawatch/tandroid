@@ -1,31 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public abstract class uy0 extends sz0 {
-    public final LinearLayout O1;
-    public FrameLayout P1;
-    public l61 Q1;
+public final /* synthetic */ class uy0 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sz0 b;
 
-    public uy0(Context context, k0c k0cVar) {
-        super(context, (e) null, false, false, k0cVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.O1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public /* synthetic */ uy0(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
-    @Override // sz0
-    public final CharSequence F0() {
-        return null;
-    }
-
-    @Override // ry0, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        this.k1.setTitle(charSequence);
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                kz0 kz0Var = sz0Var.H;
+                if (kz0Var != null) {
+                    if (!bool.booleanValue()) {
+                        kz0Var.T = System.currentTimeMillis();
+                        kz0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        kz0Var.T = System.currentTimeMillis();
+                        kz0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                cn.g3(new a30(sz0Var, (TLRPC.UserFull) obj, (byte) 23));
+                break;
+        }
     }
 }

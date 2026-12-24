@@ -2,15 +2,15 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class SearchTemplate implements ywb {
+public final class SearchTemplate implements s4c {
     private final ActionStrip mActionStrip;
     private final Action mHeaderAction;
     private final String mInitialSearchText;
     private final boolean mIsLoading;
     private final ItemList mItemList;
-    private final n6a mSearchCallbackDelegate;
+    private final xda mSearchCallbackDelegate;
     private final String mSearchHint;
     private final boolean mShowKeyboardByDefault;
 
@@ -52,10 +52,10 @@ public final class SearchTemplate implements ywb {
         return this.mItemList;
     }
 
-    public n6a getSearchCallbackDelegate() {
-        n6a n6aVar = this.mSearchCallbackDelegate;
-        Objects.requireNonNull(n6aVar);
-        return n6aVar;
+    public xda getSearchCallbackDelegate() {
+        xda xdaVar = this.mSearchCallbackDelegate;
+        Objects.requireNonNull(xdaVar);
+        return xdaVar;
     }
 
     public String getSearchHint() {
@@ -78,7 +78,7 @@ public final class SearchTemplate implements ywb {
         return "SearchTemplate";
     }
 
-    public SearchTemplate(l7a l7aVar) {
+    public SearchTemplate(vea veaVar) {
         throw null;
     }
 }

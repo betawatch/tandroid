@@ -1,80 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fk2 implements t3a {
-    public final gk2 a;
-    public final r3a b;
-    public final int c;
-    public boolean d;
-    public final /* synthetic */ gk2 e;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public fk2(gk2 gk2Var, gk2 gk2Var2, r3a r3aVar, int i) {
-        this.e = gk2Var;
-        this.a = gk2Var2;
-        this.b = r3aVar;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class fk2 implements jk2 {
+    public final /* synthetic */ qk2 a;
+
+    public fk2(qk2 qk2Var) {
+        this.a = qk2Var;
     }
 
-    @Override // t3a
-    public final int a() {
-        return 0;
+    @Override // jk2
+    public final void c(long j, TLObject tLObject) {
+        qk2 qk2Var = this.a;
+        mv6 mv6Var = qk2Var.N;
+        ArrayList arrayList = qk2Var.I;
+        if (mv6Var.f(j) == null) {
+            kk2 I0 = qk2Var.I0();
+            arrayList.add(tLObject);
+            qk2Var.N.k(j, tLObject);
+            Collections.sort(arrayList, new wj2(qk2Var, qk2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            qk2Var.L0(I0);
+        }
     }
 
-    public final void b() {
-        if (this.d) {
-            return;
+    @Override // jk2
+    public final void d(long j) {
+        qk2 qk2Var = this.a;
+        mv6 mv6Var = qk2Var.N;
+        ArrayList arrayList = qk2Var.I;
+        if (mv6Var.f(j) == null) {
+            kk2 I0 = qk2Var.I0();
+            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
+            if (j > 0) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_channelParticipantBanned.peer = tL_peerUser;
+                tL_peerUser.user_id = j;
+            } else {
+                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                tL_channelParticipantBanned.peer = tL_peerChannel;
+                tL_peerChannel.channel_id = -j;
+            }
+            tL_channelParticipantBanned.date = qk2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantBanned.kicked_by = hwc.h(qk2Var.getAccountInstance().a).n;
+            qk2Var.r.kicked_count++;
+            arrayList.add(tL_channelParticipantBanned);
+            qk2Var.N.k(j, tL_channelParticipantBanned);
+            Collections.sort(arrayList, new wj2(qk2Var, qk2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            qk2Var.L0(I0);
         }
-        gk2 gk2Var = this.e;
-        kq kqVar = gk2Var.h;
-        int[] iArr = gk2Var.b;
-        int i = this.c;
-        kqVar.i(iArr[i], gk2Var.c[i], 0, null, gk2Var.K);
-        this.d = true;
     }
 
-    @Override // t3a
-    public final boolean j() {
-        gk2 gk2Var = this.e;
-        return !gk2Var.A() && this.b.A(gk2Var.S);
+    @Override // jk2
+    public final void a(TLRPC.User user) {
     }
 
-    @Override // t3a
-    public final int o(long j) {
-        gk2 gk2Var = this.e;
-        if (gk2Var.A()) {
-            return 0;
-        }
-        boolean z = gk2Var.S;
-        r3a r3aVar = this.b;
-        int x = r3aVar.x(j, z);
-        zh0 zh0Var = gk2Var.M;
-        if (zh0Var != null) {
-            x = Math.min(x, zh0Var.e(this.c + 1) - r3aVar.v());
-        }
-        r3aVar.L(x);
-        if (x > 0) {
-            b();
-        }
-        return x;
-    }
-
-    @Override // t3a
-    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
-        gk2 gk2Var = this.e;
-        if (gk2Var.A()) {
-            return -3;
-        }
-        zh0 zh0Var = gk2Var.M;
-        r3a r3aVar = this.b;
-        if (zh0Var != null && zh0Var.e(this.c + 1) <= r3aVar.v()) {
-            return -3;
-        }
-        b();
-        return r3aVar.F(fn4Var, ic3Var, i, gk2Var.S);
-    }
-
-    @Override // t3a
-    public final void f() {
+    @Override // jk2
+    public final void b(long j) {
     }
 }

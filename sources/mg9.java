@@ -1,39 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mg9 extends xkc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class mg9 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ xg9 b;
 
-    static {
-        xkc.h(new mg9());
+    public /* synthetic */ mg9(xg9 xg9Var) {
+        this.b = xg9Var;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        od7 od7Var = (od7) view;
-        od7Var.a((TLObject) ykcVar.H, ykcVar.A, true);
-        od7Var.setOnClickListener(ykcVar.E);
-    }
-
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.C == ykcVar2.C;
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        od7 od7Var = new od7(context);
-        od7Var.setBackground(p0c.L0(false));
-        return od7Var;
-    }
-
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.C == ykcVar2.C;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xg9 xg9Var = this.b;
+        switch (b) {
+            case 0:
+                xg9Var.e();
+                break;
+            default:
+                xg9Var.e();
+                break;
+        }
     }
 }

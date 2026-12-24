@@ -1,76 +1,17 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class yb6 {
-    public ju2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+    public final PointF a;
+    public final float b;
+    public final float c;
 
-    public final void a() {
-        boolean z = this.d;
-        ju2 ju2Var = this.a;
-        this.c = z ? ju2Var.f() : ju2Var.j();
-    }
-
-    public final void b(int i, View view) {
-        ju2 ju2Var = this.a;
-        int k = Integer.MIN_VALUE == ju2Var.a ? 0 : ju2Var.k() - ju2Var.a;
-        if (k >= 0) {
-            boolean z = this.d;
-            ju2 ju2Var2 = this.a;
-            if (z) {
-                int a = ju2Var2.a(view);
-                ju2 ju2Var3 = this.a;
-                this.c = (Integer.MIN_VALUE != ju2Var3.a ? ju2Var3.k() - ju2Var3.a : 0) + a;
-            } else {
-                this.c = ju2Var2.d(view);
-            }
-            this.b = i;
-            return;
-        }
-        this.b = i;
-        boolean z2 = this.d;
-        ju2 ju2Var4 = this.a;
-        if (!z2) {
-            int d = ju2Var4.d(view);
-            int j = d - this.a.j();
-            this.c = d;
-            if (j > 0) {
-                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-                if (f < 0) {
-                    this.c -= Math.min(j, -f);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int f2 = (ju2Var4.f() - k) - this.a.a(view);
-        this.c = this.a.f() - f2;
-        if (f2 > 0) {
-            int b = this.c - this.a.b(view);
-            int j2 = this.a.j();
-            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
-            if (min < 0) {
-                this.c = Math.min(f2, -min) + this.c;
-            }
-        }
-    }
-
-    public final void c() {
-        this.b = -1;
-        this.c = TLObject.FLAG_31;
-        this.d = false;
-        this.e = false;
-    }
-
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    public /* synthetic */ yb6(PointF pointF, float f, float f2) {
+        this.a = pointF;
+        this.b = f;
+        this.c = f2;
     }
 }

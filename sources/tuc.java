@@ -1,40 +1,20 @@
 // default package
 
-import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class tuc implements View.OnApplyWindowInsetsListener {
-    public bhd a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ l18 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tuc implements iyc, jyc {
+    public final /* synthetic */ uuc a;
 
-    public tuc(View view, l18 l18Var) {
-        this.b = view;
-        this.c = l18Var;
+    @Override // jyc
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.j0(htcVar, view));
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        bhd h = bhd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        l18 l18Var = this.c;
-        if (i < 30) {
-            uuc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return l18Var.N1(view, h).g();
-            }
-        }
-        this.a = h;
-        bhd N1 = l18Var.N1(view, h);
-        if (i >= 30) {
-            return N1.g();
-        }
-        WeakHashMap weakHashMap = cvc.a;
-        suc.c(view);
-        return N1.g();
+    @Override // iyc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.i0((htc) obj, (View) obj2);
     }
 }

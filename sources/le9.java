@@ -1,56 +1,6 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class le9 extends LinearLayout {
-    public boolean a;
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        he9 he9Var = null;
-        if (this.a) {
-            i3 = 0;
-        } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof pe9) {
-                    he9Var = ((pe9) getChildAt(i4)).e;
-                    if (he9Var.getAdapter().b() == he9Var.getChildCount()) {
-                        int childCount = he9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            he9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(bm.M(1000.0f), 0), i2);
-                            if (he9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = he9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += bm.M(16.0f);
-                    }
-                }
-            }
-        }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < bm.M(240.0f)) {
-            size = bm.M(240.0f);
-        }
-        if (size > bm.M(280.0f)) {
-            size = bm.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (he9Var != null) {
-            for (int i6 = 0; i6 < he9Var.getChildCount(); i6++) {
-                he9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface le9 extends me9 {
 }

@@ -1,67 +1,77 @@
 // default package
 
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class oh4 extends Thread {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class oh4 extends HorizontalScrollView {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oh4(rxa rxaVar) {
-        super("ExoPlayer:SimpleDecoder");
-        this.b = rxaVar;
+    public /* synthetic */ oh4(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
+    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 0:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
-                File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(hqa.c0)) {
-                    ArrayList g1 = bm.g1();
-                    int size = g1.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            File file = (File) g1.get(i);
-                            if (file.getAbsolutePath().startsWith(hqa.c0)) {
-                                externalStorageDirectory = file;
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
-                File file3 = new File(externalStorageDirectory, "Telegram");
-                filesMigrationService.a = FilesMigrationService.b(file3);
-                long currentTimeMillis = System.currentTimeMillis();
-                if (file3.canRead() && file3.canWrite()) {
-                    filesMigrationService.c(file3, file2);
-                }
-                zf4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
-                bm.g3(new nz3((Object) this, (byte) 20));
-                break;
+                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent);
             default:
-                do {
-                    try {
-                    } catch (InterruptedException e) {
-                        ila.m(e);
-                    }
-                } while (((rxa) this.b).j());
+                return super.onInterceptTouchEvent(motionEvent);
         }
     }
 
-    public oh4(FilesMigrationService filesMigrationService) {
-        this.b = filesMigrationService;
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                    int measuredWidth = getMeasuredWidth();
+                    if (mode == Integer.MIN_VALUE) {
+                        measuredWidth = Math.min(measuredWidth, size);
+                    }
+                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                    int measuredWidth2 = getMeasuredWidth();
+                    if (mode2 == Integer.MIN_VALUE) {
+                        measuredWidth2 = Math.min(measuredWidth2, size2);
+                    }
+                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

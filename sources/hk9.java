@@ -1,38 +1,48 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class hk9 extends lv5 {
-    public final /* synthetic */ ik9 c;
+public final class hk9 extends l81 {
+    public final long d;
 
-    public hk9(ik9 ik9Var) {
-        this.c = ik9Var;
+    public hk9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ik9 ik9Var = this.c;
-        vaf.j(i, ik9Var.h);
-        Object[] objArr = ik9Var.e;
-        int i2 = i << 1;
-        boolean z = ik9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final long f() {
+        return this.d - this.b;
     }
 
-    @Override // fv5
-    public final boolean m() {
-        return true;
+    @Override // l81, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
+        }
+        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    @Override // l81, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override // l81, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

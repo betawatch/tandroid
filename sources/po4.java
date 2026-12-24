@@ -1,1089 +1,1078 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
+import android.graphics.Bitmap;
 import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-import java.util.Random;
+import android.graphics.PointF;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class po4 extends View implements h0c {
-    public boolean E;
+public final class po4 {
+    public int A;
+    public int A0;
+    public int B;
+    public int B0;
+    public int C;
+    public int C0;
+    public int D;
+    public int D0;
+    public int E;
+    public int E0;
     public int F;
+    public int F0;
     public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
+    public int G0;
+    public int H0;
+    public int I0;
+    public int J0;
+    public int K0;
     public int L;
-    public final k0c M;
-    public float[] N;
-    public Paint O;
+    public int L0;
+    public int M;
+    public int M0;
+    public int N;
+    public int N0;
+    public int O;
+    public int O0;
     public int P;
+    public float[] P0;
     public int Q;
-    public float R;
-    public po4 S;
-    public boolean T;
-    public float U;
-    public int a;
-    public LinearGradient b;
-    public final Paint c;
-    public final Paint d;
-    public long e;
-    public int f;
-    public final Matrix h;
-    public final RectF n;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int[] U0;
+    public int V;
+    public int W;
+    public boolean W0;
+    public int X;
+    public int X0;
+    public int Y;
+    public int Y0;
+    public int Z;
+    public final FloatBuffer Z0;
+    public int a0;
+    public final FloatBuffer a1;
+    public int b0;
+    public final FloatBuffer b1;
+    public boolean c;
+    public int c0;
+    public ByteBuffer c1;
+    public boolean d;
+    public int d0;
+    public ByteBuffer d1;
+    public mo4 e;
+    public int e0;
+    public ByteBuffer e1;
+    public float f;
+    public int f0;
+    public no4 f1;
+    public mo4 g;
+    public int g0;
+    public final boolean g1;
+    public boolean h;
+    public int h0;
+    public asb h1;
+    public int i;
+    public int i0;
+    public int j;
+    public int j0;
+    public int k;
+    public int k0;
+    public int l;
+    public int l0;
+    public int m;
+    public int m0;
+    public int n;
+    public int n0;
+    public oo4 o;
+    public int o0;
+    public int p;
+    public int p0;
+    public int q;
+    public int q0;
     public int r;
+    public int r0;
     public int s;
+    public int s0;
+    public int t;
+    public int t0;
+    public int u;
+    public int u0;
+    public int v;
+    public int v0;
     public int w;
-    public boolean x;
-    public boolean y;
+    public int w0;
+    public int x;
+    public int x0;
+    public int y;
+    public int y0;
+    public int z;
+    public int z0;
+    public boolean a = true;
+    public boolean b = true;
+    public final int[] H = new int[2];
+    public final int[] I = new int[2];
+    public final int[] J = new int[2];
+    public final int[] K = new int[2];
+    public final int[] Q0 = new int[2];
+    public final int[] R0 = new int[1];
+    public final int[] S0 = new int[4];
+    public final int[] T0 = new int[1];
+    public final int[] V0 = new int[1];
+    public boolean i1 = true;
 
-    public po4(Context context, k0c k0cVar) {
-        super(context);
-        this.c = new Paint();
-        this.d = new Paint();
-        this.n = new RectF();
-        this.x = true;
-        this.I = p0c.A8;
-        this.J = p0c.c6;
-        this.K = -1;
-        this.L = 1;
-        this.M = k0cVar;
-        this.h = new Matrix();
+    public po4(boolean z, asb asbVar) {
+        this.g1 = z;
+        this.h1 = asbVar;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.Z0 = asFloatBuffer;
+        asFloatBuffer.put(new float[]{-1.0f, 1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f});
+        asFloatBuffer.position(0);
+        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
+        allocateDirect2.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.b1 = asFloatBuffer2;
+        asFloatBuffer2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f});
+        asFloatBuffer2.position(0);
+        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
+        allocateDirect3.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
+        this.a1 = asFloatBuffer3;
+        asFloatBuffer3.put(new float[]{0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f});
+        asFloatBuffer3.position(0);
     }
 
-    public final float a(float f) {
-        return wi6.a0 ? getMeasuredWidth() - f : f;
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.I));
-        hashSet.add(Integer.valueOf(this.J));
-    }
-
-    public final void b(RectF rectF) {
-        if (wi6.a0) {
-            rectF.left = getMeasuredWidth() - rectF.left;
-            rectF.right = getMeasuredWidth() - rectF.right;
+    public static int h(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-    }
-
-    public final int c(int i) {
-        switch (getViewType()) {
-            case 1:
-                return bm.M(78.0f) + 1;
-            case 2:
-                return bm.M(2.0f) + ((i - ((getColumnsCount() - 1) * bm.M(2.0f))) / getColumnsCount());
-            case 3:
-            case 4:
-                return bm.M(56.0f);
-            case 5:
-                return bm.M(80.0f);
-            case 6:
-            case 18:
-                return bm.M(64.0f);
-            case 7:
-                return bm.M((hqa.m1 ? 78 : 72) + 1);
-            case 8:
-                return bm.M(61.0f);
-            case 9:
-                return bm.M(66.0f);
-            case 10:
-                return bm.M(58.0f);
-            case 11:
-                return bm.M(36.0f);
-            case 12:
-                return bm.M(103.0f);
-            case 13:
-            case 14:
-            case 17:
-            case 20:
-            case 27:
-            default:
-                return 0;
-            case 15:
-                return bm.M(107.0f);
-            case 16:
-            case 23:
-                return bm.M(50.0f);
-            case 19:
-                return bm.M(58.0f);
-            case 21:
-                return bm.M(58.0f);
-            case 22:
-                return bm.M(60.0f);
-            case 24:
-                return bm.M((hqa.m1 ? 76 : 64) + 1);
-            case 25:
-                return bm.M(51.0f);
-            case 26:
-                return bm.M(50.0f) + 1;
-            case 28:
-                return bm.M(58.0f);
-            case 29:
-                return bm.M(60.0f) + 1;
-            case xw7.S /* 30 */:
-                return bm.M(32.0f);
-            case 31:
-                return bm.M(48.0f) + 1;
-            case 32:
-                return bm.M(56.0f) + 1;
-            case 33:
-                return bm.M(58.0f);
-            case 34:
-                return bm.M(140.0f);
-            case 35:
-                return bm.M(112.0f);
-            case 36:
-                return bm.M(108.0f);
-            case 37:
-                return bm.M(73.0f);
-            case 38:
-                return bm.M(58.0f);
-            case 39:
-                return bm.M(99.0f);
+        if (g41.a) {
+            tk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+            tk4.d("shader code:\n " + str);
         }
-    }
-
-    public final int d(int i) {
-        return p0c.u0(i, this.M);
-    }
-
-    public final void e(int i, int i2, int i3) {
-        this.I = i;
-        this.J = i2;
-        this.K = i3;
-        invalidate();
-    }
-
-    public final void f() {
-        po4 po4Var = this.S;
-        if (po4Var != null) {
-            po4Var.f();
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long abs = Math.abs(this.e - elapsedRealtime);
-        if (abs > 17) {
-            abs = 16;
-        }
-        if (abs < 4) {
-            abs = 0;
-        }
-        int i = this.P;
-        if (i == 0) {
-            i = getMeasuredWidth();
-        }
-        int i2 = this.F;
-        if (i2 == 34 || i2 == 35 || i2 == 36) {
-            i = Math.max(i, bm.q.x);
-        }
-        int i3 = this.Q;
-        if (i3 == 0) {
-            i3 = getMeasuredHeight();
-        }
-        this.e = elapsedRealtime;
-        boolean z = this.E;
-        Matrix matrix = this.h;
-        if (z || this.F == 13 || getViewType() == 14 || getViewType() == 17) {
-            int i4 = (int) (((abs * i) / 400.0f) + this.f);
-            this.f = i4;
-            if (i4 >= (i << 1)) {
-                i4 = (-this.a) << 1;
-                this.f = i4;
-            }
-            matrix.setTranslate(i4 + this.R, 0.0f);
-        } else {
-            int i5 = (int) (((abs * i3) / 400.0f) + this.f);
-            this.f = i5;
-            if (i5 >= (i3 << 1)) {
-                i5 = (-this.a) << 1;
-                this.f = i5;
-            }
-            matrix.setTranslate(this.R, i5);
-        }
-        LinearGradient linearGradient = this.b;
-        if (linearGradient != null) {
-            linearGradient.setLocalMatrix(matrix);
-        }
-    }
-
-    public int getAdditionalHeight() {
+        GLES20.glDeleteShader(glCreateShader);
         return 0;
     }
 
-    public int getColumnsCount() {
-        return 2;
-    }
-
-    public Paint getPaint() {
-        return this.c;
-    }
-
-    public int getViewType() {
-        return this.F;
-    }
-
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        Paint paint;
-        Canvas canvas2;
-        Paint paint2;
-        float f;
-        if (this.S != null) {
-            if (getParent() != null) {
-                View view = (View) getParent();
-                po4 po4Var = this.S;
-                int measuredWidth = view.getMeasuredWidth();
-                int measuredHeight = view.getMeasuredHeight();
-                float f2 = -getX();
-                po4Var.P = measuredWidth;
-                po4Var.Q = measuredHeight;
-                po4Var.R = f2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean a() {
+        int[] iArr = this.V0;
+        byte b = 0;
+        Object[] objArr = 0;
+        GLES20.glGenTextures(1, iArr, 0);
+        int[] iArr2 = this.Q0;
+        GLES20.glGenTextures(2, iArr2, 0);
+        GLES20.glGenFramebuffers(1, this.R0, 0);
+        GLES20.glBindTexture(3553, iArr2[1]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glBindTexture(3553, iArr[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        int[] iArr3 = new int[1];
+        int h = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+        int h2 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform highp float width;uniform highp float height;uniform sampler2D curvesImage;uniform lowp float skipTone;uniform lowp float shadows;const mediump vec3 hsLuminanceWeighting = vec3(0.3, 0.3, 0.3);uniform lowp float highlights;uniform lowp float contrast;uniform lowp float fadeAmount;const mediump vec3 satLuminanceWeighting = vec3(0.2126, 0.7152, 0.0722);uniform lowp float saturation;uniform lowp float shadowsTintIntensity;uniform lowp float highlightsTintIntensity;uniform lowp vec3 shadowsTintColor;uniform lowp vec3 highlightsTintColor;uniform lowp float exposure;uniform lowp float warmth;uniform lowp float grain;const lowp float permTexUnit = 1.0 / 256.0;const lowp float permTexUnitHalf = 0.5 / 256.0;const lowp float grainsize = 2.3;uniform lowp float vignette;highp float getLuma(highp vec3 rgbP) {return (0.299 * rgbP.r) + (0.587 * rgbP.g) + (0.114 * rgbP.b);}lowp vec3 rgbToHsv(lowp vec3 c) {highp vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);highp vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);highp vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);highp float d = q.x - min(q.w, q.y);highp float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}lowp vec3 hsvToRgb(lowp vec3 c) {highp vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);highp vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);}highp vec3 rgbToHsl(highp vec3 color) {highp vec3 hsl;highp float fmin = min(min(color.r, color.g), color.b);highp float fmax = max(max(color.r, color.g), color.b);highp float delta = fmax - fmin;hsl.z = (fmax + fmin) / 2.0;if (delta == 0.0) {hsl.x = 0.0;hsl.y = 0.0;} else {if (hsl.z < 0.5) {hsl.y = delta / (fmax + fmin);} else {hsl.y = delta / (2.0 - fmax - fmin);}highp float deltaR = (((fmax - color.r) / 6.0) + (delta / 2.0)) / delta;highp float deltaG = (((fmax - color.g) / 6.0) + (delta / 2.0)) / delta;highp float deltaB = (((fmax - color.b) / 6.0) + (delta / 2.0)) / delta;if (color.r == fmax) {hsl.x = deltaB - deltaG;} else if (color.g == fmax) {hsl.x = (1.0 / 3.0) + deltaR - deltaB;} else if (color.b == fmax) {hsl.x = (2.0 / 3.0) + deltaG - deltaR;}if (hsl.x < 0.0) {hsl.x += 1.0;} else if (hsl.x > 1.0) {hsl.x -= 1.0;}}return hsl;}highp float hueToRgb(highp float f1, highp float f2, highp float hue) {if (hue < 0.0) {hue += 1.0;} else if (hue > 1.0) {hue -= 1.0;}highp float res;if ((6.0 * hue) < 1.0) {res = f1 + (f2 - f1) * 6.0 * hue;} else if ((2.0 * hue) < 1.0) {res = f2;} else if ((3.0 * hue) < 2.0) {res = f1 + (f2 - f1) * ((2.0 / 3.0) - hue) * 6.0;} else {res = f1;}return res;}highp vec3 hslToRgb(highp vec3 hsl) {if (hsl.y == 0.0) {return vec3(hsl.z);} else {highp float f2;if (hsl.z < 0.5) {f2 = hsl.z * (1.0 + hsl.y);} else {f2 = (hsl.z + hsl.y) - (hsl.y * hsl.z);}highp float f1 = 2.0 * hsl.z - f2;return vec3(hueToRgb(f1, f2, hsl.x + (1.0/3.0)), hueToRgb(f1, f2, hsl.x), hueToRgb(f1, f2, hsl.x - (1.0/3.0)));}}highp vec3 rgbToYuv(highp vec3 inP) {highp float luma = getLuma(inP);return vec3(luma, (1.0 / 1.772) * (inP.b - luma), (1.0 / 1.402) * (inP.r - luma));}lowp vec3 yuvToRgb(highp vec3 inP) {return vec3(1.402 * inP.b + inP.r, (inP.r - (0.299 * 1.402 / 0.587) * inP.b - (0.114 * 1.772 / 0.587) * inP.g), 1.772 * inP.g + inP.r);}lowp float easeInOutSigmoid(lowp float value, lowp float strength) {if (value > 0.5) {return 1.0 - pow(2.0 - 2.0 * value, 1.0 / (1.0 - strength)) * 0.5;} else {return pow(2.0 * value, 1.0 / (1.0 - strength)) * 0.5;}}lowp vec3 applyLuminanceCurve(lowp vec3 pixel) {highp float index = floor(clamp(pixel.z / (1.0 / 200.0), 0.0, 199.0));pixel.y = mix(0.0, pixel.y, smoothstep(0.0, 0.1, pixel.z) * (1.0 - smoothstep(0.8, 1.0, pixel.z)));pixel.z = texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).a;return pixel;}lowp vec3 applyRGBCurve(lowp vec3 pixel) {highp float index = floor(clamp(pixel.r / (1.0 / 200.0), 0.0, 199.0));pixel.r = texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).r;index = floor(clamp(pixel.g / (1.0 / 200.0), 0.0, 199.0));pixel.g = clamp(texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).g, 0.0, 1.0);index = floor(clamp(pixel.b / (1.0 / 200.0), 0.0, 199.0));pixel.b = clamp(texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).b, 0.0, 1.0);return pixel;}highp vec3 fadeAdjust(highp vec3 color, highp float fadeVal) {return (color * (1.0 - fadeVal)) + ((color + (vec3(-0.9772) * pow(vec3(color), vec3(3.0)) + vec3(1.708) * pow(vec3(color), vec3(2.0)) + vec3(-0.1603) * vec3(color) + vec3(0.2878) - color * vec3(0.9))) * fadeVal);}lowp vec3 tintRaiseShadowsCurve(lowp vec3 color) {return vec3(-0.003671) * pow(color, vec3(3.0)) + vec3(0.3842) * pow(color, vec3(2.0)) + vec3(0.3764) * color + vec3(0.2515);}lowp vec3 tintShadows(lowp vec3 texel, lowp vec3 tintColor, lowp float tintAmount) {return clamp(mix(texel, mix(texel, tintRaiseShadowsCurve(texel), tintColor), tintAmount), 0.0, 1.0);} lowp vec3 tintHighlights(lowp vec3 texel, lowp vec3 tintColor, lowp float tintAmount) {return clamp(mix(texel, mix(texel, vec3(1.0) - tintRaiseShadowsCurve(vec3(1.0) - texel), (vec3(1.0) - tintColor)), tintAmount), 0.0, 1.0);}highp vec4 rnm(in highp vec2 tc) {highp float noise = sin(dot(tc, vec2(12.9898, 78.233))) * 43758.5453;return vec4(fract(noise), fract(noise * 1.2154), fract(noise * 1.3453), fract(noise * 1.3647)) * 2.0 - 1.0;}highp float fade(in highp float t) {return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);}highp float pnoise3D(in highp vec3 p) {highp vec3 pi = permTexUnit * floor(p) + permTexUnitHalf;highp vec3 pf = fract(p);highp float perm = rnm(pi.xy).a;highp float n000 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf);highp float n001 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(0.0, 0.0, 1.0));perm = rnm(pi.xy + vec2(0.0, permTexUnit)).a;highp float n010 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf - vec3(0.0, 1.0, 0.0));highp float n011 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(0.0, 1.0, 1.0));perm = rnm(pi.xy + vec2(permTexUnit, 0.0)).a;highp float n100 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf - vec3(1.0, 0.0, 0.0));highp float n101 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(1.0, 0.0, 1.0));perm = rnm(pi.xy + vec2(permTexUnit, permTexUnit)).a;highp float n110 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf - vec3(1.0, 1.0, 0.0));highp float n111 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(1.0, 1.0, 1.0));highp vec4 n_x = mix(vec4(n000, n001, n010, n011), vec4(n100, n101, n110, n111), fade(pf.x));highp vec2 n_xy = mix(n_x.xy, n_x.zw, fade(pf.y));return mix(n_xy.x, n_xy.y, fade(pf.z));}lowp vec2 coordRot(in lowp vec2 tc, in lowp float angle) {return vec2(((tc.x * 2.0 - 1.0) * cos(angle) - (tc.y * 2.0 - 1.0) * sin(angle)) * 0.5 + 0.5, ((tc.y * 2.0 - 1.0) * cos(angle) + (tc.x * 2.0 - 1.0) * sin(angle)) * 0.5 + 0.5);}void main() {lowp vec4 source = texture2D(sTexture, vTextureCoord);lowp vec4 result = source;const lowp float toolEpsilon = 0.005;if (skipTone < toolEpsilon) {result = vec4(applyRGBCurve(hslToRgb(applyLuminanceCurve(rgbToHsl(result.rgb)))), result.a);}mediump float hsLuminance = dot(result.rgb, hsLuminanceWeighting);mediump float shadow = clamp((pow(hsLuminance, 1.0 / shadows) + (-0.76) * pow(hsLuminance, 2.0 / shadows)) - hsLuminance, 0.0, 1.0);mediump float highlight = clamp((1.0 - (pow(1.0 - hsLuminance, 1.0 / (2.0 - highlights)) + (-0.8) * pow(1.0 - hsLuminance, 2.0 / (2.0 - highlights)))) - hsLuminance, -1.0, 0.0);lowp vec3 hsresult = vec3(0.0, 0.0, 0.0) + ((hsLuminance + shadow + highlight) - 0.0) * ((result.rgb - vec3(0.0, 0.0, 0.0)) / (hsLuminance - 0.0));mediump float contrastedLuminance = ((hsLuminance - 0.5) * 1.5) + 0.5;mediump float whiteInterp = contrastedLuminance * contrastedLuminance * contrastedLuminance;mediump float whiteTarget = clamp(highlights, 1.0, 2.0) - 1.0;hsresult = mix(hsresult, vec3(1.0), whiteInterp * whiteTarget);mediump float invContrastedLuminance = 1.0 - contrastedLuminance;mediump float blackInterp = invContrastedLuminance * invContrastedLuminance * invContrastedLuminance;mediump float blackTarget = 1.0 - clamp(shadows, 0.0, 1.0);hsresult = mix(hsresult, vec3(0.0), blackInterp * blackTarget);result = vec4(hsresult.rgb, result.a);result = vec4(clamp(((result.rgb - vec3(0.5)) * contrast + vec3(0.5)), 0.0, 1.0), result.a);if (abs(fadeAmount) > toolEpsilon) {result.rgb = fadeAdjust(result.rgb, fadeAmount);}lowp float satLuminance = dot(result.rgb, satLuminanceWeighting);lowp vec3 greyScaleColor = vec3(satLuminance);result = vec4(clamp(mix(greyScaleColor, result.rgb, saturation), 0.0, 1.0), result.a);if (abs(shadowsTintIntensity) > toolEpsilon) {result.rgb = tintShadows(result.rgb, shadowsTintColor, shadowsTintIntensity * 2.0);}if (abs(highlightsTintIntensity) > toolEpsilon) {result.rgb = tintHighlights(result.rgb, highlightsTintColor, highlightsTintIntensity * 2.0);}if (abs(exposure) > toolEpsilon) {mediump float mag = exposure * 1.045;mediump float exppower = 1.0 + abs(mag);if (mag < 0.0) {exppower = 1.0 / exppower;}result.r = 1.0 - pow((1.0 - result.r), exppower);result.g = 1.0 - pow((1.0 - result.g), exppower);result.b = 1.0 - pow((1.0 - result.b), exppower);}if (abs(warmth) > toolEpsilon) {highp vec3 yuvVec;if (warmth > 0.0 ) {yuvVec = vec3(0.1765, -0.1255, 0.0902);} else {yuvVec = -vec3(0.0588, 0.1569, -0.1255);}highp vec3 yuvColor = rgbToYuv(result.rgb);highp float luma = yuvColor.r;highp float curveScale = sin(luma * 3.14159);yuvColor += 0.375 * warmth * curveScale * yuvVec;result.rgb = yuvToRgb(yuvColor);}if (abs(grain) > toolEpsilon) {highp vec3 rotOffset = vec3(1.425, 3.892, 5.835);highp vec2 rotCoordsR = coordRot(vTextureCoord, rotOffset.x);highp vec3 noise = vec3(pnoise3D(vec3(rotCoordsR * vec2(width / grainsize, height / grainsize),0.0)));lowp vec3 lumcoeff = vec3(0.299,0.587,0.114);lowp float luminance = dot(result.rgb, lumcoeff);lowp float lum = smoothstep(0.2, 0.0, luminance);lum += luminance;noise = mix(noise,vec3(0.0),pow(lum,4.0));result.rgb = result.rgb + noise * grain;}if (abs(vignette) > toolEpsilon) {const lowp float midpoint = 0.7;const lowp float fuzziness = 0.62;lowp float radDist = length(vTextureCoord - 0.5) / sqrt(0.5);lowp float mag = easeInOutSigmoid(radDist * midpoint, fuzziness) * vignette * 0.645;result.rgb = mix(pow(result.rgb, vec3(1.0 / (1.0 - mag))), vec3(0.0), mag * mag);}gl_FragColor = result;}");
+        if (h != 0 && h2 != 0) {
+            int glCreateProgram = GLES20.glCreateProgram();
+            this.T = glCreateProgram;
+            GLES20.glAttachShader(glCreateProgram, h);
+            GLES20.glAttachShader(this.T, h2);
+            GLES20.glBindAttribLocation(this.T, 0, "position");
+            GLES20.glBindAttribLocation(this.T, 1, "inputTexCoord");
+            GLES20.glLinkProgram(this.T);
+            GLES20.glGetProgramiv(this.T, 35714, iArr3, 0);
+            int i = iArr3[0];
+            int i2 = this.T;
+            if (i == 0) {
+                GLES20.glDeleteProgram(i2);
+                this.T = 0;
+            } else {
+                this.U = GLES20.glGetAttribLocation(i2, "position");
+                this.V = GLES20.glGetAttribLocation(this.T, "inputTexCoord");
+                this.W = GLES20.glGetUniformLocation(this.T, "sTexture");
+                this.X = GLES20.glGetUniformLocation(this.T, "shadows");
+                this.Y = GLES20.glGetUniformLocation(this.T, "highlights");
+                this.Z = GLES20.glGetUniformLocation(this.T, "exposure");
+                this.a0 = GLES20.glGetUniformLocation(this.T, "contrast");
+                this.b0 = GLES20.glGetUniformLocation(this.T, "saturation");
+                this.c0 = GLES20.glGetUniformLocation(this.T, "warmth");
+                this.d0 = GLES20.glGetUniformLocation(this.T, "vignette");
+                this.e0 = GLES20.glGetUniformLocation(this.T, "grain");
+                this.f0 = GLES20.glGetUniformLocation(this.T, "width");
+                this.g0 = GLES20.glGetUniformLocation(this.T, "height");
+                this.h0 = GLES20.glGetUniformLocation(this.T, "curvesImage");
+                this.i0 = GLES20.glGetUniformLocation(this.T, "skipTone");
+                this.j0 = GLES20.glGetUniformLocation(this.T, "fadeAmount");
+                this.k0 = GLES20.glGetUniformLocation(this.T, "shadowsTintIntensity");
+                this.l0 = GLES20.glGetUniformLocation(this.T, "highlightsTintIntensity");
+                this.m0 = GLES20.glGetUniformLocation(this.T, "shadowsTintColor");
+                this.n0 = GLES20.glGetUniformLocation(this.T, "highlightsTintColor");
             }
-            paint = this.S.c;
-        } else {
-            paint = this.c;
-        }
-        Paint paint3 = paint;
-        if (getViewType() == 34 || getViewType() == 35 || getViewType() == 36) {
-            this.R = -getX();
-        }
-        updateColors();
-        f();
-        int i = this.G;
-        if (this.y) {
-            int M = bm.M(32.0f) + i;
-            int i2 = this.K;
-            Paint paint4 = this.d;
-            if (i2 >= 0) {
-                paint4.setColor(d(i2));
-            }
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), bm.M(32.0f), this.K >= 0 ? paint4 : paint3);
-            canvas2 = canvas;
-            i = M;
-        } else {
-            canvas2 = canvas;
-        }
-        int viewType = getViewType();
-        float f3 = 8.0f;
-        float f4 = 2.0f;
-        int i3 = 0;
-        RectF rectF = this.n;
-        if (viewType == 39) {
-            canvas2.save();
-            if (wi6.a0) {
-                canvas2.scale(-1.0f, 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-            }
-            int i4 = 0;
-            while (i < getMeasuredHeight()) {
-                canvas2.drawCircle(bm.M(22.0f), bm.M(18.0f) + i, bm.M(f3), paint3);
-                rectF.set(bm.M(36.0f), bm.M(12.0f) + i, bm.M(128.0f), bm.M(24.0f) + i);
-                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                rectF.set(getMeasuredWidth() - bm.M(83.0f), bm.M(10.0f) + i, getMeasuredWidth() - bm.M(11.0f), bm.M(82.0f) + i);
-                canvas2.drawRoundRect(rectF, bm.M(f3), bm.M(f3), paint3);
-                int i5 = 0;
-                while (i5 < 3) {
-                    int i6 = i5 * 18;
-                    rectF.set(bm.M(14.0f), bm.M(i6 + 33) + i, getMeasuredWidth() - bm.M(i5 == 2 ? 136.0f : 100.0f), bm.M(i6 + 45) + i);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    i5++;
-                    f3 = f3;
-                }
-                float f5 = f3;
-                i = ho4.h(this, i);
-                if (this.E && (i4 = i4 + 1) >= this.L) {
-                    break;
+            int h3 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;uniform highp float inputWidth;uniform highp float inputHeight;varying vec2 leftTexCoord;varying vec2 rightTexCoord;varying vec2 topTexCoord;varying vec2 bottomTexCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;highp vec2 widthStep = vec2(1.0 / inputWidth, 0.0);highp vec2 heightStep = vec2(0.0, 1.0 / inputHeight);leftTexCoord = inputTexCoord - widthStep;rightTexCoord = inputTexCoord + widthStep;topTexCoord = inputTexCoord + heightStep;bottomTexCoord = inputTexCoord - heightStep;}");
+            int h4 = h(35632, "precision highp float;varying vec2 vTextureCoord;varying vec2 leftTexCoord;varying vec2 rightTexCoord;varying vec2 topTexCoord;varying vec2 bottomTexCoord;uniform sampler2D sTexture;uniform float sharpen;void main() {vec4 result = texture2D(sTexture, vTextureCoord);vec3 leftTextureColor = texture2D(sTexture, leftTexCoord).rgb;vec3 rightTextureColor = texture2D(sTexture, rightTexCoord).rgb;vec3 topTextureColor = texture2D(sTexture, topTexCoord).rgb;vec3 bottomTextureColor = texture2D(sTexture, bottomTexCoord).rgb;result.rgb = result.rgb * (1.0 + 4.0 * sharpen) - (leftTextureColor + rightTextureColor + topTextureColor + bottomTextureColor) * sharpen;gl_FragColor = result;}");
+            if (h3 != 0 && h4 != 0) {
+                int glCreateProgram2 = GLES20.glCreateProgram();
+                this.H0 = glCreateProgram2;
+                GLES20.glAttachShader(glCreateProgram2, h3);
+                GLES20.glAttachShader(this.H0, h4);
+                GLES20.glBindAttribLocation(this.H0, 0, "position");
+                GLES20.glBindAttribLocation(this.H0, 1, "inputTexCoord");
+                GLES20.glLinkProgram(this.H0);
+                GLES20.glGetProgramiv(this.H0, 35714, iArr3, 0);
+                int i3 = iArr3[0];
+                int i4 = this.H0;
+                if (i3 == 0) {
+                    GLES20.glDeleteProgram(i4);
+                    this.H0 = 0;
                 } else {
-                    f3 = f5;
+                    this.L0 = GLES20.glGetAttribLocation(i4, "position");
+                    this.M0 = GLES20.glGetAttribLocation(this.H0, "inputTexCoord");
+                    this.N0 = GLES20.glGetUniformLocation(this.H0, "sTexture");
+                    this.J0 = GLES20.glGetUniformLocation(this.H0, "inputWidth");
+                    this.K0 = GLES20.glGetUniformLocation(this.H0, "inputHeight");
+                    this.I0 = GLES20.glGetUniformLocation(this.H0, "sharpen");
+                }
+                mo4 mo4Var = new mo4(8.0f, 3.0f, false);
+                this.g = mo4Var;
+                if (mo4Var.a() && j()) {
+                    int h5 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                    int h6 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform lowp float excludeSize;uniform lowp vec2 excludePoint;uniform lowp float excludeBlurSize;uniform highp float angle;uniform highp float aspectRatio;void main() {lowp vec4 sharpImageColor = texture2D(sTexture, vTextureCoord);lowp vec4 blurredImageColor = texture2D(inputImageTexture2, vTextureCoord);highp vec2 texCoordToUse = vec2(vTextureCoord.x, (vTextureCoord.y * aspectRatio + 0.5 - 0.5 * aspectRatio));highp float distanceFromCenter = abs((texCoordToUse.x - excludePoint.x) * aspectRatio * cos(angle) + (texCoordToUse.y - excludePoint.y) * sin(angle));gl_FragColor = mix(sharpImageColor, blurredImageColor, smoothstep(excludeSize - excludeBlurSize, excludeSize, distanceFromCenter));}");
+                    if (h5 != 0 && h6 != 0) {
+                        int glCreateProgram3 = GLES20.glCreateProgram();
+                        this.o0 = glCreateProgram3;
+                        GLES20.glAttachShader(glCreateProgram3, h5);
+                        GLES20.glAttachShader(this.o0, h6);
+                        GLES20.glBindAttribLocation(this.o0, 0, "position");
+                        GLES20.glBindAttribLocation(this.o0, 1, "inputTexCoord");
+                        GLES20.glLinkProgram(this.o0);
+                        GLES20.glGetProgramiv(this.o0, 35714, iArr3, 0);
+                        int i5 = iArr3[0];
+                        int i6 = this.o0;
+                        if (i5 == 0) {
+                            GLES20.glDeleteProgram(i6);
+                            this.o0 = 0;
+                        } else {
+                            this.p0 = GLES20.glGetAttribLocation(i6, "position");
+                            this.q0 = GLES20.glGetAttribLocation(this.o0, "inputTexCoord");
+                            this.r0 = GLES20.glGetUniformLocation(this.o0, "sTexture");
+                            this.s0 = GLES20.glGetUniformLocation(this.o0, "inputImageTexture2");
+                            this.t0 = GLES20.glGetUniformLocation(this.o0, "excludeSize");
+                            this.u0 = GLES20.glGetUniformLocation(this.o0, "excludePoint");
+                            this.v0 = GLES20.glGetUniformLocation(this.o0, "excludeBlurSize");
+                            this.w0 = GLES20.glGetUniformLocation(this.o0, "angle");
+                            this.x0 = GLES20.glGetUniformLocation(this.o0, "aspectRatio");
+                        }
+                        int h7 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                        int h8 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform lowp float excludeSize;uniform lowp vec2 excludePoint;uniform lowp float excludeBlurSize;uniform highp float aspectRatio;void main() {lowp vec4 sharpImageColor = texture2D(sTexture, vTextureCoord);lowp vec4 blurredImageColor = texture2D(inputImageTexture2, vTextureCoord);highp vec2 texCoordToUse = vec2(vTextureCoord.x, (vTextureCoord.y * aspectRatio + 0.5 - 0.5 * aspectRatio));highp float distanceFromCenter = distance(excludePoint, texCoordToUse);gl_FragColor = mix(sharpImageColor, blurredImageColor, smoothstep(excludeSize - excludeBlurSize, excludeSize, distanceFromCenter));}");
+                        if (h7 != 0 && h8 != 0) {
+                            int glCreateProgram4 = GLES20.glCreateProgram();
+                            this.y0 = glCreateProgram4;
+                            GLES20.glAttachShader(glCreateProgram4, h7);
+                            GLES20.glAttachShader(this.y0, h8);
+                            GLES20.glBindAttribLocation(this.y0, 0, "position");
+                            GLES20.glBindAttribLocation(this.y0, 1, "inputTexCoord");
+                            GLES20.glLinkProgram(this.y0);
+                            GLES20.glGetProgramiv(this.y0, 35714, iArr3, 0);
+                            int i7 = iArr3[0];
+                            int i8 = this.y0;
+                            if (i7 == 0) {
+                                GLES20.glDeleteProgram(i8);
+                                this.y0 = 0;
+                            } else {
+                                this.z0 = GLES20.glGetAttribLocation(i8, "position");
+                                this.A0 = GLES20.glGetAttribLocation(this.y0, "inputTexCoord");
+                                this.B0 = GLES20.glGetUniformLocation(this.y0, "sTexture");
+                                this.C0 = GLES20.glGetUniformLocation(this.y0, "inputImageTexture2");
+                                this.D0 = GLES20.glGetUniformLocation(this.y0, "excludeSize");
+                                this.E0 = GLES20.glGetUniformLocation(this.y0, "excludePoint");
+                                this.F0 = GLES20.glGetUniformLocation(this.y0, "excludeBlurSize");
+                                this.G0 = GLES20.glGetUniformLocation(this.y0, "aspectRatio");
+                            }
+                            int h9 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                            int h10 = h(35632, "precision highp float;varying vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform float intensity;float enhance(float value) {const vec2 offset = vec2(0.001953125, 0.03125);value = value + offset.x;vec2 coord = (clamp(vTextureCoord, 0.125, 1.0 - 0.125001) - 0.125) * 4.0;vec2 frac = fract(coord);coord = floor(coord);float p00 = float(coord.y * 4.0 + coord.x) * 0.0625 + offset.y;float p01 = float(coord.y * 4.0 + coord.x + 1.0) * 0.0625 + offset.y;float p10 = float((coord.y + 1.0) * 4.0 + coord.x) * 0.0625 + offset.y;float p11 = float((coord.y + 1.0) * 4.0 + coord.x + 1.0) * 0.0625 + offset.y;vec3 c00 = texture2D(inputImageTexture2, vec2(value, p00)).rgb;vec3 c01 = texture2D(inputImageTexture2, vec2(value, p01)).rgb;vec3 c10 = texture2D(inputImageTexture2, vec2(value, p10)).rgb;vec3 c11 = texture2D(inputImageTexture2, vec2(value, p11)).rgb;float c1 = ((c00.r - c00.g) / (c00.b - c00.g));float c2 = ((c01.r - c01.g) / (c01.b - c01.g));float c3 = ((c10.r - c10.g) / (c10.b - c10.g));float c4 = ((c11.r - c11.g) / (c11.b - c11.g));float c1_2 = mix(c1, c2, frac.x);float c3_4 = mix(c3, c4, frac.x);return mix(c1_2, c3_4, frac.y);}vec3 hsv_to_rgb(vec3 c) {vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);}void main() {vec4 texel = texture2D(sTexture, vTextureCoord);vec4 hsv = texel;hsv.y = min(1.0, hsv.y * 1.2);hsv.z = min(1.0, enhance(hsv.z) * 1.1);gl_FragColor = vec4(hsv_to_rgb(mix(texel.xyz, hsv.xyz, intensity)), texel.w);}");
+                            if (h9 != 0 && h10 != 0) {
+                                int glCreateProgram5 = GLES20.glCreateProgram();
+                                this.N = glCreateProgram5;
+                                GLES20.glAttachShader(glCreateProgram5, h9);
+                                GLES20.glAttachShader(this.N, h10);
+                                GLES20.glBindAttribLocation(this.N, 0, "position");
+                                GLES20.glBindAttribLocation(this.N, 1, "inputTexCoord");
+                                GLES20.glLinkProgram(this.N);
+                                GLES20.glGetProgramiv(this.N, 35714, iArr3, 0);
+                                int i9 = iArr3[0];
+                                int i10 = this.N;
+                                if (i9 == 0) {
+                                    GLES20.glDeleteProgram(i10);
+                                    this.N = 0;
+                                } else {
+                                    this.O = GLES20.glGetAttribLocation(i10, "position");
+                                    this.P = GLES20.glGetAttribLocation(this.N, "inputTexCoord");
+                                    this.Q = GLES20.glGetUniformLocation(this.N, "sTexture");
+                                    this.R = GLES20.glGetUniformLocation(this.N, "intensity");
+                                    this.S = GLES20.glGetUniformLocation(this.N, "inputImageTexture2");
+                                }
+                                int h11 = h(35632, "precision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;void main() {vec4 image = texture2D(sTexture, vTextureCoord);vec4 blurredImage = texture2D(inputImageTexture2, texCoord2);gl_FragColor = vec4((image.rgb - blurredImage.rgb + vec3(0.5,0.5,0.5)), image.a);}");
+                                int h12 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = inputTexCoord;texCoord2 = inputTexCoord;}");
+                                if (h12 != 0 && h11 != 0) {
+                                    int glCreateProgram6 = GLES20.glCreateProgram();
+                                    this.p = glCreateProgram6;
+                                    GLES20.glAttachShader(glCreateProgram6, h12);
+                                    GLES20.glAttachShader(this.p, h11);
+                                    GLES20.glBindAttribLocation(this.p, 0, "position");
+                                    GLES20.glBindAttribLocation(this.p, 1, "inputTexCoord");
+                                    GLES20.glLinkProgram(this.p);
+                                    GLES20.glGetProgramiv(this.p, 35714, iArr3, 0);
+                                    int i11 = iArr3[0];
+                                    int i12 = this.p;
+                                    if (i11 == 0) {
+                                        GLES20.glDeleteProgram(i12);
+                                        this.p = 0;
+                                    } else {
+                                        this.q = GLES20.glGetAttribLocation(i12, "position");
+                                        this.r = GLES20.glGetAttribLocation(this.p, "inputTexCoord");
+                                        this.s = GLES20.glGetUniformLocation(this.p, "sTexture");
+                                        this.t = GLES20.glGetUniformLocation(this.p, "inputImageTexture2");
+                                    }
+                                    int h13 = h(35632, "precision lowp float;varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {vec4 color = texture2D(sTexture, vTextureCoord);float hardLightColor = color.b;for (int i = 0; i < 3; ++i){if (hardLightColor < 0.5) {hardLightColor = hardLightColor * hardLightColor * 2.0;} else {hardLightColor = 1.0 - (1.0 - hardLightColor) * (1.0 - hardLightColor) * 2.0;}}float k = 255.0 / (164.0 - 75.0);hardLightColor = (hardLightColor - 75.0 / 255.0) * k;gl_FragColor = vec4(vec3(hardLightColor), color.a);}");
+                                    int h14 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                                    if (h14 != 0 && h13 != 0) {
+                                        int glCreateProgram7 = GLES20.glCreateProgram();
+                                        this.D = glCreateProgram7;
+                                        GLES20.glAttachShader(glCreateProgram7, h14);
+                                        GLES20.glAttachShader(this.D, h13);
+                                        GLES20.glBindAttribLocation(this.D, 0, "position");
+                                        GLES20.glBindAttribLocation(this.D, 1, "inputTexCoord");
+                                        GLES20.glLinkProgram(this.D);
+                                        GLES20.glGetProgramiv(this.D, 35714, iArr3, 0);
+                                        int i13 = iArr3[0];
+                                        int i14 = this.D;
+                                        if (i13 == 0) {
+                                            GLES20.glDeleteProgram(i14);
+                                            this.D = 0;
+                                        } else {
+                                            this.E = GLES20.glGetAttribLocation(i14, "position");
+                                            this.F = GLES20.glGetAttribLocation(this.D, "inputTexCoord");
+                                            this.G = GLES20.glGetUniformLocation(this.D, "sTexture");
+                                        }
+                                        oo4 oo4Var = new oo4(b, (boolean) (objArr == true ? 1 : 0));
+                                        int[] iArr4 = new int[1];
+                                        oo4Var.b = iArr4;
+                                        ArrayList arrayList = new ArrayList();
+                                        arrayList.add(new PointF(0.0f, 0.0f));
+                                        arrayList.add(new PointF(0.5f, 0.5f));
+                                        arrayList.add(new PointF(1.0f, 1.0f));
+                                        ArrayList arrayList2 = new ArrayList();
+                                        arrayList2.add(new PointF(0.0f, 0.0f));
+                                        arrayList2.add(new PointF(0.47f, 0.57f));
+                                        arrayList2.add(new PointF(1.0f, 1.0f));
+                                        float[] r = oo4.r(arrayList2);
+                                        float[] r2 = oo4.r(arrayList);
+                                        GLES20.glGenTextures(1, iArr4, 0);
+                                        GLES20.glBindTexture(3553, iArr4[0]);
+                                        GLES20.glTexParameteri(3553, 10241, 9729);
+                                        GLES20.glTexParameteri(3553, 10240, 9729);
+                                        GLES20.glTexParameteri(3553, 10242, 33071);
+                                        GLES20.glTexParameteri(3553, 10243, 33071);
+                                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(1024);
+                                        allocateDirect.order(ByteOrder.LITTLE_ENDIAN);
+                                        if (r2.length >= 256 && r2.length >= 256 && r2.length >= 256 && r.length >= 256) {
+                                            for (int i15 = 0; i15 < 256; i15++) {
+                                                float f = i15;
+                                                int min = (int) Math.min(Math.max(r2[i15] + f, 0.0f), 255.0f);
+                                                int min2 = (int) Math.min(Math.max(r2[i15] + f, 0.0f), 255.0f);
+                                                int min3 = (int) Math.min(Math.max(f + r2[i15], 0.0f), 255.0f);
+                                                allocateDirect.put((byte) Math.min(Math.max(min3 + r[min3], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) Math.min(Math.max(min2 + r[min2], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) Math.min(Math.max(min + r[min], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) -1);
+                                            }
+                                            allocateDirect.position(0);
+                                            GLES20.glTexImage2D(3553, 0, 6408, 256, 1, 0, 6408, 5121, allocateDirect);
+                                        }
+                                        this.o = oo4Var;
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
-            canvas2.restore();
+        }
+        return false;
+    }
+
+    public final boolean b() {
+        no4 no4Var;
+        no4 no4Var2 = this.f1;
+        int blurType = no4Var2 != null ? no4Var2.getBlurType() : 0;
+        if (this.g1 || (no4Var = this.f1) == null || no4Var.z0() || blurType == 0) {
+            return false;
+        }
+        boolean z = this.a;
+        int[] iArr = this.S0;
+        if (z) {
+            if (!this.c) {
+                GLES20.glBindTexture(3553, iArr[2]);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+                GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+                this.c = true;
+            }
+            GLES20.glUseProgram(this.g.c);
+            GLES20.glUniform1i(this.g.f, 0);
+            GLES20.glEnableVertexAttribArray(this.g.e);
+            GLES20.glVertexAttribPointer(this.g.e, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.g.d);
+            GLES20.glVertexAttribPointer(this.g.d, 2, 5126, false, 8, (Buffer) this.b1);
+            GLES20.glBindFramebuffer(36160, this.U0[0]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr[1]);
+            GLES20.glUniform1f(this.g.g, 0.0f);
+            GLES20.glUniform1f(this.g.h, 1.0f / this.Y0);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, this.U0[2]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[2], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr[0]);
+            GLES20.glUniform1f(this.g.g, 1.0f / this.X0);
+            GLES20.glUniform1f(this.g.h, 0.0f);
+            GLES20.glDrawArrays(5, 0, 4);
+            this.a = false;
+        }
+        GLES20.glBindFramebuffer(36160, this.U0[0]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+        if (blurType == 1) {
+            GLES20.glUseProgram(this.y0);
+            GLES20.glUniform1i(this.B0, 0);
+            GLES20.glUniform1i(this.C0, 1);
+            GLES20.glUniform1f(this.D0, this.f1.getBlurExcludeSize());
+            GLES20.glUniform1f(this.F0, this.f1.getBlurExcludeBlurSize());
+            PointF blurExcludePoint = this.f1.getBlurExcludePoint();
+            GLES20.glUniform2f(this.E0, blurExcludePoint.x, blurExcludePoint.y);
+            GLES20.glUniform1f(this.G0, this.Y0 / this.X0);
+            GLES20.glEnableVertexAttribArray(this.A0);
+            GLES20.glVertexAttribPointer(this.A0, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.z0);
+            GLES20.glVertexAttribPointer(this.z0, 2, 5126, false, 8, (Buffer) this.b1);
+        } else if (blurType == 2) {
+            GLES20.glUseProgram(this.o0);
+            GLES20.glUniform1i(this.r0, 0);
+            GLES20.glUniform1i(this.s0, 1);
+            GLES20.glUniform1f(this.t0, this.f1.getBlurExcludeSize());
+            GLES20.glUniform1f(this.v0, this.f1.getBlurExcludeBlurSize());
+            GLES20.glUniform1f(this.w0, this.f1.getBlurAngle());
+            PointF blurExcludePoint2 = this.f1.getBlurExcludePoint();
+            GLES20.glUniform2f(this.u0, blurExcludePoint2.x, blurExcludePoint2.y);
+            GLES20.glUniform1f(this.x0, this.Y0 / this.X0);
+            GLES20.glEnableVertexAttribArray(this.q0);
+            GLES20.glVertexAttribPointer(this.q0, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.p0);
+            GLES20.glVertexAttribPointer(this.p0, 2, 5126, false, 8, (Buffer) this.b1);
+        }
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr[1]);
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, iArr[2]);
+        GLES20.glDrawArrays(5, 0, 4);
+        return true;
+    }
+
+    public final void c() {
+        int[] iArr = this.U0;
+        boolean z = this.g1;
+        int i = !z ? 1 : 0;
+        GLES20.glBindFramebuffer(36160, iArr[i]);
+        int[] iArr2 = this.S0;
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[i], 0);
+        GLES20.glUseProgram(this.T);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr2[z ? 1 : 0]);
+        GLES20.glUniform1i(this.W, 0);
+        no4 no4Var = this.f1;
+        if (no4Var == null || no4Var.z0()) {
+            GLES20.glUniform1f(this.X, 1.0f);
+            GLES20.glUniform1f(this.Y, 1.0f);
+            GLES20.glUniform1f(this.Z, 0.0f);
+            GLES20.glUniform1f(this.a0, 1.0f);
+            GLES20.glUniform1f(this.b0, 1.0f);
+            GLES20.glUniform1f(this.c0, 0.0f);
+            GLES20.glUniform1f(this.d0, 0.0f);
+            GLES20.glUniform1f(this.e0, 0.0f);
+            GLES20.glUniform1f(this.j0, 0.0f);
+            GLES20.glUniform3f(this.n0, 0.0f, 0.0f, 0.0f);
+            GLES20.glUniform1f(this.l0, 0.0f);
+            GLES20.glUniform3f(this.m0, 0.0f, 0.0f, 0.0f);
+            GLES20.glUniform1f(this.k0, 0.0f);
+            GLES20.glUniform1f(this.i0, 1.0f);
         } else {
-            float f6 = 8.0f;
-            int i7 = 1;
-            if (getViewType() == 7) {
-                while (i <= getMeasuredHeight()) {
-                    int c = c(getMeasuredWidth());
-                    canvas2.drawCircle(a(bm.M(10.0f) + r4), (c >> 1) + i, bm.M(28.0f), paint3);
-                    rectF.set(bm.M(76.0f), bm.M(16.0f) + i, bm.M(148.0f), bm.M(24.0f) + i);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    rectF.set(bm.M(76.0f), bm.M(38.0f) + i, bm.M(268.0f), bm.M(46.0f) + i);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    if (hqa.m1) {
-                        rectF.set(bm.M(76.0f), bm.M(54.0f) + i, bm.M(220.0f), bm.M(62.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    }
-                    if (this.x) {
-                        rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(16.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(24.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    }
-                    i = ho4.h(this, i);
-                    int i8 = i3 + 1;
-                    if (this.E && i8 >= this.L) {
-                        break;
+            GLES20.glUniform1f(this.X, this.f1.getShadowsValue());
+            GLES20.glUniform1f(this.Y, this.f1.getHighlightsValue());
+            GLES20.glUniform1f(this.Z, this.f1.getExposureValue());
+            GLES20.glUniform1f(this.a0, this.f1.getContrastValue());
+            GLES20.glUniform1f(this.b0, this.f1.getSaturationValue());
+            GLES20.glUniform1f(this.c0, this.f1.getWarmthValue());
+            GLES20.glUniform1f(this.d0, this.f1.getVignetteValue());
+            GLES20.glUniform1f(this.e0, this.f1.getGrainValue());
+            GLES20.glUniform1f(this.j0, this.f1.getFadeValue());
+            int tintHighlightsColor = this.f1.getTintHighlightsColor();
+            int tintShadowsColor = this.f1.getTintShadowsColor();
+            GLES20.glUniform3f(this.n0, ((tintHighlightsColor >> 16) & j38.d4) / 255.0f, ((tintHighlightsColor >> 8) & j38.d4) / 255.0f, (tintHighlightsColor & j38.d4) / 255.0f);
+            GLES20.glUniform1f(this.l0, this.f1.getTintHighlightsIntensityValue());
+            GLES20.glUniform3f(this.m0, ((tintShadowsColor >> 16) & j38.d4) / 255.0f, ((tintShadowsColor >> 8) & j38.d4) / 255.0f, (tintShadowsColor & j38.d4) / 255.0f);
+            GLES20.glUniform1f(this.k0, this.f1.getTintShadowsIntensityValue());
+            boolean C0 = this.f1.C0();
+            GLES20.glUniform1f(this.i0, C0 ? 0.0f : 1.0f);
+            if (C0) {
+                ByteBuffer T = this.f1.T();
+                GLES20.glActiveTexture(33985);
+                GLES20.glBindTexture(3553, this.V0[0]);
+                GLES20.glTexImage2D(3553, 0, 6408, j38.d3, 1, 0, 6408, 5121, T);
+                GLES20.glUniform1i(this.h0, 1);
+            }
+        }
+        GLES20.glUniform1f(this.f0, this.X0);
+        GLES20.glUniform1f(this.g0, this.Y0);
+        GLES20.glEnableVertexAttribArray(this.V);
+        GLES20.glVertexAttribPointer(this.V, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.U);
+        GLES20.glVertexAttribPointer(this.U, 2, 5126, false, 8, (Buffer) this.b1);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void d() {
+        int i;
+        char c;
+        boolean z = this.g1;
+        boolean z2 = z ? true : !this.W0;
+        int[] iArr = this.S0;
+        int[] iArr2 = this.Q0;
+        if (z2) {
+            int[] iArr3 = this.H;
+            if (!z || this.h) {
+                GLES20.glUseProgram(iArr3[0]);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, this.h ? iArr[1] : this.T0[0]);
+                c = 0;
+            } else {
+                GLES20.glUseProgram(iArr3[1]);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(36197, this.O0);
+                GLES20.glUniformMatrix4fv(this.L, 1, false, this.P0, 0);
+                int i2 = this.M;
+                if (i2 != -1) {
+                    GLES20.glUniform2f(i2, this.X0, this.Y0);
+                }
+                c = 1;
+            }
+            GLES20.glUniform1i(this.K[c], 0);
+            int[] iArr4 = this.J;
+            GLES20.glEnableVertexAttribArray(iArr4[c]);
+            GLES20.glVertexAttribPointer(iArr4[c], 2, 5126, false, 8, (Buffer) this.a1);
+            int[] iArr5 = this.I;
+            GLES20.glEnableVertexAttribArray(iArr5[c]);
+            GLES20.glVertexAttribPointer(iArr5[c], 2, 5126, false, 8, (Buffer) (z ? this.b1 : this.Z0));
+            GLES20.glBindFramebuffer(36160, this.R0[0]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[0], 0);
+            GLES20.glDrawArrays(5, 0, 4);
+        }
+        if (this.W0) {
+            i = 33984;
+        } else {
+            int i3 = (this.X0 * this.Y0) << 2;
+            ByteBuffer byteBuffer = this.c1;
+            if (byteBuffer == null || i3 > byteBuffer.capacity()) {
+                this.c1 = ByteBuffer.allocateDirect(i3);
+            }
+            if (this.d1 == null) {
+                this.d1 = ByteBuffer.allocateDirect(TLObject.FLAG_14);
+            }
+            if (this.e1 == null) {
+                this.e1 = ByteBuffer.allocateDirect(32896);
+            }
+            GLES20.glReadPixels(0, 0, this.X0, this.Y0, 6408, 5121, this.c1);
+            i = 33984;
+            Utilities.calcCDT(this.c1, this.X0, this.Y0, this.d1, this.e1);
+            GLES20.glBindTexture(3553, iArr2[1]);
+            GLES20.glTexImage2D(3553, 0, 6408, 256, 16, 0, 6408, 5121, this.d1);
+            if (!z) {
+                this.c1 = null;
+                this.d1 = null;
+                this.e1 = null;
+            }
+            this.W0 = true;
+        }
+        GLES20.glBindFramebuffer(36160, this.U0[1]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[1], 0);
+        GLES20.glUseProgram(this.N);
+        GLES20.glActiveTexture(i);
+        GLES20.glBindTexture(3553, iArr2[0]);
+        GLES20.glUniform1i(this.Q, 0);
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, iArr2[1]);
+        GLES20.glUniform1i(this.S, 1);
+        no4 no4Var = this.f1;
+        if (no4Var == null || no4Var.z0()) {
+            GLES20.glUniform1f(this.R, 0.0f);
+        } else {
+            GLES20.glUniform1f(this.R, this.f1.getEnhanceValue());
+        }
+        GLES20.glEnableVertexAttribArray(this.P);
+        GLES20.glVertexAttribPointer(this.P, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.O);
+        GLES20.glVertexAttribPointer(this.O, 2, 5126, false, 8, (Buffer) this.Z0);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void e() {
+        if (this.g1) {
+            return;
+        }
+        GLES20.glBindFramebuffer(36160, this.U0[0]);
+        int[] iArr = this.S0;
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+        GLES20.glUseProgram(this.H0);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr[1]);
+        GLES20.glUniform1i(this.N0, 0);
+        no4 no4Var = this.f1;
+        if (no4Var == null || no4Var.z0()) {
+            GLES20.glUniform1f(this.I0, 0.0f);
+        } else {
+            GLES20.glUniform1f(this.I0, this.f1.getSharpenValue());
+        }
+        GLES20.glUniform1f(this.J0, this.X0);
+        GLES20.glUniform1f(this.K0, this.Y0);
+        GLES20.glEnableVertexAttribArray(this.M0);
+        GLES20.glVertexAttribPointer(this.M0, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.L0);
+        GLES20.glVertexAttribPointer(this.L0, 2, 5126, false, 8, (Buffer) this.b1);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void f() {
+        int i;
+        int i2;
+        no4 no4Var = this.f1;
+        if (no4Var == null || no4Var.z0() || this.f1.getSoftenSkinValue() <= 0.0f || (i = this.X0) <= 0 || this.Y0 <= 0) {
+            if (this.h) {
+                this.W0 = false;
+                this.h = false;
+                return;
+            }
+            return;
+        }
+        boolean z = this.b;
+        int[] iArr = this.T0;
+        boolean z2 = this.g1;
+        int[] iArr2 = this.S0;
+        if (z || z2) {
+            float f = i * 0.006f;
+            if (this.e == null || Math.abs(this.f - f) > 1.0E-4d) {
+                mo4 mo4Var = this.e;
+                if (mo4Var != null && (i2 = mo4Var.c) != 0) {
+                    GLES20.glDeleteProgram(i2);
+                    mo4Var.c = 0;
+                }
+                this.f = f;
+                mo4 mo4Var2 = new mo4(f, 2.0f, true);
+                this.e = mo4Var2;
+                mo4Var2.a();
+            }
+            if (!this.d) {
+                GLES20.glBindTexture(3553, iArr2[3]);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+                GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+                this.d = true;
+            }
+            GLES20.glUseProgram(this.i);
+            GLES20.glUniform1i(this.l, 0);
+            GLES20.glEnableVertexAttribArray(this.k);
+            GLES20.glVertexAttribPointer(this.k, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.j);
+            if (z2) {
+                GLES20.glUniformMatrix4fv(this.m, 1, false, this.P0, 0);
+                int i3 = this.n;
+                if (i3 != -1) {
+                    GLES20.glUniform2f(i3, this.X0, this.Y0);
+                }
+            }
+            GLES20.glVertexAttribPointer(this.j, 2, 5126, false, 8, (Buffer) this.b1);
+            GLES20.glBindFramebuffer(36160, this.U0[0]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[0], 0);
+            GLES20.glActiveTexture(33984);
+            if (z2) {
+                GLES20.glBindTexture(36197, this.O0);
+            } else {
+                GLES20.glBindTexture(3553, iArr[0]);
+            }
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glUseProgram(this.e.c);
+            GLES20.glUniform1i(this.e.f, 0);
+            GLES20.glEnableVertexAttribArray(this.e.e);
+            GLES20.glVertexAttribPointer(this.e.e, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.e.d);
+            GLES20.glVertexAttribPointer(this.e.d, 2, 5126, false, 8, (Buffer) this.b1);
+            GLES20.glBindFramebuffer(36160, this.U0[1]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[1], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr2[0]);
+            GLES20.glUniform1f(this.e.g, 0.0f);
+            GLES20.glUniform1f(this.e.h, 1.0f / this.Y0);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, this.U0[3]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[3], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr2[1]);
+            GLES20.glUniform1f(this.e.g, 1.0f / this.X0);
+            GLES20.glUniform1f(this.e.h, 0.0f);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glUseProgram(this.p);
+            GLES20.glUniform1i(this.s, 0);
+            GLES20.glUniform1i(this.t, 1);
+            GLES20.glEnableVertexAttribArray(this.r);
+            GLES20.glVertexAttribPointer(this.r, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.q);
+            GLES20.glVertexAttribPointer(this.q, 2, 5126, false, 8, (Buffer) this.b1);
+            GLES20.glBindFramebuffer(36160, this.U0[1]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[1], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr2[0]);
+            GLES20.glActiveTexture(33985);
+            GLES20.glBindTexture(3553, iArr2[3]);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glUseProgram(this.D);
+            GLES20.glUniform1i(this.G, 0);
+            GLES20.glEnableVertexAttribArray(this.F);
+            GLES20.glVertexAttribPointer(this.F, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.E);
+            GLES20.glVertexAttribPointer(this.E, 2, 5126, false, 8, (Buffer) this.b1);
+            GLES20.glBindFramebuffer(36160, this.U0[3]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[3], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr2[1]);
+            GLES20.glDrawArrays(5, 0, 4);
+            this.b = false;
+        }
+        this.h = true;
+        this.W0 = false;
+        GLES20.glUseProgram(this.u);
+        GLES20.glUniform1i(this.x, 0);
+        GLES20.glUniform1i(this.y, 1);
+        GLES20.glUniform1i(this.z, 2);
+        GLES20.glUniform1f(this.A, this.f1.getSoftenSkinValue());
+        GLES20.glEnableVertexAttribArray(this.w);
+        GLES20.glVertexAttribPointer(this.w, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.v);
+        GLES20.glVertexAttribPointer(this.v, 2, 5126, false, 8, (Buffer) this.b1);
+        if (z2) {
+            GLES20.glUniformMatrix4fv(this.B, 1, false, this.P0, 0);
+            int i4 = this.C;
+            if (i4 != -1) {
+                GLES20.glUniform2f(i4, this.X0, this.Y0);
+            }
+        }
+        GLES20.glBindFramebuffer(36160, this.U0[1]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[1], 0);
+        GLES20.glActiveTexture(33984);
+        if (z2) {
+            GLES20.glBindTexture(36197, this.O0);
+        } else {
+            GLES20.glBindTexture(3553, iArr[0]);
+        }
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, iArr2[3]);
+        GLES20.glActiveTexture(33986);
+        GLES20.glBindTexture(3553, ((int[]) this.o.b)[0]);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final int g(int i) {
+        boolean z = this.g1;
+        int[] iArr = this.S0;
+        if (z) {
+            return iArr[i == 0 ? (char) 1 : (char) 0];
+        }
+        return iArr[i];
+    }
+
+    public final void i(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Bitmap bitmap2;
+        float f;
+        this.X0 = i3;
+        this.Y0 = i4;
+        int[] iArr = this.U0;
+        int[] iArr2 = this.S0;
+        if (iArr == null) {
+            int[] iArr3 = new int[4];
+            this.U0 = iArr3;
+            GLES20.glGenFramebuffers(4, iArr3, 0);
+            GLES20.glGenTextures(4, iArr2, 0);
+        }
+        if (bitmap != null && !bitmap.isRecycled()) {
+            int[] iArr4 = this.T0;
+            GLES20.glGenTextures(1, iArr4, 0);
+            float b1 = cn.b1(true);
+            boolean z = this.i1;
+            if ((!z || (this.X0 <= b1 && this.Y0 <= b1)) && i % 360 == 0) {
+                bitmap2 = bitmap;
+            } else {
+                if (!z || (this.X0 <= b1 && this.Y0 <= b1)) {
+                    f = 1.0f;
+                } else {
+                    f = b1 / bitmap.getWidth();
+                    float height = b1 / bitmap.getHeight();
+                    int i5 = (int) b1;
+                    if (f < height) {
+                        this.X0 = i5;
+                        this.Y0 = (int) (bitmap.getHeight() * f);
                     } else {
-                        i3 = i8;
+                        this.Y0 = i5;
+                        this.X0 = (int) (bitmap.getWidth() * height);
+                        f = height;
                     }
                 }
-            } else if (getViewType() == 24) {
-                while (i <= getMeasuredHeight()) {
-                    canvas2.drawCircle(a(bm.M(10.0f) + r3), nu9.w(10.0f, i, r3), bm.M(14.0f), paint3);
-                    canvas2.save();
-                    canvas2.translate(0.0f, -bm.M(4.0f));
-                    rectF.set(bm.M(50.0f), bm.M(16.0f) + i, bm.M(148.0f), bm.M(24.0f) + i);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    rectF.set(bm.M(50.0f), bm.M(38.0f) + i, bm.M(268.0f), bm.M(46.0f) + i);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    if (hqa.m1) {
-                        rectF.set(bm.M(50.0f), bm.M(54.0f) + i, bm.M(220.0f), bm.M(62.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    }
-                    if (this.x) {
-                        rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(16.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(24.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    }
-                    canvas2.restore();
-                    i += c(getMeasuredWidth());
-                    int i9 = i3 + 1;
-                    if (this.E && i9 >= this.L) {
-                        break;
+                int i6 = i % 360;
+                if (i6 == 90 || i6 == 270) {
+                    int i7 = this.X0;
+                    this.X0 = this.Y0;
+                    this.Y0 = i7;
+                }
+                Matrix matrix = new Matrix();
+                matrix.setScale(f, f);
+                matrix.postRotate(i);
+                bitmap2 = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+            }
+            GLES20.glBindTexture(3553, iArr4[0]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            GLES20.glTexParameteri(3553, 10240, 9729);
+            GLES20.glTexParameteri(3553, 10242, 33071);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+            GLUtils.texImage2D(3553, 0, bitmap2, 0);
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            GLES20.glBindTexture(3553, iArr2[i8]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            GLES20.glTexParameteri(3553, 10240, 9729);
+            GLES20.glTexParameteri(3553, 10242, 33071);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+            GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+        }
+        this.O0 = i2;
+        GLES20.glBindTexture(3553, this.Q0[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+    }
+
+    public final boolean j() {
+        String str;
+        String str2;
+        int h;
+        int h2;
+        int i;
+        int i2;
+        int h3;
+        int h4;
+        String str3;
+        int h5;
+        int h6;
+        asb asbVar = this.h1;
+        int a = asbVar != null ? asbVar.a() : 0;
+        int i3 = 2;
+        int i4 = 1;
+        String str4 = "";
+        String z2 = a == 1 ? cn.z2(null, R.raw.hdr2sdr_hlg) : a == 2 ? cn.z2(null, R.raw.hdr2sdr_pq) : "";
+        String str5 = "sampler2D";
+        boolean z = this.g1;
+        if (z) {
+            str = "#extension GL_OES_EGL_image_external : require";
+            str2 = "samplerExternalOES";
+        } else {
+            str = "";
+            str2 = "sampler2D";
+        }
+        int[] iArr = new int[1];
+        int i5 = 0;
+        while (true) {
+            int i6 = a;
+            String str6 = z2;
+            String str7 = str4;
+            if (i5 >= (z ? i3 : i4)) {
+                if (z) {
+                    if (i6 != 0) {
+                        i = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                        i2 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;void main() {vec4 inp = TEX(vTextureCoord);vec4 image = vec4(inp.rgb * pow(2.0, -1.0), inp.w);vec4 base = vec4(image.g, image.g, image.g, 1.0);vec4 overlay = vec4(image.b, image.b, image.b, 1.0);float ba = 2.0 * overlay.b * base.b + overlay.b * (1.0 - base.a) + base.b * (1.0 - overlay.a);gl_FragColor = vec4(ba,ba,ba,image.a);}", str6));
                     } else {
-                        i3 = i9;
+                        i = 0;
+                        i2 = 0;
+                    }
+                    if (i == 0 || i2 == 0) {
+                        h = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                        h2 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;uniform %2$s sTexture;void main() {vec4 inp = texture2D(sTexture, vTextureCoord);vec4 image = vec4(inp.rgb * pow(2.0, -1.0), inp.w);vec4 base = vec4(image.g, image.g, image.g, 1.0);vec4 overlay = vec4(image.b, image.b, image.b, 1.0);float ba = 2.0 * overlay.b * base.b + overlay.b * (1.0 - base.a) + base.b * (1.0 - overlay.a);gl_FragColor = vec4(ba,ba,ba,image.a);}", str, str2));
+                    }
+                    GLES20.glDeleteProgram(this.i);
+                    if (i == 0 && i2 != 0) {
+                        int glCreateProgram = GLES20.glCreateProgram();
+                        this.i = glCreateProgram;
+                        GLES20.glAttachShader(glCreateProgram, i);
+                        GLES20.glAttachShader(this.i, i2);
+                        GLES20.glBindAttribLocation(this.i, 0, "position");
+                        GLES20.glBindAttribLocation(this.i, 1, "inputTexCoord");
+                        GLES20.glLinkProgram(this.i);
+                        GLES20.glGetProgramiv(this.i, 35714, iArr, 0);
+                        int i7 = iArr[0];
+                        int i8 = this.i;
+                        if (i7 == 0) {
+                            GLES20.glDeleteProgram(i8);
+                            this.i = 0;
+                        } else {
+                            this.j = GLES20.glGetAttribLocation(i8, "position");
+                            this.k = GLES20.glGetAttribLocation(this.i, "inputTexCoord");
+                            this.l = GLES20.glGetUniformLocation(this.i, "sTexture");
+                            if (z) {
+                                this.m = GLES20.glGetUniformLocation(this.i, "videoMatrix");
+                                this.n = GLES20.glGetUniformLocation(this.i, "texSize");
+                            }
+                        }
+                        if (z) {
+                            if (i6 != 0) {
+                                h3 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;texCoord2 = inputTexCoord.xy;}");
+                                h4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform sampler2D toneCurveTexture;uniform sampler2D inputImageTexture3;uniform lowp float mixturePercent;void main() {vec4 image = TEX(vTextureCoord);vec4 mask = texture2D(inputImageTexture3, texCoord2);float redCurveValue = texture2D(toneCurveTexture, vec2(image.r, 0.0)).r;float greenCurveValue = texture2D(toneCurveTexture, vec2(image.g, 0.0)).g;float blueCurveValue = texture2D(toneCurveTexture, vec2(image.b, 0.0)).b;vec4 result = vec4(redCurveValue, greenCurveValue, blueCurveValue, image.a);vec4 tone = mix(image, result, mixturePercent);gl_FragColor = vec4(mix(image.rgb, tone.rgb, 1.0 - mask.b), 1.0);}", str6));
+                            } else {
+                                h3 = 0;
+                                h4 = 0;
+                            }
+                            if (h3 == 0 || h4 == 0) {
+                                h3 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;texCoord2 = inputTexCoord.xy;}");
+                                h4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform %2$s sTexture;uniform sampler2D toneCurveTexture;uniform sampler2D inputImageTexture3;uniform lowp float mixturePercent;void main() {vec4 image = texture2D(sTexture, vTextureCoord);vec4 mask = texture2D(inputImageTexture3, texCoord2);float redCurveValue = texture2D(toneCurveTexture, vec2(image.r, 0.0)).r;float greenCurveValue = texture2D(toneCurveTexture, vec2(image.g, 0.0)).g;float blueCurveValue = texture2D(toneCurveTexture, vec2(image.b, 0.0)).b;vec4 result = vec4(redCurveValue, greenCurveValue, blueCurveValue, image.a);vec4 tone = mix(image, result, mixturePercent);gl_FragColor = vec4(mix(image.rgb, tone.rgb, 1.0 - mask.b), 1.0);}", str, str2));
+                            }
+                        } else {
+                            h3 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = inputTexCoord;texCoord2 = inputTexCoord;}");
+                            h4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform %2$s sTexture;uniform sampler2D toneCurveTexture;uniform sampler2D inputImageTexture3;uniform lowp float mixturePercent;void main() {vec4 image = texture2D(sTexture, vTextureCoord);vec4 mask = texture2D(inputImageTexture3, texCoord2);float redCurveValue = texture2D(toneCurveTexture, vec2(image.r, 0.0)).r;float greenCurveValue = texture2D(toneCurveTexture, vec2(image.g, 0.0)).g;float blueCurveValue = texture2D(toneCurveTexture, vec2(image.b, 0.0)).b;vec4 result = vec4(redCurveValue, greenCurveValue, blueCurveValue, image.a);vec4 tone = mix(image, result, mixturePercent);gl_FragColor = vec4(mix(image.rgb, tone.rgb, 1.0 - mask.b), 1.0);}", str, str2));
+                        }
+                        GLES20.glDeleteProgram(this.u);
+                        if (h3 == 0 || h4 == 0) {
+                            return false;
+                        }
+                        int glCreateProgram2 = GLES20.glCreateProgram();
+                        this.u = glCreateProgram2;
+                        GLES20.glAttachShader(glCreateProgram2, h3);
+                        GLES20.glAttachShader(this.u, h4);
+                        GLES20.glBindAttribLocation(this.u, 0, "position");
+                        GLES20.glBindAttribLocation(this.u, 1, "inputTexCoord");
+                        GLES20.glLinkProgram(this.u);
+                        GLES20.glGetProgramiv(this.u, 35714, iArr, 0);
+                        int i9 = iArr[0];
+                        int i10 = this.u;
+                        if (i9 == 0) {
+                            GLES20.glDeleteProgram(i10);
+                            this.u = 0;
+                            return true;
+                        }
+                        this.v = GLES20.glGetAttribLocation(i10, "position");
+                        this.w = GLES20.glGetAttribLocation(this.u, "inputTexCoord");
+                        this.x = GLES20.glGetUniformLocation(this.u, "sTexture");
+                        this.y = GLES20.glGetUniformLocation(this.u, "inputImageTexture3");
+                        this.z = GLES20.glGetUniformLocation(this.u, "toneCurveTexture");
+                        this.A = GLES20.glGetUniformLocation(this.u, "mixturePercent");
+                        if (!z) {
+                            return true;
+                        }
+                        this.B = GLES20.glGetUniformLocation(this.u, "videoMatrix");
+                        this.C = GLES20.glGetUniformLocation(this.u, "texSize");
+                        return true;
                     }
                 }
-            } else if (getViewType() == 18) {
-                int i10 = i;
-                while (i10 <= getMeasuredHeight()) {
-                    canvas2.drawCircle(a(nu9.w(9.0f, this.H, r1)), bm.M(32.0f) + i10, bm.M(25.0f), paint3);
-                    int i11 = i3 % 2 == 0 ? 52 : 72;
-                    rectF.set(bm.M(76.0f), bm.M(20.0f) + i10, bm.M(i11 + 76), bm.M(28.0f) + i10);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    rectF.set(bm.M(i11 + 84), bm.M(20.0f) + i10, bm.M(i11 + xw7.x2), bm.M(28.0f) + i10);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    rectF.set(bm.M(76.0f), bm.M(42.0f) + i10, bm.M(140.0f), bm.M(50.0f) + i10);
-                    b(rectF);
-                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint3);
-                    Canvas canvas3 = canvas2;
-                    Paint paint5 = paint3;
-                    canvas3.drawLine(bm.M(76.0f), ho4.h(this, i10), getMeasuredWidth(), ho4.h(this, i10), paint5);
-                    canvas2 = canvas3;
-                    i10 = ho4.h(this, i10);
-                    int i12 = i3 + 1;
-                    if (this.E && i12 >= this.L) {
-                        break;
-                    }
-                    i3 = i12;
-                    paint3 = paint5;
+                h = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                h2 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;uniform %2$s sTexture;void main() {vec4 inp = texture2D(sTexture, vTextureCoord);vec4 image = vec4(inp.rgb * pow(2.0, -1.0), inp.w);vec4 base = vec4(image.g, image.g, image.g, 1.0);vec4 overlay = vec4(image.b, image.b, image.b, 1.0);float ba = 2.0 * overlay.b * base.b + overlay.b * (1.0 - base.a) + base.b * (1.0 - overlay.a);gl_FragColor = vec4(ba,ba,ba,image.a);}", str, str2));
+                i = h;
+                i2 = h2;
+                GLES20.glDeleteProgram(this.i);
+                return i == 0 ? false : false;
+            }
+            if (i5 == 1 && z) {
+                if (i6 != 0) {
+                    h5 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                    str3 = str5;
+                    h6 = h(35632, String.format(Locale.US, "%1$s\nprecision highp float;varying vec2 vTextureCoord;vec3 rgb_to_hsv(vec3 c) {vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);float d = q.x - min(q.w, q.y);float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}void main() {vec4 texel = TEX(vTextureCoord);gl_FragColor = vec4(rgb_to_hsv(texel.rgb), texel.a);}", str6));
+                } else {
+                    str3 = str5;
+                    h6 = 0;
+                    h5 = 0;
+                }
+                if (h5 == 0 || h6 == 0) {
+                    h5 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                    h6 = h(35632, String.format(Locale.US, "%1$s\nprecision highp float;varying vec2 vTextureCoord;uniform %2$s sTexture;vec3 rgb_to_hsv(vec3 c) {vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);float d = q.x - min(q.w, q.y);float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}void main() {vec4 texel = texture2D(sTexture, vTextureCoord);gl_FragColor = vec4(rgb_to_hsv(texel.rgb), texel.a);}", str, str2));
                 }
             } else {
-                Paint paint6 = paint3;
-                float f7 = 10.0f;
-                float f8 = 6.0f;
-                if (getViewType() == 37 || getViewType() == 38) {
-                    boolean z = getViewType() == 37;
-                    int c2 = c(getMeasuredWidth());
-                    while (i <= getMeasuredHeight()) {
-                        int i13 = this.H;
-                        if (z) {
-                            canvas2.drawCircle(bm.M(36.0f) + i13, bm.M(35.0f) + i, bm.M(23.0f), paint6);
-                        } else {
-                            rectF.set(bm.M(15.0f) + i13, bm.M(6.0f) + i, bm.M(61.0f) + this.H, bm.M(52.0f) + i);
-                            canvas2.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint6);
-                        }
-                        float M2 = bm.M(71.0f) + this.H;
-                        float max = Math.max(M2, getMeasuredWidth() - bm.M(z ? 76.0f : 20.0f));
-                        rectF.set(M2, bm.M(14.0f) + i, Math.min(bm.M(100.0f) + M2, max), bm.M(22.0f) + i);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(M2, bm.M(z ? 33.0f : 36.0f) + i, Math.min(bm.M(140.0f) + M2, max), bm.M(z ? 41.0f : 44.0f) + i);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (z) {
-                            rectF.set(M2, bm.M(51.0f) + i, Math.min(bm.M(80.0f) + M2, max), bm.M(59.0f) + i);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                            if (getMeasuredWidth() - bm.M(68.0f) >= M2) {
-                                rectF.set(getMeasuredWidth() - bm.M(68.0f), bm.M(15.0f) + i, getMeasuredWidth() - bm.M(20.0f), bm.M(23.0f) + i);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                            }
-                        }
-                        i += c2;
-                        int i14 = i3 + 1;
-                        if (this.E && i14 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i14;
-                        }
-                    }
-                } else if (getViewType() == 19) {
-                    int i15 = i;
-                    while (i15 <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(nu9.w(9.0f, this.H, r1)), bm.M(29.0f) + i15, bm.M(20.0f), paint6);
-                        rectF.set(bm.M(76.0f), bm.M(16.0f) + i15, bm.M((i3 % 2 == 0 ? 92 : 128) + 76), bm.M(24.0f) + i15);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(76.0f), bm.M(38.0f) + i15, bm.M(240.0f), bm.M(46.0f) + i15);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        Canvas canvas4 = canvas2;
-                        Paint paint7 = paint6;
-                        canvas4.drawLine(bm.M(76.0f), ho4.h(this, i15), getMeasuredWidth(), ho4.h(this, i15), paint7);
-                        canvas2 = canvas4;
-                        paint6 = paint7;
-                        i15 = ho4.h(this, i15);
-                        int i16 = i3 + 1;
-                        if (this.E && i16 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i16;
-                        }
-                    }
-                } else if (getViewType() == 1) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(bm.M(9.0f) + r4), (bm.M(78.0f) >> 1) + i, bm.M(25.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(20.0f) + i, bm.M(140.0f), bm.M(28.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(42.0f) + i, bm.M(260.0f), bm.M(50.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(20.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(28.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i17 = i3 + 1;
-                        if (this.E && i17 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i17;
-                        }
-                    }
-                } else if (getViewType() == 2 || getViewType() == 27) {
-                    int i18 = 2;
-                    int measuredWidth2 = (getMeasuredWidth() - ((getColumnsCount() - 1) * bm.M(2.0f))) / getColumnsCount();
-                    int i19 = getViewType() == 27 ? (int) (measuredWidth2 * 1.25f) : measuredWidth2;
-                    int i20 = i;
-                    int i21 = 0;
-                    while (true) {
-                        if (i20 >= getMeasuredHeight() && !this.E) {
-                            break;
-                        }
-                        int i22 = 0;
-                        while (i22 < getColumnsCount()) {
-                            if (i21 != 0 || i22 >= this.w) {
-                                paint2 = paint6;
-                                canvas.drawRect((bm.M(2.0f) + measuredWidth2) * i22, i20, r1 + measuredWidth2, i20 + i19, paint2);
-                            } else {
-                                paint2 = paint6;
-                            }
-                            i22++;
-                            paint6 = paint2;
-                        }
-                        Paint paint8 = paint6;
-                        i20 = nu9.w(2.0f, i19, i20);
-                        i21++;
-                        int i23 = i18;
-                        if (this.E && i21 >= i23) {
-                            break;
-                        }
-                        i18 = i23;
-                        paint6 = paint8;
-                    }
-                } else if (getViewType() == 3) {
-                    while (i <= getMeasuredHeight()) {
-                        rectF.set(bm.M(12.0f), bm.M(8.0f) + i, bm.M(52.0f), bm.M(48.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(12.0f) + i, bm.M(140.0f), bm.M(20.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(34.0f) + i, bm.M(260.0f), bm.M(42.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(12.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(20.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i24 = i3 + 1;
-                        if (this.E && i24 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i24;
-                        }
-                    }
-                } else if (getViewType() == 4) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(bm.M(12.0f) + r4), nu9.w(6.0f, i, r4), bm.M(44.0f) >> 1, paint6);
-                        rectF.set(bm.M(68.0f), bm.M(12.0f) + i, bm.M(140.0f), bm.M(20.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(34.0f) + i, bm.M(260.0f), bm.M(42.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(12.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(20.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i25 = i3 + 1;
-                        if (this.E && i25 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i25;
-                        }
-                    }
-                } else if (getViewType() == 5) {
-                    while (i <= getMeasuredHeight()) {
-                        rectF.set(bm.M(10.0f), bm.M(11.0f) + i, bm.M(62.0f), bm.M(63.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(12.0f) + i, bm.M(140.0f), bm.M(20.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(34.0f) + i, bm.M(268.0f), bm.M(42.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f), bm.M(54.0f) + i, bm.M(188.0f), bm.M(62.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(12.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(20.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i26 = i3 + 1;
-                        if (this.E && i26 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i26;
-                        }
-                    }
-                } else if (getViewType() == 6 || getViewType() == 10) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(nu9.w(9.0f, this.H, r4)), (bm.M(64.0f) >> 1) + i, bm.M(23.0f), paint6);
-                        rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i, bm.M(260.0f) + this.H, bm.M(25.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f) + this.H, bm.M(39.0f) + i, bm.M(140.0f) + this.H, bm.M(47.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(20.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(28.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i27 = i3 + 1;
-                        if (this.E && i27 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i27;
-                        }
-                    }
-                } else if (getViewType() == 29) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(nu9.w(9.0f, this.H, r4)), (bm.M(64.0f) >> 1) + i, bm.M(23.0f), paint6);
-                        rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i, bm.M(260.0f) + this.H, bm.M(25.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f) + this.H, bm.M(39.0f) + i, bm.M(140.0f) + this.H, bm.M(47.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        i = ho4.h(this, i);
-                        int i28 = i3 + 1;
-                        if (this.E && i28 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i28;
-                        }
-                    }
-                } else if (getViewType() == 33) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(nu9.w(13.0f, this.H, r4)), (bm.M(58.0f) >> 1) + i, bm.M(23.0f), paint6);
-                        rectF.set(bm.M(72.0f) + this.H, bm.M(17.0f) + i, bm.M(260.0f) + this.H, bm.M(25.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(72.0f) + this.H, bm.M(39.0f) + i, bm.M(140.0f) + this.H, bm.M(47.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        i = ho4.h(this, i);
-                        int i29 = i3 + 1;
-                        if (this.E && i29 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i29;
-                        }
-                    }
-                } else if (getViewType() == 30) {
-                    while (i <= getMeasuredHeight()) {
-                        i += c(getMeasuredWidth());
-                        rectF.set(0.0f, i, getMeasuredWidth(), i);
-                        b(rectF);
-                        canvas2.drawRect(rectF, paint6);
-                        int i30 = i3 + 1;
-                        if (this.E && i30 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i30;
-                        }
-                    }
-                } else if (getViewType() == 8) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(nu9.w(11.0f, this.H, r4)), (bm.M(64.0f) >> 1) + i, bm.M(23.0f), paint6);
-                        rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i, bm.M(140.0f) + this.H, bm.M(25.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(68.0f) + this.H, bm.M(39.0f) + i, bm.M(260.0f) + this.H, bm.M(47.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(20.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(28.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i31 = i3 + 1;
-                        if (this.E && i31 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i31;
-                        }
-                    }
-                } else if (getViewType() == 9) {
-                    while (i <= getMeasuredHeight()) {
-                        canvas2.drawCircle(a(bm.M(35.0f)), (c(getMeasuredWidth()) >> 1) + i, bm.M(32.0f) / 2, paint6);
-                        rectF.set(bm.M(72.0f), bm.M(16.0f) + i, bm.M(268.0f), bm.M(24.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(bm.M(72.0f), bm.M(38.0f) + i, bm.M(140.0f), bm.M(46.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        if (this.x) {
-                            rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(16.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(24.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        i = ho4.h(this, i);
-                        int i32 = i3 + 1;
-                        if (this.E && i32 >= this.L) {
-                            break;
-                        } else {
-                            i3 = i32;
-                        }
-                    }
-                } else if (getViewType() == 11) {
-                    int i33 = 0;
-                    while (i <= getMeasuredHeight()) {
-                        rectF.set(bm.M(18.0f), bm.M(14.0f), (getMeasuredWidth() * 0.5f) + bm.M(this.N[0] * 40.0f), bm.M(8.0f) + bm.M(14.0f));
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        rectF.set(getMeasuredWidth() - bm.M(18.0f), bm.M(14.0f), (getMeasuredWidth() - (getMeasuredWidth() * 0.2f)) - bm.M(this.N[0] * 20.0f), bm.M(8.0f) + bm.M(14.0f));
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                        i = ho4.h(this, i);
-                        i33++;
-                        if (this.E && i33 >= this.L) {
-                            break;
-                        }
-                    }
-                } else if (getViewType() == 12) {
-                    int M3 = bm.M(14.0f) + i;
-                    while (M3 <= getMeasuredHeight()) {
-                        int measuredWidth3 = getMeasuredWidth() / 4;
-                        for (int i34 = 0; i34 < 4; i34++) {
-                            float f9 = (measuredWidth3 / 2.0f) + (measuredWidth3 * i34);
-                            canvas2.drawCircle(f9, (bm.M(56.0f) / 2.0f) + bm.M(7.0f) + M3, bm.M(28.0f), paint6);
-                            float M4 = bm.M(16.0f) + bm.M(56.0f) + bm.M(7.0f) + M3;
-                            RectF rectF2 = bm.P;
-                            rectF2.set(f9 - bm.M(24.0f), M4 - bm.M(4.0f), f9 + bm.M(24.0f), M4 + bm.M(4.0f));
-                            canvas2.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), paint6);
-                        }
-                        M3 = ho4.h(this, M3);
-                        if (this.E) {
-                            break;
-                        }
-                    }
-                } else if (getViewType() == 13) {
-                    float measuredHeight2 = getMeasuredHeight() / 2.0f;
-                    RectF rectF3 = bm.P;
-                    rectF3.set(bm.M(40.0f), measuredHeight2 - bm.M(4.0f), getMeasuredWidth() - bm.M(120.0f), bm.M(4.0f) + measuredHeight2);
-                    canvas2.drawRoundRect(rectF3, bm.M(4.0f), bm.M(4.0f), paint6);
-                    if (this.O == null) {
-                        Paint paint9 = new Paint(1);
-                        this.O = paint9;
-                        paint9.setColor(p0c.t0(p0c.A8));
-                    }
-                    for (int i35 = 0; i35 < 3; i35++) {
-                        canvas2.drawCircle(nu9.y(12.0f, i35, bm.M(13.0f) + (getMeasuredWidth() - bm.M(56.0f))), measuredHeight2, bm.M(13.0f), this.O);
-                        canvas2.drawCircle(nu9.y(12.0f, i35, bm.M(13.0f) + (getMeasuredWidth() - bm.M(56.0f))), measuredHeight2, bm.M(12.0f), paint6);
-                    }
-                } else {
-                    float f10 = 21.0f;
-                    if (getViewType() == 14 || getViewType() == 17) {
-                        int M5 = bm.M(12.0f);
-                        int M6 = bm.M(77.0f);
-                        int M7 = bm.M(4.0f);
-                        float M8 = bm.M(21.0f);
-                        float M9 = bm.M(41.0f);
-                        while (M5 < getMeasuredWidth()) {
-                            Paint paint10 = this.O;
-                            if (paint10 == null) {
-                                paint10 = new Paint(i7);
-                                this.O = paint10;
-                            }
-                            paint10.setColor(p0c.u0(p0c.b5, this.M));
-                            RectF rectF4 = bm.P;
-                            int i36 = M5 + M6;
-                            int i37 = i7;
-                            float f11 = f10;
-                            rectF4.set(bm.M(4.0f) + M5, bm.M(4.0f), i36 - bm.M(4.0f), getMeasuredHeight() - bm.M(4.0f));
-                            canvas2.drawRoundRect(rectF4, bm.M(f8), bm.M(f8), paint6);
-                            if (getViewType() == 14) {
-                                float M10 = bm.M(8.0f) + M7;
-                                float f12 = M5;
-                                float M11 = bm.M(22.0f) + M7 + f12;
-                                rectF.set(M11, M10, M11 + M9, M10 + M8);
-                                canvas2.drawRoundRect(rectF, rectF.height() * 0.5f, rectF.height() * 0.5f, this.O);
-                                float M12 = bm.M(4.0f) + M8 + M10;
-                                float M13 = f12 + bm.M(5.0f) + M7;
-                                rectF.set(M13, M12, M13 + M9, M12 + M8);
-                                canvas2.drawRoundRect(rectF, rectF.height() * 0.5f, rectF.height() * 0.5f, this.O);
-                            } else if (getViewType() == 17) {
-                                float M14 = bm.M(5.0f);
-                                float M15 = bm.M(32.0f);
-                                f = f8;
-                                float y = xr1.y(M6, M15, f4, M5);
-                                rectF4.set(y, bm.M(f11), M15 + y, bm.M(32.0f) + r13);
-                                canvas2.drawRoundRect(rectF4, M14, M14, this.O);
-                                canvas2.drawCircle((M6 / 2) + M5, getMeasuredHeight() - bm.M(20.0f), bm.M(8.0f), this.O);
-                                M5 = i36;
-                                i7 = i37;
-                                f10 = f11;
-                                f8 = f;
-                                f4 = 2.0f;
-                            }
-                            f = f8;
-                            canvas2.drawCircle((M6 / 2) + M5, getMeasuredHeight() - bm.M(20.0f), bm.M(8.0f), this.O);
-                            M5 = i36;
-                            i7 = i37;
-                            f10 = f11;
-                            f8 = f;
-                            f4 = 2.0f;
-                        }
-                    } else if (getViewType() == 15) {
-                        int M16 = bm.M(23.0f);
-                        int M17 = bm.M(4.0f);
-                        while (i <= getMeasuredHeight()) {
-                            canvas2.drawCircle(a(nu9.w(12.0f, this.H, M16)), nu9.w(f6, i, M16), M16, paint6);
-                            rectF.set(bm.M(74.0f) + this.H, bm.M(12.0f) + i, bm.M(260.0f) + this.H, bm.M(20.0f) + i);
-                            b(rectF);
-                            float f13 = M17;
-                            canvas2.drawRoundRect(rectF, f13, f13, paint6);
-                            rectF.set(bm.M(74.0f) + this.H, bm.M(36.0f) + i, bm.M(140.0f) + this.H, bm.M(42.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, f13, f13, paint6);
-                            if (this.U > 0.0f) {
-                                rectF.set(bm.M(73.0f) + this.H, bm.M(62.0f) + i, bm.M(73.0f) + this.H + this.U, bm.M(94.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, f13, f13, paint6);
-                            }
-                            i = ho4.h(this, i);
-                            int i38 = i3 + 1;
-                            if (this.E && i38 >= this.L) {
-                                break;
-                            }
-                            i3 = i38;
-                            f6 = 8.0f;
-                        }
-                    } else if (getViewType() == 16 || getViewType() == 23) {
-                        int i39 = 0;
-                        while (i <= getMeasuredHeight()) {
-                            canvas2.drawCircle(a(nu9.w(8.0f, this.H, r5)), bm.M(24.0f) + i, bm.M(18.0f), paint6);
-                            rectF.set(bm.M(58.0f) + this.H, bm.M(20.0f) + i, getWidth() - bm.M(53.0f), bm.M(28.0f) + i);
-                            b(rectF);
-                            canvas2.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint6);
-                            if (i39 < 4) {
-                                canvas2.drawCircle(a(j47.x(12.0f, getWidth(), r5)), bm.M(24.0f) + i, bm.M(12.0f), paint6);
-                            }
-                            i = ho4.h(this, i);
-                            i39++;
-                            if (this.E && i39 >= this.L) {
-                                break;
-                            }
-                        }
-                        rectF.set(bm.M(8.0f) + this.H, bm.M(20.0f) + i, getWidth() - bm.M(8.0f), bm.M(28.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint6);
-                        rectF.set(bm.M(8.0f) + this.H, bm.M(36.0f) + i, getWidth() - bm.M(53.0f), bm.M(44.0f) + i);
-                        b(rectF);
-                        canvas2.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint6);
-                    } else {
-                        int i40 = this.F;
-                        if (i40 == 21) {
-                            while (i <= getMeasuredHeight()) {
-                                canvas2.drawCircle(a(bm.M(20.0f) + r4), (bm.M(58.0f) >> 1) + i, bm.M(46.0f) >> 1, paint6);
-                                rectF.set(bm.M(74.0f), bm.M(16.0f) + i, bm.M(140.0f), bm.M(24.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                rectF.set(bm.M(74.0f), bm.M(38.0f) + i, bm.M(260.0f), bm.M(46.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                i = ho4.h(this, i);
-                                int i41 = i3 + 1;
-                                if (this.E && i41 >= this.L) {
-                                    break;
-                                } else {
-                                    i3 = i41;
-                                }
-                            }
-                        } else if (i40 == 22) {
-                            while (i <= getMeasuredHeight()) {
-                                canvas2.drawCircle(a(bm.M(20.0f) + r4), nu9.w(6.0f, i, r4), bm.M(48.0f) >> 1, paint6);
-                                rectF.set(bm.M(76.0f), bm.M(16.0f) + i, bm.M(140.0f), bm.M(24.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                rectF.set(bm.M(76.0f), bm.M(38.0f) + i, bm.M(260.0f), bm.M(46.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                i = ho4.h(this, i);
-                                int i42 = i3 + 1;
-                                if (this.E && i42 >= this.L) {
-                                    break;
-                                } else {
-                                    i3 = i42;
-                                }
-                            }
-                        } else if (i40 == 25) {
-                            while (i <= getMeasuredHeight()) {
-                                canvas2.drawCircle(bm.M(17.0f) + r4, nu9.w(6.0f, i, r4), bm.M(38.0f) >> 1, paint6);
-                                rectF.set(bm.M(76.0f), bm.M(21.0f) + i, bm.M(220.0f), bm.M(29.0f) + i);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                i = ho4.h(this, i);
-                                int i43 = i3 + 1;
-                                if (this.E && i43 >= this.L) {
-                                    break;
-                                } else {
-                                    i3 = i43;
-                                }
-                            }
-                        } else if (i40 == 26) {
-                            while (i <= getMeasuredHeight()) {
-                                canvas2.drawCircle(wi6.a0 ? j47.x(21.0f, getMeasuredWidth(), r4) : bm.M(21.0f) + r4, nu9.w(16.0f, i, r4), bm.M(21.0f) >> 1, paint6);
-                                rectF.set(bm.M(60.0f), bm.M(21.0f) + i, bm.M(190.0f), bm.M(29.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                rectF.set(getMeasuredWidth() - bm.M(16.0f), bm.M(21.0f) + i, getMeasuredWidth() - bm.M(62.0f), bm.M(29.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                i = ho4.h(this, i);
-                                int i44 = i3 + 1;
-                                if (this.E && i44 >= this.L) {
-                                    break;
-                                } else {
-                                    i3 = i44;
-                                }
-                            }
-                        } else if (getViewType() == 28) {
-                            while (i <= getMeasuredHeight()) {
-                                canvas2.drawCircle(a(nu9.w(f7, this.H, r4)), (bm.M(58.0f) >> 1) + i, bm.M(24.0f), paint6);
-                                rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i, bm.M(260.0f) + this.H, bm.M(25.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                rectF.set(bm.M(68.0f) + this.H, bm.M(39.0f) + i, bm.M(140.0f) + this.H, bm.M(47.0f) + i);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                if (this.x) {
-                                    rectF.set(getMeasuredWidth() - bm.M(50.0f), bm.M(20.0f) + i, getMeasuredWidth() - bm.M(12.0f), bm.M(28.0f) + i);
-                                    b(rectF);
-                                    canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                }
-                                i = ho4.h(this, i);
-                                int i45 = i3 + 1;
-                                if (this.E && i45 >= this.L) {
-                                    break;
-                                }
-                                i3 = i45;
-                                f7 = 10.0f;
-                            }
-                        } else if (getViewType() == 31) {
-                            while (i <= getMeasuredHeight()) {
-                                int c3 = c(getMeasuredWidth());
-                                float f14 = i;
-                                rectF.set(bm.M(18.0f) + this.H, ((c3 - bm.M(22.0f)) / 2.0f) + f14, bm.M(40.0f) + this.H, ((bm.M(22.0f) + c3) / 2.0f) + f14);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(11.0f), bm.M(11.0f), paint6);
-                                rectF.set(bm.M(58.0f) + this.H, ((c3 - bm.M(8.0f)) / 2.0f) + f14, o40.z(19.0f, getMeasuredWidth(), bm.M(132.0f) + this.H), ((bm.M(8.0f) + c3) / 2.0f) + f14);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                i += c3;
-                                int i46 = i3 + 1;
-                                if (this.E && i46 >= this.L) {
-                                    break;
-                                } else {
-                                    i3 = i46;
-                                }
-                            }
-                        } else if (getViewType() == 32) {
-                            while (i <= getMeasuredHeight()) {
-                                int c4 = c(getMeasuredWidth());
-                                float f15 = i;
-                                rectF.set(bm.M(10.0f) + this.H, ((c4 - bm.M(32.0f)) / 2.0f) + f15, bm.M(42.0f) + this.H, ((bm.M(32.0f) + c4) / 2.0f) + f15);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint6);
-                                rectF.set(bm.M(64.0f) + this.H, (((c4 - bm.M(14.0f)) - bm.M(10.0f)) / 2.0f) + f15, o40.z(19.0f, getMeasuredWidth(), bm.M(118.0f) + this.H), ((bm.M(10.0f) + (c4 - bm.M(14.0f))) / 2.0f) + f15);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                rectF.set(bm.M(64.0f) + this.H, (((bm.M(14.0f) + c4) - bm.M(8.0f)) / 2.0f) + f15, o40.z(19.0f, getMeasuredWidth(), bm.M(144.0f) + this.H), ((bm.M(8.0f) + (bm.M(14.0f) + c4)) / 2.0f) + f15);
-                                b(rectF);
-                                canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint6);
-                                i += c4;
-                                int i47 = i3 + 1;
-                                if (this.E && i47 >= this.L) {
-                                    break;
-                                } else {
-                                    i3 = i47;
-                                }
-                            }
-                        } else if (getViewType() == 34 || getViewType() == 35 || getViewType() == 36) {
-                            rectF.set(this.H, this.G, getMeasuredWidth() - this.H, getMeasuredHeight() - this.G);
-                            rectF.inset(bm.M(3.33f), bm.M(4.0f));
-                            canvas2.drawRoundRect(rectF, bm.M(11.0f), bm.M(11.0f), paint6);
-                        }
-                    }
+                str3 = str5;
+                h5 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                h6 = h(35632, String.format(Locale.US, "%1$s\nprecision highp float;varying vec2 vTextureCoord;uniform %2$s sTexture;vec3 rgb_to_hsv(vec3 c) {vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);float d = q.x - min(q.w, q.y);float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}void main() {vec4 texel = texture2D(sTexture, vTextureCoord);gl_FragColor = vec4(rgb_to_hsv(texel.rgb), texel.a);}", str7, str3));
+            }
+            int i11 = h5;
+            int[] iArr2 = this.H;
+            GLES20.glDeleteProgram(iArr2[i5]);
+            if (i11 == 0 || h6 == 0) {
+                return false;
+            }
+            int glCreateProgram3 = GLES20.glCreateProgram();
+            iArr2[i5] = glCreateProgram3;
+            GLES20.glAttachShader(glCreateProgram3, i11);
+            GLES20.glAttachShader(iArr2[i5], h6);
+            GLES20.glBindAttribLocation(iArr2[i5], 0, "position");
+            GLES20.glBindAttribLocation(iArr2[i5], 1, "inputTexCoord");
+            GLES20.glLinkProgram(iArr2[i5]);
+            GLES20.glGetProgramiv(iArr2[i5], 35714, iArr, 0);
+            if (iArr[0] == 0) {
+                GLES20.glDeleteProgram(iArr2[i5]);
+                iArr2[i5] = 0;
+            } else {
+                this.I[i5] = GLES20.glGetAttribLocation(iArr2[i5], "position");
+                this.J[i5] = GLES20.glGetAttribLocation(iArr2[i5], "inputTexCoord");
+                this.K[i5] = GLES20.glGetUniformLocation(iArr2[i5], "sTexture");
+                if (i5 == 1) {
+                    this.L = GLES20.glGetUniformLocation(iArr2[i5], "videoMatrix");
+                    this.M = GLES20.glGetUniformLocation(iArr2[i5], "texSize");
                 }
             }
+            i5++;
+            a = i6;
+            z2 = str6;
+            str4 = str7;
+            str5 = str3;
+            i3 = 2;
+            i4 = 1;
         }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        if (!this.E) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        int i3 = this.L;
-        if (i3 > 1 && this.T) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getAdditionalHeight() + (c(View.MeasureSpec.getSize(i)) * this.L), TLObject.FLAG_30));
-        } else if (i3 <= 1 || View.MeasureSpec.getSize(i2) <= 0) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getAdditionalHeight() + c(View.MeasureSpec.getSize(i)), TLObject.FLAG_30));
-        } else {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getAdditionalHeight() + Math.min(View.MeasureSpec.getSize(i2), c(View.MeasureSpec.getSize(i)) * this.L), TLObject.FLAG_30));
-        }
-    }
-
-    public void setGlobalGradientView(po4 po4Var) {
-        this.S = po4Var;
-    }
-
-    public void setIgnoreHeightCheck(boolean z) {
-        this.T = z;
-    }
-
-    public void setIsSingleCell(boolean z) {
-        this.E = z;
-    }
-
-    public void setItemsCount(int i) {
-        this.L = i;
-    }
-
-    public void setMemberRequestButton(boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(14.0f));
-        this.U = textPaint.measureText(wi6.M0(z ? 2131754371 : 2131754366, null)) + bm.M(34.0f);
-    }
-
-    public void setPaddingLeft(int i) {
-        this.H = i;
-        invalidate();
-    }
-
-    public void setPaddingTop(int i) {
-        this.G = i;
-        invalidate();
-    }
-
-    public void setUseHeaderOffset(boolean z) {
-        this.y = z;
-    }
-
-    public void setViewType(int i) {
-        this.F = i;
-        if (i == 11) {
-            Random random = new Random();
-            this.N = new float[2];
-            for (int i2 = 0; i2 < 2; i2++) {
-                this.N[i2] = Math.abs(random.nextInt() % 1000) / 1000.0f;
-            }
-        }
-        invalidate();
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        LinearGradient linearGradient;
-        int i;
-        po4 po4Var = this.S;
-        if (po4Var != null) {
-            po4Var.updateColors();
-            return;
-        }
-        int i2 = this.I;
-        k0c k0cVar = this.M;
-        int u0 = p0c.u0(i2, k0cVar);
-        int u02 = p0c.u0(this.J, k0cVar);
-        if (this.s == u02 && this.r == u0) {
-            return;
-        }
-        this.r = u0;
-        this.s = u02;
-        int i3 = this.F;
-        if (i3 == 34 || i3 == 35 || i3 == 36) {
-            this.a = bm.q.x;
-        } else if (this.E || i3 == 13 || i3 == 14 || i3 == 17) {
-            this.a = bm.M(200.0f);
-        } else {
-            this.a = bm.M(600.0f);
-        }
-        if (this.E || (i = this.F) == 13 || i == 14 || i == 17) {
-            LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, this.a, 0.0f, new int[]{u02, u0, u0, u02}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-            this.b = linearGradient2;
-            linearGradient = linearGradient2;
-        } else {
-            linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, this.a, new int[]{u02, u0, u0, u02}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-            this.b = linearGradient;
-        }
-        this.c.setShader(linearGradient);
-    }
-
-    public po4(Context context) {
-        this(context, null);
     }
 }

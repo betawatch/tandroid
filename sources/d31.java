@@ -1,112 +1,176 @@
 // default package
 
-import java.util.LinkedList;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import j$.util.Map;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d31 implements rv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d31 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public /* synthetic */ d31(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public d31(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    @Override // rv3
-    public final void a(l1b l1bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ys0 ys0Var = (ys0) obj;
-                ((f31) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    ys0Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                u22 u22Var = (u22) obj2;
-                cs0 cs0Var = (cs0) obj;
-                if (u22Var.z2 == l1bVar) {
-                    u22Var.H1.E(1.0f);
-                    u22Var.I1.E(1.0f);
-                    u22Var.H1.u();
-                    u22Var.I1.u();
-                    u22Var.d.invalidate();
-                    cs0Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                o32 o32Var = (o32) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (l1bVar == o32Var.H) {
-                    o32Var.H = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = o32Var.F;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = o32Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = o32Var.s;
-                        o32Var.s = true;
-                        o32Var.setOffsetY(f3);
-                        o32Var.h = -1.0f;
-                        o32Var.s = z2;
-                    }
-                    o32Var.n = -2.1474836E9f;
-                    break;
-                }
-                break;
-            case 3:
-                ((y15) obj2).b(0.0f);
-                ((mn4) obj).run();
-                break;
-            case 4:
-                n98 n98Var = (n98) obj2;
-                cp7 cp7Var = (cp7) obj;
-                LinkedList linkedList = n98Var.V;
-                n98Var.U = null;
-                cp7Var.A = null;
-                cp7Var.A();
-                if (!z) {
-                    cp7Var.f = 1.0f;
-                    cp7Var.A();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        n98Var.W.poll();
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
+    
+        continue;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String c(String str) {
+        boolean z;
+        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
+            if (!mediaCodecInfo.isEncoder()) {
+                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
+                int length = supportedTypes.length;
+                int i = 0;
+                while (true) {
+                    if (i >= length) {
                         break;
                     }
+                    if (supportedTypes[i].equalsIgnoreCase(str)) {
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            z = mediaCodecInfo.isHardwareAccelerated();
+                        } else {
+                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
+                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
+                        }
+                        if (z) {
+                            return mediaCodecInfo.getName();
+                        }
+                    } else {
+                        i++;
+                    }
                 }
+            }
+        }
+        return null;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r11 < r0.longValue()) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
+    
+        if (r11 <= r2.longValue()) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(long j, v21 v21Var) {
+        if (!this.f) {
+            String str = v21Var.a;
+            if (this.d.contains(str) && !this.c.contains(str)) {
+                Long l = (Long) this.i.get(str);
+                if (l != null) {
+                }
+                lf0 a = lf0.a(v21Var.e, v21Var.d);
+                if (a == null || a.c <= 0) {
+                    Map.-EL.merge(this.g, v21Var.a, Long.valueOf(j), new x21((byte) 0));
+                    return false;
+                }
+                Map.-EL.merge(this.h, v21Var.a, Long.valueOf(j), new x21((byte) 0));
+                c31 c31Var = (c31) this.b.get(v21Var.a);
+                if (c31Var == null) {
+                    c31Var = new c31(this, v21Var.a);
+                    this.b.put(v21Var.a, c31Var);
+                }
+                c31 c31Var2 = c31Var;
+                byte[] bArr = v21Var.d;
+                int i = a.b;
+                c31Var2.c.post(new ll7((Object) c31Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
+                return true;
+            }
+            Long l2 = (Long) this.h.get(str);
+            if (this.j.contains(str)) {
+                if (this.b.containsKey(str)) {
+                    if (l2 != null) {
+                    }
+                }
+            }
+        }
+        Map.-EL.merge(this.g, v21Var.a, Long.valueOf(j), new x21((byte) 0));
+        return false;
+    }
+
+    public final void b(String str, Throwable th) {
+        if (g41.a) {
+            tk4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+        }
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
+    }
+
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
                 break;
-            case 5:
-                zia ziaVar = (zia) obj2;
-                l1b l1bVar2 = (l1b) obj;
-                if (!z) {
-                    ziaVar.A.remove(l1bVar2);
-                    l1bVar.d();
-                    break;
+            } else {
+                jArr2 = jArr3;
+            }
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
                 }
-                break;
-            default:
-                jy1 jy1Var = (jy1) obj2;
-                l1b l1bVar3 = (l1b) obj;
-                if (!z) {
-                    jy1Var.A.remove(l1bVar3);
-                    l1bVar.d();
-                    break;
-                } else {
-                    jy1Var.getClass();
-                    break;
-                }
+            }
+        }
+    }
+
+    public final void e(String str) {
+        c31 c31Var = (c31) this.b.remove(str);
+        if (c31Var != null) {
+            c31Var.c.post(new a31(c31Var, (byte) 0));
         }
     }
 }

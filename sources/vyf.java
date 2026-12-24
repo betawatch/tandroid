@@ -1,47 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class vyf extends c4 {
-    public static final Parcelable.Creator<vyf> CREATOR = new fjf(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
+    public static final Parcelable.Creator<vyf> CREATOR = new psf(11);
+    public final float a;
+    public final int b;
 
-    public vyf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public vyf(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = vcf.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            vcf.s(parcel, r2);
-        }
-        vcf.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = vcf.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            vcf.s(parcel, r3);
-        }
-        vcf.s(parcel, r);
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeFloat(this.a);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        umf.s(parcel, r);
     }
 }

@@ -1,30 +1,28 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class r56 extends ml9 {
-    public final /* synthetic */ Bitmap F;
-    public final /* synthetic */ sm8 G;
+public final class r56 extends pi6 {
+    public final /* synthetic */ v56 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r56(sm8 sm8Var, Context context, v78 v78Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, v78Var, bitmap, null, null);
-        this.G = sm8Var;
-        this.F = bitmap2;
+    public r56(v56 v56Var, Context context, e eVar, i01 i01Var, boolean z) {
+        super(context, eVar, i01Var, false, z);
+        this.Q = v56Var;
     }
 
-    @Override // ml9
-    public final void g(b21 b21Var) {
-        int indexOf = b21.a.indexOf(b21Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
-        }
-        sm8 sm8Var = this.G;
-        sm8Var.U0.b(indexOf);
-        sm8Var.s(b21Var);
+    @Override // pi6
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        a66 a66Var = this.Q.c;
+        zz0 zz0Var = a66Var.c;
+        int i = a66.g2;
+        w51 Q = new d61(zz0Var, a66Var.K0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

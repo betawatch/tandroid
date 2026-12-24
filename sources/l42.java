@@ -1,62 +1,65 @@
 // default package
 
-import java.io.File;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l42 implements Comparator {
+public final class l42 extends d6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b52 b;
+    public final /* synthetic */ a52 b;
 
-    public /* synthetic */ l42(b52 b52Var, byte b) {
+    public /* synthetic */ l42(a52 a52Var, byte b) {
         this.a = b;
-        this.b = b52Var;
+        this.b = a52Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // d6
+    public final void b(int i) {
+        o42 o42Var;
         byte b = this.a;
-        b52 b52Var = this.b;
-        u42 u42Var = (u42) obj;
-        u42 u42Var2 = (u42) obj2;
+        a52 a52Var = this.b;
         switch (b) {
             case 0:
-                File file = u42Var.f;
-                if (file != null) {
-                    if (u42Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != u42Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
+                o42 o42Var2 = a52Var.K1;
+                if (i != -1) {
+                    o42Var2.J(i);
+                    break;
+                } else if (!o42Var2.s()) {
+                    a52Var.dismiss();
+                    break;
+                }
+                break;
+            default:
+                v4b v4bVar = a52Var.k2;
+                if (i != -100) {
+                    if (i != -101) {
+                        if (i != -102) {
+                            if (i != -103) {
+                                if (i != -1 && (o42Var = a52Var.m4) != null) {
+                                    o42Var.J(i);
+                                    break;
+                                } else {
+                                    a52Var.j2.getActionBarMenuOnItemClick().b(i);
+                                    break;
+                                }
+                            } else {
+                                v4bVar.T(a52Var.r2, a52Var.z2);
+                                break;
+                            }
+                        } else {
+                            t7 t7Var = a52Var.x2;
+                            if (t7Var != null) {
+                                t7Var.callOnClick();
+                                break;
+                            }
                         }
                     } else {
-                        if (isDirectory || b52Var.q0) {
-                            return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
-                        }
-                        long lastModified = u42Var.f.lastModified();
-                        long lastModified2 = u42Var2.f.lastModified();
-                        if (lastModified == lastModified2) {
-                            return 0;
-                        }
-                        if (lastModified <= lastModified2) {
-                            return 1;
-                        }
+                        a52Var.v2.callOnClick();
+                        break;
                     }
+                } else {
+                    v4bVar.T(a52Var.o2, a52Var.t2);
+                    break;
                 }
-                return -1;
-            default:
-                if (b52Var.q0) {
-                    return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
-                }
-                long lastModified3 = u42Var.f.lastModified();
-                long lastModified4 = u42Var2.f.lastModified();
-                if (lastModified3 == lastModified4) {
-                    return 0;
-                }
-                return lastModified3 > lastModified4 ? -1 : 1;
+                break;
         }
     }
 }

@@ -1,86 +1,45 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class xs9 extends uef {
-    public final /* synthetic */ ft9 a;
-    public final /* synthetic */ ht9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xs9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ h8c d;
+    public final /* synthetic */ hw9 e;
 
-    public xs9(ht9 ht9Var, ft9 ft9Var) {
-        this.b = ht9Var;
-        this.a = ft9Var;
+    public /* synthetic */ xs9(e eVar, Context context, h8c h8cVar, hw9 hw9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = context;
+        this.d = h8cVar;
+        this.e = hw9Var;
     }
 
-    @Override // uef
-    public final void a(boolean z) {
-        this.a.r();
-        ht9 ht9Var = this.b;
-        if (z) {
-            vs9 vs9Var = ht9Var.v3;
-            ht9Var.x3 = vs9Var.B0;
-            ht9Var.y3 = vs9Var.C0;
-            ht9Var.z3 = vs9Var.D0;
-            ht9Var.setEditTextsLocked(true);
-            ht9Var.r3();
-            ht9Var.Z2();
-            return;
-        }
-        final int i = ht9Var.x3;
-        final int i2 = ht9Var.y3;
-        final int i3 = ht9Var.z3;
-        ht9Var.x3 = -1;
-        ht9Var.y3 = -1;
-        ht9Var.z3 = 0;
-        boolean z2 = ht9Var.A3;
-        final float f = ht9Var.B3;
-        final float f2 = ht9Var.C3;
-        ht9Var.A3 = false;
-        ht9Var.setEditTextsLocked(false);
-        ht9Var.Z2();
-        if (z2) {
-            ht9Var.post(new Runnable() { // from class: ws9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    ht9 ht9Var2 = xs9.this.b;
-                    for (int i4 = 0; i4 < ht9Var2.getChildCount(); i4++) {
-                        KeyEvent.Callback childAt = ht9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof dx9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            dx9 dx9Var = (dx9) childAt;
-                            if (ht9.p4(dx9Var.getEditText(), f3, f4)) {
-                                return;
-                            }
-                            if (dx9Var.l() && ht9.p4(dx9Var.getAuthorEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if (childAt instanceof cq9) {
-                            if (ht9.p4(((cq9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof jq9) && ht9.p4(((jq9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        ht9Var2.G4(i5, i3, i2);
-                    }
-                }
-            });
-            return;
-        }
-        if (i >= 0) {
-            ht9Var.post(new rn2(this, i, i3, i2, (byte) 3));
-            return;
-        }
-        View findFocus = ht9Var.findFocus();
-        if (findFocus instanceof wq9) {
-            ht9Var.post(new rq9((wq9) findFocus, (byte) 2));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hw9 hw9Var = this.e;
+        h8c h8cVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                d61.b0(eVar).c(cn.R2(xo6.M0(2131754480, null), -1, 2, new bj1(context, (byte) 11), h8cVar)).j();
+                cn.g3(hw9Var);
+                break;
+            case 1:
+                d61.b0(eVar).c(cn.R2(xo6.M0(2131754480, null), -1, 2, new bj1(context, (byte) 9), h8cVar)).j();
+                cn.g3(hw9Var);
+                break;
+            default:
+                d61.b0(eVar).c(cn.R2(xo6.M0(2131754480, null), -1, 2, new bj1(context, (byte) 14), h8cVar)).j();
+                cn.g3(hw9Var);
+                break;
         }
     }
 }

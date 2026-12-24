@@ -1,41 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class de0 implements yd0 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+import j$.util.Objects;
 
-    public de0(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class de0 {
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+
+    public final de0 a() {
+        de0 de0Var = new de0();
+        de0Var.c = this.c;
+        de0Var.d = this.d;
+        de0Var.e = this.e;
+        de0Var.f = this.f;
+        de0Var.b = this.b;
+        return de0Var;
     }
 
-    public final int a() {
-        int i = this.a;
-        if (i == 1935960438) {
-            return 2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i == 1935963489) {
-            return 1;
+        if (!(obj instanceof de0)) {
+            return false;
         }
-        if (i == 1937012852) {
-            return 3;
-        }
-        rtd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
-        return -1;
+        de0 de0Var = (de0) obj;
+        return this.c == de0Var.c && this.d == de0Var.d && this.e == de0Var.e && this.f == de0Var.f;
     }
 
-    @Override // yd0
-    public final int getType() {
-        return 1752331379;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
     }
 }

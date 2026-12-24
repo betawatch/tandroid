@@ -1,29 +1,21 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class t74 extends bmf {
+    public final /* synthetic */ p94 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class t74 implements tqb, e99 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
-
-    public t74(Executor executor) {
-        this.c = executor;
+    public t74(p94 p94Var) {
+        this.a = p94Var;
     }
 
-    public final void a(nm4 nm4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(h93.class)) {
-                this.a.put(h93.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(h93.class)).put(nm4Var, executor);
-        }
+    @Override // bmf
+    public final void a() {
+        this.a.j0 = false;
+    }
+
+    @Override // bmf
+    public final void b() {
+        this.a.j0 = true;
     }
 }

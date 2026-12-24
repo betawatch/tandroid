@@ -1,99 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class dpc extends sz0 {
-    public final cpc O1;
-    public jmc P1;
-    public final dxa Q1;
-    public final d55 R1;
-
-    public dpc(cpc cpcVar) {
-        super(1, 0, cpcVar.f, (Context) cpcVar.a, false);
-        this.O1 = cpcVar;
-        this.q1 = 0.3f;
-        q0(p0c.U6);
-        bm.F2(this.k1);
-        this.r1 = false;
-        oh0 oh0Var = new oh0(this.V0, new ztb(this, (byte) 14));
-        bi9 bi9Var = this.j1;
-        int i = this.s0;
-        bi9Var.setPadding(i, 0, i, bm.n);
-        this.j1.setClipToPadding(false);
-        this.j1.z1();
-        this.j1.setOnScrollListener(new kab(this, (byte) 11));
-        this.j1.addOnLayoutChangeListener(new yl1(this, (byte) 13));
-        this.j1.setOnItemClickListener(new l0(this, cpcVar, (byte) 24));
-        dxa dxaVar = new dxa(cpcVar.a, this.H0);
-        this.Q1 = dxaVar;
-        dxaVar.setBackButtonImage(R.drawable.ic_ab_back);
-        dxaVar.setTitle(wi6.M0(2131750462, null));
-        dxaVar.setActionBarMenuOnItemClick(new ey8(this, (byte) 28));
-        oh0Var.j((FrameLayout) this.b, this.j1, dxaVar, this.H0);
-        int i2 = this.s0;
-        bm.z3(dxaVar, i2, 0, i2, 0);
-        d55 b = oh0Var.b(dxaVar);
-        this.R1 = b;
-        dxaVar.setBackground(b);
-        this.V0.i(this.b);
-        this.P1.O(false);
-    }
-
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(bi9Var, getContext(), this.a, 0, false, new bbb(this, (byte) 13), this.H0);
-        this.P1 = jmcVar;
-        jmcVar.r = false;
-        return jmcVar;
-    }
-
-    @Override // sz0
-    public final CharSequence F0() {
-        return wi6.M0(2131750462, null);
-    }
-
-    @Override // ry0
-    public final int K() {
-        return bm.n;
-    }
-
-    @Override // sz0
-    public final void N0(Canvas canvas, View view) {
-        U0();
-        super.N0(canvas, view);
-    }
-
-    public final void U0() {
-        bi9 bi9Var = this.j1;
-        float height = bi9Var.getChildCount() == 0 ? bi9Var.getHeight() : 0.0f;
-        int i = 0;
-        while (true) {
-            if (i >= bi9Var.getChildCount()) {
-                break;
-            }
-            View childAt = bi9Var.getChildAt(i);
-            if (RecyclerView.U(childAt) == 1) {
-                height = childAt.getY() + bi9Var.getY();
-                break;
-            }
-            i++;
-        }
-        float max = Math.max(0.0f, height - bm.m);
-        this.Q1.setTranslationY(max);
-        this.R1.setAlpha((int) (Utilities.l(1.0f - (max / bm.M(24.0f))) * 255.0f));
-    }
-
-    @Override // ry0
-    public final void W(Configuration configuration) {
-        this.P1.O(false);
+public final class dpc extends e9b {
+    @Override // e9b, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        i9b.a(canvas, getLayout());
+        canvas.restore();
     }
 }

@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class p16 extends v2 {
-    public static final p16 e = new p16(new Object[0]);
-    public final Object[] d;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public p16(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class p16 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public yj9 c;
+    public LinearLayout d;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // v2
-    public final Object a(int i) {
-        return this.d[i];
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        n9c.q(textView);
+        textView.setTextColor(i);
     }
 }

@@ -1,15 +1,19 @@
 // default package
 
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class b3f implements y68 {
+    public static final b3f a = new b3f();
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class b3f {
-    public static void a() {
-        SharedPreferences.Editor edit = pk7.e1().edit();
-        for (kn5 kn5Var : kn5.values()) {
-            edit.remove(kn5Var.a);
+    static {
+        xyb.w(ide.h(bde.class, new tbe(1)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        edit.apply();
+        throw null;
     }
 }

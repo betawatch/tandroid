@@ -1,55 +1,34 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-import org.telegram.tlgen.TLMethod_fragment_getCollectibleInfo;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class f29 extends ClickableSpan {
-    public final /* synthetic */ TLRPC.TL_username a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ n29 c;
+public final /* synthetic */ class f29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n29 b;
 
-    public f29(n29 n29Var, TLRPC.TL_username tL_username, String str) {
-        this.c = n29Var;
-        this.a = tL_username;
-        this.b = str;
+    public /* synthetic */ f29(n29 n29Var, byte b) {
+        this.a = b;
+        this.b = n29Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        TLRPC.TL_username tL_username = this.a;
-        boolean z = tL_username.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.p5 != this) {
-                profileActivity.J3(this);
-                TLMethod_fragment_getCollectibleInfo tLMethod_fragment_getCollectibleInfo = new TLMethod_fragment_getCollectibleInfo();
-                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
-                tL_inputCollectibleUsername.username = tL_username.username;
-                tLMethod_fragment_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod_fragment_getCollectibleInfo, new ze7(this, tL_username, (byte) 18)), profileActivity.getClassGuid());
-                return;
-            }
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n29 n29Var = this.b;
+        switch (b) {
+            case 0:
+                m31.u(n29Var.getContext(), "https://" + pq7.v1(n29Var.S1).S2 + "/nft/" + n29Var.x2.slug);
+                break;
+            case 1:
+                try {
+                    n29Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                n29Var.i2.c(n29Var.E2);
+                break;
+            default:
+                n29Var.I2[0].setVisibility(8);
+                break;
         }
-        profileActivity.J3(null);
-        String str = profileActivity.getMessagesController().P2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.F2;
-        if (chat == null || !chat.noforwards) {
-            bm.g(str);
-            profileActivity.M.j(56, 0L, null);
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
     }
 }

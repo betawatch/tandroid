@@ -1,432 +1,487 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_stickers_renameStickerSet;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class zib {
-    public vd6 a;
-    public bn b;
-    public final rd6 c;
-    public xm d;
-    public StaticLayout e;
-    public xm f;
-    public StaticLayout g;
-    public xib[] h;
-    public final ArrayList i;
-    public final Stack j;
-    public final wl0 k;
-    public int l;
-    public int m;
-    public CharSequence n;
-    public wib o;
-    public wib p;
-    public boolean q;
-    public final gn r;
-    public final ci6 s;
-    private Path t;
-    public final AtomicReference u;
-    public final /* synthetic */ ajb v;
+public final /* synthetic */ class zib implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public zib(ajb ajbVar) {
-        this.v = ajbVar;
-        this.c = new rd6(ajbVar);
-        ArrayList arrayList = new ArrayList();
-        this.i = arrayList;
-        this.j = new Stack();
-        this.n = "";
-        this.r = new gn(ajbVar.L, 0L, 400L, a73.h);
-        this.t = new Path();
-        this.u = new AtomicReference();
-        this.k = new wl0(ajbVar, arrayList, new eea(this, (byte) 24));
-        ci6 ci6Var = new ci6();
-        this.s = ci6Var;
-        ci6Var.m(this.t);
-        ci6Var.k(4.0f);
-        ci6Var.h(p0c.p1(0.3f, -1), p0c.p1(0.1f, -1), p0c.p1(0.2f, -1), p0c.p1(0.7f, -1));
-        ci6Var.setCallback(ajbVar);
+    public /* synthetic */ zib(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int a(int i) {
-        int i2;
-        wib wibVar = this.o;
-        int i3 = 0;
-        if (wibVar != null) {
-            i2 = bm.M(8.0f) + wibVar.b();
-        } else {
-            i2 = 0;
-        }
-        wib wibVar2 = this.p;
-        if (wibVar2 != null) {
-            i3 = bm.M(8.0f) + wibVar2.b();
-        }
-        int i4 = i2 + i3;
-        StaticLayout staticLayout = this.e;
-        ajb ajbVar = this.v;
-        if (staticLayout == null) {
-            return i - ((ajbVar.H << 1) + this.l);
-        }
-        int lineCount = staticLayout.getLineCount();
-        if (!ajbVar.b) {
-            return i - ((ajbVar.H << 1) + this.l);
-        }
-        return (i - ((Math.min(3, lineCount) + 1) * ajbVar.c.getFontMetricsInt(null))) - i4;
-    }
-
-    public final void b(Canvas canvas, float f) {
-        Canvas canvas2;
-        ajb ajbVar = this.v;
-        bjb bjbVar = ajbVar.L;
-        float e = this.r.e(this.q);
-        if (f > 0.0f) {
-            float V1 = bm.V1(f, 0.7f * f, e);
-            if (V1 >= 1.0f) {
-                c(canvas, e);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, bjbVar.getWidth(), bjbVar.getHeight(), (int) (V1 * 255.0f), 31);
-                c(canvas2, e);
-                canvas2.restore();
-            }
-            if (e > 0.0f || this.q) {
-                ci6 ci6Var = this.s;
-                ci6Var.setAlpha((int) (e * 255.0f * V1));
-                ci6Var.draw(canvas2);
-                ajbVar.invalidate();
-            }
-        }
-    }
-
-    public final void c(Canvas canvas, float f) {
+    /* JADX WARN: Removed duplicated region for block: B:53:0x012e  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x01a3  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x01d0  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x01d5  */
+    @Override // dyc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj, Object obj2) {
         int i;
+        Class cls;
         ArrayList arrayList;
-        ArrayList arrayList2;
         int i2;
-        ajb ajbVar = this.v;
-        PorterDuffColorFilter porterDuffColorFilter = ajbVar.a;
-        bjb bjbVar = ajbVar.L;
-        if (this.o != null) {
-            canvas.save();
-            canvas.translate(ajbVar.G, ajbVar.H);
-            wib wibVar = this.o;
-            int width = ajbVar.getWidth();
-            int i3 = ajbVar.G;
-            wibVar.a(canvas, (width - i3) - i3);
-            int M = bm.M(8.0f) + this.o.b();
-            canvas.restore();
-            i = M;
-        } else {
-            i = 0;
-        }
-        canvas.save();
-        canvas.translate(ajbVar.G, ajbVar.H + i);
-        if (this.c.g(canvas)) {
-            ajbVar.invalidate();
-        }
-        canvas.restore();
-        float f2 = 0.0f;
-        boolean z = f > 0.0f;
-        this.t.rewind();
-        ArrayList arrayList3 = this.i;
-        if (arrayList3.isEmpty() && this.g != null) {
-            if (bjbVar.W.w()) {
-                canvas.save();
-                canvas.translate(ajbVar.G, ajbVar.H + i);
-                bjbVar.W.V(canvas);
-                canvas.restore();
-            }
-            if (this.g != null) {
-                canvas.save();
-                canvas.translate(ajbVar.G, ajbVar.H + i);
-                d(this.g, canvas, arrayList3);
-                xm update = bn.update(0, ajbVar, this.f, this.g);
-                this.f = update;
-                bn.drawAnimatedEmojis(canvas, this.g, update, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                arrayList = arrayList3;
-                canvas.restore();
-                if (z) {
-                    f(this.g, ajbVar.G, ajbVar.H + i);
-                }
-            } else {
-                arrayList = arrayList3;
-            }
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    xib[] xibVarArr = this.h;
-                    if (i4 >= xibVarArr.length) {
+        SpannableStringBuilder spannableStringBuilder;
+        float f;
+        int M;
+        suc sucVar;
+        String str;
+        byte b = this.a;
+        byte b2 = 3;
+        String str2 = null;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ajb ajbVar = (ajb) obj3;
+                ArrayList arrayList2 = (ArrayList) obj;
+                boolean z = ajbVar.e;
+                int i3 = ajbVar.d;
+                long j = ajbVar.f;
+                int i4 = ajbVar.c;
+                if (j != 0) {
+                    gw0 g = gw0.g(i4);
+                    ArrayList arrayList3 = g.k(j).a[i3];
+                    int size = arrayList3.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        Object obj4 = arrayList3.get(i5);
+                        i5++;
+                        int i6 = wib.b;
+                        htc M2 = htc.M(wib.class);
+                        M2.H = (TL_stars.StarsTransaction) obj4;
+                        M2.r = true;
+                        arrayList2.add(M2);
+                    }
+                    if (!g.k(j).e[i3]) {
+                        arrayList2.add(htc.q(arrayList2.size(), 7));
+                        arrayList2.add(htc.q(arrayList2.size(), 7));
+                        arrayList2.add(htc.q(arrayList2.size(), 7));
                         break;
                     }
-                    xib xibVar = xibVarArr[i4];
-                    if (xibVar != null) {
-                        canvas.save();
-                        float f3 = xibVar.c;
-                        float f4 = xibVar.e;
-                        float f5 = ajbVar.x;
-                        if (f3 != f4) {
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            float V1 = bm.V1(f3, f4, f5);
-                            float V12 = bm.V1(xibVar.d, xibVar.f, a73.g.getInterpolation(ajbVar.x));
-                            canvas.translate(ajbVar.G + V1, ajbVar.H + i + V12);
-                            if (z) {
-                                f(xibVar.b, ajbVar.G + V1, ajbVar.H + i + V12);
-                            }
-                            xibVar.b.draw(canvas);
-                            xm update2 = bn.update(0, ajbVar, xibVar.a, xibVar.b);
-                            xibVar.a = update2;
-                            bn.drawAnimatedEmojis(canvas, xibVar.b, update2, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                        } else if (f5 != f2) {
-                            canvas.translate(ajbVar.G + f4, ajbVar.H + i + xibVar.f);
-                            canvas.saveLayerAlpha(0.0f, 0.0f, xibVar.b.getWidth(), xibVar.b.getHeight(), (int) (ajbVar.x * 255.0f), 31);
-                            d(xibVar.b, canvas, arrayList);
-                            if (z) {
-                                f(xibVar.b, ajbVar.G + xibVar.e, ajbVar.H + i + xibVar.f);
-                            }
-                            xibVar.b.draw(canvas);
-                            xm update3 = bn.update(0, ajbVar, xibVar.a, xibVar.b);
-                            xibVar.a = update3;
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            bn.drawAnimatedEmojis(canvas, xibVar.b, update3, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, ajbVar.x, porterDuffColorFilter);
-                            canvas.restore();
+                } else {
+                    ygb v = ygb.v(i4, z);
+                    ArrayList[] arrayListArr = v.q;
+                    if (z && ud5.c(i4)) {
+                        if (ajbVar.n == null) {
+                            ajbVar.n = new hnc();
                         }
-                        canvas.restore();
-                        i4 = i2 + 1;
-                        arrayList = arrayList2;
-                        f2 = 0.0f;
-                    }
-                    arrayList2 = arrayList;
-                    i2 = i4;
-                    i4 = i2 + 1;
-                    arrayList = arrayList2;
-                    f2 = 0.0f;
-                }
-            }
-        } else if (this.e != null) {
-            canvas.save();
-            canvas.translate(ajbVar.G, ajbVar.H + i);
-            if (bjbVar.W.w()) {
-                bjbVar.W.V(canvas);
-            }
-            d(this.e, canvas, arrayList3);
-            xm update4 = bn.update(0, ajbVar, this.d, this.e);
-            this.d = update4;
-            bn.drawAnimatedEmojis(canvas, this.e, update4, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-            canvas.restore();
-            if (z) {
-                f(this.e, ajbVar.G, ajbVar.H + i);
-            }
-        }
-        if (this.p != null) {
-            canvas.save();
-            canvas.translate(ajbVar.G, (bm.Y1(ajbVar.x, this.m, this.l) + ajbVar.H) - this.p.b());
-            wib wibVar2 = this.p;
-            int width2 = ajbVar.getWidth();
-            int i5 = ajbVar.G;
-            wibVar2.a(canvas, (width2 - i5) - i5);
-            canvas.restore();
-        }
-    }
-
-    public final void d(StaticLayout staticLayout, Canvas canvas, ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            staticLayout.draw(canvas);
-        } else {
-            d1b.g(this.v, false, -1, 0, this.u, 0, staticLayout, arrayList, canvas, false);
-        }
-    }
-
-    public final void e(int i) {
-        int i2;
-        int i3;
-        ajb ajbVar = this.v;
-        bjb bjbVar = ajbVar.L;
-        TextPaint textPaint = ajbVar.d;
-        zib[] zibVarArr = ajbVar.r;
-        TextPaint textPaint2 = ajbVar.c;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        Stack stack = this.j;
-        ArrayList arrayList = this.i;
-        if (isEmpty) {
-            this.e = null;
-            this.l = 0;
-            wib wibVar = this.o;
-            if (wibVar != null) {
-                i3 = bm.M(4.0f) + wibVar.b();
-                this.l = i3;
-            } else {
-                i3 = 0;
-            }
-            wib wibVar2 = this.p;
-            if (wibVar2 != null) {
-                i3 = nu9.w(4.0f, wibVar2.b(), i3);
-                this.l = i3;
-            }
-            this.m = i3;
-            if (this == zibVarArr[0]) {
-                ajbVar.w = null;
-            }
-            this.g = null;
-            stack.addAll(arrayList);
-            arrayList.clear();
-            return;
-        }
-        StaticLayout a = ajb.a(i, textPaint2, this.n);
-        this.e = a;
-        this.l = a.getHeight();
-        wib wibVar3 = this.o;
-        int M = wibVar3 != null ? bm.M(8.0f) + wibVar3.b() : 0;
-        wib wibVar4 = this.p;
-        if (wibVar4 != null) {
-            this.l = nu9.w(8.0f, wibVar4.b(), this.l);
-        }
-        this.l += M;
-        float measureText = textPaint2.measureText(" ");
-        boolean z = this.e.getLineCount() > 3;
-        ajbVar.b = z;
-        if (z) {
-            i2 = 3;
-            if (this.e.getLineCount() == 4) {
-                if (TextUtils.getTrimmedLength(this.n.subSequence(this.e.getLineStart(2), this.e.getLineEnd(2))) == 0) {
-                    ajbVar.b = false;
-                }
-            }
-        } else {
-            i2 = 3;
-        }
-        if (ajbVar.b) {
-            float topPadding = this.e.getTopPadding() + this.e.getLineTop(2);
-            if (this == zibVarArr[0]) {
-                String M0 = wi6.M0(2131744923, null);
-                ajbVar.w = ajb.a(i, textPaint, M0);
-                ajbVar.h = ((ajbVar.H + M) + topPadding) - bm.O(0.3f);
-                ajbVar.n = (ajbVar.G + i) - textPaint.measureText(M0);
-            }
-            int topPadding2 = this.e.getTopPadding() + this.e.getLineBottom(2);
-            wib wibVar5 = this.o;
-            int M2 = topPadding2 + (wibVar5 != null ? bm.M(8.0f) + wibVar5.b() : 0);
-            wib wibVar6 = this.p;
-            this.m = M2 + (wibVar6 != null ? bm.M(8.0f) + wibVar6.b() : 0);
-            this.g = ajb.a(i, textPaint2, this.n.subSequence(0, this.e.getLineEnd(2)));
-            stack.addAll(arrayList);
-            arrayList.clear();
-            d1b.c(bjbVar, this.e, stack, arrayList);
-            float lineRight = this.e.getLineRight(2) + measureText;
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    xib[] xibVarArr = this.h;
-                    if (i4 >= xibVarArr.length) {
-                        break;
-                    }
-                    xib xibVar = xibVarArr[i4];
-                    if (xibVar != null) {
-                        bn.release(bjbVar, xibVar.a);
-                    }
-                    i4++;
-                }
-            }
-            this.h = new xib[this.e.getLineCount() - 3];
-            if (arrayList.isEmpty()) {
-                for (int i5 = i2; i5 < this.e.getLineCount(); i5++) {
-                    int lineStart = this.e.getLineStart(i5);
-                    int lineEnd = this.e.getLineEnd(i5);
-                    CharSequence subSequence = this.n.subSequence(Math.min(lineStart, lineEnd), Math.max(lineStart, lineEnd));
-                    if (TextUtils.isEmpty(subSequence)) {
-                        this.h[i5 - 3] = null;
-                    } else {
-                        StaticLayout a2 = ajb.a(i, textPaint2, subSequence);
-                        xib xibVar2 = new xib();
-                        this.h[i5 - 3] = xibVar2;
-                        xibVar2.b = a2;
-                        xibVar2.e = this.e.getLineLeft(i5);
-                        xibVar2.f = this.e.getTopPadding() + this.e.getLineTop(i5);
-                        if (lineRight < ajbVar.n - bm.M(16.0f)) {
-                            xibVar2.d = topPadding;
-                            xibVar2.c = lineRight;
-                            lineRight = Math.abs(a2.getLineRight(0) - a2.getLineLeft(0)) + measureText + lineRight;
+                        ajbVar.r = c.F(i4).A();
+                        ArrayList arrayList4 = arrayListArr[i3];
+                        hnc hncVar = ajbVar.n;
+                        td5 td5Var = ud5.b[i4];
+                        String A = c.F(i4).A();
+                        HashSet hashSet = hncVar.a;
+                        HashSet hashSet2 = hncVar.a;
+                        HashMap hashMap = hncVar.b;
+                        hashSet.clear();
+                        hashMap.clear();
+                        if (A != null && !A.isEmpty()) {
+                            hashSet2.add(A);
+                        }
+                        hashMap.clear();
+                        hncVar.b(4, new ArrayList(hashSet2));
+                        if (td5Var == null || td5Var.g != null) {
+                            cls = wib.class;
                         } else {
-                            xibVar2.d = xibVar2.f;
-                            xibVar2.c = xibVar2.e;
+                            cls = wib.class;
+                            if (System.currentTimeMillis() - td5Var.e <= 600000 && i3 != 1) {
+                                TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
+                                wallettransaction.id = "earnings:" + td5Var.b;
+                                wallettransaction.pending = true;
+                                wallettransaction.amount = td5Var.c;
+                                wallettransaction.date = td5Var.d;
+                                wallettransaction.peer = new enc(A);
+                                arrayList2.add(gnc.i(wallettransaction, hncVar));
+                            }
+                        }
+                        HashSet e = ud5.e(i4);
+                        int size2 = arrayList4.size();
+                        int i7 = 0;
+                        while (i7 < size2) {
+                            int i8 = i7 + 1;
+                            TL_stars.StarsTransaction starsTransaction = (TL_stars.StarsTransaction) arrayList4.get(i7);
+                            String str3 = starsTransaction.id;
+                            if (str3 == null || ((!e.contains(str3) && (td5Var == null || !starsTransaction.id.equals(td5Var.g))) || starsTransaction.amount == null)) {
+                                arrayList = arrayList4;
+                                i2 = i3;
+                                int i9 = wib.b;
+                                htc M3 = htc.M(cls);
+                                M3.H = starsTransaction;
+                                M3.r = false;
+                                arrayList2.add(M3);
+                            } else {
+                                TL_wallet.walletTransaction wallettransaction2 = new TL_wallet.walletTransaction();
+                                StringBuilder sb = new StringBuilder("earnings:");
+                                sb.append((td5Var == null || !starsTransaction.id.equals(td5Var.g)) ? starsTransaction.id : td5Var.b);
+                                wallettransaction2.id = sb.toString();
+                                wallettransaction2.pending = starsTransaction.pending && !starsTransaction.failed;
+                                wallettransaction2.failed = starsTransaction.failed;
+                                arrayList = arrayList4;
+                                i2 = i3;
+                                wallettransaction2.amount = Math.abs(starsTransaction.amount.amount);
+                                wallettransaction2.date = starsTransaction.date;
+                                wallettransaction2.peer = new enc(A);
+                                arrayList2.add(gnc.i(wallettransaction2, hncVar));
+                            }
+                            i3 = i2;
+                            i7 = i8;
+                            arrayList4 = arrayList;
+                        }
+                        i = i3;
+                    } else {
+                        i = i3;
+                        ArrayList arrayList5 = arrayListArr[i];
+                        int size3 = arrayList5.size();
+                        int i10 = 0;
+                        while (i10 < size3) {
+                            Object obj5 = arrayList5.get(i10);
+                            i10++;
+                            int i11 = wib.b;
+                            htc M4 = htc.M(wib.class);
+                            M4.H = (TL_stars.StarsTransaction) obj5;
+                            M4.r = false;
+                            arrayList2.add(M4);
+                        }
+                    }
+                    if (!v.u[i]) {
+                        arrayList2.add(htc.q(arrayList2.size(), 7));
+                        arrayList2.add(htc.q(arrayList2.size(), 7));
+                        arrayList2.add(htc.q(arrayList2.size(), 7));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                iob iobVar = (iob) obj3;
+                CharSequence charSequence = (CharSequence) obj;
+                iobVar.p1.setText(charSequence);
+                TLMethod_stickers_renameStickerSet tLMethod_stickers_renameStickerSet = new TLMethod_stickers_renameStickerSet();
+                tLMethod_stickers_renameStickerSet.stickerset = x57.c0(iobVar.L1.set);
+                tLMethod_stickers_renameStickerSet.title = charSequence.toString();
+                ConnectionsManager.getInstance(hwc.w0).sendRequest(tLMethod_stickers_renameStickerSet, new yj1((kyc) obj2, b2));
+                break;
+            case 2:
+                qsb qsbVar = (qsb) obj3;
+                ArrayList arrayList6 = (ArrayList) obj;
+                if (qsbVar.b2 || qsbVar.a2 != null) {
+                    TLRPC.WebPage webPage = qsbVar.a2;
+                    lsb lsbVar = new lsb(qsbVar, (byte) 0);
+                    int i12 = osb.b;
+                    htc M5 = htc.M(osb.class);
+                    M5.H = webPage;
+                    M5.E = lsbVar;
+                    arrayList6.add(M5);
+                }
+                arrayList6.add(htc.k(qsbVar.S1));
+                arrayList6.add(htc.D(1, null));
+                htc i13 = htc.i(2, xo6.M0(2131744084, null));
+                i13.N(qsbVar.g2);
+                arrayList6.add(i13);
+                if (qsbVar.g2) {
+                    arrayList6.add(htc.k(qsbVar.T1));
+                }
+                arrayList6.add(htc.D(3, null));
+                arrayList6.add(htc.k(qsbVar.U1));
+                break;
+            case 3:
+                svb svbVar = (svb) obj3;
+                Float f2 = (Float) obj2;
+                long duration = svbVar.b1.getDuration() < 100 ? svbVar.O1.h0 : svbVar.b1.getDuration();
+                float floatValue = ((f2.floatValue() / 0.96f) * 0.04f) + f2.floatValue();
+                bsb bsbVar = svbVar.O1;
+                float f3 = bsbVar.a0;
+                float f4 = bsbVar.Z;
+                float f5 = (f3 - f4) * floatValue;
+                float f6 = duration;
+                long j2 = (long) (f5 * f6);
+                ivb ivbVar = svbVar.b1;
+                long j3 = (long) ((f4 * f6) + j2);
+                svbVar.Q1 = j3;
+                ivbVar.m(j3);
+                xub xubVar = svbVar.z1;
+                if (xubVar != null) {
+                    xubVar.setCoverTime(svbVar.Q1);
+                }
+                bsb bsbVar2 = svbVar.O1;
+                if (bsbVar2 != null && bsbVar2.g) {
+                    bsbVar2.j = true;
+                    break;
+                }
+                break;
+            case 4:
+                ((kzb) obj3).g0((ArrayList) obj, (suc) obj2);
+                break;
+            case 5:
+                ((d2c) obj3).L0((ArrayList) obj, (suc) obj2);
+                break;
+            case 6:
+                c2c c2cVar = (c2c) obj3;
+                ArrayList arrayList7 = (ArrayList) obj;
+                arrayList7.add(htc.k(c2cVar.S1));
+                arrayList7.add(htc.k(c2cVar.T1));
+                break;
+            case 7:
+                ((cdc) obj3).b((short[]) obj, ((Integer) obj2).intValue());
+                break;
+            case 8:
+                ((vdc) obj3).g0((ArrayList) obj, (suc) obj2);
+                break;
+            case 9:
+                kec kecVar = (kec) obj3;
+                gb5 gb5Var = kecVar.I;
+                Bitmap bitmap = (Bitmap) obj2;
+                kecVar.r = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                kecVar.w = paint;
+                Bitmap bitmap2 = kecVar.r;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+                kecVar.s = bitmapShader;
+                paint.setShader(bitmapShader);
+                ColorMatrix colorMatrix = new ColorMatrix();
+                cn.i(colorMatrix, l8c.I.o() ? 0.05f : 0.25f);
+                cn.h(colorMatrix, l8c.I.o() ? -0.02f : -0.04f);
+                kecVar.w.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                kecVar.x = new Matrix();
+                gb5Var.b(bitmap);
+                vn0.d(gb5Var, kecVar.b);
+                kecVar.J.d();
+                break;
+            case 10:
+                voc vocVar = (voc) obj3;
+                String str4 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                foc focVar = vocVar.x1;
+                uoc uocVar = vocVar.G1;
+                if (str4 != null) {
+                    vocVar.N1 = false;
+                    vocVar.y1.setText(vocVar.J0(str4));
+                    uocVar.D(focVar);
+                    break;
+                } else if (!vocVar.L) {
+                    if (vocVar.N1) {
+                        vocVar.dismiss();
+                        j38.e().k(j38.Y4, 1, xo6.M0(bool.booleanValue() ? 2131743393 : 2131743392, null));
+                        break;
+                    } else {
+                        xyb.v(null, bool.booleanValue() ? 2131743393 : 2131743392, new d61((FrameLayout) vocVar.b, vocVar.K0), null);
+                        qoc qocVar = vocVar.v1.e;
+                        String str5 = vocVar.u1;
+                        vocVar.t1 = str5;
+                        qocVar.setText(voc.G0(str5, null, null));
+                        uocVar.D(focVar);
+                        break;
+                    }
+                }
+                break;
+            case 11:
+                ((uuc) obj3).g0((ArrayList) obj, (suc) obj2);
+                break;
+            case 12:
+                evc evcVar = (evc) obj3;
+                ArrayList arrayList8 = (ArrayList) obj;
+                dvc dvcVar = evcVar.U1;
+                dvc dvcVar2 = evcVar.T1;
+                if (dvcVar2 != null) {
+                    ArrayList arrayList9 = dvcVar2.b;
+                    if (!arrayList9.isEmpty()) {
+                        arrayList8.add(htc.u(-2, xo6.M0(2131749254, null)));
+                        int size4 = arrayList9.size();
+                        int i14 = 0;
+                        while (i14 < size4) {
+                            Object obj6 = arrayList9.get(i14);
+                            i14++;
+                            arrayList8.add(v85.j((TL_stars.SavedStarGift) obj6, false, false));
+                        }
+                    }
+                    if (!dvcVar2.e) {
+                        for (int i15 = 0; i15 < 3; i15++) {
+                            htc q = htc.q(10 + i15, 35);
+                            q.v = 1;
+                            arrayList8.add(q);
+                        }
+                        break;
+                    } else {
+                        ArrayList arrayList10 = dvcVar.b;
+                        if (!arrayList10.isEmpty()) {
+                            arrayList8.add(htc.u(-3, xo6.M0(2131749255, null)));
+                            int size5 = arrayList10.size();
+                            int i16 = 0;
+                            while (i16 < size5) {
+                                Object obj7 = arrayList10.get(i16);
+                                i16++;
+                                arrayList8.add(v85.j((TL_stars.SavedStarGift) obj7, false, false));
+                            }
+                        }
+                        if (!dvcVar.e) {
+                            for (int i17 = 0; i17 < 3; i17++) {
+                                htc q2 = htc.q(20 + i17, 35);
+                                q2.v = 1;
+                                arrayList8.add(q2);
+                            }
+                            break;
+                        } else if (arrayList9.isEmpty() && arrayList10.isEmpty()) {
+                            arrayList8.add(htc.g(xo6.M0(2131749879, null)));
+                            break;
                         }
                     }
                 }
-            }
-        } else {
-            if (this == zibVarArr[0]) {
-                ajbVar.w = null;
-            }
-            this.g = null;
-            this.m = this.l;
-            stack.addAll(arrayList);
-            arrayList.clear();
-            d1b.c(ajbVar, this.e, stack, arrayList);
+                break;
+            case 13:
+                mxc mxcVar = (mxc) obj3;
+                ArrayList arrayList11 = (ArrayList) obj;
+                uo9 uo9Var = mxcVar.m1;
+                ((suc) obj2).J = true;
+                lxc lxcVar = mxcVar.R1;
+                if (lxcVar != null) {
+                    arrayList11.add(htc.F(cn.M(8.0f) + a.getCurrentActionBarHeight()));
+                    int i18 = lxcVar.b;
+                    ArrayList arrayList12 = lxcVar.i;
+                    TL_fragment.TL_collectibleInfo tL_collectibleInfo = lxcVar.e;
+                    TLRPC.User f7 = hwc.h(i18).f();
+                    String r = uwc.r(f7);
+                    String M0 = xo6.M0(2131750398, null);
+                    long j4 = lxcVar.j;
+                    ArrayList arrayList13 = arrayList12;
+                    arrayList11.add(kxc.i(f7, r, M0, j4 == f7.id));
+                    TLRPC.User user = lxcVar.k;
+                    if (user != null) {
+                        arrayList11.add(kxc.i(user, uwc.r(user), null, true));
+                    }
+                    boolean z2 = tL_collectibleInfo.is_assigned_to_my_wallet;
+                    if (!z2) {
+                        String A2 = c.F(i18).A();
+                        if (A2 == null) {
+                            A2 = tL_collectibleInfo.owner_address;
+                        }
+                        if (A2 != null && A2.length() >= 20) {
+                            spannableStringBuilder = g85.X0(l8c.u0(l8c.s6, lxcVar.f), A2);
+                            arrayList11.add(kxc.i(null, xo6.M0(2131750397, null), spannableStringBuilder, z2));
+                            nxc.a(lxcVar, arrayList11, 2131750723, lxcVar.g, "Subscribers");
+                            nxc.a(lxcVar, arrayList11, 2131750697, lxcVar.h, "Members");
+                            float f8 = 14.0f;
+                            if (!arrayList13.isEmpty()) {
+                                arrayList11.add(htc.F(cn.M(14.0f)));
+                                arrayList11.add(htc.v(xo6.M0(2131750724, null)));
+                                long e2 = oxc.e(i18, lxcVar.d);
+                                int size6 = arrayList13.size();
+                                int i19 = 0;
+                                while (i19 < size6) {
+                                    ArrayList arrayList14 = arrayList13;
+                                    Object obj8 = arrayList14.get(i19);
+                                    int i20 = i19 + 1;
+                                    TLRPC.User user2 = (TLRPC.User) obj8;
+                                    float f9 = f8;
+                                    arrayList11.add(kxc.i(user2, uwc.r(user2), xo6.M0(user2.id == e2 ? 2131750423 : 2131750399, str2), j4 == user2.id));
+                                    f8 = f9;
+                                    i19 = i20;
+                                    arrayList13 = arrayList14;
+                                    str2 = null;
+                                }
+                            }
+                            float f10 = f8;
+                            arrayList11.add(htc.F(cn.M(f10)));
+                            int i21 = 0;
+                            for (int i22 = 1; i22 < arrayList11.size(); i22++) {
+                                htc htcVar = (htc) arrayList11.get(i22);
+                                if (htcVar.J(kxc.class)) {
+                                    f = 56.0f;
+                                } else if (htcVar.a == 28) {
+                                    M = cn.M(f10);
+                                    i21 += M;
+                                } else {
+                                    f = 40.0f;
+                                }
+                                M = cn.M(f);
+                                i21 += M;
+                            }
+                            arrayList11.add(htc.F(Math.max(0, cn.M(2.0f) + (((((uo9Var.getMeasuredHeight() <= 0 ? uo9Var.getMeasuredHeight() : cn.q.y) - uo9Var.getPaddingBottom()) - cn.m) - (cn.M(8.0f) + a.getCurrentActionBarHeight())) - i21))));
+                            break;
+                        }
+                    }
+                    spannableStringBuilder = null;
+                    arrayList11.add(kxc.i(null, xo6.M0(2131750397, null), spannableStringBuilder, z2));
+                    nxc.a(lxcVar, arrayList11, 2131750723, lxcVar.g, "Subscribers");
+                    nxc.a(lxcVar, arrayList11, 2131750697, lxcVar.h, "Members");
+                    float f82 = 14.0f;
+                    if (!arrayList13.isEmpty()) {
+                    }
+                    float f102 = f82;
+                    arrayList11.add(htc.F(cn.M(f102)));
+                    int i212 = 0;
+                    while (i22 < arrayList11.size()) {
+                    }
+                    arrayList11.add(htc.F(Math.max(0, cn.M(2.0f) + (((((uo9Var.getMeasuredHeight() <= 0 ? uo9Var.getMeasuredHeight() : cn.q.y) - uo9Var.getPaddingBottom()) - cn.m) - (cn.M(8.0f) + a.getCurrentActionBarHeight())) - i212))));
+                }
+                break;
+            case 14:
+                ied iedVar = (ied) obj3;
+                TL_account.Password password = (TL_account.Password) obj;
+                if (password != null) {
+                    iedVar.d1 = true;
+                    iedVar.e1 = password.has_password;
+                    za zaVar = iedVar.a;
+                    if (zaVar != null && (sucVar = zaVar.j3) != null) {
+                        sucVar.O(true);
+                        break;
+                    }
+                }
+                break;
+            case 15:
+                xcd xcdVar = (xcd) obj3;
+                TL_toncenter.onrampSession onrampsession = (TL_toncenter.onrampSession) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (onrampsession != null && !TextUtils.isEmpty(onrampsession.url)) {
+                    xcdVar.a(null);
+                    e T = LaunchActivity.T();
+                    if (T != null) {
+                        m31.u(T.getContext(), onrampsession.url);
+                        break;
+                    }
+                } else {
+                    if (tL_error == null || (str = tL_error.text) == null) {
+                        str = "NO_SESSION";
+                    }
+                    xcdVar.a(str);
+                    break;
+                }
+                break;
+            case 16:
+                WalletEngine2.HttpTransport.lambda$execute$0((org.telegram.ui.Wallet.e) obj3, (TL_toncenter.apiResponse) obj, (TLRPC.TL_error) obj2);
+                break;
+            default:
+                ((cid) obj3).h = false;
+                break;
         }
-        int i6 = ajbVar.G;
-        int i7 = ajbVar.H;
-        wl0 wl0Var = this.k;
-        wl0Var.b = i6;
-        wl0Var.c = i7;
-    }
-
-    public final void f(Layout layout, float f, float f2) {
-        float f3 = 0.0f;
-        int i = 0;
-        while (i < layout.getLineCount()) {
-            float lineLeft = layout.getLineLeft(i);
-            ajb ajbVar = this.v;
-            float f4 = lineLeft - (ajbVar.G / 3.0f);
-            float lineRight = (ajbVar.G / 3.0f) + layout.getLineRight(i);
-            if (i == 0) {
-                f3 = layout.getLineTop(i) - (ajbVar.H / 3.0f);
-            }
-            float lineBottom = layout.getLineBottom(i);
-            float f5 = i >= layout.getLineCount() + (-1) ? (ajbVar.H / 3.0f) + lineBottom : lineBottom;
-            this.t.addRect(f + f4, f2 + f3, f + lineRight, f2 + f5, Path.Direction.CW);
-            i++;
-            f3 = f5;
-        }
-    }
-
-    public final void g(CharSequence charSequence, wib wibVar, wib wibVar2) {
-        this.n = charSequence;
-        this.o = wibVar;
-        this.p = wibVar2;
-        byte b = 0;
-        ajb ajbVar = this.v;
-        if (wibVar != null) {
-            yib yibVar = new yib(this, b);
-            wibVar.r = ajbVar;
-            wibVar.s = yibVar;
-            new yl9(ajbVar);
-            wibVar.j.setCallback(ajbVar);
-            wibVar.h.a = ajbVar;
-            wibVar.i.a = ajbVar;
-            wibVar.c();
-        }
-        wib wibVar3 = this.p;
-        if (wibVar3 != null) {
-            yib yibVar2 = new yib(this, (byte) 1);
-            wibVar3.r = ajbVar;
-            wibVar3.s = yibVar2;
-            new yl9(ajbVar);
-            wibVar3.j.setCallback(ajbVar);
-            wibVar3.h.a = ajbVar;
-            wibVar3.i.a = ajbVar;
-            wibVar3.c();
-        }
-        ajbVar.s = 0;
-        ajbVar.requestLayout();
     }
 }

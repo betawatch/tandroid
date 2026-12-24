@@ -1,59 +1,112 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.DesugarCollections;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ks4 {
-    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
-    public final o74 a;
-    public final byte b;
+    public static final ks4 a = new ks4();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public ks4(int i) {
-        int i2 = (i >> 3) & 3;
-        if (i2 < 0 || i2 >= 4) {
-            ze8.h();
-            throw null;
+    public static is4 a(eta etaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(etaVar);
+        if (obj != null) {
+            return (is4) obj;
         }
-        this.a = o74.e[i2];
-        this.b = (byte) (i & 7);
-    }
-
-    public static ks4 a(int i, int i2) {
-        int bitCount;
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i4 = 0;
-        for (int i5 = 0; i5 < 32; i5++) {
-            int[] iArr = c[i5];
-            int i6 = iArr[0];
-            if (i6 == i || i6 == i2) {
-                return new ks4(iArr[1]);
-            }
-            int bitCount2 = Integer.bitCount(i ^ i6);
-            if (bitCount2 < i3) {
-                i4 = iArr[1];
-                i3 = bitCount2;
-            }
-            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
-                i4 = iArr[1];
-                i3 = bitCount;
-            }
-        }
-        if (i3 <= 3) {
-            return new ks4(i4);
-        }
+        jr4.f(etaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ks4)) {
-            return false;
+    /* JADX WARN: Removed duplicated region for block: B:12:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00ab A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00a3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0036  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0092 -> B:10:0x0093). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(x13 x13Var) {
+        js4 js4Var;
+        int i;
+        Iterator it;
+        LinkedHashMap linkedHashMap;
+        if (x13Var instanceof js4) {
+            js4Var = (js4) x13Var;
+            int i2 = js4Var.n;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                js4Var.n = i2 - TLObject.FLAG_31;
+                Object obj = js4Var.f;
+                i = js4Var.n;
+                x13 x13Var2 = null;
+                byte b2 = 1;
+                if (i != 0) {
+                    jmf.b(obj);
+                    Map map = b;
+                    map.getClass();
+                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(uy6.b(map.size()));
+                    it = map.entrySet().iterator();
+                    linkedHashMap = linkedHashMap2;
+                    if (it.hasNext()) {
+                    }
+                } else {
+                    if (i != 1) {
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    Object key = js4Var.e;
+                    linkedHashMap = js4Var.d;
+                    eta etaVar = js4Var.c;
+                    it = js4Var.b;
+                    LinkedHashMap linkedHashMap3 = js4Var.a;
+                    jmf.b(obj);
+                    etaVar.getClass();
+                    r33 r33Var = a(etaVar).b;
+                    if (r33Var == null) {
+                        linkedHashMap.put(key, r33Var);
+                        linkedHashMap = linkedHashMap3;
+                        if (it.hasNext()) {
+                            return linkedHashMap;
+                        }
+                        Map.Entry entry = (Map.Entry) it.next();
+                        key = entry.getKey();
+                        etaVar = (eta) entry.getKey();
+                        zu2 zu2Var = new zu2((is4) entry.getValue(), (byte) 1);
+                        js4Var.a = linkedHashMap;
+                        js4Var.b = it;
+                        js4Var.c = etaVar;
+                        js4Var.d = linkedHashMap;
+                        js4Var.e = key;
+                        js4Var.n = 1;
+                        Object c = bje.c(v94.a, new bd3(zu2Var, x13Var2, b2), js4Var);
+                        t23 t23Var = t23.a;
+                        if (c == t23Var) {
+                            return t23Var;
+                        }
+                        linkedHashMap3 = linkedHashMap;
+                        etaVar.getClass();
+                        r33 r33Var2 = a(etaVar).b;
+                        if (r33Var2 == null) {
+                            jr4.f(etaVar, " has not been registered.", "Subscriber ");
+                            return null;
+                        }
+                    }
+                }
+            }
         }
-        ks4 ks4Var = (ks4) obj;
-        return this.a == ks4Var.a && this.b == ks4Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a.ordinal() << 3) | this.b;
+        js4Var = new js4(this, x13Var);
+        Object obj2 = js4Var.f;
+        i = js4Var.n;
+        x13 x13Var22 = null;
+        byte b22 = 1;
+        if (i != 0) {
+        }
     }
 }

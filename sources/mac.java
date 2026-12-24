@@ -1,36 +1,63 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mac extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public eyb d;
+public final class mac extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hbc b;
 
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - bm.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+    public /* synthetic */ mac(hbc hbcVar, byte b) {
+        this.a = b;
+        this.b = hbcVar;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        hbc hbcVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                hbcVar.C0.invalidate();
+                hbcVar.B0[1].setVisibility(8);
+                hbcVar.h2 = null;
+                break;
+            case 1:
+                hbcVar.G0 = null;
+                break;
+            case 2:
+                if (hbcVar.I0.getTag() == null) {
+                    hbcVar.I0.setVisibility(4);
+                }
+                hbcVar.M0 = null;
+                break;
+            case 3:
+                if (hbcVar.J0.getTag() == null) {
+                    hbcVar.J0.setVisibility(4);
+                }
+                hbcVar.N0 = null;
+                break;
+            case 4:
+                kk1 kk1Var = hbcVar.m2;
+                if (kk1Var != null) {
+                    if (kk1Var.getParent() != null) {
+                        ((ViewGroup) hbcVar.m2.getParent()).removeView(hbcVar.m2);
+                    }
+                    hbcVar.m2 = null;
+                }
+                hbcVar.o2 = null;
+                super.onAnimationEnd(animator);
+                break;
+            default:
+                if (!hbcVar.u1.a()) {
+                    hbcVar.W1.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -7,11 +7,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public class TL_chatlists {
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_chatlists_chatlistInvite extends chatlist_ChatlistInvite {
         public static final int constructor = -250687953;
         public String emoticon;
@@ -31,9 +31,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -54,7 +54,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_chatlists_chatlistInviteAlready extends chatlist_ChatlistInvite {
         public static final int constructor = -91752871;
         public int filter_id;
@@ -66,11 +66,11 @@ public class TL_chatlists {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.filter_id = inputSerializedData.readInt32(z);
-            byte b = 22;
-            this.missing_peers = Vector.deserialize(inputSerializedData, new o67(b), z);
-            this.already_peers = Vector.deserialize(inputSerializedData, new o67(b), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            byte b = 26;
+            this.missing_peers = Vector.deserialize(inputSerializedData, new oc7(b), z);
+            this.already_peers = Vector.deserialize(inputSerializedData, new oc7(b), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -84,7 +84,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_chatlists_chatlistInvite_layer195 extends TL_chatlists_chatlistInvite {
         public static final int constructor = 500007837;
 
@@ -97,9 +97,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_chatlists.TL_chatlists_chatlistInvite, org.telegram.tgnet.TLObject
@@ -116,7 +116,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_chatlists_chatlistUpdates extends TLObject {
         public static final int constructor = -1816295539;
         public ArrayList<TLRPC.Peer> missing_peers = new ArrayList<>();
@@ -129,9 +129,9 @@ public class TL_chatlists {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.missing_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.missing_peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -143,7 +143,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_chatlists_exportedChatlistInvite extends TLObject {
         public static final int constructor = 283567014;
         public TLRPC.DialogFilter filter;
@@ -167,7 +167,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_chatlists_exportedInvites extends TLObject {
         public static final int constructor = 279670215;
         public ArrayList<TL_exportedChatlistInvite> invites = new ArrayList<>();
@@ -180,9 +180,9 @@ public class TL_chatlists {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.invites = Vector.deserialize(inputSerializedData, new aub((byte) 13), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.invites = Vector.deserialize(inputSerializedData, new w1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -194,7 +194,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_exportedChatlistInvite extends TLObject {
         public static final int constructor = 206668204;
         public int flags;
@@ -214,7 +214,7 @@ public class TL_chatlists {
             this.revoked = TLObject.hasFlag(readInt32, 1);
             this.title = inputSerializedData.readString(z);
             this.url = inputSerializedData.readString(z);
-            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -231,7 +231,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static class TL_inputChatlistDialogFilter extends TLObject {
         public static final int constructor = -203367885;
         public int filter_id;
@@ -252,7 +252,7 @@ public class TL_chatlists {
         }
     }
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static abstract class chatlist_ChatlistInvite extends TLObject {
         public static chatlist_ChatlistInvite TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (chatlist_ChatlistInvite) TLObject.TLdeserialize(chatlist_ChatlistInvite.class, i != -250687953 ? i != -91752871 ? i != 500007837 ? null : new TL_chatlists_chatlistInvite_layer195() : new TL_chatlists_chatlistInviteAlready() : new TL_chatlists_chatlistInvite(), inputSerializedData, i, z);

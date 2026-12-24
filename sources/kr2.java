@@ -1,86 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class kr2 extends xkc {
-    static {
-        xkc.h(new kr2());
+public final class kr2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public Object c;
+    public final /* synthetic */ ViewGroup d;
+
+    public kr2(lr2 lr2Var) {
+        this.a = (byte) 0;
+        this.d = lr2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    public static ykc i(uj7 uj7Var, ei3 ei3Var) {
-        TLRPC.User user = uj7Var.c;
-        if (user != null) {
-            ykc M = ykc.M(kr2.class);
-            long j = user.id;
-            M.C = j;
-            M.d = (int) (j ^ (j >>> 32));
-            M.H = user;
-            M.I = ei3Var;
-            return M;
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        int i;
+        byte b = this.a;
+        ViewGroup viewGroup = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                lr2 lr2Var = (lr2) viewGroup;
+                mr2 mr2Var = lr2Var.f;
+                EditTextBoldCursor editTextBoldCursor = lr2Var.d;
+                if (!lr2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
+                    String obj2 = editable.toString();
+                    if (obj2.length() > 8) {
+                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
+                        editTextBoldCursor.setSelection(8);
+                        break;
+                    } else if (((Pattern) obj).matcher(editable).find()) {
+                        int length = obj2.length();
+                        if (length != 3) {
+                            if (length == 6) {
+                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
+                            } else if (length != 8) {
+                                i = mr2Var.o1;
+                            } else {
+                                parseLong = Long.parseLong(obj2, 16);
+                            }
+                            if (i == mr2Var.o1) {
+                                mr2Var.A0(i, 5);
+                                break;
+                            }
+                        } else {
+                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
+                        }
+                        i = (int) parseLong;
+                        if (i == mr2Var.o1) {
+                        }
+                    }
+                }
+                break;
+            default:
+                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
+                ((x37) this.c).run();
+                ((gp3) viewGroup).scrollTo(0, 0);
+                break;
         }
-        TLRPC.Chat chat = uj7Var.b;
-        ykc M2 = ykc.M(kr2.class);
-        long j2 = chat != null ? -chat.id : 0L;
-        M2.C = j2;
-        M2.d = (int) (j2 ^ (j2 >>> 32));
-        M2.H = chat;
-        M2.I = ei3Var;
-        return M2;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ii3 ii3Var = (ii3) view;
-        ii3Var.setDialogCellDelegate((ei3) ykcVar.I);
-        Object obj = ykcVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            ii3Var.Q0 = bf2.e0(znc.t0, chat);
-            TLRPC.Dialog S0 = pk7.u1(znc.t0).S0(-chat.id);
-            ii3Var.P0 = S0 == null;
-            if (S0 != null) {
-                ii3Var.setCustomMessageWithoutRebuild(null);
-                ii3Var.d0(S0, 0, 0);
-                return;
-            } else {
-                ii3Var.setCustomMessageWithoutRebuild(wi6.G(chat.participants_count, "Members", new Object[0]));
-                ii3Var.c0(-chat.id, null, 0, false, false);
-                return;
-            }
-        }
-        if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            ii3Var.Q0 = bf2.f0(znc.t0, user);
-            TLRPC.Dialog S02 = pk7.u1(znc.t0).S0(user.id);
-            ii3Var.P0 = S02 == null;
-            if (S02 != null) {
-                ii3Var.setCustomMessageWithoutRebuild(null);
-                ii3Var.d0(S02, 0, 0);
-            } else {
-                ii3Var.setCustomMessageWithoutRebuild(wi6.M0(2131753143, null));
-                ii3Var.c0(user.id, null, 0, false, false);
-            }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                break;
         }
     }
 
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        ii3 ii3Var = new ii3(null, context, false, i, k0cVar);
-        ii3Var.O0 = true;
-        return ii3Var;
+    public kr2(ImageView imageView, x37 x37Var, gp3 gp3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = x37Var;
+        this.d = gp3Var;
     }
 
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

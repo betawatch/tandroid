@@ -1,44 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class oy8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class oy8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sy8 b;
+    public final /* synthetic */ xy8 b;
 
-    public /* synthetic */ oy8(sy8 sy8Var, byte b) {
+    public /* synthetic */ oy8(xy8 xy8Var, byte b) {
         this.a = b;
-        this.b = sy8Var;
+        this.b = xy8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        sy8 sy8Var = this.b;
+        xy8 xy8Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                if (sy8Var.getParent() != null) {
-                    ((ViewGroup) sy8Var.getParent()).removeView(sy8Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (sy8Var.getParent() != null) {
-                    ((ViewGroup) sy8Var.getParent()).removeView(sy8Var);
-                    break;
-                }
+                xy8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                super.onAnimationEnd(animator);
-                if (sy8Var.getParent() != null) {
-                    ((ViewGroup) sy8Var.getParent()).removeView(sy8Var);
-                    break;
-                }
+                xy8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

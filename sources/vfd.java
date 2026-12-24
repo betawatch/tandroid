@@ -1,184 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class vfd extends Layout {
-    public final ufd a;
+public final /* synthetic */ class vfd implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ kyc c;
+    public final /* synthetic */ String d;
 
-    public vfd(ufd ufdVar) {
-        super(ufdVar.a, wfd.b, Math.max(1, ufdVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = ufdVar;
+    public /* synthetic */ vfd(WalletEngine2 walletEngine2, kyc kycVar, String str) {
+        this.b = walletEngine2;
+        this.c = kycVar;
+        this.d = str;
     }
 
-    @Override // android.text.Layout
-    public final int getBottomPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            ufd ufdVar = this.a;
-            if (i2 >= ufdVar.g.length) {
-                return r2.length - 1;
-            }
-            int i3 = i2 + 1;
-            if (i < ufdVar.e[i3]) {
-                return i2;
-            }
-            i2 = i3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        kyc kycVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$getTransactionByHash$42(str, kycVar);
+                break;
+            default:
+                walletEngine2.lambda$previewSignMessage$10(kycVar, str);
+                break;
         }
     }
 
-    @Override // android.text.Layout
-    public final float getLineLeft(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override // android.text.Layout
-    public final float getLineRight(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineStart(int i) {
-        ufd ufdVar = this.a;
-        return ufdVar.e[Math.max(0, Math.min(i, ufdVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineTop(int i) {
-        ufd ufdVar = this.a;
-        return ufdVar.f[Math.max(0, Math.min(i, ufdVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override // android.text.Layout
-    public final int getOffsetForHorizontal(int i, float f) {
-        ufd ufdVar = this.a;
-        int max = Math.max(0, Math.min(i, ufdVar.g.length - 1));
-        float[] fArr = ufdVar.g[max];
-        int[] iArr = ufdVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
-                    i3 = i5;
-                }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(ufdVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override // android.text.Layout
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override // android.text.Layout
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        ufd ufdVar = this.a;
-        return ufdVar.g[lineForOffset][Math.max(0, Math.min(i - ufdVar.e[lineForOffset], r1.length - 1))];
-    }
-
-    @Override // android.text.Layout
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override // android.text.Layout
-    public final void getSelectionPath(int i, int i2, Path path) {
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
-                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
-                if (primaryHorizontal2 > primaryHorizontal) {
-                    path2 = path;
-                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
-                }
-                i3++;
-                path = path2;
-            }
-        }
-    }
-
-    @Override // android.text.Layout
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas) {
+    public /* synthetic */ vfd(WalletEngine2 walletEngine2, String str, kyc kycVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = kycVar;
     }
 }

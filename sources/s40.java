@@ -1,38 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class s40 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vj2 b;
-    public final /* synthetic */ Exception c;
+import android.app.Activity;
+import android.view.MotionEvent;
 
-    public /* synthetic */ s40(vj2 vj2Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = vj2Var;
-        this.c = exc;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class s40 extends dha {
+    public final /* synthetic */ a50 q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s40(a50 a50Var, Activity activity, h8c h8cVar) {
+        super(h8cVar, activity, false);
+        this.q0 = a50Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        vj2 vj2Var = this.b;
-        switch (b) {
-            case 0:
-                x40 x40Var = (x40) vj2Var.c;
-                String str = spc.a;
-                uc3 uc3Var = ((j94) x40Var).a.s;
-                ok U = uc3Var.U();
-                uc3Var.V(U, 1029, new qc3(U, exc, (byte) 5));
-                break;
-            default:
-                x40 x40Var2 = (x40) vj2Var.c;
-                String str2 = spc.a;
-                uc3 uc3Var2 = ((j94) x40Var2).a.s;
-                ok U2 = uc3Var2.U();
-                uc3Var2.V(U2, 1014, new qc3(U2, exc, (byte) 27));
-                break;
+    @Override // dha
+    public final boolean d(MotionEvent motionEvent) {
+        if (this.q0.z2 != 0) {
+            return false;
         }
+        return super.d(motionEvent);
     }
 }

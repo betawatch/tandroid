@@ -1,63 +1,17 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface o44 {
-    boolean A();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class o44 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile o44 b;
+    public static Class c;
 
-    long a();
-
-    boolean b();
-
-    boolean c();
-
-    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    void e(Object obj, Object obj2);
-
-    int f();
-
-    void g(djc djcVar);
-
-    boolean h();
-
-    void i(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void j(int i);
-
-    boolean k();
-
-    boolean l();
-
-    void m(String str);
-
-    void n();
-
-    float o();
-
-    void p();
-
-    void q(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void r(int i);
-
-    void s(ArrayList arrayList);
-
-    void t();
-
-    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
-
-    void v();
-
-    void w(long j, TLRPC.Document document, String str, boolean z);
-
-    void x(View view, TLRPC.Document document, String str, Object obj, bc7 bc7Var, boolean z, int i);
-
-    void y(long j);
-
-    boolean z();
+    @Override // android.text.Editable.Factory
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        return cls != null ? new u7b(cls, charSequence) : super.newEditable(charSequence);
+    }
 }

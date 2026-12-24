@@ -1,35 +1,45 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class bo6 extends r4d {
+    public static final ho2 d = new ho2((byte) 22);
+    public final v7b b = new v7b();
+    public boolean c = false;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bo6 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fo6 b;
-
-    public /* synthetic */ bo6(fo6 fo6Var, byte b) {
-        this.a = b;
-        this.b = fo6Var;
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        fo6 fo6Var = this.b;
-        switch (b) {
-            case 0:
-                fo6Var.v0.finishFragment();
-                break;
-            case 1:
-                fo6Var.v0.finishFragment();
-                break;
-            case 2:
-                fo6Var.v0.finishFragment();
-                break;
-            default:
-                fo6Var.v0.finishFragment();
-                break;
+    @Override // r4d
+    public final void b() {
+        v7b v7bVar = this.b;
+        int i = v7bVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            ao6 ao6Var = (ao6) v7bVar.b[i2];
+            swd swdVar = ao6Var.l;
+            swdVar.b();
+            swdVar.c = true;
+            n61 n61Var = ao6Var.n;
+            if (n61Var != null) {
+                ao6Var.h(n61Var);
+            }
+            ao6 ao6Var2 = swdVar.a;
+            if (ao6Var2 == null) {
+                w5c.h("No listener register");
+                return;
+            }
+            if (ao6Var2 != ao6Var) {
+                wo6.j("Attempting to unregister the wrong listener");
+                return;
+            }
+            swdVar.a = null;
+            swdVar.d = true;
+            swdVar.b = false;
+            swdVar.c = false;
+            swdVar.e = false;
         }
+        int i3 = v7bVar.c;
+        Object[] objArr = v7bVar.b;
+        for (int i4 = 0; i4 < i3; i4++) {
+            objArr[i4] = null;
+        }
+        v7bVar.c = 0;
     }
 }

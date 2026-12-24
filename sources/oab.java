@@ -1,52 +1,81 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class oab extends FrameLayout {
-    public final jo a;
-    public final ImageView b;
-    public int c;
-    public boolean d;
+public final class oab extends pb5 implements hg4 {
+    public static final /* synthetic */ int w = 0;
+    public final ig4 f;
+    public final fz9 h;
+    public final ob5[] n;
+    public final h8c r;
+    public int s;
 
-    public oab(Context context) {
+    public oab(Context context, h8c h8cVar, fz9 fz9Var) {
         super(context);
-        jo joVar = new jo(context, false, false, false);
-        this.a = joVar;
-        joVar.getDrawable().r(true, true);
-        joVar.setTextSize(bm.M(15.0f));
-        addView(joVar, o6f.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.arrow_more);
-        addView(imageView, o6f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(wi6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight(), p0c.h0);
+        this.f = new ig4(0, this, m93.h, 1600L);
+        this.h = fz9Var;
+        this.r = h8cVar;
+        int i = l8c.Fl;
+        int q1 = l8c.q1(0.09411765f, l8c.u0(i, h8cVar));
+        l8c.q1(0.1254902f, l8c.u0(i, h8cVar));
+        this.e.setColor(q1);
+        this.n = new ob5[]{ob5.c(context, h8cVar, nb5.L, 2131749311), ob5.c(context, h8cVar, nb5.x, 2131749328), ob5.c(context, h8cVar, nb5.O, 2131749309)};
+        int i2 = 0;
+        while (true) {
+            ob5[] ob5VarArr = this.n;
+            if (i2 >= ob5VarArr.length) {
+                ob5VarArr[0].f(true, false);
+                return;
+            } else {
+                this.a.addView(ob5VarArr[i2], mgf.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new v0(this, i2, (byte) 27));
+                i2++;
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            ob5[] ob5VarArr = this.n;
+            ob5VarArr[i2].f(false, true);
+            ob5VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
+        }
+    }
+
+    public final void b() {
+        float f = this.f.f;
+        float Y1 = cn.Y1(f / 3.0f, cn.M(8.0f), getMeasuredWidth() - cn.M(8.0f));
+        float Y12 = cn.Y1((f + 1.0f) / 3.0f, cn.M(8.0f), getMeasuredWidth() - cn.M(8.0f));
+        int measuredHeight = getMeasuredHeight() - cn.M(8.0f);
+        Rect rect = this.c;
+        rect.set((int) Y1, cn.M(8.0f), (int) Y12, measuredHeight);
+        int M = cn.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override // hg4
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        b();
+        invalidate();
+    }
+
+    @Override // hg4
+    public final void v0(float f, int i) {
     }
 }

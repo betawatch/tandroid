@@ -1,51 +1,62 @@
 // default package
 
-import android.widget.FrameLayout;
 import java.io.File;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.ShutterButton;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class q62 implements vva {
-    public File a;
-    public boolean b;
-    public final /* synthetic */ k0c c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout e;
+public final /* synthetic */ class q62 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g72 b;
 
-    public q62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, k0c k0cVar, FrameLayout frameLayout) {
-        this.e = chatAttachAlertPhotoLayout;
-        this.c = k0cVar;
-        this.d = frameLayout;
+    public /* synthetic */ q62(g72 g72Var, byte b) {
+        this.a = b;
+        this.b = g72Var;
     }
 
-    public final void a() {
-        d72 d72Var;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        u22 u22Var = chatAttachAlertPhotoLayout.d;
-        ShutterButton shutterButton = chatAttachAlertPhotoLayout.w0;
-        if (chatAttachAlertPhotoLayout.E0 || (d72Var = chatAttachAlertPhotoLayout.e0) == null || d72Var.getCameraSession() == null) {
-            return;
-        }
-        byte b = 0;
-        if (shutterButton.getState() == wva.b) {
-            chatAttachAlertPhotoLayout.K0();
-            CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.e0.getCameraSession(), false);
-            shutterButton.a(wva.a);
-        } else {
-            if (!chatAttachAlertPhotoLayout.J0) {
-                m0c.x(null, 2131749231, new j41(chatAttachAlertPhotoLayout.e0, this.c), null);
-                return;
-            }
-            e eVar = u22Var.k1;
-            File r0 = bm.r0(null, (eVar instanceof zv1) && ((zv1) eVar).z());
-            boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.e0.getCameraSession().isSameTakePictureOrientation();
-            chatAttachAlertPhotoLayout.e0.getCameraSession().setFlipFront((u22Var.k1 instanceof zv1) || u22Var.Z1 == 2);
-            chatAttachAlertPhotoLayout.E0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.e0.getCameraSessionObject(), new o62(this, r0, isSameTakePictureOrientation, b));
-            chatAttachAlertPhotoLayout.e0.startTakePictureAnimation(true);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        g72 g72Var = this.b;
+        z62 z62Var = (z62) obj;
+        z62 z62Var2 = (z62) obj2;
+        switch (b) {
+            case 0:
+                File file = z62Var.f;
+                if (file != null) {
+                    if (z62Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != z62Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else {
+                        if (isDirectory || g72Var.t0) {
+                            return z62Var.f.getName().compareToIgnoreCase(z62Var2.f.getName());
+                        }
+                        long lastModified = z62Var.f.lastModified();
+                        long lastModified2 = z62Var2.f.lastModified();
+                        if (lastModified == lastModified2) {
+                            return 0;
+                        }
+                        if (lastModified <= lastModified2) {
+                            return 1;
+                        }
+                    }
+                }
+                return -1;
+            default:
+                if (g72Var.t0) {
+                    return z62Var.f.getName().compareToIgnoreCase(z62Var2.f.getName());
+                }
+                long lastModified3 = z62Var.f.lastModified();
+                long lastModified4 = z62Var2.f.lastModified();
+                if (lastModified3 == lastModified4) {
+                    return 0;
+                }
+                return lastModified3 > lastModified4 ? -1 : 1;
         }
     }
 }

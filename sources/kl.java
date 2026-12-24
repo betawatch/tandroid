@@ -1,33 +1,27 @@
 // default package
 
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kl implements PixelCopy.OnPixelCopyFinishedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class kl {
+    public static final kl a;
+    public static final kl b;
+    public static final /* synthetic */ kl[] c;
 
-    public /* synthetic */ kl(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        kl klVar = new kl("STARS", 0);
+        a = klVar;
+        kl klVar2 = new kl("TON", 1);
+        b = klVar2;
+        c = new kl[]{klVar, klVar2};
     }
 
-    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
-    public final void onPixelCopyFinished(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                break;
-            case 1:
-                ((CountDownLatch) obj).countDown();
-                break;
-            default:
-                ((Runnable) obj).run();
-                break;
-        }
+    public static kl valueOf(String str) {
+        return (kl) Enum.valueOf(kl.class, str);
+    }
+
+    public static kl[] values() {
+        return (kl[]) c.clone();
     }
 }

@@ -1,202 +1,104 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.v;
+import android.app.Activity;
+import android.content.ContextWrapper;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hg6 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class hg6 {
+    protected final lg6 mLifecycleFragment;
 
-    public /* synthetic */ hg6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hg6(lg6 lg6Var) {
+        this.mLifecycleFragment = lg6Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((wg6) obj).invalidate();
-                break;
-            case 1:
-                pg6 pg6Var = (pg6) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                Drawable drawable = pg6Var.e;
-                if (drawable != null) {
-                    drawable.setAlpha((int) (bm.V1(pg6Var.f, 1.0f, floatValue) * 255.0f));
-                    pg6Var.h.invalidate();
-                    break;
+    public static lg6 getFragment(gg6 gg6Var) {
+        kxd kxdVar;
+        ege egeVar;
+        Activity activity = gg6Var.a;
+        if (!(activity instanceof hy4)) {
+            WeakHashMap weakHashMap = kxd.b;
+            WeakReference weakReference = (WeakReference) weakHashMap.get(activity);
+            if (weakReference != null && (kxdVar = (kxd) weakReference.get()) != null) {
+                return kxdVar;
+            }
+            try {
+                kxd kxdVar2 = (kxd) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
+                if (kxdVar2 == null || kxdVar2.isRemoving()) {
+                    kxdVar2 = new kxd();
+                    activity.getFragmentManager().beginTransaction().add(kxdVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
                 }
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pg6 pg6Var2 = (pg6) ((xx4) obj).b;
-                Drawable drawable2 = pg6Var2.e;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (bm.V1(1.0f, pg6Var2.f, floatValue2) * 255.0f));
-                    pg6Var2.h.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                ((ck6) obj).w0();
-                break;
-            case 4:
-                ((rm8) obj).L.f0.invalidate();
-                break;
-            case 5:
-                re7 re7Var = (re7) obj;
-                re7Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                re7Var.invalidate();
-                break;
-            case 6:
-                ((dr7) obj).invalidate();
-                break;
-            case 7:
-                fy7 fy7Var = (fy7) obj;
-                fy7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                fy7Var.invalidate();
-                break;
-            case 8:
-                f58 f58Var = (f58) obj;
-                f58Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f58Var.invalidate();
-                break;
-            case 9:
-                v58 v58Var = (v58) obj;
-                v58Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v58Var.invalidate();
-                break;
-            case 10:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                passcodeActivity.w.setAlpha(floatValue3);
-                passcodeActivity.w.setTranslationY((1.0f - floatValue3) * bm.M(230.0f) * 0.75f);
-                passcodeActivity.fragmentView.requestLayout();
-                break;
-            case 11:
-                n98 n98Var = ((g98) obj).d;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n98Var.b0 = floatValue4;
-                n98Var.h(floatValue4);
-                break;
-            case 12:
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                TextView[] textViewArr = ((sg8) obj).c;
-                textViewArr[0].setAlpha(floatValue5);
-                float f = 1.0f - floatValue5;
-                textViewArr[0].setTranslationY((-bm.M(4.0f)) * f);
-                textViewArr[1].setAlpha(f);
-                textViewArr[1].setTranslationY(floatValue5 * bm.M(4.0f));
-                break;
-            case 13:
-                ((li8) obj).c();
-                break;
-            case 14:
-                PhotoViewer photoViewer = ((um8) obj).d;
-                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.U1.invalidate();
-                break;
-            case 15:
-                PhotoViewer photoViewer2 = ((um8) obj).d;
-                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer2.U1.invalidate();
-                break;
-            case 16:
-                ((PhotoViewer) ((wm8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
-                break;
-            case 17:
-                PhotoViewer photoViewer3 = ((v) obj).r;
-                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer3.I0();
-                break;
-            case 18:
-                ((ln8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 19:
-                qo8 qo8Var = (qo8) obj;
-                qo8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qo8Var.f();
-                break;
-            case 20:
-                bp8 bp8Var = (bp8) obj;
-                bp8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bp8Var.invalidate();
-                break;
-            case 21:
-                so2 so2Var = (so2) obj;
-                so2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                so2Var.invalidate();
-                break;
-            case 22:
-                cv8 cv8Var = (cv8) obj;
-                cv8Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv8Var.n.invalidate();
-                av8 av8Var = cv8Var.r;
-                if (av8Var != null) {
-                    av8Var.invalidate();
-                    break;
-                }
-                break;
-            case 23:
-                yw8 yw8Var = (yw8) obj;
-                yw8Var.getClass();
-                yw8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yw8Var.e();
-                break;
-            case 24:
-                xw8 xw8Var = (xw8) obj;
-                xw8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw8Var.invalidate();
-                break;
-            case 25:
-                byc bycVar = (byc) obj;
-                bycVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
-                qy8 qy8Var = bycVar.c;
-                qy8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M * bycVar.F));
-                qy8Var.requestLayout();
-                break;
-            case 26:
-                ProfileActivity profileActivity = ((o09) obj).l2;
-                RectF rectF = ProfileActivity.g7;
-                profileActivity.W3();
-                break;
-            case 27:
-                ((r09) obj).G.a.invalidate();
-                break;
-            case 28:
-                p29 p29Var = (p29) obj;
-                float[] fArr = p29Var.n;
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                p29Var.G = animatedFraction;
-                p29Var.e(true, bm.W1(animatedFraction, fArr));
-                break;
-            default:
-                q29 q29Var = (q29) obj;
-                float W1 = bm.W1(valueAnimator.getAnimatedFraction(), q29Var.e);
-                ProfileActivity profileActivity2 = q29Var.n;
-                kxa kxaVar = profileActivity2.U0;
-                if (kxaVar != null && !profileActivity2.q2) {
-                    float f2 = 1.0f - W1;
-                    kxaVar.setScaleX(f2);
-                    profileActivity2.U0.setScaleY(f2);
-                    profileActivity2.U0.setAlpha(f2);
-                }
-                q29Var.setScaleX(W1);
-                q29Var.setScaleY(W1);
-                q29Var.setAlpha(W1);
-                break;
+                weakHashMap.put(activity, new WeakReference(kxdVar2));
+                return kxdVar2;
+            } catch (ClassCastException e) {
+                hv3.f("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e);
+                return null;
+            }
         }
+        hy4 hy4Var = (hy4) activity;
+        WeakHashMap weakHashMap2 = ege.p0;
+        iz4 s = hy4Var.s();
+        WeakHashMap weakHashMap3 = ege.p0;
+        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(hy4Var);
+        if (weakReference2 != null && (egeVar = (ege) weakReference2.get()) != null) {
+            return egeVar;
+        }
+        try {
+            ege egeVar2 = (ege) s.D("SLifecycleFragmentImpl");
+            if (egeVar2 == null || egeVar2.x) {
+                egeVar2 = new ege();
+                eg0 eg0Var = new eg0(s);
+                eg0Var.f(0, egeVar2, "SLifecycleFragmentImpl");
+                eg0Var.e(true, true);
+            }
+            weakHashMap3.put(hy4Var, new WeakReference(egeVar2));
+            return egeVar2;
+        } catch (ClassCastException e2) {
+            hv3.f("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e2);
+            return null;
+        }
+    }
+
+    public Activity getActivity() {
+        Activity e = this.mLifecycleFragment.e();
+        zkf.h(e);
+        return e;
+    }
+
+    public abstract void onStop();
+
+    public void onDestroy() {
+    }
+
+    public void onResume() {
+    }
+
+    public void onStart() {
+    }
+
+    public void onCreate(Bundle bundle) {
+    }
+
+    public void onSaveInstanceState(Bundle bundle) {
+    }
+
+    public void onActivityResult(int i, int i2, Intent intent) {
+    }
+
+    public static lg6 getFragment(Activity activity) {
+        return getFragment(new gg6(activity));
+    }
+
+    public static lg6 getFragment(ContextWrapper contextWrapper) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 }

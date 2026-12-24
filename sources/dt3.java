@@ -1,44 +1,27 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ it3 b;
-    public final /* synthetic */ File c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class dt3 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public /* synthetic */ dt3(it3 it3Var, File file, byte b) {
-        this.a = b;
-        this.b = it3Var;
-        this.c = file;
+    public dt3(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.isEmpty() ? str : yz6.m(str, "/", str2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        it3 it3Var = this.b;
-        switch (b) {
-            case 0:
-                if (it3Var.c && it3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), it3Var.getContext(), 1, null, null, new et3(it3Var, (byte) 1));
-                    break;
-                }
-                break;
-            case 1:
-                it3Var.r.c(file);
-                if (it3Var.c && it3Var.r != null) {
-                    bm.g3(new dt3(it3Var, file, b2));
-                    break;
-                }
-                break;
-            default:
-                MediaController.b0(file.getAbsolutePath(), it3Var.getContext(), 0, null, null, new et3(it3Var, (byte) 2));
-                break;
-        }
+    public final boolean a() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b) && TextUtils.isEmpty(this.c);
+    }
+
+    public dt3(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

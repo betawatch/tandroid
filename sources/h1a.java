@@ -1,41 +1,14 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h1a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y1a b;
-
-    public /* synthetic */ h1a(y1a y1aVar, byte b) {
-        this.a = b;
-        this.b = y1aVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        y1a y1aVar = this.b;
-        switch (b) {
-            case 0:
-                y1aVar.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                y1aVar.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                y1aVar.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y1aVar.f.requestLayout();
-                break;
-            default:
-                y1aVar.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dxa dxaVar = y1aVar.F;
-                if (dxaVar.getTitleTextView() != null) {
-                    dxaVar.getTitleTextView().invalidate();
-                    break;
-                }
-                break;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class h1a {
+    public StaticLayout a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public float f;
 }

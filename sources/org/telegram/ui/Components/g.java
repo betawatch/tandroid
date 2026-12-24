@@ -2,16 +2,12 @@ package org.telegram.ui.Components;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.concurrent.ExecutorService;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class g implements Runnable {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -20,178 +16,144 @@ public final class g implements Runnable {
         this.a = chatActivityEnterView;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x0166, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x00a2, code lost:
     
-        if (rq3.b() != false) goto L81;
+        if (r5 != false) goto L38;
      */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0090  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        fc7 threadMessage;
-        ue3 w0;
-        boolean z;
-        int i;
+        fi7 threadMessage;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        a aVar = chatActivityEnterView.a1;
-        Activity activity = chatActivityEnterView.D3;
-        xz1 xz1Var = chatActivityEnterView.O3;
-        if (xz1Var == null || activity == null) {
+        a22 a22Var = chatActivityEnterView.R3;
+        if (a22Var == null || chatActivityEnterView.G3 == null) {
             return;
         }
-        xz1Var.p();
-        chatActivityEnterView.x4 = true;
-        chatActivityEnterView.w4 = false;
-        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
+        a22Var.m();
+        ChatActivityEnterView chatActivityEnterView2 = this.a;
+        chatActivityEnterView2.A4 = true;
+        chatActivityEnterView2.z4 = false;
+        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView2.c2;
         if (slideTextView != null) {
             slideTextView.setAlpha(1.0f);
-            chatActivityEnterView.Z1.setTranslationY(0.0f);
+            this.a.c2.setTranslationY(0.0f);
         }
-        chatActivityEnterView.R3 = null;
-        chatActivityEnterView.Q3 = null;
-        if (chatActivityEnterView.d1) {
+        ChatActivityEnterView chatActivityEnterView3 = this.a;
+        chatActivityEnterView3.U3 = null;
+        chatActivityEnterView3.T3 = null;
+        boolean z = chatActivityEnterView3.g1;
+        Activity activity = chatActivityEnterView3.G3;
+        if (z) {
             boolean z2 = activity.checkSelfPermission("android.permission.RECORD_AUDIO") == 0;
-            boolean z3 = activity.checkSelfPermission("android.permission.CAMERA") == 0;
+            boolean z3 = this.a.G3.checkSelfPermission("android.permission.CAMERA") == 0;
+            int i = 2;
             if (z2) {
                 if (z3) {
-                    chatActivityEnterView.O3.u1(0, 0, 0, 0L, 0L, true);
-                    if (chatActivityEnterView.u3) {
+                    this.a.g3(false);
+                    this.a.R3.w1(0, 0, 0, 0L, 0L, true);
+                    ChatActivityEnterView chatActivityEnterView4 = this.a;
+                    if (chatActivityEnterView4.x3) {
                         return;
                     }
-                    chatActivityEnterView.u3 = true;
-                    chatActivityEnterView.C2(0, true);
-                    ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-                    if (recordCircle != null) {
-                        recordCircle.I = 0.5f;
-                        recordCircle.J = false;
+                    chatActivityEnterView4.x3 = true;
+                    if (chatActivityEnterView4.u7 == 3) {
+                        chatActivityEnterView4.u7 = (byte) 2;
                     }
-                    e02 e02Var = chatActivityEnterView.Z0;
-                    if (e02Var != null) {
-                        e02Var.a = false;
-                        e02Var.d = 0L;
-                        e02Var.e = 0L;
-                        e02Var.h = 0L;
-                        e02Var.n = 0L;
-                        e02Var.b = false;
+                    chatActivityEnterView4.K2(0, true);
+                    ChatActivityEnterView chatActivityEnterView5 = this.a;
+                    ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView5.F2;
+                    if (recordCircle != null) {
+                        boolean o3 = chatActivityEnterView5.o3();
+                        recordCircle.L = o3 ? 1.0f : 0.5f;
+                        recordCircle.M = o3;
+                    }
+                    j22 j22Var = this.a.c1;
+                    if (j22Var != null) {
+                        j22Var.a = false;
+                        j22Var.d = 0L;
+                        j22Var.e = 0L;
+                        j22Var.h = 0L;
+                        j22Var.n = 0L;
+                        j22Var.b = false;
                         return;
                     }
                     return;
                 }
-            } else if (!z3) {
-                i = 2;
-                String[] strArr = new String[i];
-                if (!z2) {
-                    strArr[0] = "android.permission.CAMERA";
-                } else if (z3) {
-                    strArr[0] = "android.permission.RECORD_AUDIO";
-                } else {
-                    strArr[0] = "android.permission.RECORD_AUDIO";
-                    strArr[1] = "android.permission.CAMERA";
-                }
-                activity.requestPermissions(strArr, xw7.f2);
-                return;
             }
             i = 1;
-            String[] strArr2 = new String[i];
-            if (!z2) {
+            String[] strArr = new String[i];
+            if (z2) {
+                strArr[0] = "android.permission.CAMERA";
+            } else if (z3) {
+                strArr[0] = "android.permission.RECORD_AUDIO";
+            } else {
+                strArr[0] = "android.permission.RECORD_AUDIO";
+                strArr[1] = "android.permission.CAMERA";
             }
-            activity.requestPermissions(strArr2, xw7.f2);
+            this.a.G3.requestPermissions(strArr, j38.f2);
             return;
         }
-        if (activity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-            activity.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 3);
+        int checkSelfPermission = activity.checkSelfPermission("android.permission.RECORD_AUDIO");
+        ChatActivityEnterView chatActivityEnterView6 = this.a;
+        if (checkSelfPermission != 0) {
+            chatActivityEnterView6.G3.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 3);
             return;
         }
-        if (chatActivityEnterView.l1) {
-            chatActivityEnterView.r0(false, false);
-            chatActivityEnterView.s3 = -1.0f;
-            chatActivityEnterView.u3 = true;
-            chatActivityEnterView.C2(0, true);
-            chatActivityEnterView.m0();
-            ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView.C2;
+        if (chatActivityEnterView6.o1) {
+            chatActivityEnterView6.r0(false, false);
+            chatActivityEnterView6.v3 = -1.0f;
+            chatActivityEnterView6.x3 = true;
+            chatActivityEnterView6.K2(0, true);
+            chatActivityEnterView6.n0();
+            ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView6.F2;
             if (recordCircle2 != null) {
-                recordCircle2.J = true;
+                recordCircle2.M = true;
             }
-            zz1 zz1Var = chatActivityEnterView.a2;
-            if (zz1Var != null) {
-                zz1Var.e = false;
+            f22 f22Var = chatActivityEnterView6.d2;
+            if (f22Var != null) {
+                f22Var.e = false;
             }
-            aVar.getParent().requestDisallowInterceptTouchEvent(true);
-            chatActivityEnterView.D0().M(true);
+            chatActivityEnterView6.d1.getParent().requestDisallowInterceptTouchEvent(true);
+            chatActivityEnterView6.F0().M(true);
             return;
         }
-        chatActivityEnterView.O3.j0(1);
-        if (DictationAsr.a0() && (w0 = DictationAsr.w0(iq3.f(chatActivityEnterView.getContext(), chatActivityEnterView.R, chatActivityEnterView.F3))) != null) {
-            np3 np3Var = (np3) w0.b;
-            if (DictationAsr.N(np3Var) || !DictationAsr.M()) {
-                long currentTimeMillis = System.currentTimeMillis();
-                SharedPreferences e1 = pk7.e1();
-                StringBuilder sb = new StringBuilder("tinyasr_checked_");
-                sb.append(np3Var.a);
-                boolean z4 = currentTimeMillis - e1.getLong(sb.toString(), 0L) > 86400000;
-                if (DictationAsr.N(np3Var)) {
-                    if (!np3Var.l) {
-                        np3Var.l = true;
-                        DictationAsr.e.execute(new xo3(np3Var, (byte) 1));
-                    }
-                    if (!z4) {
-                        if (DictationAsr.X() && !new File(DictationAsr.D(), "tinypar.tpar").exists() && rq3.b()) {
-                            DictationAsr.H(false);
-                        }
-                    }
-                    DictationAsr.F(np3Var, false);
-                }
-            }
-            Context context = chatActivityEnterView.getContext();
-            ExecutorService executorService = DictationLid.a;
-            if (DictationAsr.R()) {
-                np3[] k0 = DictationAsr.k0();
-                int length = k0.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length) {
-                        z = false;
-                        break;
-                    }
-                    np3 np3Var2 = k0[i2];
-                    if (DictationAsr.N(np3Var2) && DictationAsr.V(np3Var2)) {
-                        z = true;
-                        break;
-                    }
-                    i2++;
-                }
-                DictationLid.a(context, z, true);
-            }
+        chatActivityEnterView6.R3.v0(1);
+        Context context = this.a.getContext();
+        ChatActivityEnterView chatActivityEnterView7 = this.a;
+        Utilities.e.b(new i12((Object) context, chatActivityEnterView7.U, chatActivityEnterView7.I3, (byte) 0));
+        ChatActivityEnterView chatActivityEnterView8 = this.a;
+        chatActivityEnterView8.v3 = -1.0f;
+        a22 a22Var2 = chatActivityEnterView8.R3;
+        TL_stories.StoryItem y0 = a22Var2 != null ? a22Var2.y0() : null;
+        MediaController x = MediaController.x();
+        ChatActivityEnterView chatActivityEnterView9 = this.a;
+        int i2 = chatActivityEnterView9.U;
+        long j = chatActivityEnterView9.I3;
+        fi7 fi7Var = chatActivityEnterView9.L3;
+        threadMessage = chatActivityEnterView9.getThreadMessage();
+        ChatActivityEnterView chatActivityEnterView10 = this.a;
+        int i3 = chatActivityEnterView10.y3;
+        yx1 yx1Var = chatActivityEnterView10.H3;
+        x.w0(i2, j, fi7Var, threadMessage, y0, i3, true, yx1Var != null ? yx1Var.e7() : null, this.a.getSendMonoForumPeerId(), this.a.getSendMessageSuggestionParams());
+        ChatActivityEnterView chatActivityEnterView11 = this.a;
+        chatActivityEnterView11.x3 = true;
+        chatActivityEnterView11.K2(0, true);
+        j22 j22Var2 = this.a.c1;
+        if (j22Var2 != null) {
+            j22Var2.b(0L);
         }
-        chatActivityEnterView.s3 = -1.0f;
-        xz1 xz1Var2 = chatActivityEnterView.O3;
-        TL_stories.StoryItem o0 = xz1Var2 != null ? xz1Var2.o0() : null;
-        MediaController y = MediaController.y();
-        int i3 = chatActivityEnterView.R;
-        long j = chatActivityEnterView.F3;
-        fc7 fc7Var = chatActivityEnterView.I3;
-        threadMessage = chatActivityEnterView.getThreadMessage();
-        int i4 = chatActivityEnterView.v3;
-        zv1 zv1Var = chatActivityEnterView.E3;
-        y.w0(i3, j, fc7Var, threadMessage, o0, i4, true, zv1Var != null ? zv1Var.W6() : null, chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
-        chatActivityEnterView.u3 = true;
-        chatActivityEnterView.C2(0, true);
-        e02 e02Var2 = chatActivityEnterView.Z0;
-        if (e02Var2 != null) {
-            e02Var2.a(0L);
+        ChatActivityEnterView chatActivityEnterView12 = this.a;
+        f22 f22Var2 = chatActivityEnterView12.d2;
+        if (f22Var2 != null) {
+            f22Var2.e = false;
         }
-        zz1 zz1Var2 = chatActivityEnterView.a2;
-        if (zz1Var2 != null) {
-            zz1Var2.e = false;
-        }
-        aVar.getParent().requestDisallowInterceptTouchEvent(true);
-        ChatActivityEnterView.RecordCircle recordCircle3 = chatActivityEnterView.C2;
+        chatActivityEnterView12.d1.getParent().requestDisallowInterceptTouchEvent(true);
+        ChatActivityEnterView.RecordCircle recordCircle3 = this.a.F2;
         if (recordCircle3 != null) {
-            recordCircle3.I = 1.0f;
-            recordCircle3.J = true;
+            recordCircle3.L = 1.0f;
+            recordCircle3.M = true;
         }
     }
 }

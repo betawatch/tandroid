@@ -1,63 +1,174 @@
 // default package
 
-import android.view.View;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x46 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y56 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class x46 extends AbstractList implements RandomAccess, Serializable {
+    public final int[] a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ x46(y56 y56Var, byte b) {
-        this.a = b;
-        this.b = y56Var;
+    public x46(int i, int i2, int[] iArr) {
+        this.a = iArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 0;
-        byte b3 = 1;
-        y56 y56Var = this.b;
-        switch (b) {
-            case 0:
-                if (!y56Var.u0) {
-                    y56Var.z0(0);
-                    break;
-                } else {
-                    y56Var.o0(null, true);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return false;
+        }
+        int intValue = ((Integer) obj).intValue();
+        int i = this.b;
+        while (true) {
+            if (i >= this.c) {
+                i = -1;
+                break;
+            }
+            if (this.a[i] == intValue) {
+                break;
+            }
+            i++;
+        }
+        return i != -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof x46)) {
+            return super.equals(obj);
+        }
+        x46 x46Var = (x46) obj;
+        int size = size();
+        if (x46Var.size() != size) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (this.a[this.b + i] != x46Var.a[x46Var.b + i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        alf.j(i, size());
+        return Integer.valueOf(this.a[this.b + i]);
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = this.b; i2 < this.c; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            int i2 = i;
+            while (true) {
+                if (i2 >= this.c) {
+                    i2 = -1;
                     break;
                 }
-            case 1:
-                int i = y56Var.H0;
-                y56Var.z0(1);
-                y56Var.postDelayed(new b56(y56Var, b3), 350L);
-                m56 m56Var = new m56(y56Var, y56Var.getContext(), y56Var.s1);
-                y56Var.C1 = m56Var;
-                m56Var.u1 = new e56(y56Var);
-                m56Var.F0(new w22(y56Var, (byte) 4));
-                m56Var.setOnDismissListener(new g56(y56Var, m56Var, i, b2));
-                m56Var.show();
-                y56Var.l0(true);
-                break;
-            case 2:
-                y56Var.a0();
-                o8 o8Var = y56Var.t1;
-                if (o8Var != null && o8Var.isShowing()) {
-                    y56Var.t1.d(true);
+                if (this.a[i2] == intValue) {
                     break;
                 }
-                break;
-            case 3:
-                y56Var.i0();
-                break;
-            default:
-                y56Var.z0(2);
-                if (!(y56Var.t0 instanceof hyb)) {
-                    y56Var.Z(true);
+                i2++;
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int i;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i2 = this.c;
+            while (true) {
+                i2--;
+                i = this.b;
+                if (i2 < i) {
+                    i2 = -1;
                     break;
                 }
-                break;
+                if (this.a[i2] == intValue) {
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        Integer num = (Integer) obj;
+        alf.j(i, size());
+        int i2 = this.b + i;
+        int[] iArr = this.a;
+        int i3 = iArr[i2];
+        num.getClass();
+        iArr[i2] = num.intValue();
+        return Integer.valueOf(i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c - this.b;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final List subList(int i, int i2) {
+        alf.n(i, i2, size());
+        if (i == i2) {
+            return Collections.EMPTY_LIST;
+        }
+        int i3 = this.b;
+        return new x46(i + i3, i3 + i2, this.a);
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(size() * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        int i = this.b;
+        sb.append(iArr[i]);
+        while (true) {
+            i++;
+            if (i >= this.c) {
+                sb.append(']');
+                return sb.toString();
+            }
+            sb.append(", ");
+            sb.append(iArr[i]);
         }
     }
 }

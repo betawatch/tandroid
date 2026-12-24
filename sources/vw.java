@@ -1,35 +1,161 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class vw {
-    public long a;
-    public Bitmap b;
+public final class vw extends View implements l6c, dy {
+    public final iv5 a;
+    public final dz b;
+    public ay c;
+    public TL_iv.pageBlockKicker d;
+    public int e;
+    public int f;
 
-    public static vw a(VideoPlayerHolderBase videoPlayerHolderBase, uw uwVar) {
-        vw vwVar = new vw();
-        vwVar.a = videoPlayerHolderBase.getCurrentPosition();
-        if (videoPlayerHolderBase.firstFrameRendered) {
-            TextureView textureView = uwVar.n;
-            TextureView textureView2 = uwVar.n;
-            if (textureView != null && textureView.getSurfaceTexture() != null) {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    Surface surface = new Surface(textureView2.getSurfaceTexture());
-                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    bm.z0(surface, createBitmap);
-                    surface.release();
-                    vwVar.b = createBitmap;
-                    return vwVar;
-                }
-                vwVar.b = textureView2.getBitmap();
-            }
+    public vw(Activity activity, iv5 iv5Var, dz dzVar) {
+        super(activity);
+        this.a = iv5Var;
+        this.b = dzVar;
+    }
+
+    @Override // l6c
+    public final void g(ArrayList arrayList) {
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            arrayList.add(ayVar);
         }
-        return vwVar;
+    }
+
+    @Override // dy
+    public int getBoundLeft() {
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return -1;
+        }
+        return j19.i(this.a, 18.0f, ayVar.m() + ayVar.s);
+    }
+
+    @Override // dy
+    public int getBoundRight() {
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return -1;
+        }
+        return j19.D(this.a, 18.0f, ayVar.n() + ayVar.s);
+    }
+
+    @Override // dy
+    public int getLastLineBoundRight() {
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return -1;
+        }
+        return j19.D(this.a, 18.0f, ayVar.o() + ayVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return j19.a(this);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.k(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.h(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d == null || this.c == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(this.e, this.f);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, ayVar)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        vw vwVar;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        iv5 iv5Var = this.a;
+        iv5Var.getClass();
+        this.e = cn.M(18.0f);
+        TL_iv.pageBlockKicker pageblockkicker = this.d;
+        if (pageblockkicker != null) {
+            if (pageblockkicker.first) {
+                this.f = cn.M(16.0f);
+                i3 = cn.M(8.0f);
+            } else {
+                this.f = cn.M(8.0f);
+                i3 = 0;
+            }
+            TL_iv.RichText richText = this.d.text;
+            iv5 iv5Var2 = this.a;
+            int i4 = j19.i(iv5Var2, 36.0f, size);
+            int i5 = this.f;
+            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
+            dz dzVar = this.b;
+            vwVar = this;
+            ay n = o.n(iv5Var2, vwVar, null, richText, i4, i5, pageblockkicker2, (dzVar == null || !dzVar.K) ? Layout.Alignment.ALIGN_NORMAL : ekb.a(), 0, this.b);
+            vwVar.c = n;
+            if (n != null) {
+                iv5Var.getClass();
+                i3 += vwVar.c.d.getHeight() + cn.M(16.0f);
+                ay ayVar = vwVar.c;
+                ayVar.s = vwVar.e;
+                ayVar.w = vwVar.f;
+            }
+        } else {
+            vwVar = this;
+            i3 = 1;
+        }
+        vwVar.setMeasuredDimension(size, i3);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
+        this.d = pageblockkicker;
+        requestLayout();
     }
 }

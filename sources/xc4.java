@@ -1,43 +1,26 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class xc4 {
-    public final View a;
-    public final Bitmap b;
-    public boolean c;
-    public final Paint d = new Paint(2);
-    public float e;
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-    public xc4(View view, Bitmap bitmap) {
-        this.a = view;
-        this.b = bitmap;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xc4(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public static xc4 a(View view) {
-        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return null;
-        }
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (width <= 0 || height <= 0 || width * height > 4000000) {
-            return null;
-        }
-        try {
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            float alpha = view.getAlpha();
-            view.setAlpha(1.0f);
-            view.draw(canvas);
-            view.setAlpha(alpha);
-            return new xc4(view, createBitmap);
-        } catch (Throwable unused) {
-            return null;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public xc4(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

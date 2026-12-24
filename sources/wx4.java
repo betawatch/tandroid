@@ -1,29 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class wx4 implements vmc {
+    public final vmc a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wx4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jn0 b;
-
-    public /* synthetic */ wx4(jn0 jn0Var, byte b) {
-        this.a = b;
-        this.b = jn0Var;
+    public wx4(vmc vmcVar) {
+        this.a = vmcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jn0 jn0Var = this.b;
-        switch (b) {
-            case 0:
-                ((hy4) jn0Var.c).invalidate();
-                break;
-            default:
-                ((hy4) jn0Var.c).invalidate();
-                break;
-        }
+    @Override // vmc
+    public void a(long j, int i, int i2, int i3, umc umcVar) {
+        this.a.a(j, i, i2, i3, umcVar);
+    }
+
+    @Override // vmc
+    public void b(ye8 ye8Var, int i, int i2) {
+        this.a.b(ye8Var, i, i2);
+    }
+
+    @Override // vmc
+    public int c(ec3 ec3Var, int i, boolean z) {
+        return this.a.c(ec3Var, i, z);
+    }
+
+    @Override // vmc
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override // vmc
+    public void e(int i, ye8 ye8Var) {
+        this.a.e(i, ye8Var);
+    }
+
+    @Override // vmc
+    public int f(ec3 ec3Var, int i, boolean z) {
+        return this.a.f(ec3Var, i, z);
+    }
+
+    @Override // vmc
+    public void g(ix4 ix4Var) {
+        this.a.g(ix4Var);
     }
 }

@@ -1,35 +1,43 @@
 // default package
 
-import android.animation.TimeInterpolator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class wn implements TimeInterpolator {
-    public int[] a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wn extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ co b;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        float f2;
-        int i = (int) ((f * this.c) + 0.5f);
-        int i2 = this.b;
-        int[] iArr = this.a;
-        int i3 = 0;
-        while (true) {
-            if (i3 < i2) {
-                int i4 = iArr[i3];
-                if (i < i4) {
-                    f2 = i / this.c;
+    public /* synthetic */ wn(co coVar, byte b) {
+        this.a = b;
+        this.b = coVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        Runnable runnable;
+        Runnable runnable2;
+        byte b = this.a;
+        co coVar = this.b;
+        switch (b) {
+            case 0:
+                coVar.scaleAnimator = null;
+                co.lockPositionChanging = false;
+                break;
+            case 1:
+                coVar.scaleAnimator = null;
+                runnable = coVar.removedAction;
+                if (runnable != null) {
+                    runnable2 = coVar.removedAction;
+                    runnable2.run();
+                    coVar.removedAction = null;
                     break;
                 }
-                i -= i4;
-                i3++;
-            } else {
-                f2 = 0.0f;
                 break;
-            }
+            default:
+                coVar.moveAnimator = null;
+                break;
         }
-        return (i3 / i2) + f2;
     }
 }

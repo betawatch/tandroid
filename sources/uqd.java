@@ -1,37 +1,74 @@
 // default package
 
-import android.util.Log;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class uqd extends lpd {
-    public final /* synthetic */ byte i;
+public class uqd extends bsf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uqd(on9 on9Var, String str, Object obj, byte b) {
-        super(on9Var, str, obj);
-        this.i = b;
+    public uqd(Window window, eg9 eg9Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    @Override // lpd
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (s0g.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (s0g.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    @Override // bsf
+    public final void a() {
+        this.a.hide(519);
+    }
+
+    @Override // bsf
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
+    }
+
+    @Override // bsf
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
+    }
+
+    @Override // bsf
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override // bsf
+    public final void e(boolean z) {
+        if (z) {
+            h(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            i(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
         }
+    }
+
+    @Override // bsf
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(TLObject.FLAG_12);
+    }
+
+    @Override // bsf
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

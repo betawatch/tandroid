@@ -1,32 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sv1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp7 b;
+public final class sv1 extends wt8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ yx1 c;
 
-    public /* synthetic */ sv1(cp7 cp7Var, byte b) {
-        this.a = b;
-        this.b = cp7Var;
+    public sv1(yx1 yx1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = yx1Var;
+        this.a = arrayList;
+        this.b = zArr;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cp7 cp7Var = this.b;
-        switch (b) {
-            case 0:
-                cp7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                cp7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                cp7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // wt8, cu8
+    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (!this.b[size]) {
+                arrayList.remove(size);
+            }
         }
+        this.c.Jb(i2, arrayList, z, z2);
+    }
+
+    @Override // wt8, cu8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // wt8, cu8
+    public final zz5 k(int i) {
+        return null;
+    }
+
+    @Override // wt8, cu8
+    public final boolean w(int i) {
+        return this.b[i];
+    }
+
+    @Override // wt8, cu8
+    public final int D(int i, n0d n0dVar) {
+        return i;
     }
 }

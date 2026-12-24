@@ -1,51 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class opd extends wpd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ wpd w;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public opd(wpd wpdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = wpdVar;
-        this.r = i;
-        this.s = i2;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface opd {
+    void V();
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xof.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
+    View X();
 
-    @Override // oid
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
+    void q(rqd rqdVar);
 
-    @Override // oid
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // oid
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // wpd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final wpd subList(int i, int i2) {
-        xof.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
-    }
+    void z();
 }

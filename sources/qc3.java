@@ -1,116 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.io.InputStream;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qc3 implements gf6 {
-    public final /* synthetic */ byte a;
+public final class qc3 extends InputStream {
+    public final mc3 a;
+    public final sc3 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    @Override // gf6
-    public final void invoke(Object obj) {
-        pk pkVar = (pk) obj;
-        switch (this.a) {
-            case 0:
-                pkVar.getClass();
-                break;
-            case 1:
-                pkVar.getClass();
-                break;
-            case 2:
-                pkVar.getClass();
-                break;
-            case 3:
-                pkVar.getClass();
-                break;
-            case 4:
-                pkVar.getClass();
-                break;
-            case 5:
-                pkVar.getClass();
-                break;
-            case 6:
-                pkVar.getClass();
-                break;
-            case 7:
-                pkVar.getClass();
-                break;
-            case 8:
-                pkVar.getClass();
-                break;
-            case 9:
-                pkVar.getClass();
-                break;
-            case 10:
-                pkVar.getClass();
-                break;
-            case 11:
-                pkVar.getClass();
-                break;
-            case 12:
-                pkVar.getClass();
-                break;
-            case 13:
-                pkVar.getClass();
-                break;
-            case 14:
-                pkVar.getClass();
-                break;
-            case 15:
-                pkVar.getClass();
-                break;
-            case 16:
-                pkVar.getClass();
-                break;
-            case 17:
-                pkVar.getClass();
-                break;
-            case 18:
-                pkVar.getClass();
-                break;
-            case 19:
-                pkVar.getClass();
-                break;
-            case 20:
-                pkVar.getClass();
-                break;
-            case 21:
-                pkVar.getClass();
-                break;
-            case 22:
-                pkVar.getClass();
-                break;
-            case 23:
-                pkVar.getClass();
-                break;
-            case 24:
-                pkVar.getClass();
-                break;
-            case 25:
-                pkVar.getClass();
-                break;
-            case 26:
-                pkVar.getClass();
-                break;
-            case 27:
-                pkVar.getClass();
-                break;
-            case 28:
-                pkVar.getClass();
-                break;
-            default:
-                pkVar.getClass();
-                break;
+    public qc3(mc3 mc3Var, sc3 sc3Var) {
+        this.a = mc3Var;
+        this.b = sc3Var;
+    }
+
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
         }
+        this.a.close();
+        this.e = true;
     }
 
-    public /* synthetic */ qc3(ok okVar, int i, byte b) {
-        this.a = b;
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        alf.q(!this.e);
+        boolean z = this.d;
+        mc3 mc3Var = this.a;
+        if (!z) {
+            mc3Var.open(this.b);
+            this.d = true;
+        }
+        int read = mc3Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
     }
 
-    public /* synthetic */ qc3(ok okVar, byte b) {
-        this.a = b;
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
     }
 
-    public /* synthetic */ qc3(ok okVar, String str, long j, long j2) {
-        this.a = (byte) 6;
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

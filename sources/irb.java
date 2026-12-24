@@ -1,154 +1,141 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class irb implements q8 {
-    public final int a;
-    public final ca2 b;
-    public final k0c c;
-    public final cd9 d;
-    public TL_account.TL_birthday e;
-    public dxb f;
-    public dxb[] g;
-    public dxb[] h;
-    public boolean i;
-    public dxb j;
-    public final RectF k = new RectF();
-    public final Paint l = new Paint(1);
-    public final b61 m;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class irb implements ct3 {
+    public final long H;
+    public int I;
+    public boolean J;
+    public long K;
+    public final grb a;
+    public float[] b;
+    public int c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long h;
+    public final Long n;
+    public final long[] r;
+    public final long[] s;
+    public final AtomicBoolean w;
+    public long x;
+    public final float[] y;
 
-    public irb(int i, ca2 ca2Var, k0c k0cVar) {
-        this.a = i;
-        this.b = ca2Var;
-        this.c = k0cVar;
-        cd9 cd9Var = new cd9(R.raw.cake, bm.M(66.0f), bm.M(66.0f), true, null);
-        this.d = cd9Var;
-        cd9Var.D(false);
-        this.m = new b61(ca2Var);
-    }
-
-    @Override // q8
-    public final void b(Canvas canvas) {
-        int M = bm.M(66.0f);
-        int width = (int) getWidth();
-        int i = (width - M) / 2;
-        int M2 = bm.M(9.0f) + M;
-        cd9 cd9Var = this.d;
-        cd9Var.setBounds(i, bm.M(9.0f), i + M, M2);
-        cd9Var.draw(canvas);
-        dxb dxbVar = this.f;
-        float f = width;
-        dxbVar.c((f - dxbVar.j()) / 2.0f, bm.M(15.0f) + M, 1.0f, -1, canvas);
-        int h = (int) (this.f.h() + bm.M(15.0f) + M + bm.M(17.0f));
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.g.length; i3++) {
-            i2 = (int) (Math.max(this.g[i3].j(), this.h[i3].j()) + bm.M(9.0f) + bm.M(9.0f) + i2);
-        }
-        int i4 = (width - i2) / 2;
-        int i5 = 0;
-        int i6 = i4;
-        while (i5 < this.g.length) {
-            float max = Math.max(this.g[i5].j(), this.h[i5].j()) + bm.M(9.0f) + bm.M(9.0f);
-            float f2 = i6;
-            float f3 = (max / 2.0f) + f2;
-            int i7 = (int) (f2 + max);
-            dxb dxbVar2 = this.g[i5];
-            dxbVar2.c(f3 - (dxbVar2.j() / 2.0f), h, 0.75f, -1, canvas);
-            dxb dxbVar3 = this.h[i5];
-            dxbVar3.c(f3 - (dxbVar3.j() / 2.0f), bm.M(16.0f) + h, 1.0f, -1, canvas);
-            i5++;
-            i6 = i7;
-        }
-        if (this.i) {
-            int M3 = bm.M(38.0f) + h;
-            canvas.save();
-            float j = this.j.j() + bm.M(26.0f);
-            float M4 = bm.M(30.0f);
-            float f4 = M3;
-            RectF rectF = this.k;
-            rectF.set((f - j) / 2.0f, f4, (f + j) / 2.0f, f4 + M4);
-            float a = this.m.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float f5 = M4 / 2.0f;
-            canvas.drawRoundRect(rectF, f5, f5, this.l);
-            this.j.c(bm.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
-            canvas.restore();
+    public irb(grb grbVar, float[] fArr, long j, long j2, long j3, Long l, long j4, long[] jArr, long[] jArr2, AtomicBoolean atomicBoolean) {
+        this.K = Long.MAX_VALUE;
+        this.a = grbVar;
+        this.b = fArr;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.n = l;
+        this.h = j4;
+        this.r = jArr;
+        this.s = jArr2;
+        this.w = atomicBoolean;
+        this.H = j3 - 2000;
+        this.y = l == null ? new float[64000] : null;
+        if (l != null) {
+            this.J = true;
+            this.K = Math.max(0L, ((l.longValue() + 1500) - j) << 4);
         }
     }
 
-    @Override // q8
-    public final void c() {
-        this.d.N(null);
-    }
-
-    @Override // q8
-    public final void d(RectF rectF) {
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-    }
-
-    @Override // q8
-    public final float f(int i) {
-        return bm.M(4.0f);
-    }
-
-    @Override // q8
-    public final boolean g(float f, float f2, MotionEvent motionEvent) {
-        boolean contains = this.k.contains(motionEvent.getX() - f, motionEvent.getY() - f2);
-        int action = motionEvent.getAction();
-        b61 b61Var = this.m;
-        if (action == 0) {
-            b61Var.c(contains);
-        } else if (motionEvent.getAction() != 2) {
-            if (motionEvent.getAction() == 1) {
-                if (b61Var.i) {
-                    dk.l(this.b.getContext(), wi6.M0(2131751628, null), wi6.M0(2131751627, null), this.e, new gr9(this, (byte) 24), null, true, false, this.c).i1();
-                }
-                b61Var.c(false);
-            } else if (motionEvent.getAction() == 3) {
-                b61Var.c(false);
+    public final void a(boolean z) {
+        int i;
+        if (this.J) {
+            return;
+        }
+        this.J = true;
+        long j = this.x / 16;
+        long j2 = this.d;
+        long j3 = j + j2;
+        long[] jArr = this.s;
+        if (z && j3 < this.h - 1000) {
+            jArr[0] = j3;
+        }
+        long j4 = jArr[0];
+        long j5 = this.f;
+        if (j4 > 2000 + j5) {
+            Long l = this.n;
+            if (l != null) {
+                j4 = l.longValue();
+            } else {
+                j4 = (this.y == null || (i = this.I) <= 0) ? j5 : (qrb.p(0, i, r13) / 16) + this.H;
             }
         }
-        return b61Var.i;
+        long max = Math.max(this.e, Math.min(j3, j4));
+        this.r[0] = max;
+        this.K = Math.max(0L, ((max + 1500) - j2) << 4);
     }
 
-    @Override // q8
-    public final float getHeight() {
-        return bm.M(140.0f) + ((int) this.f.h()) + (this.i ? bm.M(40.0f) : 0);
+    public final void b(int i, int i2, float[] fArr) {
+        float[] fArr2 = this.y;
+        if (fArr2 == null || this.J) {
+            return;
+        }
+        long j = this.x;
+        long j2 = (this.H - this.d) << 4;
+        long length = fArr2.length + j2;
+        long max = Math.max(j, j2);
+        long j3 = i2 + j;
+        long min = Math.min(j3, length);
+        if (min > max) {
+            int i3 = i + ((int) (max - j));
+            int i4 = (int) (max - j2);
+            int i5 = (int) (min - max);
+            System.arraycopy(fArr, i3, fArr2, i4, i5);
+            this.I = Math.max(this.I, i4 + i5);
+        }
+        if (j3 >= length) {
+            a(false);
+        }
     }
 
-    @Override // q8
-    public final float getWidth() {
-        return bm.M(174.0f);
+    @Override // ct3
+    public final int c(int i, int i2, float[] fArr) {
+        int i3;
+        if (!this.w.get()) {
+            long j = this.x;
+            long j2 = this.K;
+            if (j < j2) {
+                int min = (int) Math.min(i2, j2 - j);
+                float[] fArr2 = this.b;
+                if (fArr2 != null && (i3 = this.c) < fArr2.length) {
+                    int min2 = Math.min(min, fArr2.length - i3);
+                    System.arraycopy(this.b, this.c, fArr, i, min2);
+                    int i4 = this.c + min2;
+                    this.c = i4;
+                    if (i4 >= this.b.length) {
+                        this.b = null;
+                    }
+                    b(i, min2, fArr);
+                    this.x += min2;
+                    return min2;
+                }
+                int c = this.a.c(i, min, fArr);
+                if (c <= 0) {
+                    a(true);
+                    return 0;
+                }
+                b(i, c, fArr);
+                long j3 = this.x + c;
+                this.x = j3;
+                long j4 = this.K;
+                if (j3 <= j4) {
+                    return c;
+                }
+                this.x = j4;
+                return Math.max(0, c - ((int) (j3 - j4)));
+            }
+        }
+        return 0;
     }
 
-    @Override // q8
-    public final void h() {
-        this.d.N(this.b);
-    }
-
-    @Override // q8
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // q8
-    public final int j() {
-        return bm.M(8.0f);
-    }
-
-    @Override // q8
-    public final void k(Canvas canvas, RectF rectF, Paint paint, Paint paint2) {
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
-    }
-
-    @Override // q8
-    public final void e(Canvas canvas) {
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
     }
 }

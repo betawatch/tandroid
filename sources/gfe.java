@@ -1,19 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class gfe implements m08 {
-    public static final gfe a = new gfe();
+public interface gfe extends List {
+    List d();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    gfe j();
 }

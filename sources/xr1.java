@@ -1,141 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
-import java.io.File;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class xr1 {
-    public static int A(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicWidth() / i);
+public final /* synthetic */ class xr1 implements gt4, av8, x78, we, ce2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx1 b;
+
+    public /* synthetic */ xr1(yx1 yx1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
     }
 
-    public static boolean a(fc7 fc7Var) {
-        return fc7Var != null && fc7.E0(fc7Var.k) == 1271266957;
+    @Override // x78
+    public final rqd A1(View view, rqd rqdVar) {
+        yx1 yx1Var = this.b;
+        rqd X6 = yx1Var.X6(rqdVar);
+        b36 J0 = cn.J0(X6, false);
+        int i = J0.a;
+        int i2 = J0.c;
+        if (yx1Var.Ub != i || yx1Var.Vb != i2) {
+            yx1Var.Ub = i;
+            yx1Var.Vb = i2;
+            yx1Var.q1.requestLayout();
+        }
+        yx1Var.w.j(X6);
+        me meVar = yx1Var.d4;
+        if (meVar != null) {
+            meVar.setPadding(i, 0, i2, 0);
+        }
+        yx1Var.F5();
+        yx1Var.J5();
+        yx1Var.U7();
+        boolean p = X6.a.p(8);
+        if (yx1Var.Tb != p) {
+            yx1Var.Tb = p;
+            yx1Var.q1.K();
+        }
+        gu1 gu1Var = yx1Var.J1;
+        if (gu1Var != null) {
+            m4d.b(gu1Var, X6);
+        }
+        return rqd.b;
     }
 
-    public static hu2 b() {
-        return new hu2();
+    @Override // ce2
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        yx1 yx1Var = this.b;
+        switch (b) {
+            case 4:
+                yx1Var.y8(document);
+                break;
+            default:
+                yx1Var.z8(document);
+                break;
+        }
     }
 
-    public static ku2 c() {
-        ku2 ku2Var = new ku2();
-        ku2Var.e = -1.7976931348623157E308d;
-        ku2Var.f = Double.MAX_VALUE;
-        return ku2Var;
+    @Override // av8
+    public final void b(float[] fArr) {
+        yx1 yx1Var = this.b;
+        fArr[1] = yx1Var.E0.getBottom() - yx1Var.jb;
+        fArr[0] = (yx1Var.E0.getTop() + yx1Var.X9) - cn.M(4.0f);
     }
 
-    public static nu2 d() {
-        return new nu2();
+    @Override // gt4
+    public final boolean run() {
+        yx1 yx1Var = this.b;
+        if (yx1Var.h != null || yx1Var.e8()) {
+            return true;
+        }
+        long a = yx1Var.a();
+        return a == 777000 || a == 489000;
     }
 
-    public static pu2 e() {
-        pu2 pu2Var = new pu2();
-        pu2Var.f = TLObject.FLAG_31;
-        pu2Var.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        return pu2Var;
-    }
-
-    public static su2 f() {
-        su2 su2Var = new su2();
-        su2Var.e = Long.MIN_VALUE;
-        su2Var.f = Long.MAX_VALUE;
-        return su2Var;
-    }
-
-    public static uu2 g() {
-        uu2 uu2Var = new uu2();
-        uu2Var.d = Collections.EMPTY_SET;
-        return uu2Var;
-    }
-
-    public static float h(float f, float f2, float f3) {
-        return (bm.O(f) * f2) + f3;
-    }
-
-    public static float i(float f, float f2, float f3, float f4) {
-        return f4 - ((f * f2) * f3);
-    }
-
-    public static float j(float f, float f2, float f3, float f4, float f5) {
-        return (((f * f2) + f3) * f4) + f5;
-    }
-
-    public static int k(float f, int i, int i2) {
-        return (i - bm.M(f)) + i2;
-    }
-
-    public static int l(int i, int i2, int i3, int i4) {
-        return ((i - i2) * i3) + i4;
-    }
-
-    public static int m(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicHeight() / i) + i2;
-    }
-
-    public static m1b n(float f, float f2, float f3) {
-        m1b m1bVar = new m1b(f);
-        m1bVar.b(f2);
-        m1bVar.a(f3);
-        return m1bVar;
-    }
-
-    public static SharedPreferences o(StringBuilder sb, int i, Context context, int i2) {
-        sb.append(i);
-        return context.getSharedPreferences(sb.toString(), i2);
-    }
-
-    public static Object p(int i, List list) {
-        return list.get(list.size() - i);
-    }
-
-    public static String q(int i, String str) {
-        return i + str;
-    }
-
-    public static void r(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(str, Integer.valueOf(i));
-        hashMap.put(str2, Integer.valueOf(i2));
-    }
-
-    public static void s(yja yjaVar) {
-        ym9.a().getClass();
-        ym9.b(yjaVar);
-    }
-
-    public static void t(String str, String str2, String str3) {
-        rtd.f(str3, str + str2);
-    }
-
-    public static boolean u(String str) {
-        return new File(str).exists();
-    }
-
-    public static /* synthetic */ boolean v(TLRPC.TL_game tL_game) {
-        return tL_game != null;
-    }
-
-    public static float w(float f, float f2, float f3, float f4) {
-        return Math.max(f4, f3 - (f / f2));
-    }
-
-    public static int x(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicWidth() / i) + i2;
-    }
-
-    public static float y(float f, float f2, float f3, float f4) {
-        return ((f - f2) / f3) + f4;
-    }
-
-    public static int z(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicHeight() / i);
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        yx1 yx1Var = this.b;
+        switch (b) {
+            case 3:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    yx1Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            default:
+                yx1Var.presentFragment(new usc(6, null));
+                break;
+        }
     }
 }

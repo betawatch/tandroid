@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzed extends lsb implements ow4 {
+final class zzed extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -12,8 +12,8 @@ final class zzed extends lsb implements ow4 {
     private /* synthetic */ Object zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzed(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzed(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzehVar;
         this.zzc = str;
         this.zzd = zzdwVar;
@@ -21,22 +21,22 @@ final class zzed extends lsb implements ow4 {
         this.zzf = j;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzed zzedVar = new zzed(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzed zzedVar = new zzed(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, x13Var);
         zzedVar.zzg = obj;
         return zzedVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzed) create((zzhh) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzed) create((zzhh) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
-    @Override // yg0
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        jcf.b(obj);
+        jmf.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -44,7 +44,7 @@ final class zzed extends lsb implements ow4 {
         zzec zzecVar = new zzec(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, zzhhVar, null);
         this.zza = 1;
         Object zza = zzhj.zza(zzhhVar, zzecVar, this);
-        j03 j03Var = j03.a;
-        return zza == j03Var ? j03Var : zza;
+        t23 t23Var = t23.a;
+        return zza == t23Var ? t23Var : zza;
     }
 }

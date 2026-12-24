@@ -1,72 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
+import android.view.KeyEvent;
+import android.widget.EditText;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class rsc {
-    public final Context a;
-    public boolean b;
-    public osc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rsc implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public rsc(Context context) {
-        this.a = context;
+    public /* synthetic */ rsc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
-            return;
-        }
-        this.g = 0.0f;
-        qva.x(this.e, 0.0f);
-    }
-
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
-            return;
-        }
-        if (this.d) {
-            float f2 = this.f;
-            if (f2 != -1.0f) {
-                f = f2 * this.h;
-                if (z && this.g == f) {
-                    return;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                usc uscVar = (usc) obj;
+                if (i != 5 && i != 6) {
+                    return false;
                 }
-                this.g = f;
-                qva.x(this.e, f);
-            }
+                uscVar.K0();
+                return true;
+            case 1:
+                qxc qxcVar = (qxc) obj;
+                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
+                    cn.x1(qxcVar.O);
+                }
+                return false;
+            case 2:
+                chd chdVar = (chd) obj;
+                if (i != 3) {
+                    return false;
+                }
+                cn.x1(chdVar.b);
+                return true;
+            case 3:
+                thd thdVar = (thd) obj;
+                if (i == 6) {
+                    f81 f81Var = thdVar.h0;
+                    if (f81Var.h0) {
+                        f81Var.performClick();
+                        return true;
+                    }
+                }
+                return false;
+            case 4:
+                jid jidVar = (jid) obj;
+                if (i != 6) {
+                    return false;
+                }
+                jidVar.w0();
+                return true;
+            default:
+                wid widVar = (wid) obj;
+                EditText editText = widVar.a;
+                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
+                if (i != 5 && !z) {
+                    return false;
+                }
+                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
+                    return true;
+                }
+                String lowerCase = editText.getText().toString().trim().toLowerCase();
+                if (!lowerCase.isEmpty() && widVar.b()) {
+                    widVar.setError(false);
+                    widVar.a();
+                    Runnable runnable = widVar.r;
+                    if (runnable == null) {
+                        return true;
+                    }
+                    editText.post(runnable);
+                    return true;
+                }
+                String str = null;
+                if (!lowerCase.isEmpty()) {
+                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
+                    int length = mnemonicWordlist.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < length) {
+                            String str2 = mnemonicWordlist[i2];
+                            if (str2.startsWith(lowerCase)) {
+                                str = str2;
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+                if (str == null) {
+                    widVar.setError(true);
+                    return true;
+                }
+                editText.setText(str);
+                editText.setSelection(str.length());
+                widVar.setError(false);
+                widVar.a();
+                Runnable runnable2 = widVar.r;
+                if (runnable2 == null) {
+                    return true;
+                }
+                editText.post(runnable2);
+                return true;
         }
-        f = 0.0f;
-        if (z) {
-        }
-        this.g = f;
-        qva.x(this.e, f);
     }
 }

@@ -1,93 +1,35 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cwa extends k65 {
-    public final boolean F;
-    public final eh4 G;
-    public final Bundle H;
-    public final Integer I;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cwa implements mz3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ f38 c;
+    public final /* synthetic */ View d;
 
-    public cwa(Context context, Looper looper, eh4 eh4Var, Bundle bundle, q65 q65Var, r65 r65Var) {
-        super(44, eh4Var, q65Var, r65Var, context, looper);
-        this.F = true;
-        this.G = eh4Var;
-        this.H = bundle;
-        this.I = (Integer) eh4Var.h;
+    public /* synthetic */ cwa(f38 f38Var, View view, int[] iArr, byte b) {
+        this.a = b;
+        this.c = f38Var;
+        this.d = view;
+        this.b = iArr;
     }
 
-    public final void B(dkd dkdVar) {
-        try {
-            this.G.getClass();
-            Account account = new Account("<<default account>>", "com.google");
-            GoogleSignInAccount b = "<<default account>>".equals(account.name) ? vgb.a(this.h).b() : null;
-            Integer num = this.I;
-            saf.h(num);
-            nmd nmdVar = new nmd(2, account, num.intValue(), b);
-            vld vldVar = (vld) k();
-            amd amdVar = new amd(1, nmdVar);
-            Parcel c = vldVar.c();
-            ild.b(c, amdVar);
-            ild.c(c, dkdVar);
-            vldVar.d(c, 12);
-        } catch (RemoteException e) {
-            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
-                dkdVar.U(new gmd(1, new kv2(8, null, null), null));
-            } catch (RemoteException unused) {
-                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
-            }
+    @Override // mz3
+    public final void a(g9b g9bVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        f38 f38Var = this.c;
+        switch (b) {
+            case 0:
+                ((jxa) f38Var).G0((mxa) view, iArr, f / 1000.0f);
+                break;
+            default:
+                ((rwa) f38Var).d.G0(view, iArr, f / 1000.0f);
+                break;
         }
-    }
-
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
-        return queryLocalInterface instanceof vld ? (vld) queryLocalInterface : new vld(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
-    }
-
-    @Override // rh0
-    public final Bundle h() {
-        eh4 eh4Var = this.G;
-        boolean equals = this.h.getPackageName().equals((String) eh4Var.a);
-        Bundle bundle = this.H;
-        if (!equals) {
-            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) eh4Var.a);
-        }
-        return bundle;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.signin.internal.ISignInService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.signin.service.START";
-    }
-
-    @Override // rh0
-    public final boolean w() {
-        return this.F;
     }
 }

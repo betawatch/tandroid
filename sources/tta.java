@@ -1,119 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Calendar;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class tta extends ai9 {
-    public final Context c;
-    public final int d;
-    public final k0c e;
-    public final rta f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public tra r;
-    public final /* synthetic */ kua s;
+public final class tta implements od1 {
+    public TLObject a = null;
+    public TLRPC.TL_error b = null;
+    public final /* synthetic */ SessionsActivity c;
 
-    public tta(kua kuaVar, Context context, int i, k0c k0cVar) {
-        this.s = kuaVar;
-        this.c = context;
-        this.d = i;
-        this.e = k0cVar;
-        this.f = new rta(this, i, k0cVar);
-        E();
+    public tta(SessionsActivity sessionsActivity) {
+        this.c = sessionsActivity;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s.f1[8].a;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            fc7 fc7Var = (fc7) arrayList2.get(i2);
-            if (fc7Var.X != i) {
-                int i3 = fc7Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = wi6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                fc7 fc7Var2 = new fc7(this.d, tL_message, false, false);
-                fc7Var2.D = 10;
-                fc7Var2.U = ac2.b;
-                fc7Var2.l0 = true;
-                arrayList.add(fc7Var2);
-                i = fc7Var.X;
+    @Override // od1
+    public final void C(String str) {
+        TLObject tLObject = this.a;
+        byte b = 0;
+        if (!(tLObject instanceof TLRPC.TL_authorization)) {
+            if (this.b != null) {
+                cn.g3(new rta(this, b));
+                return;
             }
-            arrayList.add(fc7Var);
+            return;
         }
-    }
-
-    @Override // gi9
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ac2.c((fc7) arrayList.get(i)).ordinal();
-            }
+        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
+        boolean z = tL_authorization.password_pending;
+        SessionsActivity sessionsActivity = this.c;
+        if (z) {
+            sessionsActivity.e.add(0, tL_authorization);
+            sessionsActivity.Y = 4;
+            sessionsActivity.x0(false);
+        } else {
+            sessionsActivity.d.add(0, tL_authorization);
         }
-        ac2 ac2Var = ac2.a;
-        return 0;
+        sessionsActivity.z0();
+        sessionsActivity.a.f();
+        sessionsActivity.r.m(0L, this.a, 11);
     }
 
-    @Override // gi9
-    public final void f() {
-        E();
-        super.f();
+    @Override // od1
+    public final boolean L(String str, hd1 hd1Var) {
+        this.a = null;
+        this.b = null;
+        cn.h3(new sta((Object) this, (Object) str, (Object) hd1Var, (byte) 0), 750L);
+        return true;
     }
 
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                fc7 fc7Var = (fc7) arrayList.get(i);
-                ac2 ac2Var = ac2.M[cj9Var.f];
-                ac2 ac2Var2 = ac2.a;
-                View view = cj9Var.a;
-                if (ac2Var == ac2Var2) {
-                    ((yd2) view).K3(fc7Var, null, false, false, false);
-                } else {
-                    ((im1) view).setMessageObject(fc7Var);
-                }
-            }
-        }
+    @Override // od1
+    public final String w0() {
+        return null;
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        ac2 ac2Var = ac2.M[i];
-        if (ac2Var != ac2.a) {
-            return new lh9(im1.B(this.c, ac2Var, false, this.e));
-        }
-        k0c k0cVar = this.e;
-        sta staVar = new sta(this.c, this.d, false, null, k0cVar);
-        staVar.setDelegate(this.f);
-        return new lh9(staVar);
+    @Override // od1
+    public final void onDismiss() {
+    }
+
+    @Override // od1
+    public final void K0(bw7 bw7Var) {
     }
 }

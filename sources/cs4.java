@@ -1,19 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cs4 implements zr4 {
-    public final sr4 a;
-    public final sr4 b;
-    public final int c;
-    public final int d;
-    public final String e;
-
-    public cs4(sr4 sr4Var, sr4 sr4Var2, int i, int i2, String str) {
-        this.a = sr4Var;
-        this.b = sr4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
-    }
+public interface cs4 {
 }

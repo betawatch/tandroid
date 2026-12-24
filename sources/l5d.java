@@ -1,20 +1,141 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class l5d extends s5d {
-    public final /* synthetic */ n5d E;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class l5d extends z5d {
+    public boolean c0;
+    private final Path d0;
+    public final /* synthetic */ m5d e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l5d(n5d n5dVar, Context context, j5d j5dVar) {
-        super(context, j5dVar, 2);
-        this.E = n5dVar;
+    public l5d(m5d m5dVar, Context context) {
+        super(context, null);
+        this.e0 = m5dVar;
+        this.d0 = new Path();
     }
 
-    @Override // s5d
-    public final void a() {
-        this.E.s = true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c0) {
+            this.d0.rewind();
+            float O = cn.O(24.0f);
+            RectF rectF = cn.P;
+            rectF.set(0.0f, cn.m, getWidth(), getHeight());
+            this.d0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.d0);
+        }
+        super.dispatchDraw(canvas);
+        if (this.c0) {
+            canvas.restore();
+        }
+    }
+
+    @Override // z5d
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
+
+    @Override // z5d
+    public long getManualScrollDuration() {
+        return 320L;
+    }
+
+    @Override // z5d
+    public final boolean h(MotionEvent motionEvent) {
+        Object j0 = ((sw6) this.e0).j0();
+        if (j0 instanceof rw6) {
+            return ((rw6) j0).d0(motionEvent, false);
+        }
+        return false;
+    }
+
+    @Override // z5d
+    public final boolean i(MotionEvent motionEvent) {
+        Object j0 = ((sw6) this.e0).j0();
+        if (j0 instanceof rw6) {
+            return ((rw6) j0).d0(motionEvent, true);
+        }
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // android.view.View
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.c0 == z) {
+            return;
+        }
+        this.c0 = z;
+        invalidate();
+    }
+
+    @Override // z5d
+    public final void t(View view, View view2, int i, int i2) {
+        this.e0.g0();
+    }
+
+    @Override // z5d
+    public final void u() {
+        gq3 gq3Var;
+        m5d m5dVar = this.e0;
+        sw6 sw6Var = (sw6) m5dVar;
+        if (sw6Var.M != null) {
+            sw6Var.C0(sw6Var.c.getCurrentPosition(), true);
+            sw6Var.D0(false, 0.0f);
+        }
+        sw6Var.k0();
+        l5d l5dVar = sw6Var.c;
+        if (l5dVar != null) {
+            int currentPosition = l5dVar.getCurrentPosition();
+            sw6Var.p0(true);
+            if (currentPosition != 3) {
+                sw6Var.i0(3);
+            }
+            Integer num = sw6Var.P;
+            if (num != null && currentPosition == sw6Var.w && (gq3Var = sw6Var.Q) != null) {
+                gq3Var.Y4(num.intValue());
+                sw6Var.P = null;
+            }
+        }
+        if (sw6Var.y) {
+            sw6Var.y = false;
+            cn.g3(new nw6(sw6Var, (byte) 7));
+        }
+        m5dVar.g0();
+    }
+
+    @Override // z5d
+    public final void w(boolean z) {
+        m5d m5dVar = this.e0;
+        sw6 sw6Var = (sw6) m5dVar;
+        boolean z2 = !z;
+        if (sw6Var.M != null) {
+            float positionAnimated = sw6Var.c.getPositionAnimated();
+            sw6Var.D0(z2, positionAnimated);
+            if (!z) {
+                sw6Var.C0(Math.round(positionAnimated), true);
+            }
+        }
+        sw6Var.q0();
+        sw6Var.k0();
+        sw6Var.b.invalidate();
+        m5dVar.g0();
+        m5dVar.checkSystemBarColors();
     }
 }

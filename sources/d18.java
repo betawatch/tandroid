@@ -1,6 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public interface d18 {
+public final class d18 {
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
+
+    public d18(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = k4e.b;
+        k4e.b = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
+    }
 }

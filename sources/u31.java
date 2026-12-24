@@ -1,119 +1,102 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public class u31 extends View {
-    public final Paint a;
-    public long b;
-    public int c;
-    public String d;
-    public int e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public int n;
-    public float r;
-    public final TextPaint s;
-    public long w;
-    public final RectF x;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class u31 extends v31 {
+    public static final List c = Arrays.asList(new u31(2), new u31(3), new u31(4), new u31(1), new u31(0));
+    public final /* synthetic */ byte b;
 
-    public u31(Context context, k0c k0cVar) {
-        super(context);
-        this.r = 1.0f;
-        this.x = new RectF();
-        TextPaint textPaint = new TextPaint(1);
-        this.s = textPaint;
-        textPaint.setTextSize(bm.M(12.0f));
-        textPaint.setTypeface(bm.r1("fonts/num.otf"));
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(p0c.u0(p0c.qj, k0cVar));
+    public /* synthetic */ u31(byte b) {
+        this.b = b;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
-        float M = bm.M(1.0f);
-        float M2 = bm.M(1.0f);
-        float measuredWidth = getMeasuredWidth() - bm.M(1.0f);
-        float measuredHeight = getMeasuredHeight() - bm.M(1.0f);
-        RectF rectF = this.x;
-        rectF.set(M, M2, measuredWidth, measuredHeight);
-        int i = this.c;
-        TextPaint textPaint = this.s;
-        if (i != ceil) {
-            this.c = ceil;
-            this.d = String.valueOf(Math.max(0, ceil));
-            StaticLayout staticLayout = this.f;
-            if (staticLayout != null) {
-                this.h = staticLayout;
-                this.r = 0.0f;
-                this.n = this.e;
-            }
-            this.e = (int) Math.ceil(textPaint.measureText(r2));
-            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    public static u31 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (u31) list.get(i);
         }
-        float f = this.r;
-        if (f < 1.0f) {
-            float f2 = f + 0.10666667f;
-            this.r = f2;
-            if (f2 > 1.0f) {
-                this.r = 1.0f;
-            } else {
-                invalidate();
-            }
-        }
-        int alpha = textPaint.getAlpha();
-        if (this.h != null) {
-            float f3 = this.r;
-            if (f3 < 1.0f) {
-                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
-                canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((bm.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - bm.M(0.5f));
-                this.h.draw(canvas);
-                textPaint.setAlpha(alpha);
-                canvas.restore();
-            }
-        }
-        if (this.f != null) {
-            float f4 = this.r;
-            if (f4 != 1.0f) {
-                textPaint.setAlpha((int) (alpha * f4));
-            }
-            canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), j47.z(1.0f, this.r, bm.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - bm.M(0.5f));
-            this.f.draw(canvas);
-            if (this.r != 1.0f) {
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        }
-        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
-        if (this.w != 0) {
-            long currentTimeMillis = System.currentTimeMillis();
-            this.b -= currentTimeMillis - this.w;
-            this.w = currentTimeMillis;
-        } else {
-            this.w = System.currentTimeMillis();
-        }
-        invalidate();
+        ff5.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
     }
 
-    public void setColor(int i) {
-        this.s.setColor(i);
-        this.a.setColor(i);
+    @Override // v31
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // v31
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble;
+            case 2:
+                return R.drawable.photo_circle;
+            case 3:
+                return R.drawable.photo_rectangle;
+            default:
+                return R.drawable.photo_star;
+        }
+    }
+
+    @Override // v31
+    public final String h(int i) {
+        if (i == 0 || i == 1) {
+            return "shape";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble2;
+            case 2:
+                return R.drawable.photo_circle_fill;
+            case 3:
+                return R.drawable.photo_rectangle_fill;
+            default:
+                return R.drawable.photo_star_fill;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return xo6.M0(2131747238, null);
+            case 1:
+                return xo6.M0(2131747236, null);
+            case 2:
+                return xo6.M0(2131747235, null);
+            case 3:
+                return xo6.M0(2131747224, null);
+            default:
+                return xo6.M0(2131747223, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

@@ -1,90 +1,65 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class p41 {
-    public final SharedMemory a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class p41 extends Dialog {
+    public final o41 a;
+    public final WindowManager.LayoutParams b;
 
-    public p41(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
+    public p41(Context context, f10 f10Var) {
+        super(context);
+        cn.T(getWindow());
+        o41 o41Var = new o41(this, context);
+        this.a = o41Var;
+        setContentView(o41Var, new ViewGroup.LayoutParams(-1, -1));
+        wg0 wg0Var = new wg0(this, (byte) 20);
+        WeakHashMap weakHashMap = m4d.a;
+        e4d.i(o41Var, wg0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            o41Var.setSystemUiVisibility(1792);
+        } else {
+            o41Var.setSystemUiVisibility(1280);
+        }
+        o41Var.setTag(R.id.bulletin_delegate_tag, new k00(f10Var, (byte) 4));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(R.style.DialogNoAnimation);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
+            }
+            window.setAttributes(attributes);
+            cn.m3(this, cn.B(l8c.v0(null, l8c.U6, false)) > 0.721f);
+        } catch (Exception unused) {
+        }
     }
 
-    public static p41 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
-        }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new p41(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            rtd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
-            }
-            return null;
-        }
+    public static o41 a(Context context) {
+        return new p41(context, null).a;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] b(Bundle bundle) {
-        ByteBuffer byteBuffer;
-        Throwable th;
-        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(r41.f);
-        if (sharedMemory == null) {
-            return null;
-        }
-        try {
-            byteBuffer = sharedMemory.mapReadOnly();
-            try {
-                try {
-                    byte[] bArr = new byte[sharedMemory.getSize()];
-                    byteBuffer.get(bArr);
-                    SharedMemory.unmap(byteBuffer);
-                    sharedMemory.close();
-                    return bArr;
-                } catch (Exception e) {
-                    e = e;
-                    rtd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
-                    if (byteBuffer != null) {
-                        SharedMemory.unmap(byteBuffer);
-                    }
-                    sharedMemory.close();
-                    return null;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                if (byteBuffer != null) {
-                    SharedMemory.unmap(byteBuffer);
-                }
-                sharedMemory.close();
-                throw th;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            byteBuffer = null;
-        } catch (Throwable th3) {
-            byteBuffer = null;
-            th = th3;
-            if (byteBuffer != null) {
-            }
-            sharedMemory.close();
-            throw th;
+    @Override // android.app.Dialog
+    public final void show() {
+        if (cn.O1(getContext())) {
+            super.show();
         }
     }
 }

@@ -1,46 +1,19 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aq7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gq7 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class aq7 {
+    public long a;
+    public long b;
+    public byte[] c;
 
-    public /* synthetic */ aq7(gq7 gq7Var, byte b) {
-        this.a = b;
-        this.b = gq7Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        gq7 gq7Var = this.b;
-        switch (b) {
-            case 0:
-                fq7 fq7Var = gq7Var.h2;
-                HashSet hashSet = gq7Var.U1;
-                if (hashSet.size() != 0 && fq7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : gq7Var.Z1.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    fq7Var.a(arrayList);
-                    gq7Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                gq7Var.U1.clear();
-                gq7Var.P1.d.b(true);
-                gq7Var.X0(true, false);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof aq7)) {
+            return false;
         }
+        aq7 aq7Var = (aq7) obj;
+        return this.a == aq7Var.a && this.b == aq7Var.b && Arrays.equals(this.c, aq7Var.c);
     }
 }

@@ -1,58 +1,36 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class jl1 extends ol1 {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jl1 extends g14 {
+    public final /* synthetic */ byte g0;
 
-    public jl1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jl1(Context context, i6b i6bVar, e eVar, int i, boolean z, h8c h8cVar, byte b) {
+        super(context, i6bVar, eVar, i, z, h8cVar);
+        this.g0 = b;
     }
 
-    @Override // ol1
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // g14
+    public final void g() {
+        switch (this.g0) {
             case 0:
-                return Arrays.binarySearch((char[]) obj, c) >= 0;
-            default:
-                return !((ol1) obj).b(c);
-        }
-    }
-
-    @Override // ol1
-    public final ol1 c() {
-        switch (this.a) {
-            case 1:
-                return (ol1) this.b;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(ol1.d(c));
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(cn.n);
+                    break;
                 }
-                sb.append("\")");
-                return sb.toString();
+                break;
             default:
-                return ((ol1) obj) + ".negate()";
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(cn.n);
+                    break;
+                }
+                break;
         }
-    }
-
-    public jl1(ol1 ol1Var) {
-        this.b = ol1Var;
     }
 }

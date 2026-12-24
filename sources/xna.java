@@ -1,48 +1,32 @@
 // default package
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xna {
-    public int a;
-    public HashMap b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xna implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqa b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    public /* synthetic */ xna(eqa eqaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+        this.a = b;
+        this.b = eqaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
-    public static mb9 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && l21.a) {
-            zf4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        eqa eqaVar = this.b;
+        switch (b) {
+            case 0:
+                eqaVar.getMessagesController().a4(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
+            default:
+                eqaVar.getMessagesController().a4(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
         }
-        int i2 = iArr[0];
-        mb9 mb9Var = new mb9((byte) 5);
-        mb9Var.b = glCreateShader;
-        mb9Var.c = i2;
-        return mb9Var;
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
-    }
-
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
     }
 }

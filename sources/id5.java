@@ -1,81 +1,152 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_editBanned;
-import org.telegram.tlgen.TLMethod_phone_inviteToGroupCall;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class id5 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ tw7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLMethod g;
+public final class id5 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = j38.d4;
 
-    public /* synthetic */ id5(jg5 jg5Var, long j, de[] deVarArr, TLRPC.User user, boolean z, TLMethod_phone_inviteToGroupCall tLMethod_phone_inviteToGroupCall) {
-        this.d = jg5Var;
-        this.b = j;
-        this.e = deVarArr;
-        this.f = user;
-        this.c = z;
-        this.g = tLMethod_phone_inviteToGroupCall;
+    /* JADX WARN: Multi-variable type inference failed */
+    public id5(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 == 1) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        } else if (i2 == 2) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+        } else if (i2 == 4) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+        } else if (i2 == 8) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+        }
+        b(0);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        TLMethod tLMethod = this.g;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        tw7 tw7Var = this.d;
-        switch (b) {
-            case 0:
-                jg5 jg5Var = (jg5) tw7Var;
-                de[] deVarArr = (de[]) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                TLMethod_phone_inviteToGroupCall tLMethod_phone_inviteToGroupCall = (TLMethod_phone_inviteToGroupCall) tLMethod;
-                long j = this.b;
-                if (tLObject == null) {
-                    bm.g3(new zt0(jg5Var, deVarArr, this.c, tL_error, j, tLMethod_phone_inviteToGroupCall));
-                    break;
-                } else {
-                    pk7.u1(jg5Var.j1.a).b4((TLRPC.Updates) tLObject, false);
-                    bm.g3(new ph7((Object) jg5Var, j, (Object) deVarArr, (Object) user, (byte) 11));
-                    break;
-                }
-            default:
-                pk7 pk7Var = (pk7) tw7Var;
-                f41 f41Var = (f41) obj2;
-                e eVar = (e) obj;
-                TLMethod_channels_editBanned tLMethod_channels_editBanned = (TLMethod_channels_editBanned) tLMethod;
-                if (tL_error != null) {
-                    bm.g3(new oi7((Object) pk7Var, (Object) tL_error, (Object) eVar, (Object) tLMethod_channels_editBanned, this.c, (byte) 0));
-                    break;
-                } else {
-                    pk7Var.b4((TLRPC.Updates) tLObject, false);
-                    bm.h3(new mf7(pk7Var, this.b, (byte) 17), 1000L);
-                    if (f41Var != null) {
-                        bm.g3(f41Var);
-                        break;
-                    }
-                }
-                break;
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = or2.p(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
         }
     }
 
-    public /* synthetic */ id5(pk7 pk7Var, long j, f41 f41Var, e eVar, TLMethod_channels_editBanned tLMethod_channels_editBanned, boolean z) {
-        this.d = pk7Var;
-        this.b = j;
-        this.e = f41Var;
-        this.f = eVar;
-        this.g = tLMethod_channels_editBanned;
-        this.c = z;
+    public final void b(int i2) {
+        if (this.g == i2) {
+            return;
+        }
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(l8c.q1(this.h / 255.0f, this.g));
+    }
+
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
+        }
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        GradientDrawable gradientDrawable;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty()) {
+            Paint paint = this.c;
+            Rect rect = this.d;
+            byte b = this.e;
+            if (b == 1 && (i5 = rect.left) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
+            } else if (b == 2 && (i4 = rect.top) > 0) {
+                float f = bounds.left;
+                int i6 = bounds.top;
+                float f2 = i6;
+                float f3 = bounds.right;
+                float min = Math.min(bounds.bottom, i6 + i4);
+                canvas2 = canvas;
+                canvas2.drawRect(f, f2, f3, min, paint);
+            } else if (b == 4 && (i3 = rect.right) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
+            } else if (b == 8 && (i2 = rect.bottom) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
+            }
+            gradientDrawable = this.b;
+            if (gradientDrawable.getBounds().isEmpty()) {
+                gradientDrawable.draw(canvas2);
+                return;
+            }
+            return;
+        }
+        canvas2 = canvas;
+        gradientDrawable = this.b;
+        if (gradientDrawable.getBounds().isEmpty()) {
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.h;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(l8c.q1(this.h / 255.0f, this.g));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

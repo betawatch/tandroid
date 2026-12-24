@@ -1,62 +1,146 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.animation.AnimatorSet;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lu0 implements DialogInterface.OnCancelListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class lu0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public /* synthetic */ lu0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public lu0(FirebaseMessaging firebaseMessaging, long j) {
+        this.a = (byte) 1;
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new k68("firebase-iid-executor"));
+        this.d = firebaseMessaging;
+        this.b = j;
+        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
+        this.c = newWakeLock;
+        newWakeLock.setReferenceCounted(false);
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(((pu0) obj).a).cancelRequest(i, true);
-                break;
-            case 1:
-                ((fg1) obj).h0(i);
-                break;
-            case 2:
-                ((jv1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                int i2 = ChatActivityEnterView.V7;
-                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 4:
-                eb2 eb2Var = (eb2) obj;
-                eb2Var.P0 = false;
-                eb2Var.b = null;
-                eb2Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                ConnectionsManager.getInstance(((n44) ((k44) obj).c.b).G.d1).cancelRequest(i, true);
-                break;
-            case 6:
-                ConnectionsManager.getInstance(((jg5) obj).j1.a).cancelRequest(i, true);
-                break;
-            case 7:
-                ((ck6) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                ((q8a) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            default:
-                ((t3c) obj).d0(i);
-                break;
+    public final boolean a() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
+        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
+        return activeNetworkInfo != null && activeNetworkInfo.isConnected();
+    }
+
+    public final boolean b() {
+        try {
+            if (((FirebaseMessaging) this.d).a() == null) {
+                Log.e("FirebaseMessaging", "Token retrieval failed: null");
+                return false;
+            }
+            if (!Log.isLoggable("FirebaseMessaging", 3)) {
+                return true;
+            }
+            Log.d("FirebaseMessaging", "Token successfully retrieved");
+            return true;
+        } catch (IOException e) {
+            String message = e.getMessage();
+            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
+                if (e.getMessage() != null) {
+                    throw e;
+                }
+                Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
+                return false;
+            }
+            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
+            return false;
+        } catch (SecurityException unused) {
+            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
+            return false;
         }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                nu0 nu0Var = (nu0) this.e;
+                if (nu0Var.y == ((AnimatorSet) this.c)) {
+                    ou0 ou0Var = nu0Var.d;
+                    wod wodVar = ou0Var.w;
+                    if (wodVar != null && !wodVar.e()) {
+                        z zVar = ou0Var.w.e;
+                        if ((zVar == null ? null : zVar.U) == null && System.currentTimeMillis() - this.b < 250) {
+                            cn.h3(this, 16L);
+                            return;
+                        }
+                    }
+                    ((o57) this.d).run();
+                    return;
+                }
+                return;
+            default:
+                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+                qra B = qra.B();
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
+                if (B.I(firebaseMessaging.b)) {
+                    wakeLock.acquire();
+                }
+                try {
+                    try {
+                        synchronized (firebaseMessaging) {
+                            firebaseMessaging.k = true;
+                        }
+                        if (!firebaseMessaging.i.e()) {
+                            firebaseMessaging.f(false);
+                            if (!qra.B().I(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else if (!qra.B().E(firebaseMessaging.b) || a()) {
+                            if (b()) {
+                                firebaseMessaging.f(false);
+                            } else {
+                                firebaseMessaging.i(this.b);
+                            }
+                            if (!qra.B().I(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else {
+                            a1c a1cVar = new a1c();
+                            a1cVar.c = this;
+                            a1cVar.a();
+                            if (!qra.B().I(firebaseMessaging.b)) {
+                                return;
+                            }
+                        }
+                    } catch (IOException e) {
+                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
+                        firebaseMessaging.f(false);
+                        if (!qra.B().I(firebaseMessaging.b)) {
+                            return;
+                        }
+                    }
+                    wakeLock.release();
+                    return;
+                } catch (Throwable th) {
+                    if (qra.B().I(firebaseMessaging.b)) {
+                        wakeLock.release();
+                    }
+                    throw th;
+                }
+        }
+    }
+
+    public lu0(nu0 nu0Var, AnimatorSet animatorSet, long j, o57 o57Var) {
+        this.a = (byte) 0;
+        this.e = nu0Var;
+        this.c = animatorSet;
+        this.b = j;
+        this.d = o57Var;
     }
 }

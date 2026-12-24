@@ -1,38 +1,27 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class n3b {
+    public static final n3b a;
+    public static final n3b b;
+    public static final /* synthetic */ n3b[] c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n3b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s8b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-
-    public /* synthetic */ n3b(s8b s8bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = s8bVar;
-        this.c = tL_starGiftUnique;
+    static {
+        n3b n3bVar = new n3b("DEFAULT", 0);
+        a = n3bVar;
+        n3b n3bVar2 = new n3b("RECORDING", 1);
+        b = n3bVar2;
+        c = new n3b[]{n3bVar, n3bVar2};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        s8b s8bVar = this.b;
-        switch (b) {
-            case 0:
-                if (s8bVar instanceof wn9) {
-                    ((wn9) s8bVar).s(tL_starGiftUnique);
-                    break;
-                }
-                break;
-            default:
-                if (s8bVar instanceof wn9) {
-                    ((wn9) s8bVar).s(tL_starGiftUnique);
-                    break;
-                }
-                break;
-        }
+    public static n3b valueOf(String str) {
+        return (n3b) Enum.valueOf(n3b.class, str);
+    }
+
+    public static n3b[] values() {
+        return (n3b[]) c.clone();
     }
 }

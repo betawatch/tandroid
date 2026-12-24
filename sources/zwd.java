@@ -1,51 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zwd extends gtd {
-    public static final zwd r = new zwd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class zwd extends xrd implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ cxd c;
 
-    public zwd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zwd(cxd cxdVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = cxdVar;
     }
 
-    @Override // gtd, dsd
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        dmf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // dsd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // dsd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // dsd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // xrd
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        cxd cxdVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                twd.b(parcel);
+                uod.b();
+                return false;
+            case j38.m1 /* 102 */:
+                Status status = (Status) twd.a(parcel, Status.CREATOR);
+                twd.b(parcel);
+                switch (b) {
+                    case 0:
+                        cxdVar.a(status);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case j38.n1 /* 103 */:
+                Status status2 = (Status) twd.a(parcel, Status.CREATOR);
+                twd.b(parcel);
+                switch (b) {
+                    case 1:
+                        cxdVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

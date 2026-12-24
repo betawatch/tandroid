@@ -1,32 +1,111 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fjd extends c4 {
-    public static final Parcelable.Creator<fjd> CREATOR = new w47((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class fjd {
+    public float f;
+    public float g;
+    public Bitmap h;
+    public boolean i;
+    public int j;
+    public Bitmap k;
+    public int l;
+    public float m;
+    public int a = j38.d4;
+    public final RectF b = new RectF();
+    public final Matrix c = new Matrix();
+    public final Matrix d = new Matrix();
+    public float e = 1.0f;
+    public final njd n = new njd((byte) 1);
+    public final ojd o = new ojd();
+    public final njd p = new njd((byte) 0);
+    public final e6b q = new e6b((byte) 8);
 
-    public fjd(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
+    public final Bitmap a() {
+        Bitmap bitmap = this.h;
+        float f = this.m;
+        njd njdVar = this.p;
+        xyc xycVar = njdVar.a;
+        int round = Math.round(65535.0f * f);
+        if (njdVar.c == null || xycVar.c(bitmap) || round != njdVar.b) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = njdVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || njdVar.c.getHeight() != height) {
+                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                njdVar.c = createBitmap;
+                createBitmap.setHasAlpha(false);
+            }
+            Utilities.applyMultiply(bitmap, njdVar.c, f);
+            xycVar.f(bitmap);
+            njdVar.b = round;
+        }
+        return njdVar.c;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.l(parcel, 2, this.b);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        vcf.s(parcel, r);
+    public final int b() {
+        int i = this.j;
+        float f = this.m;
+        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
+    }
+
+    public final Bitmap c() {
+        Bitmap bitmap = this.k;
+        e6b e6bVar = this.q;
+        xyc xycVar = (xyc) e6bVar.b;
+        if (((Bitmap) e6bVar.c) == null || xycVar.c(bitmap)) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = (Bitmap) e6bVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) e6bVar.c).getHeight() != height) {
+                e6bVar.c = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
+            }
+            Utilities.applyAlphaInvert(bitmap, (Bitmap) e6bVar.c, j38.d4);
+            xycVar.f(bitmap);
+        }
+        return (Bitmap) e6bVar.c;
+    }
+
+    public final Bitmap d() {
+        Bitmap bitmap = this.h;
+        int i = this.l;
+        njd njdVar = this.n;
+        xyc xycVar = njdVar.a;
+        if (njdVar.c == null || xycVar.c(bitmap) || i != njdVar.b) {
+            Bitmap bitmap2 = njdVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || njdVar.c.getHeight() != bitmap.getHeight()) {
+                njdVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            }
+            Utilities.applySoftLight(bitmap, njdVar.c, i);
+            xycVar.f(bitmap);
+            njdVar.b = i;
+        }
+        return njdVar.c;
+    }
+
+    public final int e() {
+        int i = this.j;
+        int i2 = this.l;
+        ojd ojdVar = this.o;
+        if (!ojdVar.f || i != ojdVar.c || i2 != ojdVar.d) {
+            if (ojdVar.a == null) {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                ojdVar.a = Bitmap.createBitmap(1, 1, config);
+                ojdVar.b = Bitmap.createBitmap(1, 1, config);
+            }
+            ojdVar.a.setPixel(0, 0, i);
+            Utilities.applySoftLight(ojdVar.a, ojdVar.b, i2);
+            ojdVar.e = ojdVar.b.getPixel(0, 0) | (-16777216);
+            ojdVar.c = i;
+            ojdVar.d = i2;
+            ojdVar.f = true;
+        }
+        return ojdVar.e;
     }
 }

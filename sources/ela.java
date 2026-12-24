@@ -1,47 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ela {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final j93 e;
-    public final String f;
-    public final String g;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
 
-    public ela(String str, String str2, int i, long j, j93 j93Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = j93Var;
-        this.f = str3;
-        this.g = str4;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ela implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gla b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ ela(gla glaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = glaVar;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        gla glaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = glaVar.a2;
+                if (z) {
+                    glaVar.b2.addAll(list);
+                }
+                if (glaVar.l2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    glaVar.e1(true, true);
+                    glaVar.a1(true);
+                    break;
+                }
+                break;
+            default:
+                glaVar.V0(z, (Pair) obj);
+                break;
         }
-        if (!(obj instanceof ela)) {
-            return false;
-        }
-        ela elaVar = (ela) obj;
-        return ry5.a(this.a, elaVar.a) && ry5.a(this.b, elaVar.b) && this.c == elaVar.c && this.d == elaVar.d && this.e.equals(elaVar.e) && this.f.equals(elaVar.f) && ry5.a(this.g, elaVar.g);
-    }
-
-    public final int hashCode() {
-        int h = (xu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return this.g.hashCode() + xu2.h((this.e.hashCode() + ((h + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

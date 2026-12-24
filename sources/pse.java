@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class pse {
-    public static final void a(a03 a03Var, Throwable th) {
-        try {
-            yk ykVar = (yk) a03Var.get(nm5.b);
-            if (ykVar != null) {
-                ykVar.d(th);
-            } else {
-                jse.a(a03Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                aze.a(runtimeException, th);
-                th = runtimeException;
-            }
-            jse.a(a03Var, th);
+public final class pse extends cvf {
+    public final /* synthetic */ byte a;
+
+    @Override // cvf
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                break;
+            default:
+                exc.printStackTrace();
+                break;
         }
     }
 }

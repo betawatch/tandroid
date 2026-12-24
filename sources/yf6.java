@@ -1,107 +1,32 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import org.telegram.ui.Dictation.DictationLid;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class yf6 {
-    public final int a;
-    public int c;
-    public sp3 d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
-    public boolean i;
-    public String k;
-    public int l;
-    public String m;
-    public int n;
-    public int o;
-    public int r;
-    public int s;
-    public int t;
-    public boolean u;
-    public boolean v;
-    public int w;
-    public final /* synthetic */ zf6 x;
-    public final byte[] b = new byte[zd1.AUDIO_CONTENT_SAMPLING_RATE];
-    public String j = "";
-    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
-    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
+public final class yf6 extends FrameLayout {
+    public TextView a;
 
-    public yf6(zf6 zf6Var, int i) {
-        this.x = zf6Var;
-        this.a = i;
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(cn.M(54.0f), i));
     }
 
-    public final void a() {
-        ByteArrayOutputStream byteArrayOutputStream = this.p;
-        if (this.s < 0 || this.u || this.d == null || DictationLid.c == 0) {
-            return;
-        }
-        int size = byteArrayOutputStream.size();
-        if (size - this.t >= 16000) {
-            this.t = size;
-            this.u = true;
-            int i = this.r;
-            DictationLid.j(DictationLid.m[this.s], new qh((Object) this, i, (byte) 10), null, byteArrayOutputStream.toByteArray());
-        }
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
     }
 
-    public final void b() {
-        yf6 yf6Var;
-        if (this.j.isEmpty()) {
-            yf6Var = this;
-        } else {
-            yf6Var = this;
-            bm.g3(new s71((Object) yf6Var, this.f, (Object) this.j, true, (byte) 2));
-            yf6Var.j = "";
-        }
-        zf6 zf6Var = yf6Var.x;
-        long j = zf6Var.f;
-        zf6Var.f = 1 + j;
-        yf6Var.f = j;
-        yf6Var.q.reset();
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-cn.M(10.0f)));
     }
 
-    public final void c(int i, int i2, byte[] bArr) {
-        ByteArrayOutputStream byteArrayOutputStream = this.q;
-        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
-        if (this.s < 0 || DictationLid.c == 0) {
-            return;
-        }
-        if (byteArrayOutputStream2.size() <= 1920000) {
-            byteArrayOutputStream2.write(bArr, i, i2);
-            byteArrayOutputStream.write(bArr, i, i2);
-        } else {
-            this.s = -1;
-            byteArrayOutputStream2.reset();
-            byteArrayOutputStream.reset();
-        }
-    }
-
-    public final void d(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = this.b;
-        if (i2 >= 16000) {
-            System.arraycopy(bArr, (i + i2) - zd1.AUDIO_CONTENT_SAMPLING_RATE, bArr2, 0, zd1.AUDIO_CONTENT_SAMPLING_RATE);
-            this.c = zd1.AUDIO_CONTENT_SAMPLING_RATE;
-        } else {
-            int min = Math.min(this.c, 16000 - i2);
-            System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
-            System.arraycopy(bArr, i, bArr2, min, i2);
-            this.c = min + i2;
-        }
-    }
-
-    public final void e() {
-        this.r++;
-        this.p.reset();
-        this.q.reset();
-        this.s = this.x.c ? 0 : -1;
-        this.t = 0;
-        this.o = 0;
-        this.v = false;
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
     }
 }

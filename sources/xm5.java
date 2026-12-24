@@ -1,153 +1,227 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class xm5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final yja o;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xm5 extends View implements e8c {
+    public xl5 H;
+    public xl5 I;
+    public int J;
+    public float K;
+    public final /* synthetic */ ym5 L;
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public final le0 c;
+    public final hn0 d;
+    public final hn0 e;
+    public final Paint f;
+    public final Paint h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public final xl5[] y;
 
-    public xm5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, yja yjaVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = yjaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xm5(ym5 ym5Var, Context context) {
+        super(context);
+        this.L = ym5Var;
+        this.a = new ImageReceiver(null);
+        this.b = new ImageReceiver(null);
+        this.c = new le0((h8c) null);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        this.y = new xl5[3];
+        this.J = -1;
+        this.K = 1.0f;
+        hn0 hn0Var = new hn0(9);
+        this.d = hn0Var;
+        hn0 hn0Var2 = new hn0(12);
+        this.e = hn0Var2;
+        hn0Var.a = cn.M(76.0f);
+        hn0Var.b = cn.M(92.0f);
+        hn0Var.b();
+        hn0Var2.a = cn.M(80.0f);
+        hn0Var2.b = cn.M(95.0f);
+        hn0Var2.b();
+        paint.setColor(or2.f(0.0f, l8c.v0(null, l8c.Yg, false), l8c.v0(null, l8c.Zg, false)));
+        paint.setAlpha(j38.m1);
+        paint2.setColor(or2.p(-16777216, j38.K1));
     }
 
-    public static xm5 a(m88 m88Var, boolean z, yja yjaVar) {
-        boolean z2;
-        p40 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                m88Var.O(4);
-            } else {
-                m88Var.O(21);
-            }
-            int A = m88Var.A() & 3;
-            int A2 = m88Var.A();
-            int i3 = m88Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
-                    break;
-                }
-                m88Var.O(1);
-                int H = m88Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = m88Var.H();
-                    i6 += H2 + 4;
-                    m88Var.O(H2);
-                }
-                i5++;
-            }
-            m88Var.N(i3);
-            byte[] bArr = new byte[i6];
-            yja yjaVar2 = yjaVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = m88Var.A() & 63;
-                int H3 = m88Var.H();
-                int i20 = i4;
-                yja yjaVar3 = yjaVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = m88Var.H();
-                    int i21 = A;
-                    System.arraycopy(eud.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(m88Var.a, m88Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        yjaVar3 = eud.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            ur7 i23 = eud.i(bArr, i22, i22 + H4, yjaVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            rr7 rr7Var = i23.b;
-                            if (rr7Var != null) {
-                                i = i28;
-                                str = bn2.a(rr7Var.a, rr7Var.c, rr7Var.d, rr7Var.f, rr7Var.b, rr7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = eud.h(i22, i22 + H4, bArr)) != null && yjaVar3 != null) {
-                            i4 = 0;
-                            i16 = h.a == ((qr7) ((lv5) yjaVar3.b).get(0)).b ? 4 : 5;
-                        }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    m88Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
-                }
-                i18++;
-                yjaVar2 = yjaVar3;
-                i2 = 4;
-            }
-            return new xm5(i6 == 0 ? Collections.EMPTY_LIST : Collections.singletonList(bArr), A + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str, yjaVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw p88.a("Error parsing".concat(z ? "L-HEVC config" : "HEVC config"), e);
+    public final void a(boolean z) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        eo5 eo5Var = this.L.q0;
+        int i = (eo5Var.k || !((groupCallParticipant = eo5Var.h) == null || !groupCallParticipant.muted || groupCallParticipant.can_self_unmute)) ? 2 : eo5Var.e ? 1 : 0;
+        if (i == this.J) {
+            return;
         }
+        this.J = i;
+        xl5[] xl5VarArr = this.y;
+        if (xl5VarArr[i] == null) {
+            xl5VarArr[i] = new xl5(i);
+            int i2 = this.J;
+            if (i2 == 2) {
+                xl5VarArr[i2].g = new LinearGradient(0.0f, 400.0f, 400.0f, 0.0f, new int[]{l8c.v0(null, l8c.Rh, false), l8c.v0(null, l8c.Th, false), l8c.v0(null, l8c.Sh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+            } else if (i2 == 1) {
+                xl5VarArr[i2].g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{l8c.v0(null, l8c.oh, false), l8c.v0(null, l8c.qh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+            } else {
+                xl5VarArr[i2].g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{l8c.v0(null, l8c.sh, false), l8c.v0(null, l8c.rh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        }
+        xl5 xl5Var = xl5VarArr[this.J];
+        xl5 xl5Var2 = this.H;
+        if (xl5Var != xl5Var2) {
+            this.I = xl5Var2;
+            this.H = xl5Var;
+            if (xl5Var2 == null || !z) {
+                this.K = 1.0f;
+                this.I = null;
+            } else {
+                this.K = 0.0f;
+            }
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        xl5 xl5Var;
+        float f;
+        xl5 xl5Var2;
+        super.onDraw(canvas);
+        RectF rectF = cn.P;
+        um5 um5Var = this.L.a;
+        rectF.set(um5Var.getX() + um5Var.S, um5Var.getY() + um5Var.R, (um5Var.getX() + um5Var.getMeasuredWidth()) - um5Var.S, um5Var.getY() + um5Var.getMeasuredHeight() + um5Var.R);
+        float f2 = rectF.left;
+        float f3 = rectF.top;
+        float width = rectF.width();
+        float height = rectF.height();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(f2, f3, width, height);
+        imageReceiver.p0((int) um5Var.b);
+        imageReceiver.g(canvas);
+        float f4 = um5Var.b;
+        canvas.drawRoundRect(rectF, f4, f4, this.h);
+        float f5 = this.r;
+        float f6 = this.n;
+        if (f5 != f6) {
+            float f7 = this.s;
+            float f8 = (16.0f * f7) + f6;
+            this.n = f8;
+            if (f7 > 0.0f) {
+                if (f8 > f5) {
+                    this.n = f5;
+                }
+                f5 = f8;
+            } else {
+                if (f8 < f5) {
+                    this.n = f5;
+                }
+                f5 = f8;
+            }
+        } else {
+            f5 = f6;
+        }
+        float f9 = this.K;
+        if (f9 != 1.0f) {
+            if (this.I != null) {
+                f9 += 0.07272727f;
+                this.K = f9;
+            }
+            if (f9 >= 1.0f) {
+                this.K = 1.0f;
+                this.I = null;
+            }
+        }
+        float f10 = (f5 * 0.8f) + 1.0f;
+        canvas.save();
+        canvas.scale(f10, f10, this.w, this.x);
+        xl5 xl5Var3 = this.H;
+        if (xl5Var3 != null) {
+            xl5Var3.b((int) (this.x - cn.M(100.0f)), (int) (this.w - cn.M(100.0f)), cn.M(200.0f), 16L, this.n);
+        }
+        float f11 = this.n;
+        hn0 hn0Var = this.e;
+        hn0Var.e(f11, 1.0f);
+        float f12 = this.n;
+        hn0 hn0Var2 = this.d;
+        hn0Var2.e(f12, 1.0f);
+        for (int i = 0; i < 2; i++) {
+            Paint paint = this.f;
+            if (i != 0 || (xl5Var2 = this.I) == null) {
+                if (i == 1 && (xl5Var = this.H) != null) {
+                    paint.setShader(xl5Var.g);
+                    f = this.K;
+                }
+            } else {
+                paint.setShader(xl5Var2.g);
+                f = 1.0f - this.K;
+            }
+            paint.setAlpha((int) (f * 76.0f));
+            hn0Var.a(this.w, this.x, canvas, paint);
+            hn0Var2.a(this.w, this.x, canvas, paint);
+        }
+        canvas.restore();
+        float f13 = (this.n * 0.2f) + 1.0f;
+        canvas.save();
+        canvas.scale(f13, f13, this.w, this.x);
+        this.a.g(canvas);
+        canvas.restore();
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float M = cn.M(157.0f);
+        this.w = getMeasuredWidth() >> 1;
+        this.x = (getMeasuredHeight() >> 1) + (yl5.t5 ? 0.0f : (-getMeasuredHeight()) * 0.12f);
+        float f = M / 2.0f;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.p0((int) f);
+        imageReceiver.h0(this.w - f, this.x - f, M, M);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            this.f.setColor(or2.f(0.0f, l8c.v0(null, l8c.Yg, false), l8c.v0(null, l8c.Zg, false)));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

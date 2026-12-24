@@ -1,17 +1,22 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class in9 extends c8 {
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = bm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+public final class in9 extends gtc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        gtc.h(new in9());
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        pt4 pt4Var = new pt4(context, null);
+        pt4Var.setViewType(16);
+        pt4Var.setMinimumHeight(cn.M(48.0f));
+        return pt4Var;
     }
 }

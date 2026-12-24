@@ -1,13 +1,16 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d80 implements y68 {
+    public static final d80 a = new d80();
+    public static final jj4 b = jj4.c("privacyContext");
+    public static final jj4 c = jj4.c("productIdOrigin");
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class d80 implements RequestDelegate {
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((ua0) ((uu2) obj)).a);
+        z68Var.a(c, tu2.a);
     }
 }

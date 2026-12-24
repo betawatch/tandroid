@@ -1,93 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
 import android.util.SparseArray;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kz7 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ nz7 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class kz7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ kz7[] b;
 
-    public kz7(nz7 nz7Var, Context context) {
-        this.b = nz7Var;
-        this.a = context;
+    /* JADX INFO: Fake field, exist only in values array */
+    kz7 EF0;
+
+    static {
+        kz7 kz7Var = new kz7("MOBILE", 0);
+        kz7 kz7Var2 = new kz7("WIFI", 1);
+        kz7 kz7Var3 = new kz7("MOBILE_MMS", 2);
+        kz7 kz7Var4 = new kz7("MOBILE_SUPL", 3);
+        kz7 kz7Var5 = new kz7("MOBILE_DUN", 4);
+        kz7 kz7Var6 = new kz7("MOBILE_HIPRI", 5);
+        kz7 kz7Var7 = new kz7("WIMAX", 6);
+        kz7 kz7Var8 = new kz7("BLUETOOTH", 7);
+        kz7 kz7Var9 = new kz7("DUMMY", 8);
+        kz7 kz7Var10 = new kz7("ETHERNET", 9);
+        kz7 kz7Var11 = new kz7("MOBILE_FOTA", 10);
+        kz7 kz7Var12 = new kz7("MOBILE_IMS", 11);
+        kz7 kz7Var13 = new kz7("MOBILE_CBS", 12);
+        kz7 kz7Var14 = new kz7("WIFI_P2P", 13);
+        kz7 kz7Var15 = new kz7("MOBILE_IA", 14);
+        kz7 kz7Var16 = new kz7("MOBILE_EMERGENCY", 15);
+        kz7 kz7Var17 = new kz7("PROXY", 16);
+        kz7 kz7Var18 = new kz7("VPN", 17);
+        kz7 kz7Var19 = new kz7("NONE", 18);
+        b = new kz7[]{kz7Var, kz7Var2, kz7Var3, kz7Var4, kz7Var5, kz7Var6, kz7Var7, kz7Var8, kz7Var9, kz7Var10, kz7Var11, kz7Var12, kz7Var13, kz7Var14, kz7Var15, kz7Var16, kz7Var17, kz7Var18, kz7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, kz7Var);
+        sparseArray.put(1, kz7Var2);
+        sparseArray.put(2, kz7Var3);
+        sparseArray.put(3, kz7Var4);
+        sparseArray.put(4, kz7Var5);
+        sparseArray.put(5, kz7Var6);
+        sparseArray.put(6, kz7Var7);
+        sparseArray.put(7, kz7Var8);
+        sparseArray.put(8, kz7Var9);
+        sparseArray.put(9, kz7Var10);
+        sparseArray.put(10, kz7Var11);
+        sparseArray.put(11, kz7Var12);
+        sparseArray.put(12, kz7Var13);
+        sparseArray.put(13, kz7Var14);
+        sparseArray.put(14, kz7Var15);
+        sparseArray.put(15, kz7Var16);
+        sparseArray.put(16, kz7Var17);
+        sparseArray.put(17, kz7Var18);
+        sparseArray.put(-1, kz7Var19);
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        dxa dxaVar;
-        nz7 nz7Var = this.b;
-        k0c k0cVar = nz7Var.f;
-        SparseArray sparseArray = nz7Var.J;
-        if (i == -1) {
-            dxaVar = ((e) nz7Var).simpleActionBar;
-            if (dxaVar.L()) {
-                nz7Var.d0();
-                return;
-            } else {
-                nz7Var.finishFragment();
-                return;
-            }
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, nz7Var.getParentActivity());
-            String G = wi6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = G;
-            deVar.U = bm.W2(wi6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(wi6.M0(2131752564, null), new ut7((byte) 7));
-            alertDialog$Builder.j(wi6.M0(2131751554, null), new rq6(this, (byte) 24));
-            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
-            if (textView != null) {
-                r1c.X(textView, p0c.k7, k0cVar);
-                return;
-            }
-            return;
-        }
-        if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                lz7 lz7Var = (lz7) sparseArray.valueAt(0);
-                i3 = ((e) nz7Var).currentAccount;
-                Uri a = lz7Var.a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
-                }
-            } else {
-                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    lz7 lz7Var2 = (lz7) sparseArray.valueAt(i4);
-                    i2 = ((e) nz7Var).currentAccount;
-                    Uri a2 = lz7Var2.a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
-                    }
-                }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
-                }
-            }
-            nz7Var.d0();
-            nz7Var.i0();
-            nz7Var.e.f();
-        }
+    public static kz7 valueOf(String str) {
+        return (kz7) Enum.valueOf(kz7.class, str);
+    }
+
+    public static kz7[] values() {
+        return (kz7[]) b.clone();
     }
 }

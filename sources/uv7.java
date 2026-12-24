@@ -1,27 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class uv7 implements ot7 {
+    public final int a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class uv7 {
-    public final ArrayList a;
-    public final String[] b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public boolean e;
+    public uv7(int i) {
+        alf.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
+        this.a = i;
+    }
 
-    public uv7(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = new String[arrayList.size()];
-        for (int i = 0; i < arrayList.size(); i++) {
-            HashSet hashSet = this.c;
-            String[] strArr = this.b;
-            String a = yv7.a((TLRPC.Message) arrayList.get(i), str);
-            strArr[i] = a;
-            hashSet.add(a);
+    @Override // ot7
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override // ot7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof uv7) && this.a == ((uv7) obj).a;
+    }
+
+    public final int hashCode() {
+        return 527 + this.a;
+    }
+
+    public final String toString() {
+        return "Orientation= " + this.a;
+    }
+
+    @Override // ot7
+    public final void b(y67 y67Var) {
     }
 }

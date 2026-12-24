@@ -1,29 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class una implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vna b;
+    public final /* synthetic */ CharSequence b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
 
-    public /* synthetic */ una(vna vnaVar, byte b) {
+    public /* synthetic */ una(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
         this.a = b;
-        this.b = vnaVar;
+        this.b = charSequence;
+        this.c = k5Var;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.h = i;
+        this.n = i2;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v3 */
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        vna vnaVar = this.b;
-        switch (b) {
+        fi7 fi7Var;
+        TLRPC.TL_forumTopic g;
+        TLRPC.Message message;
+        switch (this.a) {
             case 0:
-                if (vnaVar.x) {
-                    vnaVar.d();
+                CharSequence charSequence = this.b;
+                k5 k5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = eqa.G(charSequence);
+                int i3 = k5Var.a;
+                int w1 = pq7.v1(i3).w1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / w1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j == 0 || (g = pq7.v1(i3).m4.g(-j2, j)) == null || (message = g.topicStartMessage) == null) {
+                        fi7Var = null;
+                    } else {
+                        fi7Var = new fi7(i3, message, false, false);
+                        fi7Var.p = true;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * w1, Math.min(i6 * w1, G.length()));
+                        ArrayList Z = x57.e0(i3).Z(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = w1;
+                        fi7 fi7Var2 = fi7Var;
+                        cqa b = cqa.b(charSequenceArr[c].toString(), j2, fi7Var2, fi7Var, null, true, null, null, null, z, i7, i9, null, false);
+                        b.w = Z;
+                        if (i5 == 0) {
+                            b.Q = 0L;
+                        }
+                        eqa.B(i3).q0(b);
+                        G = charSequence2;
+                        fi7Var = fi7Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        w1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
                     break;
                 }
                 break;
+            case 1:
+                Utilities.d.b(new una(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
+                break;
             default:
-                vnaVar.invalidateSelf();
+                cn.g3(new una(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
                 break;
         }
     }

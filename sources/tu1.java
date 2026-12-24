@@ -1,49 +1,32 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tu1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jv1 b;
-    public final /* synthetic */ fc7 c;
-
-    public /* synthetic */ tu1(jv1 jv1Var, fc7 fc7Var, byte b) {
-        this.a = b;
-        this.b = jv1Var;
-        this.c = fc7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fc7 fc7Var = this.c;
-        jv1 jv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1 zv1Var = jv1Var.a;
-                zv1Var.h6();
-                UndoView undoView = zv1Var.O3;
-                if (undoView != null) {
-                    undoView.k(0L, (zv1Var.b0.getVisibility() != 0 || zv1Var.U.getVisibility() == 0) ? 17 : 16, fc7Var.F0(), null, null, new tu1(jv1Var, fc7Var, (byte) 2));
-                    break;
+public final class tu1 extends cv8 {
+    @Override // cv8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f > 0.0f) {
+            ViewGroup viewGroup = this.e;
+            if (viewGroup instanceof eg2) {
+                eg2 eg2Var = (eg2) viewGroup;
+                int max = (int) Math.max(f4, f3);
+                int min = (int) Math.min(f5, eg2Var.getMeasuredHeight() + f3);
+                RectF rectF = cn.P;
+                rectF.set(f2, max, eg2Var.getMeasuredWidth() + f2, min);
+                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+                canvas.translate(f2, f3 + eg2Var.getPaddingTop());
+                eg2Var.lc = true;
+                eg2Var.k1(canvas);
+                if (eg2Var.Y3() && eg2Var.getCurrentMessagesGroup() == null) {
+                    eg2Var.B1(1.0f, canvas, false);
                 }
-                break;
-            case 1:
-                zv1 zv1Var2 = jv1Var.a;
-                zv1Var2.Ac = fc7Var.i1();
-                zv1Var2.Bc = 0;
-                break;
-            default:
-                zv1 zv1Var3 = jv1Var.a;
-                if (zv1Var3.q5()) {
-                    nia b2 = nia.b(fc7Var.F0(), zv1Var3.m6, zv1Var3.G5, zv1Var3.n4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = zv1Var3.W6();
-                    zv1Var3.getSendMessagesHelper().q0(b2);
-                    break;
-                }
-                break;
+                eg2Var.lc = false;
+                canvas.restore();
+            }
         }
     }
 }

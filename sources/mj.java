@@ -2,109 +2,26 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.Button;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mj extends jo {
-    public final /* synthetic */ byte s;
+public final class mj extends yg0 {
+    final Path K;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mj(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        super(context, z, z2, z3, z4, z5);
-        this.s = (byte) 5;
+    public mj(Context context) {
+        super(context);
+        this.K = new Path();
     }
 
-    @Override // android.view.View
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.s) {
-            case 0:
-                return Button.class.getName();
-            case 1:
-            default:
-                return super.getAccessibilityClassName();
-            case 2:
-                return Button.class.getName();
-        }
-    }
-
-    @Override // android.view.View
-    public final int getBaseline() {
-        switch (this.s) {
-            case 5:
-                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
-            default:
-                return super.getBaseline();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                if (!op5.b(this)) {
-                    super.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // jo, android.view.View
+    @Override // yg0, android.view.View
     public final void onDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                canvas.save();
-                canvas.translate(bm.M(17.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // jo, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 1:
-                super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth());
-                break;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.q.x, TLObject.FLAG_31), i2);
-                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mj(Context context, boolean z, boolean z2, boolean z3, byte b) {
-        super(context, z, z2, z3);
-        this.s = b;
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.s) {
-            case 3:
-                if (!op5.b(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
+        canvas.save();
+        this.K.rewind();
+        this.K.addCircle(cn.M(54.0f), cn.M(53.0f), cn.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

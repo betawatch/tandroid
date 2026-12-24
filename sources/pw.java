@@ -1,177 +1,107 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Trace;
-import android.util.SparseIntArray;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+import org.telegram.ui.j;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pw implements Runnable {
-    public static final /* synthetic */ pw b = new pw(14);
-    public final /* synthetic */ byte a;
+public final class pw implements hmd {
+    public final /* synthetic */ j a;
 
-    public pw(oq9 oq9Var, int i) {
-        this.a = (byte) 1;
+    public pw(j jVar) {
+        this.a = jVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
+    @Override // hmd
+    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
+        j jVar = this.a;
+        o oVar = jVar.y;
+        if (z) {
+            oVar.V.addView(oVar.U, mgf.c(-1.0f, -1));
+            oVar.V.setVisibility(0);
+            oVar.V.a(f, i);
+            oVar.J0 = jVar.b;
+            oVar.T.addView(view, mgf.c(-1.0f, -1));
+            oVar.T.setVisibility(0);
+        } else {
+            oVar.V.removeView(oVar.U);
+            oVar.J0 = null;
+            oVar.V.setVisibility(8);
+            oVar.T.setVisibility(4);
+        }
+        return oVar.U;
+    }
+
+    @Override // hmd
+    public final void d(float f) {
+        this.a.y.V.a(f, 0);
+    }
+
+    @Override // hmd
+    public final void e() {
+        this.a.a.setVisibility(0);
+        this.a.b.setVisibility(4);
+        this.a.b.g(null, null, null, null, false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Referer", a.b.getPackageName());
+        j jVar = this.a;
+        jVar.a.loadUrl(jVar.w.url, hashMap);
+    }
+
+    @Override // hmd
+    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
+        return null;
+    }
+
+    @Override // hmd
+    public final void g(kmd kmdVar, boolean z) {
+        o oVar = this.a.y;
+        if (!z) {
+            if (oVar.I0 == kmdVar) {
+                oVar.I0 = null;
+            }
+            try {
+                oVar.P.getWindow().clearFlags(128);
                 return;
-            case 6:
-                ArrayList arrayList = yr3.j;
-                if (arrayList == null || arrayList.isEmpty()) {
-                    yr3.j = null;
-                    return;
-                }
-                ArrayList arrayList2 = yr3.j;
-                yr3.j = null;
-                if (yr3.k == null) {
-                    int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    yr3 yr3Var = new yr3();
-                    yr3Var.a = new ArrayList(10);
-                    yr3Var.b = new SparseIntArray();
-                    yr3Var.c = new ArrayList(10);
-                    yr3Var.i = new p1(yr3Var, (byte) 26);
-                    yr3Var.d = max;
-                    yr3Var.f = Utilities.b.nextInt();
-                    yr3.k = yr3Var;
-                }
-                Utilities.e.b(new nf(arrayList2, (byte) 4));
+            } catch (Exception e) {
+                tk4.g(e, true);
                 return;
-            case 7:
-                try {
-                    int i = mec.a;
-                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (i04.j != null) {
-                        i04.a().c();
-                    }
-                    Trace.endSection();
-                    return;
-                } catch (Throwable th) {
-                    int i2 = mec.a;
-                    Trace.endSection();
-                    throw th;
-                }
-            case 8:
-                return;
-            case 9:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                return;
-            case 10:
-                Utilities.b.nextInt();
-                u75[] u75VarArr = oib.a;
-                xw7.f(znc.t0).k(2, 0);
-                bm.h3(oib.o, 1000L);
-                LaunchActivity.R().getFragmentView();
-                return;
-            case 11:
-                p0c.j = false;
-                p0c.l(false);
-                return;
-            case 12:
-                p0c.k = false;
-                p0c.l(true);
-                return;
-            case 13:
-                yyc yycVar = yyc.U;
-                if (yycVar != null) {
-                    xyc xycVar = yycVar.b;
-                    int i3 = xyc.h;
-                    bm.r(xycVar.f.O);
-                    return;
-                }
-                return;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return;
+            }
+        }
+        kmd kmdVar2 = oVar.I0;
+        if (kmdVar2 != null && kmdVar2 != kmdVar) {
+            kmdVar2.a.f0();
+            kmdVar2.n();
+            kmdVar2.j0.d(true, true);
+        }
+        oVar.I0 = kmdVar;
+        try {
+            oVar.P.getWindow().addFlags(128);
+        } catch (Exception e2) {
+            tk4.g(e2, true);
         }
     }
 
-    public /* synthetic */ pw(f83 f83Var, String str, Bundle bundle, byte b2) {
-        this.a = b2;
+    @Override // hmd
+    public final ViewGroup h() {
+        return null;
     }
 
-    public /* synthetic */ pw(Binder binder, Object obj, byte b2) {
-        this.a = b2;
+    @Override // hmd
+    public final boolean i() {
+        return false;
     }
 
-    public /* synthetic */ pw(Object obj, byte b2) {
-        this.a = b2;
+    @Override // hmd
+    public final void c() {
     }
 
-    public /* synthetic */ pw(byte b2) {
-        this.a = b2;
-    }
-
-    public pw(f83 f83Var, int i, Bundle bundle) {
-        this.a = (byte) 2;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final /* synthetic */ void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k() {
-    }
-
-    private final void l() {
-    }
-
-    private final void m() {
-    }
-
-    private final void n() {
-    }
-
-    private final void o() {
-    }
-
-    private final void p() {
+    @Override // hmd
+    public final void a(boolean z, dmd dmdVar, float f, boolean z2) {
     }
 }

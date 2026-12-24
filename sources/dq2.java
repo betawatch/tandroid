@@ -1,38 +1,9 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface dq2 {
+    void onActionViewCollapsed();
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dq2 implements aqc, bqc, l18, vm7 {
-    public final /* synthetic */ gq2 a;
-
-    public /* synthetic */ dq2(gq2 gq2Var) {
-        this.a = gq2Var;
-    }
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        hx5 f = bhdVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return bhd.b;
-    }
-
-    @Override // bqc
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.d0(ykcVar, view));
-    }
-
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.c0((ykc) obj);
-    }
-
-    @Override // vm7
-    public final void p(boolean z) {
-        gq2 gq2Var = this.a;
-        gq2Var.finishFragment();
-        gq2Var.getNotificationCenter().k(xw7.L2, Long.valueOf(-gq2Var.c), null, gq2Var.J, Boolean.valueOf(z));
-    }
+    void onActionViewExpanded();
 }

@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bwf extends xuf implements Runnable {
-    public final Runnable n;
+public final class bwf implements lwf {
+    public final ArrayList a;
 
-    public bwf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    public bwf(Context context, uvf uvfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        uvfVar.getClass();
+        arrayList.add(new exf(context, uvfVar));
     }
 
-    @Override // xuf
-    public final String a() {
-        return ho4.x("task=[", this.n.toString(), "]");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (xuf.f.f(this, null, new quf(e))) {
-                xuf.g(this);
-            }
-            throw e;
+    @Override // lwf
+    public final void a(tz tzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lwf) obj).a(tzVar);
         }
     }
 }

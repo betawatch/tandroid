@@ -1,17 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class d70 implements m08 {
-    public static final d70 a = new d70();
-    public static final pe4 b = pe4.c("files");
-    public static final pe4 c = pe4.c("orgId");
+import android.os.Handler;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        t13 t13Var = (t13) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((r90) t13Var).a);
-        n08Var.a(c, ((r90) t13Var).b);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d70 {
+    public final Handler a;
+    public final c70 b;
+    public final /* synthetic */ e70 c;
+
+    public d70(e70 e70Var) {
+        this.c = e70Var;
+        Handler r = ayc.r(null);
+        this.a = r;
+        c70 c70Var = new c70(this);
+        this.b = c70Var;
+        e70Var.a.registerStreamEventCallback(new b70(r, (byte) 0), c70Var);
+    }
+
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
     }
 }

@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class uof {
-    public final dwf a;
-    public final sof b;
-    public final ynf c;
-    public final auf d;
-    public final ouf e;
-    public final luf f;
-    public final vbe g;
+    public final String a;
 
-    public /* synthetic */ uof(qac qacVar) {
-        this.a = (dwf) qacVar.b;
-        this.b = (sof) qacVar.c;
-        this.c = (ynf) qacVar.d;
-        this.d = (auf) qacVar.e;
-        this.e = (ouf) qacVar.f;
-        this.f = (luf) qacVar.g;
-        this.g = (vbe) qacVar.h;
+    public uof(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        return (obj instanceof uof) && this.a.equals(((uof) obj).a);
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
+    }
+
+    public final String toString() {
+        return yz6.m("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

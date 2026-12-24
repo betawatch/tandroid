@@ -1,63 +1,54 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t88 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+    public final /* synthetic */ x88 b;
 
-    public /* synthetic */ t88(PasscodeActivity passcodeActivity, byte b) {
+    public /* synthetic */ t88(x88 x88Var, byte b) {
         this.a = b;
-        this.b = passcodeActivity;
+        this.b = x88Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
+        x88 x88Var = this.b;
         switch (b) {
             case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
-                passcodeActivity.S = true;
+                if (x88Var.j2) {
+                    x88Var.j2 = false;
+                    x88Var.b2.setLoading(false);
+                    x88Var.W0();
+                    break;
+                }
                 break;
             case 1:
-                pi4 pi4Var = passcodeActivity.W;
-                if (pi4Var != null) {
-                    bm.g3(pi4Var);
-                    passcodeActivity.W = null;
+                if (!x88Var.h2) {
+                    x88Var.h2 = true;
+                    x88Var.g2 = false;
+                    x88Var.f2 = false;
+                    x88Var.dismiss();
+                    Runnable runnable = x88Var.q2;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
                 }
-                passcodeActivity.finishFragment();
+                if (!x88Var.i2) {
+                    x88Var.i2 = true;
+                    Runnable runnable2 = x88Var.s2;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        break;
+                    }
+                }
                 break;
             case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                cd6 cd6Var = passcodeActivity.V;
-                if (cd6Var != null) {
-                    bm.g3(cd6Var);
-                    passcodeActivity.V = null;
-                    break;
-                }
-                break;
-            case 3:
-                bm.h3(new t88(passcodeActivity, (byte) 4), passcodeActivity.r0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.r0()) {
-                    for (ym2 ym2Var : passcodeActivity.n.f) {
-                        ym2Var.B(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.S = false;
-                bm.V3(passcodeActivity.r, false);
+                x88Var.V0();
                 break;
             default:
-                passcodeActivity.y0();
+                x88Var.dismiss();
                 break;
         }
     }

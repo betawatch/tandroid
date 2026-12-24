@@ -1,29 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.Serializable;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class kq9 extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class kq9 implements Serializable {
+    public final Pattern a;
 
-    static {
-        xkc.h(new kq9());
+    public kq9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((lq9) view).c = (vl0) ykcVar.H;
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new lq9(context, k0cVar);
-    }
-
-    @Override // xkc
-    public final boolean f() {
-        return false;
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

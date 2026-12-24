@@ -1,24 +1,27 @@
 // default package
 
-import android.os.Handler;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ld3 implements pu3 {
-    public final nu3 a;
-    public ku3 b;
+public final class ld3 extends y13 {
+    public td3 a;
+    public yjb b;
     public boolean c;
-    public final /* synthetic */ md3 d;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ td3 e;
+    public int f;
 
-    public ld3(md3 md3Var, nu3 nu3Var) {
-        this.d = md3Var;
-        this.a = nu3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ld3(td3 td3Var, x13 x13Var) {
+        super(x13Var);
+        this.e = td3Var;
     }
 
-    @Override // pu3
-    public final void release() {
-        Handler handler = this.d.K;
-        handler.getClass();
-        spc.X(handler, new pe2(this, (byte) 28));
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.g(false, this);
     }
 }

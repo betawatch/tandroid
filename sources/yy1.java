@@ -1,27 +1,194 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class yy1 extends fe7 {
-    public final /* synthetic */ h1d E0;
-    public final /* synthetic */ ChatActivityEnterView F0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yy1 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yy1(ChatActivityEnterView chatActivityEnterView, Context context, k0c k0cVar, h1d h1dVar) {
-        super(context, k0cVar);
-        this.F0 = chatActivityEnterView;
-        this.E0 = h1dVar;
+    public /* synthetic */ yy1(nm8 nm8Var, boolean z, pm9 pm9Var, View view) {
+        this.a = (byte) 2;
+        this.c = nm8Var;
+        this.b = z;
+        this.d = pm9Var;
+        this.e = view;
     }
 
-    @Override // fe7
-    public final void m(long j) {
-        this.F0.setEffectId(j);
-        h1d h1dVar = this.E0;
-        if (h1dVar != null) {
-            h1dVar.invalidate();
+    @Override // kyc
+    public final void a(Object obj) {
+        lm9 lm9Var;
+        TLRPC.Document document;
+        d61 d61Var;
+        int i;
+        int i2;
+        String str;
+        byte b = this.a;
+        Object obj2 = this.e;
+        boolean z = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
+                float f = ChatActivityEnterView.s9;
+                ((ef) obj3).dismiss();
+                c95 c95Var = new c95(chatActivityEnterView.getContext(), chatActivityEnterView.U, ((TLRPC.User) obj2).id, nq0.d(nq0.c(1, (List) obj)), null);
+                c95Var.W0(z);
+                c95Var.show();
+                break;
+            case 1:
+                LaunchActivity launchActivity = (LaunchActivity) obj4;
+                l31 l31Var = (l31) obj3;
+                int[] iArr = (int[]) obj2;
+                Long l = (Long) obj;
+                String str2 = LaunchActivity.J1;
+                if (l31Var != null) {
+                    l31Var.b();
+                }
+                if ((l != null ? pq7.v1(launchActivity.S).e2(l.longValue()) : null) != null) {
+                    c95 c95Var2 = new c95(launchActivity, iArr[0], l.longValue(), null, null);
+                    if (z) {
+                        c95Var2.o2 = true;
+                        c95Var2.S1.O(false);
+                    }
+                    c95Var2.show();
+                    break;
+                } else {
+                    e R = LaunchActivity.R();
+                    if (R != null && (R instanceof yx1)) {
+                        ((yx1) R).ac();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                nm8 nm8Var = (nm8) obj4;
+                pm9 pm9Var = (pm9) obj3;
+                View view = (View) obj2;
+                Long l2 = (Long) obj;
+                jn8 jn8Var = nm8Var.a;
+                if (!z || pm9Var.f == null) {
+                    lm9Var = new lm9(view.getContext(), null, jn8Var.J1, null, view, jn8Var.getMeasuredWidth() / 2.0f, jn8Var.getMeasuredHeight() / 2.0f, pm9Var, jn8Var.g2, 2, true);
+                    pm9Var = pm9Var;
+                } else {
+                    try {
+                        jn8Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    lm9Var = new lm9(view.getContext(), null, jn8Var.J1, null, view, jn8Var.getMeasuredWidth() / 2.0f, jn8Var.getMeasuredHeight() / 2.0f, pm9Var, jn8Var.g2, 0, true);
+                }
+                lm9.B = lm9Var;
+                im9 im9Var = lm9Var.i;
+                im9Var.setTag(R.id.parent_tag, 1);
+                jn8Var.addView(im9Var);
+                in8 in8Var = jn8Var.s1;
+                lm9Var.s = true;
+                lm9Var.y = System.currentTimeMillis();
+                String str3 = pm9Var.f;
+                int i3 = jn8Var.g2;
+                if (str3 != null) {
+                    document = x57.e0(i3).W(pm9Var.f);
+                    cqa a = cqa.a(jn8Var.f1, pm9Var.f);
+                    a.H = in8Var.a;
+                    a.S = l2.longValue();
+                    eqa.B(jn8Var.g2).q0(a);
+                } else {
+                    TLRPC.Document e = rn.e(i3, pm9Var.g);
+                    String W = fi7.W(e, null, null);
+                    if (W == null) {
+                        if (jn8Var.J1.getReactionsWindow() != null) {
+                            jn8Var.J1.getReactionsWindow().e();
+                        }
+                        jn8Var.c0();
+                        break;
+                    } else {
+                        cqa a2 = cqa.a(jn8Var.f1, W);
+                        a2.w = new ArrayList();
+                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+                        tL_messageEntityCustomEmoji.document_id = pm9Var.g;
+                        tL_messageEntityCustomEmoji.offset = 0;
+                        tL_messageEntityCustomEmoji.length = W.length();
+                        a2.w.add(tL_messageEntityCustomEmoji);
+                        a2.H = in8Var.a;
+                        a2.S = l2.longValue();
+                        eqa.B(jn8Var.g2).q0(a2);
+                        document = e;
+                    }
+                }
+                if (l2.longValue() <= 0) {
+                    w51 r = new d61(jn8Var.G0, jn8Var.f0).r(document, xo6.M0(2131745950, null), xo6.M0(2131742995, null), new x28(nm8Var, (byte) 23));
+                    r.j = 5000;
+                    r.j();
+                }
+                if (jn8Var.J1.getReactionsWindow() != null) {
+                    jn8Var.J1.getReactionsWindow().e();
+                }
+                jn8Var.c0();
+                break;
+            default:
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
+                cb3 cb3Var = (cb3) obj2;
+                jn8 jn8Var2 = ((en8) obj4).x;
+                qm8 qm8Var = jn8Var2.G0;
+                if (((Boolean) obj).booleanValue()) {
+                    storyItem.pinned = z;
+                    boolean z2 = jn8Var2.g1;
+                    i = R.raw.chats_archived;
+                    int i4 = R.raw.contact_check;
+                    if (z2) {
+                        d61 d61Var2 = new d61(qm8Var, cb3Var);
+                        if (z) {
+                            str = xo6.M0(2131744029, null);
+                        } else {
+                            String M0 = xo6.M0(2131744177, null);
+                            i4 = R.raw.chats_archived;
+                            str = M0;
+                        }
+                        d61Var2.Q(i4, 36, str).j();
+                        break;
+                    } else if (z) {
+                        new d61(qm8Var, cb3Var).I(R.raw.contact_check, xo6.M0(2131744031, null), xo6.M0(2131744030, null)).j();
+                        break;
+                    } else {
+                        d61Var = new d61(qm8Var, cb3Var);
+                        i2 = 2131743901;
+                    }
+                } else {
+                    d61Var = new d61(qm8Var, cb3Var);
+                    i = R.raw.error;
+                    i2 = 2131743325;
+                }
+                ax2.v(null, i2, d61Var, i, 36);
+                break;
         }
+    }
+
+    public /* synthetic */ yy1(en8 en8Var, TL_stories.StoryItem storyItem, boolean z, cb3 cb3Var) {
+        this.a = (byte) 3;
+        this.c = en8Var;
+        this.d = storyItem;
+        this.b = z;
+        this.e = cb3Var;
+    }
+
+    public /* synthetic */ yy1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
     }
 }

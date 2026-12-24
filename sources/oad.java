@@ -1,193 +1,209 @@
 // default package
 
-import java.math.RoundingMode;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class oad implements pad {
-    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, xw7.r1, xw7.C1, xw7.N1, xw7.Y1, xw7.m2, xw7.C2, xw7.T2, xw7.m3, xw7.G3, xw7.b4, xw7.B4, xw7.d5, xw7.H5, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
-    public final bb4 a;
-    public final wec b;
-    public final cz9 c;
-    public final int d;
-    public final byte[] e;
-    public final m88 f;
-    public final int g;
-    public final is4 h;
-    public int i;
-    public long j;
-    public int k;
-    public long l;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class oad extends FrameLayout {
+    public final o6d a;
+    public nad b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    public oad(bb4 bb4Var, wec wecVar, cz9 cz9Var) {
-        this.a = bb4Var;
-        this.b = wecVar;
-        this.c = cz9Var;
-        int i = cz9Var.b;
-        int max = Math.max(1, i / 10);
-        this.g = max;
-        m88 m88Var = new m88((byte[]) cz9Var.f);
-        m88Var.t();
-        int t = m88Var.t();
-        this.d = t;
-        int i2 = cz9Var.a;
-        int i3 = cz9Var.c;
-        int i4 = (((i3 - (i2 << 2)) << 3) / (cz9Var.d * i2)) + 1;
-        if (t != i4) {
-            throw p88.a("Expected frames per block: " + i4 + "; got: " + t, null);
-        }
-        int g = spc.g(max, t);
-        this.e = new byte[g * i3];
-        this.f = new m88((t << 1) * i2 * g);
-        int i5 = ((i3 * i) << 3) / t;
-        hs4 hs4Var = new hs4();
-        hs4Var.s = yn7.n("audio/raw");
-        hs4Var.i = i5;
-        hs4Var.j = i5;
-        hs4Var.t = (max << 1) * i2;
-        hs4Var.M = i2;
-        int i6 = cz9Var.e;
-        hs4Var.N = i6 == 0 ? -1 : i6 << 2;
-        hs4Var.O = i;
-        hs4Var.P = 2;
-        this.h = new is4(hs4Var);
+    public oad(Activity activity, o6d o6dVar) {
+        super(activity);
+        this.a = o6dVar;
+        setWillNotDraw(true);
+        nad nadVar = new nad(activity, o6dVar);
+        this.b = nadVar;
+        addView(nadVar, mgf.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, mgf.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, mgf.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0021, code lost:
-    
-        r9 = true;
-     */
-    @Override // pad
+    public final void a(int i) {
+        this.b.a = new vj9(R.raw.bt_to_speaker, i, i, true, null);
+        this.b.b = new vj9(R.raw.bt_to_speaker, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void b(int i, int i2, int i3, boolean z) {
+        nad nadVar = new nad(getContext(), this.a);
+        if (i == R.raw.camera_flip2) {
+            vj9 vj9Var = new vj9(i, i2, i2, true, null);
+            nadVar.c = vj9Var;
+            vj9Var.N(nadVar);
+        } else {
+            nadVar.a = new vj9(i, i2, i2, true, null);
+            vj9 vj9Var2 = new vj9(i, i2, i2, true, null);
+            nadVar.b = vj9Var2;
+            vj9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+        }
+        nadVar.a(i3, z, false);
+        nadVar.setAlpha(0.0f);
+        nadVar.setOnBtnClickedListener(this.b.y);
+        addView(nadVar, mgf.a(53.5f, 53.5f, 1));
+        nad nadVar2 = this.b;
+        this.b = nadVar;
+        nadVar.animate().alpha(1.0f).setDuration(250L).start();
+        nadVar2.animate().alpha(0.0f).setDuration(250L).setListener(new fh8((Object) this, (Object) nadVar2, (byte) 26)).start();
+    }
+
+    public final void c(int i) {
+        this.b.a = new vj9(R.raw.speaker_to_bt, i, i, true, null);
+        this.b.b = new vj9(R.raw.speaker_to_bt, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean a(sd3 sd3Var, long j) {
-        boolean z;
-        byte[] bArr;
-        int i;
-        m88 m88Var;
-        int i2;
-        int i3 = this.k;
-        cz9 cz9Var = this.c;
-        boolean z2 = true;
-        int i4 = i3 / (cz9Var.a << 1);
-        int i5 = this.g;
-        int i6 = this.d;
-        int g = spc.g(i5 - i4, i6);
-        int i7 = cz9Var.c;
-        int i8 = g * i7;
-        if (j != 0) {
-            z = false;
-            while (true) {
-                bArr = this.e;
-                if (z || (i2 = this.i) >= i8) {
-                    break;
-                }
-                int read = sd3Var.read(bArr, this.i, (int) Math.min(i8 - i2, j));
-                if (read != -1) {
-                    this.i += read;
-                }
+    public final void d(int i, boolean z, boolean z2) {
+        boolean z3;
+        String M0;
+        TextView textView;
+        int visibility;
+        TextView textView2;
+        if (this.c == i && z == this.b.w) {
+            if (getVisibility() != 0) {
+                setVisibility(0);
+                return;
             }
-            int i9 = this.i / i7;
-            if (i9 > 0) {
-                int i10 = 0;
-                while (true) {
-                    m88Var = this.f;
-                    if (i10 >= i9) {
-                        break;
-                    }
-                    int i11 = 0;
-                    while (true) {
-                        int i12 = cz9Var.a;
-                        if (i11 < i12) {
-                            byte[] bArr2 = m88Var.a;
-                            int i13 = (i10 * i7) + (i11 << 2);
-                            int i14 = i13 + (i12 << 2);
-                            int i15 = (i7 / i12) - 4;
-                            boolean z3 = z2;
-                            int i16 = (short) (((bArr[i13 + 1] & 255) << 8) | (bArr[i13] & 255));
-                            int min = Math.min(bArr[i13 + 2] & 255, 88);
-                            int[] iArr = n;
-                            int i17 = iArr[min];
-                            int i18 = (((i10 * i6) * i12) + i11) << 1;
-                            bArr2[i18] = (byte) (i16 & xw7.d4);
-                            int i19 = i9;
-                            bArr2[i18 + 1] = (byte) (i16 >> 8);
-                            int i20 = 0;
-                            while (i20 < (i15 << 1)) {
-                                byte b = bArr[i14 + (((i20 / 8) * i12) << 2) + ((i20 / 2) % 4)];
-                                int i21 = i20;
-                                int i22 = i21 % 2 == 0 ? b & 15 : (b & 255) >> 4;
-                                int i23 = ((((i22 & 7) << 1) + 1) * i17) >> 3;
-                                if ((i22 & 8) != 0) {
-                                    i23 = -i23;
-                                }
-                                i16 = spc.i(i16 + i23, -32768, 32767);
-                                i18 += i12 << 1;
-                                bArr2[i18] = (byte) (i16 & xw7.d4);
-                                bArr2[i18 + 1] = (byte) (i16 >> 8);
-                                min = spc.i(min + m[i22], 0, 88);
-                                i10 = i10;
-                                i17 = iArr[min];
-                                i20 = i21 + 1;
-                            }
-                            i11++;
-                            i9 = i19;
-                            z2 = z3;
-                        }
-                    }
-                    i10++;
-                }
-                int i24 = i9;
-                int i25 = ((i6 * i24) << 1) * cz9Var.a;
-                m88Var.N(0);
-                m88Var.M(i25);
-                this.i -= i24 * i7;
-                int i26 = m88Var.c;
-                this.b.e(i26, m88Var);
-                int i27 = this.k + i26;
-                this.k = i27;
-                if (i27 / (cz9Var.a << 1) >= i5) {
-                    d(i5);
-                }
-            }
-            if (z && (i = this.k / (cz9Var.a << 1)) > 0) {
-                d(i);
-            }
-            return z;
+            return;
         }
-        z = true;
+        if (getVisibility() != 0) {
+            setVisibility(0);
+        }
+        int M = cn.M(53.5f);
+        int F = j19.F(i);
+        if (F != 0) {
+            if (F == 1) {
+                int i2 = this.c;
+                if (i2 == 5 || i2 == 4) {
+                    b(R.raw.camera_flip2, M, i, z);
+                    z3 = true;
+                } else if (i2 != 2) {
+                    this.b.c = new vj9(R.raw.camera_flip2, M, M, true, null);
+                    nad nadVar = this.b;
+                    nadVar.c.N(nadVar);
+                }
+            } else if (F != 2) {
+                if (F == 3) {
+                    int i3 = this.c;
+                    if (i3 == 5) {
+                        nad nadVar2 = this.b;
+                        z3 = z == nadVar2.w;
+                        vj9 vj9Var = z ? nadVar2.b : nadVar2.a;
+                        vj9Var.N(nadVar2);
+                        vj9Var.v0 = new jad(this, M, (byte) 1);
+                        vj9Var.start();
+                    } else if (i3 == 2) {
+                        b(R.raw.bt_to_speaker, M, i, z);
+                        z3 = true;
+                    } else if (i3 != 4) {
+                        a(M);
+                    }
+                } else if (F == 4) {
+                    int i4 = this.c;
+                    if (i4 == 4) {
+                        nad nadVar3 = this.b;
+                        z3 = z == nadVar3.w;
+                        vj9 vj9Var2 = z ? nadVar3.b : nadVar3.a;
+                        vj9Var2.N(nadVar3);
+                        vj9Var2.v0 = new jad(this, M, (byte) 0);
+                        vj9Var2.start();
+                    } else if (i4 == 2) {
+                        b(R.raw.speaker_to_bt, M, i, z);
+                        z3 = true;
+                    } else if (i4 != 5) {
+                        c(M);
+                    }
+                }
+            } else if (this.c != 3) {
+                this.b.a = new vj9(R.raw.video_stop, M, M, true, null);
+                this.b.b = new vj9(R.raw.video_stop, M, M, true, null);
+                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+                nad nadVar4 = this.b;
+                nadVar4.b.N(nadVar4);
+            }
+            if (!z3) {
+                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
+            }
+            int F2 = j19.F(i);
+            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : xo6.M0(2131742681, null) : xo6.M0(2131742945, null) : z ? xo6.M0(2131742680, null) : xo6.M0(2131742679, null) : xo6.M0(2131742848, null) : z ? xo6.M0(2131742672, null) : xo6.M0(2131742735, null);
+            setContentDescription(M0);
+            textView = this.d;
+            visibility = textView.getVisibility();
+            textView2 = this.e;
+            if (visibility != 8 && textView2.getVisibility() == 8) {
+                textView.setVisibility(0);
+                textView.setText(M0);
+                textView2.setText(M0);
+            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
+                textView.animate().alpha(0.0f).translationY(-cn.M(4.0f)).setDuration(140L).setListener(new fh8(this, M0, (byte) 25)).start();
+                textView2.setText(M0);
+                textView2.setVisibility(0);
+                textView2.setAlpha(0.0f);
+                textView2.setTranslationY(cn.M(5.0f));
+                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new q9d(this, (byte) 4)).start();
+            }
+            this.c = i;
+        }
+        if (this.c != 1) {
+            this.b.a = new vj9(R.raw.call_mute, M, M, true, null);
+            this.b.b = new vj9(R.raw.call_mute, M, M, true, null);
+            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+            nad nadVar5 = this.b;
+            nadVar5.b.N(nadVar5);
+        }
+        z3 = false;
+        if (!z3) {
+        }
+        int F22 = j19.F(i);
+        if (F22 == 0) {
+        }
+        setContentDescription(M0);
+        textView = this.d;
+        visibility = textView.getVisibility();
+        textView2 = this.e;
+        if (visibility != 8) {
+        }
+        if (textView2.getText().equals(M0)) {
+        }
+        textView.animate().alpha(0.0f).translationY(-cn.M(4.0f)).setDuration(140L).setListener(new fh8(this, M0, (byte) 25)).start();
+        textView2.setText(M0);
+        textView2.setVisibility(0);
+        textView2.setAlpha(0.0f);
+        textView2.setTranslationY(cn.M(5.0f));
+        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new q9d(this, (byte) 4)).start();
+        this.c = i;
     }
 
-    @Override // pad
-    public final void b(long j) {
-        this.i = 0;
-        this.j = j;
-        this.k = 0;
-        this.l = 0L;
-    }
-
-    @Override // pad
-    public final void c(int i, long j) {
-        tad tadVar = new tad(this.c, this.d, i, j);
-        this.a.u0(tadVar);
-        is4 is4Var = this.h;
-        wec wecVar = this.b;
-        wecVar.g(is4Var);
-        wecVar.d(tadVar.e);
-    }
-
-    public final void d(int i) {
-        long j = this.j;
-        long j2 = this.l;
-        cz9 cz9Var = this.c;
-        long j3 = cz9Var.b;
-        String str = spc.a;
-        long b0 = j + spc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
-        int i2 = (i << 1) * cz9Var.a;
-        this.b.a(b0, 1, i2, this.k - i2, null);
-        this.l += i;
-        this.k -= i2;
+    public void setOnBtnClickedListener(mad madVar) {
+        this.b.setOnBtnClickedListener(madVar);
     }
 }

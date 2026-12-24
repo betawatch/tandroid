@@ -2,70 +2,39 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class cr2 extends FrameLayout {
-    public final gn a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ gr2 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class cr2 extends ScrollView {
+    public final /* synthetic */ LinearLayout a;
+    public final /* synthetic */ mr2 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cr2(gr2 gr2Var, Context context) {
+    public cr2(mr2 mr2Var, Context context, LinearLayout linearLayout) {
         super(context);
-        this.d = gr2Var;
-        this.a = new gn(250L, this, a73.h);
-        this.c = new Path();
+        this.b = mr2Var;
+        this.a = linearLayout;
+        setWillNotDraw(false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        gr2 gr2Var = this.d;
-        View[] viewPages = gr2Var.j1.getViewPages();
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                er2 er2Var = (er2) view;
-                this.b = (er2Var.b() * Utilities.i(1.0f - Math.abs(er2Var.getTranslationX() / er2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (er2Var.getVisibility() == 0) {
-                    er2Var.c();
-                }
-            }
-        }
-        float f = this.a.f(false, this.b <= ((float) bm.m) ? 1.0f : 0.0f);
-        float max = (Math.max(bm.m, this.b) - (bm.m * f)) - (bm.M(10.0f) * Math.max(gr2Var.h1.e, gr2Var.i1.e));
-        this.b = max;
-        RectF rectF = bm.P;
-        rectF.set(gr2Var.s0, max, getWidth() - gr2Var.s0, bm.M(8.0f) + getHeight());
-        float Y1 = bm.Y1(f, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, gr2Var.F1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float y = this.a.getY() + cn.M(1.0f);
+        int M = cn.M(36.0f);
+        RectF rectF = cn.P;
+        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, cn.M(4.0f) + y);
+        l8c.q0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), l8c.q0);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.d.dismiss();
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+        super.onMeasure(i, i2);
+        ((LinearLayout.LayoutParams) this.b.k1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - cn.M(24.0f)) * 0.8333333f) + cn.M(88.0f));
     }
 }

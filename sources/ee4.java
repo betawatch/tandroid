@@ -1,117 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class ee4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final ce4 f;
-    public String g;
-    public String h;
-    public Integer i;
-    public final int j;
-    public long k;
-    public int l;
+    public final /* synthetic */ ke4 a;
 
-    public ee4(long j, long j2, int i, String str, String str2, String str3, ce4 ce4Var, int i2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.d = i;
-        this.g = str;
-        this.h = str2;
-        this.e = str3;
-        this.f = ce4Var;
-        this.j = i2;
-        this.c = j3;
+    public ee4(ke4 ke4Var) {
+        this.a = ke4Var;
     }
 
-    public static ee4 a(String str) {
-        ce4 ce4Var;
-        String[] split = str.split("\t");
-        Long valueOf = split[6].equals("null") ? null : Long.valueOf(split[6]);
-        long parseLong = Long.parseLong(split[0]);
-        long parseLong2 = Long.parseLong(split[1]);
-        int parseInt = Integer.parseInt(split[2]);
-        String str2 = split[3];
-        String str3 = split[4];
-        String str4 = str3.equals("null") ? null : str3;
-        String str5 = split[5];
-        if (valueOf == null && split[8].equals("null")) {
-            ce4Var = null;
-        } else {
-            int parseInt2 = Integer.parseInt(split[7]);
-            String str6 = split[8];
-            if (str6.equals("null")) {
-                str6 = null;
+    public final void a() {
+        ke4 ke4Var = this.a;
+        if (!ke4Var.P) {
+            if (ke4Var.X) {
+                ke4Var.W.getClass();
+            } else if (!ke4Var.n0) {
+                return;
             }
-            ce4Var = new ce4(valueOf, parseInt2, str6);
         }
-        ee4 ee4Var = new ee4(parseLong, parseLong2, parseInt, str2, str4, str5, ce4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
-        ee4Var.i = split[9].equals("null") ? null : Integer.valueOf(split[9]);
-        ee4Var.k = Long.parseLong(split[12]);
-        ee4Var.l = Integer.parseInt(split[13]);
-        return ee4Var;
-    }
-
-    public final String b() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append("\t");
-        sb.append(this.b);
-        sb.append("\t");
-        sb.append(this.d);
-        sb.append("\t");
-        sb.append(this.g);
-        sb.append("\t");
-        sb.append(this.h);
-        sb.append("\t");
-        sb.append(this.e);
-        sb.append("\t");
-        ce4 ce4Var = this.f;
-        if (ce4Var == null) {
-            str = "null\t0\tnull";
-        } else {
-            str = ce4Var.a + "\t" + ce4Var.b + "\t" + ce4Var.c;
-        }
-        sb.append(str);
-        sb.append("\t");
-        sb.append(this.i);
-        sb.append("\t");
-        sb.append(this.j);
-        sb.append("\t");
-        sb.append(this.c);
-        sb.append("\t");
-        sb.append(this.k);
-        sb.append("\t");
-        sb.append(this.l);
-        return sb.toString();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.g);
-        String str = "";
-        sb.append(this.h != null ? o40.l(new StringBuilder("("), this.h, ")") : "");
-        sb.append(" ");
-        sb.append(-this.a);
-        sb.append(":");
-        sb.append(this.d);
-        sb.append(" ");
-        sb.append(this.e);
-        sb.append(" ");
-        Object obj = this.f;
-        if (obj == null) {
-            obj = "-#0 -";
-        }
-        sb.append(obj);
-        if (this.i != null) {
-            str = " " + this.i + "ms";
-        }
-        sb.append(str);
-        return sb.toString();
+        ke4Var.h.j(2);
     }
 }

@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tdf implements m08 {
-    public static final tdf a = new tdf();
+public abstract class tdf {
+    public static final kdf a = new kdf();
+    public static final kdf b;
 
     static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        kdf kdfVar = null;
+        try {
+            kdfVar = (kdf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        b = kdfVar;
     }
 }

@@ -1,64 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ow8 extends FrameLayout implements h0c {
-    public static final /* synthetic */ int f = 0;
-    public final mf0 a;
-    public final nw8 b;
-    public final Paint c;
-    public boolean d;
-    public final ad0 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ow8 {
+    public static final ow8 d = new ow8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public ow8(Context context, float f2) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new ad0((k0c) null);
-        mf0 mf0Var = new mf0(getContext());
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(f2));
-        nw8 nw8Var = new nw8(context);
-        TextPaint textPaint = new TextPaint(1);
-        nw8Var.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = p0c.U6;
-        textPaint.setColor(p0c.v0(null, i, false));
-        nu9.p(textPaint, bm.M(11.5f));
-        this.b = nw8Var;
-        nw8Var.setAlpha(0.0f);
-        addView(mf0Var, o6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(nw8Var, o6f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(p0c.v0(null, i, false));
+    static {
+        String str = ayc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+    public ow8(float f2, float f3) {
+        alf.f(f2 > 0.0f);
+        alf.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            this.c.setColor(p0c.v0(null, p0c.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+        if (obj != null && ow8.class == obj.getClass()) {
+            ow8 ow8Var = (ow8) obj;
+            if (this.a == ow8Var.a && this.b == ow8Var.b) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = ayc.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public ow8(float f2) {
+        this(f2, 1.0f);
     }
 }

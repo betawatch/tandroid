@@ -1,92 +1,163 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.UUID;
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class obf {
-    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
-        int length = (bArr != null ? bArr.length : 0) + 32;
-        if (uuidArr != null) {
-            length += (uuidArr.length << 4) + 4;
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(length);
-        allocate.putInt(length);
-        allocate.putInt(1886614376);
-        allocate.putInt(uuidArr != null ? 16777216 : 0);
-        allocate.putLong(uuid.getMostSignificantBits());
-        allocate.putLong(uuid.getLeastSignificantBits());
-        if (uuidArr != null) {
-            allocate.putInt(uuidArr.length);
-            for (UUID uuid2 : uuidArr) {
-                allocate.putLong(uuid2.getMostSignificantBits());
-                allocate.putLong(uuid2.getLeastSignificantBits());
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(iv4 iv4Var, y13 y13Var) {
+        yv4 yv4Var;
+        int i;
+        e36 e36Var;
+        fq9 fq9Var;
+        i1 e;
+        xv4 xv4Var;
+        Object obj;
+        if (y13Var instanceof yv4) {
+            yv4Var = (yv4) y13Var;
+            int i2 = yv4Var.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                yv4Var.d = i2 - TLObject.FLAG_31;
+                Object obj2 = yv4Var.c;
+                i = yv4Var.d;
+                e36Var = l4e.a;
+                if (i != 0) {
+                    jmf.b(obj2);
+                    fq9 fq9Var2 = new fq9();
+                    fq9Var2.a = e36Var;
+                    xv4 xv4Var2 = new xv4(fq9Var2, (byte) 0);
+                    try {
+                        yv4Var.a = fq9Var2;
+                        yv4Var.b = xv4Var2;
+                        yv4Var.d = 1;
+                        Object e2 = iv4Var.e(xv4Var2, yv4Var);
+                        Object obj3 = t23.a;
+                        if (e2 == obj3) {
+                            return obj3;
+                        }
+                        fq9Var = fq9Var2;
+                    } catch (i1 e3) {
+                        fq9Var = fq9Var2;
+                        e = e3;
+                        xv4Var = xv4Var2;
+                        if (e.a != xv4Var) {
+                        }
+                        obj = fq9Var.a;
+                        if (obj == e36Var) {
+                        }
+                    }
+                } else {
+                    if (i != 1) {
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    xv4Var = yv4Var.b;
+                    fq9Var = yv4Var.a;
+                    try {
+                        jmf.b(obj2);
+                    } catch (i1 e4) {
+                        e = e4;
+                        if (e.a != xv4Var) {
+                            throw e;
+                        }
+                        obj = fq9Var.a;
+                        if (obj == e36Var) {
+                        }
+                    }
+                }
+                obj = fq9Var.a;
+                if (obj == e36Var) {
+                    return obj;
+                }
+                throw new NoSuchElementException("Expected at least one element");
             }
         }
-        if (bArr == null || bArr.length == 0) {
-            allocate.putInt(0);
-        } else {
-            allocate.putInt(bArr.length);
-            allocate.put(bArr);
+        yv4Var = new yv4(y13Var);
+        Object obj22 = yv4Var.c;
+        i = yv4Var.d;
+        e36Var = l4e.a;
+        if (i != 0) {
         }
-        return allocate.array();
+        obj = fq9Var.a;
+        if (obj == e36Var) {
+        }
     }
 
-    public static u89 b(byte[] bArr) {
-        UUID[] uuidArr;
-        m88 m88Var = new m88(bArr);
-        if (m88Var.c < 32) {
-            return null;
-        }
-        m88Var.N(0);
-        int a = m88Var.a();
-        int m = m88Var.m();
-        if (m != a) {
-            rtd.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
-            return null;
-        }
-        int m2 = m88Var.m();
-        if (m2 != 1886614376) {
-            vu8.q(m2, "Atom type is not pssh: ", "PsshAtomUtil");
-            return null;
-        }
-        int e = f01.e(m88Var.m());
-        if (e > 1) {
-            vu8.q(e, "Unsupported pssh version: ", "PsshAtomUtil");
-            return null;
-        }
-        UUID uuid = new UUID(m88Var.u(), m88Var.u());
-        if (e == 1) {
-            int E = m88Var.E();
-            uuidArr = new UUID[E];
-            for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(m88Var.u(), m88Var.u());
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object b(iv4 iv4Var, y13 y13Var) {
+        zv4 zv4Var;
+        int i;
+        fq9 fq9Var;
+        i1 e;
+        xv4 xv4Var;
+        if (y13Var instanceof zv4) {
+            zv4Var = (zv4) y13Var;
+            int i2 = zv4Var.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                zv4Var.d = i2 - TLObject.FLAG_31;
+                Object obj = zv4Var.c;
+                i = zv4Var.d;
+                if (i != 0) {
+                    jmf.b(obj);
+                    fq9 fq9Var2 = new fq9();
+                    xv4 xv4Var2 = new xv4(fq9Var2, (byte) 1);
+                    try {
+                        zv4Var.a = fq9Var2;
+                        zv4Var.b = xv4Var2;
+                        zv4Var.d = 1;
+                        Object e2 = iv4Var.e(xv4Var2, zv4Var);
+                        Object obj2 = t23.a;
+                        if (e2 == obj2) {
+                            return obj2;
+                        }
+                        fq9Var = fq9Var2;
+                    } catch (i1 e3) {
+                        fq9Var = fq9Var2;
+                        e = e3;
+                        xv4Var = xv4Var2;
+                        if (e.a != xv4Var) {
+                        }
+                        return fq9Var.a;
+                    }
+                } else {
+                    if (i != 1) {
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    xv4Var = zv4Var.b;
+                    fq9Var = zv4Var.a;
+                    try {
+                        jmf.b(obj);
+                    } catch (i1 e4) {
+                        e = e4;
+                        if (e.a != xv4Var) {
+                            throw e;
+                        }
+                        return fq9Var.a;
+                    }
+                }
+                return fq9Var.a;
             }
-        } else {
-            uuidArr = null;
         }
-        int E2 = m88Var.E();
-        int a2 = m88Var.a();
-        if (E2 == a2) {
-            byte[] bArr2 = new byte[E2];
-            m88Var.k(0, E2, bArr2);
-            return new u89(uuid, e, bArr2, uuidArr);
+        zv4Var = new zv4(y13Var);
+        Object obj3 = zv4Var.c;
+        i = zv4Var.d;
+        if (i != 0) {
         }
-        rtd.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
-        return null;
-    }
-
-    public static byte[] c(UUID uuid, byte[] bArr) {
-        u89 b = b(bArr);
-        if (b == null) {
-            return null;
-        }
-        UUID uuid2 = (UUID) b.c;
-        if (uuid.equals(uuid2)) {
-            return b.b;
-        }
-        rtd.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
-        return null;
+        return fq9Var.a;
     }
 }

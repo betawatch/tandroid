@@ -1,37 +1,20 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import java.io.File;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ga1 implements aqc, bqc, l18 {
-    public final /* synthetic */ ta1 a;
+public final class ga1 {
+    public final File a;
+    public long b;
+    public long c;
+    public byte d;
+    public x16 e;
+    public fi7 f;
+    public int g;
+    public int h;
 
-    public /* synthetic */ ga1(ta1 ta1Var) {
-        this.a = ta1Var;
-    }
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        return this.a.onInsetsInternal(view, bhdVar);
-    }
-
-    @Override // bqc
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = ykcVar.H;
-        if (obj instanceof qa1) {
-            this.a.a0(((qa1) obj).c, (pa1) view);
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((ykc) obj, (View) obj2);
+    public ga1(File file) {
+        this.a = file;
     }
 }

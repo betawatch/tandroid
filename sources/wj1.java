@@ -1,66 +1,53 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_channels_restrictSponsoredMessages;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wj1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sk1 b;
+public final class wj1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public /* synthetic */ wj1(sk1 sk1Var, byte b) {
-        this.a = b;
-        this.b = sk1Var;
+    public wj1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        sk1 sk1Var = this.b;
-        switch (b) {
-            case 0:
-                s11.u(sk1Var.getContext(), wi6.M0(2131748066, null));
-                break;
-            case 1:
-                s11.u(sk1Var.getContext(), wi6.M0(2131748032, null));
-                break;
-            case 2:
-                pmc pmcVar = sk1Var.X0;
-                if (pmcVar != null) {
-                    boolean z = sk1Var.f0;
-                    pmcVar.g3.O((sk1Var.R0 != -1) == sk1Var.a1.a());
-                    if (z && sk1Var.R0 != -1) {
-                        sk1Var.a();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                sk1Var.k1 = sk1Var.j1;
-                break;
-            case 4:
-                sk1Var.J0.setLoading(false);
-                break;
-            case 5:
-                sk1Var.Y0.setVisibility(8);
-                break;
-            case 6:
-                sk1Var.Y0.setVisibility(8);
-                break;
-            default:
-                int i = sk1Var.o0;
-                bm.r(sk1Var.s1);
-                if (sk1Var.j1 != sk1Var.k1) {
-                    TLMethod_channels_restrictSponsoredMessages tLMethod_channels_restrictSponsoredMessages = new TLMethod_channels_restrictSponsoredMessages();
-                    tLMethod_channels_restrictSponsoredMessages.channel = pk7.u1(i).h1(-sk1Var.p0);
-                    tLMethod_channels_restrictSponsoredMessages.restricted = sk1Var.j1;
-                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_channels_restrictSponsoredMessages, new ak1(sk1Var, objArr == true ? 1 : 0));
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || wj1.class != obj.getClass()) {
+            return false;
+        }
+        wj1 wj1Var = (wj1) obj;
+        TL_stories.Boost boost = wj1Var.d;
+        boolean z2 = wj1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = wj1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == wj1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public wj1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

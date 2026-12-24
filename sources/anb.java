@@ -1,29 +1,13 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class anb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xnb b;
-
-    public /* synthetic */ anb(xnb xnbVar, byte b) {
-        this.a = b;
-        this.b = xnbVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xnb xnbVar = this.b;
-        switch (b) {
-            case 0:
-                xnbVar.d1.m();
-                break;
-            default:
-                xnbVar.n0();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class anb {
+    public Bitmap a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 }

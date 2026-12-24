@@ -1,26 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public abstract class n6f {
-    public static boolean a(k96 k96Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(k96Var.a(context));
-        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && k96Var == k96.h);
-    }
-
-    public static void b(k96 k96Var) {
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        k96[] values = k96.values();
-        int length = values.length;
-        for (int i = 0; i < length; i++) {
-            k96 k96Var2 = values[i];
-            packageManager.setComponentEnabledSetting(k96Var2.a(context), k96Var2 == k96Var ? 1 : 2, 1);
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                j3e.h("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
         }
+        return null;
     }
 }

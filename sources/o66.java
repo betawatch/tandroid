@@ -1,28 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class o66 extends qe3 {
-    public final /* synthetic */ LanguageSelectActivity F;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class o66 extends c4 {
+    public static final Parcelable.Creator<o66> CREATOR = new psf((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
-    public o66(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
-    }
-
-    @Override // qe3
-    public final void P(cj9 cj9Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        bi9 bi9Var = languageSelectActivity.b;
-        int i = bi9Var.D1;
-        if (i == -1 || (view = bi9Var.E1) == null) {
-            return;
-        }
-        bi9Var.t1(i, view);
-        bi9Var.invalidate();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.h(parcel, 2, this.a);
+        umf.l(parcel, 4, this.b);
+        umf.l(parcel, 5, this.c);
+        umf.h(parcel, 6, this.d);
+        boolean z = this.e;
+        umf.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        umf.l(parcel, 8, this.f);
+        umf.s(parcel, r);
     }
 }

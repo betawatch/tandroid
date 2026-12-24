@@ -1,93 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public class ij4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public k0c s;
-    public String w;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ij4 extends c4 {
+    public static final Parcelable.Creator<ij4> CREATOR = new j8g((byte) 11);
+    public final String a;
 
-    public ij4(int i) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(bm.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(bm.M(i < 0 ? 12.0f : i));
+    public ij4(String str) {
+        zkf.h(str);
+        this.a = str;
     }
 
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
+    public final boolean equals(Object obj) {
+        if (obj instanceof ij4) {
+            return this.a.equals(((ij4) obj).a);
         }
+        return false;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        a();
-        if (this.n) {
-            this.f = p0c.u0(this.r, this.s);
-        }
-        int i6 = this.f;
-        if (i6 == 0) {
-            i6 = paint.getColor();
-        }
-        Paint paint2 = this.b;
-        paint2.setColor(i6);
-        int i7 = bm.B(i6) > 0.721f ? -16777216 : -1;
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i7);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float M = f + bm.M(2.0f);
-        float M2 = (i4 - this.e) + bm.M(1.0f);
-        RectF rectF = bm.P;
-        rectF.set(M, M2, this.d + M, this.e + M2);
-        float M3 = bm.M(4.4f);
-        rectF.inset(bm.M(-4.0f), bm.M(this.h == 8 ? -3.66f : -2.33f));
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        canvas.save();
-        canvas.translate(M, M2);
-        this.c.draw(canvas);
-        canvas.restore();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (bm.M(10.0f) + this.d);
+    public final String toString() {
+        return y50.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
     }
 
-    public ij4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(bm.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(bm.M(10.0f));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.s(parcel, r);
     }
 }

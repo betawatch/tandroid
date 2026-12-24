@@ -1,165 +1,200 @@
 // default package
 
-import java.io.Serializable;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Locale;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class u1f implements Serializable, Iterable {
-    public static final u1f c = new u1f(j7f.b);
-    public static final q0f d;
-    public int a = 0;
-    public final byte[] b;
+public abstract class u1f {
+    public static final char[] a;
 
     static {
-        d = lxe.a() ? new kpd((byte) 3) : new jpd();
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public u1f(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static u1f j(int i, int i2, byte[] bArr) {
-        l(i, i + i2, bArr.length);
-        return new u1f(d.a(i, i2, bArr));
-    }
-
-    public static int l(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(32);
-            sb.append("Beginning index: ");
-            sb.append(i);
-            sb.append(" < 0");
-            throw new IndexOutOfBoundsException(sb.toString());
-        }
-        if (i2 < i) {
-            StringBuilder sb2 = new StringBuilder(66);
-            sb2.append("Beginning index larger than ending index: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new IndexOutOfBoundsException(sb2.toString());
-        }
-        StringBuilder sb3 = new StringBuilder(37);
-        sb3.append("End index: ");
-        sb3.append(i2);
-        sb3.append(" >= ");
-        sb3.append(i3);
-        throw new IndexOutOfBoundsException(sb3.toString());
-    }
-
-    public byte c(int i) {
-        return this.b[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof u1f) || i() != ((u1f) obj).i()) {
-            return false;
-        }
-        if (i() == 0) {
-            return true;
-        }
-        if (!(obj instanceof u1f)) {
-            return obj.equals(this);
-        }
-        u1f u1fVar = (u1f) obj;
-        int i = this.a;
-        int i2 = u1fVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int i3 = i();
-        if (i3 > u1fVar.i()) {
-            int i4 = i();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(i3);
-            sb.append(i4);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (i3 > u1fVar.i()) {
-            int i5 = u1fVar.i();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(i3);
-            sb2.append(", ");
-            sb2.append(i5);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = u1fVar.b;
-        int m = m() + i3;
-        int m2 = m();
-        int m3 = u1fVar.m();
-        while (m2 < m) {
-            if (this.b[m2] != bArr[m3]) {
-                return false;
+    public static void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                a(sb, i, str, it.next());
             }
-            m2++;
-            m3++;
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                a(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
         }
-        int i2 = i();
-        int m = m();
-        int i3 = i2;
-        for (int i4 = m; i4 < m + i2; i4++) {
-            i3 = (i3 * 31) + this.b[i4];
+        sb.append('\n');
+        b(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
         }
-        if (i3 == 0) {
-            i3 = 1;
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            pne pneVar = pne.c;
+            sb.append(iwf.a(new pne(((String) obj).getBytes(xve.a))));
+            sb.append('\"');
+            return;
         }
-        this.a = i3;
-        return i3;
-    }
-
-    public int i() {
-        return this.b.length;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new t61(this);
-    }
-
-    public byte k(int i) {
-        return this.b[i];
-    }
-
-    public int m() {
-        return 0;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int i = i();
-        if (i() <= 50) {
-            concat = ymf.a(this);
-        } else {
-            int l = l(0, 47, i());
-            concat = ymf.a(l == 0 ? c : new b0f(this.b, m(), l)).concat("...");
+        if (obj instanceof pne) {
+            sb.append(": \"");
+            sb.append(iwf.a((pne) obj));
+            sb.append('\"');
+            return;
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(i);
-        sb.append(" contents=\"");
-        return o40.l(sb, concat, "\">");
+        if (obj instanceof sue) {
+            sb.append(" {");
+            c((sue) obj, sb, i + 2);
+            sb.append("\n");
+            b(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        int i3 = i + 2;
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        a(sb, i3, "key", entry.getKey());
+        a(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        b(i, sb);
+        sb.append("}");
+    }
+
+    public static void b(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
+        }
+    }
+
+    public static void c(sue sueVar, StringBuilder sb, int i) {
+        int i2;
+        int i3;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = sueVar.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i4 = 0;
+        while (true) {
+            i2 = 3;
+            if (i4 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i4];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i4++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (!substring.endsWith("List") || substring.endsWith("OrBuilderList") || substring.equals("List") || (method2 = (Method) entry.getValue()) == null) {
+                i3 = i2;
+            } else {
+                i3 = i2;
+                if (method2.getReturnType().equals(List.class)) {
+                    a(sb, i, substring.substring(0, substring.length() - 4), sue.i(method2, sueVar, new Object[0]));
+                    i2 = i3;
+                }
+            }
+            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                a(sb, i, substring.substring(0, substring.length() - 3), sue.i(method, sueVar, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object i5 = sue.i(method4, sueVar, new Object[0]);
+                    if (method5 != null) {
+                        if (!((Boolean) sue.i(method5, sueVar, new Object[0])).booleanValue()) {
+                        }
+                        a(sb, i, substring, i5);
+                    } else if (i5 instanceof Boolean) {
+                        if (!((Boolean) i5).booleanValue()) {
+                        }
+                        a(sb, i, substring, i5);
+                    } else if (i5 instanceof Integer) {
+                        if (((Integer) i5).intValue() == 0) {
+                        }
+                        a(sb, i, substring, i5);
+                    } else if (i5 instanceof Float) {
+                        if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
+                        }
+                        a(sb, i, substring, i5);
+                    } else if (i5 instanceof Double) {
+                        if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
+                        }
+                        a(sb, i, substring, i5);
+                    } else {
+                        if (i5 instanceof String) {
+                            equals = i5.equals("");
+                        } else if (i5 instanceof pne) {
+                            equals = i5.equals(pne.c);
+                        } else if (i5 instanceof ike) {
+                            if (i5 == ((sue) ((sue) ((ike) i5)).d(6))) {
+                            }
+                            a(sb, i, substring, i5);
+                        } else {
+                            if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
+                            }
+                            a(sb, i, substring, i5);
+                        }
+                        if (equals) {
+                        }
+                        a(sb, i, substring, i5);
+                    }
+                }
+            }
+            i2 = i3;
+        }
+        w6f w6fVar = sueVar.zzc;
+        if (w6fVar != null) {
+            for (int i6 = 0; i6 < w6fVar.a; i6++) {
+                a(sb, i, String.valueOf(w6fVar.b[i6] >>> 3), w6fVar.c[i6]);
+            }
+        }
     }
 }

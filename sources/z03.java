@@ -1,69 +1,15 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z03 {
+    public final y03 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z03 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f13 b;
-
-    public /* synthetic */ z03(f13 f13Var, byte b) {
-        this.a = b;
-        this.b = f13Var;
+    public z03(y03 y03Var) {
+        this.a = y03Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        f13 f13Var = this.b;
-        switch (b) {
-            case 0:
-                d65 d65Var = f13Var.b2;
-                if (d65Var != null) {
-                    ArrayList arrayList = new ArrayList(f13Var.a2.keySet());
-                    q82 q82Var = (q82) d65Var.a;
-                    ArrayList arrayList2 = q82Var.b1;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    int i = q82Var.X0;
-                    if (i >= 0) {
-                        q82Var.K.g(i);
-                    }
-                }
-                f13Var.dismiss();
-                break;
-            case 1:
-                d65 d65Var2 = f13Var.b2;
-                if (d65Var2 != null) {
-                    ArrayList arrayList3 = new ArrayList(f13Var.a2.keySet());
-                    q82 q82Var2 = (q82) d65Var2.a;
-                    ArrayList arrayList4 = q82Var2.b1;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    int i2 = q82Var2.X0;
-                    if (i2 >= 0) {
-                        q82Var2.K.g(i2);
-                    }
-                }
-                f13Var.dismiss();
-                break;
-            case 2:
-                HashMap hashMap = f13Var.a2;
-                hashMap.clear();
-                f13Var.Y1.b();
-                f13Var.U1.O(true);
-                f13Var.V1.c(hashMap.size(), true);
-                break;
-            case 3:
-                f13Var.X0(view);
-                break;
-            default:
-                int i3 = f13.i2;
-                f13Var.X0(view);
-                break;
-        }
+    public final String toString() {
+        return this.a.toString();
     }
 }

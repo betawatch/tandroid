@@ -1,25 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bve implements m08 {
-    public static final bve a = new bve();
-    public static final pe4 b = new pe4("maxMs", o40.o(m0c.p(m1e.class, new gzd(1))));
-    public static final pe4 c = new pe4("minMs", o40.o(m0c.p(m1e.class, new gzd(2))));
-    public static final pe4 d = new pe4("avgMs", o40.o(m0c.p(m1e.class, new gzd(3))));
-    public static final pe4 e = new pe4("firstQuartileMs", o40.o(m0c.p(m1e.class, new gzd(4))));
-    public static final pe4 f = new pe4("medianMs", o40.o(m0c.p(m1e.class, new gzd(5))));
-    public static final pe4 g = new pe4("thirdQuartileMs", o40.o(m0c.p(m1e.class, new gzd(6))));
+public abstract /* synthetic */ class bve {
+    public static final /* synthetic */ int[] a;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        gmf gmfVar = (gmf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, gmfVar.a);
-        n08Var.a(c, gmfVar.b);
-        n08Var.a(d, gmfVar.c);
-        n08Var.a(e, gmfVar.d);
-        n08Var.a(f, gmfVar.e);
-        n08Var.a(g, gmfVar.f);
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

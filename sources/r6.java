@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class r6 {
     public s6 a;
@@ -13,7 +13,7 @@ public final class r6 {
     public int e;
     public Drawable f;
     public int g;
-    public k0c h;
+    public h8c h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -53,11 +53,11 @@ public final class r6 {
             }
             Boolean bool = this.k;
             if (bool != null) {
-                this.m.S = bool.booleanValue();
+                this.m.V = bool.booleanValue();
             }
             Boolean bool2 = this.j;
             if (bool2 != null) {
-                this.m.T = bool2.booleanValue();
+                this.m.W = bool2.booleanValue();
             }
             this.m.setAlpha(this.i);
             ArrayList arrayList2 = this.n;
@@ -66,17 +66,17 @@ public final class r6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((cqc) obj).a(this.m);
+                    ((kyc) obj).a(this.m);
                 }
                 this.n = null;
             }
         }
     }
 
-    public final void b(lm1 lm1Var) {
+    public final void b(io1 io1Var) {
         t7 t7Var = this.m;
         if (t7Var != null) {
-            lm1Var.a(t7Var);
+            io1Var.a(t7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -84,14 +84,14 @@ public final class r6 {
             arrayList = new ArrayList();
             this.n = arrayList;
         }
-        arrayList.add(lm1Var);
+        arrayList.add(io1Var);
     }
 
     public final void c() {
         this.k = Boolean.FALSE;
         t7 t7Var = this.m;
         if (t7Var != null) {
-            t7Var.S = false;
+            t7Var.V = false;
         }
     }
 
@@ -99,7 +99,7 @@ public final class r6 {
         this.j = Boolean.TRUE;
         t7 t7Var = this.m;
         if (t7Var != null) {
-            t7Var.T = true;
+            t7Var.W = true;
         }
     }
 

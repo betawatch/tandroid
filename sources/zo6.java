@@ -1,98 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zo6 extends AnimatedPhoneNumberEditText {
-    public final /* synthetic */ byte d2;
-    public final /* synthetic */ bp6 e2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zo6 {
+    public static final zo6 b = a(new Locale[0]);
+    public final bp6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zo6(bp6 bp6Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = bp6Var;
+    public zo6(bp6 bp6Var) {
+        this.a = bp6Var;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        bp6 bp6Var = this.e2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                n48 n48Var = bp6Var.f;
-                if (!z && !bp6Var.b.isFocused()) {
-                    f = 0.0f;
-                }
-                n48Var.b(f, f, true);
-                if (z) {
-                    bp6Var.j0.c.setEditText(this);
-                    break;
-                }
-                break;
-            default:
-                super.onFocusChanged(z, i, rect);
-                cp6 cp6Var = bp6Var.j0;
-                n48 n48Var2 = bp6Var.f;
-                if (!z && !bp6Var.a.isFocused()) {
-                    f = 0.0f;
-                }
-                n48Var2.b(f, f, true);
-                if (!z) {
-                    if (bp6Var.F == 2) {
-                        bp6Var.setCountryButtonText(null);
-                        break;
-                    }
-                } else {
-                    cp6Var.c.setEditText(this);
-                    cp6Var.c.setDispatchBackWhenEmpty(true);
-                    if (bp6Var.F == 2) {
-                        bp6Var.setCountryButtonText(wi6.M0(2131742233, null));
-                        break;
-                    }
-                }
-                break;
-        }
+    public static zo6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new zo6(new cp6(gk0.e(localeArr))) : new zo6(new ap6(localeArr));
     }
 
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                bp6 bp6Var = this.e2;
-                zo6 zo6Var = bp6Var.a;
-                if (i == 67 && bp6Var.b.length() == 0) {
-                    zo6Var.requestFocus();
-                    zo6Var.setSelection(zo6Var.length());
-                    zo6Var.dispatchKeyEvent(keyEvent);
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+    public static zo6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
         }
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = yo6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.d2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    cp6 cp6Var = this.e2.j0;
-                    short s = cp6.D0;
-                    if (!cp6Var.W1(this)) {
-                        clearFocus();
-                        requestFocus();
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof zo6) {
+            return this.a.equals(((zo6) obj).a);
         }
-        return super.onTouchEvent(motionEvent);
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

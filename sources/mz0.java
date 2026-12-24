@@ -1,58 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class mz0 extends ws7 {
-    public final /* synthetic */ boolean d0;
-    public final /* synthetic */ sz0 e0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mz0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nz0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mz0(sz0 sz0Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.e0 = sz0Var;
-        this.d0 = z;
+    public /* synthetic */ mz0(nz0 nz0Var, byte b) {
+        this.a = b;
+        this.b = nz0Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        sz0 sz0Var = this.e0;
-        sz0Var.N0(canvas, this);
-        super.dispatchDraw(canvas);
-        sz0Var.M0(canvas, this);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            sz0 sz0Var = this.e0;
-            if (y < sz0Var.q0.getBounds().top) {
-                sz0Var.dismiss();
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        nz0 nz0Var = this.b;
+        switch (b) {
+            case 0:
+                sz0 sz0Var = nz0Var.d;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    pq7.v1(sz0Var.L).d4((TLRPC.TL_updates) tLObject, false);
+                }
+                cn.g3(new ry0(sz0Var, (byte) 16));
+                break;
+            default:
+                cn.g3(new ky0(nz0Var, tLObject, tL_error, (byte) 1));
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // ws7, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        sz0 sz0Var = this.e0;
-        sz0Var.m1 = size;
-        sz0Var.J0(i, i2);
-        if (this.d0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(sz0Var.m1, TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
     }
 }

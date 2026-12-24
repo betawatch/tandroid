@@ -1,47 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class il1 extends kl1 {
-    public static final il1 c = new il1("CharMatcher.any()", (byte) 0);
-    public static final il1 d = new il1("CharMatcher.ascii()", (byte) 1);
-    public static final il1 e = new il1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final il1 f = new il1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final /* synthetic */ byte b;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-    public il1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class il1 extends RadialProgressView {
+    public final /* synthetic */ byte R;
+    public final /* synthetic */ Object S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ il1(l06 l06Var, Context context, byte b) {
+        super(context, null);
+        this.R = b;
+        this.S = l06Var;
     }
 
-    @Override // ol1
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                return c2 <= 127;
-            case 2:
-                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
-            default:
-                return false;
-        }
-    }
-
-    @Override // kl1, ol1
-    public final ol1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.R) {
             case 3:
-                return c;
+                super.invalidate();
+                yt8 yt8Var = ((PhotoViewer) this.S).i0;
+                if (yt8Var != null) {
+                    yt8Var.invalidate();
+                    break;
+                }
+                break;
             default:
-                return super.c();
+                super.invalidate();
+                break;
         }
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.R;
+        Object obj = this.S;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((ll1) obj).f.invalidate();
+                break;
+            case 1:
+                super.setAlpha(f);
+                ((jp5) obj).e.invalidate();
+                break;
+            case 2:
+                super.setAlpha(f);
+                ((qt6) obj).h.invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                yt8 yt8Var = ((PhotoViewer) obj).i0;
+                if (yt8Var != null) {
+                    yt8Var.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public il1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, h8c h8cVar) {
+        super(contextThemeWrapper, h8cVar);
+        this.R = (byte) 3;
+        this.S = photoViewer;
     }
 }

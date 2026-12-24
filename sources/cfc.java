@@ -1,54 +1,63 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cfc {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final sec b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
-
-    static {
-        String str = spc.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+public enum cfc extends rhc {
+    public cfc() {
+        super("TagName", 9);
     }
 
-    public cfc(sec secVar, boolean z, int[] iArr, boolean[] zArr) {
-        int i2 = secVar.a;
-        this.a = i2;
-        boolean z2 = false;
-        vaf.f(i2 == iArr.length && i2 == zArr.length);
-        this.b = secVar;
-        if (z && i2 > 1) {
-            z2 = true;
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
+    
+        r0 = on1.c(r2, r14.h, r0, r3 - r0);
+     */
+    @Override // rhc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char c;
+        on1Var.b();
+        int i = on1Var.e;
+        int i2 = on1Var.c;
+        char[] cArr = on1Var.a;
+        while (true) {
+            int i3 = on1Var.e;
+            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
+                break;
+            } else {
+                on1Var.e = i3 + 1;
+            }
         }
-        this.c = z2;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        String str = "";
+        bfcVar.i.y(str);
+        char d = on1Var.d();
+        if (d == 0) {
+            bfcVar.i.y(rhc.M0);
+            return;
         }
-        if (obj == null || cfc.class != obj.getClass()) {
-            return false;
+        if (d != ' ') {
+            if (d == '/') {
+                bfcVar.c = rhc.i0;
+                return;
+            }
+            mfc mfcVar = rhc.a;
+            if (d == '>') {
+                bfcVar.k();
+                bfcVar.c = mfcVar;
+                return;
+            }
+            if (d == 65535) {
+                bfcVar.l(this);
+                bfcVar.c = mfcVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                wec wecVar = bfcVar.i;
+                wecVar.getClass();
+                wecVar.y(String.valueOf(d));
+                return;
+            }
         }
-        cfc cfcVar = (cfc) obj;
-        return this.c == cfcVar.c && this.b.equals(cfcVar.b) && Arrays.equals(this.d, cfcVar.d) && Arrays.equals(this.e, cfcVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+        bfcVar.c = rhc.a0;
     }
 }

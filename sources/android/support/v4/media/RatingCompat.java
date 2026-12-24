@@ -3,10 +3,10 @@ package android.support.v4.media;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class RatingCompat implements Parcelable {
-    public static final Parcelable.Creator<RatingCompat> CREATOR = new w47((byte) 13);
+    public static final Parcelable.Creator<RatingCompat> CREATOR = new wa7((byte) 13);
     public final int a;
     public final float b;
 

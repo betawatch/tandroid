@@ -1,51 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qvd extends tvd {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ tvd r;
+public final class qvd extends c4 {
+    public static final Parcelable.Creator<qvd> CREATOR = new vtd((byte) 11);
+    public final int a;
+    public final fwd b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qvd(tvd tvdVar, int i, int i2) {
-        super((byte) 1);
-        this.r = tvdVar;
-        this.h = i;
-        this.n = i2;
+    public qvd(int i, fwd fwdVar) {
+        this.a = i;
+        this.b = fwdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        oof.b(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // dsd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // dsd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // dsd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // tvd, java.util.List
-    /* renamed from: l */
-    public final tvd subList(int i, int i2) {
-        oof.d(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 2, this.b, i);
+        umf.s(parcel, r);
     }
 }

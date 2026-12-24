@@ -1,9 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface ec1 extends nz2 {
-    kf3 b(Object obj, qw4 qw4Var);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    void e(Object obj);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ec1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ AtomicBoolean a;
+    public final /* synthetic */ vj6 b;
+    public final /* synthetic */ String c;
+
+    public ec1(AtomicBoolean atomicBoolean, vj6 vj6Var, String str) {
+        this.a = atomicBoolean;
+        this.b = vj6Var;
+        this.c = str;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        AtomicBoolean atomicBoolean = this.a;
+        if (atomicBoolean.get()) {
+            return;
+        }
+        atomicBoolean.set(true);
+        this.b.setText(this.c);
+    }
 }

@@ -1,49 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ne implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ AlertDialog$Builder d;
+public final class ne extends i7c {
+    public final /* synthetic */ byte d;
 
-    public /* synthetic */ ne(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ne(Context context, byte b) {
+        super(context);
+        this.d = b;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
-        switch (b) {
+    @Override // android.widget.TextView, android.view.View
+    public final void setEnabled(boolean z) {
+        switch (this.d) {
             case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
-                }
-                alertDialog$Builder.a.J0.run();
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            case 1:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            case 2:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
-                }
-                alertDialog$Builder.a.J0.run();
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+        }
+    }
+
+    @Override // i7c, android.widget.TextView
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(l8c.H0(cn.M(20.0f), i));
+                break;
+            case 1:
+                super.setTextColor(i);
+                setBackground(l8c.H0(cn.M(20.0f), i));
+                break;
+            case 2:
+                super.setTextColor(i);
+                setBackground(l8c.H0(cn.M(20.0f), i));
+                break;
+            default:
+                super.setTextColor(i);
+                setBackgroundDrawable(l8c.H0(cn.M(20.0f), i));
                 break;
         }
     }

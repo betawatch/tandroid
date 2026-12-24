@@ -1,44 +1,35 @@
 // default package
 
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class r90 extends t13 {
-    public final List a;
-    public final String b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r90 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h09 b;
 
-    public r90(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public /* synthetic */ r90(h09 h09Var, byte b) {
+        this.a = b;
+        this.b = h09Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        h09 h09Var = this.b;
+        switch (b) {
+            case 0:
+                h09Var.b(true);
+                break;
+            case 1:
+                h09Var.b(true);
+                break;
+            case 2:
+                h09Var.b(true);
+                break;
+            default:
+                h09Var.b(true);
+                break;
         }
-        if (!(obj instanceof t13)) {
-            return false;
-        }
-        r90 r90Var = (r90) ((t13) obj);
-        if (!this.a.equals(r90Var.a)) {
-            return false;
-        }
-        String str = r90Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return o40.l(sb, this.b, "}");
     }
 }

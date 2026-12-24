@@ -1,702 +1,234 @@
 // default package
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.SurfaceHolder;
-import java.util.IdentityHashMap;
-import java.util.List;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class br8 implements qq8 {
-    public final qq8 a;
-    public final IdentityHashMap b = new IdentityHashMap();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class br8 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    public br8(qq8 qq8Var) {
-        this.a = qq8Var;
+    public /* synthetic */ br8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    @Override // qq8
-    public final int A() {
-        V0();
-        return this.a.A();
-    }
-
-    @Override // qq8
-    public final void A0(int i, p07 p07Var) {
-        V0();
-        this.a.A0(i, p07Var);
-    }
-
-    @Override // qq8
-    public final buc B() {
-        V0();
-        return this.a.B();
-    }
-
-    @Override // qq8
-    public final Looper B0() {
-        return this.a.B0();
-    }
-
-    @Override // qq8
-    public final void C() {
-        V0();
-        this.a.C();
-    }
-
-    @Override // qq8
-    public final void C0() {
-        V0();
-        this.a.C0();
-    }
-
-    @Override // qq8
-    public final float D() {
-        V0();
-        return this.a.D();
-    }
-
-    @Override // qq8
-    public final void D0(p07 p07Var) {
-        V0();
-        this.a.D0(p07Var);
-    }
-
-    @Override // qq8
-    public final void E() {
-        V0();
-        this.a.E();
-    }
-
-    @Override // qq8
-    public final void E0() {
-        V0();
-        this.a.E0();
-    }
-
-    @Override // qq8
-    public final z00 F() {
-        V0();
-        return this.a.F();
-    }
-
-    @Override // qq8
-    public final boolean F0() {
-        V0();
-        return this.a.F0();
-    }
-
-    @Override // qq8
-    public final void G(int i, boolean z) {
-        V0();
-        this.a.G(i, z);
-    }
-
-    @Override // qq8
-    public final bfc G0() {
-        V0();
-        return this.a.G0();
-    }
-
-    @Override // qq8
-    public final ph3 H() {
-        V0();
-        return this.a.H();
-    }
-
-    @Override // qq8
-    public final long H0() {
-        V0();
-        return this.a.H0();
-    }
-
-    @Override // qq8
-    public final void I() {
-        V0();
-        this.a.I();
-    }
-
-    @Override // qq8
-    public final void I0(int i) {
-        V0();
-        this.a.I0(i);
-    }
-
-    @Override // qq8
-    public final void J(int i, int i2) {
-        V0();
-        this.a.J(i, i2);
-    }
-
-    @Override // qq8
-    public final void J0() {
-        V0();
-        this.a.J0();
-    }
-
-    @Override // qq8
-    public final void K(int i) {
-        V0();
-        this.a.K(i);
-    }
-
-    @Override // qq8
-    public final void K0() {
-        V0();
-        this.a.K0();
-    }
-
-    @Override // qq8
-    public final int L() {
-        V0();
-        return this.a.L();
-    }
-
-    @Override // qq8
-    public final void L0() {
-        V0();
-        this.a.L0();
-    }
-
-    @Override // qq8
-    public final void M(bfc bfcVar) {
-        V0();
-        this.a.M(bfcVar);
-    }
-
-    @Override // qq8
-    public final x07 M0() {
-        V0();
-        return this.a.M0();
-    }
-
-    @Override // qq8
-    public final boolean N() {
-        return this.a.N();
-    }
-
-    @Override // qq8
-    public final void N0(List list) {
-        V0();
-        this.a.N0(list);
-    }
-
-    @Override // qq8
-    public final void O(int i) {
-        V0();
-        this.a.O(i);
-    }
-
-    @Override // qq8
-    public final long O0() {
-        V0();
-        return this.a.O0();
-    }
-
-    @Override // qq8
-    public final void P(int i, int i2) {
-        V0();
-        this.a.P(i, i2);
-    }
-
-    @Override // qq8
-    public final boolean P0() {
-        V0();
-        return this.a.P0();
-    }
-
-    @Override // qq8
-    public final void Q(SurfaceHolder surfaceHolder) {
-        V0();
-        this.a.Q(surfaceHolder);
-    }
-
-    public final pq8 Q0() {
-        long j;
-        long j2;
-        int i;
-        int i2;
-        boolean m0 = m0(16);
-        boolean m02 = m0(17);
-        int l0 = m02 ? l0() : 0;
-        vaf.p(l0 >= 0);
-        int A = m02 ? A() : 0;
-        vaf.p(A >= 0);
-        if (m02) {
-            y4c y0 = y0();
-            if (!y0.p()) {
-                vaf.p(l0 < y0.o());
-                x4c m = y0.m(l0, new x4c(), 0L);
-                vaf.p(A == spc.i(A, m.m, m.n));
-            }
-        }
-        p07 u = m0 ? u() : null;
-        if (m0) {
-            long k = k();
-            long Y = Y();
-            int k0 = k0();
-            i2 = L();
-            j = k;
-            j2 = Y;
-            i = k0;
-        } else {
-            j = 0;
-            j2 = 0;
-            i = -1;
-            i2 = -1;
-        }
-        return new pq8(null, l0, u, null, A, j, j2, i, i2);
-    }
-
-    @Override // qq8
-    public final void R(float f) {
-        V0();
-        this.a.R(f);
-    }
-
-    public final hla R0() {
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        int i;
+    @Override // kyc
+    public final void a(Object obj) {
         boolean z;
-        long j5;
-        long j6;
-        long j7;
-        boolean m0 = m0(16);
-        pq8 Q0 = Q0();
-        boolean z2 = m0 && m();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (m0) {
-            long duration = getDuration();
-            long b0 = b0();
-            int w = w();
-            j3 = o();
-            j = n();
-            j2 = z();
-            j4 = H0();
-            i = w;
-            z = z2;
-            j5 = elapsedRealtime;
-            j6 = duration;
-            j7 = b0;
-        } else {
-            j = -9223372036854775807L;
-            j2 = -9223372036854775807L;
-            j3 = 0;
-            j4 = 0;
-            i = 0;
-            z = z2;
-            j5 = elapsedRealtime;
-            j6 = -9223372036854775807L;
-            j7 = 0;
+        boolean z2;
+        int i;
+        byte b = this.a;
+        byte b2 = 6;
+        boolean z3 = true;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                ymb ymbVar = (ymb) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                try {
+                    boolean isEmpty = TextUtils.isEmpty(((t17) photoViewer.j7.get(photoViewer.R4)).i);
+                    bnb bnbVar = photoViewer.r5;
+                    bnbVar.P = true;
+                    bnbVar.I = ymbVar;
+                    Bitmap m = photoViewer.E4.m();
+                    int i2 = photoViewer.E4.Y;
+                    ymb ymbVar2 = bnbVar.I;
+                    photoViewer.E4.e0(ymbVar2 == null ? bnbVar.M : (isEmpty || m == null) ? ymbVar2.e() : bnbVar.f(m));
+                    photoViewer.v5.setUndoCutState(true);
+                    photoViewer.l2(true, true);
+                    photoViewer.v5.post(new vq8(photoViewer, b2));
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                d61.F(photoViewer.i0, true).j();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.P1.Q1 = photoViewer.O1.c();
+                photoViewer.i0.invalidate();
+                int max = Math.max(((Integer) obj).intValue(), photoViewer.P1.S1);
+                float M = (!(photoViewer.P1.w0 instanceof d6c) || max <= 0) ? 0.0f : ((cn.q.y - max) - cn.M(80.0f)) - photoViewer.P1.getSelectedEntityBottom();
+                ValueAnimator valueAnimator = photoViewer.C7;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    photoViewer.C7 = null;
+                }
+                if (photoViewer.w4 != 3) {
+                    M = 0.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(photoViewer.b6, M);
+                photoViewer.C7 = ofFloat;
+                ofFloat.addUpdateListener(new tq8(photoViewer, (byte) 9));
+                photoViewer.C7.setDuration(320L);
+                ValueAnimator valueAnimator2 = photoViewer.C7;
+                m93 m93Var = m93.h;
+                valueAnimator2.setInterpolator(m93Var);
+                photoViewer.C7.start();
+                AnimatorSet animatorSet = photoViewer.N1;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat2.addUpdateListener(new tq8(photoViewer, b2));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                photoViewer.N1 = animatorSet2;
+                ae8 ae8Var = photoViewer.P1.P0;
+                Property property = View.TRANSLATION_Y;
+                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(ae8Var, (Property<ae8, Float>) property, (-max) / 2.5f);
+                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(photoViewer.P1.G0, (Property<vb6, Float>) property, Math.min(0, cn.M(40.0f) + r15));
+                h7 h7Var = photoViewer.P1.J0;
+                Property property2 = View.ALPHA;
+                animatorSet2.playTogether(ofFloat3, ofFloat4, ObjectAnimator.ofFloat(h7Var, (Property<h7, Float>) property2, max > cn.M(20.0f) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(photoViewer.P1.e0, (Property<ub8, Float>) property2, max > cn.M(20.0f) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(photoViewer.P1.f0, (Property<zb8, Float>) property2, max > cn.M(20.0f) ? 0.0f : 1.0f), ofFloat2);
+                animatorSet2.setDuration(320L);
+                animatorSet2.setInterpolator(m93Var);
+                animatorSet2.start();
+                ft8 ft8Var = photoViewer.P1;
+                ec8 ec8Var = ft8Var.Y0;
+                if (ec8Var != null) {
+                    if (ft8Var.Q1) {
+                        ec8Var.a(R.drawable.input_smile);
+                    } else if (ft8Var.P1) {
+                        ec8Var.a(R.drawable.input_keyboard);
+                    } else {
+                        ec8Var.a(R.drawable.msg_add);
+                    }
+                }
+                TextView textView = ft8Var.d1;
+                if (ft8Var.Q1 || ft8Var.P1) {
+                    z = false;
+                    z2 = false;
+                } else {
+                    z = true;
+                    z2 = false;
+                }
+                cn.S3(1.0f, textView, z, z2);
+                cn.S3(1.0f, ft8Var.a1, (ft8Var.Q1 || ft8Var.P1) ? z2 : true, z2);
+                cn.S3(1.0f, ft8Var.f1, (ft8Var.Q1 || ft8Var.P1) ? true : z2, z2);
+                TextView textView2 = ft8Var.e1;
+                if (!ft8Var.Q1 && !ft8Var.P1) {
+                    z3 = z2;
+                }
+                cn.S3(1.0f, textView2, z3, z2);
+                break;
+            case 3:
+                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                m2d m2dVar = photoViewer.J2;
+                if (m2dVar != null && photoViewer.F2 != null) {
+                    if (photoViewer.O3) {
+                        photoViewer.J3 = (byte) 2;
+                    }
+                    m2dVar.z0(null);
+                    photoViewer.J2.z0(photoViewer.F2);
+                    photoViewer.F2.setVisibility(0);
+                    photoViewer.I3 = false;
+                    photoViewer.i0.invalidate();
+                    if (photoViewer.J2.c0()) {
+                        cn.h3(new vq8(photoViewer, (byte) 17), 500L);
+                    } else {
+                        photoViewer.c9 = true;
+                        photoViewer.s(false);
+                    }
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 4:
+                a27 a27Var = (a27) obj;
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                if (!photoViewer.s5.b.U && (i = photoViewer.R4) >= 0 && i < photoViewer.j7.size() && (photoViewer.j7.get(photoViewer.R4) instanceof a27)) {
+                    ju8 ju8Var = photoViewer.s5;
+                    q35 q35Var = ju8Var.h;
+                    if (q35Var != null) {
+                        q35Var.dismiss();
+                        ju8Var.h = null;
+                    }
+                    photoViewer.s5.b.setLoading(true);
+                    Utilities.e.b(new yb7(photoViewer, a27Var, (a27) photoViewer.j7.get(photoViewer.R4), PhotoViewer.y0(), (byte) 21));
+                    break;
+                }
+                break;
+            case 5:
+                Integer num = (Integer) obj;
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                Object obj2 = photoViewer.j7.get(photoViewer.R4);
+                if (obj2 instanceof a27) {
+                    ((a27) obj2).x = num.intValue();
+                } else if (obj2 instanceof e27) {
+                    ((e27) obj2).x = num.intValue();
+                }
+                if (num.intValue() != 0 && !photoViewer.d.w(photoViewer.R4)) {
+                    photoViewer.W1();
+                }
+                photoViewer.Z1.setTimer(num.intValue());
+                break;
+            case 6:
+                Integer num2 = (Integer) obj;
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                FrameLayout frameLayout = photoViewer.b8;
+                if (frameLayout != null && frameLayout.getVisibility() != 8) {
+                    photoViewer.b8.setTranslationY(photoViewer.T0.getTranslationY() - (photoViewer.Y1.getAlpha() * y50.d(46.0f, photoViewer.Y1.getEditTextHeight(), 0)));
+                }
+                photoViewer.i1.setTranslationY(photoViewer.Y1.getAlpha() * (-y50.d(46.0f, num2.intValue(), 0)));
+                photoViewer.j1.setTranslationY(photoViewer.Y1.getAlpha() * (-y50.d(46.0f, num2.intValue(), 0)));
+                photoViewer.k1.setTranslationY(photoViewer.Y1.getAlpha() * (-y50.d(46.0f, num2.intValue(), 0)));
+                pe1 pe1Var = photoViewer.Y1.Q;
+                if (pe1Var != null) {
+                    pe1Var.setTranslationY((-num2.intValue()) - cn.M(14.0f));
+                    break;
+                }
+                break;
+            case 7:
+                Integer num3 = (Integer) obj;
+                Drawable[] drawableArr8 = PhotoViewer.i9;
+                Object obj3 = photoViewer.j7.get(photoViewer.R4);
+                if (obj3 instanceof a27) {
+                    ((a27) obj3).x = num3.intValue();
+                } else if (obj3 instanceof e27) {
+                    ((e27) obj3).x = num3.intValue();
+                }
+                if (num3.intValue() != 0 && !photoViewer.d.w(photoViewer.R4)) {
+                    photoViewer.W1();
+                }
+                photoViewer.Y1.setTimer(num3.intValue());
+                break;
+            case 8:
+                Integer num4 = (Integer) obj;
+                Drawable[] drawableArr9 = PhotoViewer.i9;
+                pe1 pe1Var2 = photoViewer.Z1.Q;
+                if (pe1Var2 != null) {
+                    pe1Var2.setTranslationY(num4.intValue());
+                    break;
+                }
+                break;
+            case 9:
+                Drawable[] drawableArr10 = PhotoViewer.i9;
+                photoViewer.x(0, false);
+                break;
+            default:
+                Drawable[] drawableArr11 = PhotoViewer.i9;
+                photoViewer.x(0, false);
+                break;
         }
-        return new hla(Q0, z, j5, j6, j7, i, j3, j, j2, j4);
-    }
-
-    @Override // qq8
-    public final void S() {
-        V0();
-        this.a.S();
-    }
-
-    public final p07 S0() {
-        if (m0(16)) {
-            return u();
-        }
-        return null;
-    }
-
-    @Override // qq8
-    public final void T(List list, int i, long j) {
-        V0();
-        this.a.T(list, i, j);
-    }
-
-    public final y4c T0() {
-        return m0(17) ? y0() : S0() != null ? new ar8(this) : y4c.a;
-    }
-
-    @Override // qq8
-    public final a94 U() {
-        V0();
-        return this.a.U();
-    }
-
-    public final x07 U0() {
-        return m0(18) ? M0() : x07.M;
-    }
-
-    @Override // qq8
-    public final void V(boolean z) {
-        V0();
-        this.a.V(z);
-    }
-
-    public final void V0() {
-        vaf.p(Looper.myLooper() == this.a.B0());
-    }
-
-    @Override // qq8
-    public final void W(int i) {
-        V0();
-        this.a.W(i);
-    }
-
-    @Override // qq8
-    public final long X() {
-        V0();
-        return this.a.X();
-    }
-
-    @Override // qq8
-    public final long Y() {
-        V0();
-        return this.a.Y();
-    }
-
-    @Override // qq8
-    public final void Z(int i, List list) {
-        V0();
-        this.a.Z(i, list);
-    }
-
-    @Override // qq8
-    public final void a() {
-        V0();
-        this.a.a();
-    }
-
-    @Override // qq8
-    public final void a0() {
-        V0();
-        this.a.a0();
-    }
-
-    @Override // qq8
-    public final void b(bq8 bq8Var) {
-        V0();
-        this.a.b(bq8Var);
-    }
-
-    @Override // qq8
-    public final long b0() {
-        V0();
-        return this.a.b0();
-    }
-
-    @Override // qq8
-    public final void c() {
-        V0();
-        this.a.c();
-    }
-
-    @Override // qq8
-    public final boolean c0() {
-        V0();
-        return this.a.c0();
-    }
-
-    @Override // qq8
-    public final void d(long j) {
-        V0();
-        this.a.d(j);
-    }
-
-    @Override // qq8
-    public final void d0() {
-        V0();
-        this.a.d0();
-    }
-
-    @Override // qq8
-    public final void e(float f) {
-        V0();
-        this.a.e(f);
-    }
-
-    @Override // qq8
-    public final void e0(int i) {
-        V0();
-        this.a.e0(i);
-    }
-
-    @Override // qq8
-    public final bq8 f() {
-        V0();
-        return this.a.f();
-    }
-
-    @Override // qq8
-    public final dfc f0() {
-        V0();
-        return this.a.f0();
-    }
-
-    @Override // qq8
-    public final boolean g() {
-        V0();
-        return this.a.g();
-    }
-
-    @Override // qq8
-    public final x07 g0() {
-        V0();
-        return this.a.g0();
-    }
-
-    @Override // qq8
-    public final long getDuration() {
-        V0();
-        return this.a.getDuration();
-    }
-
-    @Override // qq8
-    public final int h() {
-        V0();
-        return this.a.h();
-    }
-
-    @Override // qq8
-    public final d73 h0() {
-        V0();
-        return this.a.h0();
-    }
-
-    @Override // qq8
-    public final boolean i() {
-        V0();
-        return this.a.i();
-    }
-
-    @Override // qq8
-    public final void i0(z00 z00Var, boolean z) {
-        this.a.i0(z00Var, z);
-    }
-
-    @Override // qq8
-    public final void j() {
-        V0();
-        this.a.j();
-    }
-
-    @Override // qq8
-    public final void j0(x07 x07Var) {
-        V0();
-        this.a.j0(x07Var);
-    }
-
-    @Override // qq8
-    public final long k() {
-        V0();
-        return this.a.k();
-    }
-
-    @Override // qq8
-    public final int k0() {
-        V0();
-        return this.a.k0();
-    }
-
-    @Override // qq8
-    public final int l() {
-        V0();
-        return this.a.l();
-    }
-
-    @Override // qq8
-    public final int l0() {
-        V0();
-        return this.a.l0();
-    }
-
-    @Override // qq8
-    public final boolean m() {
-        V0();
-        return this.a.m();
-    }
-
-    @Override // qq8
-    public final boolean m0(int i) {
-        V0();
-        return this.a.m0(i);
-    }
-
-    @Override // qq8
-    public final long n() {
-        V0();
-        return this.a.n();
-    }
-
-    @Override // qq8
-    public final void n0(int i) {
-        V0();
-        this.a.n0(i);
-    }
-
-    @Override // qq8
-    public final long o() {
-        V0();
-        return this.a.o();
-    }
-
-    @Override // qq8
-    public final void o0(boolean z) {
-        V0();
-        this.a.o0(z);
-    }
-
-    @Override // qq8
-    public final void p(int i, long j) {
-        V0();
-        this.a.p(i, j);
-    }
-
-    @Override // qq8
-    public final void p0(oq8 oq8Var) {
-        V0();
-        synchronized (this.b) {
-            oq8 oq8Var2 = (oq8) this.b.remove(oq8Var);
-            qq8 qq8Var = this.a;
-            if (oq8Var2 != null) {
-                oq8Var = oq8Var2;
-            }
-            qq8Var.p0(oq8Var);
-        }
-    }
-
-    @Override // qq8
-    public final mq8 q() {
-        V0();
-        return this.a.q();
-    }
-
-    @Override // qq8
-    public final void q0(p07 p07Var) {
-        V0();
-        this.a.q0(p07Var);
-    }
-
-    @Override // qq8
-    public final void r(p07 p07Var, long j) {
-        V0();
-        this.a.r(p07Var, j);
-    }
-
-    @Override // qq8
-    public final void r0(List list, int i, int i2) {
-        V0();
-        this.a.r0(list, i, i2);
-    }
-
-    @Override // qq8
-    public final boolean s() {
-        V0();
-        return this.a.s();
-    }
-
-    @Override // qq8
-    public final void s0(int i, int i2) {
-        V0();
-        this.a.s0(i, i2);
-    }
-
-    @Override // qq8
-    public final void stop() {
-        V0();
-        this.a.stop();
-    }
-
-    @Override // qq8
-    public final void t() {
-        V0();
-        this.a.t();
-    }
-
-    @Override // qq8
-    public final void t0(int i, int i2, int i3) {
-        V0();
-        this.a.t0(i, i2, i3);
-    }
-
-    @Override // qq8
-    public final p07 u() {
-        V0();
-        return this.a.u();
-    }
-
-    @Override // qq8
-    public final boolean u0() {
-        V0();
-        return this.a.u0();
-    }
-
-    @Override // qq8
-    public final void v(boolean z) {
-        V0();
-        this.a.v(z);
-    }
-
-    @Override // qq8
-    public final int v0() {
-        V0();
-        return this.a.v0();
-    }
-
-    @Override // qq8
-    public final int w() {
-        V0();
-        return this.a.w();
-    }
-
-    @Override // qq8
-    public final void w0(List list) {
-        V0();
-        this.a.w0(list);
-    }
-
-    @Override // qq8
-    public final long x() {
-        V0();
-        return this.a.x();
-    }
-
-    @Override // qq8
-    public final int x0() {
-        V0();
-        return this.a.x0();
-    }
-
-    @Override // qq8
-    public final void y(oq8 oq8Var) {
-        V0();
-        synchronized (this.b) {
-            ts4 ts4Var = (ts4) this.b.get(oq8Var);
-            if (ts4Var == null) {
-                ts4Var = new ts4(this, oq8Var);
-            }
-            this.a.y(ts4Var);
-            this.b.put(oq8Var, ts4Var);
-        }
-    }
-
-    @Override // qq8
-    public final y4c y0() {
-        V0();
-        return this.a.y0();
-    }
-
-    @Override // qq8
-    public final long z() {
-        V0();
-        return this.a.z();
-    }
-
-    @Override // qq8
-    public final boolean z0() {
-        V0();
-        return this.a.z0();
     }
 }

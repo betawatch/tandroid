@@ -1,39 +1,129 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ot4 implements Runnable {
-    public final /* synthetic */ FragmentContextView a;
+public final class ot4 extends View {
+    public int H;
+    public int I;
+    public RectF J;
+    public float K;
+    public ValueAnimator L;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public TextPaint e;
+    public Paint f;
+    public Paint h;
+    public Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public ot4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public final void a(boolean z, boolean z2) {
+        this.b = z;
+        if (!this.a || !z2) {
+            this.K = z ? 1.0f : 0.0f;
+            return;
+        }
+        ValueAnimator valueAnimator = this.L;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.L.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.K, z ? 1.0f : 0.0f);
+        this.L = ofFloat;
+        ofFloat.addUpdateListener(new nh4((Object) this, (byte) 10));
+        this.L.setDuration(300L);
+        this.L.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.g0 == null || !(eVar instanceof zv1)) {
-            fragmentContextView.l0 = false;
-            return;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        float f;
+        Canvas canvas2;
+        int i = this.x;
+        RectF rectF = this.J;
+        Paint paint = this.h;
+        Paint paint2 = this.n;
+        Paint paint3 = this.f;
+        TextPaint textPaint = this.e;
+        super.draw(canvas);
+        float f2 = this.K;
+        if (f2 <= 0.5f) {
+            f = f2 / 0.5f;
+            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
+            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
+        } else {
+            textPaint.setColor(this.w);
+            paint3.setColor(this.s);
+            f = 1.0f;
         }
-        ze2 groupCall = fragmentContextView.n.getGroupCall();
-        if (groupCall == null || !groupCall.k()) {
-            fragmentContextView.h0 = false;
-            fragmentContextView.l0 = false;
-            return;
+        int measuredHeight = getMeasuredHeight() >> 1;
+        paint.setColor(this.s);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
+        String str = this.d;
+        if (str != null) {
+            canvas.drawText(str, (f * this.H) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
         }
-        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? wi6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : bm.k0(currentTime);
-        io ioVar = fragmentContextView.j0;
-        if (!fragmentContextView.i0) {
-            G = wi6.M0(2131742913, null);
+        float f3 = 2.0f - (this.K / 0.5f);
+        canvas.save();
+        canvas.scale(0.9f, 0.9f, cn.O(7.0f), measuredHeight);
+        canvas.translate(cn.M(12.0f), measuredHeight - cn.M(9.0f));
+        if (this.K > 0.5f) {
+            paint2.setColor(this.w);
+            float f4 = 1.0f - f3;
+            canvas2 = canvas;
+            canvas2.drawLine(cn.O(7.0f), (int) cn.O(13.0f), (int) (cn.O(7.0f) - (cn.M(4.0f) * f4)), (int) (cn.O(13.0f) - (cn.M(4.0f) * f4)), paint2);
+            canvas2.drawLine((int) cn.O(7.0f), (int) cn.O(13.0f), (int) ((cn.M(8.0f) * f4) + cn.O(7.0f)), (int) (cn.O(13.0f) - (cn.M(8.0f) * f4)), paint2);
+        } else {
+            canvas2 = canvas;
         }
-        ioVar.t(G, true, true);
-        bm.h3(fragmentContextView.m0, 1000L);
-        fragmentContextView.r.invalidate();
+        canvas2.restore();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a = false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        Paint paint = this.h;
+        RectF rectF = this.J;
+        int i3 = this.I;
+        String str = this.d;
+        setMeasuredDimension((str == null ? 0 : (int) this.e.measureText(str)) + (this.y << 1) + (i3 << 1), cn.M(4.0f) + this.x);
+        if (getMeasuredWidth() != 0) {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
+        }
+    }
+
+    public void setChecked(boolean z) {
+        a(z, true);
+    }
+
+    public void setText(String str) {
+        this.d = str;
+        requestLayout();
     }
 }

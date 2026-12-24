@@ -1,29 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bp7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+import android.app.Activity;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        this.f = this.b <= f4 + 0.5f;
-        this.e = 0.0f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bp7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ ef c;
+
+    public /* synthetic */ bp7(Activity activity, ef efVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = efVar;
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ef efVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        efVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                    }
+                }
+                break;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        efVar.dismiss();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
+                }
+                break;
         }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
     }
 }

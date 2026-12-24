@@ -1,65 +1,92 @@
 // default package
 
-import android.view.View;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zo0 implements bk, qya, fa2, v64 {
-    public final /* synthetic */ hp0 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zo0 implements tf4 {
+    public final /* synthetic */ byte a;
+    public final x5b b;
 
-    public /* synthetic */ zo0(hp0 hp0Var) {
-        this.a = hp0Var;
+    public zo0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new x5b(35152, 2, "image/png");
+                break;
+            default:
+                this.b = new x5b(16973, 2, "image/bmp");
+                break;
+        }
     }
 
-    @Override // bk
-    public final void F(int i, int i2, boolean z) {
-        hp0 hp0Var = this.a;
-        hp0Var.d2 = i * 1000;
-        hp0Var.b1(false, true);
+    @Override // tf4
+    public final tf4 a() {
+        byte b = this.a;
+        return this;
     }
 
-    @Override // qya
-    public final void l(int i) {
-        hp0 hp0Var = this.a;
-        int i2 = hp0Var.Y1;
-        int i3 = wo0.w;
-        if (i2 == 2) {
-            hp0Var.e2 = i;
-        } else {
-            hp0Var.f2 = i;
+    @Override // tf4
+    public final int b(uf4 uf4Var, w41 w41Var) {
+        byte b = this.a;
+        x5b x5bVar = this.b;
+        switch (b) {
         }
-        hp0Var.h2.a.c(hp0Var.W0(), true);
-        if (hp0Var.Y1 == 3) {
-            hp0Var.b1(true, true);
-        } else {
-            hp0Var.b1(false, false);
-        }
-        rn0 rn0Var = hp0Var.X1;
-        int W0 = hp0Var.W0();
-        for (int i4 = 0; i4 < rn0Var.f.getChildCount(); i4++) {
-            View childAt = rn0Var.f.getChildAt(i4);
-            if (childAt instanceof hrb) {
-                jo joVar = ((hrb) childAt).r;
-                String G = W0 <= 0 ? "" : wi6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
-                joVar.a();
-                joVar.c(G, true, true);
-            }
-            if (childAt instanceof ga2) {
-                ga2 ga2Var = (ga2) childAt;
-                int F = rn0Var.F(ga2Var.getChat());
-                boolean V = bf2.V(ga2Var.x);
-                if (ga2Var.y) {
-                    ga2Var.setSubtitle(F >= 1 ? wi6.G(F, V ? "Subscribers" : "Members", new Object[0]) : wi6.M0(V ? 2131751346 : 2131754872, null));
-                } else {
-                    ga2Var.setSubtitle(wi6.G(W0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
-                }
-            }
-        }
-        rn0Var.g(8);
-        rn0Var.m(rn0Var.e.size() - 12, 12);
+        return x5bVar.b(uf4Var, w41Var);
     }
 
-    @Override // qya
-    public final void p() {
+    @Override // tf4
+    public final boolean c(uf4 uf4Var) {
+        byte b = this.a;
+        x5b x5bVar = this.b;
+        switch (b) {
+        }
+        return x5bVar.c(uf4Var);
+    }
+
+    @Override // tf4
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        x5b x5bVar = this.b;
+        switch (b) {
+            case 0:
+                x5bVar.d(j, j2);
+                break;
+            default:
+                x5bVar.d(j, j2);
+                break;
+        }
+    }
+
+    @Override // tf4
+    public final List e() {
+        byte b = this.a;
+        bw4 bw4Var = b16.b;
+        return zq9.e;
+    }
+
+    @Override // tf4
+    public final void f(vf4 vf4Var) {
+        byte b = this.a;
+        x5b x5bVar = this.b;
+        switch (b) {
+            case 0:
+                x5bVar.f(vf4Var);
+                break;
+            default:
+                x5bVar.f(vf4Var);
+                break;
+        }
+    }
+
+    @Override // tf4
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

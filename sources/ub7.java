@@ -1,25 +1,31 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ub7 extends TLRPC.TL_messageMediaStory {
-    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+public final /* synthetic */ class ub7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ac7 b;
+    public final /* synthetic */ px8 c;
+
+    public /* synthetic */ ub7(ac7 ac7Var, px8 px8Var, byte b) {
+        this.a = b;
+        this.b = ac7Var;
+        this.c = px8Var;
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147809);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        px8 px8Var = this.c;
+        ac7 ac7Var = this.b;
+        switch (b) {
+            case 0:
+                ac7Var.p.P(ac7Var.f0(px8Var));
+                ac7Var.l.w(px8Var.q().a(17) ? px8Var.y0() : wcc.a);
+                break;
+            default:
+                ac7Var.p.P(ac7Var.f0(px8Var));
+                break;
+        }
     }
 }

@@ -1,47 +1,48 @@
 // default package
 
-import android.os.BadParcelableException;
+import android.content.Context;
+import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class ozd {
-    public static final /* synthetic */ int a = 0;
+    public static final sr6 a = new sr6("CastDynamiteModule", null);
 
-    static {
-        ozd.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(nu9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
+    public static h0e a(Context context, qg1 qg1Var, h5e h5eVar, HashMap hashMap) {
+        h0e xzdVar;
+        j0e b = b(context);
+        a78 a78Var = new a78(context.getApplicationContext());
+        Parcel R = b.R();
+        a9e.d(R, a78Var);
+        a9e.c(R, qg1Var);
+        a9e.d(R, h5eVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = d0e.b;
+        if (readStrongBinder == null) {
+            xzdVar = null;
         } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            xzdVar = queryLocalInterface instanceof h0e ? (h0e) queryLocalInterface : new xzd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
         }
+        T.recycle();
+        return xzdVar;
     }
 
-    public static void d(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
+    public static j0e b(Context context) {
+        try {
+            IBinder b = rz3.c(context, rz3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            return queryLocalInterface instanceof j0e ? (j0e) queryLocalInterface : new j0e(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (oz3 e) {
+            throw new uu7(e);
         }
     }
 }

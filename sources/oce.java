@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class oce extends t43 {
-    public final eo7 b;
+public final class oce implements y68 {
+    public static final oce a = new oce();
 
-    public oce(eo7 eo7Var) {
-        super((byte) 4);
-        this.b = eo7Var;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
     }
 
-    @Override // t43
-    public final Object a(Object obj) {
-        uxf b = cyf.b();
-        eo7 eo7Var = this.b;
-        return new y5f(eo7Var, (rqb) obj, b, new zob(eo7Var.b()));
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,74 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ld0 implements dw2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ld0 {
+    public final boolean a;
 
-    public /* synthetic */ ld0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public ld0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str == null) {
+            uod.j("Null osRelease");
+            throw null;
+        }
+        if (str2 != null) {
+            this.a = z;
+        } else {
+            uod.j("Null osCodeName");
+            throw null;
+        }
     }
 
-    @Override // dw2
-    public final void accept(Object obj) {
-        boolean z;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                md0 md0Var = (md0) obj3;
-                hd0 hd0Var = (hd0) obj2;
-                nd0[] nd0VarArr = hd0Var.i;
-                jd0 jd0Var = hd0Var.j;
-                if (!md0Var.F) {
-                    if (!(obj instanceof TLRPC.UserFull)) {
-                        if (obj instanceof TLRPC.ChatFull) {
-                            md0Var.a(hd0.a((TLRPC.Chat) jd0Var.c, (TLRPC.ChatFull) obj, nd0VarArr));
-                            break;
-                        }
-                    } else {
-                        md0Var.a(hd0.c((TLRPC.User) jd0Var.c, (TLRPC.UserFull) obj, nd0VarArr));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                cqc cqcVar = (cqc) obj2;
-                if (((pj0) obj3).a == 0) {
-                    bm.g3(new qo0(cqcVar, b2));
-                    break;
-                }
-                break;
-            case 2:
-                ap0 ap0Var = (ap0) obj2;
-                if (((pj0) obj3).a == 0) {
-                    bm.g3(new vz(ap0Var, (byte) 18));
-                    break;
-                }
-                break;
-            case 3:
-                ((bnb) obj3).p0((hh8) obj2, (Integer) obj);
-                break;
-            case 4:
-                f05 f05Var = (f05) obj2;
-                int i = ((pj0) obj3).a;
-                z = i == 0;
-                bm.g3(new kz6((Object) f05Var, z, (Object) (z ? null : mj0.i(i)), (byte) 27));
-                break;
-            default:
-                xg2 xg2Var = (xg2) obj2;
-                int i2 = ((pj0) obj3).a;
-                z = i2 == 0;
-                bm.g3(new kz6((Object) xg2Var, z, (Object) (z ? null : mj0.i(i2)), (byte) 28));
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof ld0)) {
+            return false;
+        }
+        ld0 ld0Var = (ld0) obj;
+        String str = Build.VERSION.RELEASE;
+        if (!str.equals(str)) {
+            return false;
+        }
+        String str2 = Build.VERSION.CODENAME;
+        return str2.equals(str2) && this.a == ld0Var.a;
+    }
+
+    public final int hashCode() {
+        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

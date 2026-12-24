@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class r extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -17,39 +17,39 @@ public final class r extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        if (this.b.b.r8) {
+        if (this.b.b.u8) {
             PhotoViewer photoViewer = this.b.b;
-            if (photoViewer.s1) {
+            if (photoViewer.v1) {
                 photoViewer.Q2();
             }
         }
         if (this.a == 3) {
             PhotoViewer photoViewer2 = this.b.b;
-            photoViewer2.Q1(false, true, true, photoViewer2.O4);
+            photoViewer2.Q1(false, true, true, photoViewer2.R4);
         }
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationStart(Animator animator) {
         PhotoViewer photoViewer = this.b.b;
-        photoViewer.Q0.setVisibility(0);
+        photoViewer.T0.setVisibility(0);
         if (photoViewer.U2()) {
-            photoViewer.o0.setVisibility(0);
+            photoViewer.r0.setVisibility(0);
         } else {
-            photoViewer.T0.setVisibility(0);
+            photoViewer.W0.setVisibility(0);
         }
-        photoViewer.G.setVisibility(0);
-        if (photoViewer.j2) {
-            in8 in8Var = photoViewer.R1;
-            in8Var.setVisibility(in8Var.getTag() != null ? 0 : 4);
+        photoViewer.J.setVisibility(0);
+        if (photoViewer.m2) {
+            ut8 ut8Var = photoViewer.U1;
+            ut8Var.setVisibility(ut8Var.getTag() != null ? 0 : 4);
         }
-        if (photoViewer.e2 || photoViewer.f2) {
+        if (photoViewer.h2 || photoViewer.i2) {
             return;
         }
-        int i = photoViewer.d2;
-        if ((i == 0 || i == 4 || ((i == 2 || i == 5) && photoViewer.g7.size() > 1)) && !photoViewer.f4) {
-            photoViewer.O0.setVisibility(0);
-            photoViewer.P0.setVisibility(0);
+        int i = photoViewer.g2;
+        if ((i == 0 || i == 4 || ((i == 2 || i == 5) && photoViewer.j7.size() > 1)) && !photoViewer.i4) {
+            photoViewer.R0.setVisibility(0);
+            photoViewer.S0.setVisibility(0);
             photoViewer.E2();
         }
     }

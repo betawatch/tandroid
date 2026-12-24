@@ -1,173 +1,376 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.SystemClock;
 import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ff1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ff1 extends View {
+    public Layout.Alignment H;
+    public int I;
+    public float J;
+    public float K;
+    public float L;
+    public int M;
+    public float N;
+    public float O;
+    public float P;
+    public final StaticLayout[] Q;
+    public final String[] R;
+    public final float[] S;
+    public long T;
+    public ef1 U;
+    public String V;
+    public String W;
+    public final ef1[] a;
+    public kyc a0;
+    public final Paint b;
+    public kyc b0;
+    public final TextPaint c;
+    public ef1 d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ff1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
+    public ff1(Context context) {
+        super(context);
+        this.a = new ef1[]{new ef1(this, -1), new ef1(this, 1)};
+        this.b = new Paint(1);
+        this.c = new TextPaint(1);
+        this.s = 1.0f;
+        this.H = Layout.Alignment.ALIGN_CENTER;
+        this.I = -1;
+        this.Q = new StaticLayout[2];
+        this.R = new String[2];
+        this.S = new float[4];
     }
 
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
+    public static float c(float f, float f2, float f3) {
+        return Utilities.i((f - f2) / (f3 - f2), 1.0f, 0.0f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x006b, code lost:
+    
+        if (r9[r8 + 1] == r7.getTextSize()) goto L21;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Canvas canvas, int i, String str, ef1 ef1Var, float f, float f2, float f3, float f4, float f5) {
+        if (TextUtils.isEmpty(str) || f5 <= 0.0f || f4 <= 0.0f) {
+            return;
         }
+        int q1 = l8c.q1(f5, this.I);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(q1);
+        float f6 = this.J;
+        if (f6 > 0.0f) {
+            textPaint.setShadowLayer(f6, this.K, this.L, l8c.q1(f5 * f5, this.M));
+        } else {
+            textPaint.clearShadowLayer();
+        }
+        int max = Math.max(1, (int) Math.ceil(f4));
+        StaticLayout[] staticLayoutArr = this.Q;
+        StaticLayout staticLayout = staticLayoutArr[i];
+        float[] fArr = this.S;
+        String[] strArr = this.R;
+        if (staticLayout != null && str.equals(strArr[i])) {
+            int i2 = i << 1;
+            if (fArr[i2] == max) {
+            }
+        }
+        strArr[i] = str;
+        int i3 = i << 1;
+        fArr[i3] = max;
+        fArr[i3 + 1] = textPaint.getTextSize();
+        staticLayoutArr[i] = StaticLayout.Builder.obtain(str, 0, str.length(), textPaint, max).setAlignment(this.H).setBreakStrategy(0).setHyphenationFrequency(0).setIncludePad(true).setMaxLines(3).build();
+        StaticLayout staticLayout2 = staticLayoutArr[i];
+        float O = cn.O(14.0f) / Math.max(1.0f, textPaint.getTextSize());
+        float f7 = (-staticLayout2.getWidth()) / 2.0f;
+        float f8 = (-staticLayout2.getHeight()) / 2.0f;
+        float V1 = cn.V1(this.s, O, f);
+        canvas.save();
+        canvas.translate(cn.V1(this.e, ef1Var.f.isEmpty() ? this.e : ef1Var.f.centerX(), f), cn.V1(this.f, ef1Var.a(), f));
+        canvas.rotate(cn.V1(this.r, 0.0f, f));
+        canvas.scale(V1, V1);
+        canvas.translate(cn.V1(f2, f7, f), cn.V1(f3, f8, f));
+        staticLayout2.draw(canvas);
+        canvas.restore();
     }
 
     public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ef1 ef1Var = (ef1) arrayList.get(size);
-                int i = ef1Var.c;
-                if (i != length) {
-                    return;
+        if (this.U == null) {
+            return;
+        }
+        this.U = null;
+        for (ef1 ef1Var : this.a) {
+            ef1Var.i = null;
+            io ioVar = ef1Var.e;
+            z4c z4cVar = ef1Var.h;
+            ioVar.f(true, z4cVar == null ? 0.0f : z4cVar.j() + cn.M(31.0f) + cn.M(31.0f));
+        }
+        kyc kycVar = this.b0;
+        if (kycVar != null) {
+            kycVar.a(Float.valueOf(1.0f));
+        }
+        invalidate();
+    }
+
+    public final void d(float f, float f2, float f3, float f4, float f5, float f6, TextPaint textPaint, int i, float f7, float f8, float f9, Layout.Alignment alignment) {
+        boolean z = (this.e == f && this.f == f2 && this.h == f3 && this.n == f4) ? false : true;
+        this.e = f;
+        this.f = f2;
+        this.h = f3;
+        this.n = f4;
+        this.r = f5;
+        this.s = f6;
+        this.w = f7;
+        this.x = f8;
+        this.y = f9;
+        if (alignment != null && alignment != this.H) {
+            this.H = alignment;
+            StaticLayout[] staticLayoutArr = this.Q;
+            staticLayoutArr[1] = null;
+            staticLayoutArr[0] = null;
+        }
+        this.I = i;
+        TextPaint textPaint2 = this.c;
+        textPaint2.set(textPaint);
+        textPaint2.setTextAlign(Paint.Align.LEFT);
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.J = textPaint.getShadowLayerRadius();
+            this.K = textPaint.getShadowLayerDx();
+            this.L = textPaint.getShadowLayerDy();
+            this.M = textPaint.getShadowLayerColor();
+        } else {
+            this.J = 0.0f;
+        }
+        if (z || this.U != null) {
+            invalidate();
+        }
+    }
+
+    public final void e(CharSequence charSequence, CharSequence charSequence2) {
+        if (this.U != null) {
+            return;
+        }
+        ef1[] ef1VarArr = this.a;
+        ef1VarArr[0].b(charSequence == null ? null : charSequence.toString());
+        ef1VarArr[1].b(charSequence2 != null ? charSequence2.toString() : null);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        boolean z2;
+        ef1[] ef1VarArr;
+        ef1 ef1Var;
+        float f6;
+        float c;
+        Canvas canvas2 = canvas;
+        boolean z3 = true;
+        boolean z4 = this.U != null;
+        float f7 = 1.0f;
+        if (z4) {
+            float elapsedRealtime = (SystemClock.elapsedRealtime() - this.T) / 320.0f;
+            if (elapsedRealtime >= 1.0f) {
+                b();
+                f = 1.0f;
+                z = false;
+            } else {
+                float interpolation = m93.h.getInterpolation(elapsedRealtime);
+                kyc kycVar = this.b0;
+                if (kycVar != null) {
+                    kycVar.a(Float.valueOf(interpolation));
                 }
-                ef1Var.c = i - 1;
+                invalidate();
+                z = z4;
+                f = interpolation;
             }
+        } else {
+            z = z4;
+            f = 1.0f;
         }
-    }
-
-    public final c73 c(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
-        }
-        float B = i5 != 1 ? i5 != 2 ? o40.B(i3, 32.0f, 0.8f, 0.1f) : o40.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new c73(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-    }
-
-    public final SpannableString d() {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i6 >= arrayList.size()) {
-                break;
-            }
-            ef1 ef1Var = (ef1) arrayList.get(i6);
-            boolean z2 = ef1Var.b;
-            int i8 = ef1Var.a;
-            if (i8 != 8) {
-                if (i8 == 7) {
-                    z = true;
+        ef1[] ef1VarArr2 = this.a;
+        int length = ef1VarArr2.length;
+        int i = 0;
+        while (i < length) {
+            ef1 ef1Var2 = ef1VarArr2[i];
+            io ioVar = ef1Var2.d;
+            io ioVar2 = ef1Var2.e;
+            Drawable drawable = ef1Var2.b;
+            RectF rectF = ef1Var2.f;
+            float f8 = f7;
+            float e = ioVar.e(ef1Var2.h != null ? z3 : false);
+            z4c z4cVar = ef1Var2.h;
+            float j = z4cVar == null ? 0.0f : z4cVar.j() + cn.M(31.0f) + cn.M(31.0f);
+            if (z) {
+                float f9 = ef1Var2.k ? ef1Var2.j : j;
+                if (ef1Var2.h == null) {
+                    j = ef1Var2.j;
+                }
+                f3 = cn.V1(f9, j, f);
+                ioVar2.f(z3, f3);
+                if (ef1Var2 == this.U) {
+                    f2 = 0.0f;
+                    c = f8 - c(f, 0.0f, 0.25f);
+                    f5 = c(f, 0.5f, f8);
                 } else {
-                    i5 = gf1.B[i8];
-                    z = false;
+                    f2 = 0.0f;
+                    c = f8 - c(f, 0.0f, 0.4f);
+                    f5 = c(f, 0.75f, f8);
                 }
+                f4 = c;
+            } else {
+                f2 = 0.0f;
+                f3 = ioVar2.f(e <= 0.0f ? z3 : false, j);
+                f4 = 0.0f;
+                f5 = 1.0f;
             }
-            int i9 = ef1Var.c;
-            i6++;
-            if (i9 != (i6 < arrayList.size() ? ((ef1) arrayList.get(i6)).c : length)) {
-                if (i2 == -1) {
-                    i = 33;
-                    if (z2) {
-                        i2 = i9;
-                    }
-                } else if (z2) {
-                    i = 33;
+            if (e <= f2 || f3 <= f2) {
+                z2 = z;
+                ef1VarArr = ef1VarArr2;
+                rectF.setEmpty();
+            } else {
+                float a = ef1Var2.a();
+                float M = cn.M(30.0f);
+                float f10 = f3 / 2.0f;
+                float f11 = f4;
+                float i2 = Utilities.i(this.e, (getWidth() - cn.M(8.0f)) - f10, cn.M(8.0f) + f10);
+                float f12 = M / 2.0f;
+                z2 = z;
+                float f13 = i2 + f10;
+                ef1VarArr = ef1VarArr2;
+                rectF.set(i2 - f10, a - f12, f13, a + f12);
+                float V1 = cn.V1(0.8f, 1.0f, e) * ef1Var2.c.a(0.04f);
+                canvas2.save();
+                canvas2.scale(V1, V1, i2, a);
+                int q1 = l8c.q1(e, -1946157056);
+                Paint paint = this.b;
+                paint.setColor(q1);
+                canvas2.drawRoundRect(rectF, f12, f12, paint);
+                int M2 = cn.M(14.0f);
+                drawable.setAlpha((int) (217.0f * e));
+                int i3 = 0;
+                while (i3 < 2) {
+                    int M3 = (int) (i3 == 0 ? rectF.left + cn.M(10.0f) : (rectF.right - cn.M(10.0f)) - M2);
+                    int i4 = (int) (a - (M2 / 2.0f));
+                    int i5 = M2;
+                    drawable.setBounds(M3, i4, M3 + M2, i4 + i5);
+                    drawable.draw(canvas2);
+                    i3++;
+                    M2 = i5;
+                }
+                canvas2.save();
+                canvas2.clipRect(rectF.left + cn.M(24.0f), rectF.top, rectF.right - cn.M(24.0f), rectF.bottom);
+                z4c z4cVar2 = ef1Var2.i;
+                if (z4cVar2 == null) {
+                    ef1Var = ef1Var2;
+                    f6 = 0.0f;
+                } else if (f11 > 0.0f) {
+                    ef1Var = ef1Var2;
+                    f6 = 0.0f;
+                    z4cVar2.c(i2 - (z4cVar2.j() / 2.0f), a, e * 0.85f * f11, -1, canvas);
                 } else {
-                    i = 33;
-                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
-                    i2 = -1;
+                    ef1Var = ef1Var2;
+                    f6 = 0.0f;
                 }
-                if (i3 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
-                        i3 = -1;
-                    }
-                } else if (z) {
-                    i3 = i9;
+                z4c z4cVar3 = ef1Var.h;
+                if (z4cVar3 != null && f5 > f6) {
+                    z4cVar3.c(i2 - (z4cVar3.j() / 2.0f), a, e * 0.85f * f5, -1, canvas);
                 }
-                if (i5 != i4) {
-                    if (i4 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
-                    }
-                    i4 = i5;
-                    i7 = i9;
-                }
+                canvas.restore();
+                canvas.restore();
             }
+            i++;
+            canvas2 = canvas;
+            z = z2;
+            ef1VarArr2 = ef1VarArr;
+            z3 = true;
+            f7 = 1.0f;
         }
-        if (i2 != -1 && i2 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
+        ef1[] ef1VarArr3 = ef1VarArr2;
+        if (z) {
+            ef1 ef1Var3 = this.U;
+            ef1 ef1Var4 = ef1VarArr3[ef1Var3 == ef1VarArr3[0] ? (char) 1 : (char) 0];
+            a(canvas, 0, this.V, ef1Var3, 1.0f - f, this.w, this.x, this.y, c(f, 0.0f, 0.25f));
+            a(canvas, 1, this.W, ef1Var4, f, this.N, this.O, this.P, 1.0f - c(f, 0.75f, 1.0f));
         }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
-        }
-        if (i7 != length && i4 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
     }
 
-    public final boolean e() {
-        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i != i3) {
+            for (ef1 ef1Var : this.a) {
+                String str = ef1Var.g;
+                ef1Var.g = null;
+                ef1Var.h = null;
+                ef1Var.b(str);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        kyc kycVar;
+        if (motionEvent.getAction() == 0) {
+            this.d = null;
+            for (ef1 ef1Var : this.a) {
+                if (ef1Var.h != null && ef1Var.f.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.d = ef1Var;
+                    ef1Var.c.c(true);
+                    return true;
+                }
+            }
+        } else if (this.d != null) {
+            if (motionEvent.getAction() == 2) {
+                if (!this.d.f.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.d.c.c(false);
+                    this.d = null;
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                ef1 ef1Var2 = this.d;
+                this.d = null;
+                ef1Var2.c.c(false);
+                if (motionEvent.getAction() == 1 && (kycVar = this.a0) != null) {
+                    kycVar.a(Integer.valueOf(ef1Var2.a));
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public void setOnClick(kyc kycVar) {
+        this.a0 = kycVar;
+    }
+
+    public void setOnSwitchProgress(kyc kycVar) {
+        this.b0 = kycVar;
     }
 }

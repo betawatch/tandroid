@@ -1,62 +1,25 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class h2 extends z1 {
-    public static final /* synthetic */ gm3 c;
-    public static final /* synthetic */ gm3 d;
-    public int a;
-    public int b;
+public final class h2 {
+    public static final h2 c;
+    public static final h2 d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        pb4 pb4Var = new pb4(h2.class, "AbstractFullBox.java");
-        c = pb4Var.e(pb4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
-        d = pb4Var.e(pb4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
-    }
-
-    @Override // z1
-    public void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-    }
-
-    public final int d() {
-        if (!this.isParsed) {
-            parseDetails();
+        if (t2.d) {
+            d = null;
+            c = null;
+        } else {
+            d = new h2(false, null);
+            c = new h2(true, null);
         }
-        return this.b;
     }
 
-    public final int e() {
-        if (!this.isParsed) {
-            parseDetails();
-        }
-        return this.a;
-    }
-
-    public final void f(ByteBuffer byteBuffer) {
-        this.a = q4f.i(byteBuffer);
-        this.b = q4f.a(byteBuffer.get()) + (q4f.f(byteBuffer) << 8);
-    }
-
-    public final void g(int i) {
-        xr1.s(pb4.c(d, this, this, new Integer(i)));
-        this.b = i;
-    }
-
-    @Override // z1
-    public void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-    }
-
-    public final void h() {
-        xr1.s(pb4.c(c, this, this, new Integer(1)));
-        this.a = 1;
-    }
-
-    public final void i(ByteBuffer byteBuffer) {
-        s4f.f(this.a, byteBuffer);
-        s4f.e(this.b, byteBuffer);
+    public h2(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

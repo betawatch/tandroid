@@ -1,57 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class c34 extends FrameLayout {
-    public final Paint a;
-    public final /* synthetic */ n54 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class c34 extends r5d {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ d44 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c34(n54 n54Var, Context context) {
-        super(context);
-        this.b = n54Var;
-        this.a = new Paint();
+    public c34(d44 d44Var, boolean z, Context context) {
+        this.c = d44Var;
+        this.a = z;
+        this.b = context;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        n54 n54Var = this.b;
-        b34 b34Var = n54Var.C0;
-        float M = bm.M(50.0f) * n54Var.u1.o();
-        if (M > getMeasuredHeight()) {
-            return;
+    @Override // r5d
+    public final void b(View view, int i, int i2) {
+        n34 n34Var = (n34) view;
+        if (this.a) {
+            i = 1;
         }
-        canvas.save();
-        if (M != 0.0f) {
-            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
-        }
-        int x = n54Var.x(p0c.tf);
-        Paint paint = this.a;
-        paint.setColor(x);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), b34Var.getExpandedOffset() + bm.M(36.0f), paint);
-        super.dispatchDraw(canvas);
-        if (b34Var.s != null) {
-            canvas.save();
-            float f = b34Var.d0 - b34Var.e0;
-            float f2 = b34Var.w;
-            if (f2 > 0.0f) {
-                f = ((b34Var.s.getX() - b34Var.getScrollX()) * b34Var.w) + ((1.0f - f2) * f);
-            }
-            canvas.translate(f, 0.0f);
-            b34Var.s.draw(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
+        n34Var.a(i);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.b.Y();
+    @Override // r5d
+    public final View d(int i) {
+        Context context = this.b;
+        d44 d44Var = this.c;
+        return i == 1 ? new m34(d44Var, context) : new s34(d44Var, context);
+    }
+
+    @Override // r5d
+    public final int e() {
+        return this.a ? 1 : 3;
+    }
+
+    @Override // r5d
+    public final int h(int i) {
+        return (i == 0 || i == 1) ? 0 : 1;
     }
 }

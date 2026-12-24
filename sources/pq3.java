@@ -1,66 +1,173 @@
 // default package
 
-import android.os.SystemClock;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pq3 implements tw7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ long[] b;
-    public final /* synthetic */ qq3 c;
-    public final /* synthetic */ File[] d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ CountDownLatch f;
+public final class pq3 extends na {
+    public final TLRPC.Dialog c;
+    public final TLRPC.RecentMeUrl d;
+    public final TLRPC.TL_contact e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
+    public final int j;
+    public final int k;
+    public final String l;
+    public final TLRPC.Chat m;
+    public final TLRPC.User n;
 
-    public pq3(String str, long[] jArr, qq3 qq3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
-        this.a = str;
-        this.b = jArr;
-        this.c = qq3Var;
-        this.d = fileArr;
-        this.e = file;
-        this.f = countDownLatch;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pq3(rq3 rq3Var, int i, TLRPC.Dialog dialog) {
+        super(i, true);
+        LongSparseIntArray longSparseIntArray = rq3Var.b0;
+        this.c = dialog;
+        if (dialog != null) {
+            int i2 = longSparseIntArray.get(dialog.id, -1);
+            if (i2 >= 0) {
+                this.k = i2;
+            } else {
+                int i3 = rq3Var.a0;
+                rq3Var.a0 = i3 + 1;
+                this.k = i3;
+                longSparseIntArray.put(dialog.id, i3);
+            }
+        } else if (i == 19) {
+            this.k = 5;
+        } else {
+            int i4 = rq3Var.a0;
+            rq3Var.a0 = i4 + 1;
+            this.k = i4;
+        }
+        if (dialog != null) {
+            int i5 = rq3Var.h;
+            int i6 = rq3Var.J;
+            if (i5 == 7 || i5 == 8) {
+                vp7 vp7Var = pq7.v1(i6).Q[rq3Var.h == 8 ? (char) 1 : (char) 0];
+                this.g = vp7Var != null && vp7Var.j.indexOfKey(dialog.id) >= 0;
+            } else {
+                this.g = dialog.pinned;
+            }
+            this.h = dialog.isFolder;
+            this.f = pq7.v1(i6).y2(dialog.id);
+        }
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        File file;
-        if (objArr.length != 0) {
-            Object obj = objArr[0];
-            String str = this.a;
-            if (str.equals(obj)) {
-                this.b[0] = SystemClock.elapsedRealtime();
-                if (i == xw7.Z1) {
-                    qq3 qq3Var = this.c;
-                    if (qq3Var != null) {
-                        qq3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
-                        return;
-                    }
-                    return;
-                }
-                if (i == xw7.a2) {
-                    if (objArr.length > 1) {
-                        Object obj2 = objArr[1];
-                        if (obj2 instanceof File) {
-                            file = (File) obj2;
-                            this.d[0] = file;
-                        }
-                    }
-                    file = this.e;
-                    this.d[0] = file;
-                } else {
-                    if (i != xw7.b2) {
-                        return;
-                    }
-                    StringBuilder p = vu8.p("Dictation: speech models: ", str, " download failed (");
-                    p.append(objArr.length > 1 ? objArr[1] : "");
-                    p.append(")");
-                    zf4.b(p.toString());
-                    pk7.e1().edit().remove("speech_models_checked").apply();
-                }
-                this.f.countDown();
-            }
+    public final int hashCode() {
+        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
+    }
+
+    public pq3(rq3 rq3Var, String str) {
+        super(22, false);
+        HashMap hashMap = rq3Var.c0;
+        Integer num = (Integer) hashMap.get(str);
+        if (num != null) {
+            this.k = num.intValue();
+        } else {
+            int i = rq3Var.a0;
+            rq3Var.a0 = i + 1;
+            this.k = i;
+            hashMap.put(str, Integer.valueOf(i));
         }
+        this.l = str;
+    }
+
+    public pq3(rq3 rq3Var, TLRPC.User user) {
+        super(23, false);
+        this.n = user;
+        long j = user.id;
+        LongSparseIntArray longSparseIntArray = rq3Var.b0;
+        int i = longSparseIntArray.get(j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = rq3Var.a0;
+        rq3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(user.id, i2);
+    }
+
+    public pq3(rq3 rq3Var, TLRPC.Chat chat) {
+        super(23, false);
+        this.m = chat;
+        long j = chat.id;
+        LongSparseIntArray longSparseIntArray = rq3Var.b0;
+        int i = longSparseIntArray.get(-j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = rq3Var.a0;
+        rq3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(-chat.id, i2);
+    }
+
+    public pq3(rq3 rq3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
+        super(17, true);
+        this.i = tL_chatlists_chatlistUpdates;
+        int i = rq3Var.a0;
+        rq3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public pq3(rq3 rq3Var, TLRPC.RecentMeUrl recentMeUrl) {
+        super(4, true);
+        this.d = recentMeUrl;
+        int i = rq3Var.a0;
+        rq3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public pq3(rq3 rq3Var, int i) {
+        super(i, true);
+        this.j = i;
+        if (i == 10) {
+            this.k = 1;
+        } else {
+            if (i == 19) {
+                this.k = 5;
+                return;
+            }
+            int i2 = rq3Var.a0;
+            rq3Var.a0 = i2 + 1;
+            this.k = i2;
+        }
+    }
+
+    public pq3(rq3 rq3Var, int i, int i2) {
+        super(5, true);
+        this.j = i;
+        int i3 = rq3Var.a0;
+        rq3Var.a0 = i3 + 1;
+        this.k = i3;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pq3(rq3 rq3Var, TLRPC.TL_contact tL_contact) {
+        super(6, true);
+        LongSparseIntArray longSparseIntArray = rq3Var.b0;
+        this.e = tL_contact;
+        if (tL_contact != null) {
+            int i = longSparseIntArray.get(tL_contact.user_id, -1);
+            if (i > 0) {
+                this.k = i;
+                return;
+            }
+            int i2 = rq3Var.a0;
+            rq3Var.a0 = i2 + 1;
+            this.k = i2;
+            longSparseIntArray.put(tL_contact.user_id, i2);
+            return;
+        }
+        int i3 = rq3Var.a0;
+        rq3Var.a0 = i3 + 1;
+        this.k = i3;
     }
 }

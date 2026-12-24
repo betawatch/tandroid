@@ -1,38 +1,478 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class imb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xnb b;
-    public final /* synthetic */ boolean c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ imb(xnb xnbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = xnbVar;
-        this.c = z;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class imb extends uo9 implements e8c {
+    public static final gmb I3 = new gmb();
+    public static final hmb J3 = new hmb();
+    public ValueAnimator A3;
+    public boolean B3;
+    public final io C3;
+    public final io D3;
+    public final RectF E3;
+    public final RectF F3;
+    public final RectF G3;
+    public boolean H3;
+    public float i3;
+    public fmb[] j3;
+    public final amb k3;
+    public final io l3;
+    public Drawable m3;
+    public Drawable n3;
+    public Paint o3;
+    public final Paint p3;
+    public int q3;
+    public int r3;
+    public kyc s3;
+    public kyc t3;
+    public boolean u3;
+    public boolean v3;
+    public x79 w3;
+    public int x3;
+    public kyc y3;
+    public float z3;
+
+    public imb(int i, h8c h8cVar, Context context) {
+        super(context, h8cVar);
+        this.i3 = 6.5f;
+        this.j3 = null;
+        m93 m93Var = m93.h;
+        this.l3 = new io(360L, this, m93Var);
+        Paint paint = new Paint(1);
+        this.p3 = paint;
+        this.x3 = -1;
+        this.z3 = 0.0f;
+        this.B3 = true;
+        this.C3 = new io(350L, this, m93Var);
+        this.D3 = new io(350L, this, m93Var);
+        this.E3 = new RectF();
+        this.F3 = new RectF();
+        this.G3 = new RectF();
+        setPadding(0, 0, cn.M(2.0f), 0);
+        amb ambVar = new amb(this);
+        this.k3 = ambVar;
+        setAdapter(ambVar);
+        di6 di6Var = new di6();
+        setLayoutManager(di6Var);
+        di6Var.i1(0);
+        setSelectorRadius(cn.M(15.0f));
+        setSelectorType(1);
+        int i2 = l8c.c6;
+        n9c.l(this, 20, i2, h8cVar);
+        paint.setColor(l8c.u0(i2, this.r2));
+        setWillNotDraw(false);
+        setOnItemClickListener(new ng9(this, (byte) 18));
+        long currentTimeMillis = System.currentTimeMillis();
+        I3.c(hwc.w0, Integer.valueOf(i), new f64(this, currentTimeMillis, (byte) 1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        xnb xnbVar = this.b;
-        switch (b) {
-            case 0:
-                xnbVar.S = null;
-                xnbVar.e = false;
-                xnbVar.p(z);
-                break;
-            case 1:
-                xnbVar.d(z);
-                break;
-            default:
-                if (!z) {
-                    xnbVar.K0.b(false, false);
-                    break;
-                }
-                break;
+    public static void I1(View view, RectF rectF) {
+        float left = (view.getLeft() + view.getRight()) / 2.0f;
+        float top = (view.getTop() + view.getBottom()) / 2.0f;
+        float f = 1.0f;
+        float width = (view.getWidth() / 2.0f) - cn.M(1.0f);
+        if (view instanceof emb) {
+            emb embVar = (emb) view;
+            f = rl4.z(1.0f, embVar.I, 0.15f, 0.85f) * embVar.H;
         }
+        float f2 = width * f;
+        rectF.set(left - f2, top - f2, left + f2, top + f2);
+    }
+
+    private int getScrollToStartWidth() {
+        if (getChildCount() <= 0) {
+            return 0;
+        }
+        View childAt = getChildAt(0);
+        if (!(childAt instanceof emb)) {
+            return -childAt.getLeft();
+        }
+        return Math.max(0, getHeight() * (RecyclerView.U(childAt) - 1)) + this.q3 + (-childAt.getLeft());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setCategoriesShownT(float f) {
+        this.z3 = f;
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof emb) {
+                float s = cn.s(f, (getChildCount() - 1) - RecyclerView.U(childAt), getChildCount() - 1, 3.0f);
+                if (s > 0.0f && childAt.getAlpha() <= 0.0f) {
+                    ((emb) childAt).j();
+                }
+                childAt.setAlpha(s);
+                childAt.setScaleX(s);
+                childAt.setScaleY(s);
+            }
+        }
+        invalidate();
+    }
+
+    public boolean J1() {
+        return ol6.e(8200);
+    }
+
+    public final void K1(TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups, long j) {
+        fmb[] fmbVarArr;
+        this.j3 = new fmb[tL_messages_emojiGroups.groups.size()];
+        int i = 0;
+        while (true) {
+            int size = tL_messages_emojiGroups.groups.size();
+            fmbVarArr = this.j3;
+            if (i >= size) {
+                break;
+            }
+            TLRPC.EmojiGroup emojiGroup = tL_messages_emojiGroups.groups.get(i);
+            fmb fmbVar = new fmb();
+            fmbVar.c = emojiGroup.icon_emoji_id;
+            if (emojiGroup instanceof TLRPC.TL_emojiGroupPremium) {
+                fmbVar.a = "premium";
+            } else {
+                fmbVar.a = TextUtils.concat((CharSequence[]) emojiGroup.emoticons.toArray(new String[0])).toString();
+            }
+            fmbVar.b = emojiGroup instanceof TLRPC.TL_emojiGroupGreeting;
+            fmbVar.d = emojiGroup.title;
+            fmbVarArr[i] = fmbVar;
+            i++;
+        }
+        this.j3 = M1(fmbVarArr);
+        this.k3.f();
+        setCategoriesShownT(0.0f);
+        R1(this.B3, System.currentTimeMillis() - j > 16);
+    }
+
+    public final /* synthetic */ void L1(ValueAnimator valueAnimator) {
+        setCategoriesShownT(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+    public final void N1() {
+        int M = (cn.M(34.0f) * this.x3) + ((-getScrollToStartWidth()) - Math.max(0, this.r3));
+        scrollBy(M, 0);
+        post(new adb((v34) this, M));
+    }
+
+    public final void O1() {
+        C0(-getScrollToStartWidth(), 0, m93.h);
+    }
+
+    public void P1(int i) {
+        if (this.x3 < 0 && i >= 0) {
+            this.D3.f(true, i);
+        }
+        this.x3 = i;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            View childAt = getChildAt(i2);
+            if (childAt instanceof emb) {
+                ((emb) childAt).l(this.x3 == RecyclerView.U(childAt) - 1, true);
+            }
+        }
+        invalidate();
+    }
+
+    public final void Q1(fmb fmbVar) {
+        int i;
+        if (this.j3 != null) {
+            i = 0;
+            while (true) {
+                fmb[] fmbVarArr = this.j3;
+                if (i >= fmbVarArr.length) {
+                    break;
+                } else if (fmbVarArr[i] == fmbVar) {
+                    break;
+                } else {
+                    i++;
+                }
+            }
+            P1(i);
+        }
+        i = -1;
+        P1(i);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v5 */
+    /* JADX WARN: Type inference failed for: r5v6 */
+    public final void R1(boolean z, boolean z2) {
+        this.B3 = z;
+        ?? r5 = z;
+        if (this.j3 == null) {
+            r5 = 0;
+        }
+        if (this.z3 == ((float) r5)) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.A3;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.A3 = null;
+        }
+        if (!z2) {
+            setCategoriesShownT(r5 != 0 ? 1.0f : 0.0f);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.z3, r5 != 0 ? 1.0f : 0.0f);
+        this.A3 = ofFloat;
+        ofFloat.addUpdateListener(new mia(this, (byte) 23));
+        this.A3.addListener(new qib(this, (byte) 2));
+        this.A3.setInterpolator(m93.h);
+        this.A3.setDuration((this.j3 == null ? 5 : r6.length) * 120);
+        this.A3.start();
+    }
+
+    @Override // uo9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            View H = H(motionEvent.getX(), motionEvent.getY());
+            if (!(H instanceof emb) || H.getAlpha() < 0.5f) {
+                return false;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x008d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x011e  */
+    /* JADX WARN: Removed duplicated region for block: B:63:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x008f  */
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        Drawable drawable;
+        Drawable drawable2;
+        if (this.o3 != null) {
+            int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i2 = TLObject.FLAG_31;
+            for (int i3 = 0; i3 < getChildCount(); i3++) {
+                View childAt = getChildAt(i3);
+                if (childAt instanceof emb) {
+                    i = Math.min(i, childAt.getLeft());
+                    i2 = Math.max(i2, childAt.getRight());
+                }
+            }
+            if (i < i2) {
+                int z = (int) rl4.z(1.0f, this.z3, cn.M(32.0f) + getWidth(), i);
+                int z2 = (int) rl4.z(1.0f, this.z3, cn.M(32.0f) + getWidth(), i2);
+                canvas2 = canvas;
+                canvas2.drawRect(z, 0.0f, z2, getHeight(), this.o3);
+                if (z2 < getWidth() && (drawable2 = this.m3) != null) {
+                    drawable2.setAlpha(j38.d4);
+                    Drawable drawable3 = this.m3;
+                    drawable3.setBounds(z2, 0, drawable3.getIntrinsicWidth() + z2, getHeight());
+                    this.m3.draw(canvas2);
+                }
+                f = this.C3.f(false, this.x3 < 0 ? 1.0f : 0.0f);
+                int i4 = this.x3;
+                io ioVar = this.D3;
+                float f2 = i4 < 0 ? ioVar.f(false, i4) : ioVar.c;
+                if (f > 0.0f) {
+                    float f3 = f2 + 1.0f;
+                    double d = f3;
+                    int max = Math.max(1, (int) Math.floor(d));
+                    int max2 = Math.max(1, (int) Math.ceil(d));
+                    View view = null;
+                    View view2 = null;
+                    for (int i5 = 0; i5 < getChildCount(); i5++) {
+                        View childAt2 = getChildAt(i5);
+                        int U = RecyclerView.U(childAt2);
+                        if (U == max) {
+                            view = childAt2;
+                        }
+                        if (U == max2) {
+                            view2 = childAt2;
+                        }
+                        if (view != null && view2 != null) {
+                            break;
+                        }
+                    }
+                    Paint paint = this.p3;
+                    int alpha = paint.getAlpha();
+                    paint.setAlpha((int) (alpha * f));
+                    if (view != null && view2 != null) {
+                        float f4 = max == max2 ? 0.5f : (f3 - max) / (max2 - max);
+                        RectF rectF = this.E3;
+                        I1(view, rectF);
+                        RectF rectF2 = this.F3;
+                        I1(view2, rectF2);
+                        RectF rectF3 = this.G3;
+                        cn.Z1(f4, rectF, rectF2, rectF3);
+                        canvas2.drawRoundRect(rectF3, cn.M(15.0f), cn.M(15.0f), paint);
+                    }
+                    paint.setAlpha(alpha);
+                }
+                super.draw(canvas2);
+                drawable = this.m3;
+                if (drawable == null) {
+                    drawable.setAlpha((int) (this.l3.f(false, (canScrollHorizontally(-1) && this.v3) ? 1.0f : 0.0f) * 255.0f * this.z3));
+                    if (this.m3.getAlpha() > 0) {
+                        Drawable drawable4 = this.m3;
+                        drawable4.setBounds(0, 0, drawable4.getIntrinsicWidth(), getHeight());
+                        this.m3.draw(canvas2);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+        }
+        canvas2 = canvas;
+        f = this.C3.f(false, this.x3 < 0 ? 1.0f : 0.0f);
+        int i42 = this.x3;
+        io ioVar2 = this.D3;
+        if (i42 < 0) {
+        }
+        if (f > 0.0f) {
+        }
+        super.draw(canvas2);
+        drawable = this.m3;
+        if (drawable == null) {
+        }
+    }
+
+    public int getCategoryIndex() {
+        return this.x3;
+    }
+
+    public fmb getSelectedCategory() {
+        int i;
+        fmb[] fmbVarArr = this.j3;
+        if (fmbVarArr == null || (i = this.x3) < 0 || i >= fmbVarArr.length) {
+            return null;
+        }
+        return fmbVarArr[i];
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        R1(this.B3, false);
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        x79 x79Var = this.w3;
+        if (x79Var != null) {
+            x79Var.requestLayout();
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        boolean z;
+        boolean z2;
+        kyc kycVar;
+        if (getChildCount() > 0) {
+            View childAt = getChildAt(0);
+            if (childAt instanceof emb) {
+                z = true;
+            } else {
+                z2 = childAt.getRight() <= this.r3;
+                z = false;
+            }
+        } else {
+            z = false;
+            z2 = false;
+        }
+        boolean z3 = this.u3;
+        if (z3 != z2) {
+            this.u3 = z2;
+            kyc kycVar2 = this.s3;
+            if (kycVar2 != null) {
+                kycVar2.a(Integer.valueOf(z2 ? Math.max(0, getScrollToStartWidth() - (this.q3 - this.r3)) : 0));
+            }
+            invalidate();
+        } else if (z3 && (kycVar = this.s3) != null) {
+            kycVar.a(Integer.valueOf(Math.max(0, getScrollToStartWidth() - (this.q3 - this.r3))));
+        }
+        if (this.v3 != z) {
+            this.v3 = z;
+            kyc kycVar3 = this.t3;
+            if (kycVar3 != null) {
+                kycVar3.a(Boolean.valueOf(z));
+            }
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        Paint paint = this.o3;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.o3 = paint;
+        }
+        paint.setColor(i);
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.gradient_right).mutate();
+        this.m3 = mutate;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        mutate.setColorFilter(new PorterDuffColorFilter(i, mode));
+        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.gradient_left).mutate();
+        this.n3 = mutate2;
+        mutate2.setColorFilter(new PorterDuffColorFilter(i, mode));
+    }
+
+    public void setDontOccupyWidth(int i) {
+        this.r3 = i;
+    }
+
+    public void setOnCategoryClick(kyc kycVar) {
+        this.y3 = kycVar;
+    }
+
+    public void setOnScrollFully(kyc kycVar) {
+        this.t3 = kycVar;
+    }
+
+    public void setOnScrollIntoOccupiedWidth(kyc kycVar) {
+        this.s3 = kycVar;
+    }
+
+    public void setShownButtonsAtStart(float f) {
+        this.i3 = f;
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            this.p3.setColor(l8c.u0(l8c.c6, this.r2));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    public fmb[] M1(fmb[] fmbVarArr) {
+        return fmbVarArr;
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

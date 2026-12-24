@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zze extends lsb implements ow4 {
+final class zze extends i0c implements q15 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
@@ -10,37 +10,37 @@ final class zze extends lsb implements ow4 {
     final /* synthetic */ String zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zze(zzgr zzgrVar, zzg zzgVar, String str, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zze(zzgr zzgrVar, zzg zzgVar, String str, x13 x13Var) {
+        super(2, x13Var);
         this.zzc = zzgrVar;
         this.zzd = zzgVar;
         this.zze = str;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        return new zze(this.zzc, this.zzd, this.zze, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        return new zze(this.zzc, this.zzd, this.zze, x13Var);
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zze) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zze) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0026, code lost:
     
         if (r5 != r2) goto L10;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zzb;
-        j03 j03Var = j03.a;
+        t23 t23Var = t23.a;
         if (i == 0) {
-            jcf.b(obj);
+            jmf.b(obj);
             zzgrVar = this.zzc;
             zzg zzgVar = this.zzd;
             String str = this.zze;
@@ -49,15 +49,15 @@ final class zze extends lsb implements ow4 {
             obj = zzgVar.zzb(str, this);
         } else {
             if (i != 1) {
-                jcf.b(obj);
+                jmf.b(obj);
                 return obj;
             }
             zzgrVar = (zzgr) this.zza;
-            jcf.b(obj);
+            jmf.b(obj);
         }
         this.zza = null;
         this.zzb = 2;
         Object zza = ((zzhg) obj).zza(zzgrVar.zza(), this);
-        return zza != j03Var ? zza : j03Var;
+        return zza != t23Var ? zza : t23Var;
     }
 }

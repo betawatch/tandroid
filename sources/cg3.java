@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class cg3 {
-    public final int a;
-    public final sec b;
-    public final int c;
-    public final is4 d;
+public final class cg3 extends mj0 {
+    public final bg3 d;
 
-    public cg3(int i, sec secVar, int i2) {
-        this.a = i;
-        this.b = secVar;
-        this.c = i2;
-        this.d = secVar.d[i2];
+    public cg3(bg3 bg3Var, long j, long j2) {
+        super(j, j2);
+        this.d = bg3Var;
     }
 
-    public abstract int a();
+    @Override // h07
+    public final long B() {
+        a();
+        return this.d.e(this.c);
+    }
 
-    public boolean b(cg3 cg3Var) {
-        return false;
+    @Override // h07
+    public final long u0() {
+        a();
+        return this.d.d(this.c);
     }
 }

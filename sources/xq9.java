@@ -1,74 +1,16 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sr9 b;
-    public final /* synthetic */ vl0 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class xq9 extends c4 {
+    public static final Parcelable.Creator<xq9> CREATOR = new wa7((byte) 16);
 
-    public /* synthetic */ xq9(sr9 sr9Var, vl0 vl0Var, byte b) {
-        this.a = b;
-        this.b = sr9Var;
-        this.c = vl0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vl0 vl0Var = this.c;
-        sr9 sr9Var = this.b;
-        switch (b) {
-            case 0:
-                View K1 = sr9Var.Q.K1(vl0Var);
-                boolean z = K1 instanceof yt9;
-                ht9 ht9Var = sr9Var.Q;
-                if (!z) {
-                    ht9Var.g3.O(false);
-                    break;
-                } else {
-                    ((yt9) K1).g(vl0Var, ht9Var.getMapDelegate());
-                    break;
-                }
-            case 1:
-                ht9 ht9Var2 = sr9Var.Q;
-                ArrayList arrayList = ht9.A4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                ht9Var2.f5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 2:
-                sr9Var.Q.g5(vl0Var, new TL_iv.pageBlockPreformatted());
-                break;
-            case 3:
-                sr9Var.Q.g5(vl0Var, new TL_iv.pageBlockFooter());
-                break;
-            case 4:
-                sr9Var.Q.g5(vl0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 5:
-                ht9 ht9Var3 = sr9Var.Q;
-                ArrayList arrayList2 = ht9.A4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                ht9Var3.f5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 6:
-                sr9Var.Q.h5(vl0Var, 0);
-                break;
-            case 7:
-                sr9Var.Q.h5(vl0Var, 1);
-                break;
-            case 8:
-                sr9Var.Q.h5(vl0Var, 2);
-                break;
-            default:
-                sr9Var.Q.h5(vl0Var, 3);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        umf.s(parcel, umf.r(parcel, 20293));
     }
 }

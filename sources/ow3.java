@@ -1,62 +1,39 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ow3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ zw3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ qw3 d;
+public final class ow3 extends hj0 {
+    public tw3 d;
 
-    public ow3(qw3 qw3Var, int i, zw3 zw3Var, boolean z) {
-        this.d = qw3Var;
-        this.a = i;
-        this.b = zw3Var;
-        this.c = z;
+    @Override // hj0
+    public final zo9 a() {
+        tw3 tw3Var = new tw3(hwc.w0, this.a);
+        this.d = tw3Var;
+        tw3Var.r = this;
+        return tw3Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        qw3 qw3Var = this.d;
-        boolean z = qw3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                qw3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                zw3 zw3Var = this.b;
-                zw3Var.setText(subSequence);
-                zw3Var.setSelection(zw3Var.length());
-                qw3Var.a = false;
-            }
-            qw3Var.b(editable);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        tw3 tw3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = tw3Var.f;
+        vw3 vw3Var = new vw3(context, tw3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            vw3Var.a((uw3) arrayList.get(i4));
+            vw3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
+            ((uw3) arrayList.get(i4)).e = i3;
+            i3 += vw3Var.getMeasuredHeight();
         }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
-                }
-            }
-        }
-        io ioVar = qw3Var.y;
-        if (ioVar == null || i <= 0) {
-            return;
-        }
-        ioVar.a();
-        qw3Var.c();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        tw3Var.n = i3;
     }
 }

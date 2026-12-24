@@ -1,33 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class w01 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+import android.animation.ValueAnimator;
 
-    public w01(long j, int i, int i2) {
-        this.c = j;
-        this.b = i;
-        this.d = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w01 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d11 b;
+
+    public /* synthetic */ w01(d11 d11Var, byte b) {
+        this.a = b;
+        this.b = d11Var;
     }
 
-    public final String toString() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d11 d11Var = this.b;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return nu9.l(sb, this.d, "}");
+                d11Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d11Var.invalidate();
+                break;
+            case 1:
+                d11Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
             default:
-                return super.toString();
+                d11Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d11Var.invalidate();
+                break;
         }
-    }
-
-    public /* synthetic */ w01() {
     }
 }

@@ -1,101 +1,54 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class dm3 extends Drawable {
-    public final /* synthetic */ byte a;
-    public Paint b;
-    public RectF c;
+public final class dm3 {
+    public int a;
+    public int b;
+    public z4c c;
+    public int d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    public dm3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                break;
+    public static dm3 b(cm3 cm3Var, vp7 vp7Var) {
+        dm3 dm3Var = new dm3();
+        dm3Var.a = vp7Var.a;
+        dm3Var.b = vp7Var.m;
+        String str = vp7Var.b;
+        if (str == null) {
+            str = "";
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
+        z4c z4cVar = new z4c(spannableStringBuilder, 10.0f, cn.o());
+        z4cVar.q(cm3Var);
+        dm3Var.c = z4cVar;
+        dm3Var.c.p(fi7.O5(u24.m(spannableStringBuilder, z4cVar.a.getFontMetricsInt(), false, null, 0), vp7Var.c, dm3Var.c.a.getFontMetricsInt(), false));
+        dm3Var.c.n(26);
+        int M = cn.M(9.32f);
+        z4c z4cVar2 = dm3Var.c;
+        dm3Var.g = M + ((int) z4cVar2.c);
+        z4cVar2.h();
+        int[] iArr = l8c.l8;
+        int i = iArr[vp7Var.m % iArr.length];
+        dm3Var.f = i;
+        dm3Var.e = true;
+        dm3Var.d = l8c.v0(null, i, false);
+        return dm3Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - bm.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.b);
-                break;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, bm.M(30.0f), bm.M(30.0f));
-                canvas.drawRoundRect(rectF2, bm.O(8.0f), bm.O(8.0f), this.b);
-                break;
-            default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                break;
+    public final void a(Canvas canvas) {
+        if (this.e) {
+            this.d = l8c.v0(null, this.f, false);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            case 1:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.b.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public dm3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+        l8c.x0.setColor(l8c.q1(l8c.I.o() ? 0.2f : 0.1f, this.d));
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, this.g, cn.M(14.66f));
+        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), l8c.x0);
+        this.c.c(cn.M(4.66f), cn.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

@@ -1,42 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class iwc extends dc6 {
-    public final /* synthetic */ wh2 r;
+public final /* synthetic */ class iwc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iwc(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+    public /* synthetic */ iwc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((bm.M(21.0f) + r6.getRight()) > ((nwc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // dc6, yi9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, xi9 xi9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
-            j += bm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                break;
+            case 1:
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                    break;
                 }
-            }
-            j -= bm.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(xw7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            xi9Var.b(-j, -k, max, this.j);
+                break;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                break;
+            default:
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
+                break;
         }
     }
 }

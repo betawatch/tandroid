@@ -1,104 +1,38 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class mmc extends ma4 {
-    public final /* synthetic */ byte X;
-    public final Object Y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class mmc {
+    public final int a;
+    public final ix4 b;
+    public boolean i;
+    public byte[] j;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayDeque f = new ArrayDeque();
+    public final ArrayDeque g = new ArrayDeque();
+    public final HashMap h = new HashMap();
+    public long k = -9223372036854775807L;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mmc() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new jya();
+    public mmc(int i, ix4 ix4Var) {
+        this.a = i;
+        this.b = ix4Var;
     }
 
-    @Override // ma4
-    public final jya B1(int i) {
-        switch (this.X) {
-            case 2:
-                jya jyaVar = (jya) this.Y;
-                jyaVar.b = 100.0f;
-                jyaVar.a = 100.0f;
-                return jyaVar;
-            default:
-                return super.B1(i);
+    public final int a() {
+        ix4 ix4Var = this.b;
+        if (!zt7.i(ix4Var.t)) {
+            return 90000;
         }
-    }
-
-    @Override // jc5, ni9
-    public final void S(yj2 yj2Var, zi9 zi9Var, View view, v4 v4Var) {
-        switch (this.X) {
-            case 2:
-                super.S(yj2Var, zi9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                d65 d65Var = collectionItemInfo != null ? new d65(collectionItemInfo) : null;
-                if (d65Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) d65Var.a;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.S(yj2Var, zi9Var, view, v4Var);
-                break;
+        int i = ix4Var.P;
+        if (i != -1) {
+            return i;
         }
-    }
-
-    @Override // cc6
-    public final int V0(zi9 zi9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
-        switch (b) {
-            case 0:
-                if (!((pmc) obj).i3) {
-                    break;
-                } else {
-                    break;
-                }
-            case 1:
-                if (!((pmc) obj).i3) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.V0(zi9Var);
-    }
-
-    @Override // cc6
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(zi9Var, iArr);
-                iArr[1] = Math.max(iArr[1], oua.a(1) << 1);
-                break;
-            default:
-                super.y0(zi9Var, iArr);
-                break;
-        }
-    }
-
-    @Override // ni9
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mmc(pmc pmcVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = pmcVar;
+        return 48000;
     }
 }

@@ -1,55 +1,16 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ac5 implements bc5 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ ved b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ac5 {
+    public static final ac5 c = new ac5(new ho2(14), Looper.getMainLooper());
+    public final tlb a;
+    public final Looper b;
 
-    public ac5(boolean[] zArr, ved vedVar) {
-        this.a = zArr;
-        this.b = vedVar;
-    }
-
-    @Override // bc5
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.a();
-    }
-
-    @Override // bc5
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        ved vedVar = this.b;
-        vedVar.b.b(4, null, vedVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        ved vedVar = this.b;
-        zed.x(vedVar.a, vedVar.b, vedVar.c, widgetQueryType, vedVar.d);
+    public ac5(tlb tlbVar, Looper looper) {
+        this.a = tlbVar;
+        this.b = looper;
     }
 }

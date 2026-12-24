@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ltd {
-    public static final kf3 a = new kf3("COMPLETING_ALREADY", (byte) 2);
-    public static final kf3 b = new kf3("COMPLETING_WAITING_CHILDREN", (byte) 2);
-    public static final kf3 c = new kf3("COMPLETING_RETRY", (byte) 2);
-    public static final kf3 d = new kf3("TOO_LATE_TO_CANCEL", (byte) 2);
-    public static final kf3 e = new kf3("SEALED", (byte) 2);
-    public static final p54 f = new p54(false);
-    public static final p54 g = new p54(true);
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public static final Object a(Object obj) {
-        ew5 ew5Var = obj instanceof ew5 ? (ew5) obj : null;
-        return ew5Var != null ? ew5Var.a : obj;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ltd implements ptd, IInterface {
+    public final IBinder a;
+
+    public ltd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

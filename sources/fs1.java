@@ -1,40 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fs1 extends cbc {
-    public final /* synthetic */ zv1 e;
+public final class fs1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fs1(zv1 zv1Var, Context context, int i, k0c k0cVar) {
-        super(i, k0cVar, context);
-        this.e = zv1Var;
+    public /* synthetic */ fs1(yx1 yx1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
     }
 
-    @Override // cbc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        c32 c32Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        yx1 yx1Var = this.b;
+        switch (b) {
+            case 0:
+                if (yx1Var.h3 == this && (c32Var = yx1Var.f1) != null && (frameLayout = yx1Var.g3) != null) {
+                    c32Var.j(frameLayout, false, true);
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet = yx1Var.Da;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    yx1Var.Da.start();
+                    break;
+                }
+                break;
         }
-        zv1 zv1Var = this.e;
-        aVar = ((e) zv1Var).actionBar;
-        if (aVar.C() || zv1Var.a8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
     }
 }

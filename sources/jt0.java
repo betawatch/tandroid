@@ -1,41 +1,28 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class jt0 implements tw7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ tw7[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ gt0 d;
-
-    public jt0(long j, tw7[] tw7VarArr, int i, gt0 gt0Var) {
-        this.a = j;
-        this.b = tw7VarArr;
-        this.c = i;
-        this.d = gt0Var;
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        kp6 kp6Var;
-        int i3 = xw7.y0;
-        if (i != i3 || (kp6Var = (kp6) objArr[0]) == null) {
+public abstract class jt0 {
+    public static void a(e eVar, int i, TLRPC.User user) {
+        if (eVar == null || user == null) {
             return;
         }
-        long j = this.a;
-        if (kp6Var.d(j)) {
-            TLRPC.WebPage webPage = (TLRPC.WebPage) kp6Var.f(j);
-            tw7[] tw7VarArr = this.b;
-            if (tw7VarArr[0] != null) {
-                xw7.f(this.c).n(tw7VarArr[0], i3);
-                tw7VarArr[0] = null;
-            }
-            if (!(webPage instanceof TLRPC.TL_webPage)) {
-                webPage = null;
-            }
-            this.d.a(webPage);
+        String r = uwc.r(user);
+        if (!user.bot || !user.bot_can_edit) {
+            d61.b0(eVar).t(cn.W2(xo6.a0(null, null, 2131753007, r)), null).j();
+            return;
         }
+        String M0 = xo6.M0(2131753006, null);
+        String M02 = xo6.M0(2131748813, null);
+        it0 it0Var = new it0(i, user, (byte) 0);
+        g85 g85Var = g85.r2;
+        c85 c85Var = new c85();
+        c85Var.a = M0;
+        c85Var.b = M02;
+        c85Var.c = it0Var;
+        g85.b1(eVar, false, null, c85Var);
     }
 }

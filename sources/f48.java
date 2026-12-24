@@ -1,76 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class f48 extends apb {
-    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
-    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
-    public boolean n;
+public abstract class f48 {
+    public w38 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public static boolean e(m88 m88Var, byte[] bArr) {
-        if (m88Var.a() < bArr.length) {
-            return false;
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
         }
-        int i = m88Var.b;
-        byte[] bArr2 = new byte[bArr.length];
-        m88Var.k(0, bArr.length, bArr2);
-        m88Var.N(i);
-        return Arrays.equals(bArr2, bArr);
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    @Override // apb
-    public final long b(m88 m88Var) {
-        byte[] bArr = m88Var.a;
-        return (this.i * v9f.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
-    }
+    public abstract void b(q61 q61Var);
 
-    @Override // apb
-    public final boolean c(m88 m88Var, long j, zob zobVar) {
-        if (e(m88Var, o)) {
-            byte[] copyOf = Arrays.copyOf(m88Var.a, m88Var.c);
-            int i = copyOf[9] & 255;
-            ArrayList a = v9f.a(copyOf);
-            if (((is4) zobVar.b) == null) {
-                hs4 hs4Var = new hs4();
-                hs4Var.r = yn7.n("audio/ogg");
-                hs4Var.s = yn7.n("audio/opus");
-                hs4Var.M = i;
-                hs4Var.O = 48000;
-                hs4Var.v = a;
-                zobVar.b = new is4(hs4Var);
-                return true;
-            }
-        } else {
-            boolean e = e(m88Var, p);
-            is4 is4Var = (is4) zobVar.b;
-            if (!e) {
-                is4Var.getClass();
-                return false;
-            }
-            is4Var.getClass();
-            if (!this.n) {
-                this.n = true;
-                m88Var.O(8);
-                pn7 a2 = k2d.a(lv5.r((String[]) nhf.b(m88Var, false, false).b));
-                if (a2 != null) {
-                    hs4 a3 = ((is4) zobVar.b).a();
-                    a3.l = a2.b(((is4) zobVar.b).m);
-                    zobVar.b = new is4(a3);
-                    return true;
-                }
-            }
-        }
-        return true;
-    }
-
-    @Override // apb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = false;
-        }
+    public String c() {
+        return null;
     }
 }

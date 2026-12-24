@@ -1,115 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class d0b {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final c0b d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class d0b implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ KeyEvent.Callback c;
 
-    public d0b(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e = context == null ? null : q10.e(context);
-        if (e == null || (bool != null && bool.booleanValue())) {
-            this.a = null;
-            this.b = false;
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        Spatializer spatializer = e.getSpatializer();
-        this.a = spatializer;
-        this.b = spatializer.getImmersiveAudioLevel() != 0;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        Handler handler = new Handler(myLooper);
-        this.c = handler;
-        c0b c0bVar = new c0b(runnable);
-        this.d = c0bVar;
-        spatializer.addOnSpatializerStateChangedListener(new q50(handler, (byte) 0), c0bVar);
+    public /* synthetic */ d0b(KeyEvent.Callback callback, int i, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = i;
     }
 
-    public final boolean a(z00 z00Var, is4 is4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                a2b a2bVar = (a2b) callback;
+                a2bVar.b0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                a2bVar.O(i);
+                break;
+            default:
+                rxc rxcVar = (rxc) callback;
+                bea beaVar = rxcVar.m1;
+                beaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = beaVar.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = beaVar.getChildAt(i2);
+                    beaVar.getClass();
+                    int U = RecyclerView.U(childAt);
+                    if (U >= i) {
+                        if (U == 1 && beaVar.getAdapter() == rxcVar.n1 && (childAt instanceof vh5)) {
+                            childAt = ((vh5) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        int min = (int) ((Math.min(beaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / beaVar.getMeasuredHeight()) * 100.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay(min);
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
+                }
+                animatorSet.start();
+                break;
         }
-        String str = is4Var.t;
-        int i2 = is4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
-            }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
-            }
-            i = i2;
-        }
-        int i3 = is4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = spc.t(i);
-        }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = is4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(z00Var.b(), channelMask.build());
-    }
-
-    public final List b() {
-        if (this.a == null || !this.b || !c() || !d()) {
-            jv5 jv5Var = lv5.b;
-            return gk9.e;
-        }
-        if (Build.VERSION.SDK_INT < 36) {
-            return lv5.u(Integer.valueOf(xw7.a4));
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.getSpatializedChannelMasks();
-    }
-
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isAvailable();
-    }
-
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isEnabled();
-    }
-
-    public final void e() {
-        c0b c0bVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer == null || (c0bVar = this.d) == null || (handler = this.c) == null) {
-            return;
-        }
-        spatializer.removeOnSpatializerStateChangedListener(c0bVar);
-        handler.removeCallbacksAndMessages(null);
+        return true;
     }
 }

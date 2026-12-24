@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w59 implements vd {
-    public final /* synthetic */ b69 a;
-    public final /* synthetic */ String b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ w59(b69 b69Var, String str) {
-        this.a = b69Var;
-        this.b = str;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class w59 extends y13 {
+    public ul4 a;
+    public /* synthetic */ Object b;
+    public int c;
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        this.a.m0(this.b);
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return flf.a(null, null, this);
     }
 }

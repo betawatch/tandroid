@@ -1,81 +1,127 @@
 // default package
 
-import sun.misc.Unsafe;
+import j$.util.Objects;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class bu2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+public final class bu2 extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eu2 b;
 
-    static {
-        Unsafe unsafe = cy.a;
-        a = unsafe.objectFieldOffset(bu2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(bu2.class.getDeclaredField("_prev$volatile"));
+    public /* synthetic */ bu2(eu2 eu2Var, byte b) {
+        this.a = b;
+        this.b = eu2Var;
     }
 
-    public bu2(daa daaVar) {
-        this._prev$volatile = daaVar;
-    }
-
-    public final void b() {
-        cy.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final bu2 c() {
-        Object objectVolatile = cy.a.getObjectVolatile(this, a);
-        if (objectVolatile == mg3.a) {
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                eu2Var.clear();
+                break;
+            default:
+                eu2Var.clear();
+                break;
         }
-        return (bu2) objectVolatile;
     }
 
-    public abstract boolean d();
-
-    public final void e() {
-        bu2 bu2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = cy.a;
-            long j = b;
-            bu2 bu2Var2 = (bu2) unsafe2.getObjectVolatile(this, j);
-            while (bu2Var2 != null && bu2Var2.d()) {
-                bu2Var2 = (bu2) cy.a.getObjectVolatile(bu2Var2, j);
-            }
-            bu2 c2 = c();
-            c2.getClass();
-            do {
-                bu2Var = c2;
-                if (!bu2Var.d()) {
-                    break;
-                } else {
-                    c2 = bu2Var.c();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = eu2Var.d();
+                if (d != null) {
+                    return d.entrySet().contains(obj);
                 }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = cy.a.getObjectVolatile(bu2Var, j);
-                bu2 bu2Var3 = ((bu2) objectVolatile) == null ? null : bu2Var2;
-                do {
-                    unsafe = cy.a;
-                    if (unsafe.compareAndSwapObject(bu2Var, b, objectVolatile, bu2Var3)) {
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int f = eu2Var.f(entry.getKey());
+                    if (f != -1 && pjf.a(eu2Var.l(f), entry.getValue())) {
+                        return true;
+                    }
+                }
+                return false;
+            default:
+                return eu2Var.containsKey(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = eu2Var.d();
+                return d != null ? d.entrySet().iterator() : new au2(eu2Var, (byte) 1);
+            default:
+                Map d2 = eu2Var.d();
+                return d2 != null ? d2.keySet().iterator() : new au2(eu2Var, (byte) 0);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = eu2Var.d();
+                if (d == null) {
+                    if (obj instanceof Map.Entry) {
+                        Map.Entry entry = (Map.Entry) obj;
+                        if (!eu2Var.i()) {
+                            int e = eu2Var.e();
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            Object obj2 = eu2Var.b;
+                            Objects.requireNonNull(obj2);
+                            int[] iArr = eu2Var.c;
+                            Objects.requireNonNull(iArr);
+                            Object[] objArr = eu2Var.d;
+                            Objects.requireNonNull(objArr);
+                            Object[] objArr2 = eu2Var.e;
+                            Objects.requireNonNull(objArr2);
+                            int c = k1f.c(key, value, e, obj2, iArr, objArr, objArr2);
+                            if (c != -1) {
+                                eu2Var.h(c, e);
+                                eu2Var.h--;
+                                eu2Var.f += 32;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    break;
+                }
+                break;
+            default:
+                Map d2 = eu2Var.d();
+                if (d2 == null) {
+                    if (eu2Var.j(obj) != eu2.w) {
                         break;
                     }
-                } while (unsafe.getObjectVolatile(bu2Var, j) == objectVolatile);
-            }
-            if (bu2Var2 != null) {
-                unsafe.putObjectVolatile(bu2Var2, a, bu2Var);
-            }
-            if (!bu2Var.d() || bu2Var.c() == null) {
-                if (bu2Var2 == null || !bu2Var2.d()) {
-                    return;
+                } else {
+                    break;
                 }
-            }
+                break;
         }
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+        }
+        return eu2Var.size();
     }
 }

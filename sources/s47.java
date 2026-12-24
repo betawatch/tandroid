@@ -1,29 +1,32 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class s47 extends o47 {
-    @Override // o47
-    public final b67 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        b67 b67Var = new b67();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            hed.e("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            vi6.i("packageName should be nonempty");
-            return null;
-        }
-        b67Var.a = new e67(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return b67Var;
+public final /* synthetic */ class s47 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x57 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
+
+    public /* synthetic */ s47(x57 x57Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = stickerSet;
     }
 
-    @Override // o47
-    public final void e(b67 b67Var) {
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                x57Var.i1(stickerSet.id, false);
+                break;
+            default:
+                x57Var.j1(stickerSet.id, false);
+                break;
+        }
     }
 }

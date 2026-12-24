@@ -1,480 +1,516 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Point;
 import android.os.Build;
-import android.os.Trace;
-import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Iterator;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class p45 {
-    public final /* synthetic */ x45 a;
+    public static final int x;
+    public static final int y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final c1 f;
+    public final o45 g;
+    public n45 h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public MotionEvent n;
+    public MotionEvent o;
+    public MotionEvent p;
+    public boolean q;
+    public float r;
+    public float s;
+    public float t;
+    public float u;
+    public boolean v;
+    public VelocityTracker w;
 
-    public p45(x45 x45Var) {
-        this.a = x45Var;
+    static {
+        ViewConfiguration.getLongPressTimeout();
+        x = ViewConfiguration.getTapTimeout();
+        y = ViewConfiguration.getDoubleTapTimeout();
     }
 
-    public final void a() {
+    public p45(Context context, o45 o45Var) {
+        int scaledTouchSlop;
         int i;
-        x45 x45Var = this.a;
-        ArrayList arrayList = x45Var.c;
-        ArrayList arrayList2 = x45Var.G;
-        long j = x45Var.v;
-        long j2 = x45.I;
-        if (j != j2) {
-            x45Var.v = j2;
-            x45Var.f = true;
-            i = 32;
+        int i2;
+        this.f = new c1(this, (byte) 4);
+        this.g = o45Var;
+        if (o45Var instanceof n45) {
+            this.h = (n45) o45Var;
+        }
+        this.v = true;
+        if (context == null) {
+            i = ViewConfiguration.getTouchSlop();
+            this.d = ViewConfiguration.getMinimumFlingVelocity();
+            this.e = ViewConfiguration.getMaximumFlingVelocity();
+            i2 = 100;
+            scaledTouchSlop = i;
         } else {
-            i = 0;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
+            i = scaledTouchSlop2;
+            i2 = scaledDoubleTapSlop;
         }
-        long j3 = p0c.wm + r1c.b;
-        if (x45Var.u != j3) {
-            x45Var.u = j3;
-            i |= 16;
-        }
-        Iterator it = x45Var.n.iterator();
-        while (it.hasNext()) {
-            if (((bi9) it.next()).f0()) {
-                x45Var.i++;
-            }
-        }
-        if (i == 0) {
-            return;
-        }
-        if (q7e.a(i, 16)) {
-            int size = arrayList2.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                v45 v45Var = (v45) arrayList2.get(i2);
-                v45Var.a.a(v45Var.b.i());
-            }
-        }
-        int size2 = arrayList.size();
-        for (int i3 = 0; i3 < size2; i3++) {
-            w45 w45Var = (w45) arrayList.get(i3);
-            if (q7e.a(i, 32)) {
-                n45 n45Var = w45Var.b;
-                o55 o55Var = x45.H;
-                if (!Objects.equals(n45Var.b, o55Var)) {
-                    n45Var.b = o55Var;
-                    n45Var.g(o55Var);
-                }
-            }
-            if (q7e.a(i, 16)) {
-                w45Var.b.updateColors();
-            }
-            w45Var.b.invalidateSelf();
-            w45Var.a.invalidate();
-            w45Var.h = true;
-        }
-        x45Var.w |= i;
+        this.a = i * i;
+        this.b = scaledTouchSlop * scaledTouchSlop;
+        this.c = i2 * i2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:76:0x017d  */
+    /* JADX WARN: Code restructure failed: missing block: B:187:0x0411, code lost:
+    
+        if (java.lang.Math.sqrt(java.lang.Math.pow(((r2.y + cn.m) / 2.0f) - r4.getY(), 2.0d) + java.lang.Math.pow((r2.x / 2.0f) - r4.getX(), 2.0d)) < cn.M(40.0f)) goto L233;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:193:0x046d, code lost:
+    
+        if (r2 > r5) goto L224;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:197:0x047a, code lost:
+    
+        if (r4 > r5) goto L229;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:204:0x04ab  */
+    /* JADX WARN: Removed duplicated region for block: B:207:0x04c2  */
+    /* JADX WARN: Removed duplicated region for block: B:229:0x0366  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b() {
+    public final boolean a(MotionEvent motionEvent) {
         boolean z;
-        ArrayList arrayList;
-        ir irVar;
-        int i;
+        MotionEvent motionEvent2;
+        MotionEvent motionEvent3;
+        long j;
+        long j2;
         boolean z2;
-        Rect rect;
         boolean z3;
+        MotionEvent motionEvent4;
         boolean z4;
+        lt8 lt8Var;
+        fi7 fi7Var;
+        lt8 lt8Var2;
+        n45 n45Var;
         boolean z5;
-        x45 x45Var = this.a;
-        ArrayList arrayList2 = x45Var.o;
-        Trace.beginSection("G.CheckPositions");
-        x45Var.A = false;
-        RectF rectF = x45Var.e;
-        Rect rect2 = x45Var.z;
-        Rect rect3 = x45Var.y;
-        h55 h55Var = x45Var.D;
-        ArrayList arrayList3 = x45Var.c;
-        RectF rectF2 = x45Var.x;
-        int width = x45Var.m.getWidth();
-        int height = x45Var.m.getHeight();
-        if (x45Var.B == width && x45Var.C == height) {
-            z = false;
-        } else {
-            x45Var.B = width;
-            x45Var.C = height;
-            z = true;
+        boolean onScroll;
+        int i;
+        int i2;
+        boolean z6;
+        int action = motionEvent.getAction();
+        MotionEvent motionEvent5 = this.o;
+        if (motionEvent5 != null) {
+            motionEvent5.recycle();
         }
-        if (x45Var.f) {
-            x45Var.f = false;
-            z = true;
+        this.o = MotionEvent.obtain(motionEvent);
+        VelocityTracker velocityTracker = this.w;
+        if (velocityTracker == null) {
+            velocityTracker = VelocityTracker.obtain();
+            this.w = velocityTracker;
         }
-        int size = arrayList3.size();
-        int i2 = 0;
-        while (i2 < size) {
-            w45 w45Var = (w45) arrayList3.get(i2);
-            View view = w45Var.a;
-            RectF rectF3 = w45Var.g;
-            boolean z6 = z;
-            RectF rectF4 = w45Var.f;
-            int i3 = size;
-            RectF rectF5 = w45Var.d;
-            int i4 = i2;
-            RectF rectF6 = w45Var.c;
-            ArrayList arrayList4 = arrayList2;
-            RectF rectF7 = w45Var.e;
-            RectF rectF8 = rectF;
-            n45 n45Var = w45Var.b;
-            ArrayList arrayList5 = arrayList3;
-            if (rwc.c(view, x45Var.m, rectF2)) {
-                if (rectF6.equals(rectF2)) {
-                    z2 = false;
-                } else {
-                    rectF6.set(rectF2);
-                    w45Var.h = true;
-                    n45Var.i(rectF6.left, rectF6.top);
-                    z2 = true;
-                }
-                n45Var.b(rect3);
-                rectF2.set(rect3);
-                if (!rectF5.equals(rectF2)) {
-                    rectF5.set(rectF2);
-                    w45Var.h = true;
-                    z2 = true;
-                }
-                rectF2.offset(rectF6.left, rectF6.top);
-                if (!rectF7.equals(rectF2)) {
-                    rectF7.set(rectF2);
-                    w45Var.h = true;
-                    z2 = true;
-                }
-                rectF2.set(rectF7);
-                rectF2.inset(-n45Var.c(), -n45Var.d());
-                if (!rectF4.equals(rectF2)) {
-                    rectF4.set(rectF2);
-                    w45Var.h = true;
-                    z2 = true;
-                }
-                rectF2.set(rectF7);
-                Rect rect4 = n45Var.a;
-                rect2.set(rect4);
-                if (rect4.isEmpty()) {
-                    rect = rect3;
-                } else {
-                    float f = rect2.left;
-                    float f2 = rectF6.left;
-                    float f3 = rect2.top;
-                    float f4 = rectF6.top;
-                    rect = rect3;
-                    rectF2.union(f + f2, f3 + f4, rect2.right + f2, rect2.bottom + f4);
-                }
-                rectF2.inset(-n45Var.c(), -n45Var.d());
-                if (rectF3.equals(rectF2)) {
-                    z3 = false;
-                } else {
-                    rectF3.set(rectF2);
-                    z3 = true;
-                }
-                View view2 = w45Var.a;
-                if (!rectF7.isEmpty() && view2.isAttachedToWindow()) {
-                    float f5 = 0.0f;
-                    if (rectF7.intersects(0.0f, 0.0f, width, height) && n45Var.c > 0) {
-                        View view3 = view2;
-                        while (view3 != null && view3 != x45Var.m) {
-                            if (view3.getVisibility() != 0 || view3.getAlpha() <= f5) {
-                                break;
-                            }
-                            Object parent = view3.getParent();
-                            view3 = parent instanceof View ? (View) parent : null;
-                            f5 = 0.0f;
+        velocityTracker.addMovement(motionEvent);
+        int i3 = action & j38.d4;
+        boolean z7 = i3 == 6;
+        int actionIndex = z7 ? motionEvent.getActionIndex() : -1;
+        int pointerCount = motionEvent.getPointerCount();
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (int i4 = 0; i4 < pointerCount; i4++) {
+            if (actionIndex != i4) {
+                f += motionEvent.getX(i4);
+                f2 += motionEvent.getY(i4);
+            }
+        }
+        float f3 = z7 ? pointerCount - 1 : pointerCount;
+        float f4 = f / f3;
+        float f5 = f2 / f3;
+        o45 o45Var = this.g;
+        c1 c1Var = this.f;
+        if (i3 != 0) {
+            int i5 = this.e;
+            if (i3 == 1) {
+                boolean z8 = false;
+                this.i = false;
+                o45Var.d();
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                if (!this.q) {
+                    if (this.k) {
+                        c1Var.removeMessages(3);
+                        this.k = false;
+                    } else if (this.l) {
+                        boolean onSingleTapUp = o45Var.onSingleTapUp(motionEvent);
+                        if (this.j && (n45Var = this.h) != null) {
+                            ((PhotoViewer) n45Var).g1(motionEvent);
                         }
-                        if (view2.getScaleX() != 0.0f && view2.getScaleY() != 0.0f) {
-                            z4 = true;
-                            z5 = w45Var.i == z4 || (z4 && !(!z4 && n45Var.e()));
-                            if (z5) {
-                                w45Var.i = z4;
-                                w45Var.h = true;
-                                z3 = true;
-                                z2 = true;
-                            }
-                            if ((!z4 || z5) && z3) {
-                                z = true;
-                                i2 = i4 + 1;
-                                size = i3;
-                                arrayList2 = arrayList4;
-                                rectF = rectF8;
-                                arrayList3 = arrayList5;
-                                rect3 = rect;
-                            } else if (z4 && z2) {
-                                x45Var.A = true;
+                        z8 = onSingleTapUp;
+                    } else {
+                        VelocityTracker velocityTracker2 = this.w;
+                        int pointerId = motionEvent.getPointerId(0);
+                        velocityTracker2.computeCurrentVelocity(1000, i5);
+                        float yVelocity = velocityTracker2.getYVelocity(pointerId);
+                        float xVelocity = velocityTracker2.getXVelocity(pointerId);
+                        float abs = Math.abs(yVelocity);
+                        int i6 = this.d;
+                        if (abs > i6 || Math.abs(xVelocity) > i6) {
+                            z8 = o45Var.onFling(this.n, motionEvent, xVelocity, yVelocity);
+                        }
+                    }
+                    z8 = false;
+                }
+                MotionEvent motionEvent6 = this.p;
+                if (motionEvent6 != null) {
+                    motionEvent6.recycle();
+                }
+                this.p = obtain;
+                VelocityTracker velocityTracker3 = this.w;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.recycle();
+                    this.w = null;
+                }
+                this.q = false;
+                this.j = false;
+                c1Var.removeMessages(1);
+                c1Var.removeMessages(2);
+                return z8;
+            }
+            if (i3 != 2) {
+                if (i3 == 3) {
+                    c1Var.removeMessages(1);
+                    c1Var.removeMessages(2);
+                    c1Var.removeMessages(3);
+                    this.w.recycle();
+                    this.w = null;
+                    this.q = false;
+                    this.i = false;
+                    this.l = false;
+                    this.m = false;
+                    this.j = false;
+                    this.k = false;
+                    return false;
+                }
+                if (i3 == 5) {
+                    this.r = f4;
+                    this.t = f4;
+                    this.s = f5;
+                    this.u = f5;
+                    c1Var.removeMessages(1);
+                    c1Var.removeMessages(2);
+                    c1Var.removeMessages(3);
+                    this.q = false;
+                    this.l = false;
+                    this.m = false;
+                    this.j = false;
+                    this.k = false;
+                    return false;
+                }
+                if (i3 == 6) {
+                    this.r = f4;
+                    this.t = f4;
+                    this.s = f5;
+                    this.u = f5;
+                    this.w.computeCurrentVelocity(1000, i5);
+                    int actionIndex2 = motionEvent.getActionIndex();
+                    int pointerId2 = motionEvent.getPointerId(actionIndex2);
+                    float xVelocity2 = this.w.getXVelocity(pointerId2);
+                    float yVelocity2 = this.w.getYVelocity(pointerId2);
+                    for (int i7 = 0; i7 < pointerCount; i7++) {
+                        if (i7 != actionIndex2) {
+                            int pointerId3 = motionEvent.getPointerId(i7);
+                            if ((this.w.getYVelocity(pointerId3) * yVelocity2) + (this.w.getXVelocity(pointerId3) * xVelocity2) < 0.0f) {
+                                this.w.clear();
+                                return false;
                             }
                         }
                     }
                 }
-                z4 = false;
-                if (w45Var.i == z4) {
-                }
-                if (z5) {
-                }
-                if (z4) {
-                }
-                z = true;
-                i2 = i4 + 1;
-                size = i3;
-                arrayList2 = arrayList4;
-                rectF = rectF8;
-                arrayList3 = arrayList5;
-                rect3 = rect;
-            } else {
-                rect = rect3;
-            }
-            z = z6;
-            i2 = i4 + 1;
-            size = i3;
-            arrayList2 = arrayList4;
-            rectF = rectF8;
-            arrayList3 = arrayList5;
-            rect3 = rect;
-        }
-        ArrayList arrayList6 = arrayList2;
-        RectF rectF9 = rectF;
-        ArrayList arrayList7 = arrayList3;
-        boolean z7 = z;
-        if (z7) {
-            h55Var.b = 0;
-            int size2 = arrayList7.size();
-            int i5 = 0;
-            while (true) {
-                arrayList = arrayList7;
-                if (i5 >= size2) {
-                    break;
-                }
-                w45 w45Var2 = (w45) arrayList.get(i5);
-                if (w45Var2.i && w45Var2.b.j()) {
-                    RectF rectF10 = w45Var2.g;
-                    h55Var.a(rectF10.left, rectF10.top, rectF10.right, rectF10.bottom);
-                }
-                i5++;
-                arrayList7 = arrayList;
-            }
-            if (!rectF9.isEmpty()) {
-                h55Var.a(rectF9.left, rectF9.top, rectF9.right, rectF9.bottom);
-            }
-            j55 j55Var = x45Var.d;
-            h55 h55Var2 = x45Var.E;
-            j55Var.getClass();
-            if (h55Var == h55Var2) {
-                vi6.i("positions and output must be different arrays");
-                return;
-            }
-            h55Var2.b = 0;
-            i55 i55Var = j55Var.a;
-            boolean z8 = i55Var.b;
-            float f6 = i55Var.a;
-            if (z8) {
-                f6 *= bm.p;
-            }
-            j55Var.c = f6;
-            i55 i55Var2 = j55Var.b;
-            boolean z9 = i55Var2.b;
-            float f7 = i55Var2.a;
-            if (z9) {
-                f7 *= bm.p;
-            }
-            j55Var.d = f7;
-            int i6 = h55Var.b;
-            for (int i7 = 0; i7 < i6; i7++) {
-                RectF c = h55Var.c(i7);
-                float f8 = c.left;
-                float f9 = c.top;
-                float f10 = c.right;
-                float f11 = f9;
-                float f12 = f8;
-                float f13 = c.bottom;
-                int i8 = 0;
-                while (i8 < h55Var2.b) {
-                    RectF c2 = h55Var2.c(i8);
-                    float f14 = c2.left;
-                    float f15 = c2.right;
-                    float f16 = j55Var.c;
-                    if (f10 >= f14 ? f15 >= f12 || f12 - f15 <= f16 : f14 - f10 <= f16) {
-                        float f17 = c2.top;
-                        float f18 = c2.bottom;
-                        i = i6;
-                        float f19 = j55Var.d;
-                        if (f13 >= f17 ? f18 >= f11 || f11 - f18 <= f19 : f17 - f13 <= f19) {
-                            if (f14 < f12) {
-                                f12 = f14;
+            } else if (!this.k) {
+                int i8 = Build.VERSION.SDK_INT;
+                int classification = i8 >= 29 ? motionEvent.getClassification() : 0;
+                boolean hasMessages = c1Var.hasMessages(2);
+                float f6 = this.r - f4;
+                float f7 = this.s - f5;
+                if (this.q) {
+                    i = 29;
+                    onScroll = false;
+                    z5 = hasMessages;
+                } else {
+                    if (this.l) {
+                        int i9 = (int) (f4 - this.t);
+                        int i10 = (int) (f5 - this.u);
+                        int i11 = (i10 * i10) + (i9 * i9);
+                        boolean z9 = i8 >= 29 && classification == 1;
+                        int i12 = this.a;
+                        if (hasMessages && z9) {
+                            if (i11 > i12) {
+                                c1Var.removeMessages(2);
+                                i2 = i11;
+                                z5 = hasMessages;
+                                c1Var.sendMessageDelayed(c1Var.obtainMessage(2, 0, 0), (long) (ViewConfiguration.getLongPressTimeout() * 2.0f));
+                            } else {
+                                i2 = i11;
+                                z5 = hasMessages;
                             }
-                            if (f17 < f11) {
-                                f11 = f17;
-                            }
-                            if (f15 > f10) {
-                                f10 = f15;
-                            }
-                            if (f18 > f13) {
-                                f13 = f18;
-                            }
-                            h55Var2.d(i8);
-                            i8 = 0;
-                            i6 = i;
+                            i12 = (int) (i12 * 4.0f);
+                        } else {
+                            i2 = i11;
+                            z5 = hasMessages;
+                        }
+                        int i13 = i2;
+                        if (i13 > i12) {
+                            onScroll = o45Var.onScroll(this.n, motionEvent, f6, f7);
+                            this.r = f4;
+                            this.s = f5;
+                            z6 = false;
+                            this.l = false;
+                            c1Var.removeMessages(3);
+                            c1Var.removeMessages(1);
+                            c1Var.removeMessages(2);
+                        } else {
+                            z6 = false;
+                            onScroll = false;
+                        }
+                        if (i13 > this.b) {
+                            this.m = z6;
                         }
                     } else {
-                        i = i6;
-                    }
-                    i8++;
-                    i6 = i;
-                }
-                h55Var2.a(f12, f11, f10, f13);
-            }
-            int i9 = h55Var2.b;
-            for (int i10 = 1; i10 < i9; i10++) {
-                RectF c3 = h55Var2.c(i10);
-                float f20 = c3.left;
-                float f21 = c3.top;
-                float f22 = c3.right;
-                float f23 = c3.bottom;
-                int i11 = i10 - 1;
-                while (i11 >= 0) {
-                    RectF c4 = h55Var2.c(i11);
-                    float f24 = c4.top;
-                    float f25 = c4.left;
-                    int compare = Float.compare(f24, f21);
-                    if (compare == 0) {
-                        compare = Float.compare(f25, f20);
-                    }
-                    if (compare > 0) {
-                        h55Var2.c(i11 + 1).set(c4);
-                        i11--;
-                    }
-                }
-                h55Var2.c(i11 + 1).set(f20, f21, f22, f23);
-            }
-        } else {
-            arrayList = arrayList7;
-        }
-        Trace.endSection();
-        int i12 = x45Var.w;
-        x45Var.w = 0;
-        if (z7) {
-            i12 |= 4;
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            int size3 = arrayList6.size();
-            int i13 = 0;
-            while (i13 < size3) {
-                ArrayList arrayList8 = arrayList6;
-                wt3 wt3Var = (wt3) arrayList8.get(i13);
-                if (wt3Var.e) {
-                    wt3Var.e = false;
-                    x45Var.i++;
-                }
-                i13++;
-                arrayList6 = arrayList8;
-            }
-        }
-        x02 x02Var = x45Var.p;
-        if (x02Var != null && (irVar = x45Var.q) != null) {
-            irVar.a = 0;
-            u22 u22Var = x02Var.b;
-            ArrayList arrayList9 = u22Var.e4;
-            if (u22Var.d != null) {
-                irVar.a(u22Var.f3.a);
-                int childCount = u22Var.d.getChildCount();
-                for (int i14 = 0; i14 < childCount; i14++) {
-                    View childAt = u22Var.d.getChildAt(i14);
-                    if (childAt instanceof i22) {
-                        i22 i22Var = (i22) childAt;
-                        irVar.a(i14);
-                        irVar.c(i22Var);
-                        if (i22Var.getVisibility() == 0 && i22Var.getAlpha() > 0.0f) {
-                            arrayList9.clear();
-                            i22Var.j(arrayList9);
-                            int size4 = arrayList9.size();
-                            for (int i15 = 0; i15 < size4; i15++) {
-                                irVar.c((View) arrayList9.get(i15));
-                            }
-                            arrayList9.clear();
-                            i22Var.b0(irVar);
+                        z5 = hasMessages;
+                        if (Math.abs(f6) >= 1.0f || Math.abs(f7) >= 1.0f) {
+                            onScroll = o45Var.onScroll(this.n, motionEvent, f6, f7);
+                            this.r = f4;
+                            this.s = f5;
+                        } else {
+                            i = 29;
+                            onScroll = false;
                         }
                     }
+                    i = 29;
                 }
+                if (i8 >= i && classification == 2 && z5) {
+                    c1Var.removeMessages(2);
+                    c1Var.sendMessage(c1Var.obtainMessage(2, 0, 0));
+                }
+                return onScroll;
             }
-            ir irVar2 = x45Var.q;
-            boolean z10 = irVar2.a != irVar2.b;
-            if (!z10) {
-                int i16 = 0;
-                while (true) {
-                    if (i16 >= irVar2.a) {
-                        break;
+            return false;
+        }
+        this.j = false;
+        n45 n45Var2 = this.h;
+        if (n45Var2 != null) {
+            PhotoViewer photoViewer = (PhotoViewer) n45Var2;
+            if (photoViewer.R0.getVisibility() != 0) {
+                boolean[] zArr = photoViewer.A1;
+                if (!zArr[0] && !zArr[1]) {
+                    float x2 = motionEvent.getX();
+                    if ((x2 < Math.min(j38.S1, photoViewer.i0.getMeasuredWidth() / 8) || x2 > photoViewer.i0.getMeasuredWidth() - r4) && (fi7Var = photoViewer.V4) != null && ((!fi7.X4(fi7Var.k) && ((lt8Var2 = photoViewer.j0) == null || !lt8Var2.y)) || SystemClock.elapsedRealtime() - photoViewer.y1 < 500 || !photoViewer.j(motionEvent))) {
+                        this.j = true;
                     }
-                    if (Float.floatToRawIntBits(((float[]) irVar2.c)[i16]) != Float.floatToRawIntBits(((float[]) irVar2.d)[i16])) {
-                        z10 = true;
-                        break;
+                }
+            }
+            boolean hasMessages2 = c1Var.hasMessages(3);
+            if (hasMessages2) {
+                c1Var.removeMessages(3);
+            }
+            MotionEvent motionEvent7 = this.n;
+            int i14 = y;
+            if (motionEvent7 != null && (motionEvent3 = this.p) != null && hasMessages2 && this.m) {
+                long eventTime = motionEvent.getEventTime() - motionEvent3.getEventTime();
+                if (eventTime <= i14 && eventTime >= 40) {
+                    int x3 = ((int) motionEvent7.getX()) - ((int) motionEvent.getX());
+                    int y2 = ((int) motionEvent7.getY()) - ((int) motionEvent.getY());
+                    if ((y2 * y2) + (x3 * x3) < this.c) {
+                        this.q = true;
+                        n45 n45Var3 = this.h;
+                        MotionEvent motionEvent8 = this.n;
+                        PhotoViewer photoViewer2 = (PhotoViewer) n45Var3;
+                        if ((photoViewer2.J2 != null || ((lt8Var = photoViewer2.j0) != null && lt8Var.y)) && photoViewer2.o3) {
+                            long m0 = photoViewer2.m0();
+                            j = 0;
+                            long A0 = photoViewer2.A0();
+                            float x4 = motionEvent8.getX();
+                            int i0 = photoViewer2.i0(photoViewer2.w4) / 3;
+                            float f8 = i0 << 1;
+                            if (photoViewer2.j(motionEvent8)) {
+                                long j3 = x4 >= f8 ? m0 + 10000 : x4 < ((float) i0) ? m0 - 10000 : m0;
+                                if (m0 != j3) {
+                                    if (j3 > A0) {
+                                        j2 = A0;
+                                    } else {
+                                        if (j3 < 0) {
+                                            z2 = j3 >= -9000;
+                                            j2 = 0;
+                                            if (z2) {
+                                                photoViewer2.D1.c(true);
+                                                photoViewer2.D1.b(x4 < ((float) i0));
+                                                t0d t0dVar = photoViewer2.D1;
+                                                long j4 = t0dVar.o + 10000;
+                                                t0dVar.o = j4;
+                                                t0dVar.p = xo6.G((int) (j4 / 1000), "Seconds", new Object[0]);
+                                                photoViewer2.D1(j2);
+                                                photoViewer2.i0.invalidate();
+                                                photoViewer2.t3.h(true, j2 / A0);
+                                                photoViewer2.u3.invalidate();
+                                            }
+                                            z3 = true;
+                                            this.h.getClass();
+                                            z = z3;
+                                            this.r = f4;
+                                            this.t = f4;
+                                            this.s = f5;
+                                            this.u = f5;
+                                            motionEvent2 = this.n;
+                                            if (motionEvent2 != null) {
+                                                motionEvent2.recycle();
+                                            }
+                                            this.n = MotionEvent.obtain(motionEvent);
+                                            this.l = true;
+                                            this.m = true;
+                                            this.i = true;
+                                            this.k = false;
+                                            if (this.v) {
+                                                c1Var.removeMessages(2);
+                                                c1Var.sendMessageDelayed(c1Var.obtainMessage(2, 0, 0), ViewConfiguration.getLongPressTimeout());
+                                            }
+                                            c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                                            return z | o45Var.onDown(motionEvent);
+                                        }
+                                        j2 = j3;
+                                    }
+                                    z2 = true;
+                                    if (z2) {
+                                    }
+                                    z3 = true;
+                                    this.h.getClass();
+                                    z = z3;
+                                    this.r = f4;
+                                    this.t = f4;
+                                    this.s = f5;
+                                    this.u = f5;
+                                    motionEvent2 = this.n;
+                                    if (motionEvent2 != null) {
+                                    }
+                                    this.n = MotionEvent.obtain(motionEvent);
+                                    this.l = true;
+                                    this.m = true;
+                                    this.i = true;
+                                    this.k = false;
+                                    if (this.v) {
+                                    }
+                                    c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                                    return z | o45Var.onDown(motionEvent);
+                                }
+                            }
+                        } else {
+                            j = 0;
+                        }
+                        if (photoViewer2.K6 && ((photoViewer2.c6 != 1.0f || (photoViewer2.a6 == 0.0f && photoViewer2.Z5 == 0.0f)) && photoViewer2.p6 == j && photoViewer2.p4 == 0)) {
+                            is8 is8Var = photoViewer2.a1[0];
+                            if (is8Var == null || !is8Var.p || is8Var.h == -1) {
+                                motionEvent4 = motionEvent8;
+                            } else {
+                                Point point = cn.q;
+                                motionEvent4 = motionEvent8;
+                            }
+                            if (photoViewer2.c6 == 1.0f) {
+                                float x5 = xyb.x(3.0f, photoViewer2.c6, (motionEvent4.getX() - (photoViewer2.i0(photoViewer2.w4) / 2)) - photoViewer2.Z5, motionEvent4.getX() - (photoViewer2.i0(photoViewer2.w4) / 2));
+                                float x6 = xyb.x(3.0f, photoViewer2.c6, (motionEvent4.getY() - (photoViewer2.g0() / 2)) - photoViewer2.a6, motionEvent4.getY() - (photoViewer2.g0() / 2));
+                                photoViewer2.J2(3.0f);
+                                float f9 = photoViewer2.G6;
+                                if (x5 >= f9) {
+                                    f9 = photoViewer2.H6;
+                                }
+                                x5 = f9;
+                                float f10 = photoViewer2.I6;
+                                if (x6 >= f10) {
+                                    f10 = photoViewer2.J6;
+                                }
+                                x6 = f10;
+                                z4 = true;
+                                photoViewer2.b(3.0f, x5, x6, true);
+                            } else {
+                                z4 = true;
+                                photoViewer2.b(1.0f, 0.0f, 0.0f, true);
+                            }
+                            photoViewer2.Q6 = z4;
+                            photoViewer2.F0();
+                            z3 = true;
+                            this.h.getClass();
+                            z = z3;
+                            this.r = f4;
+                            this.t = f4;
+                            this.s = f5;
+                            this.u = f5;
+                            motionEvent2 = this.n;
+                            if (motionEvent2 != null) {
+                            }
+                            this.n = MotionEvent.obtain(motionEvent);
+                            this.l = true;
+                            this.m = true;
+                            this.i = true;
+                            this.k = false;
+                            if (this.v) {
+                            }
+                            c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                            return z | o45Var.onDown(motionEvent);
+                        }
+                        z3 = false;
+                        this.h.getClass();
+                        z = z3;
+                        this.r = f4;
+                        this.t = f4;
+                        this.s = f5;
+                        this.u = f5;
+                        motionEvent2 = this.n;
+                        if (motionEvent2 != null) {
+                        }
+                        this.n = MotionEvent.obtain(motionEvent);
+                        this.l = true;
+                        this.m = true;
+                        this.i = true;
+                        this.k = false;
+                        if (this.v) {
+                        }
+                        c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                        return z | o45Var.onDown(motionEvent);
                     }
-                    i16++;
                 }
             }
-            float[] fArr = (float[]) irVar2.d;
-            float[] fArr2 = (float[]) irVar2.c;
-            irVar2.d = fArr2;
-            if (fArr.length < fArr2.length) {
-                fArr = new float[fArr2.length];
-            }
-            irVar2.c = fArr;
-            irVar2.b = irVar2.a;
-            if (z10) {
-                x45Var.i++;
-            }
+            c1Var.sendEmptyMessageDelayed(3, i14);
         }
-        long j = x45Var.t;
-        long j2 = x45Var.i;
-        if (j != j2) {
-            x45Var.t = j2;
-            i12 |= 8;
+        z = false;
+        this.r = f4;
+        this.t = f4;
+        this.s = f5;
+        this.u = f5;
+        motionEvent2 = this.n;
+        if (motionEvent2 != null) {
         }
-        long j3 = x45Var.s;
-        long j4 = x45Var.h;
-        if (j3 != j4) {
-            x45Var.s = j4;
-            i12 |= 2;
+        this.n = MotionEvent.obtain(motionEvent);
+        this.l = true;
+        this.m = true;
+        this.i = true;
+        this.k = false;
+        if (this.v) {
         }
-        long j5 = x45Var.r;
-        long j6 = x45Var.g;
-        if (j5 != j6) {
-            x45Var.r = j6;
-            i12 |= 1;
-        }
-        if (i12 != 0) {
-            Trace.beginSection("G.Listeners");
-            t45 t45Var = x45Var.a;
-            if (t45Var != null) {
-                t45Var.o(i12);
-            }
-            Trace.endSection();
-        } else if (!x45Var.A) {
-            return;
-        }
-        boolean a = q7e.a(i12, 4);
-        boolean z11 = q7e.a(i12, 1) || q7e.a(i12, 2);
-        Trace.beginSection("G.UpdateDisplayLists");
-        int size5 = arrayList.size();
-        for (int i17 = 0; i17 < size5; i17++) {
-            w45 w45Var3 = (w45) arrayList.get(i17);
-            boolean z12 = w45Var3.i;
-            n45 n45Var2 = w45Var3.b;
-            if (z12 && (w45Var3.h || a || z11)) {
-                w45Var3.h = false;
-                if (n45Var2.j()) {
-                    n45Var2.a();
-                } else {
-                    n45Var2.invalidateSelf();
-                    w45Var3.a.invalidate();
-                }
-            }
-        }
-        Trace.endSection();
+        c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+        return z | o45Var.onDown(motionEvent);
+    }
+
+    public p45(Context context, PhotoViewer photoViewer) {
+        this(context, (o45) photoViewer);
     }
 }

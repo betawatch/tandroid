@@ -2,31 +2,31 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzlk extends lsb implements ow4 {
+final class zzlk extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzly zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlk(zzly zzlyVar, String str, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzlk(zzly zzlyVar, String str, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzlyVar;
         this.zzc = str;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzlk zzlkVar = new zzlk(this.zzb, this.zzc, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzlk zzlkVar = new zzlk(this.zzb, this.zzc, x13Var);
         zzlkVar.zzd = obj;
         return zzlkVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlk) create((zzhk) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzlk) create((zzhk) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0107, code lost:
@@ -39,7 +39,7 @@ final class zzlk extends lsb implements ow4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:21:0x00c4, code lost:
     
-        if (((es2) r0).h(r16) == r8) goto L43;
+        if (((ou2) r0).h(r16) == r8) goto L43;
      */
     /* JADX WARN: Code restructure failed: missing block: B:24:0x00b2, code lost:
     
@@ -57,7 +57,7 @@ final class zzlk extends lsb implements ow4 {
     
         if (r6 != r8) goto L18;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -72,21 +72,21 @@ final class zzlk extends lsb implements ow4 {
         zzcr zzD;
         Object h;
         int i = this.zza;
-        j03 j03Var = j03.a;
+        t23 t23Var = t23.a;
         try {
         } catch (Exception e) {
             zzcg zza3 = zzh.zza(e, new zzcg(zzce.zzb, zzcd.zzW, e.getMessage(), null, 8, null));
             zzly zzlyVar = this.zzb;
             String str = this.zzc;
             map = zzlyVar.zzd;
-            ds2 ds2Var = (ds2) map.remove(str);
-            if (ds2Var != null) {
-                ((es2) ds2Var).P(zza3);
+            nu2 nu2Var = (nu2) map.remove(str);
+            if (nu2Var != null) {
+                ((ou2) nu2Var).P(zza3);
             }
-            a = jcf.a(zza3);
+            a = jmf.a(zza3);
         }
         if (i == 0) {
-            jcf.b(obj);
+            jmf.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzdj zzn = this.zzb.zzn();
             zzmc zzmcVar = zzmc.zzd;
@@ -95,11 +95,11 @@ final class zzlk extends lsb implements ow4 {
             zza = zzn.zza(zzmcVar, this);
         } else if (i == 1) {
             zzhkVar = (zzhk) this.zzd;
-            jcf.b(obj);
+            jmf.b(obj);
             zza = obj;
         } else if (i == 2) {
             zzhkVar = (zzhk) this.zzd;
-            jcf.b(obj);
+            jmf.b(obj);
             zza2 = obj;
             if (!((Boolean) zza2).booleanValue()) {
                 zzly zzlyVar2 = this.zzb;
@@ -107,23 +107,23 @@ final class zzlk extends lsb implements ow4 {
                 this.zza = 3;
                 zzu = zzly.zzu(zzlyVar2, this);
             }
-            ds2 zzz = this.zzb.zzz();
+            nu2 zzz = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else if (i == 3) {
             zzhkVar = (zzhk) this.zzd;
-            jcf.b(obj);
+            jmf.b(obj);
             zzu = obj;
             this.zzd = null;
             this.zza = 4;
         } else if (i == 4) {
-            jcf.b(obj);
-            ds2 zzz2 = this.zzb.zzz();
+            jmf.b(obj);
+            nu2 zzz2 = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else {
             if (i != 5) {
-                jcf.b(obj);
+                jmf.b(obj);
                 h = obj;
                 zzxx zzxxVar = (zzxx) h;
                 zzxw zzf = zzxx.zzf();
@@ -136,10 +136,10 @@ final class zzlk extends lsb implements ow4 {
                 zzf3.zzf(zzxxVar.zzM());
                 zzf.zzs(zzf3);
                 a = zzf.zzk();
-                return new bp9(a);
+                return new uv9(a);
             }
-            jcf.b(obj);
-            es2 a2 = uce.a();
+            jmf.b(obj);
+            ou2 a2 = q1f.a();
             zzly zzlyVar3 = this.zzb;
             map2 = zzlyVar3.zzd;
             String str2 = this.zzc;
@@ -149,12 +149,12 @@ final class zzlk extends lsb implements ow4 {
             byte[] zzd = ((zzzf) zzf4.zzk()).zzd();
             String zzi = zzpp.zzh().zzi(zzd, 0, zzd.length);
             zzD = zzlyVar3.zzD();
-            y8e.b(zzD.zzb(), new zzlj(zzlyVar3, zzi, null));
+            bje.b(zzD.zzb(), new zzlj(zzlyVar3, zzi, null));
             this.zza = 6;
             h = a2.h(this);
         }
         if (((Boolean) zza).booleanValue()) {
-            return new bp9(new ap9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null)));
+            return new uv9(new tv9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null)));
         }
         zzdj zzn2 = this.zzb.zzn();
         zzmc zzmcVar2 = zzmc.zzc;

@@ -1,66 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wt1 extends kn8 {
-    public final /* synthetic */ fc7 a;
-    public final /* synthetic */ xv6 b;
-    public final /* synthetic */ zv1 c;
+public final /* synthetic */ class wt1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xt1 b;
 
-    public wt1(zv1 zv1Var, fc7 fc7Var, xv6 xv6Var) {
-        this.c = zv1Var;
-        this.a = fc7Var;
-        this.b = xv6Var;
+    public /* synthetic */ wt1(xt1 xt1Var, byte b) {
+        this.a = b;
+        this.b = xt1Var;
     }
 
-    @Override // kn8, qn8
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        zv1 zv1Var = this.c;
-        if (zv1Var.I5 != this.a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xt1 xt1Var = this.b;
+        switch (b) {
+            case 0:
+                xt1Var.W = null;
+                yx1 yx1Var = xt1Var.X;
+                if (yx1Var.pa != -1) {
+                    yx1Var.getNotificationCenter().j(yx1Var.pa);
+                    yx1Var.pa = -1;
+                }
+                if (g41.a) {
+                    tk4.b("chatItemAnimator enable notifications");
+                    break;
+                }
+                break;
+            default:
+                xt1Var.W = null;
+                yx1 yx1Var2 = xt1Var.X;
+                if (yx1Var2.pa != -1) {
+                    yx1Var2.getNotificationCenter().j(yx1Var2.pa);
+                    yx1Var2.pa = -1;
+                }
+                if (g41.a) {
+                    tk4.b("chatItemAnimator enable notifications");
+                    break;
+                }
+                break;
         }
-        xv6 xv6Var = this.b;
-        if (xv6Var.w || xv6Var.v || xv6Var.u || fscVar != null) {
-            zv1Var.G(xv6Var, fscVar, z, i2, z2, 0L);
-        } else {
-            zv1Var.b0.w0();
-        }
-    }
-
-    @Override // kn8, qn8
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.b7(this.a, null, i, z, true);
-    }
-
-    @Override // kn8, qn8
-    public final boolean P() {
-        zv1 zv1Var = this.c;
-        if (zv1Var.b0 == null || !zv1Var.V7()) {
-            return false;
-        }
-        zv1Var.b0.V();
-        return true;
-    }
-
-    @Override // kn8, qn8
-    public final fc7 V() {
-        fc7 fc7Var = this.c.I5;
-        fc7 fc7Var2 = this.a;
-        if (fc7Var == fc7Var2) {
-            return fc7Var2;
-        }
-        return null;
-    }
-
-    @Override // kn8, qn8
-    public final void f(CharSequence charSequence) {
-        this.c.b0.Q1(charSequence, false);
-    }
-
-    @Override // kn8, qn8
-    public final boolean h() {
-        return false;
     }
 }

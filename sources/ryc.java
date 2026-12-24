@@ -1,43 +1,62 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ryc extends d36 {
-    public final /* synthetic */ TLRPC.User i1;
-    public final /* synthetic */ TLRPC.Chat j1;
-    public final /* synthetic */ String k1;
-    public final /* synthetic */ TLRPC.InputPeer l1;
-    public final /* synthetic */ boolean m1;
-    public final /* synthetic */ boolean n1;
-    public final /* synthetic */ boolean o1;
-    public final /* synthetic */ Activity p1;
-    public final /* synthetic */ e q1;
-    public final /* synthetic */ k5 r1;
-    public final /* synthetic */ boolean s1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ryc extends c4 {
+    public static final Parcelable.Creator<ryc> CREATOR = new d2e((byte) 22);
+    public final ArrayList a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ryc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.i1 = user;
-        this.j1 = chat2;
-        this.k1 = str;
-        this.l1 = inputPeer;
-        this.m1 = z;
-        this.n1 = z2;
-        this.o1 = z3;
-        this.p1 = activity;
-        this.q1 = eVar;
-        this.r1 = k5Var;
-        this.s1 = z4;
+    public ryc(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override // d36
-    public final void z0() {
-        syc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    syc sycVar = (syc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) sycVar.c);
+                    jSONArray2.put((int) sycVar.b);
+                    jSONArray2.put((int) sycVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            w5c.i("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ryc)) {
+            return false;
+        }
+        ArrayList arrayList = ((ryc) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.p(parcel, 1, this.a);
+        umf.s(parcel, r);
     }
 }

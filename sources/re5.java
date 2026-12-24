@@ -1,23 +1,14 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class re5 extends Paint {
-    public final /* synthetic */ jg5 a;
-
-    public re5(jg5 jg5Var) {
-        this.a = jg5Var;
-    }
-
-    @Override // android.graphics.Paint
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class re5 {
+    public String a;
+    public long b;
+    public byte[] c;
+    public int d;
+    public boolean e;
+    public ArrayList f;
 }

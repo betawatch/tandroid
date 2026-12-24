@@ -1,33 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n49 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x49 b;
+import org.telegram.ui.PrivacyControlActivity;
 
-    public /* synthetic */ n49(x49 x49Var, byte b) {
-        this.a = b;
-        this.b = x49Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class n49 extends th3 {
+    public final /* synthetic */ PrivacyControlActivity F;
+
+    public n49(PrivacyControlActivity privacyControlActivity) {
+        this.F = privacyControlActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x49 x49Var = this.b;
-        switch (b) {
-            case 0:
-                x49Var.c();
-                break;
-            case 1:
-                x49Var.d();
-                break;
-            case 2:
-                x49Var.g(false);
-                break;
-            default:
-                x49Var.e();
-                break;
-        }
+    @Override // th3
+    public final void P(vp9 vp9Var) {
+        this.F.c.invalidate();
     }
 }

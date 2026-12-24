@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class z7e implements my0 {
-    @Override // my0
-    public boolean b() {
-        return true;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z7e {
+    public final Object a;
+    public final Object b;
+    public final Object c;
+
+    public z7e(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // my0
-    public void a() {
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(yz6.o(String.valueOf(obj), "=", String.valueOf(this.c), xyb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

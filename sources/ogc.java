@@ -1,42 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ogc extends View {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ogc(Context context, byte b) {
-        super(context);
-        this.a = b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum ogc extends rhc {
+    public ogc() {
+        super("CommentStart", 44);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.drawLine(wi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        rec recVar = bfcVar.n;
+        char d = on1Var.d();
+        qgc qgcVar = rhc.n0;
+        if (d == 0) {
+            bfcVar.m(this);
+            recVar.e.append((char) 65533);
+            bfcVar.c = qgcVar;
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (bm.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        if (d == '-') {
+            bfcVar.c = rhc.m0;
+            return;
+        }
+        mfc mfcVar = rhc.a;
+        if (d == '>') {
+            bfcVar.m(this);
+            bfcVar.i();
+            bfcVar.c = mfcVar;
+        } else if (d != 65535) {
+            recVar.e.append(d);
+            bfcVar.c = qgcVar;
+        } else {
+            bfcVar.l(this);
+            bfcVar.i();
+            bfcVar.c = mfcVar;
         }
     }
 }

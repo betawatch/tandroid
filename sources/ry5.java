@@ -1,52 +1,45 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.Bitmap;
+import android.os.Build;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class ry5 {
-    public static final tc a = new tc(1);
+public final class ry5 implements e25 {
+    public final /* synthetic */ sy5 a;
 
-    public static boolean a(Object obj, Object obj2) {
-        return obj == null ? obj2 == null : obj.equals(obj2);
+    public ry5(sy5 sy5Var) {
+        this.a = sy5Var;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
+    @Override // e25
+    public final void g(Throwable th) {
+        this.a.d.a(xe4.a(2000, th));
+    }
+
+    @Override // e25
+    public final void onSuccess(Object obj) {
+        ix4 ix4Var;
+        Bitmap bitmap = (Bitmap) obj;
+        this.a.i = (byte) 50;
+        hx4 hx4Var = new hx4();
+        hx4Var.A = bitmap.getHeight();
+        hx4Var.z = bitmap.getWidth();
+        hx4Var.s = zt7.n("image/raw");
+        hx4Var.K = tq2.i;
+        ix4 ix4Var2 = new ix4(hx4Var);
+        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
+            hx4 a = ix4Var2.a();
+            a.s = zt7.n("image/jpeg_r");
+            ix4Var = new ix4(a);
+        } else {
+            ix4Var = ix4Var2;
         }
-        return i == i2 ? 0 : 1;
-    }
-
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        tw2 tw2Var = new tw2((Object) taskCompletionSource, (Object) new AtomicBoolean(false), (Object) cancellationTokenSource, (byte) 1);
-        tc tcVar = a;
-        task.continueWithTask(tcVar, tw2Var);
-        task2.continueWithTask(tcVar, tw2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
+        try {
+            this.a.d.g(2, ix4Var2);
+            this.a.f.submit(new qn4((Object) this, (Object) bitmap, (Object) ix4Var, (byte) 25));
+        } catch (RuntimeException e) {
+            this.a.d.a(xe4.a(1000, e));
         }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        is2 is2Var = new is2(ho4.x("lateinit property ", str, " has not been initialized"));
-        d(is2Var, ry5.class.getName());
-        throw is2Var;
     }
 }

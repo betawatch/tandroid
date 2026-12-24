@@ -1,81 +1,54 @@
 // default package
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class k73 extends DataSetObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class k73 extends c4 {
+    public static final Parcelable.Creator<k73> CREATOR = new g61((byte) 13);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public /* synthetic */ k73(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public k73(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        boolean z = (dxb.h(str3) || dxb.h(str4)) ? false : true;
+        boolean z2 = !dxb.h(str) && str3.length() == 0 && str4.length() == 0;
+        if (z || z2) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
+        yz6.v(sb, "Either type: ", str, ", or requestType: ", str3);
+        wo6.j(yz6.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+        throw null;
     }
 
-    @Override // android.database.DataSetObserver
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                trb trbVar = (trb) obj;
-                trbVar.a = true;
-                trbVar.notifyDataSetChanged();
-                break;
-            case 1:
-                xe6 xe6Var = (xe6) obj;
-                if (xe6Var.P.isShowing()) {
-                    xe6Var.f();
-                    break;
-                }
-                break;
-            case 2:
-                q29 q29Var = (q29) obj;
-                ProfileActivity profileActivity = q29Var.n;
-                int realCount = profileActivity.o0.getRealCount();
-                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
-                    profileActivity.B0 = (byte) 1;
-                }
-                q29Var.a(false);
-                q29Var.b(1.0f);
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        q29Var.c();
-                        break;
-                    } else {
-                        bm.h3(new zm8(q29Var, (byte) 23), 500L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ((yvc) obj).f();
-                break;
-        }
-    }
-
-    @Override // android.database.DataSetObserver
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                trb trbVar = (trb) obj;
-                trbVar.a = false;
-                trbVar.notifyDataSetInvalidated();
-                break;
-            case 1:
-                ((xe6) obj).dismiss();
-                break;
-            case 2:
-            default:
-                super.onInvalidated();
-                break;
-            case 3:
-                ((yvc) obj).f();
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.b(parcel, 2, this.b);
+        umf.b(parcel, 3, this.c);
+        umf.l(parcel, 4, this.d);
+        umf.l(parcel, 5, this.e);
+        umf.l(parcel, 6, this.f);
+        umf.s(parcel, r);
     }
 }

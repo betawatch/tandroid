@@ -1,25 +1,41 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class p2d implements xo {
-    public final byte a;
+public final /* synthetic */ class p2d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
 
-    public p2d(l10 l10Var) {
-        this.a = l10Var.a;
+    public /* synthetic */ p2d(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof p2d) || !p9f.a(Integer.valueOf(this.a), Integer.valueOf(((p2d) obj).a)) || !p9f.a(1, 1) || !p9f.a(null, null)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$new$13();
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$start$1();
+                break;
+            case 2:
+                videoPlayerHolderBase.lambda$new$14();
+                break;
+            case 3:
+                videoPlayerHolderBase.lambda$play$6();
+                break;
+            case 4:
+                videoPlayerHolderBase.lambda$pause$4();
+                break;
+            default:
+                videoPlayerHolderBase.lambda$loopBack$9();
+                break;
         }
-        Boolean bool = Boolean.TRUE;
-        return p9f.a(bool, bool);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

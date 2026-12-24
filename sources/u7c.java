@@ -1,27 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum u7c extends t9c {
-    public u7c() {
-        super("ScriptDataEscapedLessthanSign", 24);
-    }
-
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (rl1Var.o()) {
-            d7cVar.e();
-            d7cVar.h.append(rl1Var.i());
-            d7cVar.h("<" + rl1Var.i());
-            d7cVar.a(t9c.R);
-            return;
-        }
-        if (rl1Var.m('/')) {
-            d7cVar.e();
-            d7cVar.a(t9c.P);
-        } else {
-            d7cVar.f('<');
-            d7cVar.c = t9c.L;
-        }
+public final class u7c extends in0 {
+    @Override // lw6
+    public final void a(lee leeVar) {
+        leeVar.p(this);
     }
 }

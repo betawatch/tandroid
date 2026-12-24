@@ -1,70 +1,41 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dkb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hkb b;
-    public final /* synthetic */ qc7 c;
+public final class dkb extends jm2 {
+    public static final /* synthetic */ up4 h;
+    public static final /* synthetic */ up4 n;
+    public long[] f;
 
-    public /* synthetic */ dkb(hkb hkbVar, qc7 qc7Var, byte b) {
-        this.a = b;
-        this.b = hkbVar;
-        this.c = qc7Var;
+    static {
+        jg4 jg4Var = new jg4(dkb.class, "StaticChunkOffsetBox.java");
+        h = jg4Var.e(jg4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = jg4Var.e(jg4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        dkb dkbVar;
-        byte b = this.a;
-        qc7 qc7Var = this.c;
-        hkb hkbVar = this.b;
-        switch (b) {
-            case 0:
-                qc7Var.a(hkbVar.d1);
-                return;
-            default:
-                hkbVar.getClass();
-                byte b2 = 0;
-                try {
-                    try {
-                        gkb gkbVar = hkbVar.d1;
-                        if (gkbVar == null) {
-                            gkbVar = new gkb();
-                            hkbVar.d1 = gkbVar;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(hkbVar.L.getAbsolutePath());
-                        int s = MediaController.s(mediaExtractor, false);
-                        mediaExtractor.selectTrack(s);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(s);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            gkbVar.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            gkbVar.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        hkbVar.d1 = hkbVar.d1;
-                        dkbVar = new dkb(hkbVar, qc7Var, b2);
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                        hkbVar.d1 = hkbVar.d1;
-                        dkbVar = new dkb(hkbVar, qc7Var, b2);
-                    }
-                    bm.g3(dkbVar);
-                    return;
-                } catch (Throwable th) {
-                    hkbVar.d1 = hkbVar.d1;
-                    bm.g3(new dkb(hkbVar, qc7Var, b2));
-                    throw th;
-                }
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = zje.a(qef.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = qef.g(byteBuffer);
         }
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

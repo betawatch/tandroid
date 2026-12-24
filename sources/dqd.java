@@ -1,20 +1,90 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dqd {
-    public static final dqd a;
-    public static final /* synthetic */ dqd[] b;
+import android.graphics.Rect;
+import android.util.Log;
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-    static {
-        dqd dqdVar = new dqd("DEFAULT", 0);
-        a = dqdVar;
-        b = new dqd[]{dqdVar, new dqd("SIGNED", 1), new dqd("FIXED", 2)};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class dqd extends hqd {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public b36 d;
+
+    public dqd() {
+        this.c = k();
     }
 
-    public static dqd[] values() {
-        return (dqd[]) b.clone();
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
+        }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override // hqd
+    public rqd b() {
+        a();
+        rqd h2 = rqd.h(null, this.c);
+        b36[] b36VarArr = this.b;
+        oqd oqdVar = h2.a;
+        oqdVar.q(b36VarArr);
+        oqdVar.s(this.d);
+        return h2;
+    }
+
+    @Override // hqd
+    public void f(b36 b36Var) {
+        this.d = b36Var;
+    }
+
+    @Override // hqd
+    public void h(b36 b36Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(b36Var.a, b36Var.b, b36Var.c, b36Var.d);
+        }
+    }
+
+    public dqd(rqd rqdVar) {
+        super(rqdVar);
+        this.c = rqdVar.g();
     }
 }

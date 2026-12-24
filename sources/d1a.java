@@ -1,35 +1,21 @@
 // default package
 
-import android.view.Surface;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class d1a implements j2a {
-    public final e1a a;
-    public final j2a b;
+public interface d1a {
+    void a();
 
-    public d1a(e1a e1aVar, j2a j2aVar) {
-        this.a = e1aVar;
-        this.b = j2aVar;
-    }
+    void b(int i, int i2);
 
-    @Override // j2a
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            bm.g3(new gx9(this, (byte) 7));
-        }
-        this.b.a(i, i2);
-    }
+    void c(TLRPC.Photo photo);
 
-    @Override // j2a
-    public final boolean b() {
-        return this.b.b();
-    }
+    void d(TLRPC.Document document);
 
-    @Override // j2a
-    public final Surface getSurface() {
-        return this.b.getSurface();
-    }
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

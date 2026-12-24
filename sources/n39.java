@@ -1,183 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class n39 extends FrameLayout implements h0c {
-    public final k0c a;
-    public final TextView b;
-    public final ol2 c;
-    public final ii3 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class n39 extends FrameLayout {
+    public View a;
+    public ArrayList b;
+    public m39 c;
+    public String d;
     public boolean e;
-    public final gn f;
-    public final ci6 h;
-    public boolean n;
+    public kyc f;
+    public boolean h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public n39(e eVar) {
-        super(eVar.getContext());
-        a73 a73Var = a73.h;
-        this.f = new gn(320L, a73Var);
-        this.n = false;
-        Context context = eVar.getContext();
-        k0c resourceProvider = eVar.getResourceProvider();
-        this.a = resourceProvider;
-        LinearLayout i = nu9.i(context, 0);
-        addView(i, o6f.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setText(wi6.M0(2131746277, null));
-        i.addView(textView, o6f.r(-2, -2, 51));
-        ol2 ol2Var = new ol2(context);
-        this.c = ol2Var;
-        ol2Var.getDrawable().r(true, true);
-        ol2Var.b(0.3f, 165L, a73Var);
-        ol2Var.setTypeface(bm.o());
-        ol2Var.setTextSize(bm.M(11.0f));
-        ol2Var.setPadding(bm.M(4.33f), 0, bm.M(4.33f), 0);
-        ol2Var.setGravity(3);
-        i.addView(ol2Var, o6f.t(-1, 17, 51, 4, 1, 4, 0));
-        ii3 ii3Var = new ii3(null, context, true, znc.t0, resourceProvider);
-        this.d = ii3Var;
-        ii3Var.setBackgroundColor(0);
-        ii3Var.setDialogCellDelegate(new k39((d29) this, eVar, context));
-        ii3Var.H = (byte) 15;
-        ii3Var.I = (byte) 83;
-        addView(ii3Var, o6f.e(-1, -2, 87));
-        updateColors();
-        setWillNotDraw(false);
-        ci6 ci6Var = new ci6();
-        this.h = ci6Var;
-        int i2 = p0c.c6;
-        ci6Var.g(p0c.p1(1.25f, p0c.u0(i2, resourceProvider)), p0c.p1(0.8f, p0c.u0(i2, resourceProvider)));
-        ci6Var.k(8.0f);
+    public final void a(int i, int i2, String str) {
+        l39 l39Var = new l39(this, getContext(), i, i2);
+        l39Var.setContentDescription(str);
+        this.b.add(l39Var);
+        addView(l39Var);
     }
 
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
-        String S;
-        boolean z = this.n;
-        boolean z2 = chat == null || chat.participants_count > 0;
-        ol2 ol2Var = this.c;
-        ol2Var.a();
-        ol2Var.setPivotX(0.0f);
-        if (z) {
-            ol2Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(a73.h).start();
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.r = z;
+        if (!z2) {
+            this.n = z ? 1.0f : 0.0f;
+            e();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new bm6(this, (byte) 25));
+        boolean z3 = this.r;
+        ValueAnimator valueAnimator2 = this.s;
+        if (z3) {
+            valueAnimator2.setDuration(450L);
+            this.s.setInterpolator(new LinearInterpolator());
         } else {
-            ol2Var.setAlpha(z2 ? 1.0f : 0.0f);
-            ol2Var.setScaleX(z2 ? 1.0f : 0.0f);
-            ol2Var.setScaleY(z2 ? 1.0f : 0.0f);
+            valueAnimator2.setDuration(350L);
+            this.s.setInterpolator(m93.h);
         }
-        if (chat != null) {
-            int[] iArr = new int[1];
-            boolean E1 = bm.E1();
-            int i = chat.participants_count;
-            if (E1) {
-                iArr[0] = i;
-                S = String.valueOf(i);
-            } else {
-                S = wi6.S(iArr, i);
-            }
-            ol2Var.c(wi6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
-            boolean z3 = arrayList == null || arrayList.isEmpty();
-            this.e = z3;
-            ii3 ii3Var = this.d;
-            if (z3) {
-                ii3Var.c0(-chat.id, null, 0, false, z);
-            } else {
-                fc7 fc7Var = (fc7) o40.h(1, arrayList);
-                long j = -chat.id;
-                int i2 = fc7Var.k.date;
-                if (ii3Var.H0 != j) {
-                    ii3Var.x4 = -1;
-                }
-                ii3Var.H0 = j;
-                ii3Var.B4 = System.currentTimeMillis();
-                ii3Var.f1 = fc7Var;
-                ii3Var.u2 = false;
-                ii3Var.N0 = false;
-                ii3Var.R0 = i2;
-                int i3 = fc7Var.k.edit_date;
-                ii3Var.S0 = 0;
-                ii3Var.T0 = false;
-                ii3Var.l1 = fc7Var.i1();
-                ii3Var.U0 = 0;
-                ii3Var.V0 = 0;
-                ii3Var.W0 = 0;
-                ii3Var.X0 = fc7Var.P4();
-                ii3Var.g1 = arrayList;
-                fc7 fc7Var2 = ii3Var.f1;
-                if (fc7Var2 != null) {
-                    ii3Var.Y0 = fc7Var2.k.send_state;
-                }
-                ii3Var.h0(0, z);
-            }
-        }
-        if (!z) {
-            this.f.g(this.e, true);
-        }
-        invalidate();
-        this.n = true;
+        this.s.start();
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.F6));
+    public final boolean c() {
+        ArrayList arrayList = this.b;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                break;
+            }
+            l39 l39Var = (l39) arrayList.get(i);
+            if (l39Var.a != 4) {
+                i++;
+            } else if (l39Var.getVisibility() == 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float e = this.f.e(this.e);
-        if (e > 0.0f) {
-            ci6 ci6Var = this.h;
-            ci6Var.setAlpha((int) (e * 255.0f));
-            RectF rectF = bm.P;
-            ii3 ii3Var = this.d;
-            rectF.set(ii3Var.getX() + bm.M(ii3Var.I + 6), ii3Var.getY() + bm.M(38.0f), (getWidth() * 0.5f) + ii3Var.getX() + bm.M(ii3Var.I + 6), ii3Var.getY() + bm.M(46.33f));
-            ci6Var.f(rectF);
-            ci6Var.draw(canvas);
-            rectF.set(ii3Var.getX() + bm.M(ii3Var.I + 6), ii3Var.getY() + bm.M(56.0f), (getWidth() * 0.36f) + ii3Var.getX() + bm.M(ii3Var.I + 6), ii3Var.getY() + bm.M(64.33f));
-            ci6Var.f(rectF);
-            ci6Var.draw(canvas);
-            rectF.set(((ii3Var.getX() + ii3Var.getWidth()) - bm.M(16.0f)) - bm.M(43.0f), ii3Var.getY() + bm.M(12.0f), (ii3Var.getX() + ii3Var.getWidth()) - bm.M(16.0f), ii3Var.getY() + bm.M(20.33f));
-            ci6Var.f(rectF);
-            ci6Var.draw(canvas);
-            invalidate();
+    public final void d(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            l39 l39Var = (l39) arrayList.get(i2);
+            if (l39Var.a == i) {
+                l39Var.setVisibility(z ? 0 : 8);
+            }
+        }
+    }
+
+    public final void e() {
+        View view = this.a;
+        view.setAlpha(this.n);
+        view.setTranslationY((1.0f - this.n) * cn.M(16.0f));
+        for (int i = 1; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            float f = this.n;
+            if (this.r) {
+                f = m93.h.getInterpolation(cn.s(f, i - 1, getChildCount() - 1, 3.0f));
+            }
+            childAt.setAlpha(f);
+            childAt.setTranslationY((1.0f - f) * cn.M(24.0f));
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ArrayList arrayList = this.b;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        this.a.layout(0, 0, i5, i6);
+        m39 m39Var = this.c;
+        m39Var.layout(i5 - m39Var.getMeasuredWidth(), (i6 - this.c.getMeasuredHeight()) / 2, i5, (this.c.getMeasuredHeight() + i6) / 2);
+        int M = (i5 - cn.M(32.33f)) - this.c.getMeasuredWidth();
+        int i7 = 0;
+        for (int i8 = 0; i8 < arrayList.size(); i8++) {
+            if (((l39) arrayList.get(i8)).getVisibility() == 0) {
+                i7++;
+            }
+        }
+        int min = Math.min(cn.M(c() ? 20.0f : 30.0f), i7 < 2 ? 0 : (M - (cn.M(40.0f) * i7)) / (i7 - 1));
+        int E = j19.E(40.0f, i6, 2);
+        int M2 = (cn.M(40.0f) + i6) / 2;
+        int M3 = cn.M(12.33f) + (!c() ? ((M - (cn.M(40.0f) * i7)) - ((i7 - 1) * min)) / 2 : 0);
+        for (int i9 = 0; i9 < arrayList.size(); i9++) {
+            if (((l39) arrayList.get(i9)).getVisibility() == 0) {
+                ((l39) arrayList.get(i9)).layout(M3, E, cn.M(40.0f) + M3, M2);
+                M3 = dg9.w(40.0f, min, M3);
+            }
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(102.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), TLObject.FLAG_30));
     }
 
-    @Override // h0c
-    public final void updateColors() {
-        int u0 = p0c.u0(p0c.F6, this.a);
-        RectF rectF = ProfileActivity.g7;
-        ol2 ol2Var = this.c;
-        ol2Var.setTextColor(u0);
-        ol2Var.setBackground(p0c.a0(bm.M(9.0f), bm.M(9.0f), p0c.p1(0.1f, u0)));
-        this.b.setTextColor(u0);
+    public void setOnClickListener(kyc kycVar) {
+        this.f = kycVar;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.h == drawable || super.verifyDrawable(drawable);
+    public void setShareEnabled(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            m39 m39Var = this.c;
+            m39Var.s = z;
+            m39Var.invalidate();
+        }
     }
 }

@@ -1,47 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kda implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pda b;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
 
-    public /* synthetic */ kda(pda pdaVar, byte b) {
-        this.a = b;
-        this.b = pdaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pda pdaVar = this.b;
-        switch (b) {
-            case 0:
-                pdaVar.Z0(true);
-                break;
-            case 1:
-                pdaVar.e1(true, false);
-                break;
-            case 2:
-                pdaVar.U0();
-                break;
-            case 3:
-                pdaVar.e1(true, false);
-                break;
-            case 4:
-                pdaVar.e1(true, false);
-                break;
-            case 5:
-                pdaVar.e1(true, false);
-                break;
-            case 6:
-                pdaVar.V1.clear();
-                pdaVar.W1.clear();
-                pdaVar.dismiss();
-                break;
-            default:
-                pdaVar.dismiss();
-                break;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class kda extends Activity {
+    @Override // android.app.Activity
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, (Class<?>) GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
         }
+        finish();
     }
 }

@@ -1,31 +1,34 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class hn4 extends oz2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public ola c;
-    public LinkedHashMap d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ in4 h;
-    public int n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hn4 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ go4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hn4(in4 in4Var, nz2 nz2Var) {
-        super(nz2Var);
-        this.h = in4Var;
+    public /* synthetic */ hn4(go4 go4Var, byte b) {
+        this.a = b;
+        this.b = go4Var;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        return this.h.b(this);
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        go4 go4Var = this.b;
+        switch (b) {
+            case 0:
+                go4Var.finishFragment();
+                break;
+            case 1:
+            case 3:
+                go4Var.A0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+            case 2:
+            default:
+                go4Var.z0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+        }
     }
 }

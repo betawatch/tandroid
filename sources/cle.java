@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cle implements m08 {
+public final class cle implements y68 {
     public static final cle a = new cle();
+    public static final jj4 b = new jj4("durationMs", y50.o(xyb.o(d1e.class, new wzd(1))));
+    public static final jj4 c = new jj4("errorCode", y50.o(xyb.o(d1e.class, new wzd(2))));
+    public static final jj4 d = new jj4("isColdCall", y50.o(xyb.o(d1e.class, new wzd(3))));
+    public static final jj4 e = new jj4("autoManageModelOnBackground", y50.o(xyb.o(d1e.class, new wzd(4))));
+    public static final jj4 f = new jj4("autoManageModelOnLowMemory", y50.o(xyb.o(d1e.class, new wzd(5))));
+    public static final jj4 g = new jj4("isNnApiEnabled", y50.o(xyb.o(d1e.class, new wzd(6))));
+    public static final jj4 h = new jj4("eventsCount", y50.o(xyb.o(d1e.class, new wzd(7))));
+    public static final jj4 i = new jj4("otherErrors", y50.o(xyb.o(d1e.class, new wzd(8))));
+    public static final jj4 j = new jj4("remoteConfigValueForAcceleration", y50.o(xyb.o(d1e.class, new wzd(9))));
+    public static final jj4 k = new jj4("isAccelerated", y50.o(xyb.o(d1e.class, new wzd(10))));
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        x7f x7fVar = (x7f) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, x7fVar.a);
+        z68Var.a(c, x7fVar.b);
+        z68Var.a(d, x7fVar.c);
+        z68Var.a(e, null);
+        z68Var.a(f, null);
+        z68Var.a(g, null);
+        z68Var.a(h, null);
+        z68Var.a(i, null);
+        z68Var.a(j, null);
+        z68Var.a(k, null);
     }
 }

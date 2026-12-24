@@ -1,75 +1,30 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fua extends axc {
-    public final /* synthetic */ hua h;
+public final /* synthetic */ class fua implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rua b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fua(hua huaVar, yhb yhbVar, long j, int i) {
-        super(i, j, yhbVar);
-        this.h = huaVar;
+    public /* synthetic */ fua(rua ruaVar, byte b) {
+        this.a = b;
+        this.b = ruaVar;
     }
 
-    @Override // axc
-    public final void a(ArrayList arrayList) {
-        tra traVar;
-        fc7 messageObject;
-        hua huaVar = this.h;
-        kua kuaVar = huaVar.G;
-        int i = 0;
-        while (true) {
-            gta[] gtaVarArr = kuaVar.V;
-            if (i >= gtaVarArr.length) {
-                traVar = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rua ruaVar = this.b;
+        switch (b) {
+            case 0:
+                ruaVar.j0();
                 break;
-            }
-            tra traVar2 = gtaVarArr[i].h;
-            if (traVar2 != null && traVar2.getAdapter() == huaVar) {
-                traVar = kuaVar.V[i].h;
+            case 1:
+                m31.u(ruaVar.getParentActivity(), xo6.M0(2131752077, null));
                 break;
-            }
-            i++;
+            default:
+                ruaVar.c.j3.O(true);
+                break;
         }
-        if (traVar != null) {
-            for (int i2 = 0; i2 < traVar.getChildCount(); i2++) {
-                View childAt = traVar.getChildAt(i2);
-                if ((childAt instanceof nua) && (messageObject = ((nua) childAt).getMessageObject()) != null && messageObject.G4()) {
-                    arrayList.add(Integer.valueOf(messageObject.l.id));
-                }
-            }
-        }
-    }
-
-    @Override // axc
-    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        TL_stories.StoryItem storyItem;
-        rhb rhbVar = this.h.s;
-        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
-        rhbVar.getClass();
-        if (arrayList != null && arrayList2 != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Integer num = (Integer) arrayList.get(i);
-                num.getClass();
-                if (i >= arrayList2.size()) {
-                    break;
-                }
-                TL_stories.StoryViews storyViews = arrayList2.get(i);
-                fc7 fc7Var = (fc7) rhbVar.j.get(num);
-                if (fc7Var != null && (storyItem = fc7Var.l) != null) {
-                    storyItem.views = storyViews;
-                    z = true;
-                }
-            }
-            if (z) {
-                rhbVar.x();
-            }
-        }
-        return true;
     }
 }

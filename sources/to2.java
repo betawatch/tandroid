@@ -1,40 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class to2 extends ScrollView {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ dp2 b;
+public final class to2 implements AutoCloseable {
+    public final /* synthetic */ PrismaHighlighter a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public to2(dp2 dp2Var, Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = dp2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+    public to2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + bm.M(1.0f);
-        int M = bm.M(36.0f);
-        RectF rectF = bm.P;
-        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, bm.M(4.0f) + y);
-        p0c.q0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), p0c.q0);
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - bm.M(24.0f)) * 0.8333333f) + bm.M(88.0f));
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
     }
 }

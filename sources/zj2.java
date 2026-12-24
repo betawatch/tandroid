@@ -1,152 +1,89 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class zj2 {
-    public final String a;
-    public final w07 b;
-    public final Uri c;
-    public final String d;
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class zj2 implements ai2 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ qk2 f;
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zj2(yj2 yj2Var) {
-        String str;
-        int i;
-        w07 w07Var;
-        Bundle bundle;
-        StringBuilder sb;
-        StringBuilder sb2;
-        String str2;
-        String str3;
-        int i2;
-        str = (String) yj2Var.c;
-        this.a = str;
-        str.getClass();
-        i = 3;
-        switch (str) {
-            case "image/jpeg":
-            case "image/png":
-                i = 4;
-                w07Var = (w07) yj2Var.h;
-                w07Var = w07Var == null ? new w07(i) : w07Var;
-                bundle = w07Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) yj2Var.e;
-                if (str2 != null) {
-                    sb.append(str2);
-                }
-                str3 = (String) yj2Var.f;
-                if (str3 != null) {
-                    sb2.append(str3);
-                }
-                i2 = yj2Var.a;
-                if (i2 != 0 && yj2Var.b != 0) {
-                    w07.d(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i3 = yj2Var.b;
-                    w07.d(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
-                    if (sb2.length() > 0) {
-                        sb2.append(' ');
-                    }
-                    sb2.append("(");
-                    sb2.append(yj2Var.a);
-                    sb2.append("x");
-                    sb2.append(yj2Var.b);
-                    sb2.append(")");
-                }
-                if (sb.length() > 0) {
-                    w07Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
-                } else {
-                    w07Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
-                }
-                if (sb2.length() > 0) {
-                    w07Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
-                    break;
-                }
-                break;
-            case "application/x-mpegURL":
-            case "video/mp4":
-                i = 1;
-                w07Var = (w07) yj2Var.h;
-                if (w07Var == null) {
-                }
-                bundle = w07Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) yj2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) yj2Var.f;
-                if (str3 != null) {
-                }
-                i2 = yj2Var.a;
-                if (i2 != 0) {
-                    w07.d(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i32 = yj2Var.b;
-                    w07.d(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
-                    if (sb2.length() > 0) {
-                    }
-                    sb2.append("(");
-                    sb2.append(yj2Var.a);
-                    sb2.append("x");
-                    sb2.append(yj2Var.b);
-                    sb2.append(")");
-                    break;
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
-                break;
-            default:
-                if (!str.startsWith("audio/")) {
-                    w07Var = null;
-                    break;
-                }
-                w07Var = (w07) yj2Var.h;
-                if (w07Var == null) {
-                }
-                bundle = w07Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) yj2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) yj2Var.f;
-                if (str3 != null) {
-                }
-                i2 = yj2Var.a;
-                if (i2 != 0) {
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
-                break;
+    public zj2(qk2 qk2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = qk2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
+    }
+
+    @Override // ai2
+    public final void a(TLRPC.User user) {
+        this.f.E0(user);
+    }
+
+    @Override // ai2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        qk2 qk2Var = this.f;
+        ArrayList arrayList = qk2Var.I;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 != 0) {
+            if (i2 == 1 && i == 0) {
+                qk2Var.H0(j);
+                return;
+            }
+            return;
         }
-        this.b = w07Var;
-        this.c = (Uri) yj2Var.g;
-        this.d = (String) yj2Var.d;
-        this.e = yj2Var.a;
-        this.f = yj2Var.b;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            TLObject tLObject = (TLObject) arrayList.get(i3);
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                if (fi7.F1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
+                    tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
+                    tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
+                    tL_channelParticipantAdmin.inviter_id = qk2Var.getUserConfig().e();
+                    if (j > 0) {
+                        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                        tL_channelParticipantAdmin.peer = tL_peerUser;
+                        tL_peerUser.user_id = j;
+                    } else {
+                        TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                        tL_channelParticipantAdmin.peer = tL_peerChannel;
+                        tL_peerChannel.channel_id = -j;
+                    }
+                    tL_channelParticipantAdmin.date = this.c;
+                    tL_channelParticipantAdmin.flags |= 4;
+                    tL_channelParticipantAdmin.rank = str;
+                    arrayList.set(i3, tL_channelParticipantAdmin);
+                }
+            } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
+                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
+                tL_chatParticipantAdmin.date = chatParticipant.date;
+                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
+                int indexOf = qk2Var.r.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    qk2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
+                }
+                qk2Var.C0();
+            }
+            i3++;
+        }
+        if (i != 1 || this.d) {
+            return;
+        }
+        this.e[0] = true;
     }
 }

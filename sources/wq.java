@@ -1,23 +1,25 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class wq {
-    public static int a(View view) {
-        return view.getTextAlignment();
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
     }
 
-    public static int b(View view) {
-        return view.getTextDirection();
+    public static OnBackInvokedCallback b(Object obj, cr crVar) {
+        Objects.requireNonNull(crVar);
+        vq vqVar = new vq(crVar, (byte) 0);
+        wh.a(obj).registerOnBackInvokedCallback(1000000, vqVar);
+        return vqVar;
     }
 
-    public static void c(View view, int i) {
-        view.setTextAlignment(i);
-    }
-
-    public static void d(View view, int i) {
-        view.setTextDirection(i);
+    public static void c(Object obj, Object obj2) {
+        wh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

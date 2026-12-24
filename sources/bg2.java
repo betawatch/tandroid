@@ -1,57 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bg2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dg2 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ bg2(dg2 dg2Var, byte b) {
-        this.a = b;
-        this.b = dg2Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class bg2 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final Path c;
+
+    public bg2() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dg2 dg2Var = this.b;
-        switch (b) {
-            case 0:
-                dg2Var.c(true);
-                break;
-            default:
-                dg2Var.e = dg2Var.b();
-                byte b2 = dg2Var.f;
-                byte b3 = dg2Var.h;
-                zv1 zv1Var = dg2Var.a;
-                if (dg2Var.b == null) {
-                    cg2 cg2Var = new cg2((zv1Var.getUserConfig().e() > zv1Var.a() ? 1 : (zv1Var.getUserConfig().e() == zv1Var.a() ? 0 : -1)) == 0 ? 3 : 0, zv1Var.getCurrentAccount(), zv1Var.getResourceProvider(), dg2Var.getContext(), dg2Var.a);
-                    cg2Var.n1 = 1.0f;
-                    cg2Var.setWillNotDraw(false);
-                    dg2Var.b = cg2Var;
-                    int M = bm.M(4.0f) + (wi6.a0 ? (byte) 0 : b3);
-                    int M2 = bm.M(4.0f);
-                    int M3 = bm.M(4.0f);
-                    if (!wi6.a0) {
-                        b3 = 0;
-                    }
-                    cg2Var.setPadding(M, M2, M3 + b3, bm.M(b2));
-                    dg2Var.b.setDelegate(new cq6(dg2Var, (byte) 17));
-                    dg2Var.b.setClipChildren(false);
-                    dg2Var.b.setClipToPadding(false);
-                    dg2Var.addView(dg2Var.b, o6f.e(-2, b2 + 70, 5));
-                }
-                dg2Var.c(false);
-                if (!dg2Var.b.isEnabled()) {
-                    dg2Var.y = false;
-                    dg2Var.b.setTransitionProgress(1.0f);
-                    break;
-                } else {
-                    dg2Var.y = true;
-                    dg2Var.b.m(dg2Var.e, zv1Var.u8, true);
-                    dg2Var.b.p(false);
-                    break;
-                }
-        }
+    public abstract void a();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        a();
+        canvas.drawPath(this.c, this.a);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

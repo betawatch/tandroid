@@ -2,36 +2,48 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zi1 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dj1 b;
+public final class zi1 extends bmf {
+    public fi7 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public final /* synthetic */ aj1 f;
 
-    public /* synthetic */ zi1(dj1 dj1Var, byte b) {
-        this.a = b;
-        this.b = dj1Var;
+    public zi1(aj1 aj1Var) {
+        this.f = aj1Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        dj1 dj1Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                if (view instanceof v3c) {
-                    view.setBackgroundColor(p0c.u0(p0c.c5, dj1Var.b));
-                    break;
-                }
-                break;
-            default:
-                if (view instanceof v3c) {
-                    v3c v3cVar = (v3c) view;
-                    v3cVar.setFallbackWallpaper(v3cVar.H.a.b ? null : dj1Var.w);
-                    break;
-                }
-                break;
+    @Override // bmf
+    public final void a() {
+        fi7 fi7Var = this.a;
+        aj1 aj1Var = this.f;
+        if (fi7Var != null) {
+            int indexOf = aj1Var.t0.indexOf(fi7Var) + aj1Var.I.f;
+            if (indexOf >= 0) {
+                aj1Var.y.h1(indexOf, this.e, false);
+            }
+        } else {
+            aj1Var.y.h1(this.b, this.d, this.c);
+        }
+        this.a = null;
+        aj1Var.Z = true;
+        aj1Var.q1();
+        cn.g3(new qu0(this, (byte) 28));
+    }
+
+    @Override // bmf
+    public final void c() {
+        aj1 aj1Var = this.f;
+        aj1Var.O0 = aj1Var.getNotificationCenter().p(aj1.V0, aj1Var.O0, true);
+    }
+
+    @Override // bmf
+    public final void d(View view) {
+        if (view instanceof eg2) {
+            this.f.h.add((eg2) view);
         }
     }
 }

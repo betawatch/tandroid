@@ -1,40 +1,43 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dw3 extends f2 {
-    public static final /* synthetic */ gm3 n;
-    public static final /* synthetic */ gm3 r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class dw3 extends View {
+    public boolean a;
+    public final Paint b;
+    public final h8c c;
 
-    static {
-        pb4 pb4Var = new pb4(dw3.class, "ESDescriptorBox.java");
-        pb4Var.e(pb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        pb4Var.e(pb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = pb4Var.e(pb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = pb4Var.e(pb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    public dw3(Context context, h8c h8cVar) {
+        super(context);
+        this.b = new Paint();
+        this.c = h8cVar;
+        setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
     }
 
-    public final boolean equals(Object obj) {
-        xr1.s(pb4.c(n, this, this, obj));
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.a;
+        h8c h8cVar = this.c;
+        Paint paint = this.b;
+        if (z) {
+            paint.setColor(or2.f(0.2f, -16777216, l8c.u0(l8c.dh, h8cVar)));
+        } else {
+            paint.setColor(l8c.u0(l8c.X6, h8cVar));
         }
-        if (obj == null || dw3.class != obj.getClass()) {
-            return false;
-        }
-        ByteBuffer byteBuffer = this.e;
-        ByteBuffer byteBuffer2 = ((dw3) obj).e;
-        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }
 
-    public final int hashCode() {
-        xr1.s(pb4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
-        }
-        return 0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    }
+
+    public void setForceDarkTheme(boolean z) {
+        this.a = z;
     }
 }

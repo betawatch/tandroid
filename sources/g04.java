@@ -1,36 +1,124 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class g04 implements Runnable {
-    public final ArrayList a;
-    public final byte b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class g04 extends View {
+    public final z4c a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public io0 f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g04(List list, int i, Throwable th) {
-        xaf.a(list, "initCallbacks cannot be null");
-        this.a = new ArrayList(list);
-        this.b = i;
+    public g04(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.p0(cn.M(22.66f));
+        this.a = new z4c(str, 14.0f, cn.o());
+        Drawable e = y50.e(context, R.drawable.arrow_newchat);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        if (this.b != 1) {
-            while (i < size) {
-                ((f04) arrayList.get(i)).getClass();
-                i++;
-            }
-        } else {
-            while (i < size) {
-                ((f04) arrayList.get(i)).a();
-                i++;
-            }
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize y = ok4.y(photo.sizes, cn.M(48.0f), false, null, true);
+        TLRPC.PhotoSize y2 = ok4.y(photo.sizes, cn.M(24.0f), false, y, false);
+        this.c.Y(xz5.i(y, photo), "24_24", xz5.i(y2, photo), "24_24", null, 0L, null, obj, 0);
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.c;
+        boolean A = imageReceiver.A();
+        int M = cn.M(19.0f) + ((int) Math.ceil(this.a.c)) + cn.M(A ? 30.33f : 11.33f);
+        int M2 = cn.M(24.0f);
+        int width = (getWidth() - M) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M2 / 2);
+        int i2 = M + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M2 + i);
+        rect.inset(-cn.M(4.0f), -cn.M(4.0f));
+        io0 io0Var = this.f;
+        if (io0Var != null) {
+            io0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (A) {
+            float M3 = cn.M(0.66f) + width;
+            float f = height;
+            float M4 = f - (cn.M(22.66f) / 2.0f);
+            float M5 = cn.M(23.32f) + width;
+            float M6 = (cn.M(22.66f) / 2.0f) + f;
+            RectF rectF = this.e;
+            rectF.set(M3, M4, M5, M6);
+            imageReceiver.j0(rectF);
+            imageReceiver.g(canvas);
+        }
+        this.a.c(width + r2, height, 1.0f, -1, canvas);
+        int M7 = i2 - cn.M(17.0f);
+        int M8 = height - cn.M(6.0f);
+        int M9 = i2 - cn.M(5.0f);
+        int M10 = cn.M(6.0f) + height;
+        Drawable drawable = this.b;
+        drawable.setBounds(M7, M8, M9, M10);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(io0 io0Var) {
+        io0Var.r(cn.M(4.0f));
+        io0Var.s(cn.M(11.0f));
+        this.f = io0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.b(new dk3(this, str, (byte) 24));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.e0(bitmap);
+        invalidate();
     }
 }

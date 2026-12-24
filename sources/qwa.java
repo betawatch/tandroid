@@ -1,67 +1,42 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qwa implements cqc {
-    public final /* synthetic */ swa a;
-    public final /* synthetic */ cqc b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
+public final class qwa implements cs3 {
+    public final /* synthetic */ jxa a;
 
-    public /* synthetic */ qwa(swa swaVar, cqc cqcVar, long j, boolean z) {
-        this.a = swaVar;
-        this.b = cqcVar;
-        this.c = j;
-        this.d = z;
+    public qwa(jxa jxaVar) {
+        this.a = jxaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x002b, code lost:
-    
-        if ((r5 instanceof org.telegram.tgnet.tl.TL_account.simBindPromptPermission) == false) goto L15;
-     */
-    @Override // cqc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        swa swaVar = this.a;
-        cqc cqcVar = this.b;
-        long j = this.c;
-        boolean z = this.d;
-        int i = 2;
-        if (!((Boolean) obj).booleanValue()) {
-            swaVar.l(2, cqcVar);
-            return;
-        }
-        TL_account.simBindState simbindstate = swaVar.c;
-        if (!swaVar.a && !swaVar.p()) {
-            if (simbindstate != null) {
-                TL_account.SimBindPrompt simBindPrompt = simbindstate.prompt;
-                if (!(simBindPrompt instanceof TL_account.simBindPromptBind)) {
-                }
+    @Override // cs3
+    public final void a(mv6 mv6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((ds3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !hh2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
             }
-            swaVar.l(0, cqcVar);
-            return;
+            i++;
         }
-        boolean z2 = true;
-        if (simbindstate != null && simbindstate.last_seq >= j) {
-            i = 1;
-        } else if (!z) {
-            StringBuilder o = vu8.o(j, "verify: report ", " not taken, last_seq ");
-            o.append(simbindstate != null ? simbindstate.last_seq : 0L);
-            swaVar.v(o.toString());
-            long d = swaVar.d("recovery", true);
-            if (d == 0) {
-                swaVar.l(2, cqcVar);
-                return;
-            } else {
-                swaVar.H = d;
-                swaVar.I = new qwa(swaVar, cqcVar, d, z2);
-                return;
+        jxa jxaVar = this.a;
+        jxaVar.y2 = arrayList;
+        for (int i2 = 0; i2 < jxaVar.y2.size(); i2++) {
+            ds3 ds3Var = (ds3) jxaVar.y2.get(i2);
+            TLObject tLObject2 = ds3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                pq7.v1(jxaVar.a).n4((TLRPC.User) ds3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                pq7.v1(jxaVar.a).f4((TLRPC.Chat) ds3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                pq7.v1(jxaVar.a).k4((TLRPC.EncryptedChat) ds3Var.a, true);
             }
         }
-        swaVar.l(i, cqcVar);
+        jxaVar.G1.f();
     }
 }

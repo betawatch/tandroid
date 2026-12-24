@@ -1,80 +1,160 @@
 // default package
 
-import android.content.Context;
-import android.credentials.CreateCredentialRequest;
-import android.credentials.CredentialManager;
-import android.credentials.CredentialOption;
-import android.credentials.GetCredentialRequest;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
 import android.text.TextUtils;
-import java.util.concurrent.Executor;
-import org.telegram.messenger.beta.R;
+import java.util.TreeSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_bots_checkUsername;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class o53 implements a53 {
-    public final CredentialManager a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o53 implements Runnable {
+    public final /* synthetic */ int H;
+    public final /* synthetic */ n53 I;
+    public final /* synthetic */ i01 J;
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ u27 c;
+    public final /* synthetic */ String[] d;
+    public final /* synthetic */ f81 e;
+    public final /* synthetic */ v04 f;
+    public final /* synthetic */ TreeSet h;
+    public final /* synthetic */ x33 n;
+    public final /* synthetic */ s5c r;
+    public final /* synthetic */ h8c s;
+    public final /* synthetic */ int[] w;
+    public final /* synthetic */ Runnable[] x;
+    public final /* synthetic */ int[] y;
 
-    public o53(Context context) {
-        context.getClass();
-        this.a = (CredentialManager) context.getSystemService("credential");
+    public /* synthetic */ o53(boolean[] zArr, int[] iArr, u27 u27Var, String[] strArr, f81 f81Var, v04 v04Var, TreeSet treeSet, x33 x33Var, s5c s5cVar, h8c h8cVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, n53 n53Var, i01 i01Var) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = u27Var;
+        this.d = strArr;
+        this.e = f81Var;
+        this.f = v04Var;
+        this.h = treeSet;
+        this.n = x33Var;
+        this.r = s5cVar;
+        this.s = h8cVar;
+        this.w = iArr2;
+        this.x = runnableArr;
+        this.y = iArr3;
+        this.H = i;
+        this.I = n53Var;
+        this.J = i01Var;
     }
 
-    @Override // a53
-    public final boolean isAvailableOnDevice() {
-        return Build.VERSION.SDK_INT >= 34 && this.a != null;
-    }
-
-    @Override // a53
-    public final void onCreateCredential(Context context, q33 q33Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var) {
-        context.getClass();
-        vx9 vx9Var = (vx9) w43Var;
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            vx9Var.b(new k33("Your device doesn't support credential manager", (byte) 3));
+    @Override // java.lang.Runnable
+    public final void run() {
+        final boolean[] zArr = this.a;
+        if (zArr[0] || this.b[0] >= 0) {
             return;
         }
-        n53 n53Var = new n53(vx9Var, (i43) q33Var, this);
-        credentialManager.getClass();
-        Bundle bundle = q33Var.a;
-        j5 j5Var = q33Var.c;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", j5Var.a);
-        String str = j5Var.b;
-        if (!TextUtils.isEmpty(str)) {
-            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
-        }
-        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, R.drawable.adx_ic_passkey));
-        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
-        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, q33Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
-        alwaysSendAppInfoToProvider.getClass();
-        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
-        build.getClass();
-        credentialManager.createCredential(context, build, cancellationSignal, executor, n53Var);
-    }
-
-    @Override // a53
-    public final void onGetCredential(Context context, xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var) {
-        executor.getClass();
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            w43Var.b(new uz4("Your device doesn't support credential manager", (byte) 3));
+        this.c.run();
+        final String[] strArr = this.d;
+        strArr[0] = null;
+        final f81 f81Var = this.e;
+        f81Var.setLoading(false);
+        f81Var.setEnabled(false);
+        String charSequence = this.f.getText().toString();
+        StringBuilder s = rl4.s(charSequence);
+        boolean a = s53.a(charSequence, "bot");
+        final TreeSet treeSet = this.h;
+        s.append((a || s53.c(charSequence, treeSet) != null) ? "" : "bot");
+        final String sb = s.toString();
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        final x33 x33Var = this.n;
+        if (isEmpty) {
+            x33Var.run();
             return;
         }
-        n53 n53Var = new n53(w43Var, this);
-        credentialManager.getClass();
-        Bundle j = xu2.j("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
-        j.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", xz4Var.b);
-        j.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
-        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(j);
-        for (z43 z43Var : xz4Var.a) {
-            builder.addCredentialOption(new CredentialOption.Builder(z43Var.a, z43Var.b, z43Var.c).setIsSystemProviderRequired(false).setAllowedProviders(z43Var.d).build());
+        int length = sb.length();
+        final s5c s5cVar = this.r;
+        final h8c h8cVar = this.s;
+        if (length < 4 || sb.length() > 32) {
+            s5cVar.setText(xo6.M0(sb.length() < 4 ? 2131743100 : 2131743101, null));
+            n9c.X(s5cVar.getTextView(), l8c.k7, h8cVar);
+            return;
         }
-        GetCredentialRequest build = builder.build();
-        build.getClass();
-        credentialManager.getCredential(context, build, cancellationSignal, executor, n53Var);
+        s5cVar.setText(xo6.M0(2131743112, null));
+        n9c.X(s5cVar.getTextView(), l8c.v6, h8cVar);
+        final int[] iArr = this.w;
+        final int i = iArr[0];
+        final Runnable[] runnableArr = this.x;
+        final int[] iArr2 = this.y;
+        final int i2 = this.H;
+        final n53 n53Var = this.I;
+        final i01 i01Var = this.J;
+        Runnable runnable = new Runnable() { // from class: j53
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b = 0;
+                runnableArr[0] = null;
+                final boolean[] zArr2 = zArr;
+                if (zArr2[0]) {
+                    return;
+                }
+                final int[] iArr3 = iArr;
+                int i3 = iArr3[0];
+                final int i4 = i;
+                if (i4 == i3) {
+                    TLMethod_bots_checkUsername tLMethod_bots_checkUsername = new TLMethod_bots_checkUsername();
+                    final String str = sb;
+                    tLMethod_bots_checkUsername.username = str;
+                    final int i5 = i2;
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+                    oc ocVar = new oc(b);
+                    final int[] iArr4 = iArr2;
+                    final String[] strArr2 = strArr;
+                    final f81 f81Var2 = f81Var;
+                    final x33 x33Var2 = x33Var;
+                    final TreeSet treeSet2 = treeSet;
+                    final n53 n53Var2 = n53Var;
+                    final h8c h8cVar2 = h8cVar;
+                    final s5c s5cVar2 = s5cVar;
+                    final i01 i01Var2 = i01Var;
+                    iArr4[0] = connectionsManager.sendRequestTyped(tLMethod_bots_checkUsername, ocVar, new dyc() { // from class: l53
+                        @Override // dyc
+                        public final void a(Object obj, Object obj2) {
+                            TLRPC.Bool bool = (TLRPC.Bool) obj;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                            if (zArr2[0]) {
+                                return;
+                            }
+                            if (i4 == iArr3[0]) {
+                                iArr4[0] = -1;
+                                boolean z = bool instanceof TLRPC.TL_boolTrue;
+                                String str2 = str;
+                                f81 f81Var3 = f81Var2;
+                                if (z) {
+                                    strArr2[0] = str2;
+                                    f81Var3.setEnabled(true);
+                                    x33Var2.run();
+                                    return;
+                                }
+                                String str3 = tL_error == null ? "USERNAME_OCCUPIED" : tL_error.text;
+                                int i6 = i5;
+                                TreeSet treeSet3 = treeSet2;
+                                n53 n53Var3 = n53Var2;
+                                h8c h8cVar3 = h8cVar2;
+                                CharSequence d = s53.d(i6, str2, treeSet3, str3, n53Var3, h8cVar3);
+                                CharSequence M0 = d != null ? d : xo6.M0(2131751650, null);
+                                s5c s5cVar3 = s5cVar2;
+                                s5cVar3.setText(M0);
+                                n9c.X(s5cVar3.getTextView(), l8c.k7, h8cVar3);
+                                if (d != null || tL_error == null) {
+                                    return;
+                                }
+                                f81Var3.setEnabled(true);
+                                j19.v(i01Var2.H, h8cVar3, tL_error, false);
+                            }
+                        }
+                    });
+                }
+            }
+        };
+        runnableArr[0] = runnable;
+        cn.h3(runnable, 300L);
     }
 }

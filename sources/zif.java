@@ -1,72 +1,41 @@
 // default package
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zif extends c4 {
-    public static final Parcelable.Creator<zif> CREATOR = new fjf((byte) 6);
-    public final int a;
-    public final Bundle b;
-
-    public zif(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
+public abstract class zif {
+    public static Intent a(Context context, ComponentName componentName) {
+        String b = b(context, componentName);
+        if (b == null) {
+            return null;
+        }
+        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
+        return b(context, componentName2) == null ? Intent.makeMainActivity(componentName2) : new Intent().setComponent(componentName2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static String b(Context context, ComponentName componentName) {
+        String string;
+        PackageManager packageManager = context.getPackageManager();
+        int i = Build.VERSION.SDK_INT;
+        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i >= 29 ? 269222528 : i >= 24 ? 787072 : 640);
+        String str = activityInfo.parentActivityName;
+        if (str != null) {
+            return str;
         }
-        if (!(obj instanceof zif)) {
-            return false;
+        Bundle bundle = activityInfo.metaData;
+        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
+            return null;
         }
-        zif zifVar = (zif) obj;
-        Bundle bundle = zifVar.b;
-        if (this.a != zifVar.a) {
-            return false;
+        if (string.charAt(0) != '.') {
+            return string;
         }
-        Bundle bundle2 = this.b;
-        if (bundle2 == null) {
-            return bundle == null;
-        }
-        if (bundle == null || bundle2.size() != bundle.size()) {
-            return false;
-        }
-        for (String str : bundle2.keySet()) {
-            if (!bundle.containsKey(str) || !p9f.a(bundle2.getString(str), bundle.getString(str))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.b(parcel, 2, this.b);
-        vcf.s(parcel, r);
+        return context.getPackageName() + string;
     }
 }

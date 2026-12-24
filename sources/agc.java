@@ -1,14 +1,20 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum agc extends rhc {
+    public agc() {
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
+    }
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class agc extends FrameLayout {
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        if (!on1Var.m('/')) {
+            bfcVar.c = rhc.V;
+            return;
+        }
+        bfcVar.f('/');
+        bfcVar.e();
+        bfcVar.a(rhc.Z);
     }
 }

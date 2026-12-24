@@ -1,51 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class myf extends iqf {
-    public static final myf r = new myf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
-
-    public myf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+public abstract class myf {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
+            }
+        }
+        throw thf.c();
     }
 
-    @Override // iqf, dsd
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw thf.c();
+        }
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        alf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw thf.c();
+        }
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
     }
 
-    @Override // dsd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // dsd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // dsd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

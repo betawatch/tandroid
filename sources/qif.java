@@ -1,22 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class qif {
-    public static String a(int i) {
-        if (i == 100) {
-            return "HIGH_ACCURACY";
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long g0 = ayc.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (g0 > 0 && g0 <= 2147483647L) {
+                return (int) g0;
+            }
         }
-        if (i == 102) {
-            return "BALANCED_POWER_ACCURACY";
-        }
-        if (i == 104) {
-            return "LOW_POWER";
-        }
-        if (i == 105) {
-            return "PASSIVE";
-        }
-        ze8.h();
-        return null;
+        return -2147483647;
     }
 }

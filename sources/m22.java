@@ -1,54 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class m22 extends ou4 {
-    public final u22 L;
+public final class m22 {
+    public static final m22 a;
+    public static final m22 b;
+    public static final m22 c;
+    public static final m22 d;
+    public static final m22 e;
+    public static final m22 f;
+    public static final /* synthetic */ m22[] h;
 
-    public m22(u22 u22Var, k0c k0cVar, Context context) {
-        super(context, k0cVar);
-        this.L = u22Var;
+    static {
+        m22 m22Var = new m22("VOICE", 0);
+        a = m22Var;
+        m22 m22Var2 = new m22("VIDEO", 1);
+        b = m22Var2;
+        m22 m22Var3 = new m22("STICKER", 2);
+        c = m22Var3;
+        m22 m22Var4 = new m22("KEYBOARD", 3);
+        d = m22Var4;
+        m22 m22Var5 = new m22("SMILE", 4);
+        e = m22Var5;
+        m22 m22Var6 = new m22("GIF", 5);
+        f = m22Var6;
+        h = new m22[]{m22Var, m22Var2, m22Var3, m22Var4, m22Var5, m22Var6};
     }
 
-    public final boolean h() {
-        n7 n7Var = this.r;
-        boolean isFocused = n7Var.isFocused();
-        u22 u22Var = this.L;
-        boolean z = isFocused && u22Var.G;
-        if (n7Var.length() == 0 && !z) {
-            u22Var.getClass();
-            if (!n7Var.hasFocus()) {
-                return false;
-            }
-            if (Build.VERSION.SDK_INT < 28) {
-                u22Var.c.requestFocus();
-                return false;
-            }
-            n7Var.clearFocus();
-            return false;
-        }
-        if (n7Var.length() > 0) {
-            n7Var.setText("");
-        }
-        u22Var.j(n7Var);
-        if (!n7Var.hasFocus()) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            u22Var.c.requestFocus();
-            return true;
-        }
-        n7Var.clearFocus();
-        return true;
+    public static m22 valueOf(String str) {
+        return (m22) Enum.valueOf(m22.class, str);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.L.A0(this.r, true);
-        return super.onInterceptTouchEvent(motionEvent);
+    public static m22[] values() {
+        return (m22[]) h.clone();
     }
 }

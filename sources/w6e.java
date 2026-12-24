@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class w6e implements m08 {
-    public static final w6e a = new w6e();
+public abstract class w6e {
+    public static final pg4 a;
+    public static final pg4[] b;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        pg4 pg4Var = new pg4("auth_api_credentials_begin_sign_in", 9L);
+        pg4 pg4Var2 = new pg4("auth_api_credentials_sign_out", 2L);
+        a = pg4Var2;
+        b = new pg4[]{pg4Var, pg4Var2, new pg4("auth_api_credentials_authorize", 1L), new pg4("auth_api_credentials_revoke_access", 1L), new pg4("auth_api_credentials_save_password", 4L), new pg4("auth_api_credentials_get_sign_in_intent", 6L), new pg4("auth_api_credentials_save_account_linking_token", 3L), new pg4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

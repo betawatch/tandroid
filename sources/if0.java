@@ -1,38 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class if0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xy4 b;
-    public final /* synthetic */ Object c;
+import java.util.ArrayList;
 
-    public /* synthetic */ if0(xy4 xy4Var, Object obj, byte b) {
-        this.a = b;
-        this.b = xy4Var;
-        this.c = obj;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class if0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public ArrayList f;
+    public ArrayList g;
+    public boolean h;
+    public int i;
+    public int j;
+    public int k;
+    public ArrayList l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        xy4 xy4Var = this.b;
-        switch (b) {
-            case 0:
-                if (xy4Var.a == 0) {
-                    xy4Var.t(obj);
-                    break;
-                }
-                break;
-            default:
-                int i = xy4Var.a - 1;
-                xy4Var.a = i;
-                if (i == 0) {
-                    xy4Var.t(obj);
-                    break;
-                }
-                break;
-        }
+    public final String toString() {
+        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
     }
 }

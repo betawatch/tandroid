@@ -1,62 +1,30 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pw3 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class pw3 extends un1 {
+    public float[] l;
 
-    public /* synthetic */ pw3(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
-    }
-
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                qw3 qw3Var = (qw3) callback;
-                qw3Var.n = z;
-                if (qw3Var.h) {
-                    qw3Var.c();
-                    break;
-                }
-                break;
-            case 1:
-                bx3 bx3Var = (bx3) callback;
-                bx3Var.s = z;
-                if (bx3Var.n) {
-                    bx3Var.c();
-                }
-                bx3Var.a(z);
-                break;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    break;
-                }
-                break;
-            default:
-                if (z) {
-                    oca ocaVar = (oca) callback;
-                    ocaVar.Z1 = true;
-                    cc6 cc6Var = (cc6) ocaVar.j1.getLayoutManager();
-                    ec6 ec6Var = new ec6(ocaVar.getContext(), 2);
-                    ec6Var.a = 1;
-                    ec6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
-                    cc6Var.v0(ec6Var);
-                    break;
-                }
-                break;
+    @Override // un1
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((tn1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
+        }
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((tn1) this.d.get(i2)).e;
+            float[] fArr = this.l;
+            if (j == j3) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = j / j3;
+            }
         }
     }
 }

@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public enum tke implements e7f {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class tke implements y68 {
+    public static final tke a = new tke();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    tke(int i) {
-        this.a = i;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + tke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,130 +1,305 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class k66 implements i66 {
-    public final wgf a;
-    public final chf b;
-    public final Executor c;
-    public final AtomicReference d;
-    public final CancellationTokenSource e = new CancellationTokenSource();
-    public final xze f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class k66 extends rxc implements f38 {
+    public final mv6 M1;
+    public final j66 N1;
+    public final le O1;
+    public final g66 P1;
+    public int Q1;
+    public int R1;
+    public int S1;
+    public int T1;
+    public int U1;
+    public int V1;
+    public AnimatorSet W1;
+    public final ArrayList X1;
+    public final mv6 Y1;
+    public boolean Z1;
+    public float a2;
+    public ValueAnimator b2;
+    public lp5 c2;
+    public int d2;
+    public yo5 e2;
+    public ay3 f2;
+    public ArrayList g2;
+    public int h2;
+    public final float i2;
+    public final e j2;
+    public final h6 k2;
+    public int l2;
+    public final wy4 m2;
+    public int n2;
+    public final long o2;
+    public boolean p2;
+    public float q2;
+    public boolean r2;
+    public TLRPC.TL_chatInviteExported s2;
 
-    public k66(hpe hpeVar, wgf wgfVar, Executor executor) {
-        this.a = wgfVar;
-        this.c = executor;
-        this.d = new AtomicReference(hpeVar);
-        hpeVar.getClass();
-        this.f = xze.b;
-        this.b = new chf(eo7.c().b(), (byte) 0);
+    public k66(Context context, int i, mv6 mv6Var, long j, e eVar, h8c h8cVar) {
+        super(i, h8cVar, context);
+        this.X1 = new ArrayList();
+        this.Y1 = new mv6();
+        this.a2 = 0.0f;
+        this.k2 = new h6(this, (byte) 7);
+        this.M1 = mv6Var;
+        this.z1 = false;
+        this.j2 = eVar;
+        this.o2 = j;
+        E();
+        this.u1.O.setHint(xo6.M0(2131745329, null));
+        this.i2 = ViewConfiguration.get(context).getScaledTouchSlop();
+        g66 g66Var = new g66(this);
+        this.P1 = g66Var;
+        this.n1 = g66Var;
+        bea beaVar = this.m1;
+        e66 e66Var = new e66(this);
+        this.o1 = e66Var;
+        beaVar.setAdapter(e66Var);
+        this.s1.e(false, false);
+        this.s1.setVisibility(8);
+        ArrayList arrayList = j03.r(i).i0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            TLRPC.User a2 = pq7.v1(this.a).a2(Long.valueOf(((TLRPC.TL_contact) arrayList.get(i2)).user_id));
+            if (a2 != null && !a2.self && !a2.deleted) {
+                this.X1.add(a2);
+            }
+        }
+        j66 j66Var = new j66(this, context);
+        this.N1 = j66Var;
+        this.m1.setOnItemClickListener(new tj1(this, j, eVar, mv6Var, context));
+        bea beaVar2 = this.m1;
+        d66 d66Var = new d66();
+        d66Var.o = m93.f;
+        d66Var.e = (short) 150;
+        d66Var.c = (short) 150;
+        d66Var.d = (short) 150;
+        this.g0 = false;
+        beaVar2.setItemAnimator(d66Var);
+        K0();
+        le leVar = new le(this, context, (byte) 3);
+        this.O1 = leVar;
+        leVar.setVisibility(8);
+        leVar.setClipChildren(false);
+        leVar.addView(j66Var);
+        this.b.addView(leVar);
+        wy4 wy4Var = new wy4(h8cVar, context, false);
+        this.m2 = wy4Var;
+        wy4Var.setImageResource(R.drawable.floating_check);
+        wy4Var.setOnClickListener(new yh(this, context, j, (byte) 4));
+        wy4Var.e(false, false);
+        wy4Var.setContentDescription(xo6.M0(2131747816, null));
+        this.b.addView(wy4Var, wy4.b());
+        ((ViewGroup.MarginLayoutParams) this.s1.getLayoutParams()).topMargin = cn.M(20.0f);
+        ((ViewGroup.MarginLayoutParams) this.s1.getLayoutParams()).leftMargin = cn.M(4.0f);
+        ((ViewGroup.MarginLayoutParams) this.s1.getLayoutParams()).rightMargin = cn.M(4.0f);
     }
 
-    public static final oze f() {
-        oq9 oq9Var = new oq9((byte) 26);
-        oq9Var.b = Float.valueOf(-1.0f);
-        return new oze(oq9Var);
-    }
-
-    @Override // b48
-    public final vb4[] a() {
-        return this.f == xze.b ? c48.a : new vb4[]{c48.b};
-    }
-
-    @Override // i66, java.io.Closeable, java.lang.AutoCloseable
-    @c28(ca6.ON_DESTROY)
-    public void close() {
-        hpe hpeVar = (hpe) this.d.getAndSet(null);
-        if (hpeVar == null) {
+    @Override // rxc
+    public final void A0(MotionEvent motionEvent, n7 n7Var) {
+        e eVar;
+        if (motionEvent.getAction() == 0) {
+            this.q2 = this.w1;
             return;
         }
-        this.e.cancel();
-        hpeVar.g(this.c);
-        xcd xcdVar = new xcd();
-        xcdVar.c = this.f;
-        b0e b0eVar = new b0e((byte) 10);
-        b0eVar.c = f();
-        xcdVar.d = new k7f(b0eVar);
-        oy oyVar = new oy(xcdVar, 1);
-        wgf wgfVar = this.a;
-        Task task = wgfVar.e;
-        m0c.c(1, new ne1(wgfVar, oyVar, l0f.d, task.isSuccessful() ? (String) task.getResult() : z96.c.a(wgfVar.g), (byte) 3));
+        if (motionEvent.getAction() != 1 || Math.abs(this.w1 - this.q2) >= this.i2 || this.p2) {
+            return;
+        }
+        Activity X = cn.X(getContext());
+        if (X instanceof LaunchActivity) {
+            LaunchActivity launchActivity = (LaunchActivity) X;
+            eVar = (e) launchActivity.O().getFragmentStack().get(launchActivity.O().getFragmentStack().size() - 1);
+        } else {
+            eVar = null;
+        }
+        if (eVar instanceof yx1) {
+            boolean la = ((yx1) eVar).la();
+            this.p2 = true;
+            cn.h3(new ef5(this, n7Var, (byte) 25), la ? 200L : 0L);
+        } else {
+            this.p2 = true;
+            r0(true);
+            n7Var.requestFocus();
+            cn.g3(new b66(n7Var, (byte) 0));
+        }
     }
 
-    public final Task d(final String str) {
-        saf.i(str, "Text can not be null");
-        final hpe hpeVar = (hpe) this.d.get();
-        saf.j("LanguageIdentification has been closed", hpeVar != null);
-        final boolean z = !((AtomicBoolean) hpeVar.c).get();
-        return hpeVar.a(this.c, new Callable() { // from class: mce
-            @Override // java.util.concurrent.Callable
-            public final Object call() {
-                k66 k66Var = k66.this;
-                hpe hpeVar2 = hpeVar;
-                String str2 = str;
-                boolean z2 = z;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                try {
-                    String h = hpeVar2.h(str2.substring(0, Math.min(str2.length(), xw7.d3)));
-                    yfe yfeVar = new yfe();
-                    o36 o36Var = new o36((byte) 2);
-                    o36Var.b = h;
-                    yfeVar.a = new h5f(o36Var);
-                    k66Var.e(elapsedRealtime, z2, new k6f(yfeVar), d0f.b);
-                    return h;
-                } catch (RuntimeException e) {
-                    k66Var.e(elapsedRealtime, z2, null, d0f.c);
-                    throw e;
+    @Override // rxc
+    public final void C0(String str) {
+        g66 g66Var = this.P1;
+        if (g66Var.h != null) {
+            Utilities.g.a(g66Var.h);
+            g66Var.h = null;
+        }
+        g66Var.c.clear();
+        g66Var.d.clear();
+        g66Var.e.f(null, null);
+        g66Var.e.g(null, true, false, false, false, 0L, false, 0, 0);
+        g66Var.f();
+        boolean isEmpty = TextUtils.isEmpty(str);
+        bea beaVar = g66Var.n.m1;
+        if (isEmpty) {
+            zo9 adapter = beaVar.getAdapter();
+            k66 k66Var = g66Var.n;
+            to9 to9Var = k66Var.o1;
+            if (adapter != to9Var) {
+                k66Var.m1.setAdapter(to9Var);
+                return;
+            }
+            return;
+        }
+        zo9 adapter2 = beaVar.getAdapter();
+        k66 k66Var2 = g66Var.n;
+        to9 to9Var2 = k66Var2.n1;
+        if (adapter2 != to9Var2) {
+            k66Var2.m1.setAdapter(to9Var2);
+        }
+        g66Var.n.s1.e(true, false);
+        pv3 pv3Var = Utilities.g;
+        f66 f66Var = new f66(g66Var, str, (byte) 0);
+        g66Var.h = f66Var;
+        pv3Var.c(f66Var, 300L);
+    }
+
+    @Override // i01
+    public final void D() {
+        super.D();
+        if (this.p2) {
+            Activity X = cn.X(getContext());
+            if (X instanceof LaunchActivity) {
+                LaunchActivity launchActivity = (LaunchActivity) X;
+                e eVar = (e) launchActivity.O().getFragmentStack().get(launchActivity.O().getFragmentStack().size() - 1);
+                if (eVar instanceof yx1) {
+                    ((yx1) eVar).pa(true, true);
                 }
             }
-        }, this.e.getToken());
+        }
     }
 
-    public final void e(long j, boolean z, k6f k6fVar, d0f d0fVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
-        wgf wgfVar = this.a;
-        l0f l0fVar = l0f.b;
-        wgfVar.getClass();
-        long elapsedRealtime2 = SystemClock.elapsedRealtime();
-        HashMap hashMap = wgfVar.i;
-        if (hashMap.get(l0fVar) == null || elapsedRealtime2 - ((Long) hashMap.get(l0fVar)).longValue() > 30000) {
-            hashMap.put(l0fVar, Long.valueOf(elapsedRealtime2));
-            b0e b0eVar = new b0e((byte) 10);
-            b0eVar.c = f();
-            b0e b0eVar2 = new b0e((byte) 9);
-            b0eVar2.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
-            b0eVar2.d = Boolean.valueOf(z);
-            b0eVar2.c = d0fVar;
-            b0eVar.b = new lye(b0eVar2);
-            if (k6fVar != null) {
-                b0eVar.d = k6fVar;
+    public boolean I0() {
+        return true;
+    }
+
+    public final void J0(boolean z) {
+        boolean z2 = true;
+        boolean z3 = this.Y1.m() > 0;
+        if (this.Z1 != z3) {
+            ValueAnimator valueAnimator = this.b2;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                this.b2.cancel();
             }
-            xcd xcdVar = new xcd();
-            xcdVar.c = this.f;
-            xcdVar.d = new k7f(b0eVar);
-            oy oyVar = new oy(xcdVar, 0);
-            Task task = wgfVar.e;
-            m0c.c(1, new ne1(wgfVar, oyVar, l0fVar, task.isSuccessful() ? (String) task.getResult() : z96.c.a(wgfVar.g), (byte) 3));
+            this.Z1 = z3;
+            le leVar = this.O1;
+            if (z3) {
+                leVar.setVisibility(0);
+            }
+            byte b = 8;
+            if (z) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a2, z3 ? 1.0f : 0.0f);
+                this.b2 = ofFloat;
+                ofFloat.addUpdateListener(new nh4((Object) this, (byte) 24));
+                this.b2.addListener(new yp4(b, this, z3));
+                this.b2.setDuration(150L);
+                this.b2.start();
+            } else {
+                this.a2 = z3 ? 1.0f : 0.0f;
+                this.b.invalidate();
+                if (!z3) {
+                    leVar.setVisibility(8);
+                }
+            }
+            if (!this.Z1 && this.f2 == null) {
+                z2 = false;
+            }
+            this.m2.e(z2, z);
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        chf chfVar = this.b;
-        int i = this.f == xze.b ? 24603 : 24602;
-        short s = d0fVar.a;
-        long j2 = currentTimeMillis - elapsedRealtime;
-        synchronized (chfVar) {
-            long elapsedRealtime3 = SystemClock.elapsedRealtime();
-            if (chfVar.b.get() == -1 || elapsedRealtime3 - chfVar.b.get() > 1800000) {
-                chfVar.a.i(new wwb(0, Arrays.asList(new wn7(i, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new jj2(chfVar, elapsedRealtime3, (byte) 11));
+    }
+
+    public final void K0() {
+        int i;
+        this.R1 = -1;
+        this.S1 = -1;
+        this.Q1 = -1;
+        this.T1 = -1;
+        boolean z = true;
+        this.V1 = 1;
+        if (this.f2 == null) {
+            pq7 v1 = pq7.v1(this.a);
+            long j = this.o2;
+            TLRPC.Chat N0 = v1.N0(Long.valueOf(j));
+            TLRPC.ChatFull O0 = pq7.v1(this.a).O0(j);
+            if ((N0 == null || TextUtils.isEmpty(hh2.K(N0, false))) && (O0 == null || O0.exported_invite == null)) {
+                z = I0();
+            }
+            if (z) {
+                int i2 = this.V1;
+                this.V1 = i2 + 1;
+                this.Q1 = i2;
+            }
+            ArrayList arrayList = this.X1;
+            int size = arrayList.size();
+            int i3 = this.V1;
+            if (size != 0) {
+                this.R1 = i3;
+                i = arrayList.size() + i3;
+                this.V1 = i;
+                this.S1 = i;
+            } else {
+                i = i3 + 1;
+                this.V1 = i;
+                this.T1 = i3;
+            }
+        } else {
+            int size2 = this.g2.size();
+            int i4 = this.V1;
+            if (size2 != 0) {
+                this.R1 = i4;
+                i = this.g2.size() + i4;
+                this.V1 = i;
+                this.S1 = i;
+            } else {
+                i = i4 + 1;
+                this.V1 = i;
+                this.T1 = i4;
             }
         }
+        this.V1 = i + 1;
+        this.U1 = i;
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.r && this.f2 != null && this.g2.isEmpty()) {
+            this.g2 = new ArrayList(pq7.v1(this.a).I);
+            this.o1.f();
+        }
+    }
+
+    @Override // rxc, i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        j38.f(this.a).n(this, j38.r);
+    }
+
+    @Override // rxc
+    public final pxc z0(Context context) {
+        return new c66(this, context);
     }
 }

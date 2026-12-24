@@ -1,72 +1,24 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v06 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g16 b;
-    public final /* synthetic */ Runnable c;
-
-    public /* synthetic */ v06(g16 g16Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = g16Var;
-        this.c = runnable;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        g16 g16Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (g16Var.Q) {
-                    g16Var.v();
-                    break;
-                }
-                break;
-            case 1:
-                g16Var.v();
-                runnable.run();
-                break;
-            case 2:
-                if (runnable != null) {
-                    int i = -g16Var.R;
-                    g16Var.R = i;
-                    bm.E3(i, view, null);
-                    cy0.E.a();
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                runnable.run();
-                if (g16Var.Q) {
-                    g16Var.v();
-                    break;
-                }
-                break;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g16Var.Q) {
-                    g16Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g16Var.Q) {
-                    g16Var.v();
-                    break;
-                }
-                break;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class v06 {
+    public static int b(int i, int i2) {
+        if (i2 < 0) {
+            wo6.j("cannot store more than MAX_VALUE elements");
+            return 0;
         }
+        if (i2 <= i) {
+            return i;
+        }
+        int i3 = i + (i >> 1) + 1;
+        if (i3 < i2) {
+            i3 = Integer.highestOneBit(i2 - 1) << 1;
+        }
+        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
     }
+
+    public abstract v06 a(Object obj);
 }

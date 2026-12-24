@@ -1,20 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class v94 {
-    public boolean a;
-    public aq8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+import java.io.Serializable;
 
-    public v94(aq8 aq8Var) {
-        this.b = aq8Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class v94 implements k23, Serializable {
+    public static final v94 a = new v94();
+
+    @Override // k23
+    public final i23 get(j23 j23Var) {
+        j23Var.getClass();
+        return null;
     }
 
-    public final void a(int i) {
-        this.a |= i > 0;
-        this.c += i;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // k23
+    public final k23 minusKey(j23 j23Var) {
+        j23Var.getClass();
+        return this;
+    }
+
+    @Override // k23
+    public final k23 plus(k23 k23Var) {
+        k23Var.getClass();
+        return k23Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // k23
+    public final Object fold(Object obj, q15 q15Var) {
+        return obj;
     }
 }

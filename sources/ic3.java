@@ -1,86 +1,42 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class ic3 extends c21 {
-    public is4 a;
-    public final w63 b = new w63();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ic3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ DataSettingsActivity a;
+    public final /* synthetic */ SharedPreferences b;
+    public final /* synthetic */ int c;
 
-    static {
-        q07.a("media3.decoder");
+    public /* synthetic */ ic3(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ic3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
-    }
-
-    public final ByteBuffer b(int i) {
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
+            }
+        } else {
+            i2 = 0;
         }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.Y = true;
         }
-        ByteBuffer byteBuffer = this.c;
-        throw new hc3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
-    }
-
-    public final void c(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = b(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer b = b(i3);
-        b.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            b.put(byteBuffer);
-        }
-        this.c = b;
-    }
-
-    @Override // c21
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
-    }
-
-    public final void d() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
+        ta2 ta2Var = dataSettingsActivity.a;
+        if (ta2Var != null) {
+            ta2Var.g(this.c);
         }
     }
 }

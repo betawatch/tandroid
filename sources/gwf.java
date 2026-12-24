@@ -1,60 +1,56 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class gwf extends xuf implements RunnableFuture {
-    public volatile hjc n;
-
-    public gwf(Callable callable) {
-        this.n = new hjc(this, callable);
-    }
-
-    @Override // xuf
-    public final String a() {
-        hjc hjcVar = this.n;
-        return hjcVar != null ? ho4.x("task=[", hjcVar.toString(), "]") : super.a();
-    }
-
-    @Override // xuf
-    public final void d() {
-        hjc hjcVar;
-        Object obj = this.a;
-        if ((obj instanceof puf) && ((puf) obj).a && (hjcVar = this.n) != null) {
-            pw pwVar = hjc.h;
-            pw pwVar2 = hjc.f;
-            Runnable runnable = (Runnable) hjcVar.get();
-            if (runnable instanceof Thread) {
-                lvf lvfVar = new lvf(hjcVar);
-                lvfVar.setExclusiveOwnerThread(Thread.currentThread());
-                if (hjcVar.compareAndSet(runnable, lvfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) hjcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark(thread);
+public abstract class gwf {
+    public static String a(e3f e3fVar) {
+        StringBuilder sb = new StringBuilder(e3fVar.k());
+        for (int i = 0; i < e3fVar.k(); i++) {
+            byte c = e3fVar.c(i);
+            if (c == 34) {
+                sb.append("\\\"");
+            } else if (c == 39) {
+                sb.append("\\'");
+            } else if (c != 92) {
+                switch (c) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (c < 32 || c > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((c >>> 6) & 3) + 48));
+                            sb.append((char) (((c >>> 3) & 7) + 48));
+                            sb.append((char) ((c & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) c);
+                            break;
                         }
-                    } catch (Throwable th) {
-                        if (((Runnable) hjcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
+                        break;
                 }
+            } else {
+                sb.append("\\\\");
             }
         }
-        this.n = null;
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        hjc hjcVar = this.n;
-        if (hjcVar != null) {
-            hjcVar.run();
-        }
-        this.n = null;
+        return sb.toString();
     }
 }

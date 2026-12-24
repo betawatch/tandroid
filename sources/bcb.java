@@ -1,30 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bcb extends oz2 {
-    public ccb a;
-    public kq4 b;
-    public dcb c;
-    public f26 d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ ccb h;
-    public int n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bcb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ meb b;
+    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bcb(ccb ccbVar, nz2 nz2Var) {
-        super(nz2Var);
-        this.h = ccbVar;
+    public /* synthetic */ bcb(meb mebVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+        this.a = b;
+        this.b = mebVar;
+        this.c = tL_payments_paymentResult;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        this.h.e(null, this);
-        return j03.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        meb mebVar = this.b;
+        switch (b) {
+            case 0:
+                pq7.v1(mebVar.a).d4(tL_payments_paymentResult.updates, false);
+                break;
+            default:
+                pq7.v1(mebVar.a).d4(tL_payments_paymentResult.updates, false);
+                break;
+        }
     }
 }

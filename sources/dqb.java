@@ -1,48 +1,51 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dqb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final /* synthetic */ za0 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dqb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fqb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public dqb(za0 za0Var, int i) {
-        this.e = za0Var;
-        this.a = i;
+    public /* synthetic */ dqb(fqb fqbVar, long j, int i, byte b) {
+        this.a = b;
+        this.b = fqbVar;
+        this.c = j;
+        this.d = i;
     }
 
-    public final void a() {
-        za0 za0Var = this.e;
-        ktb ktbVar = (ktb) za0Var.f;
-        o94 o94Var = (o94) za0Var.a;
-        int v0 = o94Var.v0();
-        if (!o94Var.s() || o94Var.h() == 1 || o94Var.h() == 4 || v0 == 0 || v0 == 1) {
-            if (this.c) {
-                ktbVar.g(4);
-            }
-            this.c = false;
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        fqb fqbVar = this.b;
+        switch (b) {
+            case 0:
+                et7 et7Var = fqbVar.b;
+                SQLiteDatabase sQLiteDatabase = et7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    et7Var.p(th, true);
+                    return;
+                }
+            default:
+                et7 et7Var2 = fqbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = et7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    et7Var2.p(th2, true);
+                }
         }
-        ((itb) za0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.c;
-        int i = this.a;
-        if (z && this.b == v0) {
-            if (elapsedRealtime - this.d >= i) {
-                ((j94) za0Var.c).a.t1(new a94(2, new eqb(4, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.c = true;
-        this.d = elapsedRealtime;
-        this.b = v0;
-        ktbVar.g(4);
-        ktbVar.a.sendEmptyMessageDelayed(4, i);
     }
 }

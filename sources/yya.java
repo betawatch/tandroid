@@ -1,86 +1,34 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Collections;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yya {
-    public static final jla g = new jla((byte) 5);
-    public static final jla h = new jla((byte) 6);
-    public int d;
-    public int e;
-    public int f;
-    public final xya[] b = new xya[5];
-    public final ArrayList a = new ArrayList();
-    public int c = -1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yya implements we, ct7 {
+    public final /* synthetic */ a2b a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public final void a(float f, int i) {
-        xya xyaVar;
-        int i2 = this.c;
-        ArrayList arrayList = this.a;
-        if (i2 != 1) {
-            Collections.sort(arrayList, g);
-            this.c = 1;
-        }
-        int i3 = this.f;
-        xya[] xyaVarArr = this.b;
-        if (i3 > 0) {
-            int i4 = i3 - 1;
-            this.f = i4;
-            xyaVar = xyaVarArr[i4];
-        } else {
-            xyaVar = new xya();
-        }
-        int i5 = this.d;
-        this.d = i5 + 1;
-        xyaVar.a = i5;
-        xyaVar.b = i;
-        xyaVar.c = f;
-        arrayList.add(xyaVar);
-        this.e += i;
-        while (true) {
-            int i6 = this.e;
-            if (i6 <= 2000) {
-                return;
-            }
-            int i7 = i6 - 2000;
-            xya xyaVar2 = (xya) arrayList.get(0);
-            int i8 = xyaVar2.b;
-            if (i8 <= i7) {
-                this.e -= i8;
-                arrayList.remove(0);
-                int i9 = this.f;
-                if (i9 < 5) {
-                    this.f = i9 + 1;
-                    xyaVarArr[i9] = xyaVar2;
-                }
-            } else {
-                xyaVar2.b = i8 - i7;
-                this.e -= i7;
-            }
-        }
+    public /* synthetic */ yya(a2b a2bVar, TL_stories.StoryItem storyItem) {
+        this.a = a2bVar;
+        this.b = storyItem;
     }
 
-    public final float b() {
-        int i = this.c;
-        ArrayList arrayList = this.a;
-        if (i != 0) {
-            Collections.sort(arrayList, h);
-            this.c = 0;
-        }
-        float f = 0.5f * this.e;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            xya xyaVar = (xya) arrayList.get(i3);
-            i2 += xyaVar.b;
-            if (i2 >= f) {
-                return xyaVar.c;
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return Float.NaN;
-        }
-        return ((xya) o40.h(1, arrayList)).c;
+    @Override // ct7
+    public final void a(String str) {
+        this.a.E0(this.b, str);
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        a2b a2bVar = this.a;
+        e eVar = a2bVar.k1;
+        eVar.getMessagesController().R1().r(arrayList, a2bVar.c1);
+        d61.b0(eVar).Q(R.raw.ic_delete, 36, xo6.G(1, "StoriesDeleted", new Object[0])).j();
+        a2bVar.E(false);
     }
 }

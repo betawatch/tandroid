@@ -1,41 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vqf extends xxf {
-    private static final vqf zzb;
-    private int zzd;
-    private fyf zze = tzf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
-
-    static {
-        vqf vqfVar = new vqf();
-        zzb = vqfVar;
-        xxf.e(vqf.class, vqfVar);
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class vqf {
+    public static final Object a(nca ncaVar, nca ncaVar2, q15 q15Var) {
+        Object ru2Var;
+        Object C;
+        try {
+            wsc.a(2, q15Var);
+            ru2Var = q15Var.invoke(ncaVar2, ncaVar);
+        } catch (Throwable th) {
+            ru2Var = new ru2(th, false);
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", ypf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+        t23 t23Var = t23.a;
+        if (ru2Var == t23Var || (C = ncaVar.C(ru2Var)) == e3e.b) {
+            return t23Var;
         }
-        if (i2 == 3) {
-            return new vqf();
+        if (C instanceof ru2) {
+            throw ((ru2) C).a;
         }
-        if (i2 == 4) {
-            return new xre(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return e3e.a(C);
     }
 }

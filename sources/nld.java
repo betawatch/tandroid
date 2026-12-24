@@ -1,20 +1,77 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nld extends lwb {
-    public final /* synthetic */ kwb d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class nld extends WebViewClient {
+    public boolean a = true;
+    public boolean b;
+    public final /* synthetic */ InputStream c;
+    public final /* synthetic */ sld d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nld(kwb kwbVar, vb4[] vb4VarArr, boolean z, int i) {
-        super(vb4VarArr, z, i);
-        this.d = kwbVar;
+    public nld(sld sldVar, InputStream inputStream) {
+        this.d = sldVar;
+        this.c = inputStream;
     }
 
-    @Override // lwb
-    public final void c(k65 k65Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(k65Var, taskCompletionSource);
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        InputStream a;
+        String str2;
+        if (this.a) {
+            this.a = false;
+            String z2 = cn.z2(null, R.raw.instant);
+            boolean z = g41.a;
+            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(yz6.m("<script>\n", z2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+        }
+        sld sldVar = this.d;
+        if (str == null || !str.endsWith("/index.html")) {
+            qra qraVar = sldVar.b;
+            aw6 aw6Var = qraVar != null ? (aw6) ((HashMap) qraVar.d).get(str) : null;
+            if (aw6Var == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            bw6 bw6Var = (bw6) aw6Var.a.get("content-type");
+            String str3 = bw6Var == null ? null : bw6Var.a;
+            if (!"text/html".equalsIgnoreCase(str3) && !"text/css".equalsIgnoreCase(str3)) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            try {
+                a = aw6Var.a();
+                str2 = str3;
+            } catch (IOException e) {
+                tk4.g(e, true);
+                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+            }
+        } else {
+            str2 = "application/octet-stream";
+            if (this.b) {
+                qra qraVar2 = sldVar.b;
+                aw6 aw6Var2 = qraVar2 != null ? (aw6) ((ArrayList) qraVar2.c).get(0) : null;
+                if (aw6Var2 == null) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+                }
+                try {
+                    a = aw6Var2.a();
+                } catch (IOException e2) {
+                    tk4.g(e2, true);
+                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                }
+            } else {
+                this.b = true;
+                a = this.c;
+            }
+        }
+        return new WebResourceResponse(str2, null, a);
     }
 }

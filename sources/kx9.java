@@ -1,48 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kx9 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kx9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lx9 b;
+    public final /* synthetic */ px9 b;
 
-    public /* synthetic */ kx9(lx9 lx9Var, byte b) {
+    public /* synthetic */ kx9(px9 px9Var, byte b) {
         this.a = b;
-        this.b = lx9Var;
+        this.b = px9Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        lx9 lx9Var = this.b;
+        px9 px9Var = this.b;
         switch (b) {
             case 0:
-                if (lx9Var.h != null) {
-                    lx9Var.h = null;
-                    lx9Var.e = 0.0f;
-                    lx9Var.g();
-                    lx9Var.n.e();
-                    ml3 ml3Var = lx9Var.a;
-                    if (ml3Var != null) {
-                        ml3Var.onPause();
-                        lx9Var.a.onFragmentDestroy();
-                        lx9Var.removeAllViews();
-                        lx9Var.a = null;
-                        xw7.e().k(xw7.z4, new Object[0]);
+                p0a p0aVar = px9Var.P2;
+                if (p0aVar != null && px9Var.j2 != null) {
+                    px9Var.Q2 = true;
+                    p0aVar.b().a.m(false);
+                    try {
+                        px9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
                     }
-                    lx9Var.d(false);
+                    ((bz9) px9Var.j2).a(px9Var, px9Var.P2, true);
                     break;
                 }
                 break;
+            case 1:
+                px9Var.L();
+                break;
             default:
-                if (lx9Var.h != null) {
-                    lx9Var.h = null;
-                    lx9Var.d(true);
-                    break;
-                }
+                px9Var.Q();
                 break;
         }
     }

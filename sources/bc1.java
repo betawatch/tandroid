@@ -1,45 +1,33 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bc1 implements cc1 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class bc1 extends lp9 {
+    public boolean a;
+    public final /* synthetic */ mc1 b;
 
-    public /* synthetic */ bc1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bc1(mc1 mc1Var) {
+        this.b = mc1Var;
     }
 
-    @Override // cc1
-    public final void a(Throwable th) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ScheduledFuture) obj).cancel(false);
-                break;
-            case 1:
-                ((aw4) obj).invoke(th);
-                break;
-            default:
-                ((hs3) obj).dispose();
-                break;
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        mc1 mc1Var = this.b;
+        ArrayList arrayList = mc1Var.x;
+        int K0 = mc1Var.b.K0();
+        int abs = K0 == -1 ? 0 : Math.abs(mc1Var.b.M0() - K0) + 1;
+        if (abs > 0) {
+            int size = mc1Var.c.j3.H.size();
+            if (!mc1Var.I && !mc1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                cn.g3(new h31(this, (jc1) y50.g(1, arrayList), (byte) 9));
+            }
         }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((aw4) obj).getClass().getSimpleName() + '@' + bc3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((hs3) obj) + ']';
+        if (i2 != 0 && this.a) {
+            mc1Var.f.e(i2 < 0, true);
         }
+        this.a = true;
     }
 }

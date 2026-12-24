@@ -1,38 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum t8c extends t9c {
-    public t8c() {
-        super("CommentEndDash", 47);
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t8c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
+
+    public /* synthetic */ t8c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        t6c t6cVar = d7cVar.n;
-        char d = rl1Var.d();
-        s8c s8cVar = t9c.k0;
-        if (d == 0) {
-            d7cVar.m(this);
-            StringBuilder sb = t6cVar.e;
-            sb.append('-');
-            sb.append((char) 65533);
-            d7cVar.c = s8cVar;
-            return;
-        }
-        if (d == '-') {
-            d7cVar.c = t9c.m0;
-            return;
-        }
-        if (d == 65535) {
-            d7cVar.l(this);
-            d7cVar.i();
-            d7cVar.c = t9c.a;
-        } else {
-            StringBuilder sb2 = t6cVar.e;
-            sb2.append('-');
-            sb2.append(d);
-            d7cVar.c = s8cVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.k1(new u8c(themeActivity, b2));
+                break;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(l8c.x, l8c.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                cn.g3(new rpb(themeActivity, str, (byte) 28));
+                break;
         }
     }
 }

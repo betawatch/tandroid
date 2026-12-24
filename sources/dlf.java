@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.AbstractCollection;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class dlf {
-    public static aif a;
-
-    public static synchronized ikf a(njf njfVar) {
-        ikf ikfVar;
-        synchronized (dlf.class) {
-            aif aifVar = a;
-            if (aifVar == null) {
-                aifVar = new aif((byte) 1);
-                a = aifVar;
-            }
-            ikfVar = (ikf) aifVar.c(njfVar);
-        }
-        return ikfVar;
-    }
-
-    public abstract void b(Exception exc);
+public final class dlf {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

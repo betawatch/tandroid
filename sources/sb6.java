@@ -1,132 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sb6 extends View {
-    public static DecelerateInterpolator w;
-    public static Paint x;
-    public long a;
-    public float b;
-    public float c;
-    public long d;
-    public float e;
-    public float f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public qf1 s;
+public final class sb6 extends fs9 {
+    public final /* synthetic */ Bitmap I;
+    public final /* synthetic */ ft8 J;
 
-    public sb6(Context context) {
-        super(context);
-        this.f = 1.0f;
-        this.r = new RectF();
-        if (w == null) {
-            w = new DecelerateInterpolator();
-            Paint paint = new Paint(1);
-            x = paint;
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            x.setStrokeWidth(bm.M(2.0f));
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sb6(ft8 ft8Var, Context context, he8 he8Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, he8Var, bitmap, null, null);
+        this.J = ft8Var;
+        this.I = bitmap2;
     }
 
-    public final void a(boolean z, float f) {
-        if (z) {
-            this.c = this.e;
-        } else {
-            this.e = f;
-            this.c = f;
+    @Override // fs9
+    public final void g(v31 v31Var) {
+        int indexOf = v31.a.indexOf(v31Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.I != null) {
+            indexOf = i;
         }
-        if (f != 1.0f) {
-            this.f = 1.0f;
-        }
-        this.b = f;
-        this.d = 0L;
-        this.a = System.currentTimeMillis();
-        invalidate();
-    }
-
-    public float getCurrentProgress() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.h;
-        RectF rectF = this.r;
-        if (i != 0 && this.e != 1.0f) {
-            x.setColor(i);
-            x.setAlpha((int) (this.f * 255.0f));
-            getWidth();
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        }
-        x.setColor(this.n);
-        x.setAlpha((int) (this.f * 255.0f));
-        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
-        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        if (this.f > 0.0f) {
-            qf1 qf1Var = this.s;
-            if (qf1Var == null) {
-                qf1Var = new qf1(xw7.p2, 0);
-                this.s = qf1Var;
-                qf1Var.k = false;
-                qf1Var.n = 0.8f;
-                qf1Var.m = 1.2f;
-            }
-            qf1Var.f = getMeasuredWidth();
-            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
-            invalidate();
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        float f = this.e;
-        if (f != 1.0f) {
-            float f2 = this.b;
-            if (f != f2) {
-                float f3 = this.c;
-                float f4 = f2 - f3;
-                if (f4 > 0.0f) {
-                    long j2 = this.d + j;
-                    this.d = j2;
-                    if (j2 >= 300) {
-                        this.e = f2;
-                        this.c = f2;
-                        this.d = 0L;
-                    } else {
-                        this.e = (w.getInterpolation(j2 / 300.0f) * f4) + f3;
-                    }
-                }
-                invalidate();
-            }
-        }
-        float f5 = this.e;
-        if (f5 < 1.0f || f5 != 1.0f) {
-            return;
-        }
-        float f6 = this.f;
-        if (f6 != 0.0f) {
-            float f7 = f6 - (j / 200.0f);
-            this.f = f7;
-            if (f7 <= 0.0f) {
-                this.f = 0.0f;
-            }
-            invalidate();
-        }
-    }
-
-    public void setBackColor(int i) {
-        this.h = i;
-    }
-
-    public void setProgressColor(int i) {
-        this.n = i;
+        ft8 ft8Var = this.J;
+        ft8Var.X0.b(indexOf);
+        ft8Var.s(v31Var);
     }
 }

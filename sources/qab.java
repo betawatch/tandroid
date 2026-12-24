@@ -2,191 +2,390 @@
 
 import android.content.Context;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.View;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_displayStarGift;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class qab extends sz0 implements tw7 {
-    public final cj2 O1;
-    public final FrameLayout P1;
-    public final TLRPC.User Q1;
-    public final Runnable R1;
-    public jmc S1;
-    public boolean T1;
+public final /* synthetic */ class qab implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ meb b;
 
-    public qab(Context context, k0c k0cVar, TLRPC.User user, Runnable runnable) {
-        super(context, (e) null, false, false, k0cVar);
-        this.Q1 = user;
-        this.R1 = runnable;
-        this.q1 = 0.2f;
-        xw7.f(this.a).b(this, xw7.C3);
-        xw7.f(this.a).b(this, xw7.E3);
-        F();
-        bi9 bi9Var = this.j1;
-        int i = this.s0;
-        final byte b = 0;
-        bi9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new fe9(this, (byte) 13));
-        qe3 qe3Var = new qe3();
-        qe3Var.m = false;
-        qe3Var.C = false;
-        qe3Var.o(a73.h);
-        qe3Var.n(350L);
-        this.j1.setItemAnimator(qe3Var);
-        q0(p0c.c5);
-        cj2 cj2Var = new cj2(context, k0cVar, (byte) 6);
-        this.O1 = cj2Var;
-        ((TextView) cj2Var.c).setText(wi6.M0(2131749308, null));
-        ud6 ud6Var = (ud6) cj2Var.d;
-        final byte b2 = 1;
-        ud6Var.setText(TextUtils.concat(bm.W2(wi6.a0(null, null, 2131749310, moc.l(user))), " ", bm.H2(bm.T2(wi6.M0(2131749309, null).replace(' ', (char) 160), new Runnable(this) { // from class: pab
-            public final /* synthetic */ qab b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                e eVar;
-                byte b3 = b;
-                qab qabVar = this.b;
-                switch (b3) {
-                    case 0:
-                        k2b k2bVar = new k2b(qabVar.getContext());
-                        if (!bm.S1() && !bm.w1(qabVar.f1) && (eVar = qabVar.f1) != null) {
-                            k2bVar.U(eVar);
-                        }
-                        k2bVar.show();
-                        break;
-                    default:
-                        s11.u(qabVar.getContext(), wi6.M0(2131744447, null));
-                        break;
-                }
-            }
-        }), true)));
-        ud6Var.setMaxWidth(in5.a(ud6Var.getText(), ud6Var.getPaint()) + 1);
-        this.k1.setTitle(F0());
-        ad0 ad0Var = new ad0((k0c) null);
-        ad0Var.q(user);
-        ((mf0) cj2Var.b).g(user, ad0Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.P1 = frameLayout;
-        ud6 ud6Var2 = new ud6(context, k0cVar);
-        frameLayout.setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
-        ud6Var2.setTextSize(1, 12.0f);
-        r1c.X(ud6Var2, p0c.v6, k0cVar);
-        r1c.G(ud6Var2, p0c.Rc, k0cVar);
-        ud6Var2.setText(bm.R2(wi6.M0(2131744448, null), -1, 0, new Runnable(this) { // from class: pab
-            public final /* synthetic */ qab b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                e eVar;
-                byte b3 = b2;
-                qab qabVar = this.b;
-                switch (b3) {
-                    case 0:
-                        k2b k2bVar = new k2b(qabVar.getContext());
-                        if (!bm.S1() && !bm.w1(qabVar.f1) && (eVar = qabVar.f1) != null) {
-                            k2bVar.U(eVar);
-                        }
-                        k2bVar.show();
-                        break;
-                    default:
-                        s11.u(qabVar.getContext(), wi6.M0(2131744447, null));
-                        break;
-                }
-            }
-        }, null));
-        ud6Var2.setGravity(17);
-        ud6Var2.setMaxWidth(in5.a(ud6Var2.getText(), ud6Var2.getPaint()));
-        frameLayout.addView(ud6Var2, o6f.e(-2, -1, 17));
-        r1c.h(p0c.b5, k0cVar, frameLayout);
-        this.b.addView(new on4(getContext()), o6f.c(-1.0f, -1));
-        jmc jmcVar = this.S1;
-        if (jmcVar != null) {
-            jmcVar.O(false);
-        }
+    public /* synthetic */ qab(meb mebVar, byte b) {
+        this.a = b;
+        this.b = mebVar;
     }
 
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(this.j1, getContext(), this.a, 0, true, new ys8(this, (byte) 27), this.H0);
-        this.S1 = jmcVar;
-        return jmcVar;
-    }
-
-    @Override // ry0
-    public final void E() {
-        super.E();
-        xw7.f(this.a).n(this, xw7.C3);
-        xw7.f(this.a).n(this, xw7.E3);
-    }
-
-    @Override // sz0
-    public final CharSequence F0() {
-        cj2 cj2Var = this.O1;
-        if (cj2Var == null) {
-            return null;
-        }
-        return ((TextView) cj2Var.c).getText();
-    }
-
-    public final void U0(ykc ykcVar, long j, Boolean bool, String str) {
-        Runnable runnable;
-        if (getContext() != null) {
-            if ((bool.booleanValue() || str != null) && (runnable = this.R1) != null) {
-                runnable.run();
-            }
-            super.dismiss();
-            e T = LaunchActivity.T();
-            d96 d96Var = LaunchActivity.L1.w0;
-            if (T != null) {
-                if (!bool.booleanValue()) {
-                    if (str != null) {
-                        j41.b0(T).Q(R.raw.error, 36, wi6.a0(null, null, 2131743355, str)).j();
-                    }
+    /* JADX WARN: Code restructure failed: missing block: B:141:0x020e, code lost:
+    
+        if (r2 != null) goto L117;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x023f  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x0266  */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x0289  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x02a9  */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x02ca  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0197  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x01b0  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01bd  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x01da  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x0220  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        boolean z;
+        TL_stars.TL_starGiftUnique A1;
+        long j;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique;
+        TLRPC.Message message;
+        byte b = this.a;
+        byte b2 = 29;
+        byte b3 = 0;
+        final meb mebVar = this.b;
+        switch (b) {
+            case 0:
+                mebVar.f2();
+                break;
+            case 1:
+                mebVar.onBackPressed();
+                break;
+            case 2:
+                mebVar.X1();
+                break;
+            case 3:
+                mebVar.M1(mebVar.z1());
+                break;
+            case 4:
+                if (!mebVar.e1()) {
+                    mebVar.w2();
+                    break;
                 } else {
-                    b41 L = j41.b0(T).L(R.raw.stars_send, wi6.M0(2131744581, null), bm.W2(wi6.G((int) ykcVar.C, "StarsGiftSentPopupInfo", moc.l(this.Q1))), wi6.M0(2131743026, null), new d77((byte) 4, j));
-                    L.j = 5000;
-                    L.k(true);
-                    if (d96Var != null) {
-                        d96Var.c(true);
-                    }
-                    a9b.v(this.a, false).Q(true);
+                    mebVar.y2();
+                    break;
                 }
-            }
+            case 5:
+                mebVar.onBackPressed();
+                break;
+            case 6:
+                mebVar.R1();
+                break;
+            case 7:
+                ydb ydbVar = mebVar.M2;
+                ydbVar.h.e();
+                ydbVar.i.e();
+                ydbVar.j.e();
+                ydbVar.k.e();
+                break;
+            case 8:
+                sdd sddVar = mebVar.i3;
+                if (sddVar != null) {
+                    mebVar.dismiss();
+                    cn.h3(new fka(sddVar, (byte) 29), 250L);
+                    break;
+                }
+                break;
+            case 9:
+                mebVar.f2();
+                break;
+            case 10:
+                mebVar.R1();
+                break;
+            case 11:
+                if (mebVar.A1() != null && mebVar.A1().host_id != null) {
+                    mebVar.S1();
+                    break;
+                } else {
+                    ax2.v(null, 2131749699, mebVar.j(), R.raw.info, 36);
+                    break;
+                }
+            case 12:
+                mebVar.Z2 = true;
+                mebVar.E2(false);
+                break;
+            case 13:
+                mebVar.Z2 = true;
+                mebVar.E2(false);
+                break;
+            case 14:
+                mebVar.k1();
+                break;
+            case 15:
+                vj9 x = mebVar.Z1.d[0].getImageReceiver().x();
+                if (x != null && !x.m0) {
+                    x.J(0, false, false);
+                    x.D(false);
+                    break;
+                }
+                break;
+            case 16:
+                mebVar.onBackPressed();
+                break;
+            case 17:
+                mebVar.onBackPressed();
+                break;
+            case 18:
+                mebVar.M1(mebVar.z1());
+                break;
+            case 19:
+                mebVar.d2();
+                break;
+            case 20:
+                mebVar.onBackPressed();
+                break;
+            case 21:
+                mebVar.dismiss();
+                break;
+            case 22:
+                mebVar.T1(true);
+                break;
+            case 23:
+                mebVar.d2();
+                break;
+            case 24:
+                if (view.getAlpha() >= 1.0f) {
+                    f81 f81Var = mebVar.e2;
+                    f81Var.i(xo6.M0(2131749654, null), true, true);
+                    f81Var.g(null, true);
+                    f81Var.setOnClickListener(new ecb(mebVar, (byte) 8));
+                    mebVar.Z1.i(3, xo6.M0(2131749646, null), xo6.M0(2131749647, null), null);
+                    mebVar.D2(3, true, null);
+                    break;
+                }
+                break;
+            case 25:
+                if (!mebVar.e2.U && mebVar.g1()) {
+                    g85 g85Var = mebVar.h2;
+                    if (g85Var == null || !g85Var.isShowing()) {
+                        if (z98.p(mebVar.A1()) && !pq7.v1(mebVar.a).r4.B0.f) {
+                            mebVar.M1(mebVar.z1());
+                            break;
+                        } else {
+                            e85 e85Var = new e85();
+                            e85Var.a = xo6.M0(2131749614, null);
+                            e85Var.e = new gcb(mebVar, r1, b3);
+                            Context context = mebVar.getContext();
+                            int i = mebVar.a;
+                            g85 g85Var2 = new g85(context, i, false, km0.a(i).b(), null, e85Var, mebVar.K0);
+                            g85[] g85VarArr = {g85Var2};
+                            mebVar.h2 = g85Var2;
+                            g85Var2.show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 26:
+                if (!mebVar.e2.U) {
+                    mebVar.t2.a(!r0.a.q, true);
+                    break;
+                }
+                break;
+            case 27:
+                final TL_stars.TL_starGiftUnique A12 = mebVar.A1();
+                if (A12 != null && !TextUtils.isEmpty(A12.slug)) {
+                    final boolean z5 = A12.host_id == null;
+                    if (mebVar.A3 == null) {
+                        mebVar.A3 = Boolean.valueOf(!z5);
+                    }
+                    mebVar.r2(A12, z5);
+                    final int i2 = mebVar.z3 + 1;
+                    mebVar.z3 = i2;
+                    TLMethod_payments_displayStarGift tLMethod_payments_displayStarGift = new TLMethod_payments_displayStarGift();
+                    tLMethod_payments_displayStarGift.peer = z5 ? pq7.v1(mebVar.a).m1(hwc.h(mebVar.a).e()) : null;
+                    tLMethod_payments_displayStarGift.slug = A12.slug;
+                    ConnectionsManager.getInstance(mebVar.a).sendRequestTyped(tLMethod_payments_displayStarGift, new oc((byte) 0), new dyc() { // from class: xab
+                        @Override // dyc
+                        public final void a(Object obj, Object obj2) {
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                            boolean z6 = ((TLRPC.Bool) obj) instanceof TLRPC.TL_boolTrue;
+                            meb mebVar2 = meb.this;
+                            if (z6) {
+                                mebVar2.A3 = Boolean.valueOf(z5);
+                                return;
+                            }
+                            if (i2 != mebVar2.z3) {
+                                return;
+                            }
+                            mebVar2.r2(A12, mebVar2.A3.booleanValue());
+                            mebVar2.j().f0(tL_error != null ? tL_error.text : "NULL_ERROR", false);
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 28:
+                String u1 = mebVar.u1();
+                TL_stars.TL_starGiftUnique A13 = mebVar.A1();
+                xcb xcbVar = mebVar.S1;
+                xcbVar.getLocationInWindow(new int[2]);
+                g76 I = g76.I(xcbVar, mebVar.K0, view);
+                boolean z6 = (mebVar.A1() == null || !meb.G1(mebVar.a, km3.n(mebVar.A1().owner_id)) || !(mebVar.D2 instanceof pgb) || mebVar.C2 == null || mebVar.t1() == null) ? false : true;
+                TL_stars.SavedStarGift savedStarGift = mebVar.C2;
+                I.l((savedStarGift == null || !savedStarGift.pinned_to_top) ? R.drawable.msg_pin : R.drawable.msg_unpin, xo6.M0((savedStarGift == null || !savedStarGift.pinned_to_top) ? 2131749956 : 2131749751, null), new tab(mebVar, (byte) 17), z6);
+                I.l(R.drawable.outline_craft, xo6.M0(2131749668, null), new tab(mebVar, (byte) 24), mebVar.c1());
+                I.l(R.drawable.menu_edit_price, xo6.M0(2131750143, null), new tab(mebVar, (byte) 25), (mebVar.A1() == null || !meb.G1(mebVar.a, km3.n(mebVar.A1().owner_id)) || mebVar.A1().resell_amount == null || z98.B(mebVar.A1())) ? false : true);
+                I.l(R.drawable.msg_link, xo6.M0(2131751685, null), new obb(mebVar, u1, (byte) 5), u1 != null);
+                I.l(R.drawable.msg_share, xo6.M0(2131745012, null), new tab(mebVar, (byte) 26), u1 != null);
+                I.l(R.drawable.input_suggest_paid_24, xo6.M0(2131749532, null), new tab(mebVar, (byte) 27), mebVar.e1());
+                if (mebVar.j3 == null) {
+                    HashMap hashMap = g98.a;
+                    if (A13 != null && TextUtils.isEmpty(A13.owner_address) && A13.offer_min_stars > 0 && A13.owner_id != null) {
+                        z = true;
+                        I.l(R.drawable.input_suggest_paid_24, xo6.M0(2131749532, null), new tab(mebVar, (byte) 28), z);
+                        A1 = mebVar.A1();
+                        if (A1 == null && A1.theme_available) {
+                            long n = km3.n(A1.owner_id);
+                            j = 0;
+                            long n2 = km3.n(A1.host_id);
+                            if ((n > 0 && meb.G1(mebVar.a, n)) || (n2 > 0 && meb.G1(mebVar.a, n2))) {
+                                z2 = true;
+                                I.l(R.drawable.msg_colors, xo6.M0(2131749264, null), new tab(mebVar, b2), z2);
+                                boolean z7 = mebVar.g3 != null && mebVar.B2 && mebVar.C2 != null && meb.F1(mebVar.a, mebVar.R1);
+                                TL_stars.SavedStarGift savedStarGift2 = mebVar.C2;
+                                I.l((savedStarGift2 != null || savedStarGift2.unsaved) ? R.drawable.menu_show_on_profile : R.drawable.menu_hide_from_profile, xo6.M0((savedStarGift2 != null || savedStarGift2.unsaved) ? 2131749847 : 2131750067, null), new tab(mebVar, (byte) 13), z7);
+                                if (mebVar.g3 == null) {
+                                    if (mebVar.t1() != null) {
+                                        fi7 fi7Var = mebVar.E2;
+                                        if (fi7Var != null && (message = fi7Var.k) != null) {
+                                            TLRPC.MessageAction messageAction = message.action;
+                                            if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                                                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                                                if ((tL_messageActionStarGiftUnique.flags & 16) != 0) {
+                                                    TL_stars.StarGift starGift = tL_messageActionStarGiftUnique.gift;
+                                                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                                                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                                                        z4 = meb.G1(mebVar.a, km3.n(tL_starGiftUnique.owner_id));
+                                                        if (z4 && !z98.p(A13)) {
+                                                            z3 = true;
+                                                            I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new fcb(mebVar, b3), z3);
+                                                            I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new tab(mebVar, (byte) 18), mebVar.g3 == null || (mebVar.j3 == null && (mebVar.B2(A13) || mebVar.H1(A13))));
+                                                            I.l(R.drawable.menu_feature_paid, xo6.M0(2131749383, null), new tab(mebVar, (byte) 19), (mebVar.f1() || z98.p(A13)) ? false : true);
+                                                            I.l(R.drawable.menu_edit_price, xo6.M0(2131750143, null), new tab(mebVar, (byte) 20), !mebVar.f1() && z98.p(A13));
+                                                            I.l(R.drawable.msg_delete, xo6.M0(2131750313, null), new tab(mebVar, (byte) 21), !mebVar.f1() && z98.p(A13));
+                                                            I.l(R.drawable.msg_view_file, xo6.M0(2131749713, null), new tab(mebVar, (byte) 22), (mebVar.C2 == null || mebVar.p1() == j) ? false : true);
+                                                            I.m(R.drawable.msg_delete, new tab(mebVar, (byte) 23), xo6.M0(2131750097, null), mebVar.d1(), true);
+                                                            I.t = false;
+                                                            I.q0 = true;
+                                                            I.s = (short) 0;
+                                                            I.d0(r8[0] + mebVar.v0, -cn.M(2.0f));
+                                                            mebVar.x0(view, I, false);
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        TL_stars.SavedStarGift savedStarGift3 = mebVar.C2;
+                                        if (savedStarGift3 != null) {
+                                            TL_stars.StarGift starGift2 = savedStarGift3.gift;
+                                            if (starGift2 instanceof TL_stars.TL_starGiftUnique) {
+                                                tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift2;
+                                                z4 = meb.G1(mebVar.a, km3.n(tL_starGiftUnique.owner_id));
+                                                if (z4) {
+                                                    z3 = true;
+                                                    I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new fcb(mebVar, b3), z3);
+                                                    I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new tab(mebVar, (byte) 18), mebVar.g3 == null || (mebVar.j3 == null && (mebVar.B2(A13) || mebVar.H1(A13))));
+                                                    I.l(R.drawable.menu_feature_paid, xo6.M0(2131749383, null), new tab(mebVar, (byte) 19), (mebVar.f1() || z98.p(A13)) ? false : true);
+                                                    I.l(R.drawable.menu_edit_price, xo6.M0(2131750143, null), new tab(mebVar, (byte) 20), !mebVar.f1() && z98.p(A13));
+                                                    I.l(R.drawable.msg_delete, xo6.M0(2131750313, null), new tab(mebVar, (byte) 21), !mebVar.f1() && z98.p(A13));
+                                                    I.l(R.drawable.msg_view_file, xo6.M0(2131749713, null), new tab(mebVar, (byte) 22), (mebVar.C2 == null || mebVar.p1() == j) ? false : true);
+                                                    I.m(R.drawable.msg_delete, new tab(mebVar, (byte) 23), xo6.M0(2131750097, null), mebVar.d1(), true);
+                                                    I.t = false;
+                                                    I.q0 = true;
+                                                    I.s = (short) 0;
+                                                    I.d0(r8[0] + mebVar.v0, -cn.M(2.0f));
+                                                    mebVar.x0(view, I, false);
+                                                }
+                                            }
+                                        }
+                                        tL_starGiftUnique = mebVar.G2;
+                                        break;
+                                    }
+                                    z4 = false;
+                                    if (z4) {
+                                    }
+                                }
+                                z3 = false;
+                                I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new fcb(mebVar, b3), z3);
+                                I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new tab(mebVar, (byte) 18), mebVar.g3 == null || (mebVar.j3 == null && (mebVar.B2(A13) || mebVar.H1(A13))));
+                                I.l(R.drawable.menu_feature_paid, xo6.M0(2131749383, null), new tab(mebVar, (byte) 19), (mebVar.f1() || z98.p(A13)) ? false : true);
+                                I.l(R.drawable.menu_edit_price, xo6.M0(2131750143, null), new tab(mebVar, (byte) 20), !mebVar.f1() && z98.p(A13));
+                                I.l(R.drawable.msg_delete, xo6.M0(2131750313, null), new tab(mebVar, (byte) 21), !mebVar.f1() && z98.p(A13));
+                                I.l(R.drawable.msg_view_file, xo6.M0(2131749713, null), new tab(mebVar, (byte) 22), (mebVar.C2 == null || mebVar.p1() == j) ? false : true);
+                                I.m(R.drawable.msg_delete, new tab(mebVar, (byte) 23), xo6.M0(2131750097, null), mebVar.d1(), true);
+                                I.t = false;
+                                I.q0 = true;
+                                I.s = (short) 0;
+                                I.d0(r8[0] + mebVar.v0, -cn.M(2.0f));
+                                mebVar.x0(view, I, false);
+                            }
+                        } else {
+                            j = 0;
+                        }
+                        z2 = false;
+                        I.l(R.drawable.msg_colors, xo6.M0(2131749264, null), new tab(mebVar, b2), z2);
+                        if (mebVar.g3 != null) {
+                        }
+                        TL_stars.SavedStarGift savedStarGift22 = mebVar.C2;
+                        I.l((savedStarGift22 != null || savedStarGift22.unsaved) ? R.drawable.menu_show_on_profile : R.drawable.menu_hide_from_profile, xo6.M0((savedStarGift22 != null || savedStarGift22.unsaved) ? 2131749847 : 2131750067, null), new tab(mebVar, (byte) 13), z7);
+                        if (mebVar.g3 == null) {
+                        }
+                        z3 = false;
+                        I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new fcb(mebVar, b3), z3);
+                        I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new tab(mebVar, (byte) 18), mebVar.g3 == null || (mebVar.j3 == null && (mebVar.B2(A13) || mebVar.H1(A13))));
+                        I.l(R.drawable.menu_feature_paid, xo6.M0(2131749383, null), new tab(mebVar, (byte) 19), (mebVar.f1() || z98.p(A13)) ? false : true);
+                        I.l(R.drawable.menu_edit_price, xo6.M0(2131750143, null), new tab(mebVar, (byte) 20), !mebVar.f1() && z98.p(A13));
+                        I.l(R.drawable.msg_delete, xo6.M0(2131750313, null), new tab(mebVar, (byte) 21), !mebVar.f1() && z98.p(A13));
+                        I.l(R.drawable.msg_view_file, xo6.M0(2131749713, null), new tab(mebVar, (byte) 22), (mebVar.C2 == null || mebVar.p1() == j) ? false : true);
+                        I.m(R.drawable.msg_delete, new tab(mebVar, (byte) 23), xo6.M0(2131750097, null), mebVar.d1(), true);
+                        I.t = false;
+                        I.q0 = true;
+                        I.s = (short) 0;
+                        I.d0(r8[0] + mebVar.v0, -cn.M(2.0f));
+                        mebVar.x0(view, I, false);
+                    }
+                }
+                z = false;
+                I.l(R.drawable.input_suggest_paid_24, xo6.M0(2131749532, null), new tab(mebVar, (byte) 28), z);
+                A1 = mebVar.A1();
+                if (A1 == null) {
+                }
+                j = 0;
+                z2 = false;
+                I.l(R.drawable.msg_colors, xo6.M0(2131749264, null), new tab(mebVar, b2), z2);
+                if (mebVar.g3 != null) {
+                }
+                TL_stars.SavedStarGift savedStarGift222 = mebVar.C2;
+                I.l((savedStarGift222 != null || savedStarGift222.unsaved) ? R.drawable.menu_show_on_profile : R.drawable.menu_hide_from_profile, xo6.M0((savedStarGift222 != null || savedStarGift222.unsaved) ? 2131749847 : 2131750067, null), new tab(mebVar, (byte) 13), z7);
+                if (mebVar.g3 == null) {
+                }
+                z3 = false;
+                I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new fcb(mebVar, b3), z3);
+                I.l(R.drawable.menu_transfer, xo6.M0(2131749785, null), new tab(mebVar, (byte) 18), mebVar.g3 == null || (mebVar.j3 == null && (mebVar.B2(A13) || mebVar.H1(A13))));
+                I.l(R.drawable.menu_feature_paid, xo6.M0(2131749383, null), new tab(mebVar, (byte) 19), (mebVar.f1() || z98.p(A13)) ? false : true);
+                I.l(R.drawable.menu_edit_price, xo6.M0(2131750143, null), new tab(mebVar, (byte) 20), !mebVar.f1() && z98.p(A13));
+                I.l(R.drawable.msg_delete, xo6.M0(2131750313, null), new tab(mebVar, (byte) 21), !mebVar.f1() && z98.p(A13));
+                I.l(R.drawable.msg_view_file, xo6.M0(2131749713, null), new tab(mebVar, (byte) 22), (mebVar.C2 == null || mebVar.p1() == j) ? false : true);
+                I.m(R.drawable.msg_delete, new tab(mebVar, (byte) 23), xo6.M0(2131750097, null), mebVar.d1(), true);
+                I.t = false;
+                I.q0 = true;
+                I.s = (short) 0;
+                I.d0(r8[0] + mebVar.v0, -cn.M(2.0f));
+                mebVar.x0(view, I, false);
+                break;
+            default:
+                mebVar.T1(true);
+                break;
         }
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        jmc jmcVar;
-        if ((i == xw7.C3 || i == xw7.E3) && (jmcVar = this.S1) != null) {
-            jmcVar.O(true);
-        }
-    }
-
-    @Override // ry0, android.app.Dialog
-    public final void show() {
-        ps1 ps1Var;
-        e R = LaunchActivity.R();
-        if (R instanceof zv1) {
-            zv1 zv1Var = (zv1) R;
-            if (zv1Var.V7() && (ps1Var = zv1Var.b0) != null) {
-                ps1Var.V();
-            }
-        }
-        super.show();
     }
 }

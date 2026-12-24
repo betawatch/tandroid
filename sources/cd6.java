@@ -1,59 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cd6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jd6 b;
-    public final /* synthetic */ String c;
+import android.content.DialogInterface;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ cd6(jd6 jd6Var, String str, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cd6 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+
+    public /* synthetic */ cd6(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = jd6Var;
-        this.c = str;
+        this.b = launchActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        String str = this.c;
-        jd6 jd6Var = this.b;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    jd6Var.y("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    jd6Var.y("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    jd6Var.y("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    jd6Var.y("fingerprintRow");
-                    break;
-                }
+                String str = LaunchActivity.J1;
+                launchActivity.D1 = false;
                 break;
             case 1:
-                if (jd6Var.a()) {
-                    jd6Var.x(str);
-                    break;
-                }
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    jd6Var.y("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    jd6Var.y("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    jd6Var.y("emailRow");
-                    break;
-                }
+                String str2 = LaunchActivity.J1;
+                cn.h3(new zc6(launchActivity, b2), 30000L);
                 break;
             default:
-                jd6Var.x(str);
+                String str3 = LaunchActivity.J1;
+                cn.h3(new zc6(launchActivity, (byte) 1), 30000L);
                 break;
         }
     }

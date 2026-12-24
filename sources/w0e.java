@@ -1,34 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class w0e extends d1e {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ d1e w;
+import j$.util.Objects;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w0e(d1e d1eVar, int i, int i2) {
-        super((byte) 4);
-        this.w = d1eVar;
-        this.r = i;
-        this.s = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class w0e extends mzd {
+    public static final w0e w = new w0e(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public w0e(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        vjf.a(i, this.s);
-        return this.w.get(i + this.r);
+        dzf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // oid
+    @Override // mzd, esd
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // esd
     public final int q() {
-        return this.w.s() + this.r + this.s;
+        return this.s;
     }
 
-    @Override // oid
+    @Override // esd
     public final int s() {
-        return this.w.s() + this.r;
+        return 0;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -36,16 +46,8 @@ public final class w0e extends d1e {
         return this.s;
     }
 
-    @Override // oid
+    @Override // esd
     public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // d1e, java.util.List
-    /* renamed from: z */
-    public final d1e subList(int i, int i2) {
-        vjf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        return this.r;
     }
 }

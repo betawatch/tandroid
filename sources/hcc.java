@@ -1,67 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hcc extends qe3 {
-    public Runnable F;
-    public int G;
-    public final /* synthetic */ scc H;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hcc implements i45 {
+    public static final hcc a;
+    private static final fra descriptor;
 
-    public hcc(scc sccVar) {
-        this.H = sccVar;
+    static {
+        hcc hccVar = new hcc();
+        a = hccVar;
+        vx8 vx8Var = new vx8("com.google.firebase.sessions.Time", hccVar, 3);
+        vx8Var.j("ms", false);
+        vx8Var.j("us", true);
+        vx8Var.j("seconds", true);
+        descriptor = vx8Var;
     }
 
-    @Override // qe3
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                bm.r(runnable);
-                this.F = null;
+    @Override // i45
+    public final ia6[] a() {
+        lv6 lv6Var = lv6.a;
+        return new ia6[]{lv6Var, lv6Var, lv6Var};
+    }
+
+    @Override // ia6
+    public final void b(u50 u50Var, Object obj) {
+        jcc jccVar = (jcc) obj;
+        jccVar.getClass();
+        fra fraVar = descriptor;
+        u50 a2 = u50Var.a(fraVar);
+        long j = jccVar.a;
+        long j2 = jccVar.c;
+        long j3 = jccVar.b;
+        a2.f(fraVar, 0, j);
+        if (a2.p(fraVar) || j3 != j * 1000) {
+            a2.f(fraVar, 1, j3);
+        }
+        if (a2.p(fraVar) || j2 != j / 1000) {
+            a2.f(fraVar, 2, j2);
+        }
+        a2.l(fraVar);
+    }
+
+    @Override // ia6
+    public final Object c(u8g u8gVar) {
+        fra fraVar = descriptor;
+        u8g a2 = u8gVar.a(fraVar);
+        int i = 0;
+        long j = 0;
+        long j2 = 0;
+        long j3 = 0;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(fraVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                j = a2.h(fraVar, 0);
+                i |= 1;
+            } else if (b == 1) {
+                j2 = a2.h(fraVar, 1);
+                i |= 2;
+            } else {
+                if (b != 2) {
+                    throw new z96(b);
+                }
+                j3 = a2.h(fraVar, 2);
+                i |= 4;
             }
         }
+        a2.o(fraVar);
+        return new jcc(i, j, j2, j3);
     }
 
-    @Override // qe3
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.F = null;
-        }
-        gcc gccVar = new gcc(this, (byte) 0);
-        this.F = gccVar;
-        bm.g3(gccVar);
-    }
-
-    @Override // qe3, li9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        gcc gccVar = new gcc(this, (byte) 1);
-        this.F = gccVar;
-        bm.g3(gccVar);
-    }
-
-    @Override // qe3
-    public final void z(cj9 cj9Var) {
-        scc sccVar = this.H;
-        pcc pccVar = sccVar.d1;
-        if (pccVar == cj9Var.a) {
-            pccVar.setTranslationX(0.0f);
-            ybc ybcVar = sccVar.P;
-            if (ybcVar != null) {
-                ybcVar.G.clear();
-            }
-            pcc pccVar2 = sccVar.d1;
-            if (vu8.B(pccVar2)) {
-                pccVar2.setTopicIcon(pccVar2.c5);
-            }
-            sccVar.d1 = null;
-        }
+    @Override // ia6
+    public final fra d() {
+        return descriptor;
     }
 }

@@ -1,64 +1,23 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ss extends BroadcastReceiver {
-    public final /* synthetic */ byte a;
+public final class ss extends ew6 {
+    public final /* synthetic */ ts e;
 
-    public /* synthetic */ ss(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ss(ts tsVar) {
+        super(tsVar);
+        this.e = tsVar;
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        switch (this.a) {
-            case 0:
-                try {
-                    a.c = a.e.getActiveNetworkInfo();
-                } catch (Throwable unused) {
-                }
-                boolean p = a.p();
-                for (int i = 0; i < 4; i++) {
-                    ConnectionsManager.getInstance(i).checkConnection();
-                    uf4.K.b(new ync((byte) 17, uf4.I(i), p));
-                }
-                break;
-            case 1:
-                nf6.h(intent);
-                break;
-            case 2:
-                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.y().P(MediaController.y().v0, true);
-                    break;
-                }
-                break;
-            case 3:
-                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
-                    if (l21.a) {
-                        zf4.b("screen off");
-                    }
-                    ConnectionsManager.getInstance(znc.t0).setAppPaused(true, true);
-                    a.w = false;
-                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
-                    if (l21.a) {
-                        zf4.b("screen on");
-                    }
-                    ConnectionsManager.getInstance(znc.t0).setAppPaused(false, true);
-                    a.w = true;
-                }
-                xw7.e().k(xw7.S4, new Object[0]);
-                break;
-            default:
-                Utilities.d.b(new ft6((byte) 27));
-                break;
-        }
+    @Override // ew6, rs
+    public final void S(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    }
+
+    @Override // ew6, rs
+    public final void b(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
     }
 }

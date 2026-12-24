@@ -1,43 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class o4e {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
-            }
-            b4Var.b = w3Var2;
-            return true;
-        }
-    }
+public final class o4e {
+    public static final sr6 c = new sr6("MediaRouterOPTListener", null);
+    public final p6e a;
+    public final rq9 b;
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    public o4e(p6e p6eVar) {
+        zkf.h(p6eVar);
+        this.a = p6eVar;
+        this.b = new rq9(Looper.getMainLooper(), (byte) 3);
     }
 }

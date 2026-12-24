@@ -1,46 +1,16 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dza {
-    public final long a;
-    public final long b;
-    public final int c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class dza extends sb9 {
+    public final /* synthetic */ a2b e0;
 
-    public dza(long j, int i, long j2) {
-        vaf.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dza.class == obj.getClass()) {
-            dza dzaVar = (dza) obj;
-            if (this.a == dzaVar.a && this.b == dzaVar.b && this.c == dzaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = spc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = vu8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dza(a2b a2bVar, e eVar, Context context, int i, long j, h8c h8cVar, ko0 ko0Var) {
+        super(eVar, context, i, j, h8cVar, ko0Var);
+        this.e0 = a2bVar;
     }
 }

@@ -1,13 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gca extends TLRPC.Document {
-    public final CharSequence a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class gca {
+    public final String a;
 
-    public gca(CharSequence charSequence) {
-        this.a = charSequence;
+    public gca(String str) {
+        this.a = str;
     }
+
+    public String a() {
+        return xo6.M0(2131742989, null);
+    }
+
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

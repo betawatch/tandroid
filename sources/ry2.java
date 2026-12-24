@@ -1,75 +1,56 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ry2 implements l18, gf9 {
-    public final /* synthetic */ fz2 a;
+public final /* synthetic */ class ry2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bz2 b;
+    public final /* synthetic */ TLRPC.User c;
 
-    public /* synthetic */ ry2(fz2 fz2Var) {
-        this.a = fz2Var;
+    public /* synthetic */ ry2(bz2 bz2Var, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = bz2Var;
+        this.c = user;
     }
 
-    @Override // gf9
-    public final boolean B() {
-        return false;
-    }
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        this.a.q = bm.J0(bhdVar, false);
-        return bhdVar;
-    }
-
-    @Override // gf9
-    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
-        if (vf9Var != null) {
-            fz2 fz2Var = this.a;
-            u73 reactionsWindow = fz2Var.P.getReactionsWindow();
-            boolean contains = fz2Var.o.contains(vf9Var.f);
-            ArrayList arrayList = fz2Var.o;
-            if (!contains) {
-                arrayList.add(vf9Var.f);
-                if (fz2Var.o.size() > 7) {
-                    fz2Var.o.remove(0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        byte b = this.a;
+        TLRPC.User user = this.c;
+        bz2 bz2Var = this.b;
+        switch (b) {
+            case 0:
+                if (user != null && bz2Var.Q == null && bz2Var.R == null) {
+                    if (user.phone == null && (str = bz2Var.P) != null) {
+                        user.phone = ao8.i(str, false);
+                    }
+                    bz2Var.b.setText(user.first_name);
+                    u04 u04Var = bz2Var.b.d;
+                    u04Var.setSelection(u04Var.length());
+                    bz2Var.c.setText(user.last_name);
                 }
-            } else if (arrayList.size() <= 1) {
-                return;
-            } else {
-                fz2Var.o.remove(vf9Var.f);
-            }
-            fz2Var.P.setSelectedEmojis(fz2Var.o);
-            if (reactionsWindow != null) {
-                q73 q73Var = reactionsWindow.m;
-                fz2Var.P.m(null, null, false);
-                if (q73Var != null) {
-                    q73Var.setSelectedReactions(fz2Var.o);
-                    q73Var.setRecentReactions(fz2Var.P.W);
+                TLRPC.UserFull b2 = bz2Var.getMessagesController().b2(bz2Var.L);
+                if (b2 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = b2.note;
+                    v04 v04Var = bz2Var.d;
+                    if (tL_textWithEntities != null) {
+                        v04Var.setText(tL_textWithEntities);
+                    } else {
+                        v04Var.setText("");
+                    }
                 }
-                reactionsWindow.d();
-            }
+                if (bz2Var.N) {
+                    bz2Var.d.d.requestFocus();
+                    cn.I3(bz2Var.d.d);
+                    break;
+                }
+                break;
+            default:
+                bz2Var.k0(user);
+                break;
         }
-    }
-
-    @Override // gf9
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // gf9
-    public final boolean p() {
-        return false;
-    }
-
-    @Override // gf9
-    public final void y() {
-    }
-
-    @Override // gf9
-    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

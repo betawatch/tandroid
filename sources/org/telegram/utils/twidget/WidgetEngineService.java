@@ -21,43 +21,43 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new g40((byte) 11));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new q50((byte) 10));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
     public final n a = new n(this);
 
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(oed oedVar, String str) {
+    public static byte[] c(red redVar, String str) {
         if (str.contains("..") || str.startsWith("/")) {
-            vi6.i("Invalid bundle path");
+            wo6.j("Invalid bundle path");
             return null;
         }
-        InputStream a = oedVar.a("WidgetJS/".concat(str));
+        InputStream b2 = redVar.b("WidgetJS/".concat(str));
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             byte[] bArr = new byte[TLObject.FLAG_14];
             while (true) {
-                int read = a.read(bArr);
+                int read = b2.read(bArr);
                 if (read == -1) {
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
-                    a.close();
+                    b2.close();
                     return byteArray;
                 }
                 byteArrayOutputStream.write(bArr, 0, read);
             }
         } catch (Throwable th) {
-            if (a != null) {
+            if (b2 != null) {
                 try {
-                    a.close();
+                    b2.close();
                 } catch (Throwable th2) {
                     th.addSuppressed(th2);
                 }
@@ -101,16 +101,15 @@ public class WidgetEngineService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public static native void exitNow(int i);
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static void f(String str) {
         SystemClock.uptimeMillis();
         if (!WidgetSandboxNative.available()) {
-            cub.b("libtwidget is missing");
+            w5c.h("libtwidget is missing");
             return;
         }
         ZipFile zipFile = new ZipFile(str);
         try {
-            g(new oed(zipFile, 0 == true ? 1 : 0));
+            g(new red(zipFile, (byte) 5));
             zipFile.close();
             String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
             for (int i = 0; i < 6; i++) {
@@ -126,10 +125,10 @@ public class WidgetEngineService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String g(oed oedVar) {
+    public static synchronized String g(red redVar) {
         String[] strArr;
         int i;
-        oed oedVar2 = oedVar;
+        red redVar2 = redVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -137,11 +136,11 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream a = oedVar2.a("manifest.txt");
+                    InputStream b2 = redVar2.b("manifest.txt");
                     try {
-                        String a2 = lfd.a(a);
-                        a.close();
-                        String[] split = a2.split("\n");
+                        String a = cpd.a(b2);
+                        b2.close();
+                        String[] split = a.split("\n");
                         int length = split.length;
                         byte[] bArr = null;
                         byte[] bArr2 = null;
@@ -154,7 +153,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(oedVar2, split2[1]);
+                                byte[] c2 = c(redVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -185,14 +184,14 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            oedVar2 = oedVar;
+                            redVar2 = redVar;
                             split = strArr;
                             length = i;
                         }
                         if (bArr == null || bArr2 == null) {
                             throw new IllegalStateException("Widget bundles are missing");
                         }
-                        byte[] digest2 = MessageDigest.getInstance("SHA-256").digest(a2.getBytes(StandardCharsets.UTF_8));
+                        byte[] digest2 = MessageDigest.getInstance("SHA-256").digest(a.getBytes(StandardCharsets.UTF_8));
                         StringBuilder sb2 = new StringBuilder("assets:");
                         for (int i4 = 0; i4 < 12; i4++) {
                             sb2.append(String.format("%02x", Integer.valueOf(digest2[i4] & 255)));
@@ -219,7 +218,6 @@ public class WidgetEngineService extends Service {
         if (!WidgetSandboxNative.available()) {
             return this.a;
         }
-        byte b2 = 1;
         boolean z = Build.VERSION.SDK_INT < 29 || intent.getBooleanExtra("shared", true);
         AssetManager assets = getAssets();
         synchronized (WidgetEngineService.class) {
@@ -227,10 +225,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                vwd.a();
+                k6e.a();
                 d.prestartCoreThread();
                 try {
-                    g(new oed(assets, b2));
+                    g(new red(assets, (byte) 6));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }

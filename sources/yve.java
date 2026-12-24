@@ -1,23 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yve implements m08 {
-    public static final yve a = new yve();
-    public static final pe4 b = new pe4("detectorOptions", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("errorCodes", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("totalInitializationMs", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 e = new pe4("loggingInitializationMs", o40.o(m0c.q(q3e.class, new i2e(4))));
-    public static final pe4 f = new pe4("otherErrors", o40.o(m0c.q(q3e.class, new i2e(5))));
+import java.util.ListIterator;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        egf egfVar = (egf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, egfVar.a);
-        n08Var.a(c, egfVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, null);
-        n08Var.a(f, null);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yve extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final kwe d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yve(kwe kweVar, int i) {
+        super((byte) 12);
+        int size = kweVar.size();
+        xuf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = kweVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ff5.o();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ff5.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

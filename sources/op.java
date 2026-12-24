@@ -1,205 +1,389 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorInflater;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.AnimatedVectorDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.os.Parcelable;
+import android.os.Build;
 import android.util.AttributeSet;
-import android.widget.CompoundButton;
-import android.widget.TextView;
-import java.util.Iterator;
-import java.util.Map;
+import android.util.Xml;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class op {
-    public Parcelable a;
-    public Object b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public final Object f;
+public final class op extends ku2 implements Animatable {
+    public final Context d;
+    public final lp e = new lp(this, (byte) 0);
+    public final mp c = new mp();
 
-    public /* synthetic */ op(TextView textView) {
-        this.a = null;
-        this.b = null;
-        this.c = false;
-        this.d = false;
-        this.f = textView;
+    public op(Context context) {
+        this.d = context;
     }
 
-    public final void a() {
-        CompoundButton compoundButton = (CompoundButton) this.f;
-        Drawable buttonDrawable = compoundButton.getButtonDrawable();
-        if (buttonDrawable != null) {
-            if (this.c || this.d) {
-                Drawable mutate = buttonDrawable.mutate();
-                if (this.c) {
-                    mutate.setTintList((ColorStateList) this.a);
-                }
-                if (this.d) {
-                    mutate.setTintMode((PorterDuff.Mode) this.b);
-                }
-                if (mutate.isStateful()) {
-                    mutate.setState(compoundButton.getDrawableState());
-                }
-                compoundButton.setButtonDrawable(mutate);
-            }
+    @Override // ku2, android.graphics.drawable.Drawable
+    public final void applyTheme(Resources.Theme theme) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.applyTheme(theme);
         }
     }
 
-    public final void b() {
-        np npVar = (np) this.f;
-        Drawable checkMarkDrawable = npVar.getCheckMarkDrawable();
-        if (checkMarkDrawable != null) {
-            if (this.c || this.d) {
-                Drawable mutate = checkMarkDrawable.mutate();
-                if (this.c) {
-                    mutate.setTintList((ColorStateList) this.a);
-                }
-                if (this.d) {
-                    mutate.setTintMode((PorterDuff.Mode) this.b);
-                }
-                if (mutate.isStateful()) {
-                    mutate.setState(npVar.getDrawableState());
-                }
-                npVar.setCheckMarkDrawable(mutate);
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final boolean canApplyTheme() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.canApplyTheme();
+        }
+        return false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.draw(canvas);
+            return;
+        }
+        mp mpVar = this.c;
+        mpVar.a.draw(canvas);
+        if (mpVar.b.isStarted()) {
+            invalidateSelf();
         }
     }
 
-    public final Bundle c(String str) {
-        if (!this.d) {
-            cub.b("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getAlpha() : this.c.a.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getChangingConfigurations() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.getChangingConfigurations();
+        }
+        int changingConfigurations = super.getChangingConfigurations();
+        this.c.getClass();
+        return changingConfigurations;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getColorFilter() : this.c.a.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        if (((Drawable) this.b) == null || Build.VERSION.SDK_INT < 24) {
             return null;
         }
-        Bundle bundle = (Bundle) this.a;
-        if (bundle == null) {
-            return null;
-        }
-        Bundle bundle2 = bundle.getBundle(str);
-        Bundle bundle3 = (Bundle) this.a;
-        if (bundle3 != null) {
-            bundle3.remove(str);
-        }
-        Bundle bundle4 = (Bundle) this.a;
-        if (bundle4 != null && !bundle4.isEmpty()) {
-            return bundle2;
-        }
-        this.a = null;
-        return bundle2;
+        return new np(((Drawable) this.b).getConstantState());
     }
 
-    public final o4a d() {
-        String str;
-        o4a o4aVar;
-        Iterator it = ((h3a) this.f).iterator();
-        do {
-            d3a d3aVar = (d3a) it;
-            if (!d3aVar.hasNext()) {
-                return null;
-            }
-            Map.Entry entry = (Map.Entry) d3aVar.next();
-            entry.getClass();
-            str = (String) entry.getKey();
-            o4aVar = (o4a) entry.getValue();
-        } while (!ry5.a(str, "androidx.lifecycle.internal.SavedStateHandlesProvider"));
-        return o4aVar;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getIntrinsicHeight() : this.c.a.getIntrinsicHeight();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x005a A[Catch: all -> 0x0079, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0068 A[Catch: all -> 0x0079, TRY_LEAVE, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
+    }
+
+    @Override // ku2, android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x012b, code lost:
+    
+        r0 = r8.b;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x012d, code lost:
+    
+        if (r0 != null) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x012f, code lost:
+    
+        r0 = new android.animation.AnimatorSet();
+        r8.b = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0136, code lost:
+    
+        r0.playTogether(r8.c);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x013b, code lost:
+    
+        return;
+     */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void e(AttributeSet attributeSet, int i) {
-        int resourceId;
-        int resourceId2;
-        CompoundButton compoundButton = (CompoundButton) this.f;
-        Context context = compoundButton.getContext();
-        int[] iArr = wc9.m;
-        on9 G = on9.G(context, attributeSet, iArr, i);
-        TypedArray typedArray = (TypedArray) G.c;
-        cvc.k(compoundButton, compoundButton.getContext(), iArr, attributeSet, (TypedArray) G.c, i);
-        try {
-            if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
-                try {
-                    compoundButton.setButtonDrawable(q5e.a(compoundButton.getContext(), resourceId2));
-                } catch (Resources.NotFoundException unused) {
+    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        XmlResourceParser animation;
+        Animator a;
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+            return;
+        }
+        int eventType = xmlPullParser.getEventType();
+        int i = 1;
+        int depth = xmlPullParser.getDepth() + 1;
+        while (true) {
+            mp mpVar = this.c;
+            if (eventType == i || (xmlPullParser.getDepth() < depth && eventType == 3)) {
+                break;
+            }
+            if (eventType == 2) {
+                String name = xmlPullParser.getName();
+                XmlResourceParser xmlResourceParser = null;
+                if ("animated-vector".equals(name)) {
+                    TypedArray d = pqf.d(resources, theme, attributeSet, lg0.f);
+                    int resourceId = d.getResourceId(0, 0);
+                    if (resourceId != 0) {
+                        mzc c = mzc.c(resources, resourceId, theme);
+                        c.h = false;
+                        c.setCallback(this.e);
+                        mzc mzcVar = mpVar.a;
+                        if (mzcVar != null) {
+                            mzcVar.setCallback(null);
+                        }
+                        mpVar.a = c;
+                    }
+                    d.recycle();
+                } else if ("target".equals(name)) {
+                    TypedArray obtainAttributes = resources.obtainAttributes(attributeSet, lg0.g);
+                    String string = obtainAttributes.getString(0);
+                    int resourceId2 = obtainAttributes.getResourceId(i, 0);
+                    if (resourceId2 != 0) {
+                        Context context = this.d;
+                        if (context == null) {
+                            obtainAttributes.recycle();
+                            w5c.h("Context can't be null when inflating animators");
+                            return;
+                        }
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            a = AnimatorInflater.loadAnimator(context, resourceId2);
+                        } else {
+                            Resources resources2 = context.getResources();
+                            Resources.Theme theme2 = context.getTheme();
+                            try {
+                                try {
+                                    animation = resources2.getAnimation(resourceId2);
+                                } catch (Throwable th) {
+                                    th = th;
+                                }
+                                try {
+                                    a = zee.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    animation.close();
+                                } catch (IOException e) {
+                                    e = e;
+                                    Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
+                                    notFoundException.initCause(e);
+                                    throw notFoundException;
+                                } catch (XmlPullParserException e2) {
+                                    e = e2;
+                                    Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
+                                    notFoundException2.initCause(e);
+                                    throw notFoundException2;
+                                } catch (Throwable th2) {
+                                    th = th2;
+                                    xmlResourceParser = animation;
+                                    if (xmlResourceParser != null) {
+                                        xmlResourceParser.close();
+                                    }
+                                    throw th;
+                                }
+                            } catch (IOException e3) {
+                                e = e3;
+                            } catch (XmlPullParserException e4) {
+                                e = e4;
+                            }
+                        }
+                        a.setTarget(mpVar.a.c.b.o.get(string));
+                        if (mpVar.c == null) {
+                            mpVar.c = new ArrayList();
+                            mpVar.d = new ru(0);
+                        }
+                        mpVar.c.add(a);
+                        mpVar.d.put(a, string);
+                    }
+                    obtainAttributes.recycle();
+                } else {
+                    continue;
                 }
-                if (typedArray.hasValue(2)) {
-                    compoundButton.setButtonTintList(G.s(2));
-                }
-                if (typedArray.hasValue(3)) {
-                    compoundButton.setButtonTintMode(fu3.b(typedArray.getInt(3, -1), null));
-                }
             }
-            if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
-                compoundButton.setButtonDrawable(q5e.a(compoundButton.getContext(), resourceId));
-            }
-            if (typedArray.hasValue(2)) {
-            }
-            if (typedArray.hasValue(3)) {
-            }
-        } finally {
-            G.M();
+            eventType = xmlPullParser.next();
+            i = 1;
         }
     }
 
-    public final void f(String str, o4a o4aVar) {
-        Object obj;
-        o4aVar.getClass();
-        h3a h3aVar = (h3a) this.f;
-        e3a c = h3aVar.c(str);
-        if (c != null) {
-            obj = c.b;
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isAutoMirrored() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.isAutoMirrored() : this.c.a.isAutoMirrored();
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final boolean isRunning() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? ((AnimatedVectorDrawable) drawable).isRunning() : this.c.b.isRunning();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.isStateful() : this.c.a.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable mutate() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.mutate();
+        }
+        return this;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setBounds(rect);
         } else {
-            e3a e3aVar = new e3a(str, o4aVar);
-            h3aVar.d++;
-            e3a e3aVar2 = h3aVar.b;
-            if (e3aVar2 == null) {
-                h3aVar.a = e3aVar;
-                h3aVar.b = e3aVar;
-            } else {
-                e3aVar2.c = e3aVar;
-                e3aVar.d = e3aVar2;
-                h3aVar.b = e3aVar;
-            }
-            obj = null;
-        }
-        if (((o4a) obj) == null) {
-            return;
-        }
-        vi6.i("SavedStateProvider with the given key is already registered");
-    }
-
-    public final void g() {
-        if (!this.e) {
-            cub.b("Can not perform this action after onSaveInstanceState");
-            return;
-        }
-        wg9 wg9Var = (wg9) this.b;
-        if (wg9Var == null) {
-            wg9Var = new wg9(this);
-        }
-        this.b = wg9Var;
-        try {
-            s96.class.getDeclaredConstructor(null);
-            wg9 wg9Var2 = (wg9) this.b;
-            if (wg9Var2 != null) {
-                wg9Var2.a.add(s96.class.getName());
-            }
-        } catch (NoSuchMethodException e) {
-            throw new IllegalArgumentException("Class " + s96.class.getSimpleName() + " must have default constructor in order to be automatically recreated", e);
+            this.c.a.setBounds(rect);
         }
     }
 
-    public op() {
-        this.f = new h3a();
-        this.e = true;
+    @Override // ku2, android.graphics.drawable.Drawable
+    public final boolean onLevelChange(int i) {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
+    }
+
+    @Override // ku2, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        } else {
+            this.c.a.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAutoMirrored(boolean z) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setAutoMirrored(z);
+        } else {
+            this.c.a.setAutoMirrored(z);
+        }
+    }
+
+    @Override // ku2, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        } else {
+            this.c.a.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTint(int i) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTint(i);
+        } else {
+            this.c.a.setTint(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintList(ColorStateList colorStateList) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTintList(colorStateList);
+        } else {
+            this.c.a.setTintList(colorStateList);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintMode(PorterDuff.Mode mode) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTintMode(mode);
+        } else {
+            this.c.a.setTintMode(mode);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setVisible(boolean z, boolean z2) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.setVisible(z, z2);
+        }
+        this.c.a.setVisible(z, z2);
+        return super.setVisible(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void start() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            ((AnimatedVectorDrawable) drawable).start();
+            return;
+        }
+        mp mpVar = this.c;
+        if (mpVar.b.isStarted()) {
+            return;
+        }
+        mpVar.b.start();
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void stop() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            ((AnimatedVectorDrawable) drawable).stop();
+        } else {
+            this.c.b.end();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
+        inflate(resources, xmlPullParser, attributeSet, null);
     }
 }

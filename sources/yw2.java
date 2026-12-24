@@ -1,43 +1,15 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class yw2 extends si9 {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ ContactsActivity c;
+public final class yw2 extends uw2 {
+    public float d;
 
-    public yw2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
-    }
-
-    @Override // si9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i != 1) {
-            this.b = false;
-            return;
-        }
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.E && contactsActivity.y) {
-            bm.x1(contactsActivity.getParentActivity().getCurrentFocus());
-        }
-        this.b = true;
-    }
-
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s == null || contactsActivity.E) {
-            return;
-        }
-        boolean z = i2 > 0;
-        if (i2 != 0 && this.a && (z || this.b)) {
-            contactsActivity.w = !z;
-            contactsActivity.e0();
-        }
-        this.a = true;
+    public final zw2 u(ix2 ix2Var) {
+        float f = this.d;
+        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
+        zw2 zw2Var = new zw2(s(), this.a, this.d);
+        q(ix2Var, zw2Var);
+        return zw2Var;
     }
 }

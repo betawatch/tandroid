@@ -1,29 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class op4 implements rv3 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ c63 b;
+public final class op4 {
+    public long a;
+    public int b;
 
-    public op4(c63 c63Var, ArrayList arrayList) {
-        this.b = c63Var;
-        this.a = arrayList;
+    public op4(int i, long j) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // rv3
-    public final void a(l1b l1bVar, boolean z, float f, float f2) {
-        ArrayList arrayList = l1bVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(l1bVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+        if (obj != null && op4.class == obj.getClass()) {
+            op4 op4Var = (op4) obj;
+            if (this.a == op4Var.a && this.b == op4Var.b) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

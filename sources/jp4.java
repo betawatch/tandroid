@@ -1,63 +1,29 @@
 // default package
 
-import android.widget.ImageView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jp4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tp4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jp4 extends pt4 {
+    public final /* synthetic */ byte b0;
+    public final /* synthetic */ Object c0;
 
-    public /* synthetic */ jp4(tp4 tp4Var, byte b) {
-        this.a = b;
-        this.b = tp4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jp4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.b0 = b;
+        this.c0 = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        tp4 tp4Var = this.b;
+    @Override // pt4
+    public final int getColumnsCount() {
+        byte b = this.b0;
+        Object obj = this.c0;
         switch (b) {
             case 0:
-                ImageView imageView = tp4Var.n;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    tp4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 1:
-                ImageView imageView2 = tp4Var.n;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    tp4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 2:
-                if (tp4Var.b() && tp4Var.c()) {
-                    float f = tp4Var.S[0];
-                    if (tp4Var.b.E(f >= ((float) tp4Var.A) * 0.5f, f, tp4Var.J) && !tp4Var.x) {
-                        tp4Var.x = true;
-                        tp4Var.q(true);
-                        if (!tp4Var.z) {
-                            tp4Var.z = true;
-                            bm.h3(tp4Var.V, 1500L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                bm.g3(new jp4(tp4Var, objArr == true ? 1 : 0));
-                break;
+                return ((xp4) obj).s;
             default:
-                tp4Var.getClass();
-                bm.g3(new jp4(tp4Var, b2));
-                break;
+                return ((vp4) obj).d.s;
         }
     }
 }

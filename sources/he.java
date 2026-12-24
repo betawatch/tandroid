@@ -1,70 +1,62 @@
 // default package
 
-import android.view.animation.Animation;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class he implements Animation.AnimationListener {
+public final /* synthetic */ class he implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ he(Object obj, byte b) {
+    public /* synthetic */ he(View view, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = view;
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                ((je) obj).o1.setAlpha(0.0f);
+                if (view instanceof i7c) {
+                    i7c i7cVar = (i7c) view;
+                    if (!i7cVar.a) {
+                        i7cVar.a = true;
+                        i7cVar.invalidate();
+                        break;
+                    }
+                }
                 break;
             case 1:
-                ((gq4) obj).f.post(new mn4(this, (byte) 4));
+                view.setBackgroundDrawable(null);
+                break;
+            case 2:
+            case 4:
+                view.callOnClick();
+                break;
+            case 3:
+                view.performClick();
+                break;
+            case 5:
+                view.invalidate();
+                break;
+            case 6:
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
+                break;
+            case 7:
+                yxa.J(0);
+                ((b7c) view).c.c(xo6.M0(2131743847, null), true, true);
+                break;
+            case 8:
+                yxa.J(1);
+                ((b7c) view).c.c(xo6.M0(2131743846, null), true, true);
                 break;
             default:
-                g37 g37Var = ((e37) obj).x;
-                g37Var.P = false;
-                g37Var.o();
+                yxa.J(2);
+                ((b7c) view).c.c(xo6.M0(2131743845, null), true, true);
                 break;
         }
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                gq4 gq4Var = (gq4) obj;
-                gq4Var.i.setEnabled(false);
-                gq4Var.g.setVisibility(0);
-                gq4Var.h.setVisibility(0);
-                break;
-            default:
-                ((e37) obj).x.P = true;
-                break;
-        }
-    }
-
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
     }
 }

@@ -1,26 +1,29 @@
 // default package
 
-import android.content.Context;
+import org.telegram.messenger.video.VideoAds;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class b0d extends qzb {
-    public final /* synthetic */ c0d M;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b0d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoAds b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b0d(c0d c0dVar, Context context) {
-        super(context);
-        this.M = c0dVar;
+    public /* synthetic */ b0d(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
     }
 
-    @Override // qzb, org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.M.b();
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                videoAds.showPremium();
+                break;
+            default:
+                videoAds.show();
+                break;
+        }
     }
 }

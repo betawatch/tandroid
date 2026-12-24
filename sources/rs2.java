@@ -1,58 +1,64 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rs2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ys2 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class rs2 extends k11 {
+    public final il2 R1;
+    public suc S1;
 
-    public /* synthetic */ rs2(ys2 ys2Var, byte b) {
-        this.a = b;
-        this.b = ys2Var;
+    public rs2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super(2, 0, (h8c) null, context, false);
+        this.D1 = cn.M(30.0f);
+        uo9 uo9Var = this.m1;
+        int i = this.v0;
+        uo9Var.setPadding(i, 0, i, cn.M(130.0f) + cn.n);
+        this.m1.setClipToPadding(false);
+        f81 f81Var = new f81(this.K0, context, true);
+        f81Var.setText(xo6.M0(2131752532, null));
+        f81Var.e();
+        f81Var.f();
+        f81Var.setOnClickListener(new z91(this, (byte) 20));
+        boolean V = hh2.V(chat);
+        f81 f81Var2 = new f81(this.K0, context, true);
+        f81Var2.setText(xo6.M0(V ? 2131751847 : 2131751845, null));
+        f81Var2.f();
+        f81Var2.setOnClickListener(new ve1((Object) this, (Object) runnable, (byte) 23));
+        il2 il2Var = new il2(context, (byte) 3);
+        TextView textView = (TextView) il2Var.d;
+        TextView textView2 = (TextView) il2Var.c;
+        this.R1 = il2Var;
+        il2Var.setPadding(cn.M(20.0f), 0, cn.M(20.0f), cn.M(17.0f));
+        ((yg0) il2Var.b).g(chat, new le0(chat));
+        textView2.setText(km3.l(chat));
+        int i2 = l8c.A6;
+        n9c.X(textView2, i2, this.K0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new pr2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) xo6.M0(V ? 2131751848 : 2131751846, null));
+        n9c.X(textView, i2, this.K0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(f81Var2, mgf.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(70.0f) + cn.n));
+        this.b.addView(f81Var, mgf.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(12.0f) + cn.n));
+        this.S1.O(false);
     }
 
-    public final void a() {
-        byte b = this.a;
-        ys2 ys2Var = this.b;
-        switch (b) {
-            case 0:
-                Bundle c = ((op) ys2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    ss2 ss2Var = ys2Var.x;
-                    HashMap hashMap = ss2Var.b;
-                    HashMap hashMap2 = ss2Var.a;
-                    Bundle bundle = ss2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        ss2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            ss2Var.b.put(str2, num2);
-                        }
-                        break;
-                    }
-                }
-                break;
-            default:
-                gt4 gt4Var = (gt4) ((ht4) ys2Var).K.a;
-                gt4Var.d.b(gt4Var, gt4Var, null);
-                break;
-        }
+    @Override // k11
+    public final to9 C0(uo9 uo9Var) {
+        suc sucVar = new suc(this.m1, getContext(), this.a, 0, true, new pc2(this, (byte) 8), this.K0);
+        this.S1 = sucVar;
+        sucVar.r = false;
+        return sucVar;
+    }
+
+    @Override // k11
+    public final CharSequence F0() {
+        return null;
     }
 }

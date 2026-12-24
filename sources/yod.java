@@ -1,33 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yod extends sr2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ ur2 h;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yod(ur2 ur2Var, byte b) {
-        super(ur2Var, (byte) 0);
-        this.f = b;
-        this.h = ur2Var;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public interface yod {
+    Bitmap canvas(int i);
 
-    @Override // sr2
-    public final Object b(int i) {
-        byte b = this.f;
-        ur2 ur2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = ur2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new pqd(ur2Var, i);
-            default:
-                Object[] objArr2 = ur2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
-    }
+    Paint deviceFont(int i);
+
+    Bitmap image(int i);
 }

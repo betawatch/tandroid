@@ -1,59 +1,184 @@
 // default package
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class rj0 {
-    public static void a(HashMap hashMap) {
-        if (hashMap.isEmpty()) {
-            try {
-                InputStream open = a.b.getAssets().open("currencies.json");
-                String str = spc.a;
-                JSONObject jSONObject = new JSONObject(new String(s61.b(open), ul1.a));
-                Iterator<String> keys = jSONObject.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
-                }
-                open.close();
-            } catch (Exception e) {
-                zf4.g(e, true);
+public abstract class rj0 implements ne4 {
+    public static final wa g = new wa(7);
+    public final rmc a;
+    public final int b;
+    public final int[] c;
+    public final ix4[] d;
+    public final long[] e;
+    public int f;
+
+    public rj0(int i, rmc rmcVar, int[] iArr) {
+        ix4[] ix4VarArr;
+        int i2 = 0;
+        alf.q(iArr.length > 0);
+        rmcVar.getClass();
+        this.a = rmcVar;
+        int length = iArr.length;
+        this.b = length;
+        this.d = new ix4[length];
+        int i3 = 0;
+        while (true) {
+            int length2 = iArr.length;
+            ix4VarArr = this.d;
+            if (i3 >= length2) {
+                break;
+            }
+            ix4VarArr[i3] = rmcVar.d[iArr[i3]];
+            i3++;
+        }
+        Arrays.sort(ix4VarArr, g);
+        this.c = new int[this.b];
+        while (true) {
+            int i4 = this.b;
+            if (i2 >= i4) {
+                this.e = new long[i4];
+                return;
+            } else {
+                this.c[i2] = rmcVar.a(this.d[i2]);
+                i2++;
             }
         }
     }
 
-    public static TLRPC.InputStorePaymentPurpose b(String str) {
-        zf4.b("BillingUtilities.getPurpose " + str);
-        SerializedData serializedData = new SerializedData(Utilities.v(str));
-        qj0 a = qj0.a(serializedData.readInt32(true), serializedData);
-        serializedData.cleanup();
-        if (a.c != null) {
-            zf4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
-            return a.c;
+    @Override // ne4
+    public final boolean a(int i, long j) {
+        return this.e[i] > j;
+    }
+
+    @Override // ne4
+    public final rmc c() {
+        return this.a;
+    }
+
+    @Override // ne4
+    public final int e(ix4 ix4Var) {
+        for (int i = 0; i < this.b; i++) {
+            if (this.d[i] == ix4Var) {
+                return i;
+            }
         }
-        SerializedData serializedData2 = new SerializedData(8);
-        serializedData2.writeInt64(a.b);
-        String f = Utilities.f(serializedData2.toByteArray());
-        serializedData2.cleanup();
-        zf4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
-        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
-        if (string == null) {
-            zf4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
-            nm4.j(ho4.x("no purpose under ", f, " found :("));
-            return null;
+        return -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        zf4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
-        SerializedData serializedData3 = new SerializedData(Utilities.v(string));
-        qj0 a2 = qj0.a(serializedData3.readInt32(true), serializedData3);
-        serializedData3.cleanup();
-        return a2.c;
+        if (obj != null && getClass() == obj.getClass()) {
+            rj0 rj0Var = (rj0) obj;
+            if (this.a.equals(rj0Var.a) && Arrays.equals(this.c, rj0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // ne4
+    public final void f() {
+        Arrays.fill(this.e, 0L);
+    }
+
+    @Override // ne4
+    public final boolean g(long j, hm2 hm2Var, List list) {
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.f;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
+        this.f = hashCode;
+        return hashCode;
+    }
+
+    @Override // ne4
+    public final ix4 i(int i) {
+        return this.d[i];
+    }
+
+    @Override // ne4
+    public final int j(int i) {
+        return this.c[i];
+    }
+
+    @Override // ne4
+    public int k(long j, List list) {
+        return list.size();
+    }
+
+    @Override // ne4
+    public final int length() {
+        return this.c.length;
+    }
+
+    @Override // ne4
+    public final int m() {
+        return this.c[d()];
+    }
+
+    @Override // ne4
+    public final ix4 n() {
+        return this.d[d()];
+    }
+
+    @Override // ne4
+    public final boolean p(int i, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean a = a(i, elapsedRealtime);
+        int i2 = 0;
+        while (i2 < this.b && !a) {
+            a = (i2 == i || a(i2, elapsedRealtime)) ? false : true;
+            i2++;
+        }
+        if (!a) {
+            return false;
+        }
+        long[] jArr = this.e;
+        jArr[i] = Math.max(jArr[i], ayc.a(elapsedRealtime, j));
+        return true;
+    }
+
+    @Override // ne4
+    public final int u(int i) {
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if (this.c[i2] == i) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    @Override // ne4
+    public void enable() {
+    }
+
+    @Override // ne4
+    public void l() {
+    }
+
+    @Override // ne4
+    public final void s() {
+    }
+
+    @Override // ne4
+    public final void t() {
+    }
+
+    @Override // ne4
+    public final void h(boolean z) {
+    }
+
+    @Override // ne4
+    public void q(float f) {
     }
 }

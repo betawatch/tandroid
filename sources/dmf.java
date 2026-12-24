@@ -1,38 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class dmf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = lmf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    vi6.i(nu9.k(i2, "negative size: "));
-                    return;
-                }
-                a = lmf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
-    }
+public final class dmf {
+    public final rtf a;
+    public final slf b;
+    public final hlf c;
+    public final opf d;
+    public final dpf e;
+    public final eie f;
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : lmf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return lmf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return lmf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        vi6.i(nu9.k(i2, "negative size: "));
-        return null;
+    public /* synthetic */ dmf(fr frVar) {
+        this.a = (rtf) frVar.a;
+        this.b = (slf) frVar.b;
+        this.c = (hlf) frVar.c;
+        this.d = (opf) frVar.d;
+        this.e = (dpf) frVar.e;
+        this.f = (eie) frVar.f;
     }
 }

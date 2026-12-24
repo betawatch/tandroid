@@ -1,30 +1,42 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.LocaleList;
+import android.util.Property;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class tp {
-    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
-        LocaleList locales = configuration.getLocales();
-        LocaleList locales2 = configuration2.getLocales();
-        if (locales.equals(locales2)) {
-            return;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class tp extends Property {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tp(String str, byte b) {
+        super(Float.class, str);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(Integer.class, str);
+                break;
+            default:
+                break;
         }
-        configuration3.setLocales(locales2);
-        configuration3.locale = configuration2.locale;
     }
 
-    public static yi6 b(Configuration configuration) {
-        return yi6.b(configuration.getLocales().toLanguageTags());
+    public final void a(Object obj, Float f) {
+        c(obj, f.floatValue());
     }
 
-    public static void c(yi6 yi6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(yi6Var.a.a()));
-    }
+    public abstract void b(int i, Object obj);
 
-    public static void d(Configuration configuration, yi6 yi6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(yi6Var.a.a()));
+    public abstract void c(Object obj, float f);
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                c(obj, ((Float) obj2).floatValue());
+                break;
+            default:
+                b(((Integer) obj2).intValue(), obj);
+                break;
+        }
     }
 }

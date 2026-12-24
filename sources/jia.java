@@ -1,23 +1,47 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_stickers_createStickerSet;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class jia implements RequestDelegate {
-    public final /* synthetic */ TLMethod_stickers_createStickerSet a;
-    public final /* synthetic */ kia b;
+public final class jia extends zq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ xja d;
 
-    public jia(kia kiaVar, TLMethod_stickers_createStickerSet tLMethod_stickers_createStickerSet) {
-        this.b = kiaVar;
-        this.a = tLMethod_stickers_createStickerSet;
+    public /* synthetic */ jia(xja xjaVar, byte b) {
+        this.c = b;
+        this.d = xjaVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.g3(new zz8(this, tL_error, this.a, tLObject));
+    @Override // zq
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        xja xjaVar = this.d;
+        switch (b) {
+            case 0:
+                return (xjaVar.A0.indexOfKey(i) >= 0 || xjaVar.D0.indexOfKey(i) >= 0 || i == xjaVar.f || i == xjaVar.H || i == xjaVar.n || i == xjaVar.h || i == xjaVar.w || i == xjaVar.a || i == xjaVar.y) ? xjaVar.v0.J : ((i < xjaVar.I || i >= xjaVar.J) && !xjaVar.U) ? 5 : 8;
+            default:
+                ija ijaVar = xjaVar.u0;
+                int d = ijaVar.d(i);
+                if (d == 6) {
+                    return xjaVar.v0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                xja xjaVar2 = ijaVar.s;
+                if (xjaVar2.d0 == 14) {
+                    ArrayList arrayList = xjaVar2.G1;
+                    if (arrayList != null && i >= (i2 = ijaVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    if (i > ijaVar.c && (i - r0) - 1 < xjaVar2.H1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
+        }
     }
 }

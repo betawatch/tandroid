@@ -1,108 +1,115 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Pattern;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class gs7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public jj2 c;
+public final /* synthetic */ class gs7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ et7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ xs7 d;
 
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(gs7.class.getName());
+    public /* synthetic */ gs7(et7 et7Var, long j, xs7 xs7Var, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.c = j;
+        this.d = xs7Var;
     }
 
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
-            return null;
-        }
-    }
-
-    public static es7 b(int i, String str, String str2) {
-        byte[] bArr;
-        zr7 zr7Var = new zr7(str);
-        if (str2 == null) {
-            return new es7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str3 = zr7Var.b;
-        try {
-            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
-                zr7Var = new zr7(str + "; charset=UTF-8");
-            }
-            String str4 = zr7Var.b;
-            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
-        }
-        return new es7(i, zr7Var.a, new ByteArrayInputStream(bArr), bArr.length);
-    }
-
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
-                } else {
-                    if (!(obj instanceof ServerSocket)) {
-                        throw new IllegalArgumentException("Unknown object to close");
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        final xs7 xs7Var = this.d;
+        long j = this.c;
+        et7 et7Var = this.b;
+        Object[] objArr = 0;
+        final byte b2 = 1;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = et7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        final int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
+                        sQLiteCursor.dispose();
+                        cn.g3(new Runnable() { // from class: kr7
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = b2;
+                                int i = intValue;
+                                xs7 xs7Var2 = xs7Var;
+                                switch (b3) {
+                                    case 0:
+                                        xs7Var2.a(i);
+                                        break;
+                                    default:
+                                        xs7Var2.a(i);
+                                        break;
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        et7Var.p(e, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
                     }
-                    ((ServerSocket) obj).close();
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th;
                 }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
-            }
-        }
-    }
-
-    public static boolean f(es7 es7Var) {
-        String str = es7Var.b;
-        if (str != null) {
-            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
-        }
-        return false;
-    }
-
-    public abstract es7 d(cs7 cs7Var);
-
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        q6 q6Var = new q6(this);
-        Thread thread = new Thread(q6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!q6Var.b && ((IOException) q6Var.c) == null) {
-            try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
-            }
-        }
-        IOException iOException = (IOException) q6Var.c;
-        if (iOException != null) {
-            throw iOException;
+            default:
+                try {
+                    try {
+                        if (et7Var.N.f(j) == null) {
+                            sQLiteCursor = et7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            r7 = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : -1;
+                            sQLiteCursor.dispose();
+                        }
+                        final Object[] objArr2 = objArr == true ? 1 : 0;
+                        cn.g3(new Runnable() { // from class: kr7
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = objArr2;
+                                int i = r2;
+                                xs7 xs7Var2 = xs7Var;
+                                switch (b3) {
+                                    case 0:
+                                        xs7Var2.a(i);
+                                        break;
+                                    default:
+                                        xs7Var2.a(i);
+                                        break;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        et7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
+                }
         }
     }
 }

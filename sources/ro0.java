@@ -1,109 +1,207 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ro0 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ro0 extends Drawable implements e8c {
+    public final Paint H;
+    public int I;
+    public boolean J;
+    public int K;
+    public final Paint a;
+    public final io0 b;
+    public final Matrix c;
+    public LinearGradient d;
+    public final Matrix e;
+    public LinearGradient f;
+    public BitmapShader h;
+    public ComposeShader n;
+    public final Matrix r;
+    public final Paint s;
+    public Bitmap w;
+    public int x;
+    public boolean y;
 
-    public /* synthetic */ ro0(Collator collator, byte b) {
-        this.a = b;
-        this.b = collator;
+    public ro0(io0 io0Var) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new Matrix();
+        this.e = new Matrix();
+        this.r = new Matrix();
+        Paint paint2 = new Paint(1);
+        this.s = paint2;
+        lp lpVar = new lp(this, (byte) 1);
+        this.H = new Paint(1);
+        this.K = j38.d4;
+        this.b = io0Var;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint2.setFilterBitmap(true);
+        b(cn.M(40.0f), false);
+        io0Var.setCallback(lpVar);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        String str;
-        byte b = this.a;
-        Collator collator = this.b;
-        switch (b) {
-            case 0:
-                return collator.compare((String) obj, (String) obj2);
-            case 1:
-                String str2 = (String) obj;
-                String str3 = (String) obj2;
-                char charAt = str2.charAt(0);
-                char charAt2 = str3.charAt(0);
-                if (charAt == '#') {
-                    return 1;
-                }
-                if (charAt2 != '#') {
-                    return collator.compare(str2, str3);
-                }
-                return -1;
-            case 2:
-                vx2 vx2Var = (vx2) obj;
-                vx2 vx2Var2 = (vx2) obj2;
-                String str4 = vx2Var.i;
-                if (str4.length() == 0) {
-                    str4 = vx2Var.j;
-                }
-                String str5 = vx2Var2.i;
-                if (str5.length() == 0) {
-                    str5 = vx2Var2.j;
-                }
-                return collator.compare(str4, str5);
-            case 3:
-                String str6 = "";
-                if (obj instanceof TLRPC.User) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    str = yx2.m(0, user.first_name, user.last_name);
-                } else if (obj instanceof vx2) {
-                    vx2 vx2Var3 = (vx2) obj;
-                    TLRPC.User user2 = vx2Var3.m;
-                    str = user2 != null ? yx2.m(0, user2.first_name, user2.last_name) : yx2.m(0, vx2Var3.i, vx2Var3.j);
-                } else {
-                    str = "";
-                }
-                if (obj2 instanceof TLRPC.User) {
-                    TLRPC.User user3 = (TLRPC.User) obj2;
-                    str6 = yx2.m(0, user3.first_name, user3.last_name);
-                } else if (obj2 instanceof vx2) {
-                    vx2 vx2Var4 = (vx2) obj2;
-                    TLRPC.User user4 = vx2Var4.m;
-                    str6 = user4 != null ? yx2.m(0, user4.first_name, user4.last_name) : yx2.m(0, vx2Var4.i, vx2Var4.j);
-                }
-                return collator.compare(str, str6);
-            case 4:
-                String str7 = (String) obj;
-                String str8 = (String) obj2;
-                char charAt3 = str7.charAt(0);
-                char charAt4 = str8.charAt(0);
-                if (charAt3 == '#') {
-                    return 1;
-                }
-                if (charAt4 != '#') {
-                    return collator.compare(str7, str8);
-                }
-                return -1;
-            case 5:
-                String str9 = (String) obj;
-                String str10 = (String) obj2;
-                char charAt5 = str9.charAt(0);
-                char charAt6 = str10.charAt(0);
-                if (charAt5 == '#') {
-                    return 1;
-                }
-                if (charAt6 != '#') {
-                    return collator.compare(str9, str10);
-                }
-                return -1;
-            default:
-                String str11 = (String) obj;
-                String str12 = (String) obj2;
-                char charAt7 = str11.charAt(0);
-                char charAt8 = str12.charAt(0);
-                if (charAt7 == '#') {
-                    return 1;
-                }
-                if (charAt8 != '#') {
-                    return collator.compare(str11, str12);
-                }
-                return -1;
+    public static LinearGradient a(int i, boolean z) {
+        int alpha = Color.alpha(i);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{or2.p(i, 0), or2.p(i, (alpha * 96) / j38.H4), or2.p(i, (alpha * j38.F2) / j38.H4), or2.p(i, (alpha * j38.I3) / j38.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{or2.p(i, 0), or2.p(i, (alpha * 96) / j38.d4), or2.p(i, (alpha * j38.F2) / j38.d4), or2.p(i, (alpha * j38.I3) / j38.d4), or2.p(i, (alpha * j38.d4) / j38.d4)}, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    public final void b(int i, boolean z) {
+        if (this.x == i && this.y == z) {
+            return;
         }
+        this.x = i;
+        this.y = z;
+        LinearGradient a = a(-16777216, z);
+        this.d = a;
+        this.a.setShader(a);
+        this.H.setShader(null);
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, i);
+        if (i < 0) {
+            matrix.postTranslate(0.0f, -i);
+        }
+        this.d.setLocalMatrix(matrix);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int height;
+        int i;
+        boolean z;
+        Rect bounds = getBounds();
+        if (bounds.isEmpty() || this.K == 0) {
+            return;
+        }
+        io0 io0Var = this.b;
+        cb5 w = io0.w(io0Var.r);
+        if (!this.J) {
+            boolean z2 = w instanceof hb5;
+            Matrix matrix = this.c;
+            Matrix matrix2 = this.e;
+            if (z2) {
+                int i2 = ((hb5) w).b;
+                int i3 = this.I;
+                Paint paint = this.H;
+                if (i3 != i2 || this.f == null) {
+                    LinearGradient a = a(i2, this.y);
+                    this.f = a;
+                    this.I = i2;
+                    paint.setShader(a);
+                }
+                height = this.x < 0 ? bounds.height() + this.x : 0;
+                matrix2.set(matrix);
+                matrix2.postTranslate(bounds.left, bounds.top + height);
+                this.f.setLocalMatrix(matrix2);
+                paint.setAlpha(this.K);
+                canvas.drawRect(bounds, paint);
+                return;
+            }
+            if ((w instanceof gb5) && (i = Build.VERSION.SDK_INT) >= 28) {
+                gb5 gb5Var = (gb5) w;
+                Bitmap bitmap = gb5Var.f;
+                if (bitmap != null) {
+                    boolean z3 = true;
+                    if (this.I != -16777216 || this.f == null) {
+                        this.f = a(-16777216, this.y);
+                        this.I = -16777216;
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (this.h == null || this.w != bitmap) {
+                        this.w = bitmap;
+                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                        this.h = bitmapShader;
+                        if (i >= 33) {
+                            bitmapShader.setFilterMode(2);
+                        }
+                    } else {
+                        z3 = z;
+                    }
+                    Paint paint2 = this.s;
+                    if (z3 || this.n == null) {
+                        ComposeShader composeShader = new ComposeShader(this.h, this.f, PorterDuff.Mode.DST_IN);
+                        this.n = composeShader;
+                        paint2.setShader(composeShader);
+                    }
+                    height = this.x < 0 ? bounds.height() + this.x : 0;
+                    matrix2.set(matrix);
+                    matrix2.postTranslate(bounds.left, bounds.top + height);
+                    this.f.setLocalMatrix(matrix2);
+                    Matrix a2 = gb5Var.a();
+                    Matrix matrix3 = this.r;
+                    matrix3.set(a2);
+                    matrix3.postTranslate(-io0Var.d, -io0Var.e);
+                    this.h.setLocalMatrix(matrix3);
+                    paint2.setAlpha(this.K);
+                    canvas.drawRect(bounds, paint2);
+                    return;
+                }
+                return;
+            }
+        }
+        int saveLayerAlpha = canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, this.K);
+        height = this.x < 0 ? bounds.height() + this.x : 0;
+        io0Var.draw(canvas);
+        canvas.translate(bounds.left, bounds.top + height);
+        canvas.drawRect(0.0f, -height, bounds.width(), bounds.height() - height, this.a);
+        canvas.restoreToCount(saveLayerAlpha);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.K;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.b.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.K = i;
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            this.b.updateColors();
+            invalidateSelf();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,58 +1,42 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class e87 extends p87 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class e87 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e87(vv0 vv0Var, vv0 vv0Var2, FrameLayout frameLayout, long j) {
-        super(vv0Var2, frameLayout, j, true);
-        this.F = vv0Var;
+    public /* synthetic */ e87(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
-    @Override // p87
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((vv0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
+                l87.o(i2 - ((int) ((i2 - i) * f)), view);
+                break;
             default:
-                n02 n02Var = (n02) obj;
-                teb tebVar = n02Var.M1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        n02Var.r1.L.setText("");
-                        break;
-                    }
-                } else if (tebVar.getVisibility() != 4) {
-                    tebVar.setVisibility(4);
-                    break;
-                }
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = g97.n0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e87(n02 n02Var, e eVar, iy0 iy0Var, long j) {
-        super(eVar, iy0Var, j, false);
-        this.F = n02Var;
     }
 }

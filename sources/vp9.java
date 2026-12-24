@@ -1,174 +1,215 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vp9 extends View {
-    public final xu9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final cm7 e;
-    public final /* synthetic */ yp9 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class vp9 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public vp9 j = null;
+    public vp9 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public em2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vp9(yp9 yp9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = yp9Var;
-        this.b = i;
-        int i2 = yp9Var.n;
-        int d = o40.d(32.0f, bm.q.x, bm.M(240.0f));
-        k0c k0cVar = yp9Var.r;
-        j69 j69Var = new j69(this, (byte) 21);
-        aw9 aw9Var = new aw9(i2, d, k0cVar);
-        SpannableStringBuilder l = aw9Var.l(pageButton.text, aw9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        xu9 xu9Var = new xu9(aw9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, j69Var);
-        this.a = xu9Var;
-        this.e = new cm7(this, i, (byte) 18);
-        xu9Var.e = xu9Var.h();
-        setContentDescription(fx9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.k(this);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        bm.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        xu9 xu9Var = this.a;
-        canvas.translate(0.0f, (height - xu9Var.c()) / 2.0f);
-        xu9Var.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        xu9 xu9Var = this.a;
-        setMeasuredDimension(xu9Var.e, bm.M(8.0f) + xu9Var.c());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yp9 yp9Var;
-        wp9 wp9Var;
-        vl0 vl0Var;
-        char c;
-        int actionMasked = motionEvent.getActionMasked();
-        cm7 cm7Var = this.e;
-        xu9 xu9Var = this.a;
-        if (actionMasked == 0) {
-            this.c = true;
-            this.d = false;
-            xu9Var.m(true);
-            bm.h3(cm7Var, ViewConfiguration.getLongPressTimeout());
-            return true;
-        }
-        if (actionMasked == 1) {
-            boolean z = this.c && !this.d;
-            this.c = false;
-            xu9Var.m(false);
-            bm.r(cm7Var);
-            if (z && (wp9Var = (yp9Var = this.f).F) != null && (vl0Var = yp9Var.a) != null) {
-                ht9 ht9Var = ((zs9) wp9Var).a;
-                TL_iv.PageBlock pageBlock = vl0Var.b;
-                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                    int i = this.b;
-                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
-                        wr9 wr9Var = ht9Var.R3;
-                        if (wr9Var != null) {
-                            wr9Var.d();
-                        }
-                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
-                        if (pageButton != null) {
-                            TL_keyboard.RichButtonStyle richButtonStyle = pageButton.style;
-                            if (richButtonStyle != null) {
-                                if (richButtonStyle.bg_primary) {
-                                    c = 2;
-                                } else if (richButtonStyle.bg_danger) {
-                                    c = 3;
-                                } else if (richButtonStyle.bg_success) {
-                                    c = 0;
-                                }
-                                if (richButtonStyle == null) {
-                                    richButtonStyle = new TL_keyboard.RichButtonStyle();
-                                }
-                                richButtonStyle.flags = 0;
-                                richButtonStyle.bg_primary = c != 1;
-                                richButtonStyle.bg_danger = c != 2;
-                                richButtonStyle.bg_success = c != 3;
-                                richButtonStyle.link = false;
-                                pageButton.style = richButtonStyle;
-                            }
-                            c = 1;
-                            if (richButtonStyle == null) {
-                            }
-                            richButtonStyle.flags = 0;
-                            richButtonStyle.bg_primary = c != 1;
-                            richButtonStyle.bg_danger = c != 2;
-                            richButtonStyle.bg_success = c != 3;
-                            richButtonStyle.link = false;
-                            pageButton.style = richButtonStyle;
-                        }
-                        ht9Var.g3.O(false);
-                        wr9 wr9Var2 = ht9Var.R3;
-                        if (wr9Var2 != null) {
-                            wr9Var2.h();
-                        }
-                        ht9Var.p3.onContentChanged();
-                    }
-                }
-            }
+    public vp9(View view) {
+        if (view != null) {
+            this.a = view;
         } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                this.c = false;
-                xu9Var.m(false);
-                bm.r(cm7Var);
-                return true;
-            }
-            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
-                this.c = false;
-                xu9Var.m(false);
-                bm.r(cm7Var);
-                return true;
-            }
+            wo6.j("itemView may not be null");
+            throw null;
         }
-        return true;
+    }
+
+    public final void a(int i) {
+        this.l |= i;
+    }
+
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
+        }
+        return recyclerView.Q(this);
+    }
+
+    public final int c() {
+        int i = this.g;
+        return i == -1 ? this.c : i;
+    }
+
+    public final List d() {
+        ArrayList arrayList;
+        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    }
+
+    public final boolean e(int i) {
+        return (this.l & i) != 0;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
+    }
+
+    public final boolean g() {
+        return (this.l & 1) != 0;
+    }
+
+    public final boolean h() {
+        return (this.l & 4) != 0;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) != 0) {
+            return false;
+        }
+        WeakHashMap weakHashMap = m4d.a;
+        return !this.a.hasTransientState();
+    }
+
+    public final boolean j() {
+        return (this.l & 8) != 0;
+    }
+
+    public final boolean k() {
+        return this.p != null;
+    }
+
+    public final boolean l() {
+        return (this.l & 256) != 0;
+    }
+
+    public final boolean m() {
+        return (this.l & 2) != 0;
+    }
+
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((hp9) view.getLayoutParams()).c = true;
+        }
+    }
+
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
+        }
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.p(this);
+    }
+
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
+        int i = this.o;
+        int i2 = z ? i - 1 : i + 1;
+        this.o = i2;
+        if (i2 < 0) {
+            this.o = 0;
+            boolean z2 = g41.a;
+            w5c.g(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        } else if (z) {
+            if (i2 == 0) {
+                this.l &= -17;
+            }
+        } else if (i2 == 1) {
+            this.l |= 16;
+        }
+    }
+
+    public final boolean r() {
+        return (this.l & 128) != 0;
+    }
+
+    public final boolean s() {
+        return (this.l & 32) != 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
+        }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

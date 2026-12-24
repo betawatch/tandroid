@@ -1,45 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
+import android.R;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mf2 extends mf0 {
-    Path H;
-    public final /* synthetic */ d1b I;
-    public final /* synthetic */ nf2 J;
+public final /* synthetic */ class mf2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eg2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mf2(nf2 nf2Var, Context context, d1b d1bVar) {
-        super(context);
-        this.J = nf2Var;
-        this.I = d1bVar;
-        this.H = new Path();
+    public /* synthetic */ mf2(eg2 eg2Var, byte b) {
+        this.a = b;
+        this.b = eg2Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.J.h) {
-            this.H.rewind();
-            RectF rectF = bm.P;
-            ImageReceiver imageReceiver = this.a;
-            rectF.set(imageReceiver.L0, imageReceiver.M0, imageReceiver.v(), this.a.w());
-            this.H.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.H);
-            int p = fp2.p(-1, 82);
-            d1b d1bVar = this.I;
-            d1bVar.h(p);
-            ImageReceiver imageReceiver2 = this.a;
-            d1bVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.v(), (int) this.a.w());
-            d1bVar.draw(canvas);
-            invalidate();
-            canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        eg2 eg2Var = this.b;
+        switch (b) {
+            case 0:
+                eg2Var.y2();
+                break;
+            case 1:
+                if (eg2Var.A4.a <= 0) {
+                    boolean z = eg2Var.R.p;
+                    break;
+                }
+                break;
+            case 2:
+                eg2Var.w3();
+                break;
+            case 3:
+                zp8 zp8Var = eg2Var.w;
+                zp8Var.K(eg2Var.wc);
+                zp8Var.K(eg2Var.xc);
+                eg2Var.w3();
+                fi7 fi7Var = eg2Var.W5;
+                if (fi7Var != null) {
+                    fi7Var.o0(null);
+                    fi7 fi7Var2 = eg2Var.W5;
+                    if (fi7Var2.z != null) {
+                        fi7Var2.z = null;
+                        fi7Var2.l0();
+                    }
+                    xf2 xf2Var = eg2Var.rb;
+                    if (xf2Var != null) {
+                        xf2Var.A0(eg2Var, true);
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                if (eg2Var.m8 && !eg2Var.n8 && eg2Var.o8) {
+                    eg2Var.n8 = true;
+                    eg2Var.jb.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                    break;
+                }
+                break;
+            case 5:
+                eg2Var.jb.setState(new int[0]);
+                eg2Var.invalidate();
+                break;
+            case 6:
+                eg2Var.invalidate();
+                break;
+            case 7:
+                eg2Var.V5 = false;
+                eg2Var.getMessageObject().N0 = true;
+                di7 di7Var = eg2Var.w3;
+                if (di7Var != null) {
+                    ArrayList arrayList = di7Var.f;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((ci7) obj).y.clear();
+                    }
+                }
+                di7 di7Var2 = eg2Var.s3;
+                if (di7Var2 != null) {
+                    ArrayList arrayList2 = di7Var2.f;
+                    int size2 = arrayList2.size();
+                    while (i < size2) {
+                        Object obj2 = arrayList2.get(i);
+                        i++;
+                        ((ci7) obj2).y.clear();
+                    }
+                } else {
+                    ArrayList arrayList3 = eg2Var.W5.C2;
+                    if (arrayList3 != null) {
+                        int size3 = arrayList3.size();
+                        while (i < size3) {
+                            Object obj3 = arrayList3.get(i);
+                            i++;
+                            ((ci7) obj3).y.clear();
+                        }
+                    }
+                }
+                eg2Var.invalidate();
+                break;
+            case 8:
+                eg2Var.getMessageObject().C.N0 = true;
+                eg2Var.sc.clear();
+                eg2Var.invalidate();
+                break;
+            case 9:
+                xf2 xf2Var2 = eg2Var.rb;
+                if (xf2Var2 != null) {
+                    xf2Var2.A0(eg2Var, false);
+                    break;
+                }
+                break;
+            case 10:
+                eg2Var.jb.setState(new int[0]);
+                eg2Var.invalidate();
+                break;
+            case 11:
+                eg2Var.post(new mf2(eg2Var, (byte) 7));
+                break;
+            case 12:
+                xf2 xf2Var3 = eg2Var.rb;
+                if (xf2Var3 != null) {
+                    xf2Var3.X0(eg2Var);
+                    break;
+                }
+                break;
+            case 13:
+                int i3 = gj9.v;
+                if (eg2Var != null) {
+                    eg2Var.invalidate();
+                }
+                if (eg2Var.getParent() instanceof View) {
+                    ((View) eg2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                int i4 = gj9.v;
+                if (eg2Var != null) {
+                    eg2Var.invalidate();
+                }
+                if (eg2Var.getParent() instanceof View) {
+                    ((View) eg2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
         }
     }
 }

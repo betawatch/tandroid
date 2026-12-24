@@ -1,43 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class job extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ znb b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class job extends to9 {
+    public final Activity c;
+    public final /* synthetic */ kob d;
 
-    public /* synthetic */ job(znb znbVar, byte b) {
-        this.a = b;
-        this.b = znbVar;
+    public job(kob kobVar, Activity activity) {
+        this.d = kobVar;
+        this.c = activity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        znb znbVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                qob qobVar = znbVar.b;
-                lp9 lp9Var = qobVar.u1;
-                if (lp9Var != null) {
-                    lp9Var.b();
-                    qobVar.w.removeView(qobVar.u1);
-                }
-                qobVar.u1 = null;
-                qobVar.U();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                lp9 lp9Var2 = znbVar.b.u1;
-                if (lp9Var2 != null) {
-                    lp9Var2.a(true);
-                    break;
-                }
-                break;
-        }
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return false;
+    }
+
+    @Override // zo9
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        fu fuVar = (fu) vp9Var.a;
+        ArrayList arrayList = this.d.c;
+        fuVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        fu fuVar = new fu(this.c, false);
+        fuVar.setLayoutParams(new hp9(-1, cn.M(82.0f)));
+        return new eo9(fuVar);
     }
 }

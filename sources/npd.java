@@ -1,37 +1,32 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class npd extends k65 {
-    @Override // rh0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class npd implements mv2, qz3 {
+    public /* synthetic */ npd(Context context) {
+    }
+
+    @Override // qz3
+    public final lf0 a(Context context, String str, pz3 pz3Var) {
+        lf0 lf0Var = new lf0();
+        int a = pz3Var.a(context, str, true);
+        lf0Var.b = a;
+        if (a != 0) {
+            lf0Var.c = 1;
+            return lf0Var;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        return queryLocalInterface instanceof mod ? (mod) queryLocalInterface : new mod(iBinder);
+        int b = pz3Var.b(context, str);
+        lf0Var.a = b;
+        if (b != 0) {
+            lf0Var.c = -1;
+        }
+        return lf0Var;
     }
 
-    @Override // rh0
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+    @Override // mv2
+    public final Object w(rq2 rq2Var) {
+        return new sc4(rq2Var.c(hu7.class));
     }
 }

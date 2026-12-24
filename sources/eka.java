@@ -1,21 +1,17 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class eka implements View.OnClickListener {
-    public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ jka b;
-
-    public eka(jka jkaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = jkaVar;
-        this.a = tL_authorization;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        this.b.z0(this.a.ip);
+public final class eka extends EditTextBoldCursor {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !cn.I3(this)) {
+            clearFocus();
+            requestFocus();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

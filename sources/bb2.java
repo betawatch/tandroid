@@ -1,42 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bb2 extends gxb {
-    public final /* synthetic */ byte b0 = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bb2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qb2 b;
+    public final /* synthetic */ nn0 c;
 
-    public bb2(n29 n29Var, Context context, k0c k0cVar) {
-        super(18, k0cVar, context, false, false);
+    public /* synthetic */ bb2(qb2 qb2Var, nn0 nn0Var, byte b) {
+        this.a = b;
+        this.b = qb2Var;
+        this.c = nn0Var;
     }
 
-    @Override // gxb
-    public final int e(int i) {
-        switch (this.b0) {
-            case 1:
-                RectF rectF = ProfileActivity.g7;
-                break;
-        }
-        return i;
-    }
-
-    @Override // gxb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.b0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nn0 nn0Var = this.c;
+        qb2 qb2Var = this.b;
+        switch (b) {
             case 0:
-                canvas.drawLine(wi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
+                b0a b0aVar = qb2Var.N;
+                View K1 = b0aVar.K1(nn0Var);
+                if (!(K1 instanceof s0a)) {
+                    b0aVar.j3.O(false);
+                    break;
+                } else {
+                    ((s0a) K1).h(nn0Var, b0aVar.getMapDelegate());
+                    break;
+                }
+            case 1:
+                qb2Var.N.h5(nn0Var, 0);
+                break;
+            case 2:
+                qb2Var.N.h5(nn0Var, 1);
+                break;
+            case 3:
+                qb2Var.N.h5(nn0Var, 2);
+                break;
+            case 4:
+                qb2Var.N.h5(nn0Var, 3);
+                break;
+            case 5:
+                qb2Var.N.g5(nn0Var, new TL_iv.pageBlockParagraph());
+                break;
+            case 6:
+                b0a b0aVar2 = qb2Var.N;
+                ArrayList arrayList = b0a.D4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                b0aVar2.f5(this.c, pageblockblockquote, 0, 0, false, false);
+                break;
+            case 7:
+                b0a b0aVar3 = qb2Var.N;
+                ArrayList arrayList2 = b0a.D4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                b0aVar3.f5(this.c, pageblockpullquote, 0, 0, false, false);
+                break;
+            case 8:
+                qb2Var.N.g5(nn0Var, new TL_iv.pageBlockPreformatted());
                 break;
             default:
-                super.onDraw(canvas);
+                qb2Var.N.g5(nn0Var, new TL_iv.pageBlockFooter());
                 break;
         }
-    }
-
-    public /* synthetic */ bb2(Context context) {
-        super(context);
     }
 }

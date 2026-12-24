@@ -1,193 +1,168 @@
 // default package
 
 import android.content.Context;
-import android.net.Uri;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import org.telegram.tlgen.TLMethod_account_setGlobalPrivacySettings;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class du implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public final class du extends e implements f38 {
+    public uo9 a;
+    public cu b;
+    public boolean c;
+    public TLRPC.GlobalPrivacySettings d;
+    public int e;
+    public final ArrayList f;
+    public final ArrayList h;
 
-    public /* synthetic */ du(r11 r11Var, de[] deVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = r11Var;
-        this.f = deVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    public du() {
+        super(null);
+        this.c = false;
+        this.e = -3;
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x008f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        cj9 N;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                o oVar = (o) this.e;
-                TLObject tLObject = this.b;
-                int i2 = this.c;
-                TLRPC.WebPage webPage = (TLRPC.WebPage) this.f;
-                fc7 fc7Var = (fc7) this.h;
-                boolean z3 = this.d;
-                String str = (String) this.n;
-                boolean z4 = tLObject instanceof TLRPC.TL_messages_webPage;
-                TLObject tLObject2 = tLObject;
-                if (z4) {
-                    TLRPC.TL_messages_webPage tL_messages_webPage = (TLRPC.TL_messages_webPage) tLObject;
-                    pk7.u1(i2).m4(tL_messages_webPage.users, false);
-                    pk7.u1(i2).f4(tL_messages_webPage.chats, false);
-                    tLObject2 = tL_messages_webPage.webpage;
-                }
-                if (!(tLObject2 instanceof TLRPC.TL_webPage)) {
-                    if (tLObject2 instanceof TLRPC.TL_webPageNotModified) {
-                        TLRPC.TL_webPageNotModified tL_webPageNotModified = (TLRPC.TL_webPageNotModified) tLObject2;
-                        TL_iv.Page page = webPage.cached_page;
-                        if (page != null) {
-                            int i3 = page.views;
-                            int i4 = tL_webPageNotModified.cached_page_views;
-                            if (i3 != i4) {
-                                page.views = i4;
-                                page.flags |= 8;
-                                while (true) {
-                                    m[] mVarArr = oVar.v0;
-                                    if (i >= mVarArr.length) {
-                                        if (fc7Var != null) {
-                                            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-                                            tL_messages_messages.messages.add(fc7Var.k);
-                                            en7.a0(i2).l1(-2, 0, fc7Var.r1 ? 1 : 0, fc7.E0(fc7Var.k), 0L, tL_messages_messages, false);
-                                            break;
-                                        }
-                                    } else {
-                                        ay ayVar = mVarArr[i].c;
-                                        if (ayVar.F == webPage && (N = oVar.v0[i].b.N(ayVar.b() - 1)) != null) {
-                                            oVar.v0[i].c.y(N);
-                                        }
-                                        i++;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) tLObject2;
-                    if (tL_webPage.cached_page != null) {
-                        if (!oVar.e0.isEmpty() && oVar.e0.get(0) == webPage) {
-                            if (fc7Var != null) {
-                                fc7Var.k.media.webpage = tL_webPage;
-                                TLRPC.TL_messages_messages tL_messages_messages2 = new TLRPC.TL_messages_messages();
-                                tL_messages_messages2.messages.add(fc7Var.k);
-                                en7.a0(i2).l1(-2, 0, fc7Var.r1 ? 1 : 0, fc7.E0(fc7Var.k), 0L, tL_messages_messages2, false);
-                            }
-                            ArrayList arrayList = oVar.e0;
-                            if (z3) {
-                                arrayList.add(tL_webPage);
-                            } else {
-                                arrayList.set(0, tL_webPage);
-                            }
-                            if (oVar.e0.size() == 1) {
-                                a.b.getSharedPreferences("articles", 0).edit().remove("article" + tL_webPage.id).commit();
-                                oVar.c0(z3 ? 1 : 0, tL_webPage, false);
-                                if (str != null) {
-                                    oVar.T(str, false);
-                                }
-                            }
-                        }
-                        kp6 kp6Var = new kp6(1);
-                        kp6Var.k(tL_webPage.id, tL_webPage);
-                        en7 a0 = en7.a0(i2);
-                        if (!en7.s0(kp6Var)) {
-                            a0.a.b(new xk7(a0, kp6Var, z2 ? 1 : 0));
-                            break;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(xo6.M0(2131754096, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, b));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        uo9 uo9Var = new uo9(context, null);
+        this.a = uo9Var;
+        uo9Var.z1();
+        this.a.setLayoutManager(new au((byte) 0, b, 0 == true ? 1 : 0));
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setSectionsDrawBackground(true);
+        this.a.setLayoutAnimation(null);
+        uo9 uo9Var2 = this.a;
+        cu cuVar = new cu(this);
+        this.b = cuVar;
+        uo9Var2.setAdapter(cuVar);
+        th3 th3Var = new th3();
+        th3Var.n(350L);
+        th3Var.o(m93.h);
+        th3Var.C = false;
+        th3Var.m = false;
+        this.a.setItemAnimator(th3Var);
+        frameLayout.addView(this.a, mgf.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new t(this, (byte) 4));
+        getContactsController().B();
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().b0;
+        this.d = globalPrivacySettings;
+        if (globalPrivacySettings == null) {
+            this.d = new TLRPC.TL_globalPrivacySettings();
+        }
+        g0(false);
+        return this.fragmentView;
+    }
+
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != j38.m0) {
+            if (i == j38.P2) {
+                g0(true);
+                return;
+            }
+            return;
+        }
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().b0;
+        this.d = globalPrivacySettings;
+        if (globalPrivacySettings == null) {
+            this.d = new TLRPC.TL_globalPrivacySettings();
+        }
+        if (this.a != null) {
+            for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+                View childAt = this.a.getChildAt(i3);
+                this.a.getClass();
+                int U = RecyclerView.U(childAt);
+                if (U >= 0) {
+                    ArrayList arrayList = this.h;
+                    if (U < arrayList.size()) {
+                        byte b = ((bu) arrayList.get(U)).d;
+                        if (b == 1) {
+                            ((g5c) childAt).setChecked(this.d.keep_archived_unmuted);
+                        } else if (b == 4) {
+                            ((g5c) childAt).setChecked(this.d.keep_archived_folders);
+                        } else if (b == 7) {
+                            ((g5c) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
                         }
                     }
                 }
-                break;
-            default:
-                r11 r11Var = (r11) this.e;
-                de[] deVarArr = (de[]) this.f;
-                TLObject tLObject3 = this.b;
-                int i5 = this.c;
-                Uri uri = (Uri) this.h;
-                Context context = (Context) this.n;
-                boolean z5 = this.d;
-                if (r11Var != null) {
-                    r11Var.b();
-                } else {
-                    try {
-                        deVarArr[0].dismiss();
-                    } catch (Throwable unused) {
-                    }
-                    deVarArr[0] = null;
-                }
-                if (tLObject3 instanceof TL_account.webPagePreview) {
-                    TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject3;
-                    pk7.u1(i5).m4(webpagepreview.users, false);
-                    pk7.u1(i5).f4(webpagepreview.chats, false);
-                    TLRPC.MessageMedia messageMedia = webpagepreview.media;
-                    if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                        TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
-                        TLRPC.WebPage webPage2 = tL_messageMediaWebPage.webpage;
-                        if ((webPage2 instanceof TLRPC.TL_webPage) && webPage2.cached_page != null) {
-                            xw7.f(i5).k(94, tL_messageMediaWebPage.webpage, uri.toString());
-                            String uri2 = uri.toString();
-                            if (be4.i != null && uri2.equals(be4.j)) {
-                                be4.j = null;
-                                if (!z) {
-                                    ee4 ee4Var = be4.i;
-                                    ee4Var.g = "open_link";
-                                    ee4Var.h = "external";
-                                }
-                            }
-                            if (z) {
-                                s11.r(context, uri, z5, false);
-                                break;
-                            }
-                        }
-                    }
-                }
-                z = false;
-                String uri22 = uri.toString();
-                if (be4.i != null) {
-                    be4.j = null;
-                    if (!z) {
-                    }
-                }
-                if (z) {
-                }
-                break;
+            }
+        }
+        this.c = false;
+    }
+
+    public final void g0(boolean z) {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.h;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new bu(0, 0, xo6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new bu(1, 1, xo6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new bu(2, 2, xo6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        if (getMessagesController().U0().size() > 1) {
+            arrayList2.add(new bu(0, 3, xo6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new bu(1, 4, xo6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new bu(2, 5, xo6.N0("ArchiveSettingUnmutedChatsInfo")));
+        }
+        arrayList2.add(new bu(0, 6, xo6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new bu(1, 7, xo6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new bu(2, 8, xo6.N0("ArchiveAndMuteInfo")));
+        cu cuVar = this.b;
+        if (cuVar == null) {
+            return;
+        }
+        if (z) {
+            cuVar.E(arrayList, arrayList2);
+        } else {
+            cuVar.f();
         }
     }
 
-    public /* synthetic */ du(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, fc7 fc7Var, boolean z, String str) {
-        this.e = oVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = webPage;
-        this.h = fc7Var;
-        this.d = z;
-        this.n = str;
+    @Override // org.telegram.ui.ActionBar.e
+    public final uo9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, j38.m0);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, j38.m0);
+        super.onFragmentDestroy();
+        if (this.c) {
+            TLMethod_account_setGlobalPrivacySettings tLMethod_account_setGlobalPrivacySettings = new TLMethod_account_setGlobalPrivacySettings();
+            tLMethod_account_setGlobalPrivacySettings.settings = this.d;
+            getConnectionsManager().sendRequest(tLMethod_account_setGlobalPrivacySettings, new lj2((byte) 0));
+            this.c = false;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

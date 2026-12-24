@@ -1,42 +1,24 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ni1 extends jca {
-    public final /* synthetic */ ii1 f2;
-    public final /* synthetic */ zba[] g2;
-    public final /* synthetic */ fj1 h2;
+public final class ni1 extends o8 {
+    public final /* synthetic */ aj1 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ni1(fj1 fj1Var, fj1 fj1Var2, Activity activity, Integer num, int i, k0c k0cVar, int i2, int i3, ii1 ii1Var, zba[] zbaVarArr) {
-        super(fj1Var2, activity, true, num, i, true, k0cVar, i2, i3);
-        this.h2 = fj1Var;
-        this.f2 = ii1Var;
-        this.g2 = zbaVarArr;
+    public ni1(aj1 aj1Var, mi1 mi1Var) {
+        super(mi1Var, -2, -2);
+        this.p = aj1Var;
     }
 
-    @Override // jca
-    public final long getDialogId() {
-        return this.h2.a;
-    }
-
-    @Override // jca
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // jca
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
-        zba zbaVar = this.g2[0];
-        if (zbaVar != null) {
-            this.h2.R = null;
-            zbaVar.dismiss();
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        aj1 aj1Var = this.p;
+        if (aj1Var.K0 != this) {
+            return;
         }
+        w51.e();
+        aj1Var.K0 = null;
     }
 }

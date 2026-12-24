@@ -1,32 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qi0 extends c4 {
-    public static final Parcelable.Creator<qi0> CREATOR = new fkd((byte) 22);
-    public final boolean a;
-
-    public qi0(boolean z) {
-        this.a = z;
+public final class qi0 extends ri0 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qi0(String str, String str2) {
+        super(new oi0(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        alf.f(charArray.length == 64);
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof qi0) && this.a == ((qi0) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+    @Override // ri0
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        alf.n(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = i2 + 2;
+            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
+            i2 += 3;
+            int i6 = i5 | (bArr[i4] & 255);
+            oi0 oi0Var = this.a;
+            char[] cArr = oi0Var.b;
+            char[] cArr2 = oi0Var.b;
+            sb.append(cArr[i6 >>> 18]);
+            sb.append(cArr2[(i6 >>> 12) & 63]);
+            sb.append(cArr2[(i6 >>> 6) & 63]);
+            sb.append(cArr2[i6 & 63]);
+        }
+        if (i2 < i) {
+            a(i2, i - i2, sb, bArr);
+        }
     }
 }

@@ -1,28 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.ui.PremiumPreviewFragment;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sm3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ym3 b;
+    public final /* synthetic */ en3 b;
 
-    public /* synthetic */ sm3(ym3 ym3Var, byte b) {
+    public /* synthetic */ sm3(en3 en3Var, byte b) {
         this.a = b;
-        this.b = ym3Var;
+        this.b = en3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ym3 ym3Var = this.b;
+        en3 en3Var = this.b;
         switch (b) {
             case 0:
-                for (nm3 nm3Var : ym3Var.S.f0) {
-                    ((cc6) nm3Var.a.getLayoutManager()).u = false;
+                en3Var.p(true, false);
+                break;
+            case 1:
+                ws5 ws5Var = en3Var.N;
+                if (ws5Var != null) {
+                    ws5Var.f(true);
                 }
+                en3Var.i0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 break;
             default:
-                ym3Var.K();
+                en3Var.c();
                 break;
         }
     }

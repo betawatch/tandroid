@@ -1,31 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fv1 extends r11 {
-    public final /* synthetic */ yd2 d;
-    public final /* synthetic */ jv1 e;
+public final class fv1 implements xs7 {
+    public final /* synthetic */ yx1 a;
 
-    public fv1(jv1 jv1Var, yd2 yd2Var) {
-        this.e = jv1Var;
-        this.d = yd2Var;
+    public fv1(yx1 yx1Var) {
+        this.a = yx1Var;
     }
 
-    @Override // r11
-    public final void c(boolean z) {
-        if (z) {
-            return;
-        }
-        bm.h3(new eq1(this.e.a, (byte) 9), 250L);
-    }
-
-    @Override // r11
-    public final void d() {
-        zv1 zv1Var = this.e.a;
-        yd2 yd2Var = this.d;
-        zv1Var.Ac = yd2Var.getMessageObject().i1();
-        zv1Var.Bc = 2;
-        zv1Var.Cc = null;
-        yd2Var.invalidate();
+    @Override // xs7
+    public final void a(int i) {
+        this.a.s8(i);
     }
 }

@@ -1,37 +1,41 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import androidx.appcompat.widget.ContentFrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ar implements AdapterView.OnItemClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ar extends ContentFrameLayout {
+    public final /* synthetic */ cr r;
 
-    public /* synthetic */ ar(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ar(cr crVar, w13 w13Var) {
+        super(w13Var);
+        this.r = crVar;
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cr crVar = (cr) obj;
-                fr frVar = crVar.X;
-                frVar.setSelection(i);
-                if (frVar.getOnItemClickListener() != null) {
-                    frVar.performItemClick(view, i, crVar.U.getItemId(i));
-                }
-                crVar.dismiss();
-                break;
-            default:
-                ((SearchView) obj).m(i);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        return this.r.i(keyEvent) || super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
+                cr crVar = this.r;
+                crVar.h(crVar.p(0), true);
+                return true;
+            }
         }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setBackgroundResource(int i) {
+        setBackgroundDrawable(kfe.a(getContext(), i));
     }
 }

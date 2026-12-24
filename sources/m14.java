@@ -1,10 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class m14 {
-    public String a;
-    public float b;
-    public float c;
-    public boolean d;
+public final class m14 extends j76 {
+    public boolean e;
+    public final /* synthetic */ o14 f;
+
+    public m14(o14 o14Var) {
+        this.f = o14Var;
+    }
+
+    @Override // j76
+    public final void a(RecyclerView recyclerView, vp9 vp9Var) {
+        super.a(recyclerView, vp9Var);
+        vp9Var.a.setPressed(false);
+    }
+
+    @Override // j76
+    public final boolean o(RecyclerView recyclerView, vp9 vp9Var, vp9 vp9Var2) {
+        if (vp9Var.f != vp9Var2.f) {
+            return false;
+        }
+        int b = vp9Var.b();
+        int b2 = vp9Var2.b();
+        o14 o14Var = this.f;
+        l14 l14Var = o14Var.a;
+        o14 o14Var2 = l14Var.f;
+        int i = o14Var2.n;
+        ArrayList arrayList = o14Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = o14Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            Long l = (Long) arrayList.get(i2);
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, l);
+            l14Var.j(b, b2);
+            ((mp5) vp9Var.a).setDrawDivider(b2 != o14Var.r - 1);
+            ((mp5) vp9Var2.a).setDrawDivider(b != o14Var.r - 1);
+            this.e = true;
+        }
+        return true;
+    }
+
+    @Override // j76
+    public final void q(vp9 vp9Var, int i) {
+        o14 o14Var = this.f;
+        if (i != 0) {
+            o14Var.b.P0(false);
+            vp9Var.a.setPressed(true);
+        } else if (this.e) {
+            n14 n14Var = o14Var.f;
+            if (n14Var != null) {
+                n14Var.a();
+            }
+            this.e = false;
+        }
+    }
 }

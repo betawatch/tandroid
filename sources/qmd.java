@@ -1,24 +1,24 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
+import j$.util.function.IntUnaryOperator$-CC;
+import java.util.function.IntUnaryOperator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class qmd implements yg8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ zob b;
-
-    public qmd(zob zobVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(zobVar);
-        this.b = zobVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qmd implements IntUnaryOperator {
+    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
     }
 
-    @Override // yg8
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    @Override // java.util.function.IntUnaryOperator
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
+
+    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

@@ -1,48 +1,40 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vd7 extends wy3 {
-    public final int[] O;
-    public final /* synthetic */ fe7 P;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vd7 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ VideoTrack c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vd7(fe7 fe7Var, ud7 ud7Var, int i) {
-        super(i, ud7Var);
-        this.P = fe7Var;
-        this.O = new int[2];
+    public /* synthetic */ vd7(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = videoTrack;
     }
 
-    @Override // wy3
-    public final void g(vy3 vy3Var) {
-        fe7 fe7Var = this.P;
-        be7 be7Var = fe7Var.K;
-        if (vy3Var != null) {
-            if (fe7Var.l0 != null) {
-                vy3Var.c = true;
-                float f = (wy3.f() * bm.p) / 1.3f;
-                float f2 = f / 3.0f;
-                vy3Var.d = f2;
-                vy3Var.e = f2;
-                vy3Var.a = Utilities.i(fe7Var.l0.right - (0.75f * f), bm.q.x - f, 0.0f);
-                vy3Var.b = fe7Var.l0.bottom - (f / 2.0f);
-                return;
-            }
-            yd2 yd2Var = fe7Var.Q;
-            if (yd2Var == null || !yd2Var.isAttachedToWindow() || fe7Var.Q.getMessageObject() == null || fe7Var.Q.getMessageObject().i1() != fe7Var.R) {
-                return;
-            }
-            fe7Var.Q.getLocationOnScreen(this.O);
-            vy3Var.c = true;
-            float f3 = (wy3.f() * bm.p) / 1.3f;
-            float f4 = f3 / 3.0f;
-            vy3Var.d = f4;
-            vy3Var.e = f4;
-            float f5 = f3 / 2.0f;
-            vy3Var.a = Utilities.i(((be7Var.getScaleX() * fe7Var.Q.getTimeX()) + r9[0]) - f5, bm.q.x - f3, 0.0f);
-            vy3Var.b = ((be7Var.getScaleY() * fe7Var.Q.getTimeY()) + r9[1]) - f5;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$9;
+        Boolean lambda$addPreservedTrack$5;
+        Boolean lambda$addTrack$3;
+        byte b = this.a;
+        VideoTrack videoTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
+                return lambda$removeTrack$9;
+            case 1:
+                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
+                return lambda$addPreservedTrack$5;
+            default:
+                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
+                return lambda$addTrack$3;
         }
     }
 }

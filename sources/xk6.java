@@ -1,31 +1,29 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.widget.AbsListView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xk6 extends c4 implements cp9 {
-    public static final Parcelable.Creator<xk6> CREATOR = new ynd((byte) 3);
-    public final Status a;
-    public final yk6 b;
+public final class xk6 implements AbsListView.OnScrollListener {
+    public final /* synthetic */ yk6 a;
 
-    public xk6(Status status, yk6 yk6Var) {
-        this.a = status;
-        this.b = yk6Var;
+    public xk6(yk6 yk6Var) {
+        this.a = yk6Var;
     }
 
-    @Override // cp9
-    public final Status a() {
-        return this.a;
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        yk6 yk6Var = this.a;
+        wk6 wk6Var = yk6Var.K;
+        or orVar = yk6Var.S;
+        if (i != 1 || orVar.getInputMethodMode() == 2 || orVar.getContentView() == null) {
+            return;
+        }
+        yk6Var.O.removeCallbacks(wk6Var);
+        wk6Var.run();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.k(parcel, 2, this.b, i);
-        vcf.s(parcel, r);
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

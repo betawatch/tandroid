@@ -1,79 +1,127 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ah0 implements x93 {
-    private da3 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<ufc> listeners = new ArrayList<>(1);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ah0 extends Drawable implements Drawable.Callback {
+    public static int[] s;
+    public final Context a;
+    public final jp b;
+    public Drawable c;
+    public Drawable d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public ah0(boolean z) {
-        this.isNetwork = z;
-    }
-
-    @Override // x93
-    public final void addTransferListener(ufc ufcVar) {
-        ufcVar.getClass();
-        if (this.listeners.contains(ufcVar)) {
+    public ah0(Context context) {
+        this.a = context;
+        jp jpVar = new jp(false, false, false);
+        this.b = jpVar;
+        jpVar.x(cn.r1("fonts/rcondensedbold.ttf"));
+        jpVar.n(0.2f, 160L, m93.h);
+        jpVar.w(cn.M(10.0f));
+        jpVar.b = 17;
+        jpVar.setCallback(this);
+        jpVar.U = true;
+        if (s != null) {
             return;
         }
-        this.listeners.add(ufcVar);
-        this.listenerCount++;
+        s = new int[]{R.drawable.profile_level1_inner, R.drawable.profile_level1_outer, R.drawable.profile_level2_inner, R.drawable.profile_level2_outer, R.drawable.profile_level3_inner, R.drawable.profile_level3_outer, R.drawable.profile_level4_inner, R.drawable.profile_level4_outer, R.drawable.profile_level5_inner, R.drawable.profile_level5_outer, R.drawable.profile_level6_inner, R.drawable.profile_level6_outer, R.drawable.profile_level7_inner, R.drawable.profile_level7_outer, R.drawable.profile_level8_inner, R.drawable.profile_level8_outer, R.drawable.profile_level9_inner, R.drawable.profile_level9_outer, R.drawable.profile_level10_inner, R.drawable.profile_level10_outer, R.drawable.profile_level20_inner, R.drawable.profile_level20_outer, R.drawable.profile_level30_inner, R.drawable.profile_level30_outer, R.drawable.profile_level40_inner, R.drawable.profile_level40_outer, R.drawable.profile_level50_inner, R.drawable.profile_level50_outer, R.drawable.profile_level60_inner, R.drawable.profile_level60_outer, R.drawable.profile_level70_inner, R.drawable.profile_level70_outer, R.drawable.profile_level80_inner, R.drawable.profile_level80_outer, R.drawable.profile_level90_inner, R.drawable.profile_level90_outer, R.drawable.profile_level_minus_inner, R.drawable.profile_level_minus_outer};
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
-    
-        if ((r0.h & 8) != 8) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void bytesTransferred(int i) {
-        da3 da3Var = this.dataSpec;
-        String str = spc.a;
-        for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            ufc ufcVar = this.listeners.get(i2);
-            boolean z = this.isNetwork;
-            bd3 bd3Var = (bd3) ufcVar;
-            synchronized (bd3Var) {
-                if (z) {
-                    if (da3Var != null) {
-                    }
-                    bd3Var.i += i;
-                }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.d;
+        if (drawable == null || this.c == null) {
+            return;
+        }
+        drawable.draw(canvas);
+        this.c.draw(canvas);
+        canvas.save();
+        canvas.translate(getBounds().exactCenterX(), getBounds().exactCenterY());
+        this.b.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+        }
+        Drawable drawable2 = this.d;
+        if (drawable2 != null) {
+            drawable2.setBounds(getBounds());
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        int p = or2.p(this.e, i);
+        if (this.e != p) {
+            this.e = p;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setColorFilter(p, PorterDuff.Mode.MULTIPLY);
+                invalidateSelf();
             }
         }
-    }
-
-    @Override // x93
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    public final void transferEnded() {
-        da3 da3Var = this.dataSpec;
-        String str = spc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((bd3) this.listeners.get(i)).g(da3Var, this.isNetwork);
+        int p2 = or2.p(this.f, i);
+        if (this.f != p2) {
+            this.f = p2;
+            if (this.c != null) {
+                this.d.setColorFilter(p2, PorterDuff.Mode.MULTIPLY);
+                invalidateSelf();
+            }
         }
-        this.dataSpec = null;
-    }
-
-    public final void transferInitializing(da3 da3Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
+        int p3 = or2.p(this.h, i);
+        if (this.h != p3) {
+            this.h = p3;
+            this.b.v(p3, false);
+            invalidateSelf();
         }
     }
 
-    public final void transferStarted(da3 da3Var) {
-        this.dataSpec = da3Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((bd3) this.listeners.get(i)).h(da3Var, this.isNetwork);
-        }
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

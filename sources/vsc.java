@@ -1,65 +1,186 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vsc extends o3 {
-    public static final /* synthetic */ gm3 h;
-    public static final /* synthetic */ gm3 n;
-    public static final /* synthetic */ gm3 r;
-    public int e;
-    public int[] f;
+public final class vsc implements azb {
+    public final ye8 a = new ye8();
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final String e;
+    public final float f;
+    public final int h;
 
-    static {
-        pb4 pb4Var = new pb4(vsc.class, "VideoMediaHeaderBox.java");
-        h = pb4Var.e(pb4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = pb4Var.e(pb4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        pb4Var.e(pb4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        pb4Var.e(pb4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = q4f.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = q4f.f(byteBuffer);
+    public vsc(List list) {
+        if (list.size() != 1 || (((byte[]) list.get(0)).length != 48 && ((byte[]) list.get(0)).length != 53)) {
+            this.c = 0;
+            this.d = -1;
+            this.e = "sans-serif";
+            this.b = false;
+            this.f = 0.85f;
+            this.h = -1;
+            return;
+        }
+        byte[] bArr = (byte[]) list.get(0);
+        this.c = bArr[24];
+        this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
+        this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
+        int i = bArr[25] * 20;
+        this.h = i;
+        boolean z = (bArr[0] & 32) != 0;
+        this.b = z;
+        if (z) {
+            this.f = ayc.i((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
+        } else {
+            this.f = 0.85f;
         }
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        s4f.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            s4f.d(i, byteBuffer);
+    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & j38.d4) << 24) | (i >>> 8)), i3, i4, i5 | 33);
         }
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return 12L;
+    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            int i6 = i5 | 33;
+            boolean z = (i & 1) != 0;
+            boolean z2 = (i & 2) != 0;
+            if (z) {
+                if (z2) {
+                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
+                } else {
+                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
+                }
+            } else if (z2) {
+                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
+            }
+            if ((i & 4) != 0) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
+            } else {
+                if (z || z2) {
+                    return;
+                }
+                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
+            }
+        }
     }
 
-    public final String toString() {
-        yja b = pb4.b(r, this, this);
-        ym9.a().getClass();
-        ym9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        xr1.s(pb4.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        gm3 gm3Var = n;
-        xr1.s(pb4.b(gm3Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        xr1.s(pb4.b(gm3Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        xr1.s(pb4.b(gm3Var, this, this));
-        return nu9.l(sb, this.f[2], "]");
+    @Override // azb
+    public final /* synthetic */ pyb j(int i, int i2, byte[] bArr) {
+        return xyb.d(this, bArr, i2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // azb
+    public final void s(byte[] bArr, int i, int i2, zyb zybVar, ny2 ny2Var) {
+        String y;
+        int i3;
+        int i4;
+        ye8 ye8Var = this.a;
+        ye8Var.L(i + i2, bArr);
+        ye8Var.N(i);
+        int i5 = 1;
+        int i6 = 0;
+        int i7 = 2;
+        alf.f(ye8Var.a() >= 2);
+        int H = ye8Var.H();
+        if (H == 0) {
+            y = "";
+        } else {
+            int i8 = ye8Var.b;
+            Charset J = ye8Var.J();
+            int i9 = H - (ye8Var.b - i8);
+            if (J == null) {
+                J = StandardCharsets.UTF_8;
+            }
+            y = ye8Var.y(i9, J);
+        }
+        if (y.isEmpty()) {
+            bw4 bw4Var = b16.b;
+            ny2Var.accept(new r93(-9223372036854775807L, -9223372036854775807L, zq9.e));
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
+        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
+        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
+        int length = spannableStringBuilder.length();
+        String str = this.e;
+        if (str != "sans-serif") {
+            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
+        }
+        float f = this.f;
+        while (ye8Var.a() >= 8) {
+            int i10 = ye8Var.b;
+            int m = ye8Var.m();
+            int m2 = ye8Var.m();
+            if (m2 == 1937013100) {
+                alf.f(ye8Var.a() >= i7 ? i5 : i6);
+                int H2 = ye8Var.H();
+                int i11 = i6;
+                while (i11 < H2) {
+                    alf.f(ye8Var.a() >= 12 ? i5 : i6);
+                    int H3 = ye8Var.H();
+                    int H4 = ye8Var.H();
+                    ye8Var.O(i7);
+                    int i12 = i11;
+                    int A = ye8Var.A();
+                    ye8Var.O(i5);
+                    int m3 = ye8Var.m();
+                    if (H4 > spannableStringBuilder.length()) {
+                        StringBuilder k = xyb.k(H4, "Truncating styl end (", ") to cueText.length() (");
+                        k.append(spannableStringBuilder.length());
+                        k.append(").");
+                        j3e.g("Tx3gParser", k.toString());
+                        H4 = spannableStringBuilder.length();
+                    }
+                    if (H3 >= H4) {
+                        j3e.g("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
+                        i4 = i12;
+                    } else {
+                        i4 = i12;
+                        int i13 = H4;
+                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
+                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
+                    }
+                    i11 = i4 + 1;
+                    i5 = 1;
+                    i6 = 0;
+                    i7 = 2;
+                }
+                i3 = i7;
+            } else if (m2 == 1952608120 && this.b) {
+                i3 = 2;
+                alf.f(ye8Var.a() >= 2);
+                f = ayc.i(ye8Var.H() / this.h, 0.0f, 0.95f);
+            } else {
+                i3 = 2;
+            }
+            ye8Var.N(i10 + m);
+            i7 = i3;
+            i5 = 1;
+            i6 = 0;
+        }
+        ny2Var.accept(new r93(-9223372036854775807L, -9223372036854775807L, b16.u(new o93(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0))));
+    }
+
+    @Override // azb
+    public final int t() {
+        return 2;
+    }
+
+    @Override // azb
+    public final void reset() {
     }
 }

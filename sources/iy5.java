@@ -1,37 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class iy5 {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class iy5 implements ot7 {
+    public final String a;
 
-    public iy5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public iy5(String str) {
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && iy5.class == obj.getClass()) {
-            iy5 iy5Var = (iy5) obj;
-            if (this.a == iy5Var.a && this.b == iy5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override // ot7
+    public final ix4 a() {
+        return null;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override // ot7
+    public final byte[] c() {
+        return null;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return nu9.l(sb, this.b, ")");
+    public String toString() {
+        return this.a;
+    }
+
+    @Override // ot7
+    public void b(y67 y67Var) {
     }
 }

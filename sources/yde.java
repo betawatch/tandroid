@@ -1,18 +1,23 @@
 // default package
 
+import java.io.Serializable;
+
 /* loaded from: classes.dex */
-public interface yde {
-    Object a();
+public enum yde {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(v5e.class, v5e.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    void b(Object obj);
+    public final Class a;
 
-    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
-
-    void d(b2e b2eVar, b2e b2eVar2);
-
-    int e(b2e b2eVar);
-
-    boolean f(b2e b2eVar, b2e b2eVar2);
-
-    boolean g(Object obj);
+    yde(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

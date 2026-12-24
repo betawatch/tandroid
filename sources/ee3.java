@@ -1,32 +1,17 @@
 // default package
 
-import java.util.Map;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ee3 implements cu8 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ee3 extends FrameLayout {
+    public TextView a;
 
-    @Override // cu8
-    public final boolean apply(Object obj) {
-        switch (this.a) {
-            case 0:
-                if (((Map.Entry) obj).getKey() != null) {
-                    break;
-                }
-                break;
-            case 1:
-                if (((String) obj) != null) {
-                    break;
-                }
-                break;
-            default:
-                ny5 ny5Var = (ny5) obj;
-                if (ny5Var.b.equals("com.apple.iTunes") && ny5Var.c.equals("iTunSMPB")) {
-                    break;
-                }
-                break;
-        }
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

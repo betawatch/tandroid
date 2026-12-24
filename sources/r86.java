@@ -1,97 +1,93 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class r86 extends sv9 implements q15 {
+    public o28 b;
+    public ol2 c;
+    public byte d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ v86 f;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r86 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ n86 c;
-    public final /* synthetic */ Long d;
-
-    public /* synthetic */ r86(LaunchActivity launchActivity, n86 n86Var, Long l, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.c = n86Var;
-        this.d = l;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r86(x13 x13Var, v86 v86Var) {
+        super(2, x13Var);
+        this.f = v86Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Long l = this.d;
-        n86 n86Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                try {
-                    n86Var.run();
-                } catch (Exception e) {
-                    zf4.g(e, true);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        r86 r86Var = new r86(x13Var, this.f);
+        r86Var.e = obj;
+        return r86Var;
+    }
+
+    @Override // q15
+    public final Object invoke(Object obj, Object obj2) {
+        return ((r86) create((xqa) obj, (x13) obj2)).invokeSuspend(nuc.a);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:9:0x005d  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x005f -> B:6:0x0071). Please report as a decompilation issue!!! */
+    @Override // ki0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        o28 b;
+        o28 o28Var;
+        fr6 fr6Var;
+        xqa xqaVar;
+        byte b2 = this.d;
+        t23 t23Var = t23.a;
+        if (b2 == 0) {
+            jmf.b(obj);
+            xqa xqaVar2 = (xqa) this.e;
+            Object v = this.f.v();
+            if (v instanceof ol2) {
+                ql2 ql2Var = ((ol2) v).e;
+                this.d = (byte) 1;
+                xqaVar2.c(ql2Var, this);
+                return t23Var;
+            }
+            if ((v instanceof v16) && (b = ((v16) v).b()) != null) {
+                Object f = b.f();
+                f.getClass();
+                fr6 fr6Var2 = (fr6) f;
+                o28Var = b;
+                fr6Var = fr6Var2;
+                xqaVar = xqaVar2;
+                if (!fr6Var.equals(o28Var)) {
                 }
-                e R = LaunchActivity.R();
-                if (storyItem != null) {
-                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                        if (R != null) {
-                            storyItem.dialogId = l.longValue();
-                            qob createOverlayStoryViewer = R.createOverlayStoryViewer();
-                            createOverlayStoryViewer.z();
-                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                            break;
-                        }
-                    } else {
-                        j41 Y = j41.Y();
-                        if (Y != null) {
-                            xu2.u(null, 2131744084, Y, R.raw.story_bomb1, 36);
-                            break;
-                        }
-                    }
-                } else {
-                    j41 Y2 = j41.Y();
-                    if (Y2 != null) {
-                        xu2.u(null, 2131744084, Y2, R.raw.story_bomb2, 36);
-                        break;
-                    }
+            }
+        } else if (b2 == 1) {
+            jmf.b(obj);
+        } else {
+            if (b2 != 2) {
+                w5c.h("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            fr6Var = this.c;
+            o28Var = this.b;
+            xqaVar = (xqa) this.e;
+            jmf.b(obj);
+            fr6Var = fr6Var.g();
+            if (!fr6Var.equals(o28Var)) {
+                if (fr6Var instanceof ol2) {
+                    ol2 ol2Var = (ol2) fr6Var;
+                    ql2 ql2Var2 = ol2Var.e;
+                    this.e = xqaVar;
+                    this.b = o28Var;
+                    this.c = ol2Var;
+                    this.d = (byte) 2;
+                    xqaVar.c(ql2Var2, this);
+                    return t23Var;
                 }
-                break;
-            default:
-                String str2 = LaunchActivity.G1;
-                try {
-                    n86Var.run();
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
+                fr6Var = fr6Var.g();
+                if (!fr6Var.equals(o28Var)) {
                 }
-                e R2 = LaunchActivity.R();
-                if (storyItem != null) {
-                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                        if (R2 != null) {
-                            storyItem.dialogId = l.longValue();
-                            qob createOverlayStoryViewer2 = R2.createOverlayStoryViewer();
-                            createOverlayStoryViewer2.z();
-                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                            break;
-                        }
-                    } else {
-                        j41 Y3 = j41.Y();
-                        if (Y3 != null) {
-                            xu2.u(null, 2131744084, Y3, R.raw.story_bomb1, 36);
-                            break;
-                        }
-                    }
-                } else {
-                    j41 Y4 = j41.Y();
-                    if (Y4 != null) {
-                        xu2.u(null, 2131744084, Y4, R.raw.story_bomb2, 36);
-                        break;
-                    }
-                }
-                break;
+            }
         }
+        return nuc.a;
     }
 }

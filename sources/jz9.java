@@ -1,40 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class jz9 extends CameraView {
-    private final Path a;
-    public final /* synthetic */ kz9 b;
+public final class jz9 {
+    public final /* synthetic */ b0a a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jz9(kz9 kz9Var, Context context) {
-        super(context, true, false);
-        this.b = kz9Var;
-        this.a = new Path();
+    public jz9(b0a b0aVar) {
+        this.a = b0aVar;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((hd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    public final void a() {
+        b0a b0aVar = this.a;
+        py9 py9Var = b0aVar.U3;
+        if (py9Var != null) {
+            py9Var.g();
+        }
+        b0aVar.s3.onContentChanged();
     }
 }

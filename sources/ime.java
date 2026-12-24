@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ime implements m08 {
-    public static final ime a = new ime();
-
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+public abstract class ime {
+    public static void a(Object obj, Object obj2) {
+        if (obj == null) {
+            throw new NullPointerException("null key in entry: null=" + obj2);
+        }
+        if (obj2 != null) {
+            return;
+        }
+        throw new NullPointerException("null value in entry: " + obj + "=null");
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw null;
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

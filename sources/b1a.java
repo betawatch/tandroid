@@ -1,169 +1,190 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.SystemClock;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.a;
+import android.graphics.Bitmap;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k2a b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class b1a {
+    public static ColorMatrixColorFilter f;
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public Bitmap c;
+    public final RadialProgress2 d;
+    public ae7 e;
 
-    public /* synthetic */ b1a(k2a k2aVar, byte b) {
-        this.a = b;
-        this.b = k2aVar;
+    public b1a(y0a y0aVar, h8c h8cVar) {
+        this.a = new ImageReceiver(y0aVar);
+        this.b = new ImageReceiver(y0aVar);
+        RadialProgress2 radialProgress2 = new RadialProgress2(y0aVar, h8cVar);
+        this.d = radialProgress2;
+        radialProgress2.d = -1;
+        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
+        radialProgress2.setIcon(3, false, false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
-        j2a j2aVar;
-        byte b = this.a;
-        byte b2 = 4;
-        byte b3 = 1;
-        k2a k2aVar = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new b1a(k2aVar, b3));
-                break;
-            case 1:
-                e1a.a0.remove(k2aVar);
-                break;
-            case 2:
-                d11 d11Var = k2aVar.e;
-                ArrayDeque arrayDeque = k2aVar.j;
-                if (!k2aVar.h && k2aVar.f != null) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    j2a j2aVar2 = k2aVar.g;
-                    boolean z = j2aVar2 != null && j2aVar2.b();
-                    long j2 = -1;
-                    if (z) {
-                        k2aVar.p = -1L;
-                    } else {
-                        j2 = k2aVar.p;
-                        if (j2 < 0) {
-                            k2aVar.p = elapsedRealtime;
-                            j2 = elapsedRealtime;
-                        }
-                    }
-                    boolean z2 = z || elapsedRealtime - j2 < 1500;
-                    if (z2 != k2aVar.o) {
-                        k2aVar.o = z2;
-                        k2aVar.q = elapsedRealtime;
-                        k2aVar.a("video ".concat(z2 ? "on" : "off"));
-                        k2aVar.f.r1((!z2 || (j2aVar = k2aVar.g) == null) ? null : j2aVar.getSurface());
-                        d11Var.getClass();
-                        d11Var.E = z2 ? (byte) 2 : (byte) 1;
-                    }
-                    int l0 = k2aVar.f.l0();
-                    if (l0 > 1) {
-                        int i = l0 - 1;
-                        k2aVar.f.P(0, i);
-                        for (int i2 = 0; i2 < i && !arrayDeque.isEmpty(); i2++) {
-                            arrayDeque.pollFirst();
-                        }
-                    }
-                    int l02 = k2aVar.f.l0();
-                    Iterator it = arrayDeque.iterator();
-                    int i3 = 0;
-                    while (true) {
-                        if (it.hasNext()) {
-                            Long l = (Long) it.next();
-                            int i4 = i3 + 1;
-                            if (i3 == l02) {
-                                j = Math.max(0L, k2aVar.f.k()) + l.longValue();
-                            } else {
-                                i3 = i4;
-                            }
-                        } else {
-                            j = -1;
-                        }
-                    }
-                    boolean z3 = k2aVar.f.h() == 3 && k2aVar.f.s();
-                    long j3 = k2aVar.q;
-                    boolean z4 = j3 >= 0 && elapsedRealtime - j3 < 500;
-                    if (j >= 0 && (z3 || !z4)) {
-                        d11Var.p = j;
-                        boolean z5 = d11Var.q;
-                        d11Var.q = z3;
-                        if (z3 && !d11Var.t) {
-                            d11Var.t = true;
-                            d11Var.B();
-                        }
-                        if (d11Var.c == 4 || d11Var.g >= 0 || d11Var.f < 0) {
-                            d11Var.E();
-                        } else {
-                            if (z3) {
-                                d11Var.u = false;
-                            } else if (d11Var.t && !d11Var.h && !d11Var.u) {
-                                d11Var.h = true;
-                                d11Var.i++;
-                                s01 s01Var = d11Var.a;
-                                StringBuilder o = vu8.o(j, "stall at ", ", buffered to ");
-                                o.append(d11Var.f);
-                                s01Var.a(o.toString());
-                                d11Var.E();
-                                d11Var.j();
-                                d11Var.w();
-                            }
-                            if (z3 && !z5 && d11Var.h) {
-                                d11Var.h = false;
-                            }
-                            d11Var.E();
-                            d11Var.j();
-                            d11Var.w();
-                        }
-                    }
-                    k2aVar.b.postDelayed(k2aVar.n, 100L);
-                    break;
-                }
-                break;
-            default:
-                if (!k2aVar.h) {
-                    HashMap hashMap = new HashMap();
-                    hashMap.put(vq8.c.a, 144179200);
-                    we3.a(xw7.d3, 0, "bufferForPlaybackMs", "0");
-                    we3.a(xw7.d3, 0, "bufferForPlaybackAfterRebufferMs", "0");
-                    we3.a(1000, xw7.d3, "minBufferMs", "bufferForPlaybackMs");
-                    we3.a(1000, xw7.d3, "minBufferMs", "bufferForPlaybackAfterRebufferMs");
-                    we3.a(30000, 1000, "maxBufferMs", "minBufferMs");
-                    we3.a(xw7.d3, 0, "bufferForPlaybackMs", "0");
-                    we3.a(xw7.d3, 0, "bufferForPlaybackAfterRebufferMs", "0");
-                    we3.a(1000, xw7.d3, "minBufferMs", "bufferForPlaybackMs");
-                    we3.a(1000, xw7.d3, "minBufferMs", "bufferForPlaybackAfterRebufferMs");
-                    we3.a(30000, 1000, "maxBufferMs", "minBufferMs");
-                    we3 we3Var = new we3(new lg0(), 1000, 1000, 30000, 30000, xw7.d3, xw7.d3, xw7.d3, xw7.d3, true, hashMap);
-                    Context context = a.b;
-                    b94 b94Var = new b94(context, new ze3(new h2a(a.b), b2), new j10(context, b3));
-                    Looper looper = k2aVar.a.getLooper();
-                    vaf.p(!b94Var.A);
-                    looper.getClass();
-                    b94Var.i = looper;
-                    b94Var.b(we3Var);
-                    o94 a = b94Var.a();
-                    k2aVar.f = a;
-                    a.i0(new z00(3, 0, 1, 1, false, 0, true), false);
-                    k2aVar.f.R(k2aVar.i);
-                    k2aVar.f.m.a(new j40(k2aVar, r4));
-                    j2a j2aVar3 = k2aVar.g;
-                    if (j2aVar3 != null && k2aVar.o) {
-                        k2aVar.f.r1(j2aVar3.getSurface());
-                    }
-                    k2aVar.f.V(true);
-                    d11 d11Var2 = k2aVar.e;
-                    if (d11Var2.c == 0) {
-                        d11Var2.a.a("start");
-                        d11Var2.y();
-                    }
-                    k2aVar.b.postDelayed(k2aVar.n, 100L);
-                    break;
-                }
-                break;
+    public final void a() {
+        String sb;
+        TLRPC.Photo photo;
+        TLRPC.Document document;
+        TLRPC.PhotoSize photoSize;
+        int abs;
+        ae7 ae7Var = this.e;
+        TLRPC.PhotoSize photoSize2 = null;
+        ImageReceiver imageReceiver = this.a;
+        if (ae7Var == null) {
+            imageReceiver.f0(null);
+            return;
         }
+        int i = cn.q.x;
+        String o = rl4.o(i, i, "_");
+        StringBuilder sb2 = new StringBuilder();
+        ae7 ae7Var2 = this.e;
+        if (ae7Var2 == null) {
+            sb = "null";
+        } else {
+            String str = ae7Var2.b ? "v" : ae7Var2.c ? "a" : "p";
+            if (ae7Var2.e != null) {
+                StringBuilder l = y50.l(str, ":local:");
+                l.append(this.e.e);
+                sb = l.toString();
+            } else {
+                long j = 0;
+                if (ae7Var2.b()) {
+                    ae7 ae7Var3 = this.e;
+                    TLRPC.Document document2 = ae7Var3.h;
+                    if (document2 != null) {
+                        j = document2.id;
+                    } else {
+                        TLRPC.Photo photo2 = ae7Var3.g;
+                        if (photo2 != null) {
+                            j = photo2.id;
+                        }
+                    }
+                }
+                StringBuilder l2 = y50.l(str, ":");
+                l2.append((int) this.e.a);
+                l2.append(":");
+                l2.append(j);
+                sb = l2.toString();
+            }
+        }
+        sb2.append(sb);
+        sb2.append("@");
+        sb2.append(o);
+        if (sb2.toString().equals(null)) {
+            return;
+        }
+        this.e.getClass();
+        ae7 ae7Var4 = this.e;
+        boolean z = ae7Var4.b;
+        String str2 = ae7Var4.e;
+        if (!z) {
+            if (str2 != null) {
+                imageReceiver.n0(ae7Var4.l, ae7Var4.m, true);
+                imageReceiver.c0(xz5.g(this.e.e), o, null, null, null, 0);
+                return;
+            } else {
+                if (!ae7Var4.b() || (photo = this.e.g) == null) {
+                    imageReceiver.f0(null);
+                    return;
+                }
+                TLRPC.PhotoSize y = ok4.y(photo.sizes, cn.b1(false), false, null, false);
+                TLRPC.PhotoSize y2 = ok4.y(this.e.g.sizes, 100, false, null, false);
+                imageReceiver.n0(0, 0, false);
+                imageReceiver.Y(xz5.i(y, this.e.g), o, xz5.i(y2, this.e.g), o, null, 0L, null, this.e.g, 0);
+                return;
+            }
+        }
+        if (str2 != null) {
+            imageReceiver.n0(0, 0, false);
+            imageReceiver.X(xz5.o(this.e.e), "g", null, o, null, o, null, 0L, null, null, 0);
+            return;
+        }
+        if (!ae7Var4.b() || (document = this.e.h) == null) {
+            imageReceiver.f0(null);
+            return;
+        }
+        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
+        int b1 = cn.b1(false);
+        if (arrayList == null) {
+            photoSize = null;
+        } else {
+            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            photoSize = null;
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
+                if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - b1)) < i2) {
+                    photoSize = photoSize3;
+                    i2 = abs;
+                }
+            }
+        }
+        ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
+        if (arrayList2 != null) {
+            int i4 = 0;
+            while (true) {
+                if (i4 >= arrayList2.size()) {
+                    break;
+                }
+                if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
+                    photoSize2 = arrayList2.get(i4);
+                    break;
+                }
+                i4++;
+            }
+        }
+        imageReceiver.n0(0, 0, false);
+        imageReceiver.X(xz5.b(this.e.h), "g", xz5.c(photoSize, this.e.h), o, xz5.c(photoSize2, this.e.h), o, null, 0L, null, this.e.h, 0);
+    }
+
+    public final boolean b() {
+        ImageReceiver imageReceiver;
+        Bitmap m;
+        if (c() && (m = (imageReceiver = this.a).m()) != null && !m.isRecycled()) {
+            ImageReceiver imageReceiver2 = this.b;
+            if ((imageReceiver2.m() == null || imageReceiver.l() == null) && (m != this.c || imageReceiver2.m() == null)) {
+                this.c = m;
+                imageReceiver2.e0(Utilities.D(m, false));
+                ColorMatrixColorFilter colorMatrixColorFilter = f;
+                if (colorMatrixColorFilter == null) {
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    cn.p2(colorMatrix, 0.9f);
+                    cn.i(colorMatrix, 0.6f);
+                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
+                    f = colorMatrixColorFilter2;
+                    colorMatrixColorFilter = colorMatrixColorFilter2;
+                }
+                imageReceiver2.r1 = colorMatrixColorFilter;
+            }
+            if (imageReceiver2.m() != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        ae7 ae7Var = this.e;
+        if (ae7Var != null) {
+            return ae7Var.e != null || ae7Var.b();
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        ae7 ae7Var = this.e;
+        if (ae7Var == null || ae7Var.b || ae7Var.b()) {
+            return false;
+        }
+        int i = this.e.l;
+        return i == 90 || i == 270;
     }
 }

@@ -1,54 +1,170 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import android.view.Gravity;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public abstract class mgf {
-    public static kq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        kq kqVar;
-        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        byte b = 3;
-        Object obj = null;
-        int i2 = 0;
-        if (attributeValue != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i3 = typedValue.type;
-            if (i3 >= 28 && i3 <= 31) {
-                return new kq(obj, obj, typedValue.data, b);
-            }
-            try {
-                kqVar = kq.f(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                kqVar = null;
-            }
-            if (kqVar != null) {
-                return kqVar;
-            }
+    public static FrameLayout.LayoutParams a(float f, float f2, int i) {
+        return new FrameLayout.LayoutParams(z(f), z(f2), i);
+    }
+
+    public static FrameLayout.LayoutParams b(float f, float f2, int i, float f3, float f4, float f5, float f6) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(f), z(f2), i);
+        layoutParams.setMargins(cn.M(f3), cn.M(f4), cn.M(f5), cn.M(f6));
+        return layoutParams;
+    }
+
+    public static FrameLayout.LayoutParams c(float f, int i) {
+        return new FrameLayout.LayoutParams(z(i), z(f));
+    }
+
+    public static FrameLayout.LayoutParams d(int i, float f, int i2, float f2, float f3, float f4, float f5) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(i), z(f), i2);
+        layoutParams.setMargins(cn.M(f2), cn.M(f3), cn.M(f4), cn.M(f5));
+        return layoutParams;
+    }
+
+    public static FrameLayout.LayoutParams e(int i, int i2, int i3) {
+        return new FrameLayout.LayoutParams(z(i), z(i2), i3);
+    }
+
+    public static FrameLayout.LayoutParams f(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(i), z(f), i2);
+        layoutParams.setMargins(i3, i4, i5, i6);
+        return layoutParams;
+    }
+
+    public static FrameLayout.LayoutParams g() {
+        return c(-1.0f, -1);
+    }
+
+    public static FrameLayout.LayoutParams h(float f, float f2, int i) {
+        return new FrameLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, xo6.a0 ? 1 : 0));
+    }
+
+    public static FrameLayout.LayoutParams i(float f, float f2, int i, float f3, float f4, float f5, float f6) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, xo6.a0 ? 1 : 0));
+        layoutParams.leftMargin = cn.M(xo6.a0 ? f5 : f3);
+        layoutParams.topMargin = cn.M(f4);
+        if (!xo6.a0) {
+            f3 = f5;
         }
-        return new kq(obj, obj, i2, b);
+        layoutParams.rightMargin = cn.M(f3);
+        layoutParams.bottomMargin = cn.M(f6);
+        return layoutParams;
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
+    public static LinearLayout.LayoutParams j(float f, float f2) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(-2.0f), z(20.66f));
+        layoutParams.setMargins(cn.M(f), cn.M(0.0f), cn.M(f2), cn.M(0.0f));
+        layoutParams.gravity = 16;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams k(float f, float f2, float f3, float f4, int i, int i2) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.setMargins(cn.M(f), cn.M(f2), cn.M(f3), cn.M(f4));
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams l(float f, int i, int i2) {
+        return new LinearLayout.LayoutParams(z(i), z(i2), f);
+    }
+
+    public static LinearLayout.LayoutParams m(float f, int i, int i2, int i3, int i4, int i5) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
+        layoutParams.setMargins(cn.M(i3), cn.M(0.0f), cn.M(i4), cn.M(i5));
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams n(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(f));
+        layoutParams.setMargins(cn.M(i3), cn.M(i4), cn.M(i5), cn.M(i6));
+        layoutParams.gravity = i2;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams o(int i, int i2) {
+        return new LinearLayout.LayoutParams(z(i), z(i2));
+    }
+
+    public static LinearLayout.LayoutParams p(int i, int i2, float f, int i3) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams q(int i, int i2, float f, int i3, int i4, int i5, int i6, int i7) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
+        layoutParams.setMargins(cn.M(i4), cn.M(i5), cn.M(i6), cn.M(i7));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams r(int i, int i2, int i3) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams s(int i, int i2, int i3, float f, float f2, float f3, float f4) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.setMargins(cn.M(f), cn.M(f2), cn.M(f3), cn.M(f4));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams t(int i, int i2, int i3, int i4, int i5, int i6, int i7) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.setMargins(cn.M(i4), cn.M(i5), cn.M(i6), cn.M(i7));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams u(float f, float f2, int i, float f3, float f4, float f5, float f6) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, xo6.a0 ? 1 : 0));
+        layoutParams.leftMargin = cn.M(xo6.a0 ? f5 : f3);
+        layoutParams.topMargin = cn.M(f4);
+        if (!xo6.a0) {
+            f3 = f5;
         }
-        return null;
+        layoutParams.rightMargin = cn.M(f3);
+        layoutParams.bottomMargin = cn.M(f6);
+        return layoutParams;
     }
 
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
+    public static RelativeLayout.LayoutParams v(int i, float f, int i2, float f2, int i3) {
+        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(z(f), z(f2));
+        if (i3 >= 0) {
+            layoutParams.addRule(i3);
+        }
+        layoutParams.leftMargin = cn.M(i);
+        layoutParams.topMargin = cn.M(0.0f);
+        layoutParams.rightMargin = cn.M(i2);
+        layoutParams.bottomMargin = cn.M(0.0f);
+        return layoutParams;
     }
 
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+    public static RelativeLayout.LayoutParams w(int i, int i2) {
+        return v(0, i, 0, i2, -1);
+    }
+
+    public static FrameLayout.LayoutParams x(int i, int i2, int i3) {
+        return new FrameLayout.LayoutParams(z(i), z(i2), i3);
+    }
+
+    public static int y() {
+        return xo6.a0 ? 5 : 3;
+    }
+
+    public static int z(float f) {
+        if (f >= 0.0f) {
+            f = cn.M(f);
+        }
+        return (int) f;
     }
 }

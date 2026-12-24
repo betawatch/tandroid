@@ -1,50 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class x6a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
+    public final y6a a;
+    public final y6a b;
+    public final int c;
+    public final float d;
 
-    public x6a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public static x6a a() {
-        ArrayList b = b();
-        return b.isEmpty() ? new x6a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (x6a) b.get(Utilities.j(hqa.k0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(wi6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
-                }
-                String c2 = c(wi6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(wi6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(wi6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new x6a(c, c2, c3));
-                i++;
-            }
-        }
-        return d;
-    }
-
-    public static String c(String str) {
-        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
-            return null;
-        }
-        return str;
+    public x6a(y6a y6aVar, y6a y6aVar2, int i, float f) {
+        this.a = y6aVar;
+        this.b = y6aVar2;
+        this.c = i;
+        this.d = f;
     }
 }

@@ -1,58 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xz7 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+public abstract class xz7 {
+    public static final wz7 a;
+    public static final wz7 b;
 
-    public xz7(ej0 ej0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
-    }
-
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new i3a(runnable, (byte) 2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new i3a(runnable, (byte) 2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    static {
+        ge9 ge9Var = ge9.c;
+        wz7 wz7Var = null;
+        try {
+            wz7Var = (wz7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-    }
-
-    public xz7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
-    }
-
-    public xz7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+        a = wz7Var;
+        b = new wz7();
     }
 }

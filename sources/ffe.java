@@ -1,242 +1,59 @@
 // default package
 
-import java.util.Locale;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ffe {
-    public static final Logger e = Logger.getLogger(ffe.class.getName());
-    public static final boolean f = pye.e;
-    public yfe a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+public final class ffe implements qfe {
+    public static final of6 b = new of6(ffe.class, (byte) 3);
+    public final Object a;
 
-    public ffe(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) < 0) {
-            Locale locale = Locale.US;
-            vi6.i(o40.i(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
-            throw null;
-        }
-        this.b = bArr;
-        this.d = 0;
-        this.c = i;
+    public ffe(Object obj) {
+        this.a = obj;
     }
 
-    public static int a(String str) {
-        int length;
+    @Override // qfe
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor == null) {
+            uod.j("Executor was null.");
+            return;
+        }
         try {
-            length = eze.c(str);
-        } catch (zye unused) {
-            length = str.getBytes(lme.a).length;
-        }
-        return b(length) + length;
-    }
-
-    public static int b(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int c(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public static int r(int i, vae vaeVar, due dueVar) {
-        return vaeVar.b(dueVar) + (b(i << 3) << 1);
-    }
-
-    public final void d(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gn2(this.d, this.c, i, e2);
+            executor.execute(runnable);
+        } catch (Exception e) {
+            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", yz6.n("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
         }
     }
 
-    public final void e(int i, cee ceeVar) {
-        o((i << 3) | 2);
-        o(ceeVar.j());
-        d(ceeVar.j(), ceeVar.b);
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
-    public final void f(int i, int i2) {
-        o((i << 3) | 5);
-        g(i2);
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
     }
 
-    public final void g(int i) {
-        int i2 = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i2] = (byte) i;
-            bArr[i2 + 1] = (byte) (i >> 8);
-            bArr[i2 + 2] = (byte) (i >> 16);
-            bArr[i2 + 3] = (byte) (i >> 24);
-            this.d = i2 + 4;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gn2(i2, this.c, 4, e2);
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
     }
 
-    public final void h(int i, long j) {
-        o((i << 3) | 1);
-        i(j);
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
     }
 
-    public final void i(long j) {
-        int i = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i] = (byte) j;
-            bArr[i + 1] = (byte) (j >> 8);
-            bArr[i + 2] = (byte) (j >> 16);
-            bArr[i + 3] = (byte) (j >> 24);
-            bArr[i + 4] = (byte) (j >> 32);
-            bArr[i + 5] = (byte) (j >> 40);
-            bArr[i + 6] = (byte) (j >> 48);
-            bArr[i + 7] = (byte) (j >> 56);
-            this.d = i + 8;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gn2(i, this.c, 8, e2);
-        }
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
     }
 
-    public final void j(int i, int i2) {
-        o(i << 3);
-        k(i2);
-    }
-
-    public final void k(int i) {
-        if (i >= 0) {
-            o(i);
-        } else {
-            q(i);
-        }
-    }
-
-    public final void l(int i, String str) {
-        o((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int b = b(str.length() * 3);
-            int b2 = b(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (b2 != b) {
-                o(eze.c(str));
-                int i4 = this.d;
-                this.d = eze.b(str, bArr, i4, i3 - i4);
-            } else {
-                int i5 = i2 + b2;
-                this.d = i5;
-                int b3 = eze.b(str, bArr, i5, i3 - i5);
-                this.d = i2;
-                o((b3 - i2) - b2);
-                this.d = b3;
-            }
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gn2(e2);
-        } catch (zye e3) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(lme.a);
-            try {
-                int length = bytes.length;
-                o(length);
-                d(length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new gn2(e4);
-            }
-        }
-    }
-
-    public final void m(int i, int i2) {
-        o((i << 3) | i2);
-    }
-
-    public final void n(int i, int i2) {
-        o(i << 3);
-        o(i2);
-    }
-
-    public final void o(int i) {
-        IndexOutOfBoundsException indexOutOfBoundsException;
-        int i2 = this.d;
-        while (true) {
-            int i3 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i4 = i2 + 1;
-                if (i3 == 0) {
-                    bArr[i2] = (byte) i;
-                    this.d = i4;
-                    return;
-                }
-                try {
-                    bArr[i2] = (byte) (i | 128);
-                    i >>>= 7;
-                    i2 = i4;
-                } catch (IndexOutOfBoundsException e2) {
-                    indexOutOfBoundsException = e2;
-                    i2 = i4;
-                }
-                indexOutOfBoundsException = e2;
-                i2 = i4;
-            } catch (IndexOutOfBoundsException e3) {
-                indexOutOfBoundsException = e3;
-            }
-            throw new gn2(i2, this.c, 1, indexOutOfBoundsException);
-        }
-    }
-
-    public final void p(int i, long j) {
-        o(i << 3);
-        q(j);
-    }
-
-    public final void q(long j) {
-        int i;
-        int i2 = this.d;
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i3 = this.c;
-        if (!z || i3 - i2 < 10) {
-            int i4 = i2;
-            long j2 = j;
-            while ((j2 & (-128)) != 0) {
-                int i5 = i4 + 1;
-                try {
-                    bArr[i4] = (byte) (((int) j2) | 128);
-                    j2 >>>= 7;
-                    i4 = i5;
-                } catch (IndexOutOfBoundsException e2) {
-                    e = e2;
-                    i = i5;
-                    throw new gn2(i, i3, 1, e);
-                }
-            }
-            i = i4 + 1;
-            try {
-                bArr[i4] = (byte) j2;
-            } catch (IndexOutOfBoundsException e3) {
-                e = e3;
-                throw new gn2(i, i3, 1, e);
-            }
-        } else {
-            int i6 = i2;
-            long j3 = j;
-            while ((j3 & (-128)) != 0) {
-                pye.c.u(bArr, pye.f + i6, (byte) (((int) j3) | 128));
-                j3 >>>= 7;
-                i6++;
-            }
-            i = i6 + 1;
-            pye.c.u(bArr, pye.f + i6, (byte) j3);
-        }
-        this.d = i;
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

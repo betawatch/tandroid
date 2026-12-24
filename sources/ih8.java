@@ -1,61 +1,127 @@
 // default package
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ih8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ih8 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wh8 b;
 
-    public static ih8 a(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ih8 ih8Var = new ih8();
-        ih8Var.a = charSequence;
-        ih8Var.b = a;
-        ih8Var.c = string;
-        ih8Var.d = string2;
-        ih8Var.e = z;
-        ih8Var.f = z2;
-        return ih8Var;
+    public /* synthetic */ ih8(wh8 wh8Var, byte b) {
+        this.a = b;
+        this.b = wh8Var;
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        bundle.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
-        bundle.putString("uri", this.c);
-        bundle.putString("key", this.d);
-        bundle.putBoolean("isBot", this.e);
-        bundle.putBoolean("isImportant", this.f);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof ih8)) {
-            return false;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
+        byte b = this.a;
+        wh8 wh8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!wh8Var.d1 && wh8Var.X0 != 0 && wh8Var.c0[0].length() == wh8Var.X0) {
+                    wh8Var.P.callOnClick();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = wh8Var.Y0;
+                HashMap hashMap = wh8Var.a1;
+                if (!wh8Var.d1) {
+                    wh8Var.d1 = true;
+                    String i = ao8.i(wh8Var.c0[1].getText().toString(), false);
+                    wh8Var.c0[1].setText(i);
+                    rs5 rs5Var = (rs5) wh8Var.c0[2];
+                    if (i.length() == 0) {
+                        rs5Var.setHintText((String) null);
+                        rs5Var.setHint(xo6.M0(2131746934, null));
+                        wh8Var.c0[0].setText(xo6.M0(2131752057, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str2 = i.substring(i2) + wh8Var.c0[2].getText().toString();
+                                        wh8Var.c0[1].setText(substring);
+                                        str = str2;
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + wh8Var.c0[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = wh8Var.c0[1];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
+                            rs5Var.setHintText((String) null);
+                            rs5Var.setHint(xo6.M0(2131746934, null));
+                            wh8Var.c0[0].setText(xo6.M0(2131742202, null));
+                        } else {
+                            wh8Var.c0[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str4 = (String) wh8Var.b1.get(i);
+                            if (str4 != null) {
+                                rs5Var.setHintText(str4.replace('X', (char) 8211));
+                                rs5Var.setHint((CharSequence) null);
+                            }
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = wh8Var.c0[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            rs5Var.requestFocus();
+                            rs5Var.setText(str);
+                            rs5Var.setSelection(rs5Var.length());
+                        }
+                    }
+                    wh8Var.d1 = false;
+                    break;
+                }
+                break;
         }
-        ih8 ih8Var = (ih8) obj;
-        String str = this.d;
-        String str2 = ih8Var.d;
-        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(ih8Var.a)) && Objects.equals(this.c, ih8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(ih8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(ih8Var.f)) : Objects.equals(str, str2);
     }
 
-    public final int hashCode() {
-        String str = this.d;
-        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

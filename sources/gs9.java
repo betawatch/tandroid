@@ -1,29 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gs9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ht9 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gs9 {
+    public static final gs9 c = new gs9(0, false);
+    public final byte a;
+    public final boolean b;
 
-    public /* synthetic */ gs9(ht9 ht9Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = ht9Var;
-        this.c = i;
-        this.d = i2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gs9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.c2(this.c, this.d);
-                break;
-            default:
-                this.b.o4(this.c, this.d);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || gs9.class != obj.getClass()) {
+            return false;
+        }
+        gs9 gs9Var = (gs9) obj;
+        return this.a == gs9Var.a && this.b == gs9Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

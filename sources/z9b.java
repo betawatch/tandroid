@@ -1,43 +1,88 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class z9b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tab b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z9b implements el3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ z9b(tab tabVar, byte b) {
-        this.a = b;
-        this.b = tabVar;
+    public z9b(char c) {
+        this.a = c;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e R;
-        e R2;
-        byte b = this.a;
-        tab tabVar = this.b;
-        switch (b) {
-            case 0:
-                if (tabVar.e > 0 && (R = LaunchActivity.R()) != null) {
-                    kh0 kh0Var = new kh0();
-                    kh0Var.a = true;
-                    R.showAsSheet(new fbb(), kh0Var);
+    @Override // el3
+    public final void a(a5c a5cVar, a5c a5cVar2, int i) {
+        el3 el3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                el3Var = (el3) linkedList.getFirst();
+                break;
+            } else {
+                el3Var = (el3) it.next();
+                if (el3Var.c() <= i) {
                     break;
                 }
-                break;
-            default:
-                if (tabVar.e > 0 && (R2 = LaunchActivity.R()) != null) {
-                    kh0 kh0Var2 = new kh0();
-                    kh0Var2.a = true;
-                    R2.showAsSheet(new fbb(), kh0Var2);
-                    break;
-                }
-                break;
+            }
         }
+        el3Var.a(a5cVar, a5cVar2, i);
+    }
+
+    @Override // el3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // el3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // el3
+    public final int d(dl3 dl3Var, dl3 dl3Var2) {
+        el3 el3Var;
+        int i = dl3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                el3Var = (el3) linkedList.getFirst();
+                break;
+            }
+            el3Var = (el3) it.next();
+            if (el3Var.c() <= i) {
+                break;
+            }
+        }
+        return el3Var.d(dl3Var, dl3Var2);
+    }
+
+    @Override // el3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(el3 el3Var) {
+        int c = el3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((el3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(el3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(el3Var);
+        this.b = c;
     }
 }

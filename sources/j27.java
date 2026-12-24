@@ -1,37 +1,116 @@
 // default package
 
-import android.widget.SeekBar;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class j27 implements SeekBar.OnSeekBarChangeListener {
-    public final gx3 a = new gx3(this, 28);
-    public final /* synthetic */ l27 b;
+public final class j27 extends Binder implements vw5 {
+    public final WeakReference a;
 
-    public j27(l27 l27Var) {
-        this.b = l27Var;
+    public j27(i87 i87Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(i87Var);
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            s37 s37Var = (s37) seekBar.getTag();
-            short s = l27.G0;
-            s37Var.j(i);
+    @Override // vw5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        i87 i87Var = (i87) this.a.get();
+        if (i87Var != null) {
+            i87Var.e(2, playbackStateCompat, null);
         }
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        l27 l27Var = this.b;
-        if (l27Var.d0 != null) {
-            l27Var.b0.removeCallbacks(this.a);
+    @Override // vw5
+    public final void g(int i) {
+        i87 i87Var = (i87) this.a.get();
+        if (i87Var != null) {
+            i87Var.e(9, Integer.valueOf(i), null);
         }
-        l27Var.d0 = (s37) seekBar.getTag();
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    @Override // vw5
+    public final void i(int i) {
+        i87 i87Var = (i87) this.a.get();
+        if (i87Var != null) {
+            i87Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) qdf.a(parcel, Bundle.CREATOR);
+                i87 i87Var = (i87) this.a.get();
+                if (i87Var != null) {
+                    i87Var.e(1, readString, bundle);
+                }
+                return true;
+            case 2:
+                ff5.i();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) qdf.a(parcel, PlaybackStateCompat.CREATOR));
+                return true;
+            case 4:
+                ff5.i();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                ff5.i();
+                return false;
+            case 6:
+                ff5.i();
+                return false;
+            case 7:
+                ff5.i();
+                return false;
+            case 8:
+                ff5.i();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                return true;
+            case 10:
+                parcel.readInt();
+                return true;
+            case 11:
+                boolean z = parcel.readInt() != 0;
+                i87 i87Var2 = (i87) this.a.get();
+                if (i87Var2 != null) {
+                    i87Var2.e(11, Boolean.valueOf(z), null);
+                }
+                return true;
+            case 12:
+                i(parcel.readInt());
+                return true;
+            case 13:
+                i87 i87Var3 = (i87) this.a.get();
+                if (i87Var3 != null) {
+                    i87Var3.e(13, null, null);
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

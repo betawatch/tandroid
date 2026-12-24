@@ -1,52 +1,31 @@
 // default package
 
-import android.view.WindowInsets;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class ogd extends rgd {
-    public final WindowInsets.Builder c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ogd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pgd b;
 
-    public ogd(bhd bhdVar) {
-        super(bhdVar);
-        WindowInsets g = bhdVar.g();
-        this.c = g != null ? bw1.i(g) : bw1.h();
+    public /* synthetic */ ogd(pgd pgdVar, byte b) {
+        this.a = b;
+        this.b = pgdVar;
     }
 
-    @Override // rgd
-    public bhd b() {
-        a();
-        bhd h = bhd.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override // rgd
-    public void e(hx5 hx5Var) {
-        this.c.setMandatorySystemGestureInsets(hx5Var.d());
-    }
-
-    @Override // rgd
-    public void f(hx5 hx5Var) {
-        this.c.setStableInsets(hx5Var.d());
-    }
-
-    @Override // rgd
-    public void g(hx5 hx5Var) {
-        this.c.setSystemGestureInsets(hx5Var.d());
-    }
-
-    @Override // rgd
-    public void h(hx5 hx5Var) {
-        this.c.setSystemWindowInsets(hx5Var.d());
-    }
-
-    @Override // rgd
-    public void i(hx5 hx5Var) {
-        this.c.setTappableElementInsets(hx5Var.d());
-    }
-
-    public ogd() {
-        this.c = bw1.h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pgd pgdVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pgdVar.getResourceProvider(), pgdVar.getParentActivity());
+                alertDialog$Builder.a.X = xo6.M0(2131742564, null);
+                y50.v(null, 2131747393, alertDialog$Builder, null);
+                break;
+            default:
+                pgdVar.k0();
+                break;
+        }
     }
 }

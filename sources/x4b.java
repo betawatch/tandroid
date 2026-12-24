@@ -1,48 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class x4b {
+    public static final x4b a;
+    public static final x4b b;
+    public static final /* synthetic */ x4b[] c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class x4b extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o6b b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x4b(o6b o6bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = o6bVar;
+    static {
+        x4b x4bVar = new x4b("GLASS", 0);
+        a = x4bVar;
+        x4b x4bVar2 = new x4b("ACCENT", 1);
+        b = x4bVar2;
+        c = new x4b[]{x4bVar, x4bVar2};
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        o6b o6bVar = this.b;
-        switch (b) {
-            case 0:
-                if (o6bVar.Z2.c(0)) {
-                    break;
-                }
-                break;
-            case 1:
-                if (o6bVar.Z2.c(1)) {
-                    break;
-                }
-                break;
-            case 2:
-                if (o6bVar.Z2.c(2)) {
-                    break;
-                }
-                break;
-            default:
-                if (o6bVar.Z2.c(3)) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public static x4b valueOf(String str) {
+        return (x4b) Enum.valueOf(x4b.class, str);
+    }
+
+    public static x4b[] values() {
+        return (x4b[]) c.clone();
     }
 }

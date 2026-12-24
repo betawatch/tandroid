@@ -1,37 +1,37 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class vod extends l0g {
-    public final transient hpd h;
-    public final transient xod n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vod implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wod b;
 
-    public vod(hpd hpdVar, xod xodVar) {
-        super((byte) 3);
-        this.h = hpdVar;
-        this.n = xodVar;
+    public /* synthetic */ vod(wod wodVar, byte b) {
+        this.a = b;
+        this.b = wodVar;
     }
 
-    @Override // dsd
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wod wodVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = wodVar.e;
+                if (zVar != null) {
+                    zVar.f(wodVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = wodVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(wodVar.w);
+                    break;
+                }
+                break;
+        }
     }
 }

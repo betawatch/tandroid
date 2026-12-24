@@ -1,57 +1,126 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.app.KeyguardManager;
+import android.content.Context;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class am0 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bm0 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class am0 {
+    public final zl0 a;
+    public final BiometricManager b;
+    public final br4 c;
 
-    public /* synthetic */ am0(bm0 bm0Var) {
-        this.b = bm0Var;
+    public am0(zl0 zl0Var) {
+        Context context = zl0Var.a;
+        this.a = zl0Var;
+        int i = Build.VERSION.SDK_INT;
+        this.b = i >= 29 ? xl0.b(context) : null;
+        this.c = i <= 29 ? new br4(context) : null;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        bm0 bm0Var = this.b;
-        switch (b) {
-            case 0:
-                int i = bm0Var.w + 1;
-                bm0Var.w = i;
-                if (i >= 10) {
-                    bm0Var.setVisibility(8);
-                    hqa.g1 = null;
-                    hqa.z();
-                    break;
+    public final int a(int i) {
+        BiometricPrompt.CryptoObject b;
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = 1;
+        if (i2 >= 30) {
+            BiometricManager biometricManager = this.b;
+            if (biometricManager != null) {
+                return yl0.a(biometricManager, i);
+            }
+            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+            return 1;
+        }
+        if (!sge.c(i)) {
+            return -2;
+        }
+        if (i != 0) {
+            zl0 zl0Var = this.a;
+            Context context = zl0Var.a;
+            if (ua6.a(context) != null) {
+                int i4 = 0;
+                if (sge.b(i)) {
+                    KeyguardManager a = ua6.a(context);
+                    return a == null ? false : ua6.b(a) ? 0 : 11;
                 }
-                break;
-            default:
-                a.t();
-                boolean z = l21.a;
-                if (a.a.b(bm0Var.getContext())) {
-                    TLRPC.TL_help_appUpdate tL_help_appUpdate = bm0Var.n;
-                    if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
-                        if (tL_help_appUpdate.url != null) {
-                            s11.u(bm0Var.getContext(), bm0Var.n.url);
-                            break;
+                if (i2 != 29) {
+                    if (i2 != 28) {
+                        return b();
+                    }
+                    if (context == null || context.getPackageManager() == null || !ib8.a(context.getPackageManager())) {
+                        return 12;
+                    }
+                    KeyguardManager a2 = ua6.a(zl0Var.a);
+                    return !(a2 == null ? false : ua6.b(a2)) ? b() : b() == 0 ? 0 : -1;
+                }
+                if ((i & j38.d4) == 255) {
+                    BiometricManager biometricManager2 = this.b;
+                    if (biometricManager2 != null) {
+                        return xl0.a(biometricManager2);
+                    }
+                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                    return 1;
+                }
+                Method c = xl0.c();
+                if (c != null && (b = o5f.b(o5f.a())) != null) {
+                    try {
+                        Object invoke = c.invoke(this.b, b);
+                        if (invoke instanceof Integer) {
+                            return ((Integer) invoke).intValue();
                         }
-                    } else if (!a.a.u((Activity) bm0Var.getContext(), bm0Var.n.document)) {
-                        uf4.I(bm0Var.s).a0(bm0Var.n.document, "update", 3, 1);
-                        bm0Var.a(true);
-                        break;
+                        Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
+                    } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
+                        Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
                     }
                 }
-                break;
+                BiometricManager biometricManager3 = this.b;
+                if (biometricManager3 == null) {
+                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                } else {
+                    i3 = xl0.a(biometricManager3);
+                }
+                String str = Build.MODEL;
+                if (Build.VERSION.SDK_INT < 30 && str != null) {
+                    for (String str2 : context.getResources().getStringArray(R.array.assume_strong_biometrics_models)) {
+                        if (str.equals(str2)) {
+                            return i3;
+                        }
+                    }
+                }
+                if (i3 != 0) {
+                    return i3;
+                }
+                KeyguardManager a3 = ua6.a(zl0Var.a);
+                if (!(a3 == null ? false : ua6.b(a3))) {
+                    i4 = b();
+                } else if (b() != 0) {
+                    i4 = -1;
+                }
+                return i4;
+            }
         }
+        return 12;
     }
 
-    public /* synthetic */ am0(bm0 bm0Var, LaunchActivity launchActivity) {
-        this.b = bm0Var;
+    public final int b() {
+        br4 br4Var = this.c;
+        if (br4Var == null) {
+            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
+            return 1;
+        }
+        Context context = br4Var.a;
+        FingerprintManager c = ar4.c(context);
+        if (c == null || !ar4.e(c)) {
+            return 12;
+        }
+        FingerprintManager c2 = ar4.c(context);
+        return (c2 == null || !ar4.d(c2)) ? 11 : 0;
     }
 }

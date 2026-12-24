@@ -1,85 +1,84 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getConnectedBots;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class e51 {
-    public static volatile e51[] g = new e51[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public TL_account.connectedBots c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+public final class e51 extends bm9 {
+    public final /* synthetic */ byte q1 = 0;
+    public final /* synthetic */ Object r1;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e51(p13 p13Var, Context context, int i, h8c h8cVar) {
+        super(4, i, h8cVar, context, null);
+        this.r1 = p13Var;
     }
 
-    public e51(int i) {
-        this.a = i;
-    }
-
-    public static e51 a(int i) {
-        e51 e51Var;
-        e51 e51Var2 = g[i];
-        if (e51Var2 != null) {
-            return e51Var2;
-        }
-        synchronized (h[i]) {
-            e51Var = g[i];
-            if (e51Var == null) {
-                e51[] e51VarArr = g;
-                e51 e51Var3 = new e51(i);
-                e51VarArr[i] = e51Var3;
-                e51Var = e51Var3;
-            }
-        }
-        return e51Var;
-    }
-
-    public final void b() {
-        this.f = false;
-        c(null);
-    }
-
-    public final void c(cqc cqcVar) {
-        boolean z;
-        if (cqcVar != null) {
-            this.d.add(cqcVar);
-        }
-        if (this.e) {
-            return;
-        }
-        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new tf(this, (byte) 8));
-        } else if (z) {
-            d();
-        }
-    }
-
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                xw7.f(this.a).k(xw7.g4, new Object[0]);
-                return;
-            } else {
-                if (arrayList.get(i) != null) {
-                    ((cqc) arrayList.get(i)).a(this.c);
+    @Override // bm9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w51 w51Var;
+        switch (this.q1) {
+            case 0:
+                h51 h51Var = (h51) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    w51 w51Var2 = h51Var.n;
+                    if (w51Var2 != null) {
+                        w51Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (w51Var = h51Var.n) != null) {
+                    w51Var.i(true);
                 }
-                i++;
-            }
+                break;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // bm9
+    public final void g() {
+        switch (this.q1) {
+            case 1:
+                super.g();
+                p13 p13Var = (p13) this.r1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = p13Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) p13Var.w.getSystemService("window")).updateViewLayout(p13Var.y, p13Var.x);
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
+        }
+    }
+
+    @Override // bm9
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                w51 w51Var = w51.x;
+                if (w51Var != null) {
+                    w51Var.i(false);
+                }
+                ((h51) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e51(h51 h51Var, e eVar, Context context, int i, h8c h8cVar) {
+        super(3, i, h8cVar, context, eVar);
+        this.r1 = h51Var;
     }
 }

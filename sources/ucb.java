@@ -1,854 +1,219 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.style.URLSpan;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Date;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UsersSelectActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ucb extends ai9 {
-    public int d;
-    public int d0;
-    public final /* synthetic */ pdb e0;
-    public int c = -1;
-    public int e = -1;
-    public int f = -1;
-    public int h = -1;
-    public int n = -1;
-    public int r = -1;
-    public int s = -1;
-    public int w = -1;
-    public int x = -1;
-    public int y = -1;
-    public int E = -1;
-    public int F = -1;
-    public int G = -1;
-    public int H = -1;
-    public int I = -1;
-    public int J = -1;
-    public int K = -1;
-    public int L = -1;
-    public int M = -1;
-    public int N = -1;
-    public int O = -1;
-    public int P = -1;
-    public int Q = -1;
-    public int R = -1;
-    public int S = -1;
-    public int T = -1;
-    public int U = -1;
-    public int V = -1;
-    public int W = -1;
-    public int X = -1;
-    public int Y = -1;
-    public int Z = -1;
-    public int a0 = -1;
-    public final rt b0 = new rt(0);
-    public final rt c0 = new rt(0);
+public final class ucb extends lp9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ucb(pdb pdbVar) {
-        this.e0 = pdbVar;
+    public /* synthetic */ ucb(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        int i = cj9Var.f;
-        return i == 9 || i == 15;
-    }
-
-    public final void E() {
-        this.e = -1;
-        this.h = -1;
-        this.r = -1;
-        this.w = -1;
-        this.x = -1;
-        this.y = -1;
-        this.J = -1;
-        this.K = -1;
-        this.f = -1;
-        this.I = -1;
-        this.s = -1;
-        this.n = -1;
-        this.E = -1;
-        this.H = -1;
-        this.G = -1;
-        this.F = -1;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.P = -1;
-        this.Q = -1;
-        this.R = -1;
-        this.S = -1;
-        this.T = -1;
-        this.U = -1;
-        this.V = -1;
-        this.W = -1;
-        this.X = -1;
-        this.Y = -1;
-        this.Z = -1;
-        this.a0 = -1;
-        this.d0 = 0;
-        rt rtVar = this.c0;
-        rtVar.clear();
-        rt rtVar2 = this.b0;
-        rtVar2.clear();
-        pdb pdbVar = this.e0;
-        ArrayList arrayList = pdbVar.z0;
-        ArrayList arrayList2 = pdbVar.Q;
-        ArrayList arrayList3 = pdbVar.R;
-        ArrayList arrayList4 = pdbVar.P;
-        if (pdbVar.c0) {
-            if (pdbVar.H != null) {
-                int i = this.d0;
-                this.c = i;
-                this.d0 = i + 2;
-                this.d = i + 1;
-            }
-            bdb bdbVar = pdbVar.d;
-            if (bdbVar != null && !bdbVar.l) {
-                int i2 = this.d0;
-                if (i2 > 0) {
-                    this.d0 = i2 + 1;
-                    rtVar2.add(Integer.valueOf(i2));
+    @Override // lp9
+    public final void a(RecyclerView recyclerView, int i) {
+        eo9 eo9Var;
+        chd chdVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 6:
+                if (i == 0) {
+                    ((hbc) obj).w0 = false;
+                    break;
                 }
-                int i3 = this.d0;
-                this.d0 = i3 + 1;
-                this.e = i3;
-            }
-            bdb bdbVar2 = pdbVar.I;
-            if (bdbVar2 != null && !bdbVar2.l) {
-                int i4 = this.d0;
-                if (i4 > 0) {
-                    this.d0 = i4 + 1;
-                    rtVar2.add(Integer.valueOf(i4));
+                break;
+            case 7:
+                if (i == 1) {
+                    cn.x1(((vdc) obj).getParentActivity().getCurrentFocus());
+                    break;
                 }
-                int i5 = this.d0;
-                this.d0 = i5 + 1;
-                this.L = i5;
-            }
-            bdb bdbVar3 = pdbVar.J;
-            if (bdbVar3 != null && !bdbVar3.l && !bdbVar3.a) {
-                int i6 = this.d0;
-                if (i6 > 0) {
-                    this.d0 = i6 + 1;
-                    rtVar2.add(Integer.valueOf(i6));
+                break;
+            case 8:
+                if (i == 1) {
+                    cn.x1(((aic) obj).getParentActivity().getCurrentFocus());
+                    break;
                 }
-                int i7 = this.d0;
-                this.d0 = i7 + 1;
-                this.M = i7;
-            }
-            bdb bdbVar4 = pdbVar.K;
-            if (bdbVar4 != null && !bdbVar4.l && !bdbVar4.a) {
-                int i8 = this.d0;
-                if (i8 > 0) {
-                    this.d0 = i8 + 1;
-                    rtVar2.add(Integer.valueOf(i8));
+                break;
+            case 11:
+                if (i == 1) {
+                    cn.x1(((bxc) obj).T1.getEditText());
+                    break;
                 }
-                int i9 = this.d0;
-                this.d0 = i9 + 1;
-                this.N = i9;
-            }
-            bdb bdbVar5 = pdbVar.L;
-            if (bdbVar5 != null && !bdbVar5.l && !bdbVar5.a) {
-                int i10 = this.d0;
-                if (i10 > 0) {
-                    this.d0 = i10 + 1;
-                    rtVar2.add(Integer.valueOf(i10));
+                break;
+            case 13:
+                rxc rxcVar = (rxc) obj;
+                bea beaVar = rxcVar.m1;
+                if (i == 0 && rxcVar.z1) {
+                    if (cn.M(13.0f) + rxcVar.w1 + rxcVar.u0 < (cn.m << 1) && beaVar.canScrollVertically(1) && (eo9Var = (eo9) beaVar.N(0)) != null) {
+                        View view = eo9Var.a;
+                        if (view.getTop() > 0) {
+                            beaVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
                 }
-                int i11 = this.d0;
-                this.d0 = i11 + 1;
-                this.O = i11;
-            }
-            bdb bdbVar6 = pdbVar.M;
-            if (bdbVar6 != null && !bdbVar6.l && !bdbVar6.a) {
-                int i12 = this.d0;
-                if (i12 > 0) {
-                    this.d0 = i12 + 1;
-                    rtVar2.add(Integer.valueOf(i12));
+                break;
+            case 14:
+                if (i == 1) {
+                    cn.x1(((UsersSelectActivity) obj).c);
+                    break;
                 }
-                int i13 = this.d0;
-                this.d0 = i13 + 1;
-                this.P = i13;
-            }
-            bdb bdbVar7 = pdbVar.e;
-            if (bdbVar7 != null && !bdbVar7.l && !bdbVar7.a) {
-                int i14 = this.d0;
-                if (i14 > 0) {
-                    this.d0 = i14 + 1;
-                    rtVar2.add(Integer.valueOf(i14));
+                break;
+            case 16:
+                if (i == 1 && (chdVar = ((ied) obj).r0) != null) {
+                    chdVar.a();
+                    break;
                 }
-                int i15 = this.d0;
-                this.d0 = i15 + 1;
-                this.n = i15;
-            }
-            bdb bdbVar8 = pdbVar.N;
-            if (bdbVar8 != null && !bdbVar8.l && !bdbVar8.a) {
-                int i16 = this.d0;
-                if (i16 > 0) {
-                    this.d0 = i16 + 1;
-                    rtVar2.add(Integer.valueOf(i16));
+                break;
+            case 19:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (i == 1) {
+                    cn.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
                 }
-                int i17 = this.d0;
-                this.d0 = i17 + 1;
-                this.Q = i17;
-            }
-            if (arrayList4.size() > 0) {
-                int i18 = this.d0;
-                if (i18 > 0) {
-                    this.d0 = i18 + 1;
-                    rtVar2.add(Integer.valueOf(i18));
-                }
-                int i19 = this.d0;
-                int i20 = i19 + 1;
-                this.R = i19;
-                this.d0 = i19 + 2;
-                this.S = i20;
-                int size = arrayList4.size() + i20;
-                this.T = size - 1;
-                this.d0 = size;
-                int size2 = arrayList4.size();
-                int size3 = pdbVar.O.size();
-                int i21 = this.d0;
-                if (size2 != size3) {
-                    this.d0 = i21 + 1;
-                    this.a0 = i21;
-                } else {
-                    this.d0 = i21 + 1;
-                    rtVar.add(Integer.valueOf(i21));
-                }
-            }
-            if (arrayList3.size() > 0) {
-                int i22 = this.d0;
-                if (i22 > 0) {
-                    this.d0 = i22 + 1;
-                    rtVar2.add(Integer.valueOf(i22));
-                }
-                int i23 = this.d0;
-                int i24 = i23 + 1;
-                this.U = i23;
-                this.d0 = i23 + 2;
-                this.V = i24;
-                int size4 = arrayList3.size() + i24;
-                this.W = size4 - 1;
-                this.d0 = size4 + 1;
-                rtVar.add(Integer.valueOf(size4));
-            }
-            if (arrayList2.size() > 0) {
-                int i25 = this.d0;
-                if (i25 > 0) {
-                    this.d0 = i25 + 1;
-                    rtVar2.add(Integer.valueOf(i25));
-                }
-                int i26 = this.d0;
-                int i27 = i26 + 1;
-                this.X = i26;
-                this.d0 = i26 + 2;
-                this.Y = i27;
-                int size5 = arrayList2.size() + i27;
-                this.Z = size5 - 1;
-                this.d0 = size5;
-            }
-            int i28 = this.d0;
-            if (i28 > 0) {
-                this.d0 = i28 + 1;
-                rtVar.add(Integer.valueOf(i28));
-                int i29 = this.d0;
-                this.d0 = i29 + 1;
-                rtVar2.add(Integer.valueOf(i29));
-                return;
-            }
-            return;
-        }
-        if (pdbVar.f != null) {
-            int i30 = this.d0;
-            this.c = i30;
-            this.d0 = i30 + 2;
-            this.d = i30 + 1;
-        }
-        bdb bdbVar9 = pdbVar.d;
-        if (bdbVar9 != null && !bdbVar9.l) {
-            int i31 = this.d0;
-            if (i31 > 0) {
-                this.d0 = i31 + 1;
-                rtVar2.add(Integer.valueOf(i31));
-            }
-            int i32 = this.d0;
-            this.d0 = i32 + 1;
-            this.e = i32;
-        }
-        bdb bdbVar10 = pdbVar.h;
-        if (bdbVar10 != null && !bdbVar10.l) {
-            int i33 = this.d0;
-            if (i33 > 0) {
-                this.d0 = i33 + 1;
-                rtVar2.add(Integer.valueOf(i33));
-            }
-            int i34 = this.d0;
-            this.d0 = i34 + 1;
-            this.h = i34;
-        }
-        bdb bdbVar11 = pdbVar.y;
-        if (bdbVar11 != null && !bdbVar11.l) {
-            int i35 = this.d0;
-            if (i35 > 0) {
-                this.d0 = i35 + 1;
-                rtVar2.add(Integer.valueOf(i35));
-            }
-            int i36 = this.d0;
-            this.d0 = i36 + 1;
-            this.E = i36;
-        }
-        bdb bdbVar12 = pdbVar.e;
-        if (bdbVar12 != null && !bdbVar12.l) {
-            int i37 = this.d0;
-            if (i37 > 0) {
-                this.d0 = i37 + 1;
-                rtVar2.add(Integer.valueOf(i37));
-            }
-            int i38 = this.d0;
-            this.d0 = i38 + 1;
-            this.n = i38;
-        }
-        bdb bdbVar13 = pdbVar.s;
-        if (bdbVar13 != null && !bdbVar13.l) {
-            int i39 = this.d0;
-            if (i39 > 0) {
-                this.d0 = i39 + 1;
-                rtVar2.add(Integer.valueOf(i39));
-            }
-            int i40 = this.d0;
-            this.d0 = i40 + 1;
-            this.w = i40;
-        }
-        bdb bdbVar14 = pdbVar.w;
-        if (bdbVar14 != null && !bdbVar14.l) {
-            int i41 = this.d0;
-            if (i41 > 0) {
-                this.d0 = i41 + 1;
-                rtVar2.add(Integer.valueOf(i41));
-            }
-            int i42 = this.d0;
-            this.d0 = i42 + 1;
-            this.x = i42;
-        }
-        bdb bdbVar15 = pdbVar.x;
-        if (bdbVar15 != null && !bdbVar15.l) {
-            int i43 = this.d0;
-            if (i43 > 0) {
-                this.d0 = i43 + 1;
-                rtVar2.add(Integer.valueOf(i43));
-            }
-            int i44 = this.d0;
-            this.d0 = i44 + 1;
-            this.y = i44;
-        }
-        bdb bdbVar16 = pdbVar.n;
-        if (bdbVar16 != null && !bdbVar16.l) {
-            int i45 = this.d0;
-            if (i45 > 0) {
-                this.d0 = i45 + 1;
-                rtVar2.add(Integer.valueOf(i45));
-            }
-            int i46 = this.d0;
-            this.d0 = i46 + 1;
-            this.r = i46;
-        }
-        bdb bdbVar17 = pdbVar.r;
-        if (bdbVar17 != null && !bdbVar17.k && !bdbVar17.a) {
-            int i47 = this.d0;
-            if (i47 > 0) {
-                this.d0 = i47 + 1;
-                rtVar2.add(Integer.valueOf(i47));
-            }
-            int i48 = this.d0;
-            this.d0 = i48 + 1;
-            this.s = i48;
-        }
-        bdb bdbVar18 = pdbVar.E;
-        if (bdbVar18 != null && !bdbVar18.l && !bdbVar18.a) {
-            int i49 = this.d0;
-            if (i49 > 0) {
-                this.d0 = i49 + 1;
-                rtVar2.add(Integer.valueOf(i49));
-            }
-            int i50 = this.d0;
-            this.d0 = i50 + 1;
-            this.F = i50;
-        }
-        bdb bdbVar19 = pdbVar.F;
-        if (bdbVar19 != null && !bdbVar19.l && !bdbVar19.a) {
-            int i51 = this.d0;
-            if (i51 > 0) {
-                this.d0 = i51 + 1;
-                rtVar2.add(Integer.valueOf(i51));
-            }
-            int i52 = this.d0;
-            this.d0 = i52 + 1;
-            this.G = i52;
-        }
-        bdb bdbVar20 = pdbVar.G;
-        if (bdbVar20 != null && !bdbVar20.l && !bdbVar20.a) {
-            int i53 = this.d0;
-            if (i53 > 0) {
-                this.d0 = i53 + 1;
-                rtVar2.add(Integer.valueOf(i53));
-            }
-            int i54 = this.d0;
-            this.d0 = i54 + 1;
-            this.H = i54;
-        }
-        int i55 = this.d0;
-        this.d0 = i55 + 1;
-        rtVar2.add(Integer.valueOf(i55));
-        if (arrayList.size() > 0) {
-            int i56 = this.d0;
-            int i57 = i56 + 1;
-            this.I = i56;
-            this.d0 = i56 + 2;
-            this.J = i57;
-            int size6 = arrayList.size() + i57;
-            this.K = size6 - 1;
-            this.d0 = size6;
-            int size7 = pdbVar.w0.size();
-            int size8 = pdbVar.v0.size();
-            int i58 = this.d0;
-            if (size7 != size8) {
-                this.d0 = i58 + 1;
-                this.f = i58;
-            } else {
-                this.d0 = i58 + 1;
-                rtVar.add(Integer.valueOf(i58));
-            }
-            int i59 = this.d0;
-            this.d0 = i59 + 1;
-            rtVar2.add(Integer.valueOf(i59));
+                wallpapersListActivity.j0 = i != 0;
+                break;
         }
     }
 
-    @Override // gi9
-    public final int b() {
-        return this.d0;
-    }
-
-    @Override // gi9
-    public final long c(int i) {
-        if (i >= this.J && i < this.K) {
-            return ((mdb) this.e0.z0.get(i - r0)).b();
-        }
-        if (i == this.e) {
-            return 1L;
-        }
-        if (i == this.h) {
-            return 2L;
-        }
-        if (i == this.n) {
-            return 3L;
-        }
-        if (i == this.r) {
-            return 4L;
-        }
-        if (i == this.E) {
-            return 5L;
-        }
-        if (i == this.s) {
-            return 6L;
-        }
-        if (i == this.w) {
-            return 7L;
-        }
-        if (i == this.x) {
-            return 8L;
-        }
-        if (i == this.y) {
-            return 9L;
-        }
-        if (i == this.L) {
-            return 10L;
-        }
-        if (i == this.M) {
-            return 11L;
-        }
-        if (i == this.N) {
-            return 12L;
-        }
-        if (i == this.O) {
-            return 13L;
-        }
-        if (i == this.P) {
-            return 14L;
-        }
-        if (i == this.Q) {
-            return 15L;
-        }
-        if (i == this.F) {
-            return 16L;
-        }
-        if (i == this.G) {
-            return 17L;
-        }
-        return i == this.H ? 18L : -1L;
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        if (i == this.e || i == this.h || i == this.n || i == this.E || i == this.P || i == this.L) {
-            return 0;
-        }
-        if (i == this.r || i == this.s || i == this.G) {
-            return 1;
-        }
-        if (i == this.w || i == this.x || i == this.M || i == this.O || i == this.F || i == this.H) {
-            return 2;
-        }
-        if (i == this.y || i == this.N || i == this.Q) {
-            return 4;
-        }
-        if (i >= this.J && i <= this.K) {
-            return 9;
-        }
-        if (i == this.f) {
-            return 11;
-        }
-        if (this.c0.contains(Integer.valueOf(i))) {
-            return 12;
-        }
-        if (i == this.I || i == this.c || i == this.U || i == this.R || i == this.X) {
-            return 13;
-        }
-        if (i == this.d) {
-            return 14;
-        }
-        if (i >= this.V && i <= this.W) {
-            return 9;
-        }
-        if (i >= this.S && i <= this.T) {
-            return 9;
-        }
-        if (i < this.Y || i > this.Z) {
-            return i == this.a0 ? 15 : 10;
-        }
-        return 9;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:101:0x021b A[LOOP:0: B:100:0x0219->B:101:0x021b, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:105:0x0258  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x02ae  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x02bb  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x02c9  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x02d4  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x02b0  */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x025b  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x01ee  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x01c3  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x01d7  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0207  */
-    @Override // gi9
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x0144, code lost:
+    
+        if (r4.M() != false) goto L89;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x00dc, code lost:
+    
+        if (r4.M() != false) goto L63;
+     */
+    @Override // lp9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(cj9 cj9Var, int i) {
-        fc7 fc7Var;
-        float f;
-        fc7 fc7Var2;
-        mdb mdbVar;
-        CharSequence charSequence;
-        mdb mdbVar2;
-        View view = cj9Var.a;
-        pdb pdbVar = this.e0;
-        ArrayList arrayList = pdbVar.z0;
-        ArrayList arrayList2 = pdbVar.P;
-        boolean z = pdbVar.c0;
-        int d = d(i);
-        if (d >= 0 && d <= 4) {
-            ((adb) view).e(this.e == i ? pdbVar.d : this.h == i ? pdbVar.h : this.r == i ? pdbVar.n : this.w == i ? pdbVar.s : this.x == i ? pdbVar.w : this.s == i ? pdbVar.r : this.n == i ? pdbVar.e : this.E == i ? pdbVar.y : this.F == i ? pdbVar.E : this.G == i ? pdbVar.F : this.H == i ? pdbVar.G : this.L == i ? pdbVar.I : this.M == i ? pdbVar.J : this.N == i ? pdbVar.K : this.O == i ? pdbVar.L : this.P == i ? pdbVar.M : this.Q == i ? pdbVar.N : pdbVar.x, false);
-            return;
-        }
-        if (d != 9) {
-            if (d == 13) {
-                zl1 zl1Var = (zl1) view;
-                zl1Var.c(true);
-                zl1Var.b(pdbVar.g0, pdbVar.f0);
-                zl1Var.setPadding(0, bm.M(16.0f), 0, bm.M(16.0f));
-                if (i == this.c) {
-                    zl1Var.setTitle(wi6.M0(2131744376, "StatisticOverview"));
-                    return;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        v4b v4bVar;
+        v4b v4bVar2;
+        eed eedVar;
+        byte b = this.a;
+        boolean z = false;
+        boolean z2 = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((meb) obj).S1.c();
+                break;
+            case 1:
+                djb djbVar = (djb) obj;
+                fp0 fp0Var = djbVar.b0;
+                if (!djbVar.c.canScrollVertically(-1)) {
+                    v4bVar = ((e) djbVar).simpleActionBar;
+                    break;
                 }
-                if (i == this.U) {
-                    zl1Var.setTitle(wi6.M0(2131743511, "TopAdmins"));
-                    return;
-                }
-                if (i == this.X) {
-                    zl1Var.setTitle(wi6.M0(2131743508, "TopInviters"));
-                    return;
-                } else {
-                    if (i == this.R) {
-                        zl1Var.setTitle(wi6.M0(2131743507, "TopMembers"));
-                        return;
+                z = true;
+                fp0Var.a(z, true);
+                break;
+            case 2:
+                ajb ajbVar = (ajb) obj;
+                yuc yucVar = ajbVar.a;
+                if (yucVar.canScrollVertically(1)) {
+                    for (int i3 = 0; i3 < yucVar.getChildCount(); i3++) {
+                        if (!(yucVar.getChildAt(i3) instanceof pt4)) {
+                        }
                     }
-                    zl1Var.c(false);
-                    zl1Var.setPadding(bm.M(2.0f), bm.M(15.0f), bm.M(2.0f), bm.M(6.0f));
-                    zl1Var.setTitle(wi6.M0(2131745957, "RecentPostsCapitalize"));
-                    return;
+                    break;
                 }
-            }
-            if (d != 14) {
-                if (d == 15) {
-                    ((uq6) view).b(R.drawable.arrow_more, 5, wi6.G(pdbVar.O.size() - arrayList2.size(), "ShowVotes", new Object[0]), false);
-                    return;
+                ajbVar.h.run();
+                break;
+            case 3:
+                llb llbVar = (llb) obj;
+                if (llbVar.y0.size() != llbVar.z0.size() && !llbVar.D0 && llbVar.X.M0() > llbVar.a0.g0 - 20) {
+                    llbVar.r0();
+                    break;
                 }
-                return;
-            }
-            jdb jdbVar = (jdb) view;
-            if (z) {
-                jdbVar.setData(pdbVar.H);
-                return;
-            }
-            kdb kdbVar = pdbVar.f;
-            TextView[] textViewArr = jdbVar.a;
-            TextView[] textViewArr2 = jdbVar.c;
-            TextView[] textViewArr3 = jdbVar.b;
-            int i2 = 0;
-            for (int i3 = 0; i3 < textViewArr.length; i3++) {
-                switch (i3) {
-                    case 0:
-                        textViewArr[i2].setText(kdbVar.b);
-                        textViewArr3[i2].setText(kdbVar.c);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.d ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.a);
-                        i2++;
-                        break;
-                    case 1:
-                        textViewArr[i2].setText(kdbVar.n);
-                        textViewArr3[i2].setText("");
-                        textViewArr2[i2].setText(kdbVar.m);
-                        i2++;
-                        break;
-                    case 2:
-                        textViewArr[i2].setText(kdbVar.f);
-                        textViewArr3[i2].setText(kdbVar.g);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.h ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.e);
-                        i2++;
-                        break;
-                    case 3:
-                        textViewArr[i2].setText(kdbVar.z);
-                        textViewArr3[i2].setText(kdbVar.A);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.B ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.y);
-                        if (!kdbVar.C) {
-                            break;
-                        }
-                        i2++;
-                        break;
-                    case 4:
-                        textViewArr[i2].setText(kdbVar.j);
-                        textViewArr3[i2].setText(kdbVar.k);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.l ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.i);
-                        i2++;
-                        break;
-                    case 5:
-                        textViewArr[i2].setText(kdbVar.E);
-                        textViewArr3[i2].setText(kdbVar.F);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.G ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.D);
-                        if (!kdbVar.H) {
-                            break;
-                        }
-                        i2++;
-                        break;
-                    case 6:
-                        textViewArr[i2].setText(kdbVar.p);
-                        textViewArr3[i2].setText(kdbVar.q);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.r ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.o);
-                        if (!kdbVar.s) {
-                            break;
-                        }
-                        i2++;
-                        break;
-                    case 7:
-                        textViewArr[i2].setText(kdbVar.u);
-                        textViewArr3[i2].setText(kdbVar.v);
-                        textViewArr3[i2].setTag(Integer.valueOf(kdbVar.w ? p0c.r6 : p0c.j7));
-                        textViewArr2[i2].setText(kdbVar.t);
-                        if (!kdbVar.x) {
-                            break;
-                        }
-                        i2++;
-                        break;
+                break;
+            case 4:
+                ((iob) obj).Q0();
+                break;
+            case 5:
+                d2c d2cVar = (d2c) obj;
+                fp0 fp0Var2 = d2cVar.b0;
+                if (!d2cVar.c.canScrollVertically(-1)) {
+                    v4bVar2 = ((e) d2cVar).simpleActionBar;
+                    break;
                 }
-            }
-            while (i2 < textViewArr.length) {
-                ((ViewGroup) textViewArr2[i2].getParent()).setVisibility(8);
-                i2++;
-            }
-            for (int i4 = 0; i4 < jdbVar.getChildCount(); i4++) {
-                ViewGroup viewGroup = (ViewGroup) jdbVar.getChildAt(i4);
-                if (viewGroup.getChildAt(0).getVisibility() == 8 && viewGroup.getChildAt(1).getVisibility() == 8) {
-                    viewGroup.setVisibility(8);
+                z2 = true;
+                fp0Var2.a(z2, true);
+                break;
+            case 6:
+                hbc hbcVar = (hbc) obj;
+                hbcVar.z0.n1();
+                hbcVar.w0 = true;
+                break;
+            case 9:
+                mkc mkcVar = (mkc) obj;
+                if (mkcVar.s0 && mkcVar.e0.M0() + 5 >= mkcVar.q0) {
+                    mkcVar.L(mkcVar.h0);
                 }
-            }
-            jdbVar.updateColors();
-            return;
-        }
-        if (z) {
-            int i5 = this.V;
-            if (i >= i5 && i <= this.W) {
-                ((sdb) view).setData((idb) pdbVar.R.get(i - i5));
-                return;
-            }
-            int i6 = this.S;
-            if (i >= i6 && i <= this.T) {
-                ((sdb) view).setData((idb) arrayList2.get(i - i6));
-                return;
-            }
-            int i7 = this.Y;
-            if (i < i7 || i > this.Z) {
-                return;
-            }
-            ((sdb) view).setData((idb) pdbVar.Q.get(i - i7));
-            return;
-        }
-        int i8 = i - this.J;
-        mdb mdbVar3 = (mdb) arrayList.get(i8);
-        sdb sdbVar = (sdb) view;
-        boolean z2 = i8 == arrayList.size() - 1;
-        TextView textView = sdbVar.f;
-        TextView textView2 = sdbVar.d;
-        ad0 ad0Var = sdbVar.n;
-        TLRPC.ChatFull chatFull = sdbVar.x;
-        qdb qdbVar = sdbVar.a;
-        sdbVar.w = mdbVar3;
-        sdbVar.y = !z2;
-        fc7 fc7Var3 = mdbVar3.b;
-        ArrayList arrayList3 = fc7Var3.p0;
-        if (arrayList3 != null) {
-            fc7Var = fc7Var3;
-            f = 1.0f;
-            qdbVar.j(gu5.f(uf4.y(arrayList3, bm.b1(false), false, null, false), fc7Var3.n0), "50_50", gu5.f(uf4.y(fc7Var3.p0, 50, false, null, false), fc7Var3.n0), "b1", 0, fc7Var);
-            qdbVar.setRoundRadius(bm.M(9.0f));
-            qdbVar.setScaleX(0.96f);
-            qdbVar.setScaleY(0.96f);
-        } else {
-            fc7Var = fc7Var3;
-            f = 1.0f;
-            if (chatFull.chat_photo.sizes.size() <= 0) {
-                fc7Var2 = fc7Var;
-                mdbVar = mdbVar3;
-                TLRPC.Chat M0 = pk7.u1(znc.t0).M0(Long.valueOf(chatFull.id));
-                ad0Var.p(M0);
-                qdbVar.g(M0, ad0Var);
-                qdbVar.setRoundRadius(bm.M(46.0f) >> 1);
-                qdbVar.setScaleX(1.0f);
-                qdbVar.setScaleY(1.0f);
-                if (fc7Var2.G4()) {
-                    qdbVar.setScaleX(f);
-                    qdbVar.setScaleY(f);
-                    qdbVar.setRoundRadius(bm.M(46.0f) >> 1);
-                }
-                if (!fc7Var2.S3()) {
-                    charSequence = ho4.p(fc7Var2.C1(true).trim(), ", ", fc7Var2.A1(true).trim());
-                } else if (fc7Var2.G4()) {
-                    charSequence = wi6.M0(2131744216, null);
-                } else {
-                    charSequence = fc7Var2.z;
-                    if (charSequence == null) {
-                        charSequence = fc7Var2.v;
+                qkc qkcVar = mkcVar.z0;
+                if (qkcVar.w0) {
+                    if (i != 0 || i2 != 0) {
+                        cn.x1(qkcVar.t0.getSearchField());
+                        break;
                     }
                 }
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence != null ? charSequence : "");
-                for (URLSpan uRLSpan : (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class)) {
-                    spannableStringBuilder.removeSpan(uRLSpan);
+                break;
+            case 10:
+                ((evc) obj).U0();
+                break;
+            case 12:
+                ((mxc) obj).U0();
+                break;
+            case 13:
+                ((rxc) obj).H0();
+                break;
+            case 15:
+                ((y5d) obj).invalidate();
+                break;
+            case 16:
+                ied iedVar = (ied) obj;
+                if (i2 != 0 && recyclerView.getScrollState() == 1 && (eedVar = iedVar.B0) != null && eedVar.f) {
+                    eedVar.d = true;
                 }
-                sdbVar.b.k(bm.N3(bm.N2(spannableStringBuilder), null));
-                sdbVar.c.setText(String.format(wi6.J0(mdbVar.d(), "Views"), bm.p0(mdbVar.d(), 0)));
-                mdbVar2 = mdbVar;
-                Date date = new Date((mdbVar2.b != null ? 0L : r6.k.date) * 1000);
-                sdbVar.e.setText(wi6.a0(null, null, 2131742157, wi6.D0().B0().format(date), wi6.D0().o0().format(date)));
-                textView2.setText(bm.p0(mdbVar2.a(), 0));
-                textView.setText(bm.p0(mdbVar2.c(), 0));
-                textView2.setVisibility(mdbVar2.a() == 0 ? 0 : 8);
-                textView.setVisibility(mdbVar2.c() == 0 ? 8 : 0);
-                sdbVar.invalidate();
-                if (mdbVar2.a instanceof TL_stats.TL_postInteractionCountersStory) {
-                    sdbVar.setImageViewAction(null);
-                    return;
-                } else {
-                    sdbVar.setImageViewAction(new b09(this, mdbVar2, (byte) 24));
-                    return;
+                iedVar.j1();
+                break;
+            case 17:
+                int[] iArr = (int[]) obj;
+                iArr[0] = iArr[0] + i2;
+                break;
+            case 18:
+                cid cidVar = (cid) obj;
+                if (cidVar.a.M1) {
+                    cn.x1(cidVar.R);
+                    break;
                 }
-            }
-            qdbVar.o(gu5.i(chatFull.chat_photo.sizes.get(0), chatFull.chat_photo), "50_50", null, null, sdbVar.x);
-            qdbVar.setRoundRadius(bm.M(46.0f) >> 1);
-            qdbVar.setScaleX(0.96f);
-            qdbVar.setScaleY(0.96f);
+                break;
+            case 19:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (wallpapersListActivity.J.getAdapter() == wallpapersListActivity.L) {
+                    int K0 = wallpapersListActivity.M.K0();
+                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.M.M0() - K0) + 1 : 0;
+                    if (abs > 0) {
+                        int A = wallpapersListActivity.M.A();
+                        if (abs != 0 && K0 + abs > A - 2) {
+                            ckd ckdVar = wallpapersListActivity.L;
+                            if (!ckdVar.f && ckdVar.s == 0) {
+                                ckdVar.F(ckdVar.h, ckdVar.r, true);
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        mdbVar = mdbVar3;
-        fc7Var2 = fc7Var;
-        if (fc7Var2.G4()) {
-        }
-        if (!fc7Var2.S3()) {
-        }
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence != null ? charSequence : "");
-        while (r7 < r6) {
-        }
-        sdbVar.b.k(bm.N3(bm.N2(spannableStringBuilder2), null));
-        sdbVar.c.setText(String.format(wi6.J0(mdbVar.d(), "Views"), bm.p0(mdbVar.d(), 0)));
-        mdbVar2 = mdbVar;
-        Date date2 = new Date((mdbVar2.b != null ? 0L : r6.k.date) * 1000);
-        sdbVar.e.setText(wi6.a0(null, null, 2131742157, wi6.D0().B0().format(date2), wi6.D0().o0().format(date2)));
-        textView2.setText(bm.p0(mdbVar2.a(), 0));
-        textView.setText(bm.p0(mdbVar2.c(), 0));
-        textView2.setVisibility(mdbVar2.a() == 0 ? 0 : 8);
-        textView.setVisibility(mdbVar2.c() == 0 ? 8 : 0);
-        sdbVar.invalidate();
-        if (mdbVar2.a instanceof TL_stats.TL_postInteractionCountersStory) {
-        }
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        View aoaVar;
-        int i2;
-        pdb pdbVar = this.e0;
-        if (i >= 0 && i <= 4) {
-            Context context = viewGroup.getContext();
-            i2 = ((e) pdbVar).currentAccount;
-            aoaVar = new rcb(pdbVar, context, i2, i, pdbVar.a0);
-            aoaVar.setWillNotDraw(false);
-        } else if (i == 9) {
-            aoaVar = new scb(viewGroup.getContext(), pdbVar.a, pdbVar.getResourceProvider());
-            aoaVar.setWillNotDraw(false);
-        } else if (i == 11) {
-            aoaVar = new bi6(viewGroup.getContext());
-        } else if (i == 12) {
-            aoaVar = new s54(viewGroup.getContext(), bm.M(15.0f));
-        } else if (i == 13) {
-            tcb tcbVar = new tcb(viewGroup.getContext(), null);
-            tcbVar.setWillNotDraw(false);
-            tcbVar.setPadding(tcbVar.getPaddingLeft(), bm.M(16.0f), tcbVar.getRight(), bm.M(16.0f));
-            aoaVar = tcbVar;
-        } else if (i == 14) {
-            aoaVar = new jdb(viewGroup.getContext(), pdbVar.c0 ? 2 : 4);
-        } else if (i == 15) {
-            uq6 uq6Var = new uq6(viewGroup.getContext(), null);
-            uq6Var.a(p0c.p6, p0c.o6);
-            aoaVar = uq6Var;
-        } else {
-            aoaVar = new aoa(viewGroup.getContext(), 0, 0);
-        }
-        return j47.h(aoaVar, aoaVar, -1, -2);
     }
 }

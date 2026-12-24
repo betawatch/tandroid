@@ -1,38 +1,82 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_account_disablePeerConnectedBot;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c51 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d51 b;
+public final class c51 extends vj6 {
+    public final /* synthetic */ byte P;
 
-    public /* synthetic */ c51(d51 d51Var, byte b) {
-        this.a = b;
-        this.b = d51Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c51(Context context, h8c h8cVar, byte b) {
+        super(context, h8cVar);
+        this.P = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d51 d51Var = this.b;
-        switch (b) {
-            case 0:
-                d51Var.b();
-                break;
-            case 1:
-                TLMethod_account_disablePeerConnectedBot tLMethod_account_disablePeerConnectedBot = new TLMethod_account_disablePeerConnectedBot();
-                int i = d51Var.a;
-                tLMethod_account_disablePeerConnectedBot.peer = pk7.u1(i).l1(d51Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_disablePeerConnectedBot, null);
-                pk7.u1(i).Z3.edit().remove("dialog_botid" + d51Var.s).remove("dialog_boturl" + d51Var.s).remove("dialog_botflags" + d51Var.s).apply();
-                xw7.f(i).k(82, Long.valueOf(d51Var.s));
-                e51.a(i).f = false;
+    @Override // vj6
+    public final int a() {
+        switch (this.P) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.P) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // vj6, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.P) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
                 break;
             default:
-                s11.u(d51Var.getContext(), d51Var.y);
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // vj6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.P) {
+            case 0:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
                 break;
         }
     }

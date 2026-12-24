@@ -1,34 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vma extends c25 implements q15 {
+    public static final vma a = new vma(2, yma.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vma extends xkc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        xkc.h(new vma());
-    }
-
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((wma) view).set(ykcVar.A);
-    }
-
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.A == ykcVar2.A;
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new wma(context, k0cVar);
-    }
-
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
+    @Override // q15
+    public final Object invoke(Object obj, Object obj2) {
+        int i = yma.a;
+        return new zma(((Number) obj).longValue(), (zma) obj2, 0);
     }
 }

@@ -1,15 +1,41 @@
 // default package
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface qdd {
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class qdd extends TextView {
+    public final g8d a;
+    public final /* synthetic */ lf5 b;
 
-    StaticsBoundaryInterface getStatics();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qdd(Context context, lf5 lf5Var) {
+        super(context);
+        this.b = lf5Var;
+        this.a = new g8d(this, (byte) 9);
+    }
 
-    String[] y0();
+    public final void a() {
+        g8d g8dVar = this.a;
+        removeCallbacks(g8dVar);
+        int n = this.b.n();
+        setText(n > 0 ? xo6.a0(null, null, 2131742376, lf5.c(n)) : xo6.M0(2131742375, null));
+        if (n <= 0 || !isAttachedToWindow()) {
+            return;
+        }
+        postDelayed(g8dVar, 1000L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
+    }
 }

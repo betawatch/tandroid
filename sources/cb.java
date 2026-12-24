@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cb extends yi2 {
+public final class cb extends fl2 {
     public final /* synthetic */ byte d;
     public final /* synthetic */ ViewGroup e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cb(dy4 dy4Var, Context context, n83 n83Var) {
-        super(24, n83Var, context);
+    public cb(e35 e35Var, Context context, cb3 cb3Var) {
+        super(24, cb3Var, context);
         this.d = (byte) 2;
-        this.e = dy4Var;
+        this.e = e35Var;
     }
 
     @Override // android.view.View
@@ -27,18 +27,18 @@ public final class cb extends yi2 {
                 break;
             case 1:
                 super.invalidate();
-                ((ii3) viewGroup).invalidate();
+                ((cm3) viewGroup).invalidate();
                 break;
             default:
                 super.invalidate();
-                ((dy4) viewGroup).invalidate();
+                ((e35) viewGroup).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cb(ViewGroup viewGroup, Context context, k0c k0cVar, byte b) {
-        super(21, k0cVar, context);
+    public /* synthetic */ cb(ViewGroup viewGroup, Context context, h8c h8cVar, byte b) {
+        super(21, h8cVar, context);
         this.d = b;
         this.e = viewGroup;
     }

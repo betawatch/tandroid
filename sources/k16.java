@@ -1,55 +1,81 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class k16 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final /* synthetic */ m16 b;
+public final class k16 extends n16 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ l16 e;
 
-    public k16(m16 m16Var) {
-        this.b = m16Var;
+    public /* synthetic */ k16(l16 l16Var, byte b) {
+        this.d = b;
+        this.e = l16Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        cj9 W;
-        if (this.a) {
-            m16 m16Var = this.b;
-            View m = m16Var.m(motionEvent);
-            j16 j16Var = m16Var.y;
-            if (m == null || (W = m16Var.I.W(m)) == null) {
-                return;
-            }
-            RecyclerView recyclerView = m16Var.I;
-            int f = j16Var.f(recyclerView, W);
-            WeakHashMap weakHashMap = cvc.a;
-            if ((j16Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                int pointerId = motionEvent.getPointerId(0);
-                int i = m16Var.x;
-                if (pointerId == i) {
-                    int findPointerIndex = motionEvent.findPointerIndex(i);
-                    float x = motionEvent.getX(findPointerIndex);
-                    float y = motionEvent.getY(findPointerIndex);
-                    m16Var.d = x;
-                    m16Var.e = y;
-                    m16Var.r = 0.0f;
-                    m16Var.n = 0.0f;
-                    if (j16Var.l()) {
-                        m16Var.q(W, 2);
+    @Override // w06, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        l16 l16Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof u68) {
+                    u68 u68Var = (u68) obj;
+                    if (u68Var.a() > 0) {
+                        if (((fr9) l16Var).e.b(u68Var.a) == u68Var.a()) {
+                            return true;
+                        }
                     }
                 }
-            }
+                return false;
+            default:
+                return ((fr9) l16Var).contains(obj);
+        }
+    }
+
+    @Override // w06
+    public final int g(int i, Object[] objArr) {
+        return c().g(i, objArr);
+    }
+
+    @Override // n16, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // w06
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final fvc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override // n16
+    public final b16 r() {
+        return new b26(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        l16 l16Var = this.e;
+        switch (b) {
+            case 0:
+                return l16Var.o().size();
+            default:
+                return ((fr9) l16Var).e.c;
         }
     }
 }

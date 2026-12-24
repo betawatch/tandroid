@@ -1,72 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ozf implements vzf {
-    public final lwf a;
-    public final f0g b;
+public final class ozf extends h7g {
+    private static final ozf zzb;
+    private int zzd;
+    private int zze;
 
-    public ozf(f0g f0gVar, qxf qxfVar, lwf lwfVar) {
-        this.b = f0gVar;
-        this.a = lwfVar;
+    static {
+        ozf ozfVar = new ozf();
+        zzb = ozfVar;
+        h7g.e(ozf.class, ozfVar);
     }
 
-    @Override // vzf
-    public final void a(Object obj) {
-        this.b.getClass();
-        e0g e0gVar = ((xxf) obj).zzc;
-        if (e0gVar.d) {
-            e0gVar.d = false;
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // vzf
-    public final boolean b(xxf xxfVar, xxf xxfVar2) {
-        this.b.getClass();
-        return xxfVar.zzc.equals(xxfVar2.zzc);
-    }
-
-    @Override // vzf
-    public final void c(Object obj, Object obj2) {
-        wzf.o(this.b, obj, obj2);
-    }
-
-    @Override // vzf
-    public final int d(xxf xxfVar) {
-        this.b.getClass();
-        e0g e0gVar = xxfVar.zzc;
-        int i = e0gVar.c;
-        if (i != -1) {
-            return i;
+        if (i2 == 2) {
+            return new e9g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", q6g.s});
         }
-        e0gVar.c = 0;
-        return 0;
-    }
-
-    @Override // vzf
-    public final int e(xxf xxfVar) {
-        this.b.getClass();
-        xxfVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override // vzf
-    public final boolean f(Object obj) {
-        xu2.t(obj);
-        throw null;
-    }
-
-    @Override // vzf
-    public final void g(Object obj, yfe yfeVar) {
-        xu2.t(obj);
-        throw null;
-    }
-
-    @Override // vzf
-    public final xxf zzc() {
-        lwf lwfVar = this.a;
-        return lwfVar instanceof xxf ? (xxf) ((xxf) lwfVar).h(4, null) : ((wxf) ((xxf) lwfVar).h(5, null)).b();
+        if (i2 == 3) {
+            return new ozf();
+        }
+        if (i2 == 4) {
+            return new j1f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

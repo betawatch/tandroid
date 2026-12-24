@@ -1,45 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class kya {
-    public static final kya c = new kya(-1, -1);
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kya implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w0b b;
+    public final /* synthetic */ int c;
 
-    static {
-        new kya(0, 0);
-        String str = spc.a;
+    public /* synthetic */ kya(w0b w0bVar, int i, byte b) {
+        this.a = b;
+        this.b = w0bVar;
+        this.c = i;
     }
 
-    public kya(int i, int i2) {
-        vaf.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        w0b w0bVar = this.b;
+        switch (b) {
+            case 0:
+                w0bVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                w0bVar.h.scrollBy(0, i);
+                break;
+            default:
+                w0bVar.h.scrollBy(0, i);
+                break;
         }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof kya) {
-            kya kyaVar = (kya) obj;
-            if (this.a == kyaVar.a && this.b == kyaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
-    }
-
-    public final String toString() {
-        return this.a + "x" + this.b;
     }
 }

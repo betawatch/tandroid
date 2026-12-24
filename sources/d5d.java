@@ -1,62 +1,65 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class d5d extends gp2 {
-    public final /* synthetic */ f5d M;
+public abstract class d5d {
+    public static final tk a = new tk(18);
+    public static final tk b = new tk(19);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d5d(f5d f5dVar) {
-        super(R.drawable.wallet_gram_large, 0);
-        this.M = f5dVar;
-    }
-
-    @Override // gp2, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        f5d f5dVar = this.M;
-        FrameLayout.LayoutParams layoutParams = f5dVar.R;
-        if (f5dVar.k0) {
+    public static void a(Canvas canvas, rk8 rk8Var, sj7 sj7Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = rk8Var.getOutlineProvider();
+        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !rk8Var.getClipToOutline() || outlineProvider == null) {
+            sj7Var.a(canvas);
             return;
         }
-        this.x = 1.0f;
-        if (f5dVar.a) {
-            float max = Math.max(0.0f, Math.min(1.0f, f5dVar.V));
-            if (max == 0.0f) {
-                float intrinsicWidth = this.c.getIntrinsicWidth() * f5dVar.b;
-                float intrinsicHeight = this.c.getIntrinsicHeight();
-                float f2 = f5dVar.b;
-                float f3 = intrinsicHeight * f2;
-                float f4 = (f2 * f) + layoutParams.leftMargin;
-                float height = ((f5dVar.O.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
-                f5dVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            if (c == null) {
+                c = new Path();
+                d = new Outline();
+                e = new Rect();
             }
-            if (max < 1.0f) {
-                if (f5dVar.j0 == null) {
-                    f5dVar.j0 = new o5d(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                    f5dVar.n();
-                }
-                Drawable drawable = this.c;
-                f5dVar.j0.setBounds(drawable.getBounds());
-                o5d o5dVar = f5dVar.j0;
-                o5dVar.i = f5dVar.h0.c;
-                this.c = o5dVar;
-                this.d = false;
-                this.x = 1.0f - max;
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                this.c = drawable;
-                this.d = true;
-            }
-            this.x = max;
-            if (max == 0.0f) {
-                return;
-            }
+            path = c;
+            outline = d;
+            rect = e;
+            outline.setEmpty();
+            rect.setEmpty();
+        } else {
+            path = new Path();
+            outline = new Outline();
+            rect = new Rect();
         }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        Path path2 = path;
+        outlineProvider.getOutline(rk8Var, outline);
+        path2.rewind();
+        if (outline.isEmpty() || !outline.getRect(rect)) {
+            sj7Var.a(canvas);
+            return;
+        }
+        float radius = outline.getRadius();
+        float f = rect.left;
+        float f2 = rect.top;
+        if (radius > 0.0f) {
+            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+        } else {
+            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+        }
+        int save = canvas.save();
+        canvas.clipPath(path2);
+        sj7Var.a(canvas);
+        canvas.restoreToCount(save);
     }
 }

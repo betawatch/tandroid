@@ -1,84 +1,49 @@
 // default package
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.app.Activity;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hkc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lkc b;
-    public final /* synthetic */ TLRPC.TL_error c;
+public final class hkc extends View {
+    public final HashMap a;
+    public final /* synthetic */ ikc b;
 
-    public /* synthetic */ hkc(lkc lkcVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = lkcVar;
-        this.c = tL_error;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hkc(ikc ikcVar, Activity activity) {
+        super(activity);
+        this.b = ikcVar;
+        this.a = new HashMap();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        lkc lkcVar = this.b;
-        switch (b) {
-            case 0:
-                lkcVar.x0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("CODE_INVALID")) {
-                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                            lkcVar.H0(wi6.M0(R.string.AppName, null), tL_error.text);
-                            break;
-                        } else {
-                            int intValue = Utilities.z(tL_error.text).intValue();
-                            lkcVar.H0(wi6.M0(R.string.AppName, null), wi6.a0("FloodWaitTime", null, 2131750637, intValue < 60 ? wi6.G(intValue, "Seconds", new Object[0]) : wi6.G(intValue / 60, "Minutes", new Object[0])));
-                            break;
-                        }
-                    } else {
-                        lkcVar.z0();
-                        break;
-                    }
-                } else if (lkcVar.getParentActivity() != null) {
-                    lkcVar.d0(new dkc(lkcVar, (byte) 4));
-                    break;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        qkc qkcVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = cn.M(64.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < qkcVar.b.size(); i5++) {
+            if (qkcVar.b.get(i5) != null && ((jkc) qkcVar.b.get(i5)).c != null) {
+                String str = ((jkc) qkcVar.b.get(i5)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    bool = Boolean.valueOf(l8c.y0[0].measureText(str) <= ((float) (((size - cn.M(xo6.a0 ? 18.0f : (qkcVar.isInPreviewMode() ? 11 : 50) + 4)) - (xo6.a0 ? cn.M((qkcVar.isInPreviewMode() ? 11 : 50) + 13) : cn.M(22.0f))) - ((int) Math.ceil((double) l8c.F0.measureText("00:00"))))));
+                    hashMap.put(str, bool);
                 }
-                break;
-            case 1:
-                lkcVar.x0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        lkcVar.H0(wi6.M0(2131743408, null), tL_error.text);
-                        break;
-                    } else {
-                        int intValue2 = Utilities.z(tL_error.text).intValue();
-                        lkcVar.H0(wi6.M0(2131743408, null), wi6.a0("FloodWaitTime", null, 2131750637, intValue2 < 60 ? wi6.G(intValue2, "Seconds", new Object[0]) : wi6.G(intValue2 / 60, "Minutes", new Object[0])));
-                        break;
-                    }
-                } else {
-                    lkcVar.getMessagesController().y4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lkcVar.getParentActivity());
-                    alertDialog$Builder.j(wi6.M0(2131747424, null), new ekc(lkcVar, (byte) 3));
-                    String M0 = wi6.M0(2131747029, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.U = M0;
-                    deVar.S = wi6.M0(2131743408, null);
-                    Dialog showDialog = lkcVar.showDialog(deVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        break;
-                    }
+                int M2 = cn.M((!bool.booleanValue() ? 20 : 0) + 64);
+                if (((jkc) qkcVar.b.get(i5)).c.id == 1) {
+                    M = M2;
                 }
-                break;
-            case 2:
-                lkcVar.l0(tL_error);
-                break;
-            default:
-                lkcVar.r0(tL_error);
-                break;
+                if (((jkc) qkcVar.b.get(i5)).c.hidden) {
+                    i3++;
+                }
+                i4 += M2;
+            }
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((qkcVar.R.getMeasuredHeight() - qkcVar.R.getPaddingTop()) - qkcVar.R.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
     }
 }

@@ -1,42 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nmc extends yp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ pmc d;
-    public final /* synthetic */ ma4 e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nmc {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final ix4 g;
+    public final boolean h;
+    public final d16 i;
+    public final d16 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final pmc[] n;
 
-    public /* synthetic */ nmc(pmc pmcVar, ma4 ma4Var, byte b) {
-        this.c = b;
-        this.d = pmcVar;
-        this.e = ma4Var;
+    public nmc(lmc lmcVar) {
+        this.a = lmcVar.a;
+        this.b = lmcVar.b;
+        this.c = lmcVar.c;
+        this.d = lmcVar.d;
+        this.e = lmcVar.e;
+        this.f = lmcVar.f;
+        ix4 ix4Var = lmcVar.g;
+        ix4Var.getClass();
+        this.g = ix4Var;
+        this.h = lmcVar.h;
+        this.n = lmcVar.i;
+        this.k = lmcVar.j;
+        this.i = lmcVar.k;
+        this.j = lmcVar.l;
+        this.m = lmcVar.m;
+        this.l = lmcVar.n;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        pmc pmcVar = this.d;
-        ma4 ma4Var = this.e;
-        switch (b) {
-            case 0:
-                mmc mmcVar = (mmc) ma4Var;
-                jmc jmcVar = pmcVar.g3;
-                if (jmcVar == null) {
-                    return mmcVar.J;
-                }
-                ykc G = jmcVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? mmcVar.J : i2;
-            default:
-                mmc mmcVar2 = (mmc) ma4Var;
-                jmc jmcVar2 = pmcVar.g3;
-                if (jmcVar2 == null) {
-                    return mmcVar2.J;
-                }
-                ykc G2 = jmcVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? mmcVar2.J : i3;
-        }
+    public final lmc a() {
+        lmc lmcVar = new lmc();
+        lmcVar.a = this.a;
+        lmcVar.b = this.b;
+        lmcVar.c = this.c;
+        lmcVar.d = this.d;
+        lmcVar.e = this.e;
+        lmcVar.f = this.f;
+        lmcVar.g = this.g;
+        lmcVar.h = this.h;
+        lmcVar.i = this.n;
+        lmcVar.j = this.k;
+        lmcVar.k = this.i;
+        lmcVar.l = this.j;
+        lmcVar.m = this.m;
+        lmcVar.n = this.l;
+        return lmcVar;
     }
 }

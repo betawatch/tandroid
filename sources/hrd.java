@@ -1,20 +1,15 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Intent;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class hrd {
-    public static final hrd a;
-    public static final /* synthetic */ hrd[] b;
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
 
-    static {
-        hrd hrdVar = new hrd("DEFAULT", 0);
-        a = hrdVar;
-        b = new hrd[]{hrdVar, new hrd("SIGNED", 1), new hrd("FIXED", 2)};
-    }
-
-    public static hrd[] values() {
-        return (hrd[]) b.clone();
+    public hrd(Intent intent) {
+        this.a = intent;
     }
 }

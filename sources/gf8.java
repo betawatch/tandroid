@@ -1,34 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gf8 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gf8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vg8 b;
+    public final /* synthetic */ PasscodeActivity b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ gf8(vg8 vg8Var, byte b) {
+    public /* synthetic */ gf8(PasscodeActivity passcodeActivity, boolean z, byte b) {
         this.a = b;
-        this.b = vg8Var;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        vg8 vg8Var = this.b;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                vg8Var.i2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vg8Var.invalidate();
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vg8Var.U2 = floatValue;
-                vg8Var.S2.setTransitionProgress(floatValue);
+                passcodeActivity.getMediaDataController().p();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    dj6 dj6Var = passcodeActivity.Y;
+                    if (dj6Var != null) {
+                        cn.g3(dj6Var);
+                        passcodeActivity.Y = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                j38.e().k(53, new Object[0]);
                 break;
             default:
-                vg8Var.x0(valueAnimator);
+                passcodeActivity.x.e(true, z);
+                cn.r(passcodeActivity.X);
                 break;
         }
     }

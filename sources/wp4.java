@@ -2,31 +2,16 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wp4 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gq4 b;
+public interface wp4 {
+    boolean b(op4 op4Var);
 
-    public /* synthetic */ wp4(gq4 gq4Var, byte b) {
-        this.a = b;
-        this.b = gq4Var;
-    }
+    void c();
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        gq4 gq4Var = this.b;
-        switch (b) {
-            case 0:
-                gq4Var.f();
-                break;
-            case 1:
-                gq4Var.f();
-                break;
-            default:
-                gq4Var.f();
-                break;
-        }
-    }
+    void g(fi7 fi7Var, View view, int i);
+
+    void k(fi7 fi7Var);
+
+    boolean r();
 }

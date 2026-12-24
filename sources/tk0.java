@@ -1,53 +1,35 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tk0 extends d60 {
-    public final WeakReference a;
+public final /* synthetic */ class tk0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yk0 b;
 
-    public tk0(vk0 vk0Var) {
-        this.a = new WeakReference(vk0Var);
+    public /* synthetic */ tk0(yk0 yk0Var, byte b) {
+        this.a = b;
+        this.b = yk0Var;
     }
 
-    @Override // d60
-    public final void a(int i, CharSequence charSequence) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() == null || ((vk0) weakReference.get()).m || !((vk0) weakReference.get()).l) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yk0 yk0Var = this.b;
+        switch (b) {
+            case 0:
+                yk0Var.getClass();
+                try {
+                    yk0Var.o(Collections.singletonList(yk0.k), new uk0(yk0Var, (byte) 0));
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            default:
+                yk0Var.q();
+                break;
         }
-        vk0 vk0Var = (vk0) weakReference.get();
-        zj0 zj0Var = new zj0(i, charSequence);
-        hr7 hr7Var = vk0Var.q;
-        if (hr7Var == null) {
-            hr7Var = new hr7();
-            vk0Var.q = hr7Var;
-        }
-        vk0.f(hr7Var, zj0Var);
-    }
-
-    @Override // d60
-    public final void b(pk0 pk0Var) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() == null || !((vk0) weakReference.get()).l) {
-            return;
-        }
-        int i = -1;
-        if (pk0Var.b == -1) {
-            qk0 qk0Var = pk0Var.a;
-            int c = ((vk0) weakReference.get()).c();
-            if ((c & 32767) != 0 && !c6e.b(c)) {
-                i = 2;
-            }
-            pk0Var = new pk0(qk0Var, i);
-        }
-        vk0 vk0Var = (vk0) weakReference.get();
-        hr7 hr7Var = vk0Var.p;
-        if (hr7Var == null) {
-            hr7Var = new hr7();
-            vk0Var.p = hr7Var;
-        }
-        vk0.f(hr7Var, pk0Var);
     }
 }

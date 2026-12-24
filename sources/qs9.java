@@ -1,52 +1,102 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.opengl.GLES20;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class qs9 {
-    public final /* synthetic */ ht9 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class qs9 extends aj0 {
+    public final bh0 h;
+    public final rcc[] i;
+    public int j;
 
-    public qs9(ht9 ht9Var) {
-        this.a = ht9Var;
+    public qs9(Context context, boolean z) {
+        super(2, z);
+        try {
+            bh0 bh0Var = new bh0(context, R.raw.vertex_shader_transformation_es2, R.raw.fragment_shader_transformation_es2);
+            this.h = bh0Var;
+            float[] g = q2e.g();
+            bh0Var.h("uTexTransformationMatrix", g);
+            bh0Var.h("uTransformationMatrix", g);
+            bh0Var.h("uRgbMatrix", g);
+            bh0Var.f("aFramePosition", q2e.r());
+            this.i = new rcc[2];
+        } catch (IOException | w95 e) {
+            throw v0d.a(e, -9223372036854775807L);
+        }
     }
 
-    public final void a(vl0 vl0Var) {
-        ht9 ht9Var = this.a;
-        ArrayList arrayList = ht9Var.t3;
-        int indexOf = arrayList.indexOf(vl0Var);
-        if (indexOf < 0 || !ht9.B3(vl0Var)) {
-            return;
+    @Override // aj0, t95
+    public final void c(n95 n95Var, u95 u95Var, long j) {
+        alf.q(this.j < 2);
+        super.c(n95Var, u95Var, j);
+        int i = this.j;
+        this.j = i + 1;
+        ArrayDeque arrayDeque = this.a.b;
+        u95 u95Var2 = arrayDeque.isEmpty() ? null : (u95) arrayDeque.getLast();
+        u95Var2.getClass();
+        this.i[i] = new rcc(u95Var2, j);
+    }
+
+    @Override // aj0, t95
+    public final void flush() {
+        this.j = 0;
+        super.flush();
+    }
+
+    @Override // aj0
+    public final void h(int i, long j) {
+        bh0 bh0Var = this.h;
+        try {
+            GLES20.glUseProgram(bh0Var.a);
+            q2e.d();
+            bh0Var.j(i, 0, "uTexSampler");
+            bh0Var.b();
+            GLES20.glDrawArrays(5, 0, 4);
+        } catch (w95 e) {
+            throw v0d.a(e, -9223372036854775807L);
         }
-        int U3 = ht9Var.U3(indexOf);
-        if (U3 >= arrayList.size()) {
-            U3 = arrayList.size() - 1;
+    }
+
+    public final void j(long j) {
+        int i = this.j;
+        if (i >= 2) {
+            rcc[] rccVarArr = this.i;
+            rcc rccVar = rccVarArr[1];
+            if (j >= rccVar.b) {
+                rcc rccVar2 = rccVarArr[0];
+                rccVarArr[0] = rccVar;
+                this.j = i - 1;
+                super.d(rccVar2.a);
+            }
         }
-        wr9 wr9Var = ht9Var.R3;
-        if (wr9Var != null) {
-            wr9Var.d();
+    }
+
+    public final void k() {
+        for (int i = 0; i < this.j; i++) {
+            super.d(this.i[i].a);
         }
-        while (U3 >= indexOf) {
-            arrayList.remove(U3);
-            U3--;
+        this.j = 0;
+    }
+
+    @Override // t95
+    public final void release() {
+        try {
+            this.a.b();
+            try {
+                this.h.c();
+            } catch (w95 e) {
+                throw new v0d(e);
+            }
+        } catch (w95 e2) {
+            throw new v0d(e2);
         }
-        vl0 vl0Var2 = null;
-        vl0 vl0Var3 = indexOf > 0 ? (vl0) arrayList.get(indexOf - 1) : null;
-        if (vl0Var3 != null && !vl0Var3.i && !ht9.B3(vl0Var3) && !ht9.I3(vl0Var3.b)) {
-            vl0Var2 = vl0Var3;
-        }
-        if (arrayList.isEmpty()) {
-            vl0Var2 = new vl0(new TL_iv.pageBlockParagraph(), 0, 0);
-            arrayList.add(vl0Var2);
-        }
-        ht9Var.g3.O(false);
-        wr9 wr9Var2 = ht9Var.R3;
-        if (wr9Var2 != null) {
-            wr9Var2.h();
-        }
-        if (vl0Var2 != null) {
-            ht9Var.post(new ds9(ht9Var, vl0Var2, (byte) 23));
-        }
+    }
+
+    @Override // aj0, t95
+    public final void d(u95 u95Var) {
     }
 }

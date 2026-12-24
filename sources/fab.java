@@ -1,21 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class fab implements tw7 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ ry0[] b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-    public fab(boolean[] zArr, ry0[] ry0VarArr) {
-        this.a = zArr;
-        this.b = ry0VarArr;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class fab extends k11 {
+    public yq3 R1;
+
+    public fab(Context context) {
+        super(context, (e) null, true, false, (h8c) null);
+        E();
+        this.x1 = true;
+        this.w1 = true;
+        P0();
+        uo9 uo9Var = this.m1;
+        int i = this.v0;
+        uo9Var.setPadding(i, 0, i, 0);
+        this.m1.l(new lk7(this, (byte) 28));
+        this.m1.setOnItemClickListener(new ng9(this, (byte) 12));
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ry0 ry0Var;
-        if (i == xw7.G3 && this.a[0] && (ry0Var = this.b[0]) != null) {
-            ry0Var.dismiss();
-        }
+    @Override // k11
+    public final to9 C0(uo9 uo9Var) {
+        yq3 yq3Var = new yq3(uo9Var, getContext(), this.a, 0, true, this.K0);
+        this.R1 = yq3Var;
+        yq3Var.r = false;
+        return yq3Var;
+    }
+
+    @Override // k11
+    public final CharSequence F0() {
+        return xo6.M0(2131745380, null);
     }
 }

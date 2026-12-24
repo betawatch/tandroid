@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class dje extends dlf {
-    public final /* synthetic */ byte b;
+public final class dje extends sue {
+    private static final dje zzb;
+    private int zzd;
+    private String zze = "";
 
-    @Override // dlf
-    public final void b(Exception exc) {
-        switch (this.b) {
-            case 0:
-                exc.printStackTrace();
-                break;
-            default:
-                exc.printStackTrace();
-                break;
+    static {
+        dje djeVar = new dje();
+        zzb = djeVar;
+        sue.k(dje.class, djeVar);
+    }
+
+    @Override // sue
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new j3f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        }
+        if (i2 == 3) {
+            return new dje();
+        }
+        if (i2 == 4) {
+            return new uhe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

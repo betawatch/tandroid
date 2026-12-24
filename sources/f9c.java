@@ -1,40 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum f9c extends t9c {
-    public f9c() {
-        super("AfterDoctypePublicIdentifier", 58);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class f9c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g9c b;
+
+    public /* synthetic */ f9c(g9c g9cVar, byte b) {
+        this.a = b;
+        this.b = g9cVar;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            d7cVar.c = t9c.x0;
-            return;
-        }
-        if (d == '\"') {
-            d7cVar.m(this);
-            d7cVar.c = t9c.A0;
-            return;
-        }
-        if (d == '\'') {
-            d7cVar.m(this);
-            d7cVar.c = t9c.B0;
-            return;
-        }
-        o7c o7cVar = t9c.a;
-        if (d == '>') {
-            d7cVar.j();
-            d7cVar.c = o7cVar;
-        } else if (d != 65535) {
-            d7cVar.m(this);
-            d7cVar.c = t9c.D0;
-        } else {
-            d7cVar.l(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        g9c g9cVar = this.b;
+        switch (b) {
+            case 0:
+                if (g9cVar.H == animator) {
+                    g9cVar.H = null;
+                    Bitmap bitmap = g9cVar.n;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        g9cVar.n = null;
+                    }
+                    if (g9cVar.w >= 0) {
+                        g9cVar.w = -1;
+                        g9cVar.requestLayout();
+                    }
+                    g9cVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                if (g9cVar.h == animator) {
+                    g9cVar.h = null;
+                    mbc mbcVar = g9cVar.a;
+                    if (mbcVar.J != null) {
+                        mbcVar.J = null;
+                        rg0 rg0Var = mbcVar.b;
+                        if (rg0Var != null) {
+                            rg0Var.dispose();
+                            mbcVar.b = null;
+                        }
+                        mbcVar.d = null;
+                        mbcVar.h = false;
+                        mbcVar.invalidate();
+                    }
+                    if (g9cVar.w >= 0) {
+                        g9cVar.w = -1;
+                        g9cVar.requestLayout();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,318 +1,410 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.util.SparseIntArray;
-import java.io.File;
-import java.io.FileInputStream;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
+import j$.util.Comparator$-CC;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class l3c extends BitmapDrawable {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0232  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x02b3 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x02e2  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0302  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0392  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x03b5  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public l3c(File file, ns3 ns3Var) {
-        super(r9);
+public final class l3c {
+    public final TL_iv.pageBlockTable a;
+    public int b;
+    public int c;
+    public TL_iv.pageTableCell[][] d;
+    public int[][] e;
+    public int[][] f;
+    public final ArrayList g = new ArrayList();
+
+    public l3c(TL_iv.pageBlockTable pageblocktable) {
+        this.a = pageblocktable;
+        i();
+    }
+
+    public static void c(TL_iv.pageTableCell pagetablecell, String str) {
+        TL_iv.textPlain textplain = new TL_iv.textPlain();
+        textplain.text = str;
+        pagetablecell.text = textplain;
+        int i = pagetablecell.flags;
+        int i2 = i | 128;
+        pagetablecell.flags = i2;
+        int i3 = pagetablecell.colspan > 1 ? i | j38.N1 : i2 & (-3);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = pagetablecell.rowspan > 1 ? i3 | 4 : i3 & (-5);
+    }
+
+    public static void d(TL_iv.pageTableCell pagetablecell, CharSequence charSequence) {
+        pagetablecell.text = y3a.f(charSequence);
+        int i = pagetablecell.flags;
+        int i2 = i | 128;
+        pagetablecell.flags = i2;
+        int i3 = pagetablecell.colspan > 1 ? i | j38.N1 : i2 & (-3);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = pagetablecell.rowspan > 1 ? i3 | 4 : i3 & (-5);
+    }
+
+    public static int[][] e(int[][] iArr, int i) {
+        int[][] iArr2 = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, iArr.length, i);
+        for (int i2 = 0; i2 < iArr.length; i2++) {
+            int[] iArr3 = iArr[i2];
+            int length = iArr3.length;
+            System.arraycopy(iArr3, 0, iArr2[i2], 0, length);
+            while (length < i) {
+                iArr2[i2][length] = -1;
+                length++;
+            }
+        }
+        return iArr2;
+    }
+
+    public static TL_iv.pageTableCell f() {
+        TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
+        c(pagetablecell, "");
+        return pagetablecell;
+    }
+
+    public static String g(TL_iv.pageTableCell pagetablecell) {
+        TL_iv.RichText richText;
+        return (pagetablecell == null || (richText = pagetablecell.text) == null) ? "" : y3a.l(richText);
+    }
+
+    public static CharSequence h(TL_iv.pageTableCell pagetablecell) {
+        TL_iv.RichText richText;
+        return (pagetablecell == null || (richText = pagetablecell.text) == null) ? "" : y3a.r(richText, null, true);
+    }
+
+    public static void k(TL_iv.pageTableCell pagetablecell, int i) {
+        if (pagetablecell == null) {
+            return;
+        }
+        boolean z = i == 1;
+        pagetablecell.align_center = z;
+        boolean z2 = i == 2;
+        pagetablecell.align_right = z2;
+        int i2 = pagetablecell.flags;
+        int i3 = z ? i2 | 8 : i2 & (-9);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = z2 ? i3 | 16 : i3 & (-17);
+    }
+
+    public static void l(TL_iv.pageTableCell pagetablecell, boolean z) {
+        if (pagetablecell == null) {
+            return;
+        }
+        pagetablecell.header = z;
+        int i = pagetablecell.flags;
+        pagetablecell.flags = z ? i | 1 : i & (-2);
+    }
+
+    public static void m(TL_iv.pageTableCell pagetablecell, int i) {
+        if (pagetablecell == null) {
+            return;
+        }
+        boolean z = i == 1;
+        pagetablecell.valign_middle = z;
+        boolean z2 = i == 2;
+        pagetablecell.valign_bottom = z2;
+        int i2 = pagetablecell.flags;
+        int i3 = z ? i2 | 32 : i2 & (-33);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = z2 ? i3 | 64 : i3 & (-65);
+    }
+
+    public static int n(TL_iv.pageTableCell pagetablecell) {
+        int i = pagetablecell.colspan;
+        if (i != 0) {
+            return i;
+        }
+        return 1;
+    }
+
+    public static int o(TL_iv.pageTableCell pagetablecell) {
+        int i = pagetablecell.rowspan;
+        if (i != 0) {
+            return i;
+        }
+        return 1;
+    }
+
+    public final int a(TL_iv.pageTableCell pagetablecell) {
+        for (int i = 0; i < this.b; i++) {
+            for (int i2 = 0; i2 < this.c; i2++) {
+                if (this.d[i][i2] == pagetablecell) {
+                    return this.f[i][i2];
+                }
+            }
+        }
+        return -1;
+    }
+
+    public final int b(TL_iv.pageTableCell pagetablecell) {
+        for (int i = 0; i < this.b; i++) {
+            for (int i2 = 0; i2 < this.c; i2++) {
+                if (this.d[i][i2] == pagetablecell) {
+                    return this.e[i][i2];
+                }
+            }
+        }
+        return -1;
+    }
+
+    public final void i() {
         int i;
         int i2;
+        TL_iv.pageTableCell pagetablecell;
         int i3;
-        BitmapDrawable bitmapDrawable;
         int i4;
-        eb7[] eb7VarArr;
-        cp7 cp7Var;
-        Bitmap bitmap;
-        int i5;
-        float f;
-        Bitmap decodeFile;
-        int i6;
-        Paint paint = new Paint();
-        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-        Bitmap a = wd1.a(560, 678);
-        Canvas canvas = new Canvas(a);
-        SparseIntArray S0 = p0c.S0(null, ns3Var.c.d, null);
-        SparseIntArray clone = S0.clone();
-        ns3Var.d.d(S0, clone);
-        int G0 = p0c.G0(clone, p0c.m8);
-        int G02 = p0c.G0(clone, p0c.p8);
-        int G03 = p0c.G0(clone, p0c.De);
-        int G04 = p0c.G0(clone, p0c.Ie);
-        int G05 = p0c.G0(clone, p0c.la);
-        int G06 = p0c.G0(clone, p0c.lb);
-        int i7 = clone.get(p0c.ye);
-        int i8 = clone.get(p0c.ze);
-        int i9 = clone.get(p0c.Ae);
-        int i10 = clone.get(p0c.Be);
-        int i11 = clone.get(p0c.Ce);
-        Drawable mutate = a.b.getResources().getDrawable(R.drawable.preview_back).mutate();
-        p0c.A1(G02, mutate);
-        Drawable mutate2 = a.b.getResources().getDrawable(R.drawable.preview_dots).mutate();
-        p0c.A1(G02, mutate2);
-        Drawable mutate3 = a.b.getResources().getDrawable(R.drawable.preview_smile).mutate();
-        p0c.A1(G04, mutate3);
-        Drawable mutate4 = a.b.getResources().getDrawable(R.drawable.preview_mic).mutate();
-        p0c.A1(G04, mutate4);
-        int i12 = 2;
-        eb7[] eb7VarArr2 = new eb7[2];
-        int i13 = 0;
+        TL_iv.pageBlockTable pageblocktable = this.a;
+        ArrayList<TL_iv.pageTableRow> arrayList = pageblocktable.rows;
+        int i5 = 0;
+        this.b = arrayList == null ? 0 : arrayList.size();
+        int i6 = 0;
+        int i7 = 0;
         while (true) {
-            byte b = 1;
-            i = i12;
-            if (i13 >= i12) {
+            i = this.b;
+            if (i6 >= i) {
                 break;
             }
-            int i14 = G05;
-            c0c c0cVar = new c0c(i13 == 1, clone, b);
-            eb7VarArr2[i13] = c0cVar;
-            p0c.A1(i13 == 1 ? G06 : i14, c0cVar);
+            TL_iv.pageTableRow pagetablerow = pageblocktable.rows.get(i6);
+            int i8 = 0;
+            for (int i9 = 0; i9 < pagetablerow.cells.size(); i9++) {
+                i8 += n(pagetablerow.cells.get(i9));
+            }
+            if (i8 > i7) {
+                i7 = i8;
+            }
+            i6++;
+        }
+        int i10 = 1;
+        TL_iv.pageTableCell[][] pagetablecellArr = (TL_iv.pageTableCell[][]) Array.newInstance((Class<?>) TL_iv.pageTableCell.class, Math.max(i, 1), Math.max(i7, 1));
+        int[] iArr = {Math.max(this.b, 1), Math.max(i7, 1)};
+        Class cls = Integer.TYPE;
+        int[][] iArr2 = (int[][]) Array.newInstance((Class<?>) cls, iArr);
+        int[][] iArr3 = (int[][]) Array.newInstance((Class<?>) cls, Math.max(this.b, 1), Math.max(i7, 1));
+        for (int i11 = 0; i11 < iArr2.length; i11++) {
+            for (int i12 = 0; i12 < iArr2[0].length; i12++) {
+                iArr2[i11][i12] = -1;
+                iArr3[i11][i12] = -1;
+            }
+        }
+        int i13 = 0;
+        int i14 = 0;
+        while (true) {
+            i2 = this.b;
+            if (i13 >= i2) {
+                break;
+            }
+            TL_iv.pageTableRow pagetablerow2 = pageblocktable.rows.get(i13);
+            int i15 = i10;
+            int i16 = i5;
+            int i17 = i16;
+            while (i16 < pagetablerow2.cells.size()) {
+                TL_iv.pageTableCell pagetablecell2 = pagetablerow2.cells.get(i16);
+                int n = n(pagetablecell2);
+                int i18 = i5;
+                int i19 = pagetablecell2.rowspan;
+                if (i19 == 0) {
+                    i19 = i15;
+                }
+                while (i17 < i7 && pagetablecellArr[i13][i17] != null) {
+                    i17++;
+                }
+                int i20 = i17 + n;
+                if (i20 > i7) {
+                    i7 = Math.max(i20, i7 << 1);
+                    pagetablecell = pagetablecell2;
+                    int length = pagetablecellArr.length;
+                    i3 = i19;
+                    int[] iArr4 = new int[2];
+                    iArr4[i15] = i7;
+                    iArr4[i18] = length;
+                    TL_iv.pageTableCell[][] pagetablecellArr2 = (TL_iv.pageTableCell[][]) Array.newInstance((Class<?>) TL_iv.pageTableCell.class, iArr4);
+                    int i21 = i18;
+                    while (i21 < pagetablecellArr.length) {
+                        TL_iv.pageTableCell[] pagetablecellArr3 = pagetablecellArr[i21];
+                        int i22 = i21;
+                        int i23 = i13;
+                        int i24 = i18;
+                        System.arraycopy(pagetablecellArr3, i24, pagetablecellArr2[i22], i24, pagetablecellArr3.length);
+                        i21 = i22 + 1;
+                        pagetablecellArr = pagetablecellArr;
+                        i13 = i23;
+                        i18 = 0;
+                    }
+                    i4 = i13;
+                    iArr2 = e(iArr2, i7);
+                    iArr3 = e(iArr3, i7);
+                    pagetablecellArr = pagetablecellArr2;
+                } else {
+                    pagetablecell = pagetablecell2;
+                    i3 = i19;
+                    i4 = i13;
+                }
+                for (int i25 = i4; i25 < i4 + i3 && i25 < this.b; i25++) {
+                    for (int i26 = i17; i26 < i20; i26++) {
+                        pagetablecellArr[i25][i26] = pagetablecell;
+                        iArr2[i25][i26] = i4;
+                        iArr3[i25][i26] = i17;
+                    }
+                }
+                if (i20 > i14) {
+                    i14 = i20;
+                }
+                i16++;
+                i17 = i20;
+                i13 = i4;
+                i5 = 0;
+            }
             i13++;
-            G05 = i14;
-            i12 = i;
+            i10 = i15;
+            i5 = 0;
         }
-        if (i9 != 0) {
-            cp7Var = new cp7(false, i7, i8, i9, i10);
-            i2 = i7;
-            i3 = i8;
-            i4 = 120;
-            eb7VarArr = eb7VarArr2;
-            bitmapDrawable = null;
-        } else {
-            i2 = i7;
-            i3 = i8;
-            int width = a.getWidth();
-            int height = a.getHeight() - xw7.E1;
-            GradientDrawable.Orientation c = hf0.c(i11);
-            i4 = 120;
-            Resources resources = a.b.getResources();
-            Rect d = hf0.d(c, width, height);
-            eb7VarArr = eb7VarArr2;
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Utilities.drawDitheredGradient(createBitmap, new int[]{i2, i3}, d.left, d.top, d.right, d.bottom);
-            bitmapDrawable = new BitmapDrawable(resources, createBitmap);
-            cp7Var = null;
+        this.c = i14;
+        int max = Math.max(i2, i10);
+        int[] iArr5 = new int[2];
+        iArr5[i10] = Math.max(this.c, i10);
+        iArr5[0] = max;
+        this.d = (TL_iv.pageTableCell[][]) Array.newInstance((Class<?>) TL_iv.pageTableCell.class, iArr5);
+        int max2 = Math.max(this.b, i10);
+        int[] iArr6 = new int[2];
+        iArr6[i10] = Math.max(this.c, i10);
+        iArr6[0] = max2;
+        this.e = (int[][]) Array.newInstance((Class<?>) cls, iArr6);
+        int max3 = Math.max(this.b, i10);
+        int[] iArr7 = new int[2];
+        iArr7[i10] = Math.max(this.c, i10);
+        iArr7[0] = max3;
+        this.f = (int[][]) Array.newInstance((Class<?>) cls, iArr7);
+        for (int i27 = 0; i27 < this.b; i27++) {
+            for (int i28 = 0; i28 < this.c; i28++) {
+                TL_iv.pageTableCell[][] pagetablecellArr4 = this.d;
+                pagetablecellArr4[i27][i28] = pagetablecellArr[i27][i28];
+                this.e[i27][i28] = iArr2[i27][i28];
+                this.f[i27][i28] = iArr3[i27][i28];
+                if (pagetablecellArr4[i27][i28] == null) {
+                    TL_iv.pageTableCell f = f();
+                    this.d[i27][i28] = f;
+                    this.e[i27][i28] = i27;
+                    this.f[i27][i28] = i28;
+                    pageblocktable.rows.get(i27).cells.add(f);
+                }
+            }
         }
-        int X0 = bm.X0(bm.y0(i2, i3), false);
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setBounds(0, i4, a.getWidth(), a.getHeight() - 120);
-            bitmapDrawable.draw(canvas);
+        ArrayList arrayList2 = this.g;
+        arrayList2.clear();
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        for (int i29 = 0; i29 < this.b; i29++) {
+            int i30 = 0;
+            while (true) {
+                int i31 = this.c;
+                if (i30 < i31) {
+                    if (i29 >= 0 && i30 >= 0 && i29 < this.b && i30 < i31 && this.e[i29][i30] == i29 && this.f[i29][i30] == i30 && linkedHashSet.add(this.d[i29][i30])) {
+                        arrayList2.add(this.d[i29][i30]);
+                    }
+                    i30++;
+                }
+            }
         }
-        if (file != null) {
-            if ("application/x-tgwallpattern".equals(ns3Var.mime_type)) {
-                double[] dArr = usb.a;
-                Bitmap bitmap2 = null;
-                try {
-                    try {
-                        FileInputStream fileInputStream = new FileInputStream(file);
-                        try {
-                            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                            rsb rsbVar = new rsb(560, 678, null, false, 1.0f, 1);
-                            i9 = 1143570432;
-                            try {
-                                rsbVar.F = true;
-                                xMLReader.setContentHandler(rsbVar);
-                                xMLReader.parse(new InputSource(fileInputStream));
-                                Bitmap bitmap3 = rsbVar.b;
-                                fileInputStream.close();
-                                bitmap2 = bitmap3;
-                            } catch (Throwable th) {
-                                th = th;
-                                Throwable th2 = th;
-                                try {
-                                    fileInputStream.close();
-                                    throw th2;
-                                } catch (Throwable th3) {
-                                    th2.addSuppressed(th3);
-                                    throw th2;
-                                }
-                            }
-                        } catch (Throwable th4) {
-                            th = th4;
-                            i9 = 1143570432;
-                        }
-                    } catch (Exception e) {
-                        e = e;
-                        i9 = 1143570432;
-                        zf4.g(e, true);
-                        decodeFile = bitmap2;
-                        f = 560.0f;
-                        if (decodeFile != null) {
-                        }
-                        bitmap = decodeFile;
-                        if (bitmap == null) {
-                        }
-                        i5 = 0;
-                        paint.setColor(G0);
-                        canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-                        if (mutate != null) {
-                        }
-                        if (mutate2 != null) {
-                        }
-                        eb7VarArr[1].setBounds(xw7.q2, xw7.s3, a.getWidth() - 20, xw7.e5);
-                        eb7VarArr[1].o(i5, 560, 522);
-                        eb7VarArr[1].draw(canvas);
-                        eb7VarArr[1].setBounds(xw7.q2, 430, a.getWidth() - 20, 522);
-                        eb7VarArr[1].o(430, 560, 522);
-                        eb7VarArr[1].draw(canvas);
-                        eb7VarArr[i5].setBounds(20, xw7.t5, 399, 415);
-                        eb7VarArr[i5].o(xw7.t5, 560, 522);
-                        eb7VarArr[i5].draw(canvas);
-                        paint.setColor(G03);
-                        canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-                        if (mutate3 != null) {
-                        }
-                        if (mutate4 != null) {
-                        }
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    zf4.g(e, true);
-                    decodeFile = bitmap2;
-                    f = 560.0f;
-                    if (decodeFile != null) {
-                    }
-                    bitmap = decodeFile;
-                    if (bitmap == null) {
-                    }
+    }
+
+    public final void j(IdentityHashMap identityHashMap, int i) {
+        TL_iv.pageBlockTable pageblocktable = this.a;
+        pageblocktable.rows.clear();
+        for (int i2 = 0; i2 < i; i2++) {
+            TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
+            pagetablerow.cells = new ArrayList<>();
+            ArrayList arrayList = new ArrayList();
+            for (Map.Entry entry : identityHashMap.entrySet()) {
+                if (((int[]) entry.getValue())[0] == i2) {
+                    arrayList.add((TL_iv.pageTableCell) entry.getKey());
+                }
+            }
+            Collections.sort(arrayList, Comparator$-CC.comparingInt(new pq1(identityHashMap, (byte) 3)));
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                TL_iv.pageTableCell pagetablecell = (TL_iv.pageTableCell) obj;
+                int[] iArr = (int[]) identityHashMap.get(pagetablecell);
+                int i4 = iArr[2];
+                if (i4 <= 1) {
+                    i4 = 0;
+                }
+                pagetablecell.rowspan = i4;
+                int i5 = iArr[3];
+                if (i5 <= 1) {
                     i5 = 0;
-                    paint.setColor(G0);
-                    canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-                    if (mutate != null) {
-                    }
-                    if (mutate2 != null) {
-                    }
-                    eb7VarArr[1].setBounds(xw7.q2, xw7.s3, a.getWidth() - 20, xw7.e5);
-                    eb7VarArr[1].o(i5, 560, 522);
-                    eb7VarArr[1].draw(canvas);
-                    eb7VarArr[1].setBounds(xw7.q2, 430, a.getWidth() - 20, 522);
-                    eb7VarArr[1].o(430, 560, 522);
-                    eb7VarArr[1].draw(canvas);
-                    eb7VarArr[i5].setBounds(20, xw7.t5, 399, 415);
-                    eb7VarArr[i5].o(xw7.t5, 560, 522);
-                    eb7VarArr[i5].draw(canvas);
-                    paint.setColor(G03);
-                    canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-                    if (mutate3 != null) {
-                    }
-                    if (mutate4 != null) {
-                    }
                 }
-                decodeFile = bitmap2;
-                f = 560.0f;
-            } else {
-                i9 = 1143570432;
-                BitmapFactory.Options options = new BitmapFactory.Options();
-                options.inSampleSize = 1;
-                options.inJustDecodeBounds = true;
-                BitmapFactory.decodeFile(file.getAbsolutePath(), options);
-                float f2 = options.outWidth;
-                float f3 = options.outHeight;
-                f = 560.0f;
-                float min = Math.min(f2 / 560.0f, f3 / 678.0f);
-                min = min < 1.2f ? 1.0f : min;
-                options.inJustDecodeBounds = false;
-                if (min <= 1.0f || (f2 <= 560.0f && f3 <= 678.0f)) {
-                    options.inSampleSize = (int) min;
-                } else {
-                    int i15 = 1;
-                    while (true) {
-                        i6 = i15 << 1;
-                        if ((i15 << 2) >= min) {
-                            break;
-                        } else {
-                            i15 = i6;
+                pagetablecell.colspan = i5;
+                int i6 = pagetablecell.flags;
+                int i7 = i4 != 0 ? i6 | 4 : i6 & (-5);
+                pagetablecell.flags = i7;
+                pagetablecell.flags = i5 != 0 ? i7 | 2 : i7 & (-3);
+                pagetablerow.cells.add(pagetablecell);
+            }
+            pageblocktable.rows.add(pagetablerow);
+        }
+    }
+
+    public final boolean p(TL_iv.pageTableCell pagetablecell) {
+        int b = b(pagetablecell);
+        int a = a(pagetablecell);
+        if (b >= 0 && a >= 0) {
+            int i = pagetablecell.rowspan;
+            if (i == 0) {
+                i = 1;
+            }
+            int i2 = pagetablecell.colspan;
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            if (i > 1 || i2 > 1) {
+                pagetablecell.rowspan = 0;
+                pagetablecell.colspan = 0;
+                pagetablecell.flags &= -7;
+                for (int i3 = b; i3 < b + i && i3 < this.b; i3++) {
+                    TL_iv.pageTableRow pagetablerow = this.a.rows.get(i3);
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList<TL_iv.pageTableCell> arrayList2 = pagetablerow.cells;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TL_iv.pageTableCell pagetablecell2 = arrayList2.get(i4);
+                        i4++;
+                        TL_iv.pageTableCell pagetablecell3 = pagetablecell2;
+                        arrayList.add(new Object[]{pagetablecell3, Integer.valueOf(a(pagetablecell3))});
+                    }
+                    for (int i5 = a; i5 < a + i2; i5++) {
+                        if (i3 != b || i5 != a) {
+                            TL_iv.pageTableCell pagetablecell4 = new TL_iv.pageTableCell();
+                            pagetablecell4.header = pagetablecell.header;
+                            pagetablecell4.align_center = pagetablecell.align_center;
+                            pagetablecell4.align_right = pagetablecell.align_right;
+                            pagetablecell4.valign_middle = pagetablecell.valign_middle;
+                            pagetablecell4.valign_bottom = pagetablecell.valign_bottom;
+                            c(pagetablecell4, "");
+                            arrayList.add(new Object[]{pagetablecell4, Integer.valueOf(i5)});
                         }
                     }
-                    options.inSampleSize = i6;
-                }
-                decodeFile = BitmapFactory.decodeFile(file.getAbsolutePath(), options);
-            }
-            if (decodeFile != null) {
-                if (cp7Var != null) {
-                    cp7Var.v((int) (ns3Var.d.p * 100.0f), decodeFile);
-                    cp7Var.setBounds(0, xw7.E1, a.getWidth(), a.getHeight() - xw7.E1);
-                    cp7Var.draw(canvas);
-                } else {
-                    Paint paint2 = new Paint(i);
-                    if (ns3Var.d.p >= 0.0f) {
-                        paint2.setColorFilter(new PorterDuffColorFilter(X0, PorterDuff.Mode.SRC_IN));
+                    Collections.sort(arrayList, Comparator$-CC.comparingInt(new jo((byte) 22)));
+                    pagetablerow.cells.clear();
+                    int size2 = arrayList.size();
+                    int i6 = 0;
+                    while (i6 < size2) {
+                        Object obj = arrayList.get(i6);
+                        i6++;
+                        pagetablerow.cells.add((TL_iv.pageTableCell) ((Object[]) obj)[0]);
                     }
-                    paint2.setAlpha(xw7.d4);
-                    float max = Math.max(f / decodeFile.getWidth(), i9 / decodeFile.getHeight());
-                    int width2 = (int) (decodeFile.getWidth() * max);
-                    canvas.save();
-                    canvas.translate((560 - width2) / 2, (678 - ((int) (decodeFile.getHeight() * max))) / 2);
-                    canvas.scale(max, max);
-                    canvas.drawBitmap(decodeFile, 0.0f, 0.0f, paint2);
-                    canvas.restore();
                 }
+                i();
+                return true;
             }
-            bitmap = decodeFile;
-        } else {
-            bitmap = null;
         }
-        if (bitmap == null || cp7Var == null) {
-            i5 = 0;
-        } else {
-            i5 = 0;
-            cp7Var.setBounds(0, xw7.E1, a.getWidth(), a.getHeight() - xw7.E1);
-            cp7Var.draw(canvas);
-        }
-        paint.setColor(G0);
-        canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-        if (mutate != null) {
-            int intrinsicHeight = (120 - mutate.getIntrinsicHeight()) / 2;
-            mutate.setBounds(13, intrinsicHeight, mutate.getIntrinsicWidth() + 13, mutate.getIntrinsicHeight() + intrinsicHeight);
-            mutate.draw(canvas);
-        }
-        if (mutate2 != null) {
-            int width3 = (a.getWidth() - mutate2.getIntrinsicWidth()) - 10;
-            int intrinsicHeight2 = (120 - mutate2.getIntrinsicHeight()) / 2;
-            mutate2.setBounds(width3, intrinsicHeight2, mutate2.getIntrinsicWidth() + width3, mutate2.getIntrinsicHeight() + intrinsicHeight2);
-            mutate2.draw(canvas);
-        }
-        eb7VarArr[1].setBounds(xw7.q2, xw7.s3, a.getWidth() - 20, xw7.e5);
-        eb7VarArr[1].o(i5, 560, 522);
-        eb7VarArr[1].draw(canvas);
-        eb7VarArr[1].setBounds(xw7.q2, 430, a.getWidth() - 20, 522);
-        eb7VarArr[1].o(430, 560, 522);
-        eb7VarArr[1].draw(canvas);
-        eb7VarArr[i5].setBounds(20, xw7.t5, 399, 415);
-        eb7VarArr[i5].o(xw7.t5, 560, 522);
-        eb7VarArr[i5].draw(canvas);
-        paint.setColor(G03);
-        canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-        if (mutate3 != null) {
-            int intrinsicHeight3 = ((120 - mutate3.getIntrinsicHeight()) / 2) + (a.getHeight() - 120);
-            mutate3.setBounds(22, intrinsicHeight3, mutate3.getIntrinsicWidth() + 22, mutate3.getIntrinsicHeight() + intrinsicHeight3);
-            mutate3.draw(canvas);
-        }
-        if (mutate4 != null) {
-            int width4 = (a.getWidth() - mutate4.getIntrinsicWidth()) - 22;
-            int intrinsicHeight4 = ((120 - mutate4.getIntrinsicHeight()) / 2) + (a.getHeight() - 120);
-            mutate4.setBounds(width4, intrinsicHeight4, mutate4.getIntrinsicWidth() + width4, mutate4.getIntrinsicHeight() + intrinsicHeight4);
-            mutate4.draw(canvas);
-        }
+        return false;
     }
 }

@@ -1,68 +1,10 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nlb implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vlb b;
-
-    public /* synthetic */ nlb(vlb vlbVar, byte b) {
-        this.a = b;
-        this.b = vlbVar;
-    }
-
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        vlb vlbVar = this.b;
-        switch (b) {
-            case 0:
-                bmb bmbVar = vlbVar.a0;
-                bmbVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = bmbVar.q1;
-                hashSet.clear();
-                if (bmbVar.A1 && bmbVar.w1) {
-                    bmbVar.w1 = false;
-                }
-                cqc cqcVar = bmbVar.M1;
-                if (cqcVar != null) {
-                    cqcVar.a(bmbVar.i1);
-                }
-                hmb hmbVar = bmbVar.N1;
-                if (hmbVar != null) {
-                    hmbVar.a(new HashSet(hashSet));
-                }
-                vlbVar.h(true);
-                break;
-            case 1:
-                bmb bmbVar2 = vlbVar.a0;
-                int i = bmb.T1;
-                bmbVar2.C0(new zlb(5, bmbVar2.a, (ArrayList) obj), new jg8(bmbVar2, b2), false);
-                break;
-            case 2:
-                bmb bmbVar3 = vlbVar.a0;
-                HashSet hashSet2 = bmbVar3.q1;
-                hashSet2.add(Integer.valueOf(((shb) obj).a));
-                vlbVar.h(true);
-                hmb hmbVar2 = bmbVar3.N1;
-                if (hmbVar2 != null) {
-                    hmbVar2.a(new HashSet(hashSet2));
-                    break;
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                vlbVar.J = str;
-                vlbVar.h(false);
-                break;
-        }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nlb extends p5b {
+    @Override // p5b
+    public final boolean k(CharSequence charSequence) {
+        return l(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
     }
 }

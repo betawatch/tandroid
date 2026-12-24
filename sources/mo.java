@@ -1,51 +1,42 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class mo extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final /* synthetic */ class mo implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Spanned b;
 
-    public mo(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public /* synthetic */ mo(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        no noVar = new no(null);
-        Drawable newDrawable = this.a.newDrawable();
-        noVar.b = newDrawable;
-        newDrawable.setCallback(noVar.e);
-        return noVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        no noVar = new no(null);
-        Drawable newDrawable = this.a.newDrawable(resources);
-        noVar.b = newDrawable;
-        newDrawable.setCallback(noVar.e);
-        return noVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        no noVar = new no(null);
-        Drawable newDrawable = this.a.newDrawable(resources, theme);
-        noVar.b = newDrawable;
-        newDrawable.setCallback(noVar.e);
-        return noVar;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
+            case 1:
+                spanStart = spanned.getSpanStart((zo2) obj2);
+                spanStart2 = spanned.getSpanStart((zo2) obj);
+                break;
+            case 2:
+                spanStart = spanned.getSpanStart((r6c) obj2);
+                spanStart2 = spanned.getSpanStart((r6c) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((s1a) obj2);
+                spanStart2 = spanned.getSpanStart((s1a) obj);
+                break;
+        }
+        return spanStart - spanStart2;
     }
 }

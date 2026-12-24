@@ -1,69 +1,21 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bx5 extends InputConnectionWrapper {
-    public final /* synthetic */ cx5 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class bx5 extends ActionBarLayout {
+    public final /* synthetic */ wg0 C1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bx5(InputConnection inputConnection, cx5 cx5Var) {
-        super(inputConnection, false);
-        this.a = cx5Var;
+    public bx5(Activity activity, wg0 wg0Var) {
+        super(activity, false);
+        this.C1 = wg0Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        ResultReceiver resultReceiver;
-        cx5 cx5Var = this.a;
-        boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        if (bundle != null) {
-            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = false;
-            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = true;
-            }
-            try {
-                resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
-                try {
-                    Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
-                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
-                    Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
-                    int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
-                    Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
-                    if (uri != null && clipDescription != null) {
-                        z = cx5Var.a(new pr4(uri, clipDescription, uri2), i, bundle2);
-                    }
-                    if (resultReceiver != null) {
-                        resultReceiver.send(z ? 1 : 0, null);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (resultReceiver != null) {
-                        resultReceiver.send(0, null);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                resultReceiver = null;
-            }
-        }
-        if (z) {
-            return true;
-        }
-        return super.performPrivateCommand(str, bundle);
+    @Override // org.telegram.ui.ActionBar.ActionBarLayout, hx5
+    public final i01 getBottomSheet() {
+        return ((i01[]) this.C1.b)[0];
     }
 }

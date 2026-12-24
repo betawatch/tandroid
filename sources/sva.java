@@ -1,13 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface sva {
-    boolean a();
+import android.graphics.RectF;
 
-    void dismiss();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class sva {
+    public final u31 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    wu3 e();
+    public sva(u31 u31Var) {
+        this.a = u31Var;
+    }
 
-    void f();
+    public final void a(RectF rectF) {
+        u31 u31Var = this.a;
+        if (u31Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (u31Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
+        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
+    }
 }

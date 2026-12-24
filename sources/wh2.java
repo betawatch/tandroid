@@ -1,247 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.StickersActivity;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class wh2 extends cc6 {
-    public final /* synthetic */ byte I;
-    public final /* synthetic */ Object J;
+public final /* synthetic */ class wh2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ di2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wh2(ViewGroup viewGroup, byte b) {
-        super(0, false);
-        this.I = b;
-        this.J = viewGroup;
+    public /* synthetic */ wh2(di2 di2Var, byte b) {
+        this.a = b;
+        this.b = di2Var;
     }
 
-    @Override // ni9
-    public final void R(yj2 yj2Var, zi9 zi9Var, v4 v4Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 2:
-                super.R(yj2Var, zi9Var, v4Var);
-                if (!((ol4) obj).isEnabled()) {
-                    v4Var.p(false);
-                    break;
-                }
-                break;
-            case 9:
-                super.R(yj2Var, zi9Var, v4Var);
-                if (((nwc) obj).W) {
-                    v4Var.p(false);
-                    break;
-                }
-                break;
-            default:
-                super.R(yj2Var, zi9Var, v4Var);
-                break;
-        }
-    }
-
-    @Override // cc6
-    public final int V0(zi9 zi9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 7:
-                if (!((pmc) obj).i3) {
-                    break;
-                } else {
-                    break;
-                }
-            case 8:
-                if (!((ydc) obj).i3) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.V0(zi9Var);
-    }
-
-    @Override // cc6
-    public final void j1(boolean z) {
-        switch (this.I) {
-            case 3:
-                super.j1(z);
-                ((l97) this.J).b.setTranslationY(bm.M(6.0f) * (z ? -1 : 1));
-                break;
-            default:
-                super.j1(z);
-                break;
-        }
-    }
-
-    @Override // cc6, ni9
-    public final int l0(int i, yj2 yj2Var, zi9 zi9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 1:
-                if (((ck4) obj).K.y()) {
-                    i = 0;
-                }
-                return super.l0(i, yj2Var, zi9Var);
-            case 4:
-                hf9 hf9Var = (hf9) obj;
-                cv cvVar = hf9Var.b;
-                if (i < 0 && hf9Var.C0 != 0.0f) {
-                    float pullingLeftProgress = hf9Var.getPullingLeftProgress();
-                    hf9Var.C0 += i;
-                    if ((pullingLeftProgress > 1.0f) != (hf9Var.getPullingLeftProgress() > 1.0f)) {
-                        try {
-                            cvVar.performHapticFeedback(3);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    float f = hf9Var.C0;
-                    if (f < 0.0f) {
-                        i = (int) f;
-                        hf9Var.C0 = 0.0f;
-                    } else {
-                        i = 0;
-                    }
-                    k9a k9aVar = hf9Var.T;
-                    if (k9aVar != null) {
-                        k9aVar.invalidate();
-                    }
-                    cvVar.invalidate();
-                }
-                int l0 = super.l0(i, yj2Var, zi9Var);
-                if (i > 0 && l0 == 0 && cvVar.getScrollState() == 1 && hf9Var.n()) {
-                    ValueAnimator valueAnimator = hf9Var.z0;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllListeners();
-                        hf9Var.z0.cancel();
-                    }
-                    float pullingLeftProgress2 = hf9Var.getPullingLeftProgress();
-                    hf9Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + hf9Var.C0;
-                    if ((pullingLeftProgress2 > 1.0f) != (hf9Var.getPullingLeftProgress() > 1.0f)) {
-                        try {
-                            cvVar.performHapticFeedback(3);
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    k9a k9aVar2 = hf9Var.T;
-                    if (k9aVar2 != null) {
-                        k9aVar2.invalidate();
-                    }
-                    cvVar.invalidate();
-                }
-                return l0;
-            default:
-                return super.l0(i, yj2Var, zi9Var);
-        }
-    }
-
-    @Override // cc6, ni9
-    public final int n0(int i, yj2 yj2Var, zi9 zi9Var) {
-        byte b = this.I;
-        Object obj = this.J;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        di2 di2Var = this.b;
+        int i = 1;
         switch (b) {
             case 0:
-                ji2 ji2Var = (ji2) obj;
-                if (ji2Var.R || ji2Var.O != 0 || ji2Var.F.size() != 0) {
-                    break;
+                TLRPC.User user = di2Var.w;
+                ai2 ai2Var = di2Var.b1;
+                if (ai2Var != null) {
+                    ai2Var.b(0, di2Var.O ? di2Var.Q : null, null, di2Var.W);
                 }
-                break;
-            case 5:
-                bwa bwaVar = (bwa) obj;
-                if (i > 0 && bwaVar.O != null) {
-                    int i2 = 0;
-                    while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((bwaVar.getHeight() - bwaVar.V) * 0.5f)));
-                        float p = bwaVar.p();
-                        if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - bwaVar.V)));
-                        }
-                        if (min == 0) {
-                            break;
-                        } else {
-                            int n0 = super.n0(min, yj2Var, zi9Var);
-                            i2 += n0;
-                            if (n0 < min) {
-                                break;
-                            }
-                        }
-                    }
+                Bundle m = ax2.m("scrollToTopOnResume", true);
+                m.putLong("chat_id", di2Var.x.id);
+                if (!di2Var.getMessagesController().C(m, di2Var, null, null)) {
+                    di2Var.y0(false);
                     break;
                 } else {
+                    yx1 yx1Var = new yx1(m);
+                    di2Var.presentFragment(yx1Var, true);
+                    if (d61.a(yx1Var)) {
+                        if (!di2Var.d1) {
+                            if (!di2Var.P && di2Var.O) {
+                                d61.C(user.first_name, yx1Var).j();
+                                break;
+                            }
+                        } else if (di2Var.O) {
+                            String str = user.first_name;
+                            d51 d51Var = new d51(yx1Var.getParentActivity(), yx1Var.Ma);
+                            d51Var.h(R.raw.ic_admin, "Shield");
+                            dg9.r("UserAddedAsAdminHint", null, 2131743214, new Object[]{str}, d51Var.b);
+                            w51.g(yx1Var, d51Var, 1500).j();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                di2Var.w0(false);
+                break;
+            default:
+                if (di2Var.r) {
+                    long j = di2Var.n;
+                    ef[] efVarArr = {new ef(3, null, di2Var.getParentActivity())};
+                    di2Var.getMessagesController().v5(di2Var.s, j, true, false, true, new sk0(efVarArr, (byte) 4), new sk0(efVarArr, (byte) 5));
+                    efVarArr[0].r(300L);
+                }
+                ai2 ai2Var2 = di2Var.b1;
+                if (ai2Var2 != null) {
+                    TLRPC.TL_chatAdminRights tL_chatAdminRights = di2Var.Q;
+                    if (!tL_chatAdminRights.change_info && !tL_chatAdminRights.post_messages && !tL_chatAdminRights.manage_direct_messages && !tL_chatAdminRights.manage_welcome_messages && !tL_chatAdminRights.edit_messages && !tL_chatAdminRights.delete_messages && !tL_chatAdminRights.ban_users && !tL_chatAdminRights.invite_users && ((!di2Var.K || !tL_chatAdminRights.manage_topics) && !tL_chatAdminRights.pin_messages && !tL_chatAdminRights.manage_ranks && !tL_chatAdminRights.add_admins && !tL_chatAdminRights.anonymous && !tL_chatAdminRights.manage_call && ((!di2Var.I || (!tL_chatAdminRights.post_stories && !tL_chatAdminRights.edit_stories && !tL_chatAdminRights.delete_stories)) && !tL_chatAdminRights.other))) {
+                        i = 0;
+                    }
+                    ai2Var2.b(i, tL_chatAdminRights, di2Var.S, di2Var.W);
+                    di2Var.finishFragment();
                     break;
                 }
                 break;
         }
-        return super.n0(i, yj2Var, zi9Var);
-    }
-
-    @Override // ni9
-    public final void u0(RecyclerView recyclerView, zi9 zi9Var, int i) {
-        switch (this.I) {
-            case 1:
-                vj4 vj4Var = new vj4(this, recyclerView.getContext());
-                vj4Var.a = i;
-                v0(vj4Var);
-                break;
-            case 9:
-                iwc iwcVar = new iwc(this, recyclerView.getContext());
-                iwcVar.a = i;
-                v0(iwcVar);
-                break;
-            default:
-                super.u0(recyclerView, zi9Var, i);
-                break;
-        }
-    }
-
-    @Override // cc6, ni9
-    public final boolean x0() {
-        switch (this.I) {
-            case 1:
-                return true;
-            case 2:
-            case 3:
-            case 6:
-                return false;
-            case 4:
-            case 5:
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override // cc6
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        switch (this.I) {
-            case 6:
-                iArr[1] = ((StickersActivity) this.J).a.getHeight();
-                break;
-            default:
-                super.y0(zi9Var, iArr);
-                break;
-        }
-    }
-
-    public /* synthetic */ wh2(byte b, Object obj, boolean z) {
-        this.I = b;
-        this.J = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wh2(Object obj, byte b) {
-        super(1, false);
-        this.I = b;
-        this.J = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wh2(pmc pmcVar, int i) {
-        super(i, false);
-        this.I = (byte) 7;
-        this.J = pmcVar;
     }
 }

@@ -1,27 +1,27 @@
 // default package
 
-import java.util.List;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nja implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oja b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface nja {
-    String a();
+    public /* synthetic */ nja(oja ojaVar, byte b) {
+        this.a = b;
+        this.b = ojaVar;
+    }
 
-    boolean c();
-
-    int d(String str);
-
-    hdf e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    nja i(int i);
-
-    boolean isInline();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oja ojaVar = this.b;
+        switch (b) {
+            case 0:
+                ojaVar.dismiss();
+                break;
+            default:
+                ojaVar.b();
+                break;
+        }
+    }
 }

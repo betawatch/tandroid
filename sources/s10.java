@@ -1,31 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class s10 {
-    public static final s10 d = new r10().a();
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-
-    public s10(r10 r10Var) {
-        this.a = r10Var.a;
-        this.b = r10Var.b;
-        this.c = r10Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || s10.class != obj.getClass()) {
-            return false;
-        }
-        s10 s10Var = (s10) obj;
-        return this.a == s10Var.a && this.b == s10Var.b && this.c == s10Var.c;
-    }
-
-    public final int hashCode() {
-        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class s10 extends nna {
+    @Override // nna
+    public final d61 V0() {
+        return new d61(this.c, this.K0);
     }
 }

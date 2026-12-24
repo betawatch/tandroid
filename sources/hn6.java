@@ -1,50 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hn6 implements vd {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hn6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nn6 b;
+    public final /* synthetic */ jn6 b;
 
-    public /* synthetic */ hn6(nn6 nn6Var, byte b) {
+    public /* synthetic */ hn6(jn6 jn6Var, byte b) {
         this.a = b;
-        this.b = nn6Var;
+        this.b = jn6Var;
     }
 
-    @Override // vd
-    public final void u(de deVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        lv8 lv8Var;
+        LaunchActivity launchActivity;
         byte b = this.a;
-        nn6 nn6Var = this.b;
+        jn6 jn6Var = this.b;
         switch (b) {
             case 0:
-                nn6Var.c(true);
-                nn6Var.R.T1(0, true, null, true);
-                nn6Var.n();
-                break;
-            case 1:
-                nn6Var.R.v0.popup = false;
-                nn6Var.h(null);
-                break;
-            case 2:
-                cp6 cp6Var = nn6Var.R;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cp6Var.getParentActivity());
-                String M0 = wi6.M0(2131743675, "TermsOfService");
-                de deVar2 = alertDialog$Builder.a;
-                deVar2.S = M0;
-                deVar2.U = wi6.M0(2131743454, "TosDecline");
-                alertDialog$Builder.j(wi6.M0(2131744904, "SignUp"), new hn6(nn6Var, (byte) 3));
-                alertDialog$Builder.g(wi6.M0(2131751560, "Decline"), new hn6(nn6Var, (byte) 4));
-                cp6Var.showDialog(deVar2);
-                break;
-            case 3:
-                nn6Var.R.v0.popup = false;
-                nn6Var.h(null);
+                lv8 lv8Var2 = jn6Var.a;
+                if (lv8Var2 != null) {
+                    lv8Var2.e();
+                    break;
+                }
                 break;
             default:
-                nn6Var.c(true);
-                nn6Var.R.T1(0, true, null, true);
+                lwb lwbVar = jn6Var.c;
+                if (lwbVar != null && jn6Var.R() && (lv8Var = jn6Var.a) != null && lv8Var.c == 0 && (launchActivity = LaunchActivity.O1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    lwbVar.S();
+                    break;
+                }
                 break;
         }
     }

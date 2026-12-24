@@ -1,47 +1,112 @@
 // default package
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class t9f {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
-        }
-        return i;
+public final class t9f extends sue {
+    private static final t9f zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private tbf zzh;
+    private int zzi;
+
+    static {
+        t9f t9fVar = new t9f();
+        zzb = t9fVar;
+        sue.k(t9f.class, t9fVar);
     }
 
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [p3f] */
+    /* JADX WARN: Type inference failed for: r2v1, types: [java.lang.Object, sue] */
+    public static t9f n(byte[] bArr, dqe dqeVar) {
+        t9f t9fVar = zzb;
+        int length = bArr.length;
+        if (length != 0) {
+            ?? r2 = (sue) t9fVar.d(4);
             try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
+                ?? a = x2f.c.a(r2.getClass());
+                pz6 pz6Var = new pz6();
+                dqeVar.getClass();
+                a.b(r2, bArr, 0, length, pz6Var);
+                a.zzf(r2);
+                t9fVar = r2;
+            } catch (j6f e) {
+                uod.n(e.getMessage());
+                return null;
+            } catch (IndexOutOfBoundsException unused) {
+                uod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                return null;
+            } catch (jwe e2) {
+                throw e2;
+            } catch (IOException e3) {
+                if (e3.getCause() instanceof jwe) {
+                    throw ((jwe) e3.getCause());
                 }
-                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
-                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + a);
-                arrayList.add(new r08(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
-            } catch (BufferUnderflowException unused) {
+                throw new jwe(e3.getMessage(), e3);
             }
         }
-        return arrayList;
+        if (t9fVar == null || sue.c(t9fVar, true)) {
+            return t9fVar;
+        }
+        uod.n(new j6f().getMessage());
+        return null;
+    }
+
+    public static void p(t9f t9fVar, rcf rcfVar) {
+        t9fVar.zzi = rcfVar.a;
+        t9fVar.zzd |= 4;
+    }
+
+    public static /* synthetic */ void q(t9f t9fVar, tbf tbfVar) {
+        t9fVar.zzh = tbfVar;
+        t9fVar.zzd |= 2;
+    }
+
+    public static /* synthetic */ void r(t9f t9fVar, tgf tgfVar) {
+        t9fVar.zzf = tgfVar;
+        t9fVar.zze = 7;
+    }
+
+    public static /* synthetic */ void s(t9f t9fVar, rjf rjfVar) {
+        t9fVar.zzf = rjfVar;
+        t9fVar.zze = 6;
+    }
+
+    public static /* synthetic */ void t(t9f t9fVar, int i) {
+        t9fVar.zzg = i - 1;
+        t9fVar.zzd |= 1;
+    }
+
+    public static h9f u() {
+        return (h9f) zzb.f();
+    }
+
+    @Override // sue
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new j3f(zzb, "\u0004\u0006\u0001\u0001\u0001\u0007\u0006\u0000\u0000\u0000\u0001᠌\u0000\u0002ဉ\u0001\u0004<\u0000\u0005᠌\u0002\u0006<\u0000\u0007<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", oje.c, "zzh", zef.class, "zzi", oje.e, rjf.class, tgf.class});
+        }
+        if (i2 == 3) {
+            return new t9f();
+        }
+        if (i2 == 4) {
+            return new h9f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
+    }
+
+    public final tgf o() {
+        return this.zze == 7 ? (tgf) this.zzf : tgf.o();
     }
 }

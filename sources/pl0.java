@@ -1,203 +1,136 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import android.app.KeyguardManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Handler;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public class pl0 {
-    public float a;
-    public float b;
-    private Path c;
-    public final Paint d;
-    public final float[] e;
-    public final float[] f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-    public final Random m;
-    public final float n;
-    public final float o;
-    public final float p;
-    public final Matrix q;
-    public final int r;
-    public float s;
-    public float t;
-    public float u;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pl0 implements b78 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wl0 b;
 
-    public pl0(int i, int i2) {
-        this.c = new Path();
-        this.d = new Paint(1);
-        this.k = new float[4];
-        this.l = new float[4];
-        this.m = new Random();
-        this.p = 1.0f;
-        this.q = new Matrix();
-        this.n = i;
-        this.o = (float) (Math.tan(3.141592653589793d / (r0 * 2.0f)) * 1.3333333333333333d);
-        this.e = new float[i];
-        this.f = new float[i];
-        this.g = new float[i];
-        this.h = new float[i];
-        this.i = new float[i];
-        this.j = new float[i];
-        for (int i3 = 0; i3 < this.n; i3++) {
-            c(this.e, this.f, i3);
-            c(this.g, this.h, i3);
-            this.i[i3] = 0.0f;
-        }
-        this.r = i2;
+    public /* synthetic */ pl0(wl0 wl0Var, byte b) {
+        this.a = b;
+        this.b = wl0Var;
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        int i = this.r;
-        if (i >= 0 && !nf6.e(i)) {
-            return;
-        }
-        this.c.reset();
-        int i2 = 0;
-        while (true) {
-            float f3 = i2;
-            float f4 = this.n;
-            if (f3 >= f4) {
-                canvas.save();
-                canvas.drawPath(this.c, paint);
-                canvas.restore();
-                return;
-            }
-            float[] fArr = this.i;
-            float f5 = fArr[i2];
-            int i3 = i2 + 1;
-            int i4 = ((float) i3) < f4 ? i3 : 0;
-            float f6 = fArr[i4];
-            float[] fArr2 = this.e;
-            float f7 = 1.0f - f5;
-            float f8 = fArr2[i2] * f7;
-            float[] fArr3 = this.g;
-            float f9 = (fArr3[i2] * f5) + f8;
-            float f10 = 1.0f - f6;
-            float f11 = (fArr3[i4] * f6) + (fArr2[i4] * f10);
-            float[] fArr4 = this.f;
-            float f12 = fArr4[i2] * f7;
-            float[] fArr5 = this.h;
-            float f13 = (fArr5[i2] * f5) + f12;
-            float f14 = (fArr5[i4] * f6) + (fArr4[i4] * f10);
-            float max = (((Math.max(f9, f11) - Math.min(f9, f11)) / 2.0f) + Math.min(f9, f11)) * this.o * this.p;
-            Matrix matrix = this.q;
-            matrix.reset();
-            matrix.setRotate(f13, f, f2);
-            float[] fArr6 = this.k;
-            fArr6[0] = f;
-            float f15 = f2 - f9;
-            fArr6[1] = f15;
-            fArr6[2] = f + max;
-            fArr6[3] = f15;
-            matrix.mapPoints(fArr6);
-            float[] fArr7 = this.l;
-            fArr7[0] = f;
-            float f16 = f2 - f11;
-            fArr7[1] = f16;
-            fArr7[2] = f - max;
-            fArr7[3] = f16;
-            matrix.reset();
-            matrix.setRotate(f14, f, f2);
-            matrix.mapPoints(fArr7);
-            if (i2 == 0) {
-                this.c.moveTo(fArr6[0], fArr6[1]);
-            }
-            this.c.cubicTo(fArr6[2], fArr6[3], fArr7[2], fArr7[3], fArr7[0], fArr7[1]);
-            i2 = i3;
-        }
-    }
-
-    public final void b() {
-        for (int i = 0; i < this.n; i++) {
-            c(this.e, this.f, i);
-            c(this.g, this.h, i);
-            this.i[i] = 0.0f;
-        }
-    }
-
-    public final void c(float[] fArr, float[] fArr2, int i) {
-        float f = this.n;
-        float f2 = this.b;
-        float f3 = this.a;
-        Random random = this.m;
-        fArr[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f2 - f3)) + f3;
-        fArr2[i] = (((random.nextInt() % 100.0f) / 100.0f) * (360.0f / f) * 0.05f) + ((360.0f / f) * i);
-        this.j[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-    }
-
-    public final void d(boolean z, float f) {
-        this.s = f;
-        int i = this.r;
-        if (i < 0 || nf6.e(i)) {
-            float f2 = this.s;
-            float f3 = this.t;
-            if (z) {
-                float f4 = f2 - f3;
-                if (f2 > f3) {
-                    this.u = f4 / 205.0f;
-                    return;
-                } else {
-                    this.u = f4 / 275.0f;
-                    return;
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
+    @Override // b78
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k1(Object obj) {
+        px7 px7Var;
+        byte b = this.a;
+        wl0 wl0Var = this.b;
+        switch (b) {
+            case 0:
+                ll0 ll0Var = (ll0) obj;
+                if (ll0Var != null) {
+                    int i = ll0Var.a;
+                    CharSequence charSequence = ll0Var.b;
+                    switch (i) {
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 7:
+                        case 8:
+                        case 9:
+                        case 10:
+                        case 11:
+                        case 12:
+                        case 13:
+                        case 14:
+                        case 15:
+                            break;
+                        case 6:
+                        default:
+                            i = 8;
+                            break;
+                    }
+                    Context n = wl0Var.n();
+                    int i2 = Build.VERSION.SDK_INT;
+                    int i3 = 0;
+                    if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
+                        KeyguardManager a = ua6.a(n);
+                        if ((a == null ? false : ua6.b(a)) && sge.b(wl0Var.p0.c())) {
+                            wl0Var.T();
+                            hm0 hm0Var = wl0Var.p0;
+                            px7Var = hm0Var.q;
+                            if (px7Var == null) {
+                                px7Var = new px7();
+                                hm0Var.q = px7Var;
+                            }
+                            hm0.f(px7Var, null);
+                            break;
+                        }
+                    }
+                    if (wl0Var.S()) {
+                        if (charSequence == null) {
+                            charSequence = e9f.a(wl0Var.n(), i);
+                        }
+                        hm0 hm0Var2 = wl0Var.p0;
+                        if (i == 5) {
+                            byte b2 = hm0Var2.j;
+                            if (b2 == 0 || b2 == 3) {
+                                wl0Var.V(i, charSequence);
+                            }
+                            wl0Var.P();
+                        } else {
+                            if (hm0Var2.u) {
+                                wl0Var.U(i, charSequence);
+                            } else {
+                                wl0Var.X(charSequence);
+                                Handler handler = wl0Var.o0;
+                                ml0 ml0Var = new ml0(wl0Var, i, charSequence, (byte) 1);
+                                Context n2 = wl0Var.n();
+                                if (n2 != null) {
+                                    String str = Build.MODEL;
+                                    if (i2 == 28 && str != null) {
+                                        for (String str2 : n2.getResources().getStringArray(R.array.hide_fingerprint_instantly_prefixes)) {
+                                            if (str.startsWith(str2)) {
+                                                handler.postDelayed(ml0Var, i3);
+                                            }
+                                        }
+                                    }
+                                }
+                                i3 = 2000;
+                                handler.postDelayed(ml0Var, i3);
+                            }
+                            wl0Var.p0.u = true;
+                        }
+                    } else {
+                        if (charSequence == null) {
+                            charSequence = wl0Var.q(R.string.default_error_msg) + " " + i;
+                        }
+                        wl0Var.U(i, charSequence);
+                    }
+                    hm0 hm0Var3 = wl0Var.p0;
+                    px7Var = hm0Var3.q;
+                    if (px7Var == null) {
+                    }
+                    hm0.f(px7Var, null);
                 }
-            }
-            float f5 = f2 - f3;
-            if (f2 > f3) {
-                this.u = f5 / 320.0f;
-            } else {
-                this.u = f5 / 375.0f;
-            }
-        }
-    }
-
-    public final void e(float f, float f2) {
-        int i = this.r;
-        if (i < 0 || nf6.e(i)) {
-            for (int i2 = 0; i2 < this.n; i2++) {
-                float[] fArr = this.i;
-                float f3 = fArr[i2];
-                float f4 = this.j[i2];
-                float f5 = (f4 * f * 8.2f * f2) + (0.8f * f4) + f3;
-                fArr[i2] = f5;
-                if (f5 >= 1.0f) {
-                    fArr[i2] = 0.0f;
-                    float[] fArr2 = this.g;
-                    this.e[i2] = fArr2[i2];
-                    float[] fArr3 = this.h;
-                    this.f[i2] = fArr3[i2];
-                    c(fArr2, fArr3, i2);
+                break;
+            default:
+                if (((Boolean) obj).booleanValue()) {
+                    wl0Var.O(1);
+                    wl0Var.P();
+                    hm0 hm0Var4 = wl0Var.p0;
+                    px7 px7Var2 = hm0Var4.v;
+                    if (px7Var2 == null) {
+                        px7Var2 = new px7();
+                        hm0Var4.v = px7Var2;
+                    }
+                    hm0.f(px7Var2, Boolean.FALSE);
+                    break;
                 }
-            }
+                break;
         }
-    }
-
-    public final void f(long j) {
-        float f = this.s;
-        float f2 = this.t;
-        if (f != f2) {
-            float f3 = this.u;
-            float f4 = (j * f3) + f2;
-            this.t = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.t = f;
-                }
-            } else if (f4 < f) {
-                this.t = f;
-            }
-        }
-    }
-
-    public pl0(int i) {
-        this(i, 512);
     }
 }

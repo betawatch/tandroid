@@ -1,37 +1,24 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class c68 extends ai9 {
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        return true;
+public final class c68 extends bha {
+    public final /* synthetic */ h68 d;
+
+    public c68(h68 h68Var) {
+        this.d = h68Var;
     }
 
-    @Override // gi9
-    public final int b() {
-        return b68.a().size();
+    @Override // bha
+    public final void c(boolean z) {
+        this.d.a(!z);
     }
 
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        q58 q58Var = (q58) cj9Var.a;
-        b68 b68Var = (b68) b68.a().get(i);
-        q58Var.getClass();
-        q58Var.setTypeface(b68Var.b());
-        String str = b68Var.c;
-        if (str == null) {
-            str = wi6.N0(b68Var.b);
-        }
-        q58Var.setText(str);
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        q58 q58Var = new q58(viewGroup.getContext());
-        q58Var.setLayoutParams(new oi9(-1, -2));
-        return new lh9(q58Var);
+    @Override // bha
+    public final CharSequence d() {
+        h68 h68Var = this.d;
+        lyc lycVar = h68Var.y0;
+        int i = h68Var.L;
+        return lycVar != null ? (CharSequence) lycVar.a(Integer.valueOf(i)) : h68Var.d(i);
     }
 }

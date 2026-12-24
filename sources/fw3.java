@@ -1,11 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class fw3 {
-    public static final a73 a = new a73(0.39d, 0.575d, 0.565d, 1.0d);
-    public static final a73 b = new a73(0.445d, 0.05d, 0.55d, 0.95d);
-    public static final a73 c = new a73(0.55d, 0.085d, 0.68d, 0.53d);
-    public static final a73 d = new a73(0.25d, 0.46d, 0.45d, 0.94d);
-    public static final a73 e = new a73(0.455d, 0.03d, 0.515d, 0.955d);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class fw3 extends x1 {
+    public final /* synthetic */ byte a;
+    public final in0 b;
+
+    public fw3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new u7c();
+                break;
+            default:
+                this.b = new ew3();
+                break;
+        }
+    }
+
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
+    }
+
+    @Override // x1
+    public final boolean b(in0 in0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(in0Var);
+        }
+    }
+
+    @Override // x1
+    public final in0 e() {
+        byte b = this.a;
+        in0 in0Var = this.b;
+        switch (b) {
+            case 0:
+                return (ew3) in0Var;
+            default:
+                return (u7c) in0Var;
+        }
+    }
+
+    @Override // x1
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override // x1
+    public final hp2 h(iw3 iw3Var) {
+        switch (this.a) {
+            case 0:
+                return hp2.a(iw3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
+    }
 }

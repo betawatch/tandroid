@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jg8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bmb b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class jg8 implements x13 {
+    public final /* synthetic */ nq1 a;
 
-    public /* synthetic */ jg8(bmb bmbVar, byte b) {
-        this.a = b;
-        this.b = bmbVar;
+    public jg8(nq1 nq1Var) {
+        this.a = nq1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bmb bmbVar = this.b;
-        switch (b) {
-            case 0:
-                bmbVar.dismiss();
-                break;
-            case 1:
-                bmbVar.dismiss();
-                break;
-            default:
-                bmbVar.onBackPressed();
-                break;
+    @Override // x13
+    public final k23 getContext() {
+        return v94.a;
+    }
+
+    @Override // x13
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof tv9;
+        nq1 nq1Var = this.a;
+        if (z) {
+            nq1Var.a(null, ((tv9) obj).a);
+        } else {
+            nq1Var.a(obj, null);
         }
     }
 }

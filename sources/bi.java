@@ -1,69 +1,114 @@
 // default package
 
-import android.view.View;
-import j$.util.function.Predicate$-CC;
-import java.util.Map;
-import java.util.function.Predicate;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bi implements Predicate {
+public final /* synthetic */ class bi implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ bi(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public /* synthetic */ bi(int i, f81 f81Var, i01 i01Var, long j) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.d = f81Var;
+        this.e = i01Var;
+        this.c = j;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        long j = this.b;
+        int i = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                TLObject tLObject = (TLObject) obj;
-                if (!(tLObject instanceof TLRPC.User)) {
-                    if (tLObject instanceof TLRPC.Chat) {
-                        break;
-                    }
-                } else if (((TLRPC.User) tLObject).id != j) {
-                }
+                cn.g3(new dg(tLObject, this.b, (f81) obj2, (i01) obj, this.c, tL_error));
                 break;
             case 1:
-                if (((TLRPC.User) obj).id != j) {
-                    break;
-                }
+                cn.g3(new m10(obj2, obj, this.b, (Object) tLObject, this.c, (byte) 2));
                 break;
             case 2:
-                if (((TLRPC.User) obj).id != j) {
+                pg2 pg2Var = (pg2) obj2;
+                fi7 fi7Var = (fi7) obj;
+                if (tLObject != null) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    TL_stories.StoryItem storyItem = tL_stories_stories.stories.size() > 0 ? tL_stories_stories.stories.get(0) : null;
+                    if (storyItem == null) {
+                        storyItem = new TL_stories.TL_storyItemDeleted();
+                    }
+                    TL_stories.StoryItem storyItem2 = storyItem;
+                    storyItem2.lastUpdateTime = System.currentTimeMillis();
+                    storyItem2.id = i;
+                    cn.g3(new qn7((Object) pg2Var, (Object) fi7Var, this.c, (Object) storyItem2, (byte) 6));
                     break;
                 }
+                break;
+            case 3:
+                cn.g3(new m10(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 5));
+                break;
+            case 4:
+                cn.g3(new dg((oj7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                break;
+            case 5:
+                pq7 pq7Var = (pq7) obj2;
+                TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
+                if (i == pq7Var.u2) {
+                    pq7Var.t2 = 0;
+                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
+                    if (tL_messages_peerDialogs == null || tL_messages_peerDialogs.dialogs.isEmpty()) {
+                        cn.g3(new co7(pq7Var, (byte) 3));
+                    } else {
+                        pq7Var.getMessagesStorage().q1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
+                        tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
+                        tL_messages_dialogs.users = tL_messages_peerDialogs.users;
+                        tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
+                        tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
+                        pq7Var.getMessagesStorage().h1(tL_messages_dialogs, 2);
+                        cn.g3(new qn7((Object) pq7Var, (Object) tL_help_promoData, (Object) tL_messages_peerDialogs, this.c, (byte) 1));
+                    }
+                    pq7Var.s2 = false;
+                    break;
+                }
+                break;
+            case 6:
+                cn.g3(new ll7(obj2, obj, this.b, this.c, (byte) 18));
                 break;
             default:
-                Map.Entry entry = (Map.Entry) obj;
-                if (((View) entry.getKey()).isAttachedToWindow() && ((View) entry.getKey()).isShown() && ((View) entry.getKey()).getWindowVisibility() == 0 && j - ((Long) entry.getValue()).longValue() <= 300) {
-                    break;
-                }
+                cn.g3(new m10(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 12));
                 break;
         }
-        return false;
+    }
+
+    public /* synthetic */ bi(oj7 oj7Var, long j, int i, TLRPC.Chat chat) {
+        this.a = (byte) 4;
+        this.d = oj7Var;
+        this.c = j;
+        this.b = i;
+        this.e = chat;
+    }
+
+    public /* synthetic */ bi(Object obj, int i, Object obj2, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.c = j;
+    }
+
+    public /* synthetic */ bi(Object obj, Object obj2, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = i;
+        this.c = j;
     }
 }

@@ -1,34 +1,26 @@
 // default package
 
-import android.view.WindowInsets;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xgd extends wgd {
-    public static final bhd s;
+public final class xgd extends c4 {
+    public static final Parcelable.Creator<xgd> CREATOR = new psf((byte) 9);
+    public String a;
+    public String b;
+    public kcc c;
+    public awc d;
+    public awc e;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = bhd.h(null, windowInsets);
-    }
-
-    public xgd(bhd bhdVar, WindowInsets windowInsets) {
-        super(bhdVar, windowInsets);
-    }
-
-    @Override // wgd, sgd, ygd
-    public hx5 f(int i) {
-        return hx5.c(this.c.getInsets(ahd.a(i)));
-    }
-
-    @Override // wgd, sgd, ygd
-    public hx5 g(int i) {
-        return hx5.c(this.c.getInsetsIgnoringVisibility(ahd.a(i)));
-    }
-
-    @Override // wgd, sgd, ygd
-    public boolean p(int i) {
-        return this.c.isVisible(ahd.a(i));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        umf.k(parcel, 4, this.c, i);
+        umf.k(parcel, 5, this.d, i);
+        umf.k(parcel, 6, this.e, i);
+        umf.s(parcel, r);
     }
 }

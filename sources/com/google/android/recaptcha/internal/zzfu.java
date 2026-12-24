@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzfu extends lsb implements ow4 {
+final class zzfu extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzgb zzb;
     final /* synthetic */ long zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfu(zzgb zzgbVar, long j, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzfu(zzgb zzgbVar, long j, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzgbVar;
         this.zzc = j;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzfu zzfuVar = new zzfu(this.zzb, this.zzc, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzfu zzfuVar = new zzfu(this.zzb, this.zzc, x13Var);
         zzfuVar.zzd = obj;
         return zzfuVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfu) create((zzhk) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzfu) create((zzhk) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:18:0x004f, code lost:
@@ -43,7 +43,7 @@ final class zzfu extends lsb implements ow4 {
     
         if (r14 != r4) goto L12;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -53,10 +53,10 @@ final class zzfu extends lsb implements ow4 {
         zzdt zzdtVar;
         zzhk zzhkVar;
         int i = this.zza;
-        j03 j03Var = j03.a;
+        t23 t23Var = t23.a;
         try {
             if (i == 0) {
-                jcf.b(obj);
+                jmf.b(obj);
                 zzhkVar = (zzhk) this.zzd;
                 zzgb zzgbVar = this.zzb;
                 long j = this.zzc;
@@ -65,17 +65,17 @@ final class zzfu extends lsb implements ow4 {
                 obj = zzgbVar.zzq(j, this);
             } else if (i == 1) {
                 zzhkVar = (zzhk) this.zzd;
-                jcf.b(obj);
+                jmf.b(obj);
             } else {
                 if (i != 2) {
-                    jcf.b(obj);
+                    jmf.b(obj);
                     long longValue = this.zzc - ((Number) obj).longValue();
                     if (longValue >= 500) {
                         return new Long(longValue);
                     }
                     throw new zzcg(zzce.zzc, zzcd.zzas, null, null, 12, null);
                 }
-                jcf.b(obj);
+                jmf.b(obj);
                 zzgb zzgbVar2 = this.zzb;
                 zzft zzftVar = new zzft(this.zzc, zzgbVar2, null);
                 this.zza = 3;
@@ -91,10 +91,10 @@ final class zzfu extends lsb implements ow4 {
             zzgb zzgbVar3 = this.zzb;
             zzdv zze = zzgbVar3.zze();
             zzdrVar = zzdv.zzd;
-            if (!ry5.a(zze, zzdrVar)) {
+            if (!q46.a(zze, zzdrVar)) {
                 zzdv zze2 = zzgbVar3.zze();
                 zzdtVar = zzdv.zzc;
-                if (!ry5.a(zze2, zzdtVar)) {
+                if (!q46.a(zze2, zzdtVar)) {
                     throw zzcgVar2;
                 }
             }

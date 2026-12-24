@@ -1,36 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class sp6 extends c4 {
-    public static final Parcelable.Creator<sp6> CREATOR = new t0f((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class sp6 extends d6 {
+    public final /* synthetic */ eq6 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        int i2 = this.a;
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        vcf.l(parcel, 3, this.b);
-        double d = this.c;
-        vcf.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        vcf.l(parcel, 5, this.d);
-        long j = this.e;
-        vcf.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        vcf.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        vcf.s(parcel, r);
+    public sp6(eq6 eq6Var) {
+        this.a = eq6Var;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        eq6 eq6Var = this.a;
+        if (i == -1) {
+            eq6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                eq6Var.K0(false);
+                return;
+            }
+            if (i == 6) {
+                eq6Var.J0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && eq6Var.I != null) {
+                eq6Var.L0();
+                eq6Var.I.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = eq6Var.M0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            eq6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 }

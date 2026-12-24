@@ -1,47 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class xz0 {
-    public final int a;
-    public int b;
-    public int c;
-    public long d;
-    public final boolean e;
-    public final m88 f;
-    public final m88 g;
-    public int h;
-    public int i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xz0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e5b b;
 
-    public xz0(m88 m88Var, m88 m88Var2, boolean z) {
-        this.g = m88Var;
-        this.f = m88Var2;
-        this.e = z;
-        m88Var2.N(12);
-        this.a = m88Var2.E();
-        m88Var.N(12);
-        this.i = m88Var.E();
-        gze.a("first_chunk must be 1", m88Var.m() == 1);
-        this.b = -1;
+    public /* synthetic */ xz0(e5b e5bVar, byte b) {
+        this.a = b;
+        this.b = e5bVar;
     }
 
-    public final boolean a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == this.a) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e5b e5bVar = this.b;
+        switch (b) {
+            case 0:
+                e5bVar.a(true);
+                break;
+            case 1:
+                e5bVar.a(true);
+                break;
+            case 2:
+                e5bVar.a(true);
+                break;
+            case 3:
+                if (!e5bVar.L && e5bVar.c0) {
+                    e5bVar.c();
+                    break;
+                }
+                break;
+            default:
+                e5bVar.a(true);
+                break;
         }
-        boolean z = this.e;
-        m88 m88Var = this.f;
-        this.d = z ? m88Var.G() : m88Var.C();
-        if (this.b == this.h) {
-            m88 m88Var2 = this.g;
-            this.c = m88Var2.E();
-            m88Var2.O(4);
-            int i2 = this.i - 1;
-            this.i = i2;
-            this.h = i2 > 0 ? m88Var2.E() - 1 : -1;
-        }
-        return true;
     }
 }

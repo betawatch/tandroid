@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class j55 {
-    public final i55 a;
-    public final i55 b;
-    public float c;
-    public float d;
+    public final long a;
+    public i55 b;
+    public ArrayList c;
+    public ij2 d;
+    public boolean e;
+    public boolean f;
+    public ArrayList g;
 
-    static {
-        i55 i55Var = i55.c;
-    }
-
-    public j55(i55 i55Var, i55 i55Var2) {
-        this.a = i55Var;
-        this.b = i55Var2;
+    public j55(long j) {
+        this.a = j;
     }
 }

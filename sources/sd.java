@@ -1,162 +1,198 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tlgen.TLMethod_aicompose_setChatStyle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sd extends ce {
-    public float k;
-    public ValueAnimator l;
-    public boolean m;
-    public final c1 n;
-    public final /* synthetic */ de o;
+public abstract class sd {
+    public static final LongSparseArray a = new LongSparseArray();
+    public static final LongSparseArray b = new LongSparseArray();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sd(de deVar) {
-        super(deVar);
-        this.o = deVar;
-        this.n = new c1(this, (byte) 9);
-    }
-
-    @Override // ce
-    public final void c() {
-        this.m = false;
-        bm.r(this.n);
-        ValueAnimator valueAnimator = this.l;
-        if (valueAnimator != null) {
-            this.l = null;
-            valueAnimator.cancel();
-        }
-    }
-
-    @Override // ce
-    public final ValueAnimator e() {
-        return r(0.0f);
-    }
-
-    @Override // ce
-    public final View f() {
-        return this.o.Y0;
-    }
-
-    @Override // ce
-    public final float h() {
-        de deVar = this.o;
-        Window window = deVar.getWindow();
-        return (!this.i || window == null) ? deVar.O0 : window.getAttributes().dimAmount;
-    }
-
-    @Override // ce
-    public final View i() {
-        return this.o.Y0;
-    }
-
-    @Override // ce
-    public final void k(boolean z) {
-        if (z && this.m) {
-            c1 c1Var = this.n;
-            bm.r(c1Var);
-            bm.g3(c1Var);
-        }
-    }
-
-    @Override // ce
-    public final void n(int i) {
-        Window window = this.o.getWindow();
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.copyFrom(window.getAttributes());
-        layoutParams.width = i;
-        try {
-            window.setAttributes(layoutParams);
-        } catch (Throwable th) {
-            zf4.g(th, true);
-        }
-    }
-
-    @Override // ce
-    public final void o(View view) {
-        de deVar = this.o;
-        if (deVar.a <= 0) {
-            deVar.setContentView(view);
-            return;
-        }
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
-        layoutParams.gravity = 17;
-        deVar.setContentView(view, layoutParams);
-    }
-
-    @Override // ce
-    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
-        de deVar = this.o;
-        if (deVar.g0 == 3) {
-            layoutParams.width = -1;
-        } else {
-            if (deVar.N0) {
-                layoutParams.dimAmount = deVar.O0;
-                layoutParams.flags |= 2;
-            } else {
-                layoutParams.dimAmount = 0.0f;
-                layoutParams.flags &= -3;
-            }
-            layoutParams.width = deVar.e();
-        }
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 28) {
-            layoutParams.layoutInDisplayCutoutMode = 0;
-        }
-        if (!z || i < 30) {
-            return;
-        }
-        this.i = true;
-        layoutParams.windowAnimations = R.style.DialogNoAnimation;
-        float f = (layoutParams.flags & 2) != 0 ? layoutParams.dimAmount : 0.0f;
-        this.k = f;
-        if (f > 0.0f) {
-            layoutParams.dimAmount = 0.0f;
-        }
-    }
-
-    @Override // ce
-    public final void q() {
-        Window window = this.o.getWindow();
-        View peekDecorView = window != null ? window.peekDecorView() : null;
-        this.m = true;
-        c1 c1Var = this.n;
-        if (window != null && (window.getAttributes().flags & 131072) == 0 && (peekDecorView == null || !peekDecorView.hasWindowFocus())) {
-            bm.h3(c1Var, 500L);
-            return;
-        }
-        if (this.m) {
-            this.m = false;
-            bm.r(c1Var);
-            ValueAnimator r = r(this.k);
-            if (r != null) {
-                r.start();
-            }
-        }
-    }
-
-    public final ValueAnimator r(float f) {
-        Window window = this.o.getWindow();
-        if (window == null || this.k <= 0.0f) {
+    public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
+        if (inputAiComposeTone == null) {
             return null;
         }
-        ValueAnimator valueAnimator = this.l;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        ArrayList arrayList = pq7.v1(i).T1().b;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneID) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.inputAiComposeToneID) inputAiComposeTone).id == ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id) {
+                return aiComposeTone;
+            }
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSlug) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && TextUtils.equals(((TL_aicompose.inputAiComposeToneSlug) inputAiComposeTone).slug, ((TL_aicompose.TL_aiComposeTone) aiComposeTone).slug)) {
+                return aiComposeTone;
+            }
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeToneDefault) && TextUtils.equals(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone, ((TL_aicompose.TL_aiComposeToneDefault) aiComposeTone).tone)) {
+                return aiComposeTone;
+            }
         }
-        float f2 = window.getAttributes().dimAmount;
-        rd rdVar = new rd(this, new ValueAnimator[]{r7}, window, (byte) 0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        ofFloat.addUpdateListener(new g0(rdVar, (byte) 5));
-        ofFloat.setDuration(220L).setInterpolator(a73.g);
-        this.l = ofFloat;
-        return ofFloat;
+        return null;
+    }
+
+    public static rd b(int i, long j) {
+        rd rdVar;
+        if (j == 0) {
+            return null;
+        }
+        if (!km3.B(j)) {
+            x57 e0 = x57.e0(i);
+            e0.l();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) e0.u1.f(j);
+            if (inputaicomposestyle != null) {
+                rd rdVar2 = new rd();
+                rdVar2.c = TextUtils.isEmpty(inputaicomposestyle.to_lang) ? null : inputaicomposestyle.to_lang;
+                TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
+                rdVar2.d = d;
+                rdVar2.b = inputaicomposestyle.emojify;
+                rdVar2.f = rdVar2.c == null ? 1 : 0;
+                TL_aicompose.AiComposeTone a2 = a(i, d);
+                String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
+                String str2 = rdVar2.c;
+                if (str2 != null) {
+                    String B0 = voc.B0(voc.G0(str2, null, null));
+                    if (str != null) {
+                        B0 = yz6.m(str, " ", B0);
+                    }
+                    rdVar2.e = B0;
+                } else {
+                    if (str == null) {
+                        str = xo6.M0(2131754960, null);
+                    }
+                    rdVar2.e = str;
+                }
+                if (rdVar2.b) {
+                    rdVar2.e = y50.k(new StringBuilder(), rdVar2.e, " + Emoji");
+                }
+                return rdVar2;
+            }
+        }
+        LongSparseArray longSparseArray = a;
+        long j2 = (j << 3) + i;
+        LongSparseArray longSparseArray2 = b;
+        if (longSparseArray2.get(j2) != null) {
+            rdVar = (rd) longSparseArray.get(j2);
+        } else {
+            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
+                    rdVar = new rd();
+                    serializedData.readInt32(false);
+                    rdVar.f = serializedData.readInt32(false);
+                    rdVar.a = serializedData.readBool(false);
+                    rdVar.b = serializedData.readBool(false);
+                    rdVar.c = serializedData.readBool(false) ? serializedData.readString(false) : null;
+                    rdVar.e = serializedData.readString(false);
+                    if (serializedData.readBool(false)) {
+                        rdVar.d = TL_aicompose.InputAiComposeTone.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    }
+                    serializedData.cleanup();
+                } catch (Throwable unused) {
+                }
+                longSparseArray.put(j2, rdVar);
+                longSparseArray2.put(j2, Boolean.TRUE);
+            }
+            rdVar = null;
+            longSparseArray.put(j2, rdVar);
+            longSparseArray2.put(j2, Boolean.TRUE);
+        }
+        if (rdVar == null) {
+            return null;
+        }
+        if (rdVar.a || km3.B(j)) {
+            return rdVar;
+        }
+        return null;
+    }
+
+    public static String c(int i, long j) {
+        return i + "_" + j;
+    }
+
+    public static TL_aicompose.InputAiComposeTone d(TL_aicompose.InputAiComposeTone inputAiComposeTone) {
+        if (((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && TextUtils.isEmpty(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone)) || (inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSingleUse)) {
+            return null;
+        }
+        return inputAiComposeTone;
+    }
+
+    public static void e(int i, long j, rd rdVar) {
+        TL_aicompose.inputAiComposeStyle inputaicomposestyle;
+        if (j != 0) {
+            byte b2 = 0;
+            boolean z = rdVar != null && (rdVar.a || km3.B(j));
+            rd rdVar2 = z ? rdVar : null;
+            LongSparseArray longSparseArray = a;
+            LongSparseArray longSparseArray2 = b;
+            long j2 = (j << 3) + i;
+            if (rdVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
+                longSparseArray.put(j2, rdVar2);
+                longSparseArray2.put(j2, Boolean.TRUE);
+                if (rdVar2 == null) {
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
+                } else {
+                    SerializedData serializedData = new SerializedData();
+                    serializedData.writeInt32(1);
+                    serializedData.writeInt32(rdVar2.f);
+                    serializedData.writeBool(rdVar2.a);
+                    serializedData.writeBool(rdVar2.b);
+                    serializedData.writeBool(rdVar2.c != null);
+                    String str = rdVar2.c;
+                    if (str != null) {
+                        serializedData.writeString(str);
+                    }
+                    String str2 = rdVar2.e;
+                    if (str2 == null) {
+                        str2 = "";
+                    }
+                    serializedData.writeString(str2);
+                    TL_aicompose.InputAiComposeTone d = d(rdVar2.d);
+                    serializedData.writeBool(d != null);
+                    if (d != null) {
+                        d.serializeToStream(serializedData);
+                    }
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+                    serializedData.cleanup();
+                }
+            }
+            if (km3.B(j)) {
+                return;
+            }
+            x57 e0 = x57.e0(i);
+            if (rdVar == null || z) {
+                inputaicomposestyle = null;
+            } else {
+                inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
+                inputaicomposestyle.tone = d(rdVar.d);
+                inputaicomposestyle.to_lang = TextUtils.isEmpty(rdVar.c) ? null : rdVar.c;
+                inputaicomposestyle.emojify = rdVar.b;
+            }
+            if (km3.B(j)) {
+                return;
+            }
+            TLRPC.InputPeer m1 = e0.getMessagesController().m1(j);
+            e0.l();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) e0.u1.f(j);
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = x57.B0(inputaicomposestyle) ? null : inputaicomposestyle;
+            if (x57.k(inputaicomposestyle2, inputaicomposestyle3)) {
+                return;
+            }
+            e0.H1(j, inputaicomposestyle3);
+            TLMethod_aicompose_setChatStyle tLMethod_aicompose_setChatStyle = new TLMethod_aicompose_setChatStyle();
+            tLMethod_aicompose_setChatStyle.peer = m1;
+            tLMethod_aicompose_setChatStyle.style = inputaicomposestyle3;
+            e0.getConnectionsManager().sendRequestTyped(tLMethod_aicompose_setChatStyle, new oc(b2), new ls3(e0, j, inputaicomposestyle3, inputaicomposestyle2));
+        }
     }
 }

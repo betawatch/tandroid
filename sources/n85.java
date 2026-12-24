@@ -1,36 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n85 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vpc b;
-    public final /* synthetic */ Exception c;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ n85(vpc vpcVar, Exception exc, byte b) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = exc;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class n85 extends nna {
+    public final /* synthetic */ c95 t2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n85(c95 c95Var, Context context, int i, TL_stars.StarGift starGift, long j, i85 i85Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, i85Var, z, z2);
+        this.t2 = c95Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                vpcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
-                break;
-            case 1:
-                vpcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
-                break;
-            case 2:
-                vpcVar.a(null, exc.getMessage());
-                break;
-            default:
-                vpcVar.a(null, exc.getMessage());
-                break;
-        }
+    @Override // nna
+    public final d61 V0() {
+        c95 c95Var = this.t2;
+        return new d61(c95Var.c, c95Var.K0);
     }
 }

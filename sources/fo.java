@@ -1,53 +1,301 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.Bitmap;
 import android.view.View;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
+import org.telegram.messenger.AnimatedFileDrawableStream;
+import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fo {
-    public final xm a;
-    public final StaticLayout b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final /* synthetic */ io i;
+public final /* synthetic */ class fo implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ho b;
 
-    public fo(io ioVar, StaticLayout staticLayout, float f, int i) {
-        this.i = ioVar;
-        this.b = staticLayout;
-        this.d = i;
-        this.c = f;
-        this.e = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineLeft(0);
-        this.f = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineWidth(0);
-        this.g = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineBaseline(0);
-        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
-        if (ioVar.getCallback() instanceof View) {
-            this.a = bn.update(ioVar.p, (View) ioVar.getCallback(), this.a, staticLayout);
+    public /* synthetic */ fo(ho hoVar, byte b) {
+        this.a = b;
+        this.b = hoVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object[] objArr;
+        boolean z;
+        Object[] objArr2 = 0;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                this.b.i();
+                return;
+            case 1:
+                ho hoVar = this.b;
+                if (hoVar.F0 != null) {
+                    fn0.d();
+                    hoVar.F0 = null;
+                }
+                hoVar.E0 = false;
+                hoVar.k();
+                hoVar.x(false);
+                return;
+            case 2:
+                this.b.t();
+                return;
+            case 3:
+                return;
+            case 4:
+                ho hoVar2 = this.b;
+                hoVar2.k();
+                hoVar2.e = null;
+                if (hoVar2.Q >= 0 && hoVar2.P == -1) {
+                    hoVar2.Q = -1L;
+                }
+                hoVar2.x(false);
+                hoVar2.t();
+                return;
+            case 5:
+                ho hoVar3 = this.b;
+                if (hoVar3.g0 || hoVar3.x || hoVar3.E0 || hoVar3.F0 != null) {
+                    return;
+                }
+                hoVar3.k0 = System.currentTimeMillis();
+                if (vj9.V0 == null) {
+                    vj9.k();
+                }
+                hoVar3.E0 = true;
+                hoVar3.e = null;
+                fn0.A++;
+                qv3 qv3Var = vj9.V0;
+                fo foVar = new fo(hoVar3, (byte) 9);
+                hoVar3.F0 = foVar;
+                qv3Var.postRunnable(foVar);
+                return;
+            case 6:
+                ho hoVar4 = this.b;
+                hoVar4.k();
+                if (hoVar4.w0 != null && hoVar4.R) {
+                    ok4.I(hoVar4.N).c0(hoVar4.w0.c, false, false);
+                }
+                int i = hoVar4.S;
+                if (i <= 0) {
+                    hoVar4.R = true;
+                } else {
+                    hoVar4.S = i - 1;
+                }
+                if (hoVar4.J) {
+                    hoVar4.J = false;
+                } else {
+                    hoVar4.I = true;
+                }
+                hoVar4.e = null;
+                if (hoVar4.Q >= 0) {
+                    hoVar4.r = hoVar4.w;
+                    hoVar4.s = null;
+                } else if (!hoVar4.b) {
+                    hoVar4.r = hoVar4.w;
+                } else if (hoVar4.r == null) {
+                    eo eoVar = hoVar4.s;
+                    if (eoVar == null) {
+                        hoVar4.r = hoVar4.w;
+                    } else {
+                        hoVar4.r = eoVar;
+                        hoVar4.s = hoVar4.w;
+                    }
+                } else {
+                    hoVar4.s = hoVar4.w;
+                }
+                hoVar4.w = null;
+                if (hoVar4.T) {
+                    hoVar4.T = false;
+                    hoVar4.A0++;
+                    hoVar4.j();
+                }
+                if (hoVar4.d[3] < hoVar4.c) {
+                    float f = hoVar4.k0;
+                    hoVar4.c = f > 0.0f ? (int) (f * 1000.0f) : 0;
+                }
+                if (hoVar4.Q >= 0 && hoVar4.P == -1) {
+                    hoVar4.Q = -1L;
+                }
+                hoVar4.c = hoVar4.d[3];
+                Iterator it = hoVar4.u0.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
+                }
+                if ((!hoVar4.f0 && hoVar4.H) || (hoVar4.n == null && hoVar4.r != null)) {
+                    hoVar4.t();
+                }
+                hoVar4.x(false);
+                return;
+            case 7:
+                ho hoVar5 = this.b;
+                if (hoVar5.g0) {
+                    cn.g3(hoVar5.H0);
+                    return;
+                }
+                if (!hoVar5.y && hoVar5.h0 == null) {
+                    hoVar5.h0 = AnimatedFileNative.a(hoVar5.K.getAbsolutePath(), hoVar5.d, hoVar5.N, hoVar5.L, hoVar5.w0, false);
+                    hoVar5.i0 = hoVar5.h0 == null && (!hoVar5.r0 || hoVar5.I0 > 15);
+                    if (hoVar5.h0 != null) {
+                        int[] iArr = hoVar5.d;
+                        if (iArr[0] > 3840 || iArr[1] > 3840) {
+                            hoVar5.h0.f();
+                            hoVar5.h0 = null;
+                        }
+                    }
+                    hoVar5.d();
+                    hoVar5.E();
+                    if (hoVar5.r0 && hoVar5.h0 == null) {
+                        int i2 = hoVar5.I0;
+                        hoVar5.I0 = i2 + 1;
+                        if (i2 <= 15) {
+                            z = false;
+                            hoVar5.y = z;
+                            cn.g3(new fo(hoVar5, objArr2 == true ? 1 : 0));
+                        }
+                    }
+                    z = true;
+                    hoVar5.y = z;
+                    cn.g3(new fo(hoVar5, objArr2 == true ? 1 : 0));
+                }
+                try {
+                } catch (Throwable th) {
+                    tk4.g(th, true);
+                }
+                if (hoVar5.B0 != null) {
+                    if (hoVar5.w == null) {
+                        if (hoVar5.h.isEmpty()) {
+                            hoVar5.w = new eo(Bitmap.createBitmap(hoVar5.n0, hoVar5.m0, Bitmap.Config.ARGB_8888));
+                        } else {
+                            hoVar5.w = (eo) hoVar5.h.remove(0);
+                        }
+                    }
+                    if (hoVar5.C0 == null) {
+                        hoVar5.C0 = new z50();
+                    }
+                    System.currentTimeMillis();
+                    z50 z50Var = hoVar5.C0;
+                    int i3 = z50Var.a;
+                    fn0 fn0Var = hoVar5.B0;
+                    int g = fn0Var.g(fn0Var.i, hoVar5.w.b);
+                    z50Var.a = fn0Var.i;
+                    if (fn0Var.q && !fn0Var.e.isEmpty()) {
+                        int i4 = fn0Var.i + 1;
+                        fn0Var.i = i4;
+                        if (i4 >= fn0Var.e.size()) {
+                            fn0Var.i = 0;
+                        }
+                    }
+                    if (g != -1 && hoVar5.C0.a < i3) {
+                        hoVar5.T = true;
+                    }
+                    int[] iArr2 = hoVar5.d;
+                    eo eoVar2 = hoVar5.w;
+                    int max = hoVar5.C0.a * Math.max(16, iArr2[4] / Math.max(1, hoVar5.B0.e.size()));
+                    eoVar2.e = max;
+                    iArr2[3] = max;
+                    hoVar5.w.f = false;
+                    if (hoVar5.B0.h()) {
+                        cn.g3(hoVar5.G0);
+                    }
+                    if (g == -1) {
+                        cn.g3(hoVar5.D0);
+                        return;
+                    } else {
+                        cn.g3(hoVar5.H0);
+                        return;
+                    }
+                }
+                if (hoVar5.h0 == null) {
+                    int[] iArr3 = hoVar5.d;
+                    if (iArr3[0] != 0 && iArr3[1] != 0) {
+                        cn.g3(hoVar5.D0);
+                        return;
+                    }
+                }
+                if (hoVar5.w == null) {
+                    int[] iArr4 = hoVar5.d;
+                    if (iArr4[0] > 0 && iArr4[1] > 0) {
+                        try {
+                            if (hoVar5.h.isEmpty()) {
+                                float f2 = hoVar5.d[0];
+                                float f3 = hoVar5.q0;
+                                hoVar5.w = new eo(Bitmap.createBitmap((int) (f2 * f3), (int) (r0[1] * f3), Bitmap.Config.ARGB_8888));
+                            } else {
+                                hoVar5.w = (eo) hoVar5.h.remove(0);
+                            }
+                        } catch (Throwable th2) {
+                            tk4.g(th2, true);
+                        }
+                    }
+                }
+                if (hoVar5.P >= 0) {
+                    hoVar5.d[3] = (int) hoVar5.P;
+                    long j = hoVar5.P;
+                    synchronized (hoVar5.U) {
+                        try {
+                            hoVar5.P = -1L;
+                        } finally {
+                        }
+                    }
+                    AnimatedFileDrawableStream animatedFileDrawableStream = hoVar5.w0;
+                    if (animatedFileDrawableStream != null) {
+                        animatedFileDrawableStream.d();
+                    }
+                    hoVar5.h0.g(j, true);
+                    objArr = true;
+                } else {
+                    objArr = false;
+                }
+                if (hoVar5.w != null) {
+                    System.currentTimeMillis();
+                    if (hoVar5.h0.c(hoVar5.w.b, false, hoVar5.k0, hoVar5.l0, hoVar5.o0) == 0) {
+                        cn.g3(hoVar5.D0);
+                        return;
+                    }
+                    if (!hoVar5.f) {
+                        hoVar5.f = hoVar5.h0.a[7] == 1;
+                    }
+                    int i5 = hoVar5.d[3];
+                    if (i5 < hoVar5.c) {
+                        hoVar5.T = true;
+                    }
+                    if (objArr != false) {
+                        hoVar5.c = i5;
+                    }
+                    eo eoVar3 = hoVar5.w;
+                    eoVar3.e = i5;
+                    eoVar3.f = hoVar5.h0.a[6] == 1;
+                }
+                cn.g3(hoVar5.H0);
+                return;
+            case 8:
+                ho hoVar6 = this.b;
+                hq9 hq9Var = hoVar6.u0;
+                Iterator it2 = hq9Var.iterator();
+                while (it2.hasNext()) {
+                    ((View) it2.next()).invalidate();
+                }
+                WeakReference weakReference = hoVar6.t0;
+                View view = weakReference != null ? (View) weakReference.get() : null;
+                if ((hq9Var.isEmpty() || hoVar6.V) && view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ho hoVar7 = this.b;
+                try {
+                    hoVar7.B0.c();
+                } catch (Throwable th3) {
+                    tk4.g(th3, true);
+                }
+                cn.g3(new fo(hoVar7, b));
+                return;
         }
     }
 
-    public final void a(Canvas canvas, float f) {
-        io ioVar = this.i;
-        int i = ioVar.C;
-        TextPaint textPaint = ioVar.a;
-        int max = Math.max(0, Math.min(xw7.d4, (int) (i * f)));
-        if (max != 0) {
-            textPaint.setAlpha(xw7.d4);
-            if (ioVar.V) {
-                textPaint.setShadowLayer(ioVar.W, 0.0f, ioVar.X, ioVar.Y);
-            }
-            int saveLayerAlpha = max < 255 ? canvas.saveLayerAlpha(null, max, 31) : -1;
-            this.b.draw(canvas);
-            bn.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, ioVar.b0);
-            if (saveLayerAlpha != -1) {
-                canvas.restoreToCount(saveLayerAlpha);
-            }
-        }
+    private final void a() {
     }
 }

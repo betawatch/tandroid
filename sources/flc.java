@@ -1,37 +1,28 @@
 // default package
 
-import android.text.TextPaint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class flc extends clc {
-    public final int e;
-    public final gzb f;
+public final class flc {
+    public TLRPC.TL_forumTopic a;
+    public pba b;
+    public final /* synthetic */ jlc c;
 
-    public flc(String str, int i, gzb gzbVar) {
-        super(str, (gzb) null);
-        this.e = i;
-        this.f = gzbVar;
+    public flc(jlc jlcVar) {
+        this.c = jlcVar;
     }
 
-    @Override // clc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(p0c.v0(null, p0c.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(p0c.v0(null, p0c.Sc, false));
-        } else {
-            textPaint.setColor(p0c.v0(null, p0c.Rc, false));
+    public final long a() {
+        pba pbaVar = this.b;
+        if (pbaVar != null) {
+            return pbaVar.a;
         }
-        gzb gzbVar = this.f;
-        if (gzbVar != null) {
-            gzbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
         }
+        int i = jlc.u0;
+        return this.c.c ? km3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
     }
 }

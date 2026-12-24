@@ -1,51 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.ui.PhotoViewer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vl8 extends huc {
-    private final Path t0;
-    public final en0 u0;
-    public final /* synthetic */ PhotoViewer v0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vl8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jn8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vl8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.v0 = photoViewer;
-        this.t0 = new Path();
-        this.u0 = new en0(photoViewer.c0, this, 0, false);
+    public /* synthetic */ vl8(jn8 jn8Var, byte b) {
+        this.a = b;
+        this.b = jn8Var;
     }
 
-    @Override // huc
-    public final void c(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        float f = -getX();
-        PhotoViewer photoViewer = this.v0;
-        canvas.translate(f - photoViewer.Y7.getX(), (-getY()) - photoViewer.Y7.getY());
-        photoViewer.Q(canvas, this.u0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b;
-        if (hqa.X && ((b = this.v0.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.v0.f0.invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jn8 jn8Var = this.b;
+        switch (b) {
+            case 0:
+                jn8Var.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jn8Var.invalidate();
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jn8Var.X2 = floatValue;
+                jn8Var.V2.setTransitionProgress(floatValue);
+                break;
+            default:
+                jn8Var.x0(valueAnimator);
+                break;
         }
     }
 }

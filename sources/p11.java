@@ -1,45 +1,47 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p11 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+public final class p11 {
+    public final int a;
+    public int b;
+    public int c;
+    public long d;
+    public final boolean e;
+    public final ye8 f;
+    public final ye8 g;
+    public int h;
+    public int i;
 
-    public /* synthetic */ p11(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public p11(ye8 ye8Var, ye8 ye8Var2, boolean z) {
+        this.g = ye8Var;
+        this.f = ye8Var2;
+        this.e = z;
+        ye8Var2.N(12);
+        this.a = ye8Var2.E();
+        ye8Var.N(12);
+        this.i = ye8Var.E();
+        u9f.a("first_chunk must be 1", ye8Var.m() == 1);
+        this.b = -1;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(znc.t0).cancelRequest(i, true);
-                break;
-            default:
-                wi6 D0 = wi6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        si6 si6Var = (si6) ((Map.Entry) it.next()).getValue();
-                        if (si6Var.c == i) {
-                            ConnectionsManager.getInstance(si6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            si6Var.a();
-                            break;
-                        }
-                    }
-                    break;
-                }
-                break;
+    public final boolean a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == this.a) {
+            return false;
         }
+        boolean z = this.e;
+        ye8 ye8Var = this.f;
+        this.d = z ? ye8Var.G() : ye8Var.C();
+        if (this.b == this.h) {
+            ye8 ye8Var2 = this.g;
+            this.c = ye8Var2.E();
+            ye8Var2.O(4);
+            int i2 = this.i - 1;
+            this.i = i2;
+            this.h = i2 > 0 ? ye8Var2.E() - 1 : -1;
+        }
+        return true;
     }
 }

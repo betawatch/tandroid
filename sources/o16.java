@@ -1,20 +1,25 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class o16 extends wfc {
-    public final /* synthetic */ kw4 b;
+public final class o16 extends c4 {
+    public static final Parcelable.Creator<o16> CREATOR = new g61((byte) 22);
+    public final Bundle a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o16(Iterator it, kw4 kw4Var) {
-        super(it);
-        this.b = kw4Var;
+    public o16(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    @Override // wfc
-    public final Object a(Object obj) {
-        return this.b.apply(obj);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = umf.r(parcel, 20293);
+        umf.b(parcel, 1, this.a);
+        umf.s(parcel, r);
     }
 }

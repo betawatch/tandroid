@@ -1,36 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class eqf extends xxf {
-    private static final eqf zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        eqf eqfVar = new eqf();
-        zzb = eqfVar;
-        xxf.e(eqf.class, eqfVar);
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class eqf {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            lic.a(view, charSequence);
+            return;
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", llf.s});
+        nic nicVar = nic.w;
+        if (nicVar != null && nicVar.a == view) {
+            nic.b(null);
         }
-        if (i2 == 3) {
-            return new eqf();
+        if (!TextUtils.isEmpty(charSequence)) {
+            new nic(view, charSequence);
+            return;
         }
-        if (i2 == 4) {
-            return new xre(zzb);
+        nic nicVar2 = nic.x;
+        if (nicVar2 != null && nicVar2.a == view) {
+            nicVar2.a();
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
     }
 }

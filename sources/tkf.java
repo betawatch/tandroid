@@ -1,63 +1,95 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class tkf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = vu8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
+public final class tkf extends c4 {
+    public static final Parcelable.Creator<tkf> CREATOR = new faf(26);
+    public final String a;
+    public final d5g b;
+    public final int c;
+    public final byte[] d;
+
+    static {
+        ArrayList arrayList = new ArrayList();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tkf(String str, d5g d5gVar, int i, byte[] bArr) {
+        String str2;
+        String str3;
+        String str4;
+        boolean z = true;
+        if (i != -1) {
+            if (i >= 0) {
+                String[] strArr = a2g.a;
+                if (i < 10) {
+                    str4 = strArr[i];
+                    if (str4 == null) {
+                        z = false;
+                    }
                 }
+            } else {
+                String[] strArr2 = a2g.a;
             }
-            objArr[i2] = sb;
-            i2++;
-        }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+            str4 = null;
+            if (str4 == null) {
             }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
         }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
+        StringBuilder sb = new StringBuilder(32);
+        sb.append("Invalid section type ");
+        sb.append(i);
+        zkf.a(sb.toString(), z);
+        this.a = str;
+        this.b = d5gVar;
+        this.c = i;
+        this.d = bArr;
+        if (i != -1) {
+            if (i >= 0) {
+                String[] strArr3 = a2g.a;
+                if (i < 10) {
+                    str3 = strArr3[i];
+                    if (str3 == null) {
+                        StringBuilder sb2 = new StringBuilder(32);
+                        sb2.append("Invalid section type ");
+                        sb2.append(i);
+                        str2 = sb2.toString();
+                        if (str2 != null) {
+                            return;
+                        }
+                        wo6.j(str2);
+                        throw null;
+                    }
+                }
+            } else {
+                String[] strArr4 = a2g.a;
             }
-            sb2.append(']');
+            str3 = null;
+            if (str3 == null) {
+            }
         }
-        return sb2.toString();
+        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
+        if (str2 != null) {
+        }
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.k(parcel, 3, this.b, i);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        umf.c(parcel, 5, this.d);
+        umf.s(parcel, r);
     }
 }

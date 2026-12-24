@@ -1,149 +1,157 @@
 // default package
 
-import android.R;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.text.Layout;
-import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
-import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class dm6 extends TextView implements h0c {
-    public final tx9 a;
-    public final ci6 b;
-    public int c;
-    public final /* synthetic */ cp6 d;
+public final class dm6 extends ViewGroup {
+    public int H;
+    public boolean I;
+    public final /* synthetic */ em6 J;
+    public final long a;
+    public boolean b;
+    public long c;
+    public final ImageReceiver d;
+    public final TextView e;
+    public final cv3 f;
+    public final Paint h;
+    public final io n;
+    public final io r;
+    public final RectF s;
+    private final Path w;
+    public int x;
+    public int y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dm6(cp6 cp6Var, Context context) {
+    public dm6(em6 em6Var, Context context, long j) {
         super(context);
-        this.d = cp6Var;
-        int i = p0c.C6;
-        tx9 d0 = p0c.d0(p0c.p1(0.1f, p0c.v0(null, i, false)), 7, -1);
-        this.a = d0;
-        ci6 ci6Var = new ci6();
-        this.b = ci6Var;
-        q1c q1cVar = r1c.a;
-        this.c = p0c.p1(0.1f, p0c.v0(null, i, false));
-        d0.setCallback(this);
-        ci6Var.D = true;
-        ci6Var.u = 0.8f;
+        this.J = em6Var;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        m93 m93Var = m93.h;
+        this.n = new io(this, 0L, 320L, m93Var);
+        this.r = new io(this, 0L, 320L, m93Var);
+        this.s = new RectF();
+        this.w = new Path();
+        this.a = j;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setIncludeFontPadding(false);
+        addView(textView);
+        cv3 cv3Var = new cv3(textView);
+        this.f = cv3Var;
+        cv3Var.c(-9717249, -1, true);
+        imageReceiver.p0(cn.M(11.0f));
+        paint.setColor(-13946053);
+        setWillNotDraw(false);
     }
 
-    public boolean a() {
-        return false;
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.C6));
-        hashSet.add(Integer.valueOf(p0c.we));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float f = this.n.f(false, this.y);
+        float f2 = this.r.f(false, this.H);
+        RectF rectF = this.s;
+        float f3 = 0.0f;
+        rectF.set(0.0f, 0.0f, f, f2);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, cn.M(14.0f), cn.M(14.0f), Path.Direction.CW);
+        canvas.drawPath(this.w, this.h);
+        if (Build.VERSION.SDK_INT >= 29) {
+            em6 em6Var = this.J;
+            if (em6Var.b != null && canvas.isHardwareAccelerated()) {
+                View view = this;
+                float f4 = 0.0f;
+                while (true) {
+                    if (view == em6Var.d) {
+                        z = true;
+                        break;
+                    }
+                    f3 += view.getX();
+                    f4 += view.getY();
+                    Object parent = view.getParent();
+                    if (!(parent instanceof View)) {
+                        break;
+                    } else {
+                        view = (View) parent;
+                    }
+                }
+                if (z) {
+                    canvas.save();
+                    canvas.clipPath(this.w);
+                    canvas.translate(-f3, -f4);
+                    float f5 = em6Var.c;
+                    canvas.scale(f5, f5);
+                    canvas.drawRenderNode(em6Var.b);
+                    canvas.restore();
+                }
+            }
         }
-        kd6 kd6Var = new kd6(true);
-        float M = bm.M(3.0f);
-        float M2 = bm.M(6.0f);
-        kd6Var.q = M;
-        kd6Var.r = M2;
-        int length = text.length();
-        kd6Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, kd6Var);
-        RectF rectF = bm.P;
-        rectF.set(kd6Var.s, kd6Var.u, kd6Var.t, kd6Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ci6 ci6Var = this.b;
-        ci6Var.m(kd6Var);
-        ci6Var.k(4.0f);
-        int themedColor = this.d.getThemedColor(p0c.we);
-        ci6Var.h(p0c.p1(0.85f, themedColor), p0c.p1(2.0f, themedColor), p0c.p1(3.5f, themedColor), p0c.p1(6.0f, themedColor));
-        ci6Var.l();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
         canvas.save();
-        if ((getGravity() & 16) == 0 || getLayout() == null) {
-            paddingTop = getPaddingTop();
-        } else {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
+        canvas.clipPath(this.w);
+        super.dispatchDraw(canvas);
         canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        ci6 ci6Var = this.b;
-        if (a || ci6Var.d()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), paddingTop);
-            ci6Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
+        this.d.g(canvas);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        tx9 tx9Var = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            tx9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            tx9Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            tx9Var.setState(new int[0]);
+        TextView textView = this.e;
+        Layout layout = textView.getLayout();
+        int M = cn.M(19.0f);
+        int i5 = 0;
+        if (layout != null && layout.getLineCount() > 0) {
+            i5 = layout.getLineBaseline(0);
         }
-        return super.onTouchEvent(motionEvent);
+        int i6 = M - i5;
+        textView.layout(cn.M(32.0f), i6, textView.getMeasuredWidth() + cn.M(32.0f), textView.getMeasuredHeight() + i6);
+        this.d.h0(cn.M(4.0f), cn.M(3.0f), cn.M(22.0f), cn.M(22.0f));
+        setPivotX(0.0f);
+        setPivotY(i4 - i2);
     }
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            int p1 = p0c.p1(0.1f, p0c.v0(null, p0c.C6, false));
-            tx9 tx9Var = this.a;
-            if (tx9Var != null && p1 != this.c) {
-                p0c.F1(tx9Var, p1, true);
-            }
-            this.c = p1;
-            ci6 ci6Var = this.b;
-            if (ci6Var != null) {
-                int themedColor = this.d.getThemedColor(p0c.we);
-                ci6Var.h(p0c.p1(0.85f, themedColor), p0c.p1(2.0f, themedColor), p0c.p1(3.5f, themedColor), p0c.p1(6.0f, themedColor));
-            }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - cn.M(44.0f)), TLObject.FLAG_31);
+        TextView textView = this.e;
+        textView.measure(makeMeasureSpec, 0);
+        this.y = cn.M(44.0f) + textView.getMeasuredWidth();
+        int c = yz6.c(8.0f, textView.getMeasuredHeight(), cn.M(28.0f));
+        this.H = c;
+        setMeasuredDimension(size, c);
+        if (!this.I) {
+            this.I = true;
+            this.n.f(true, this.y);
+            this.r.f(true, this.H);
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+        invalidate();
     }
 }

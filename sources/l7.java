@@ -2,7 +2,7 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class l7 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ float a;
@@ -23,7 +23,7 @@ public final class l7 implements ViewTreeObserver.OnPreDrawListener {
             n7 n7Var = t7Var.e;
             n7Var.setTranslationX(f - n7Var.getX());
         }
-        t7Var.e.animate().translationX(0.0f).setDuration(250L).setStartDelay(0L).setInterpolator(a73.f).start();
+        t7Var.e.animate().translationX(0.0f).setDuration(250L).setStartDelay(0L).setInterpolator(m93.f).start();
         return true;
     }
 }

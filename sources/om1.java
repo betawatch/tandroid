@@ -1,85 +1,70 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class om1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ boolean c;
+public final class om1 extends FrameLayout {
+    public final h8c a;
+    public final bo b;
+    public final TextView c;
+    public final TextView d;
+    public final DecimalFormat e;
+    public boolean f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ om1(zv1 zv1Var, int i) {
-        this.a = (byte) 3;
-        this.b = zv1Var;
-        this.c = i;
+    public om1(Context context, h8c h8cVar) {
+        super(context);
+        this.a = h8cVar;
+        LinearLayout j = dg9.j(context, 1);
+        addView(j, mgf.d(-1, -2.0f, j38.D1, 17.0f, 9.0f, 130.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        n9c.X(textView, l8c.A6, h8cVar);
+        j.addView(textView, mgf.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        n9c.X(textView2, l8c.s6, h8cVar);
+        j.addView(textView2, mgf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        bo boVar = new bo(context);
+        this.b = boVar;
+        boVar.setTypeface(cn.o());
+        boVar.setTextSize(1, 13.0f);
+        addView(boVar, mgf.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.e = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        yd2 yd2Var;
-        fc7 messageObject;
-        byte b = this.a;
-        boolean z = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1Var.e = zv1Var.getMessagesController().M0(Long.valueOf(zv1Var.e.id));
-                if (zv1Var.W7()) {
-                    TLRPC.Chat chat = zv1Var.e;
-                    if (chat.in_news || !bf2.r0(chat)) {
-                        zv1Var.zb = false;
-                        if (z && !zv1Var.e.in_news) {
-                            zv1Var.O4(true, false, true);
-                            break;
-                        } else {
-                            zv1Var.ac(zv1Var.e.in_news ? 2131752490 : 2131752492);
-                            if (z && zv1Var.e.in_news) {
-                                an1 an1Var = zv1Var.Eb;
-                                if (zv1Var.W7() && !zv1Var.isFinishing()) {
-                                    zv1Var.Ab = true;
-                                    bm.r(an1Var);
-                                    bm.h3(an1Var, 3000L);
-                                }
-                            }
-                        }
-                    }
-                }
-                zv1Var.Sc(zv1Var.Ab);
-                break;
-            case 1:
-                zv1Var.getNotificationsController().G(zv1Var.m6, 0L, !z);
-                zv1Var.Sc(false);
-                zv1Var.ac(z ? 2131752301 : 2131752379);
-                break;
-            case 2:
-                zv1Var.getMessagesController().b(!z ? 1 : 0, 0, zv1Var.m6);
-                zv1Var.ac(z ? 2131752231 : 2131752427);
-                break;
-            case 3:
-                yr1 yr1Var = zv1Var.B0;
-                if (yr1Var != null) {
-                    int childCount = yr1Var.getChildCount();
-                    for (int i = 0; i < childCount; i++) {
-                        View childAt = zv1Var.B0.getChildAt(i);
-                        if ((childAt instanceof yd2) && (messageObject = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject.U(zv1Var.W3)) {
-                            yd2Var.Y3(z ? 1 : 0, true, true);
-                        }
-                    }
-                }
-                zv1Var.W3 = null;
-                break;
-            default:
-                zv1Var.ld(0, z);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.f) {
+            h8c h8cVar = this.a;
+            Paint c = h8cVar != null ? h8cVar.c("paintDivider") : l8c.h0;
+            if (c != null) {
+                canvas.drawLine(xo6.a0 ? 0.0f : cn.M(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(17.0f) : 0), getMeasuredHeight() - 1, c);
+            }
         }
     }
 
-    public /* synthetic */ om1(zv1 zv1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = z;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

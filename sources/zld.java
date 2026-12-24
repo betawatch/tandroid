@@ -1,97 +1,111 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class zld extends gld {
-    public final lwb b;
-    public final TaskCompletionSource c;
-    public final gxf d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class zld extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public zld(int i, lwb lwbVar, TaskCompletionSource taskCompletionSource, gxf gxfVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = lwbVar;
-        this.d = gxfVar;
-        if (i == 2 && lwbVar.b) {
-            vi6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
+    public static zld a(hy0 hy0Var) {
+        zld zldVar = new zld();
+        String L0 = cn.L0(hy0Var.getUrl(), true);
+        zldVar.b = L0;
+        if (TextUtils.isEmpty(L0)) {
+            return null;
+        }
+        if (hy0Var.N) {
+            zldVar.c = hy0Var.O;
+        }
+        zldVar.d = hy0Var.r;
+        if (hy0Var.s) {
+            zldVar.e = hy0Var.x;
+        }
+        if (hy0Var.w) {
+            zldVar.f = hy0Var.y;
+        }
+        if (hy0Var.Q) {
+            zldVar.i = hy0Var.S;
+        }
+        return zldVar;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
+        } else {
+            this.j = inputSerializedData.readByteArray(z);
+            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
         }
     }
 
-    @Override // bmd
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = l5e.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i != 8) {
-                    if (str == null) {
-                        str = kbe.a(i2);
-                    }
-                    a = new zl4(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = kbe.a(i2);
-                    }
-                    a = new e50(str);
-                    break;
-                }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        if (str == null) {
+            str = "";
         }
-        this.c.trySetException(a);
-    }
-
-    @Override // bmd
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override // bmd
-    public final void c(zob zobVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) zobVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new awb(zobVar, taskCompletionSource));
-    }
-
-    @Override // bmd
-    public final void d(ykd ykdVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
+        outputSerializedData.writeString(str);
+        String str2 = this.c;
+        if (str2 == null) {
+            str2 = "";
+        }
+        outputSerializedData.writeString(str2);
+        String str3 = this.d;
+        outputSerializedData.writeString(str3 != null ? str3 : "");
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
         try {
-            this.b.c(ykdVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(bmd.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-    }
-
-    @Override // gld
-    public final vb4[] f(ykd ykdVar) {
-        return this.b.a;
-    }
-
-    @Override // gld
-    public final boolean g(ykd ykdVar) {
-        return this.b.b;
-    }
-
-    @Override // gld
-    public final int h(ykd ykdVar) {
-        return this.b.c;
     }
 }

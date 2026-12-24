@@ -1,17 +1,15 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface n1d {
+    void a(long j);
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class n1d {
-    public final ArrayList a = new ArrayList();
-    public long b;
-    public float c;
-    public float d;
-    public String e;
-    public String f;
-    public int g;
-    public boolean h;
-    public String i;
+    void c(v0d v0dVar);
+
+    void g(int i, int i2);
+
+    void i(long j, boolean z);
+
+    void k(float f);
 }

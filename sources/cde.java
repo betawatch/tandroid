@@ -1,65 +1,14 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cde extends jtd {
-    public static final cde c;
-    public final ArrayList b;
+public abstract class cde {
+    public static final pg4 a;
+    public static final pg4[] b;
 
     static {
-        cde cdeVar = new cde(new ArrayList(10));
-        c = cdeVar;
-        cdeVar.a = false;
-    }
-
-    public cde(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        c();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // s3e
-    public final s3e g(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            ze8.h();
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new cde(arrayList2);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
+        pg4 pg4Var = new pg4("register", -1, 1L, true);
+        a = pg4Var;
+        b = new pg4[]{pg4Var, new pg4("unregister", -1, 1L, true)};
     }
 }

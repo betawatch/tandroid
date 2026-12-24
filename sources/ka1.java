@@ -1,40 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ka1 extends TextView {
-    public final Paint a;
-    public final /* synthetic */ k0c b;
+public final class ka1 implements io9 {
+    public final /* synthetic */ uo9 a;
+    public final /* synthetic */ la1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ka1(Context context, k0c k0cVar) {
-        super(context);
-        this.b = k0cVar;
-        this.a = new Paint(1);
+    public ka1(la1 la1Var, uo9 uo9Var) {
+        this.b = la1Var;
+        this.a = uo9Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = p0c.p1(0.8f, p0c.u0(p0c.t6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    @Override // io9
+    public final void d(int i, View view) {
+        ab1 ab1Var = this.b.f;
+        uo9 uo9Var = this.a;
+        ma1 ma1Var = (ma1) uo9Var.getAdapter();
+        ta1 ta1Var = (ta1) ma1Var.e.get(i);
+        if (view instanceof d2b) {
+            int i2 = ab1.K;
+            ab1Var.c(ta1Var, (va1) ma1Var, uo9Var);
+        } else {
+            pa1 pa1Var = ab1Var.J;
+            if (pa1Var != null) {
+                pa1Var.h(ta1Var.c, ta1Var.d, false);
+            }
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - bm.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + bm.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
     }
 }

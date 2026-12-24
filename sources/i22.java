@@ -2,372 +2,158 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.Editable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class i22 extends FrameLayout {
-    public boolean E;
-    public int F;
-    public final h22 G;
-    public final h22 H;
-    public final h22 I;
-    public CharSequence a;
-    public int b;
-    public final k0c c;
-    public final u22 d;
-    public bi9 e;
-    public int f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public final RectF x;
-    public View y;
+public final class i22 extends ws5 {
+    public final RectF o1;
+    private final Path p1;
+    private final Path q1;
+    public float r1;
+    public float s1;
+    public float t1;
+    public float u1;
+    public int v1;
+    public float w1;
+    public final Paint x1;
 
-    public i22(u22 u22Var, k0c k0cVar, Context context) {
-        super(context);
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.x = new RectF();
-        this.G = new h22(this, (byte) 0);
-        this.H = new h22(this, (byte) 1);
-        this.I = new h22(this, (byte) 2);
-        this.c = k0cVar;
-        this.d = u22Var;
+    public i22(Context context) {
+        super(context, 2);
+        this.o1 = new RectF();
+        this.p1 = new Path();
+        this.q1 = new Path();
+        this.r1 = -1.0f;
+        this.s1 = -1.0f;
+        this.t1 = -1.0f;
+        this.v1 = -1;
+        this.w1 = cn.O(7.0f);
+        this.x1 = new Paint(1);
+        this.H = cn.O(8.0f);
+        this.I = cn.O(7.0f);
     }
 
-    public boolean A() {
-        return true;
+    public static void C(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
+        double acos = Math.acos(Utilities.i((f4 * f6) + (f3 * f5), 1.0f, -1.0f));
+        float tan = (float) (Math.tan(acos / 2.0d) * f7);
+        float tan2 = ((float) (Math.tan(acos / 4.0d) * 1.3333333333333333d)) * f7;
+        float f8 = f - (f3 * tan);
+        float f9 = f2 - (f4 * tan);
+        float f10 = (f5 * tan) + f;
+        float f11 = (tan * f6) + f2;
+        path.lineTo(f8, f9);
+        path.cubicTo((f3 * tan2) + f8, (f4 * tan2) + f9, f10 - (f5 * tan2), f11 - (f6 * tan2), f10, f11);
     }
 
-    public abstract void N(int i, int i2);
-
-    public boolean Q(int i) {
-        return false;
-    }
-
-    public boolean W(boolean z, int i, int i2, long j, boolean z2) {
-        return false;
-    }
-
-    public boolean X() {
-        return !(this instanceof c62);
-    }
-
-    public boolean Y() {
-        return true;
-    }
-
-    public boolean Z() {
-        return !(this instanceof v82);
-    }
-
-    public final void a(bi9 bi9Var) {
-        u22 u22Var = this.d;
-        if (u22Var.H4 != null) {
-            u22Var.e.b(bi9Var);
+    @Override // ws5
+    public final void c(Canvas canvas, float f) {
+        if (-1 != this.v1) {
+            this.v1 = -1;
+            this.L.u(-1);
+            this.N.setColor(-1);
         }
-    }
-
-    public boolean a0() {
-        return !(this instanceof o52);
-    }
-
-    public boolean b() {
-        return getImeMode() == 0;
-    }
-
-    public boolean d() {
-        return true;
-    }
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f(Canvas canvas, RectF rectF) {
-        ArrayList arrayList = this.s;
-        arrayList.clear();
-        j(arrayList);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            h(canvas, rectF, (View) arrayList.get(i), false);
-        }
-        arrayList.clear();
-    }
-
-    public final void g(Canvas canvas, RectF rectF) {
-        int i = this.F;
-        if (i >= 0) {
-            this.F = i - 1;
-            dm0.c(canvas, rectF, (View) this.w.get(i), this.G);
+        Path path = this.I0;
+        RectF rectF = this.o1;
+        path.computeBounds(rectF, true);
+        rectF.right -= this.w1;
+        float round = rectF.height() < cn.O(44.0f) ? Math.round(rectF.height() * 0.36f) : cn.O(7.0f);
+        if (Math.abs(round - this.w1) > 0.5f) {
+            this.w1 = round;
+            float f2 = round / cn.p;
+            this.H = cn.O(8.0f);
+            this.I = cn.O(f2);
+            q(0.0f, this.u1 + 0.01f);
+            this.r1 = -1.0f;
+            invalidate();
             return;
         }
-        View view = this.y;
-        float width = view.getWidth();
-        float height = view.getHeight();
-        RectF rectF2 = this.x;
-        rectF2.set(0.0f, 0.0f, width, height);
-        Matrix matrix = view.getMatrix();
-        if (!matrix.isIdentity()) {
-            matrix.mapRect(rectF2);
-        }
-        rectF2.offset(view.getLeft(), view.getTop());
-        if (RectF.intersects(rectF2, rectF)) {
-            if (this.E) {
-                dm0.c(canvas, rectF, view, this.H);
+        float i = Utilities.i(this.u1, rectF.bottom - cn.O(8.0f), cn.O(8.0f) + rectF.top) - rectF.top;
+        if (Math.abs(rectF.width() - this.r1) > 0.5f || Math.abs(rectF.height() - this.s1) > 0.5f || Math.abs(i - this.t1) > 0.5f) {
+            float width = rectF.width();
+            float height = rectF.height();
+            this.r1 = width;
+            this.s1 = height;
+            this.t1 = i;
+            if (height < cn.O(44.0f)) {
+                float f3 = height / 2.0f;
+                float f4 = this.w1;
+                float O = cn.O(7.0f);
+                float O2 = cn.O(4.0f);
+                double d = f3;
+                double d2 = O2;
+                float O3 = ((f4 + width) - cn.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
+                float f5 = O3 - width;
+                float hypot = (float) Math.hypot(f5, d);
+                float f6 = f5 / hypot;
+                float f7 = f3 / hypot;
+                Path path2 = this.p1;
+                path2.rewind();
+                path2.moveTo(f3, 0.0f);
+                C(path2, width, 0.0f, 1.0f, 0.0f, f6, f7, O);
+                float f8 = -f6;
+                C(path2, O3, f3, f6, f7, f8, f7, O2);
+                C(path2, width, height, f8, f7, -1.0f, 0.0f, O);
+                path2.lineTo(f3, height);
+                path2.arcTo(0.0f, 0.0f, f3 * 2.0f, height, 90.0f, 180.0f, false);
+                path2.close();
             } else {
-                drawChild(canvas, view, getDrawingTime());
+                float O4 = cn.O(8.0f);
+                float O5 = cn.O(7.0f);
+                float min = Math.min(height / 2.0f, cn.O(18.0f));
+                float f9 = i - O4;
+                float max = Math.max(cn.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O4)));
+                Path path3 = this.p1;
+                path3.rewind();
+                path3.moveTo(min, 0.0f);
+                float f10 = width - max;
+                path3.lineTo(f10, 0.0f);
+                path3.quadTo(width, 0.0f, width, max);
+                float max2 = Math.max(max, f9);
+                float f11 = height - max;
+                float min2 = Math.min(f11, i + O4);
+                path3.lineTo(width, max2);
+                float O6 = cn.O(2.0f);
+                float O7 = cn.O(1.5f);
+                double d3 = O6;
+                float O8 = ((O5 + width) - cn.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O4, O5))) - d3));
+                float f12 = O8 - width;
+                double d4 = f12;
+                float f13 = i - max2;
+                float hypot2 = (float) Math.hypot(d4, f13);
+                float f14 = f12 / hypot2;
+                float f15 = f13 / hypot2;
+                float f16 = min2 - i;
+                float hypot3 = (float) Math.hypot(d4, f16);
+                float f17 = (-f12) / hypot3;
+                float f18 = f16 / hypot3;
+                C(path3, width, max2, 0.0f, 1.0f, f14, f15, O7);
+                C(path3, O8, i, f14, f15, f17, f18, O6);
+                C(path3, width, min2, f17, f18, 0.0f, 1.0f, O7);
+                path3.lineTo(width, f11);
+                path3.quadTo(width, height, f10, height);
+                path3.lineTo(min, height);
+                float f19 = min * 2.0f;
+                path3.arcTo(0.0f, height - f19, f19, height, 90.0f, 90.0f, false);
+                path3.lineTo(0.0f, min);
+                path3.arcTo(0.0f, 0.0f, f19, f19, 180.0f, 90.0f, false);
+                path3.close();
             }
         }
+        this.p1.offset(rectF.left, rectF.top, this.q1);
+        int color = this.J.getColor();
+        Paint paint = this.x1;
+        paint.setColor(color);
+        paint.setAlpha((int) (Color.alpha(r1.getColor()) * f));
+        canvas.drawPath(this.q1, paint);
     }
 
-    public int getButtonsHideOffset() {
-        return bm.M(r() != 0 ? 12.0f : 17.0f);
-    }
-
-    public int getCurrentItemTop() {
-        return 0;
-    }
-
-    public int getCustomActionBarBackground() {
-        return 0;
-    }
-
-    public int getCustomBackground() {
-        return 0;
-    }
-
-    public int getFirstOffset() {
-        return 0;
-    }
-
-    public p22 getHeaderSpec() {
-        p22 p22Var = new p22();
-        p22Var.a = this.a;
-        p22Var.f = this.b;
-        p22Var.j = this instanceof q82;
-        p22Var.k = p();
-        return p22Var;
-    }
-
-    public final CharSequence getHeaderTitle() {
-        return this.a;
-    }
-
-    public int getImeMode() {
-        return 0;
-    }
-
-    public RecyclerView getKeyboardList() {
-        return this.e;
-    }
-
-    public int getListTopPadding() {
-        return 0;
-    }
-
-    public int getOwnEmojiPadding() {
-        return 0;
-    }
-
-    public View getOwnEmojiPanelView() {
-        return null;
-    }
-
-    public int getOwnEmojiSearchPadding() {
-        return 0;
-    }
-
-    public int getSelectedItemsCount() {
-        return 0;
-    }
-
-    public int getSheetTopMoveDelta() {
-        return bm.M(4.0f);
-    }
-
-    public ArrayList<t1c> getThemeDescriptions() {
-        return null;
-    }
-
-    public final void h(Canvas canvas, RectF rectF, View view, boolean z) {
-        if (view == null || view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return;
-        }
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        ViewParent parent = view.getParent();
-        while ((parent instanceof View) && parent != this) {
-            arrayList.add((View) parent);
-            parent = parent.getParent();
-        }
-        if (parent != this) {
-            arrayList.clear();
-            return;
-        }
-        boolean z2 = l21.a;
-        this.y = view;
-        this.E = z;
-        this.F = arrayList.size() - 1;
-        try {
-            g(canvas, rectF);
-        } finally {
-            this.y = null;
-            arrayList.clear();
-        }
-    }
-
-    public void j(ArrayList arrayList) {
-        bi9 bi9Var = this.e;
-        if (bi9Var != null) {
-            arrayList.add(bi9Var);
-        }
-    }
-
-    public boolean k() {
-        return this instanceof o52;
-    }
-
-    public boolean l() {
-        return this instanceof o52;
-    }
-
-    public boolean m() {
-        return false;
-    }
-
-    public final void o() {
-        this.d.e.g();
-    }
-
-    public boolean p() {
-        return false;
-    }
-
-    public boolean q() {
-        return false;
-    }
-
-    public int r() {
-        return 0;
-    }
-
-    public boolean s() {
-        return false;
-    }
-
-    public void setBlur3Capture(bi9 bi9Var) {
-        u22 u22Var = this.d;
-        if (u22Var.H4 != null) {
-            u22Var.e.b(bi9Var);
-        }
-        this.e = bi9Var;
-    }
-
-    public final void setHeaderBackIcon(int i) {
-        this.b = i;
-        this.d.E(true);
-    }
-
-    public final void setHeaderTitle(CharSequence charSequence) {
-        this.a = charSequence;
-        this.d.E(true);
-    }
-
-    public boolean v(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean x() {
-        return false;
-    }
-
-    public void C() {
-    }
-
-    public void D() {
-    }
-
-    public void F() {
-    }
-
-    public void H() {
-    }
-
-    public void K() {
-    }
-
-    public void M() {
-    }
-
-    public void O() {
-    }
-
-    public void S() {
-    }
-
-    public void U() {
-    }
-
-    public void V() {
-    }
-
-    public void i() {
-    }
-
-    public void n() {
-    }
-
-    public void t() {
-    }
-
-    public void u() {
-    }
-
-    public void w() {
-    }
-
-    public void B(boolean z) {
-    }
-
-    public void E(float f) {
-    }
-
-    public void I(boolean z) {
-    }
-
-    public void J(int i) {
-    }
-
-    public void P(int i) {
-    }
-
-    public void R(iz izVar) {
-    }
-
-    public void T(i22 i22Var) {
-    }
-
-    public void b0(ir irVar) {
-    }
-
-    public void c(Editable editable) {
-    }
-
-    public void z(int i) {
-    }
-
-    public void G(float f, float f2) {
+    @Override // ws5
+    public final void q(float f, float f2) {
+        this.u1 = f2;
+        super.q(f, f2);
     }
 }

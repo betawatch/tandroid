@@ -1,14 +1,13 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pl4 extends acb {
-    public final Throwable b;
+public final class pl4 {
+    public final String a;
+    public final String b;
 
-    public pl4(Throwable th) {
-        super(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        this.b = th;
+    public pl4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

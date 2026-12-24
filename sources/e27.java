@@ -1,42 +1,68 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class e27 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class e27 extends t17 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
-    public /* synthetic */ e27(int i, int i2, View view, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
+    @Override // t17
+    public final String a() {
+        if (this.L != null) {
+            ok4.I(hwc.w0);
+            return ok4.M(this.L, null, true, true).getAbsolutePath();
+        }
+        if (this.J == null) {
+            return wz5.w(this.C).getAbsolutePath();
+        }
+        ok4.I(hwc.w0);
+        return ok4.M(this.J, null, true, true).getAbsolutePath();
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                l27.o(i2 - ((int) ((i2 - i) * f)), view);
-                break;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = g37.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
-                break;
+    /* renamed from: f, reason: merged with bridge method [inline-methods] */
+    public final e27 clone() {
+        e27 e27Var = new e27();
+        e27Var.B = this.B;
+        e27Var.C = this.C;
+        e27Var.D = this.D;
+        e27Var.E = this.E;
+        e27Var.F = this.F;
+        e27Var.G = this.G;
+        e27Var.H = this.H;
+        e27Var.I = this.I;
+        e27Var.J = this.J;
+        e27Var.K = this.K;
+        e27Var.L = this.L;
+        e27Var.M = this.M;
+        e27Var.N = this.N;
+        e27Var.O = this.O;
+        return e27Var;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            ok4.I(hwc.w0);
+            return ok4.M(this.L, null, true, true).getAbsolutePath();
         }
+        if (this.J == null) {
+            return this.C;
+        }
+        ok4.I(hwc.w0);
+        return ok4.M(this.J, null, true, true).getAbsolutePath();
     }
 }

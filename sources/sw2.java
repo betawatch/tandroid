@@ -1,50 +1,13 @@
 // default package
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sw2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
+public final class sw2 extends uw2 {
+    public boolean d;
 
-    public /* synthetic */ sw2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.f0 = null;
-                break;
-            default:
-                ob4 ob4Var = contactsActivity.a;
-                ob4Var.c(contactsActivity.r ? 0.0f : 1.0f);
-                xw2 xw2Var = contactsActivity.b;
-                float f = ob4Var.f;
-                ArrayList arrayList = xw2Var.O;
-                xw2Var.M = f;
-                byte b2 = 0;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((x96) arrayList.get(i)).setLetterProgress(f);
-                }
-                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
-                contactsActivity.d.B0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(a73.h).withEndAction(new sw2(contactsActivity, b2));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    ob4Var.e = (byte) 80;
-                    ob4Var.a(1.0f);
-                    break;
-                }
-                break;
-        }
+    public final tw2 u(ix2 ix2Var) {
+        tw2 tw2Var = new tw2(this.a, s(), this.d);
+        q(ix2Var, tw2Var);
+        return tw2Var;
     }
 }

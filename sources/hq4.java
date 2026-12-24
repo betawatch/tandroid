@@ -1,11 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public interface hq4 {
-    void a(int i, int i2, int i3);
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-    void b(int i, int i2, int i3);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class hq4 extends FrameLayout implements e8c {
+    public TextView a;
+    public TextView b;
+    public md9 c;
+    public boolean d;
+    public TLRPC.TL_dialogFilterSuggested e;
 
-    int c(int i, int i2);
+    public TLRPC.TL_dialogFilterSuggested getSuggestedFilter() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, l8c.h0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setText(this.c.getText());
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(64.0f));
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        TextView textView = this.a;
+        md9 md9Var = this.c;
+        measureChildWithMargins(textView, i, md9Var.getMeasuredWidth(), i2, 0);
+        measureChildWithMargins(this.b, i, md9Var.getMeasuredWidth(), i2, 0);
+    }
+
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.c.setOnClickListener(onClickListener);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(l8c.v0(null, l8c.wi, false));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

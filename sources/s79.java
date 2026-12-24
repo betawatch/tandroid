@@ -1,265 +1,66 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class s79 implements n08 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final pe4 f = new pe4("key", o40.o(o40.n(p79.class, new ty(1))));
-    public static final pe4 g = new pe4("value", o40.o(o40.n(p79.class, new ty(2))));
-    public static final s36 h = new s36((byte) 1);
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final u79 d = new u79(this, (byte) 0);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class s79 extends fn {
+    public final /* synthetic */ ProfileActivity Z0;
 
-    public s79(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s79(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.Z0 = profileActivity;
     }
 
-    public static int k(pe4 pe4Var) {
-        p79 p79Var = (p79) pe4Var.b(p79.class);
-        if (p79Var != null) {
-            return p79Var.tag();
-        }
-        throw new n64("Field has no @Protobuf config");
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.o7;
+        this.Z0.V1();
     }
 
-    @Override // n08
-    public final n08 a(pe4 pe4Var, Object obj) {
-        i(pe4Var, obj, true);
-        return this;
-    }
-
-    public final void b(pe4 pe4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
+    @Override // p5b
+    public final void setTextColor(int i) {
+        int q1;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.V5 = i;
+        int f = or2.f(profileActivity.R5, i, l8c.u0(l8c.s6, profileActivity.D0));
+        super.setTextColor(f);
+        r99 r99Var = profileActivity.U6;
+        if (r99Var == null || r99Var.c == (q1 = l8c.q1(1.4f, l8c.a(-0.02f, 0.15f, f)))) {
             return;
         }
-        l((k(pe4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+        r99Var.c = q1;
+        r99Var.invalidateSelf();
     }
 
-    public final void c(pe4 pe4Var, int i, boolean z) {
-        if (z && i == 0) {
-            return;
-        }
-        p79 p79Var = (p79) pe4Var.b(p79.class);
-        if (p79Var == null) {
-            throw new n64("Field has no @Protobuf config");
-        }
-        int ordinal = p79Var.intEncoding().ordinal();
-        if (ordinal == 0) {
-            l(p79Var.tag() << 3);
-            l(i);
-        } else if (ordinal == 1) {
-            l(p79Var.tag() << 3);
-            l((i << 1) ^ (i >> 31));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((p79Var.tag() << 3) | 5);
-            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.B2();
+        yeb yebVar = profileActivity.W;
+        if (yebVar != null) {
+            yebVar.setTranslationX(f - profileActivity.B2());
         }
     }
 
-    @Override // n08
-    public final n08 d(pe4 pe4Var, boolean z) {
-        c(pe4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override // n08
-    public final n08 e(pe4 pe4Var, int i) {
-        c(pe4Var, i, true);
-        return this;
-    }
-
-    @Override // n08
-    public final n08 f(pe4 pe4Var, double d) {
-        b(pe4Var, d, true);
-        return this;
-    }
-
-    @Override // n08
-    public final n08 g(pe4 pe4Var, long j) {
-        h(pe4Var, j, true);
-        return this;
-    }
-
-    public final void h(pe4 pe4Var, long j, boolean z) {
-        if (z && j == 0) {
-            return;
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        if (profileActivity.W != null) {
+            cn.M(3.0f);
+            profileActivity.W.getVisibilityFactor();
         }
-        p79 p79Var = (p79) pe4Var.b(p79.class);
-        if (p79Var == null) {
-            throw new n64("Field has no @Protobuf config");
-        }
-        int ordinal = p79Var.intEncoding().ordinal();
-        if (ordinal == 0) {
-            l(p79Var.tag() << 3);
-            m(j);
-        } else if (ordinal == 1) {
-            l(p79Var.tag() << 3);
-            m((j << 1) ^ (j >> 63));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((p79Var.tag() << 3) | 1);
-            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-        }
-    }
-
-    public final void i(pe4 pe4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (z && charSequence.length() == 0) {
-                    return;
-                }
-                l((k(pe4Var) << 3) | 2);
-                byte[] bytes = charSequence.toString().getBytes(e);
-                l(bytes.length);
-                this.a.write(bytes);
-                return;
-            }
-            if (obj instanceof Collection) {
-                Iterator it = ((Collection) obj).iterator();
-                while (it.hasNext()) {
-                    i(pe4Var, it.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Map) {
-                Iterator it2 = ((Map) obj).entrySet().iterator();
-                while (it2.hasNext()) {
-                    j(h, pe4Var, (Map.Entry) it2.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Double) {
-                b(pe4Var, ((Double) obj).doubleValue(), z);
-                return;
-            }
-            if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (z && floatValue == 0.0f) {
-                    return;
-                }
-                l((k(pe4Var) << 3) | 5);
-                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                return;
-            }
-            if (obj instanceof Number) {
-                h(pe4Var, ((Number) obj).longValue(), z);
-                return;
-            }
-            if (obj instanceof Boolean) {
-                c(pe4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-                return;
-            }
-            if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((k(pe4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-                return;
-            }
-            m08 m08Var = (m08) this.b.get(obj.getClass());
-            if (m08Var != null) {
-                j(m08Var, pe4Var, obj, z);
-                return;
-            }
-            lqc lqcVar = (lqc) this.c.get(obj.getClass());
-            if (lqcVar != null) {
-                u79 u79Var = this.d;
-                u79Var.b = false;
-                u79Var.d = pe4Var;
-                u79Var.c = z;
-                lqcVar.a(obj, u79Var);
-                return;
-            }
-            if (obj instanceof n79) {
-                c(pe4Var, ((n79) obj).a(), true);
-            } else if (obj instanceof Enum) {
-                c(pe4Var, ((Enum) obj).ordinal(), true);
-            } else {
-                j(rvd.a, pe4Var, obj, z);
-            }
-        }
-    }
-
-    public final void j(m08 m08Var, pe4 pe4Var, Object obj, boolean z) {
-        v96 v96Var = new v96((byte) 0);
-        v96Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = v96Var;
-            try {
-                m08Var.a(obj, this);
-                this.a = outputStream;
-                long j = v96Var.b;
-                v96Var.close();
-                if (z && j == 0) {
-                    return;
-                }
-                l((k(pe4Var) << 3) | 2);
-                m(j);
-                m08Var.a(obj, this);
-            } catch (Throwable th) {
-                this.a = outputStream;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            try {
-                v96Var.close();
-            } catch (Throwable th3) {
-                th2.addSuppressed(th3);
-            }
-            throw th2;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            long j = i & (-128);
-            OutputStream outputStream = this.a;
-            if (j == 0) {
-                outputStream.write(i & xw7.K1);
-                return;
-            } else {
-                outputStream.write((i & xw7.K1) | 128);
-                i >>>= 7;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            long j2 = (-128) & j;
-            OutputStream outputStream = this.a;
-            if (j2 == 0) {
-                outputStream.write(((int) j) & xw7.K1);
-                return;
-            } else {
-                outputStream.write((((int) j) & xw7.K1) | 128);
-                j >>>= 7;
-            }
+        yeb yebVar = profileActivity.W;
+        if (yebVar != null) {
+            yebVar.setTranslationY(f - cn.M(7.0f));
         }
     }
 }

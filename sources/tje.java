@@ -1,19 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tje implements m08 {
-    public static final tje a = new tje();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class tje {
+    public static final zd1 a(x13 x13Var) {
+        Unsafe unsafe;
+        zd1 zd1Var;
+        zd1 zd1Var2;
+        if (!(x13Var instanceof uv3)) {
+            return new zd1(1, x13Var);
         }
-        throw null;
+        uv3 uv3Var = (uv3) x13Var;
+        long j = uv3.n;
+        loop0: while (true) {
+            unsafe = ez.a;
+            Object objectVolatile = unsafe.getObjectVolatile(uv3Var, j);
+            zd1Var = null;
+            e36 e36Var = we8.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(uv3Var, j, e36Var);
+                zd1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof zd1) {
+                do {
+                    unsafe = ez.a;
+                    if (unsafe.compareAndSwapObject(uv3Var, uv3.n, objectVolatile, e36Var)) {
+                        zd1Var2 = (zd1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(uv3Var, j) == objectVolatile);
+            } else if (objectVolatile != e36Var && !(objectVolatile instanceof Throwable)) {
+                ff5.j(objectVolatile, "Inconsistent state ");
+                return null;
+            }
+        }
+        if (zd1Var2 != null) {
+            long j2 = zd1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(zd1Var2, j2);
+            if (!(objectVolatile2 instanceof pu2) || ((pu2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(zd1Var2, zd1.f, 536870911);
+                unsafe.putObjectVolatile(zd1Var2, j2, k9.a);
+                zd1Var = zd1Var2;
+            } else {
+                zd1Var2.n();
+            }
+            if (zd1Var != null) {
+                return zd1Var;
+            }
+        }
+        return new zd1(2, x13Var);
     }
 }

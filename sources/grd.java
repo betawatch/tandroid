@@ -1,53 +1,32 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class grd extends wpd {
-    public static final grd w = new grd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class grd extends Binder {
+    public final ei3 a;
 
-    public grd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    public grd(ei3 ei3Var) {
+        this.a = ei3Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xof.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // wpd, oid
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // oid
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // oid
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // oid
-    public final Object[] v() {
-        return this.r;
+    public final void a(hrd hrdVar) {
+        if (Binder.getCallingUid() != Process.myUid()) {
+            throw new SecurityException("Binding only allowed within app");
+        }
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+        }
+        Intent intent = hrdVar.a;
+        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.a;
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        firebaseMessagingService.a.execute(new x33(firebaseMessagingService, intent, taskCompletionSource, (byte) 20));
+        taskCompletionSource.getTask().addOnCompleteListener(new oc((byte) 1), new red(hrdVar, (byte) 9));
     }
 }

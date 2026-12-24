@@ -1,123 +1,116 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fc9 implements ValueAnimator.AnimatorUpdateListener {
-    public final ic9 a;
-    public final yd2 b;
+public final class fc9 extends LinearLayout implements e8c {
+    public final h8c a;
+    public final do6 b;
     public final ImageReceiver c;
-    public final long d;
-    public hm0 e;
-    public hm0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+    public final TextView d;
+    public boolean e;
 
-    public fc9(ic9 ic9Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        ad0 ad0Var = new ad0((k0c) null);
-        int i = znc.t0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(ic9Var.a);
-        this.c = imageReceiver2;
-        this.a = ic9Var;
-        yd2 yd2Var = ic9Var.E;
-        this.b = yd2Var;
-        this.d = j;
-        ad0Var.p = 1.0f;
-        if (qi3.D(j)) {
-            TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(j));
-            ad0Var.q(Z1);
-            if (moc.D(Z1)) {
-                str2 = wi6.M0(2131745491, null);
-                ad0Var.f(1);
-                ad0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.X(null, null, null, null, ad0Var, 0L, null, Z1, 0);
-                imageReceiver.o0(bm.M(21.0f));
-                imageReceiver.g0(0.0f, 0.0f, bm.M(42.0f), bm.M(42.0f));
-                Paint g2 = yd2Var.g2("paintChatActionText");
-                if (str2 != null || g2 == null) {
-                }
-                int M = bm.q.x - bm.M(48.0f);
-                TextPaint textPaint = new TextPaint(g2);
-                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                return;
+    public fc9(Context context, h8c h8cVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        this.a = h8cVar;
+        setOrientation(1);
+        do6 do6Var = new do6();
+        this.b = do6Var;
+        int i = l8c.A6;
+        int u0 = l8c.u0(i, h8cVar);
+        do6Var.h(l8c.q1(0.05f, u0), l8c.q1(0.15f, u0), l8c.q1(0.1f, u0), l8c.q1(0.3f, u0));
+        do6Var.k(4.0f);
+        do6Var.x.setStrokeWidth(cn.M(1.0f));
+        imageReceiver.p0(cn.M(4.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setGravity(xo6.a0 ? 5 : 3);
+        n9c.X(textView, i, h8cVar);
+        textView.setTextSize(1, 16.0f);
+        boolean z = xo6.a0;
+        addView(textView, mgf.t(-1, -2, 55, z ? 70 : 18, 10, z ? 18 : 70, 4));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(xo6.a0 ? 5 : 3);
+        j19.y(textView2, l8c.t6, h8cVar, null, 2131752632);
+        textView2.setTextSize(1, 13.0f);
+        boolean z2 = xo6.a0;
+        addView(textView2, mgf.t(-1, -2, 55, z2 ? 70 : 18, 0, z2 ? 18 : 70, 8));
+        setWillNotDraw(false);
+    }
+
+    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
+        if (tL_businessLocation != null) {
+            this.d.setText(tL_businessLocation.address);
+            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
+            ImageReceiver imageReceiver = this.c;
+            if (geoPoint != null) {
+                imageReceiver.b0(xz5.p(kld.b(tL_businessLocation.geo_point, cn.M(44.0f), cn.M(44.0f), 15, Math.min(2, (int) Math.ceil(cn.p)))), "44_44", this.b, 0L, null, null, 0);
+            } else {
+                imageReceiver.f0(null);
             }
-            imageReceiver = imageReceiver2;
-            str = Z1 != null ? yx2.m(0, Z1.first_name, Z1.last_name) : "";
-            imageReceiver.S(Z1, ad0Var, null);
-        } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-j));
-            str = M0 != null ? M0.title : "";
-            ad0Var.p(M0);
-            imageReceiver.S(M0, ad0Var, null);
         }
-        str2 = str;
-        imageReceiver.o0(bm.M(21.0f));
-        imageReceiver.g0(0.0f, 0.0f, bm.M(42.0f), bm.M(42.0f));
-        Paint g22 = yd2Var.g2("paintChatActionText");
-        if (str2 != null) {
-        }
+        this.e = z;
+        setPadding(0, 0, 0, z ? 1 : 0);
+        invalidate();
     }
 
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 <= f8) {
-            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
-        }
-        float f9 = (f3 + f4) / 2.0f;
-        float f10 = f2 - f8;
-        float max = Math.max(0.0f, f3 - f6);
-        float max2 = Math.max(0.0f, f7 - f4);
-        float f11 = max + max2;
-        return f11 < 0.1f ? f9 : o40.B(f10, 2.0f, (max - max2) / f11, f9);
-    }
-
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / bm.M(21.0f), f3 / bm.M(21.0f));
-        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M = xo6.a0 ? cn.M(16.0f) : getWidth() - cn.M(60.0f);
+        float M2 = cn.M(8.0f);
+        float M3 = cn.M(44.0f);
+        float M4 = cn.M(44.0f);
         ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(f5);
+        imageReceiver.h0(M, M2, M3, M4);
         imageReceiver.g(canvas);
-        canvas.restore();
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint V0 = l8c.V0(this.a);
+            if (V0 == null) {
+                V0 = l8c.h0;
+            }
+            canvas.drawRect(cn.M(xo6.a0 ? 0.0f : 21.33f), getMeasuredHeight() - 1, getWidth() - cn.M(xo6.a0 ? 21.33f : 0.0f), getMeasuredHeight(), V0);
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        do6 do6Var = this.b;
+        if (do6Var != null) {
+            try {
+                int u0 = l8c.u0(l8c.A6, this.a);
+                do6Var.h(l8c.q1(0.05f, u0), l8c.q1(0.15f, u0), l8c.q1(0.1f, u0), l8c.q1(0.3f, u0));
+                invalidate();
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
         }
-        this.a.invalidateSelf();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

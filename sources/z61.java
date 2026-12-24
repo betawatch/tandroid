@@ -1,53 +1,32 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z61 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g71 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class z61 {
-    public static final String c;
-    public static final Set d;
-    public static final z61 e;
-    public static final z61 f;
-    public final String a;
-    public final String b;
-
-    static {
-        String a = ydf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = ydf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = ydf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new m64("proto"), new m64("json"))));
-        e = new z61(a, null);
-        f = new z61(a2, a3);
+    public /* synthetic */ z61(g71 g71Var, byte b) {
+        this.a = b;
+        this.b = g71Var;
     }
 
-    public z61(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public static z61 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        if (!str.startsWith("1$")) {
-            vi6.i("Version marker missing from extras");
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g71 g71Var = this.b;
+        switch (b) {
+            case 0:
+                g71Var.q0();
+                break;
+            case 1:
+                g71Var.u0();
+                break;
+            default:
+                z61 z61Var = g71Var.e;
+                cn.r(z61Var);
+                cn.h3(z61Var, 5000L);
+                break;
         }
-        String[] split = str.substring(2).split("\\Q\\\\E", 2);
-        if (split.length != 2) {
-            vi6.i("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
-        }
-        String str2 = split[0];
-        if (str2.isEmpty()) {
-            vi6.i("Missing endpoint in CCTDestination extras");
-            return null;
-        }
-        String str3 = split[1];
-        return new z61(str2, str3.isEmpty() ? null : str3);
     }
 }

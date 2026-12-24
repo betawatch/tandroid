@@ -1,208 +1,329 @@
 // default package
 
-import android.os.AsyncTask;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Locale;
-import java.util.Scanner;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.media.AudioManager;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.utils.twidget.z;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ad8 extends AsyncTask {
-    public final /* synthetic */ je1 a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ad8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    public ad8(p pVar, je1 je1Var) {
-        this.b = pVar;
-        this.a = je1Var;
+    public /* synthetic */ ad8(zp8 zp8Var, IOException iOException, boolean z) {
+        this.a = (byte) 17;
+        this.c = zp8Var;
+        this.b = z;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
-    
-        r15 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
-    
-        zf4.g(r14, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
-    
-        if (r15 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
-    
-        r15.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
-    
-        r14 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
-    
-        r4 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
-    
-        if (r4 != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
-    
-        r4.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
-    
-        throw r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
-    
-        r4 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
-    
-        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        JSONObject jSONObject;
-        String string;
-        HttpURLConnection httpURLConnection;
-        OutputStream outputStream;
-        int responseCode;
-        p pVar = this.b;
-        je1 je1Var = this.a;
-        HttpURLConnection httpURLConnection2 = null;
-        r4 = null;
-        r4 = null;
-        String str = null;
-        try {
-            try {
-                jSONObject = new JSONObject();
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("number", (String) je1Var.a);
-                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) je1Var.m));
-                jSONObject2.put("expiration_year", String.valueOf((Integer) je1Var.n));
-                jSONObject2.put("security_code", String.valueOf((String) je1Var.b));
-                jSONObject.put("card", jSONObject2);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-            HttpURLConnection httpURLConnection3 = null;
-        }
-        try {
-            if (pVar.D0.native_params != null) {
-                try {
-                    string = new JSONObject(pVar.D0.native_params.data).getString("tokenize_url");
-                    if (string != null) {
-                        try {
-                            if (string.startsWith("https://")) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        CheckBoxBase checkBoxBase;
+        CheckBoxBase[] checkBoxBaseArr;
+        CheckBoxBase checkBoxBase2;
+        r6 = null;
+        r6 = null;
+        Object[] objArr = null;
+        r6 = false;
+        boolean z = false;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                xd8 xd8Var = (xd8) this.c;
+                if (!this.b) {
+                    xd8Var.B0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 1:
+                ((pk8) this.c).e.t0.M.E(1 - (this.b ? 1 : 0));
+                break;
+            case 2:
+                PhotoViewer photoViewer = (PhotoViewer) this.c;
+                boolean z2 = this.b;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                if (!z2) {
+                    photoViewer.Z0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.c;
+                boolean z3 = this.b;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.w4(z3, true);
+                break;
+            case 4:
+                ((FrameLayout) this.c).setVisibility(this.b ? 4 : 0);
+                break;
+            case 5:
+                m31.u(((e99) this.c).e.getParentActivity(), xo6.M0(this.b ? 2131746265 : 2131746267, null));
+                break;
+            case 6:
+                p1a p1aVar = (p1a) this.c;
+                t2a t2aVar = p1aVar.a;
+                boolean z4 = !this.b;
+                TLObject tLObject = p1aVar.K;
+                if (tLObject instanceof TL_iv.PageListItem) {
+                    ((TL_iv.PageListItem) tLObject).checked = z4;
+                } else if (tLObject instanceof TL_iv.PageListOrderedItem) {
+                    ((TL_iv.PageListOrderedItem) tLObject).checked = z4;
+                }
+                View view = t2aVar.Q;
+                if (view != null) {
+                    p1aVar.r.a = view;
+                }
+                p1aVar.r.f(-1, z4, true);
+                View view2 = t2aVar.Q;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
+                }
+                break;
+            case 7:
+                ((z3a) this.c).r0(this.b ? "shown after a change away" : "shown, height differs", false);
+                break;
+            case 8:
+                e9a e9aVar = (e9a) this.c;
+                e9aVar.S.a0 = this.b ? 1.0f : 0.0f;
+                e9aVar.O = true;
+                e9aVar.requestLayout();
+                break;
+            case 9:
+                s9a s9aVar = (s9a) this.c;
+                boolean z5 = this.b;
+                w21 w21Var = s9aVar.e;
+                boolean z6 = !z5;
+                w21Var.getClass();
+                w21Var.y = z6;
+                break;
+            case 10:
+                uka ukaVar = (uka) this.c;
+                if (!this.b) {
+                    ukaVar.setVisibility(8);
+                    break;
+                }
+                break;
+            case 11:
+                k4b k4bVar = (k4b) this.c;
+                k4bVar.v("permission result: " + this.b);
+                if (k4bVar.r()) {
+                    k4bVar.d("permission_result", true);
+                    break;
+                } else {
+                    k4bVar.u(null);
+                    break;
+                }
+            case 12:
+                i6b i6bVar = (i6b) this.c;
+                boolean z7 = this.b;
+                ArrayList arrayList = i6bVar.r;
+                h6b h6bVar = i6bVar.n;
+                if (h6bVar != null) {
+                    h6bVar.Q(i6bVar.f, z7);
+                }
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((h6b) arrayList.get(i)).Q(i6bVar.f, z7);
+                }
+                break;
+            case 13:
+                j6b j6bVar = (j6b) this.c;
+                boolean z8 = this.b;
+                ArrayList arrayList2 = j6bVar.r;
+                h6b h6bVar2 = j6bVar.n;
+                if (h6bVar2 != null) {
+                    h6bVar2.Q(j6bVar.c0, z8);
+                }
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    ((h6b) arrayList2.get(i2)).Q(j6bVar.c0, z8);
+                }
+                break;
+            case 14:
+                pab pabVar = (pab) this.c;
+                if (!this.b) {
+                    pabVar.k2.setVisibility(8);
+                    break;
+                }
+                break;
+            case 15:
+                meb mebVar = (meb) this.c;
+                mebVar.x2(mebVar.n3, cn.W2(xo6.a0(null, null, this.b ? 2131750305 : 2131750302, mebVar.r1())), true);
+                break;
+            case 16:
+                scb scbVar = (scb) this.c;
+                boolean z9 = this.b;
+                meb mebVar2 = scbVar.c0;
+                TL_stars.SavedStarGift w1 = mebVar2.w1(z9);
+                if (w1 != null) {
+                    mebVar2.f3 = true;
+                    mebVar2.n2(w1, mebVar2.D2);
+                } else {
+                    TL_stars.TL_starGiftUnique x1 = mebVar2.x1(z9);
+                    if (x1 != null) {
+                        mebVar2.f3 = true;
+                        mebVar2.m2(x1.slug, x1, mebVar2.D2);
+                    }
+                }
+                mebVar2.T2 = -1;
+                w51 w51Var = w51.x;
+                if (w51Var != null) {
+                    w51Var.c(0L, false);
+                    break;
+                }
+                break;
+            case 17:
+                zp8 zp8Var = (zp8) this.c;
+                boolean z10 = this.b;
+                up4 up4Var = (up4) ((a36) zp8Var.b).f;
+                up4Var.getClass();
+                ft5 ft5Var = (ft5) up4Var.b;
+                alf.q(ft5Var.k);
+                if (z10 && ft5Var.m == null) {
+                    ft5Var.f();
+                    break;
+                }
+                break;
+            case 18:
+                xub xubVar = (xub) this.c;
+                if (!this.b) {
+                    xubVar.k2.n1.setVisibility(8);
+                    break;
+                }
+                break;
+            case 19:
+                kec kecVar = (kec) this.c;
+                boolean z11 = this.b;
+                cn.g3(new cec(kecVar, b));
+                eg2 eg2Var = kecVar.O;
+                if (eg2Var != null) {
+                    eg2Var.setVisibility(0);
+                    if (!z11) {
+                        eg2 eg2Var2 = kecVar.O;
+                        int i22 = eg2Var2.i2(kecVar.S);
+                        iec iecVar = kecVar.M;
+                        CheckBoxBase[] checkBoxBaseArr2 = eg2Var2.n7;
+                        if (checkBoxBaseArr2 != null && i22 >= 0 && i22 < checkBoxBaseArr2.length && (checkBoxBase = checkBoxBaseArr2[i22]) != null && iecVar != null && (checkBoxBaseArr = iecVar.n7) != null && i22 >= 0 && i22 < checkBoxBaseArr.length && (checkBoxBase2 = checkBoxBaseArr[i22]) != null) {
+                            ObjectAnimator objectAnimator = checkBoxBase.p;
+                            if (objectAnimator != null) {
+                                objectAnimator.cancel();
+                                checkBoxBase.p = null;
                             }
-                        } catch (Exception unused) {
+                            checkBoxBase.setProgress(checkBoxBase2.getProgress());
+                            checkBoxBase.f(-1, checkBoxBase2.q, true);
                         }
                     }
-                } catch (Exception unused2) {
+                    eg2 eg2Var3 = kecVar.O;
+                    eg2Var3.i6 = -1;
+                    eg2Var3.invalidate();
                 }
-                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-                httpURLConnection.setConnectTimeout(30000);
-                httpURLConnection.setReadTimeout(80000);
-                httpURLConnection.setUseCaches(false);
-                httpURLConnection.setDoOutput(true);
-                httpURLConnection.setRequestMethod("POST");
-                httpURLConnection.setRequestProperty("Content-Type", "application/json");
-                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-                outputStream = httpURLConnection.getOutputStream();
-                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-                outputStream.close();
-                responseCode = httpURLConnection.getResponseCode();
-                if (responseCode >= 200 || responseCode >= 300) {
-                    boolean z = l21.a;
-                    InputStream errorStream = httpURLConnection.getErrorStream();
-                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
-                    errorStream.close();
-                    zf4.d(String.valueOf(next));
-                } else {
-                    JSONObject jSONObject3 = new JSONObject();
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
-                    inputStream.close();
-                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
-                    str = jSONObject3.toString();
+                qw1 qw1Var = kecVar.g0;
+                if (qw1Var != null) {
+                    cn.g3(qw1Var);
+                    kecVar.g0 = null;
+                    break;
                 }
-                httpURLConnection.disconnect();
-                return str;
-            }
-            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-            outputStream.close();
-            responseCode = httpURLConnection.getResponseCode();
-            if (responseCode >= 200) {
-            }
-            boolean z2 = l21.a;
-            InputStream errorStream2 = httpURLConnection.getErrorStream();
-            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
-            errorStream2.close();
-            zf4.d(String.valueOf(next3));
-            httpURLConnection.disconnect();
-            return str;
-        } catch (Throwable th2) {
-            if (outputStream != null) {
-                try {
-                    outputStream.close();
-                } catch (Throwable th3) {
-                    th2.addSuppressed(th3);
+                break;
+            case 20:
+                ((dyc) this.c).a(null, Boolean.valueOf(this.b));
+                break;
+            case 21:
+                ((suc) this.c).Q(this.b);
+                break;
+            case 22:
+                ((VideoCapturerDevice) this.c).lambda$new$0(this.b);
+                break;
+            case 23:
+                ((VideoSource) this.c).lambda$setIsScreencast$1(this.b);
+                break;
+            case 24:
+                ((VoIPService) this.c).lambda$startGroupCall$30(this.b);
+                break;
+            case 25:
+                ((AudioManager) this.c).setSpeakerphoneOn(this.b);
+                break;
+            case 26:
+                ((View) this.c).setVisibility(this.b ? 0 : 8);
+                break;
+            default:
+                z zVar = (z) this.c;
+                boolean z12 = this.b;
+                if (!zVar.A && zVar.v != 0) {
+                    zVar.v = 0L;
+                    zVar.o.set(false);
+                    zVar.U = "Widget engine stopped";
+                    wod wodVar = zVar.R;
+                    if (wodVar != null) {
+                        if (z12) {
+                            if (wodVar.n && wodVar.m && !wodVar.o) {
+                                objArr = 1;
+                            }
+                            wodVar.n();
+                            if (objArr != null) {
+                                if (wodVar.d != null) {
+                                    kod.b(wodVar, true);
+                                    break;
+                                } else {
+                                    wodVar.a();
+                                    break;
+                                }
+                            }
+                        } else {
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            if (elapsedRealtime - wodVar.C > 60000) {
+                                wodVar.C = elapsedRealtime;
+                                wodVar.B = 0;
+                            }
+                            if (wodVar.n) {
+                                int i3 = wodVar.B;
+                                wodVar.B = i3 + 1;
+                                if (i3 < 2) {
+                                    z = true;
+                                }
+                            }
+                            wodVar.n();
+                            if (wodVar.d != null) {
+                                kod.b(wodVar, z);
+                            } else if (z) {
+                                wodVar.a();
+                            }
+                            if (!z) {
+                                wodVar.g("Widget engine stopped");
+                                break;
+                            }
+                        }
+                    }
                 }
-            }
-            throw th2;
+                break;
         }
-        string = null;
-        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-        outputStream = httpURLConnection.getOutputStream();
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.R0) {
-            return;
-        }
-        if (str == null) {
-            dk.t0(wi6.M0(2131746997, null), pVar);
-        } else {
-            pVar.x0 = str;
-            pVar.i0();
-        }
-        pVar.O0(true, false);
-        pVar.K0(false);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ad8(pk8 pk8Var, int i) {
+        this.a = (byte) 1;
+        this.c = pk8Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ ad8(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 }

@@ -1,86 +1,409 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ry3 extends oy3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public ny3 c;
-    public boolean d;
+public class ry3 extends ListView {
+    public final Rect a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public py3 h;
+    public boolean n;
+    public final boolean r;
+    public boolean s;
+    public cl6 w;
+    public o1 x;
 
-    @Override // oy3
-    public final boolean a() {
-        Bitmap[][] bitmapArr = sy3.f;
-        ny3 ny3Var = this.c;
-        return bitmapArr[ny3Var.a][ny3Var.b] != null;
+    public ry3(Context context, boolean z) {
+        super(context, null, R.attr.dropDownListViewStyle);
+        this.a = new Rect();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.r = z;
+        setCacheColorHint(0);
     }
 
-    @Override // oy3
-    public final void b() {
-        if (a()) {
-            return;
+    public final int a(int i, int i2) {
+        int listPaddingTop = getListPaddingTop();
+        int listPaddingBottom = getListPaddingBottom();
+        int dividerHeight = getDividerHeight();
+        Drawable divider = getDivider();
+        ListAdapter adapter = getAdapter();
+        int i3 = listPaddingTop + listPaddingBottom;
+        if (adapter == null) {
+            return i3;
         }
-        ny3 ny3Var = this.c;
-        sy3.i(ny3Var.a, ny3Var.b);
+        if (dividerHeight <= 0 || divider == null) {
+            dividerHeight = 0;
+        }
+        int count = adapter.getCount();
+        int i4 = 0;
+        View view = null;
+        for (int i5 = 0; i5 < count; i5++) {
+            int itemViewType = adapter.getItemViewType(i5);
+            if (itemViewType != i4) {
+                view = null;
+                i4 = itemViewType;
+            }
+            view = adapter.getView(i5, view, this);
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (layoutParams == null) {
+                layoutParams = generateDefaultLayoutParams();
+                view.setLayoutParams(layoutParams);
+            }
+            int i6 = layoutParams.height;
+            view.measure(i, i6 > 0 ? View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30) : 0);
+            view.forceLayout();
+            if (i5 > 0) {
+                i3 += dividerHeight;
+            }
+            i3 += view.getMeasuredHeight();
+            if (i3 >= i2) {
+                return i2;
+            }
+        }
+        return i3;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        ny3 ny3Var = this.c;
-        if (!a()) {
-            sy3.i(ny3Var.a, ny3Var.b);
-            Paint paint = sy3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? sy3.c : sy3.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? sy3.c : sy3.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? sy3.c : sy3.b) / 2);
-            bounds.bottom = ((z2 ? sy3.c : sy3.b) / 2) + centerY;
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0168  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0179  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x014a A[ADDED_TO_REGION] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(int i, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        View childAt;
+        View childAt2;
+        int actionMasked = motionEvent.getActionMasked();
+        boolean z3 = true;
+        if (actionMasked == 1) {
+            z = false;
         } else {
-            bounds = getBounds();
+            if (actionMasked != 2) {
+                if (actionMasked != 3) {
+                    z = true;
+                    z3 = false;
+                    if (z || z3) {
+                        this.s = false;
+                        setPressed(false);
+                        drawableStateChanged();
+                        childAt2 = getChildAt(this.f - getFirstVisiblePosition());
+                        if (childAt2 != null) {
+                            childAt2.setPressed(false);
+                        }
+                    }
+                    cl6 cl6Var = this.w;
+                    if (!z) {
+                        if (cl6Var == null) {
+                            cl6Var = new cl6(this);
+                            this.w = cl6Var;
+                        }
+                        cl6Var.I = true;
+                        cl6Var.onTouch(this, motionEvent);
+                    } else if (cl6Var != null) {
+                        if (cl6Var.I) {
+                            cl6Var.d();
+                        }
+                        cl6Var.I = false;
+                    }
+                    return z;
+                }
+                z3 = false;
+                z = false;
+                if (z) {
+                }
+                this.s = false;
+                setPressed(false);
+                drawableStateChanged();
+                childAt2 = getChildAt(this.f - getFirstVisiblePosition());
+                if (childAt2 != null) {
+                }
+                cl6 cl6Var2 = this.w;
+                if (!z) {
+                }
+                return z;
+            }
+            z = true;
         }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
+        int findPointerIndex = motionEvent.findPointerIndex(i);
+        if (findPointerIndex >= 0) {
+            int x = (int) motionEvent.getX(findPointerIndex);
+            int y = (int) motionEvent.getY(findPointerIndex);
+            int pointToPosition = pointToPosition(x, y);
+            if (pointToPosition != -1) {
+                View childAt3 = getChildAt(pointToPosition - getFirstVisiblePosition());
+                float f = x;
+                float f2 = y;
+                this.s = true;
+                my3.a(this, f, f2);
+                if (!isPressed()) {
+                    setPressed(true);
+                }
+                layoutChildren();
+                int i2 = this.f;
+                if (i2 != -1 && (childAt = getChildAt(i2 - getFirstVisiblePosition())) != null && childAt != childAt3 && childAt.isPressed()) {
+                    childAt.setPressed(false);
+                }
+                this.f = pointToPosition;
+                my3.a(childAt3, f - childAt3.getLeft(), f2 - childAt3.getTop());
+                if (!childAt3.isPressed()) {
+                    childAt3.setPressed(true);
+                }
+                Drawable selector = getSelector();
+                boolean z4 = (selector == null || pointToPosition == -1) ? false : true;
+                if (z4) {
+                    selector.setVisible(false, false);
+                }
+                int left = childAt3.getLeft();
+                int top = childAt3.getTop();
+                int right = childAt3.getRight();
+                int bottom = childAt3.getBottom();
+                Rect rect = this.a;
+                rect.set(left, top, right, bottom);
+                rect.left -= this.b;
+                rect.top -= this.c;
+                rect.right += this.d;
+                rect.bottom += this.e;
+                if (d41.a()) {
+                    z2 = oy3.a(this);
+                } else {
+                    Field field = qy3.a;
+                    if (field != null) {
+                        try {
+                            z2 = field.getBoolean(this);
+                        } catch (IllegalAccessException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    z2 = false;
+                }
+                if (childAt3.isEnabled() != z2) {
+                    boolean z5 = !z2;
+                    if (d41.a()) {
+                        oy3.b(this, z5);
+                    } else {
+                        Field field2 = qy3.a;
+                        if (field2 != null) {
+                            try {
+                                field2.set(this, Boolean.valueOf(z5));
+                            } catch (IllegalAccessException e2) {
+                                e2.printStackTrace();
+                            }
+                        }
+                    }
+                    if (pointToPosition != -1) {
+                        refreshDrawableState();
+                    }
+                }
+                if (z4) {
+                    float exactCenterX = rect.exactCenterX();
+                    float exactCenterY = rect.exactCenterY();
+                    selector.setVisible(getVisibility() == 0, false);
+                    selector.setHotspot(exactCenterX, exactCenterY);
+                }
+                Drawable selector2 = getSelector();
+                if (selector2 != null && pointToPosition != -1) {
+                    selector2.setHotspot(f, f2);
+                }
+                py3 py3Var = this.h;
+                if (py3Var != null) {
+                    py3Var.b = false;
+                }
+                refreshDrawableState();
+                if (actionMasked == 1) {
+                    performItemClick(childAt3, pointToPosition, getItemIdAtPosition(pointToPosition));
+                }
+                z3 = false;
+                z = true;
+            }
+            if (z) {
+            }
+            this.s = false;
+            setPressed(false);
+            drawableStateChanged();
+            childAt2 = getChildAt(this.f - getFirstVisiblePosition());
+            if (childAt2 != null) {
+            }
+            cl6 cl6Var22 = this.w;
+            if (!z) {
+            }
+            return z;
         }
+        z3 = false;
+        z = false;
         if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
         }
-        canvas.drawBitmap(sy3.f[ny3Var.a][ny3Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
+        this.s = false;
+        setPressed(false);
+        drawableStateChanged();
+        childAt2 = getChildAt(this.f - getFirstVisiblePosition());
+        if (childAt2 != null) {
+        }
+        cl6 cl6Var222 = this.w;
+        if (!z) {
+        }
+        return z;
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable selector;
+        Rect rect = this.a;
+        if (!rect.isEmpty() && (selector = getSelector()) != null) {
+            selector.setBounds(rect);
+            selector.draw(canvas);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.AbsListView, android.view.ViewGroup, android.view.View
+    public final void drawableStateChanged() {
+        if (this.x == null) {
+            super.drawableStateChanged();
+            py3 py3Var = this.h;
+            if (py3Var != null) {
+                py3Var.b = true;
+            }
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean hasFocus() {
+        return this.r || super.hasFocus();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
+    @Override // android.view.View
+    public final boolean hasWindowFocus() {
+        return this.r || super.hasWindowFocus();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.View
+    public final boolean isFocused() {
+        return this.r || super.isFocused();
+    }
+
+    @Override // android.view.View
+    public final boolean isInTouchMode() {
+        return (this.r && this.n) || super.isInTouchMode();
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.widget.AdapterView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        this.x = null;
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public boolean onHoverEvent(MotionEvent motionEvent) {
+        int i = Build.VERSION.SDK_INT;
+        if (i < 26) {
+            return super.onHoverEvent(motionEvent);
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 10 && this.x == null) {
+            o1 o1Var = new o1(this, (byte) 29);
+            this.x = o1Var;
+            post(o1Var);
+        }
+        boolean onHoverEvent = super.onHoverEvent(motionEvent);
+        if (actionMasked != 9 && actionMasked != 7) {
+            setSelection(-1);
+            return onHoverEvent;
+        }
+        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
+            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
+            if (childAt.isEnabled()) {
+                requestFocus();
+                if (i < 30 || !ny3.d) {
+                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
+                } else {
+                    try {
+                        ny3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
+                        ny3.b.invoke(this, Integer.valueOf(pointToPosition));
+                        ny3.c.invoke(this, Integer.valueOf(pointToPosition));
+                    } catch (IllegalAccessException e) {
+                        e.printStackTrace();
+                    } catch (InvocationTargetException e2) {
+                        e2.printStackTrace();
+                    }
+                }
+            }
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
+            }
+        }
+        return onHoverEvent;
+    }
+
+    @Override // android.widget.AbsListView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        }
+        o1 o1Var = this.x;
+        if (o1Var != null) {
+            ry3 ry3Var = (ry3) o1Var.b;
+            ry3Var.x = null;
+            ry3Var.removeCallbacks(o1Var);
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setListSelectionHidden(boolean z) {
+        this.n = z;
+    }
+
+    @Override // android.widget.AbsListView
+    public void setSelector(Drawable drawable) {
+        py3 py3Var = null;
+        if (drawable != null) {
+            py3 py3Var2 = new py3();
+            Drawable drawable2 = py3Var2.a;
+            if (drawable2 != null) {
+                drawable2.setCallback(null);
+            }
+            py3Var2.a = drawable;
+            drawable.setCallback(py3Var2);
+            py3Var2.b = true;
+            py3Var = py3Var2;
+        }
+        this.h = py3Var;
+        super.setSelector(py3Var);
+        Rect rect = new Rect();
+        if (drawable != null) {
+            drawable.getPadding(rect);
+        }
+        this.b = rect.left;
+        this.c = rect.top;
+        this.d = rect.right;
+        this.e = rect.bottom;
     }
 }

@@ -1,28 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tn6 implements vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fo6 b;
+import java.io.IOException;
 
-    public /* synthetic */ tn6(fo6 fo6Var, byte b) {
-        this.a = b;
-        this.b = fo6Var;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface tn6 {
+    void F(wn6 wn6Var, long j, long j2, int i);
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        byte b = this.a;
-        fo6 fo6Var = this.b;
-        switch (b) {
-            case 0:
-                fo6Var.c(true);
-                fo6Var.v0.T1(0, true, null, true);
-                break;
-            default:
-                fo6Var.v0.T1(0, true, null, true);
-                break;
-        }
-    }
+    un6 V(wn6 wn6Var, long j, long j2, IOException iOException, int i);
+
+    void l(wn6 wn6Var, long j, long j2, boolean z);
+
+    void u(wn6 wn6Var, long j, long j2);
 }

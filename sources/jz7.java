@@ -1,164 +1,101 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.media.RingtoneManager;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 jz7, still in use, count: 1, list:
+  (r0v0 jz7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 jz7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class jz7 {
-    public final int a;
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF15(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(10),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(15),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(16),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(17),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(18),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(19),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF236(100);
+
+    public static final SparseArray a;
+
+    static {
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r6);
+        sparseArray.put(17, r4);
+        sparseArray.put(18, r2);
+        sparseArray.put(19, r6);
+    }
 
     public jz7(int i) {
-        this.a = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00e0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(TLRPC.NotificationSound notificationSound, SharedPreferences.Editor editor, long j, long j2, int i) {
-        String str;
-        String str2;
-        String str3;
-        TLRPC.NotificationSound notificationSound2;
-        String str4;
-        if (notificationSound == null) {
-            return;
-        }
-        if (j != 0) {
-            String p = vy7.p(j, j2, true);
-            str = o40.j("sound_", p);
-            str3 = o40.j("sound_path_", p);
-            str2 = o40.j("sound_document_id_", p);
-        } else if (i == 0) {
-            str = "GroupSound";
-            str2 = "GroupSoundDocId";
-            str3 = "GroupSoundPath";
-        } else if (i == 3) {
-            str = "StoriesSound";
-            str2 = "StoriesSoundDocId";
-            str3 = "StoriesSoundPath";
-        } else if (i == 1) {
-            str = "GlobalSound";
-            str2 = "GlobalSoundDocId";
-            str3 = "GlobalSoundPath";
-        } else if (i == 4 || i == 5) {
-            str = "ReactionSound";
-            str2 = "ReactionSoundDocId";
-            str3 = "ReactionSoundPath";
-        } else {
-            str = "ChannelSound";
-            str2 = "ChannelSoundDocId";
-            str3 = "ChannelSoundPath";
-        }
-        String str5 = str3;
-        String str6 = str;
-        String str7 = str2;
-        if (notificationSound instanceof TLRPC.TL_notificationSoundLocal) {
-            TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal = (TLRPC.TL_notificationSoundLocal) notificationSound;
-            if ("Default".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundDefault();
-            } else if ("NoSound".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundNone();
-            } else {
-                String str8 = tL_notificationSoundLocal.title;
-                if (str8 != null) {
-                    try {
-                        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
-                        ringtoneManager.setType(2);
-                        Cursor cursor = ringtoneManager.getCursor();
-                        while (cursor.moveToNext()) {
-                            String string = cursor.getString(1);
-                            str4 = cursor.getString(2) + "/" + cursor.getString(0);
-                            if (str8.equalsIgnoreCase(string)) {
-                                break;
-                            }
-                        }
-                    } catch (Throwable th) {
-                        zf4.g(th, true);
-                    }
-                }
-                str4 = null;
-                if (str4 == null) {
-                    return;
-                } else {
-                    tL_notificationSoundLocal.data = str4;
-                }
-            }
-            if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-                editor.putString(str6, "Default");
-                editor.putString(str5, "Default");
-                editor.remove(str7);
-                return;
-            }
-            if (notificationSound2 instanceof TLRPC.TL_notificationSoundNone) {
-                editor.putString(str6, "NoSound");
-                editor.putString(str5, "NoSound");
-                editor.remove(str7);
-                return;
-            } else {
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundLocal) {
-                    TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal2 = (TLRPC.TL_notificationSoundLocal) notificationSound2;
-                    editor.putString(str6, tL_notificationSoundLocal2.title);
-                    editor.putString(str5, tL_notificationSoundLocal2.data);
-                    editor.remove(str7);
-                    return;
-                }
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundRingtone) {
-                    TLRPC.TL_notificationSoundRingtone tL_notificationSoundRingtone = (TLRPC.TL_notificationSoundRingtone) notificationSound2;
-                    editor.putLong(str7, tL_notificationSoundRingtone.id);
-                    uz6.e0(this.a).A0.g(true);
-                    uz6.e0(this.a).A0.c(tL_notificationSoundRingtone.id);
-                    return;
-                }
-                return;
-            }
-        }
-        notificationSound2 = notificationSound;
-        if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-        }
+    public static jz7 valueOf(String str) {
+        return (jz7) Enum.valueOf(jz7.class, str);
     }
 
-    public final SharedPreferences b() {
-        return pk7.u1(this.a).Z3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = vy7.p(j, j2, true);
-        SharedPreferences b = b();
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(p);
-        return b.contains(sb.toString()) ? j47.g(str, p, b(), i) : j47.g(str, vy7.p(j, 0L, true), b(), i);
-    }
-
-    public final long d(long j, long j2) {
-        String p = vy7.p(j, j2, true);
-        if (b().contains("sound_document_id_" + p)) {
-            return b().getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = vy7.p(j, 0L, true);
-        return b().getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = vy7.p(j, j2, false);
-        if (b().contains("custom_" + p)) {
-            return b().getBoolean("custom_" + p, false);
-        }
-        String p2 = vy7.p(j, 0L, false);
-        return b().getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = vy7.p(j, j2, false);
-        if (b().contains("sound_path_" + p)) {
-            return b().getString("sound_path_" + p, null);
-        }
-        String p2 = vy7.p(j, 0L, false);
-        return b().getString("sound_path_" + p2, null);
+    public static jz7[] values() {
+        return (jz7[]) b.clone();
     }
 }

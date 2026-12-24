@@ -1,86 +1,102 @@
 // default package
 
-import android.R;
-import android.net.Uri;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mm8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t41 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class mm8 implements u36 {
+    public final /* synthetic */ jn8 a;
 
-    public /* synthetic */ mm8(t41 t41Var, byte b) {
-        this.a = b;
-        this.b = t41Var;
+    public mm8(jn8 jn8Var) {
+        this.a = jn8Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
-    
-        if (r1 != 7) goto L28;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        lo2 lo2Var;
-        byte b = this.a;
-        t41 t41Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) t41Var.c;
-                ln8 ln8Var = photoViewer.F2;
-                if (ln8Var != null) {
-                    ctc ctcVar = photoViewer.G2;
-                    if (ln8Var.e != ctcVar) {
-                        ln8Var.c = false;
-                        ln8Var.d = false;
-                        if (ln8Var.b) {
-                            ln8Var.a++;
-                            ln8Var.b = false;
-                        }
-                        ln8Var.setImageResource(R.color.transparent);
-                    }
-                    if (ctcVar != null) {
-                        o94 o94Var = ctcVar.d;
-                        if (o94Var != null) {
-                            try {
-                                o94Var.y1();
-                                is4 is4Var = o94Var.S;
-                                if (is4Var != null && (lo2Var = is4Var.L) != null) {
-                                    int i = lo2Var.c;
-                                    if (i != 6) {
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                        long U = ctcVar.U() - ctcVar.S();
-                        if (!ln8Var.c && !ln8Var.d && !ln8Var.b && U < 5250.0f) {
-                            Uri uri = ctcVar.G;
-                            int i2 = ln8Var.a + 1;
-                            ln8Var.a = i2;
-                            Utilities.e.b(new ga5((Object) ln8Var, (Object) uri, i2, (byte) 26));
-                            ln8Var.b = true;
-                        }
-                    }
-                    ln8Var.e = ctcVar;
-                    break;
-                }
-                break;
-            case 1:
-                ln8 ln8Var2 = ((PhotoViewer) t41Var.c).F2;
-                int i3 = ln8.r;
-                ln8Var2.a();
-                break;
-            default:
-                ln8 ln8Var3 = ((PhotoViewer) t41Var.c).F2;
-                int i4 = ln8.r;
-                ln8Var3.a();
-                break;
+    @Override // u36
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // u36
+    public final boolean B() {
+        return false;
+    }
+
+    @Override // u36
+    public final boolean D(int[] iArr) {
+        return false;
+    }
+
+    @Override // u36
+    public final void L(a27 a27Var, n0d n0dVar, boolean z, int i, boolean z2, long j) {
+        k5 accountInstance;
+        k5 accountInstance2;
+        k5 accountInstance3;
+        jn8 jn8Var = this.a;
+        TL_stories.StoryItem storyItem = jn8Var.s1.a;
+        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            return;
         }
+        storyItem.dialogId = jn8Var.f1;
+        if (a27Var.b) {
+            accountInstance3 = jn8Var.getAccountInstance();
+            String str = a27Var.I;
+            eqa.a0(a27Var.x, i, jn8Var.f1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, n0dVar, a27Var.a, str, null, a27Var.n, null, storyItem, z, false, a27Var.M);
+        } else if (a27Var.h != null) {
+            accountInstance2 = jn8Var.getAccountInstance();
+            eqa.Y(accountInstance2, a27Var.h, a27Var.c, null, jn8Var.f1, null, null, null, a27Var.n, a27Var.r, null, a27Var.x, null, n0dVar, z, i, false, a27Var.a, null, 0L, j, 0L, null);
+        } else if (a27Var.I != null) {
+            accountInstance = jn8Var.getAccountInstance();
+            eqa.Y(accountInstance, a27Var.I, a27Var.c, null, jn8Var.f1, null, null, null, a27Var.n, a27Var.r, null, a27Var.x, null, n0dVar, z, i, false, a27Var.a, null, 0L, j, 0L, null);
+        }
+        jn8Var.U(j <= 0);
+    }
+
+    @Override // u36
+    public final boolean O() {
+        return false;
+    }
+
+    @Override // u36
+    public final boolean T(int[] iArr) {
+        return false;
+    }
+
+    @Override // u36
+    public final void Z(ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Bitmap) obj).recycle();
+        }
+    }
+
+    @Override // u36
+    public final float g() {
+        return 0.0f;
+    }
+
+    @Override // u36
+    public final int getClassGuid() {
+        return this.a.d2;
+    }
+
+    @Override // u36
+    public final View getFragmentView() {
+        return this.a;
+    }
+
+    @Override // u36
+    public final Activity getParentActivity() {
+        return cn.X(this.a.getContext());
+    }
+
+    @Override // u36
+    public final void u(Bitmap bitmap) {
     }
 }

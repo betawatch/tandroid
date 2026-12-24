@@ -1,83 +1,52 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jt4 implements o7, tl9, vd, gva {
-    public final /* synthetic */ FragmentContextView a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class jt4 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nt4 b;
 
-    public /* synthetic */ jt4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jt4(nt4 nt4Var, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = nt4Var;
     }
 
-    @Override // gva
-    public final void c(pk6 pk6Var) {
-        float[] fArr = FragmentContextView.W0;
-        this.a.k(pk6Var);
-    }
-
-    @Override // tl9
-    public final void d(ul9 ul9Var) {
-        float[] fArr = FragmentContextView.W0;
-        FragmentContextView fragmentContextView = this.a;
-        ul9 ul9Var2 = fragmentContextView.U0;
-        float f = 1.0f - ul9Var2.a.d.c.a;
-        fragmentContextView.d.setAlpha(f);
-        fragmentContextView.d.setScaleX(bm.V1(0.7f, 1.0f, f));
-        fragmentContextView.d.setScaleY(bm.V1(0.7f, 1.0f, f));
-        Iterator it = ul9Var2.iterator();
-        while (it.hasNext()) {
-            de6 de6Var = (de6) it.next();
-            float c = de6Var.c();
-            Object obj = de6Var.a;
-            float V1 = bm.V1(0.7f, 1.0f, c);
-            tt4 tt4Var = (tt4) obj;
-            vg5 vg5Var = tt4Var.b;
-            vg5 vg5Var2 = tt4Var.b;
-            vg5Var.setAlpha(de6Var.c());
-            vg5Var2.setScaleX(V1);
-            vg5Var2.setScaleY(V1);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        nt4 nt4Var = this.b;
+        switch (b) {
+            case 0:
+                nt4Var.q.reset();
+                nt4Var.b(canvas, true);
+                break;
+            default:
+                Matrix matrix = nt4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + cn.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                nt4Var.b(canvas, false);
+                break;
         }
     }
 
-    @Override // o7
-    public final void k(int i) {
-        float[] fArr = FragmentContextView.W0;
-        if (i >= 0) {
-            float[] fArr2 = FragmentContextView.W0;
-            if (i < 6) {
-                MediaController y = MediaController.y();
-                FragmentContextView fragmentContextView = this.a;
-                float z = y.z(fragmentContextView.W);
-                float f = fArr2[i];
-                MediaController.y().k0(fragmentContextView.W, f);
-                if (z != f) {
-                    fragmentContextView.l(z, f, false);
-                }
-            }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        FragmentContextView fragmentContextView = this.a;
-        float[] fArr = FragmentContextView.W0;
-        e eVar = fragmentContextView.h;
-        if (!(eVar instanceof om3)) {
-            qk6.f(eVar.getCurrentAccount()).k(fragmentContextView.n.a());
-            return;
-        }
-        for (int i2 = 0; i2 < 4; i2++) {
-            Utilities.d.b(new hk6(qk6.f(i2), (byte) 5));
-        }
-    }
-
-    @Override // tl9
-    public final void a() {
     }
 }

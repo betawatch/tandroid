@@ -1,90 +1,29 @@
 // default package
 
-import android.os.Build;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f62 implements Runnable {
+public final /* synthetic */ class f62 implements l62 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+    public final /* synthetic */ g03 b;
 
-    public /* synthetic */ f62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+    public /* synthetic */ f62(g03 g03Var, byte b) {
         this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+        this.b = g03Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // l62
+    public final String run() {
         byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        g03 g03Var = this.b;
         switch (b) {
             case 0:
-                boolean z = ChatAttachAlertPhotoLayout.Q1;
-                chatAttachAlertPhotoLayout.N.setVisibility(8);
-                break;
-            case 1:
-                boolean z2 = ChatAttachAlertPhotoLayout.Q1;
-                chatAttachAlertPhotoLayout.S0(false);
-                chatAttachAlertPhotoLayout.z0 = null;
-                break;
-            case 2:
-                boolean z3 = ChatAttachAlertPhotoLayout.Q1;
-                chatAttachAlertPhotoLayout.S0(false);
-                chatAttachAlertPhotoLayout.z0 = null;
-                break;
-            case 3:
-                boolean z4 = ChatAttachAlertPhotoLayout.Q1;
-                chatAttachAlertPhotoLayout.S.f();
-                break;
-            case 4:
-                boolean z5 = ChatAttachAlertPhotoLayout.Q1;
-                chatAttachAlertPhotoLayout.h0();
-                break;
-            case 5:
-                boolean z6 = ChatAttachAlertPhotoLayout.Q1;
-                dxa dxaVar = chatAttachAlertPhotoLayout.d.h2;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
-                mxa menuOverlay = dxaVar.getMenuOverlay();
-                if (menuOverlay != null && dxaVar.c.a[0] != null && dxaVar.getTitlesAlpha() > 0.0f) {
-                    if (!menuOverlay.e(dxaVar) || !menuOverlay.I) {
-                        menuOverlay.f(dxaVar, null, popupLayout);
-                        break;
-                    } else {
-                        menuOverlay.a(true);
-                        break;
-                    }
-                }
-                break;
-            case 6:
-                boolean z7 = ChatAttachAlertPhotoLayout.Q1;
-                u22 u22Var = chatAttachAlertPhotoLayout.d;
-                if (td.b(u22Var.k1.getParentActivity(), "android.permission.CAMERA") == 0) {
-                    chatAttachAlertPhotoLayout.H0();
-                    break;
-                } else {
-                    try {
-                        u22Var.k1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
+                ArrayList arrayList = g03Var.e;
+                return !arrayList.isEmpty() ? ao8.g().f((String) arrayList.get(0)) : "";
             default:
-                boolean z8 = ChatAttachAlertPhotoLayout.Q1;
-                try {
-                    int i = Build.VERSION.SDK_INT;
-                    u22 u22Var2 = chatAttachAlertPhotoLayout.d;
-                    if (i >= 33) {
-                        u22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
-                    } else {
-                        u22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
-                    }
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+                ArrayList arrayList2 = g03Var.e;
+                return !arrayList2.isEmpty() ? ao8.g().f((String) arrayList2.get(0)) : "";
         }
     }
 }

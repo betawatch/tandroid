@@ -1,57 +1,30 @@
 // default package
 
-import java.io.InputStream;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ba3 extends InputStream {
-    public final x93 a;
-    public final da3 b;
-    public boolean d = false;
-    public boolean e = false;
-    public final byte[] c = new byte[1];
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ba3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ga3 b;
 
-    public ba3(x93 x93Var, da3 da3Var) {
-        this.a = x93Var;
-        this.b = da3Var;
+    public /* synthetic */ ba3(ga3 ga3Var, byte b) {
+        this.a = b;
+        this.b = ga3Var;
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        if (this.e) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ga3 ga3Var = this.b;
+        switch (b) {
+            case 0:
+                ga3Var.getClass();
+                ga3Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                ga3Var.a.invalidate();
+                break;
         }
-        this.a.close();
-        this.e = true;
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        vaf.p(!this.e);
-        boolean z = this.d;
-        x93 x93Var = this.a;
-        if (!z) {
-            x93Var.open(this.b);
-            this.d = true;
-        }
-        int read = x93Var.read(bArr, i, i2);
-        if (read == -1) {
-            return -1;
-        }
-        return read;
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr) {
-        return read(bArr, 0, bArr.length);
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        byte[] bArr = this.c;
-        if (read(bArr, 0, bArr.length) == -1) {
-            return -1;
-        }
-        return bArr[0] & 255;
     }
 }

@@ -1,71 +1,40 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xz3 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class xz3 extends e2 {
+    public static final /* synthetic */ up4 n;
+    public static final /* synthetic */ up4 r;
 
-    public /* synthetic */ xz3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        jg4 jg4Var = new jg4(xz3.class, "ESDescriptorBox.java");
+        jg4Var.e(jg4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        jg4Var.e(jg4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = jg4Var.e(jg4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = jg4Var.e(jg4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new nz3((Object) this, (byte) 2));
-                break;
-            case 1:
-                if (((cn6) obj).O != null) {
-                    bm.g3(new v86(this, (byte) 13));
-                    break;
-                }
-                break;
-            case 2:
-                bm.g3(new a58(this, (byte) 8));
-                break;
-            case 3:
-                try {
-                    Socket socket = ((bg9) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-            default:
-                l17 l17Var = (l17) obj;
-                ArrayDeque arrayDeque = l17Var.h;
-                if (!arrayDeque.isEmpty() && l17Var.k == null && l17Var.b != 0) {
-                    sk9 sk9Var = l17Var.c;
-                    int[] e = af1.e(arrayDeque);
-                    sk9Var.getClass();
-                    saf.e("Must be called from the main thread.");
-                    if (sk9Var.w()) {
-                        usd usdVar = new usd(sk9Var, e);
-                        sk9.x(usdVar);
-                        basePendingResult = usdVar;
-                    } else {
-                        basePendingResult = sk9.t();
-                    }
-                    l17Var.k = basePendingResult;
-                    basePendingResult.i(new nof(l17Var, (byte) 1));
-                    arrayDeque.clear();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        ds1.q(jg4.c(n, this, this, obj));
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || xz3.class != obj.getClass()) {
+            return false;
+        }
+        ByteBuffer byteBuffer = this.e;
+        ByteBuffer byteBuffer2 = ((xz3) obj).e;
+        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+    }
+
+    public final int hashCode() {
+        ds1.q(jg4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

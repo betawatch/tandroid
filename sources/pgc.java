@@ -1,40 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum pgc extends rhc {
+    public pgc() {
+        super("CommentStartDash", 45);
+    }
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pgc extends gi9 {
-    public Context c;
-    public View d;
-    public int e;
-
-    public final void D(View view) {
-        if (this.d == view) {
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        rec recVar = bfcVar.n;
+        char d = on1Var.d();
+        qgc qgcVar = rhc.n0;
+        if (d == 0) {
+            bfcVar.m(this);
+            recVar.e.append((char) 65533);
+            bfcVar.c = qgcVar;
             return;
         }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
-
-    @Override // gi9
-    public final int b() {
-        return 2;
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+        if (d == '-') {
+            bfcVar.c = rhc.m0;
+            return;
         }
-        return this.e;
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new lh9(new ogc(this.c, (byte) 0)) : new lh9(this.d);
+        mfc mfcVar = rhc.a;
+        if (d == '>') {
+            bfcVar.m(this);
+            bfcVar.i();
+            bfcVar.c = mfcVar;
+        } else if (d != 65535) {
+            recVar.e.append(d);
+            bfcVar.c = qgcVar;
+        } else {
+            bfcVar.l(this);
+            bfcVar.i();
+            bfcVar.c = mfcVar;
+        }
     }
 }

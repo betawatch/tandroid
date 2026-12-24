@@ -1,36 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ko8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mo8 b;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
 
-    public /* synthetic */ ko8(mo8 mo8Var, byte b) {
-        this.a = b;
-        this.b = mo8Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ko8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public Switch d;
+    public boolean e;
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        Switch r0 = this.d;
+        if (r0 != null) {
+            r0.invalidate();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mo8 mo8Var = this.b;
-        switch (b) {
-            case 0:
-                mo8Var.d.a(false);
-                break;
-            default:
-                Runnable runnable = mo8Var.I;
-                mo8Var.I = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = mo8Var.J;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(xo6.a0 ? 0.0f : cn.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(70.0f) : 0), getMeasuredHeight() - 1, l8c.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = cn.M(13.0f) + this.a.getMeasuredHeight();
+        TextView textView = this.b;
+        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.a;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        TextView textView2 = this.b;
+        measureChildWithMargins(textView2, i, 0, i2, 0);
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        Switch r7 = this.d;
+        if (r7 != null) {
+            measureChildWithMargins(r7, i, 0, i2, 0);
+        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), yz6.c(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), cn.M(64.0f)) + (this.e ? 1 : 0));
+    }
+
+    public void setChecked(boolean z) {
+        Switch r1 = this.d;
+        if (r1 != null) {
+            r1.c(z, true);
         }
     }
 }

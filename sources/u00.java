@@ -1,79 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class u00 extends u35 {
-    Path A0;
-    public final /* synthetic */ x00 B0;
-    public final RectF y0;
-    public final RectF z0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum u00 implements Parcelable {
+    b("none"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF19("indirect"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF29("direct");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u00(x00 x00Var, Context context, int i, k0c k0cVar) {
-        super(i, k0cVar, context);
-        this.B0 = x00Var;
-        this.y0 = new RectF();
-        this.z0 = new RectF();
-        this.A0 = new Path();
+    public static final Parcelable.Creator<u00> CREATOR = new d2e((byte) 10);
+    public final String a;
+
+    u00(String str) {
+        this.a = str;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x00 x00Var = this.B0;
-        s00 s00Var = x00Var.R1;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout) {
-            FrameLayout frameLayout2 = s00Var.b;
-            r00 r00Var = x00Var.P1;
-            RectF rectF = this.y0;
-            if (!rwc.c(frameLayout2, r00Var, rectF)) {
-                return true;
-            }
-            RectF rectF2 = this.z0;
-            if (!rwc.c(frameLayout, this, rectF2)) {
-                return true;
-            }
-            float centerX = rectF2.centerX() - bm.M(40.0f);
-            float centerY = rectF2.centerY() - bm.M(40.0f);
-            if (!rectF.isEmpty()) {
-                canvas.save();
-                canvas.clipPath(this.A0);
-                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
-                nu9.n(s00Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (s00Var.getWidth() / 2.0f), canvas);
-                s00Var.b(s00Var.getWidth() / 2.0f, bm.M(104.0f), s00Var.getWidth(), s00Var.getHeight(), canvas);
-                s00Var.c(s00Var.getWidth() / 2.0f, bm.M(104.0f), s00Var.getWidth(), s00Var.getHeight(), canvas);
-                canvas.restore();
-                canvas.save();
-                canvas.translate(centerX, centerY);
-                canvas.scale(bm.M(80.0f) / rectF.width(), bm.M(80.0f) / rectF.height());
-                s00Var.b.draw(canvas);
-                canvas.restore();
+    public static u00 a(String str) {
+        for (u00 u00Var : values()) {
+            if (str.equals(u00Var.a)) {
+                return u00Var;
             }
         }
-        return drawChild;
+        throw new t00(yz6.m("Attestation conveyance preference ", str, " not supported"));
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.A0.rewind();
-        RectF rectF = this.y0;
-        rectF.set(0.0f, 0.0f, i, i2);
-        rectF.inset(bm.M(3.33f), bm.M(4.0f));
-        this.A0.addRoundRect(rectF, bm.M(11.0f), bm.M(11.0f), Path.Direction.CW);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

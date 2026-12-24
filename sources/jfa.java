@@ -1,29 +1,24 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jfa extends daa {
-    public final /* synthetic */ AtomicReferenceArray g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jfa extends pr5 {
+    public final /* synthetic */ np3 i0;
 
-    public jfa(long j, jfa jfaVar, int i) {
-        super(j, jfaVar, i);
-        this.g = new AtomicReferenceArray(ifa.f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jfa(np3 np3Var, uo9 uo9Var, Activity activity, int i) {
+        super(uo9Var, activity, i);
+        this.i0 = np3Var;
     }
 
-    @Override // daa
-    public final int g() {
-        return ifa.f;
-    }
-
-    @Override // daa
-    public final void h(int i, a03 a03Var) {
-        this.g.set(i, ifa.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    @Override // suc
+    public final void O(boolean z) {
+        super.O(z);
+        ffa ffaVar = this.i0.y0;
+        ffaVar.e(false, z);
+        ffaVar.d.setText(xo6.M0(2131747733, null));
+        ffaVar.e.setVisibility(8);
     }
 }

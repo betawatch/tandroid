@@ -1,31 +1,45 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xuc extends th3 {
+    public final /* synthetic */ yuc F;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class xuc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+    public xuc(yuc yucVar) {
+        this.F = yucVar;
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
+    @Override // th3
+    public final void M() {
+        yuc yucVar = this.F;
+        if (yucVar.h1()) {
+            yucVar.invalidate();
+        }
+        yucVar.N1();
     }
 
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
+    @Override // th3
+    public final void O() {
+        yuc yucVar = this.F;
+        if (yucVar.h1()) {
+            yucVar.invalidate();
+        }
+        yucVar.N1();
     }
 
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
+    @Override // th3
+    public final void P(vp9 vp9Var) {
+        yuc yucVar = this.F;
+        yucVar.invalidate();
+        yucVar.N1();
     }
 
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    @Override // th3
+    public final void Q() {
+        yuc yucVar = this.F;
+        if (yucVar.h1()) {
+            yucVar.invalidate();
+        }
+        yucVar.N1();
     }
 }

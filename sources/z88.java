@@ -1,49 +1,38 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class z88 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z88 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+    public /* synthetic */ z88(int i, String str) {
+        this.c = i;
+        this.b = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return false;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                w51 t = g98.h().t(xo6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
+                break;
+            default:
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                break;
+        }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    public /* synthetic */ z88(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

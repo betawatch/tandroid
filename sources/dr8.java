@@ -1,30 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dr8 extends vs4 {
-    public final x4c f;
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import org.telegram.ui.PhotoViewer;
 
-    public dr8(y4c y4cVar) {
-        super(y4cVar);
-        this.f = new x4c();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dr8 implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
+
+    public /* synthetic */ dr8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    @Override // vs4, y4c
-    public final v4c f(int i, v4c v4cVar, boolean z) {
-        y4c y4cVar = this.e;
-        v4c f = y4cVar.f(i, v4cVar, z);
-        if (!y4cVar.m(f.c, this.f, 0L).a()) {
-            f.f = true;
-            return f;
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.c1((ClickableSpan) obj, (TextView) obj2);
+                break;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.z(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                break;
         }
-        Object obj = v4cVar.a;
-        Object obj2 = v4cVar.b;
-        int i2 = v4cVar.c;
-        long j = v4cVar.d;
-        long j2 = v4cVar.e;
-        ha haVar = ha.c;
-        f.h(obj, obj2, i2, j, j2, true);
-        return f;
     }
 }

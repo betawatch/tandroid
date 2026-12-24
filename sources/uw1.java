@@ -1,63 +1,38 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
-import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uw1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class uw1 implements xs7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ uw1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    public /* synthetic */ uw1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xs7
+    public final void a(int i) {
         byte b = this.a;
-        Object obj = this.f;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.V7;
-                ((ChatActivityEnterView) obj).F1(this.c, this.b, this.e, this.d, false);
+                TLRPC.Document document = (TLRPC.Document) obj;
+                yx1 yx1Var = ((ix1) obj2).a;
+                if (i > 0 && yx1Var.getParentActivity() != null && yx1Var.fragmentView != null) {
+                    d61.b0(yx1Var).m(fi7.V3(document) ? c61.K : c61.M, i, 0, 0, yx1Var.Ma).j();
+                    break;
+                }
                 break;
             default:
-                final String str = (String) obj;
-                TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
-                tLMethod_payments_getUniqueStarGift.slug = str;
-                final int i2 = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                final int i3 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(tLMethod_payments_getUniqueStarGift, new RequestDelegate() { // from class: i38
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        bm.g3(new vw1(tLObject, i2, z, j, i3, str));
-                    }
-                });
+                ((int[]) obj2)[0] = i;
+                ((sg2) obj).run();
                 break;
         }
-    }
-
-    public /* synthetic */ uw1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
     }
 }

@@ -1,128 +1,100 @@
 // default package
 
-import android.os.Bundle;
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dj9 extends r4 {
-    public final /* synthetic */ byte d = 0;
-    public final Object e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class dj9 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
 
-    public dj9(ej9 ej9Var) {
-        this.e = ej9Var;
+    public dj9(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = hwc.w0;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
-    
-        if (r1.b() <= 1) goto L10;
-     */
-    @Override // r4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        boolean z;
-        y48 y48Var;
-        switch (this.d) {
-            case 1:
-                yvc yvcVar = (yvc) this.e;
-                super.b(view, accessibilityEvent);
-                accessibilityEvent.setClassName(yvc.class.getName());
-                y48 y48Var2 = yvcVar.e;
-                if (y48Var2 != null) {
-                    z = true;
-                    break;
-                }
-                z = false;
-                accessibilityEvent.setScrollable(z);
-                if (accessibilityEvent.getEventType() == 4096 && (y48Var = yvcVar.e) != null) {
-                    accessibilityEvent.setItemCount(y48Var.b());
-                    accessibilityEvent.setFromIndex(yvcVar.f);
-                    accessibilityEvent.setToIndex(yvcVar.f);
-                    break;
-                }
-                break;
-            default:
-                super.b(view, accessibilityEvent);
-                break;
+    public static String b(eg2 eg2Var) {
+        fi7 messageObject = eg2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
         }
+        return messageObject.y0() + "_" + messageObject.i1();
     }
 
-    @Override // r4
-    public final void c(View view, v4 v4Var) {
-        byte b = this.d;
-        Object obj = this.e;
-        View.AccessibilityDelegate accessibilityDelegate = this.a;
-        switch (b) {
-            case 0:
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-                ej9 ej9Var = (ej9) obj;
-                boolean e = ej9Var.e();
-                RecyclerView recyclerView = ej9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().T(view, v4Var);
-                    break;
-                }
-                break;
-            default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                v4Var.i(yvc.class.getName());
-                yvc yvcVar = (yvc) obj;
-                y48 y48Var = yvcVar.e;
-                accessibilityNodeInfo.setScrollable(y48Var != null && y48Var.b() > 1);
-                if (yvcVar.canScrollHorizontally(1)) {
-                    v4Var.a(TLObject.FLAG_12);
-                }
-                if (yvcVar.canScrollHorizontally(-1)) {
-                    v4Var.a(TLObject.FLAG_13);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // r4
-    public final boolean d(View view, int i, Bundle bundle) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ej9 ej9Var = (ej9) obj;
-                if (!super.d(view, i, bundle)) {
-                    boolean e = ej9Var.e();
-                    RecyclerView recyclerView = ej9Var.d;
-                    if (!e && recyclerView.getLayoutManager() != null) {
-                        yj2 yj2Var = recyclerView.getLayoutManager().b.b;
-                    }
-                    break;
-                }
-                break;
-            default:
-                yvc yvcVar = (yvc) obj;
-                if (!super.d(view, i, bundle)) {
-                    if (i == 4096) {
-                        if (yvcVar.canScrollHorizontally(1)) {
-                            yvcVar.setCurrentItem(yvcVar.f + 1);
-                            break;
-                        }
-                    } else if (i == 8192 && yvcVar.canScrollHorizontally(-1)) {
-                        yvcVar.setCurrentItem(yvcVar.f - 1);
-                        break;
-                    }
-                    break;
-                }
-                break;
+    public final boolean a() {
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            if (!((cj9) ((Map.Entry) it.next()).getValue()).S) {
+                return true;
+            }
         }
         return false;
     }
 
-    public dj9(yvc yvcVar) {
-        this.e = yvcVar;
+    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof cj9) {
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((cj9) ((Map.Entry) it.next()).getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((cj9) ((Map.Entry) it.next()).getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            cj9 cj9Var = (cj9) hashMap.remove((String) obj);
+            if (cj9Var != null) {
+                cj9Var.e();
+            }
+        }
+        arrayList.clear();
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            ((cj9) ((Map.Entry) it.next()).getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
     }
 }

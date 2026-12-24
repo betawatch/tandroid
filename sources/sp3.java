@@ -1,184 +1,349 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sp3 {
-    public boolean a;
-    public boolean b;
-    public long c;
+public final class sp3 extends FrameLayout {
+    public final /* synthetic */ byte a = 2;
+    public Object b;
+    public boolean c;
     public final Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public Object h;
 
-    public sp3(Context context, msc mscVar) {
-        this.d = context.getApplicationContext();
-        this.e = mscVar;
-        this.c = 15000L;
-        this.h = new nsc();
-        this.g = itb.a;
+    public sp3(Context context) {
+        super(context);
+        LinearLayout j = dg9.j(context, 1);
+        addView(j, mgf.e(-2, -2, 17));
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        j.addView(yg0Var, mgf.r(j38.N1, j38.N1, 1));
+        TextView textView = new TextView(context);
+        textView.setTextColor(-1);
+        textView.setText(xo6.M0(2131748458, null));
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(cn.o());
+        j.addView(textView, mgf.t(-2, -2, 1, 0, 8, 0, 0));
+        f81 f81Var = new f81(null, context, true);
+        this.d = f81Var;
+        f81Var.i(xo6.M0(2131748457, null), false, true);
+        j.addView(f81Var, mgf.t((int) ((f81Var.d.e() + cn.M(24.0f)) / cn.p), 38, 1, 0, 18, 0, 0));
+        f81Var.setOnClickListener(new q30((byte) 1));
+        setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{-16777216, -11184811}));
     }
 
-    public static sp3 c(ue3 ue3Var, yf6 yf6Var) {
-        long nativeSessionNew;
-        np3 np3Var = (np3) ue3Var.b;
-        long n = DictationAsr.n(np3Var);
-        if (n == 0) {
-            return null;
-        }
-        sp3 sp3Var = new sp3(ue3Var, yf6Var);
-        String a = np3Var.a((String) ue3Var.c);
-        nativeSessionNew = DictationAsr.nativeSessionNew(n, a, a.split(",")[0], DictationAsr.P() ? 4 : 2, !DictationAsr.P());
-        sp3Var.c = nativeSessionNew;
-        if (nativeSessionNew != 0) {
-            return sp3Var;
-        }
-        DictationAsr.s0(np3Var);
-        return null;
-    }
-
-    public final void a() {
-        String nativeSessionFinish;
-        long j = this.c;
-        if (j == 0) {
-            return;
-        }
-        nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
-        b(nativeSessionFinish);
-        DictationAsr.nativeSessionFree(this.c);
-        this.c = 0L;
-        DictationAsr.s0((np3) this.e);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0173  */
-    /* JADX WARN: Removed duplicated region for block: B:60:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(String str) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i;
-        yf6 yf6Var = (yf6) this.f;
-        StringBuilder sb = (StringBuilder) this.g;
-        if (str == null || str.length() <= 2) {
-            return;
-        }
-        boolean z4 = this.b;
-        try {
-            JSONArray jSONArray = new JSONArray(str);
-            z2 = false;
-            for (int i2 = 0; i2 < jSONArray.length(); i2++) {
-                try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
-                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-                    int hashCode = optString.hashCode();
-                    z = true;
-                    if (hashCode != -1354815177) {
-                        if (hashCode != -792934015) {
-                            if (hashCode == 100619) {
-                                try {
-                                    if (optString.equals("eou") && jSONObject.optDouble("p") > 0.5d) {
-                                        z4 = true;
-                                    }
-                                } catch (Exception e) {
-                                    e = e;
-                                    zf4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
-                                    z3 = z4;
-                                    if (z2) {
-                                    }
-                                    i = 0;
-                                    this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-                                    if (z3) {
-                                    }
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else if (optString.equals("partial")) {
-                            StringBuilder sb2 = new StringBuilder();
-                            this.a = DictationAsr.J(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                            DictationAsr.t(sb2, jSONObject.optJSONArray("open"), null, 0);
-                            DictationAsr.t(sb2, jSONObject.optJSONArray("tail"), null, 0);
-                            this.h = sb2.toString();
-                            z2 = true;
-                        }
-                    } else if (optString.equals("commit")) {
-                        DictationAsr.t(sb, jSONObject.optJSONArray("words"), null, 0);
-                        z2 = true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                Paint paint = (Paint) this.b;
+                if (this.c) {
+                    paint.setStyle(Paint.Style.STROKE);
+                    paint.setStrokeWidth(cn.M(1.33f));
+                    paint.setColor(((gq3) obj).getThemedColor(l8c.xi));
+                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, cn.M(16.0f), paint);
+                }
+                super.dispatchDraw(canvas);
+                break;
+            case 3:
+                Paint paint2 = (Paint) this.b;
+                if (this.c) {
+                    paint2.setStyle(Paint.Style.STROKE);
+                    paint2.setStrokeWidth(cn.M(1.33f));
+                    paint2.setColor(((sw6) obj).getThemedColor(l8c.xi));
+                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, cn.M(16.0f), paint2);
+                }
+                super.dispatchDraw(canvas);
+                break;
+            case 5:
+                pia piaVar = (pia) obj;
+                if (!this.c && piaVar.r > 0.0f) {
+                    if (((Paint) this.b) == null) {
+                        Paint paint3 = new Paint();
+                        this.b = paint3;
+                        paint3.setShader(new LinearGradient(0.0f, 0.0f, cn.M(18.0f), 0.0f, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                        ((Paint) this.b).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    z = true;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), j38.d4, 31);
+                    super.dispatchDraw(canvas);
+                    ((Paint) this.b).setAlpha((int) (piaVar.r * 255.0f));
+                    canvas.drawRect(0.0f, 0.0f, cn.M(18.0f), getMeasuredHeight(), (Paint) this.b);
+                    canvas.restore();
+                    break;
+                } else {
+                    super.dispatchDraw(canvas);
+                    break;
                 }
-            }
-            z = true;
-        } catch (Exception e3) {
-            e = e3;
-            z = true;
-            z2 = false;
-        }
-        z3 = z4;
-        if (z2) {
-            String sb3 = sb.toString();
-            String str2 = (String) this.h;
-            boolean z5 = this.a;
-            yf6Var.w++;
-            if (yf6Var.g > sb3.length()) {
-                yf6Var.g = 0;
-            }
-            yf6Var.h = sb3.length();
-            yf6Var.i = str2.isEmpty();
-            String trim = sb3.substring(yf6Var.g).trim();
-            if (trim.length() > 180 && str2.isEmpty()) {
-                bm.g3(new s71((Object) yf6Var, yf6Var.f, (Object) trim, z, (byte) 2));
-                zf6 zf6Var = yf6Var.x;
-                long j = zf6Var.f;
-                zf6Var.f = 1 + j;
-                yf6Var.f = j;
-                yf6Var.g = sb3.length();
-                yf6Var.q.reset();
-                trim = "";
-            }
-            String w = DictationAsr.w(trim, str2, z5);
-            if (!w.equals(yf6Var.j)) {
-                yf6Var.j = w;
-                boolean z6 = 0;
-                bm.g3(new s71((Object) yf6Var, yf6Var.f, (Object) w, z6, (byte) 2));
-                i = z6;
-                this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-                if (z3 && ((String) this.h).isEmpty() && sb.length() > 0) {
-                    sb.setLength(i);
-                    yf6Var.b();
-                    yf6Var.h = i;
-                    yf6Var.g = i;
-                    return;
-                }
-                return;
-            }
-        }
-        i = 0;
-        this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-        if (z3) {
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    public sp3(ue3 ue3Var, yf6 yf6Var) {
-        this.g = new StringBuilder();
-        this.h = "";
-        this.d = ue3Var;
-        this.e = (np3) ue3Var.b;
-        this.f = yf6Var;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                boolean z = this.c;
+                LimitPreviewView limitPreviewView = (LimitPreviewView) this.d;
+                if (!(view instanceof TextView)) {
+                    return super.drawChild(canvas, view, j);
+                }
+                boolean drawChild = super.drawChild(canvas, view, j);
+                float f = limitPreviewView.a;
+                boolean z2 = false;
+                boolean z3 = f != 0.0f && f <= 1.0f && z;
+                if (f == 1.0f && !z) {
+                    z2 = true;
+                }
+                if ((!z3 && !z2) || !limitPreviewView.e()) {
+                    return drawChild;
+                }
+                canvas.saveLayer(view.getLeft(), view.getTop(), view.getRight(), view.getBottom(), (Paint) this.b, 31);
+                canvas.drawRect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom(), ((kr0) ((wg0) limitPreviewView.i0).b).D0(getX() + ((ViewGroup) getParent()).getX(), getY() + ((ViewGroup) getParent()).getY()));
+                canvas.restore();
+                invalidate();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        switch (this.a) {
+            case 4:
+                RectF rectF = (RectF) this.b;
+                int M = cn.M(13.0f);
+                wz8 wz8Var = (wz8) this.d;
+                Drawable drawable = wz8Var.m1;
+                int i = (wz8Var.x1 - wz8Var.u0) - M;
+                if (wz8Var.C0 == 1) {
+                    i = (int) (wz8Var.k1.getTranslationY() + i);
+                }
+                int M2 = cn.M(20.0f) + i;
+                int M3 = cn.M(15.0f) + getMeasuredHeight();
+                int i2 = wz8Var.u0;
+                int i3 = M3 + i2;
+                if (i2 + i < a.getCurrentActionBarHeight()) {
+                    float M4 = cn.M(4.0f) + M;
+                    float min = Math.min(1.0f, ((a.getCurrentActionBarHeight() - i) - wz8Var.u0) / M4);
+                    int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * min);
+                    i -= currentActionBarHeight;
+                    M2 -= currentActionBarHeight;
+                    i3 += currentActionBarHeight;
+                    f = 1.0f - min;
+                } else {
+                    f = 1.0f;
+                }
+                int i4 = cn.m;
+                int i5 = M2 + i4;
+                drawable.setBounds(0, i + i4, getMeasuredWidth(), i3);
+                drawable.draw(canvas);
+                if (f != 1.0f) {
+                    l8c.q0.setColor(l8c.v0(null, l8c.b5, false));
+                    rectF.set(wz8Var.v0, wz8Var.u0 + r4, getMeasuredWidth() - wz8Var.v0, cn.M(24.0f) + wz8Var.u0 + r4);
+                    canvas.drawRoundRect(rectF, cn.M(12.0f) * f, cn.M(12.0f) * f, l8c.q0);
+                }
+                if (f != 0.0f) {
+                    int M5 = cn.M(36.0f);
+                    rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, cn.M(4.0f) + i5);
+                    int v0 = l8c.v0(null, l8c.rj, false);
+                    int alpha = Color.alpha(v0);
+                    l8c.q0.setColor(v0);
+                    l8c.q0.setAlpha((int) (alpha * 1.0f * f));
+                    canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), l8c.q0);
+                }
+                int v02 = l8c.v0(null, l8c.b5, false);
+                l8c.q0.setColor(Color.argb((int) (wz8Var.o1.getAlpha() * 255.0f), Color.red(v02), Color.green(v02), Color.blue(v02)));
+                canvas.drawRect(wz8Var.v0, 0.0f, getMeasuredWidth() - wz8Var.v0, cn.m, l8c.q0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                wz8 wz8Var = (wz8) this.d;
+                if (motionEvent.getAction() == 0 && wz8Var.x1 != 0) {
+                    if (motionEvent.getY() < cn.M(12.0f) + wz8Var.x1 && wz8Var.o1.getAlpha() == 0.0f) {
+                        wz8Var.dismiss();
+                        return true;
+                    }
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 4:
+                super.onLayout(z, i, i2, i3, i4);
+                ((wz8) this.d).C0();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        switch (this.a) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                wz8 wz8Var = (wz8) this.d;
+                bo boVar = wz8Var.w1;
+                sz8 sz8Var = wz8Var.l1;
+                qz8 qz8Var = wz8Var.k1;
+                if (!wz8Var.Y) {
+                    this.c = true;
+                    int i3 = wz8Var.v0;
+                    setPadding(i3, cn.m, i3, 0);
+                    this.c = false;
+                }
+                int paddingTop = size - getPaddingTop();
+                ((FrameLayout.LayoutParams) qz8Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+                ((FrameLayout.LayoutParams) wz8Var.n1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+                int M2 = cn.M(15.0f) + wz8Var.u0 + cn.m;
+                int R = sz8Var.R();
+                for (int i4 = 0; i4 < R; i4++) {
+                    if (i4 == 0) {
+                        boVar.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i - (wz8Var.v0 << 1)), TLObject.FLAG_30), i2);
+                        M = boVar.getMeasuredHeight();
+                    } else {
+                        M = ((sz8Var.M(i4) - 1) * cn.M(50.0f)) + cn.M(32.0f);
+                    }
+                    M2 = M + M2;
+                }
+                int M3 = cn.M(8.0f) + (M2 < paddingTop ? paddingTop - M2 : paddingTop - ((paddingTop / 5) * 3));
+                if (qz8Var.getPaddingTop() != M3) {
+                    this.c = true;
+                    qz8Var.setPinnedSectionOffsetY(-M3);
+                    qz8Var.setPadding(0, M3, 0, cn.n);
+                    this.c = false;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                return !((wz8) this.d).L && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 4:
+                if (!this.c) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.requestLayout();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                super.setVisibility(i);
+                if (i == 0 && !this.c) {
+                    ((yg0) this.b).setImageDrawable(new vj9(R.raw.utyan_empty2, cn.M(130.0f), cn.M(130.0f)));
+                    this.c = true;
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp3(wz8 wz8Var, Context context) {
+        super(context);
+        this.d = wz8Var;
+        this.c = false;
+        this.b = new RectF();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp3(sw6 sw6Var, Activity activity, boolean z) {
+        super(activity);
+        this.d = sw6Var;
+        this.c = z;
+        this.b = new Paint(1);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp3(LimitPreviewView limitPreviewView, Context context, boolean z) {
+        super(context);
+        this.d = limitPreviewView;
+        Paint paint = new Paint();
+        this.b = paint;
+        setLayerType(2, null);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        this.c = z;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp3(pia piaVar, Context context, boolean z) {
+        super(context);
+        this.d = piaVar;
+        this.c = z;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp3(gq3 gq3Var, Activity activity, boolean z) {
+        super(activity);
+        this.d = gq3Var;
+        this.c = z;
+        this.b = new Paint(1);
     }
 }

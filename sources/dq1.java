@@ -1,44 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ zv1 c;
-    public final /* synthetic */ boolean d;
+public final /* synthetic */ class dq1 implements xs7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx1 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ dq1(int i, zv1 zv1Var, boolean z) {
-        this.b = i;
-        this.c = zv1Var;
-        this.d = z;
+    public /* synthetic */ dq1(yx1 yx1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xs7
+    public final void a(int i) {
         byte b = this.a;
-        boolean z = this.d;
-        zv1 zv1Var = this.c;
-        byte b2 = this.b;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                zv1Var.ld(b2, z);
-                break;
-            default:
-                if (b2 != 2) {
-                    zv1Var.ia();
-                    zv1Var.Gc();
+                if (yx1Var.getParentActivity() != null && yx1Var.fragmentView != null && i > 0) {
+                    d61.b0(yx1Var).m(c61.r, i, 0, 0, yx1Var.Ma).j();
+                    break;
                 }
-                pr2.f(j41.b0(zv1Var), b2, z);
                 break;
+            case 1:
+                yx1 yx1Var2 = this.b;
+                if (i != 0) {
+                    yx1Var2.l(i, 0, false, 0, true, 0);
+                    break;
+                } else {
+                    yx1Var2.I6 = false;
+                    yx1Var2.da();
+                    break;
+                }
+            default:
+                if (i != 0) {
+                    yx1Var.finishFragment();
+                    break;
+                } else {
+                    yx1Var.Nd(true);
+                    break;
+                }
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ dq1(zv1 zv1Var, boolean z, int i) {
-        this.c = zv1Var;
-        this.d = z;
-        this.b = i;
     }
 }

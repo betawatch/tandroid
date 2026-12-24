@@ -1,34 +1,126 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class vr2 extends h48 implements Serializable {
-    public final t23 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class vr2 extends FrameLayout {
+    public final ImageView a;
+    public final jp b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public int f;
+    public float h;
+    public ValueAnimator n;
 
-    public vr2(t23 t23Var) {
-        this.a = t23Var;
+    public vr2(Context context, bo0 bo0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        anf.a(this);
+        jp jpVar = new jp(false, true, true);
+        this.b = jpVar;
+        jpVar.u(-9866632);
+        jpVar.w(cn.M(9.0f));
+        jpVar.setCallback(this);
+        jpVar.x(cn.r1("fonts/num.otf"));
+        jpVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        sxb sxbVar = new sxb();
+        sxbVar.a = bo0Var;
+        sxbVar.a();
+        sxbVar.g.setColor(-14670806);
+        sxbVar.invalidateSelf();
+        sxbVar.f = cn.M(1.0f);
+        frameLayout.setBackground(sxbVar);
+        addView(frameLayout, mgf.e(40, 40, 17));
+        ImageView l = rl4.l(context, R.drawable.menu_comments);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        l.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(l, mgf.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.menu_comments_arrow);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, mgf.e(20, 20, 17));
+        imageView.setPivotX(cn.M(10.27f));
+        imageView.setPivotY(cn.M(9.58f));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
         }
-        return (obj instanceof vr2) && this.a == ((vr2) obj).a;
+        this.e = z;
+        ImageView imageView = this.a;
+        if (z2) {
+            j19.u(imageView.animate().rotation(z ? 0.0f : 180.0f), m93.h, 420L);
+        } else {
+            imageView.setRotation(z ? 0.0f : 180.0f);
+        }
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), j38.d4, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        jp jpVar = this.b;
+        float i = jpVar.i() * f;
+        float max = Math.max(cn.M(12.0f), jpVar.c() + cn.M(6.0f));
+        canvas.save();
+        RectF rectF = cn.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), cn.M(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-cn.M(2.0f), -cn.M(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), cn.M(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - jpVar.c()) / 2.0f) + rectF.left, cn.M(7.0f));
+        jpVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final String toString() {
-        return this.a.toString();
+    public void setCount(int i) {
+        this.b.t(i <= 0 ? "" : xo6.E(i, ','), true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new cv1(this, (byte) 18));
+            this.n.addListener(new zi2((Object) this, (byte) 5));
+            y50.p(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

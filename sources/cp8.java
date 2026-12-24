@@ -1,54 +1,51 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class cp8 extends tp {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ fp8 c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cp8 {
-    public byte a;
-    public Object b;
-    public Object c;
-
-    public cp8() {
-        this.b = DesugarCollections.synchronizedMap(new pt(0));
-        this.a = (byte) 0;
-    }
-
-    public final void a(String str, ga6 ga6Var) {
-        Map map = (Map) this.b;
-        if (map.containsKey(str)) {
-            vi6.i(j47.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-            return;
-        }
-        map.put(str, ga6Var);
-        if (this.a > 0) {
-            new yj9(Looper.getMainLooper(), (byte) 4).post(new uz1(this, ga6Var, str, (byte) 4));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cp8(fp8 fp8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = fp8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
+                break;
+            default:
+                this.c = fp8Var;
+                break;
         }
     }
 
-    public final void b(Bundle bundle) {
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ((ga6) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+    @Override // tp
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        fp8 fp8Var = this.c;
+        switch (b) {
+            case 0:
+                fp8Var.r = f;
+                ((fp8) obj).invalidate();
+                break;
+            default:
+                fp8Var.n = f;
+                ((fp8) obj).invalidate();
+                break;
         }
     }
 
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((ga6) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        fp8 fp8Var = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(fp8Var.r);
+            default:
+                return Float.valueOf(fp8Var.n);
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public cp8(int i) {
-        this.a = i;
     }
 }

@@ -1,88 +1,132 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class x32 extends qh4 {
-    public final /* synthetic */ byte U;
-    public final /* synthetic */ i22 V;
+public final class x32 extends g14 {
+    public boolean g0;
+    public int h0;
+    public int i0;
+    public ValueAnimator j0;
+    public final /* synthetic */ a52 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x32(c62 c62Var, cv cvVar) {
-        super(0, 0, cvVar);
-        this.U = (byte) 2;
-        this.V = c62Var;
+    public x32(a52 a52Var, Context context, j42 j42Var, h8c h8cVar) {
+        super(context, j42Var, null, 1, true, h8cVar);
+        this.k0 = a52Var;
     }
 
-    @Override // ni9
-    public final int[] t(View view, Rect rect) {
-        switch (this.U) {
-            case 3:
-                int B = this.n - B();
-                int top = (view.getTop() + rect.top) - view.getScrollY();
-                int height = rect.height() + top;
-                int min = Math.min(0, top);
-                int max = Math.max(0, height - B);
-                if (min == 0) {
-                    min = Math.min(top, max);
-                }
-                return new int[]{0, min};
-            default:
-                return super.t(view, rect);
+    @Override // g14
+    public final void c() {
+        this.k0.P1.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.g0) {
+            t04 editText = this.k0.Q1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new gm(this, editText, (byte) 8));
+            ValueAnimator valueAnimator = this.j0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.j0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(m93.f);
+            ofFloat.start();
+            this.g0 = false;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // g14
+    public final void f() {
+        super/*o00*/.dismiss();
+    }
+
+    @Override // g14
+    public final void g() {
+        super.g();
+        p94 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.k0.W.e);
         }
     }
 
-    @Override // ni9
-    public final void u0(RecyclerView recyclerView, zi9 zi9Var, int i) {
-        switch (this.U) {
-            case 0:
-                w32 w32Var = new w32(this, recyclerView.getContext());
-                w32Var.a = i;
-                v0(w32Var);
-                break;
-            case 1:
-                q42 q42Var = new q42(this, recyclerView.getContext());
-                q42Var.a = i;
-                v0(q42Var);
-                break;
-            case 2:
-                x52 x52Var = new x52(this, recyclerView.getContext());
-                x52Var.a = i;
-                v0(x52Var);
-                break;
-            case 3:
-                g82 g82Var = new g82(this, recyclerView.getContext());
-                g82Var.a = i;
-                v0(g82Var);
-                break;
-            default:
-                r82 r82Var = new r82(this, recyclerView.getContext());
-                r82Var.a = i;
-                v0(r82Var);
-                break;
+    @Override // g14
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.k0.n1;
+        if (eVar instanceof yx1) {
+            yx1.L6(menu, ((yx1) eVar).h, true, true, true, true);
         }
     }
 
-    @Override // cc6
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        switch (this.U) {
-            case 2:
-                super.y0(zi9Var, iArr);
-                iArr[1] = Math.max(iArr[1], ((c62) this.V).g0.getHeight());
-                break;
-            default:
-                super.y0(zi9Var, iArr);
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a52 a52Var = this.k0;
+        x32 x32Var = a52Var.Q1;
+        if (!a52Var.D2) {
+            if (motionEvent.getX() <= x32Var.getEditText().getLeft() || motionEvent.getX() >= x32Var.getEditText().getRight() || motionEvent.getY() <= x32Var.getEditText().getTop() || motionEvent.getY() >= x32Var.getEditText().getBottom()) {
+                a52Var.A0(x32Var.getEditText(), false);
+            } else {
+                a52Var.A0(x32Var.getEditText(), true);
+            }
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x32(i22 i22Var, int i, bi9 bi9Var, byte b) {
-        super(i, 0, bi9Var);
-        this.U = b;
-        this.V = i22Var;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.k0.l1();
+    }
+
+    @Override // g14
+    public final void r() {
+        this.k0.i1();
+    }
+
+    @Override // g14
+    public final void t(int i, int i2) {
+        a52 a52Var = this.k0;
+        u32 u32Var = a52Var.P1;
+        boolean z = false;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.g0 = false;
+        } else {
+            this.g0 = true;
+            this.h0 = getEditText().getMeasuredHeight();
+            this.i0 = getEditText().getScrollY();
+            invalidate();
+        }
+        if (!a52Var.k1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            }
+            a52Var.Z0(z);
+        }
+        a52Var.d3 = u32Var.getTop() + a52Var.r3.a + a52Var.c3;
+        u32Var.invalidate();
+        a52Var.l1();
+    }
+
+    @Override // g14
+    public final void x() {
+        this.k0.t3 = true;
     }
 }

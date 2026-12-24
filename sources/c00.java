@@ -1,399 +1,90 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.Color;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-import j$.util.Objects;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.PasscodeActivity;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class c00 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+public final class c00 {
+    public final Drawable a;
+    public final int b;
+    public final Paint c = new Paint();
+    public final Paint d = new Paint(1);
+    public final RectF e = new RectF();
+    private final Path f = new Path();
+    public final float[] g = new float[8];
+    public float h = Float.NaN;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
 
-    public /* synthetic */ c00(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public c00(int i, Drawable drawable) {
+        this.a = drawable;
+        this.b = i;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                View[] viewArr = (View[]) this.b;
-                try {
-                    boolean z = ((long) Integer.parseInt(editable.toString())) >= ((f00) obj).c2.e();
-                    viewArr[0].animate().alpha(z ? 1.0f : 0.6f).setDuration(180L).start();
-                    viewArr[0].setEnabled(z);
-                    viewArr[0].setClickable(z);
-                    break;
-                } catch (Throwable th) {
-                    zf4.g(th, true);
-                    return;
-                }
-            case 1:
-                q82 q82Var = (q82) ((o82) obj).e;
-                m82 m82Var = (m82) this.b;
-                if (m82Var.getTag() == null) {
-                    cj9 N = q82Var.L.N(q82Var.B0);
-                    if (N != null && q82Var.O != null) {
-                        for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                            editable.removeSpan(imageSpan);
-                        }
-                        sy3.l(editable, m82Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        q82Var.O.setDirection(1);
-                        q82Var.O.setDelegate(m82Var);
-                        q82Var.O.setTranslationY(N.a.getY());
-                        q82Var.O.e();
-                    }
-                    q82Var.e0 = editable;
-                    if (N != null) {
-                        q82Var.x0(q82Var.B0, N.a);
-                    }
-                    q82Var.h0();
-                    break;
-                }
-                break;
-            case 2:
-                q82 q82Var2 = (q82) ((o82) obj).e;
-                f1c f1cVar = q82Var2.L;
-                n82 n82Var = (n82) this.b;
-                View I = f1cVar.I(n82Var);
-                cj9 W = I != null ? f1cVar.W(I) : null;
-                if (W != null) {
-                    View view = W.a;
-                    int b2 = W.b();
-                    int i = b2 - q82Var2.F0;
-                    if (i >= 0 && i < q82Var2.W.length) {
-                        if (q82Var2.O != null) {
-                            for (ImageSpan imageSpan2 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                                editable.removeSpan(imageSpan2);
-                            }
-                            sy3.l(editable, n82Var.getEditField().getPaint().getFontMetricsInt(), false);
-                            float y = (view.getY() - bm.M(166.0f)) + view.getMeasuredHeight();
-                            if (y > 0.0f) {
-                                q82Var2.O.setDirection(0);
-                                q82Var2.O.setTranslationY(y);
-                            } else {
-                                q82Var2.O.setDirection(1);
-                                q82Var2.O.setTranslationY(view.getY());
-                            }
-                            q82Var2.O.setDelegate(n82Var);
-                            q82Var2.O.e();
-                        }
-                        q82Var2.W[i] = editable;
-                        q82Var2.x0(b2, n82Var);
-                        q82Var2.h0();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                ((String[]) this.b)[0] = editable.toString();
-                ((uo0) obj).run();
-                break;
-            case 4:
-                ap2 ap2Var = (ap2) obj;
-                dp2 dp2Var = ap2Var.f;
-                if (!ap2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
-                    int b3 = u7f.b(Integer.parseInt(editable.toString()), 0, xw7.d4);
-                    byte b4 = ap2Var.d;
-                    int argb = b4 != 1 ? b4 != 2 ? Color.argb(Color.alpha(dp2Var.l1), b3, Color.green(dp2Var.l1), Color.blue(dp2Var.l1)) : Color.argb(Color.alpha(dp2Var.l1), Color.red(dp2Var.l1), Color.green(dp2Var.l1), b3) : Color.argb(Color.alpha(dp2Var.l1), Color.red(dp2Var.l1), b3, Color.blue(dp2Var.l1));
-                    int i2 = dp2.p1;
-                    dp2Var.A0(argb, 5);
-                    break;
-                }
-                break;
-            case 5:
-                break;
-            case 6:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (passcodeActivity.y == 1 && !passcodeActivity.F) {
-                    if (TextUtils.isEmpty(editable) && passcodeActivity.s.getVisibility() != 8) {
-                        if (((AtomicBoolean) this.b).get()) {
-                            passcodeActivity.s.callOnClick();
-                        }
-                        bm.X3(passcodeActivity.s, false, 0.1f, true, true);
-                        break;
-                    } else if (!TextUtils.isEmpty(editable) && passcodeActivity.s.getVisibility() != 0) {
-                        bm.X3(passcodeActivity.s, true, 0.1f, true, true);
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                js8 js8Var = ((hs8) obj).d;
-                es8 es8Var = (es8) this.b;
-                if (es8Var.getTag() == null) {
-                    cj9 N2 = js8Var.c.N(js8Var.j0);
-                    if (N2 != null && js8Var.R != null) {
-                        for (ImageSpan imageSpan3 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                            editable.removeSpan(imageSpan3);
-                        }
-                        sy3.l(editable, es8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        js8Var.R.setDirection(1);
-                        js8Var.R.setDelegate(es8Var);
-                        js8Var.R.setTranslationY(N2.a.getY());
-                        js8Var.R.e();
-                    }
-                    js8Var.F = editable;
-                    if (N2 != null) {
-                        js8Var.u0(js8Var.j0, N2.a);
-                    }
-                    js8Var.k0();
-                    break;
-                }
-                break;
-            case 8:
-                js8 js8Var2 = ((hs8) obj).d;
-                fs8 fs8Var = (fs8) this.b;
-                if (fs8Var.getTag() == null) {
-                    cj9 N3 = js8Var2.c.N(js8Var2.j0);
-                    if (N3 != null && js8Var2.R != null) {
-                        for (ImageSpan imageSpan4 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                            editable.removeSpan(imageSpan4);
-                        }
-                        sy3.l(editable, fs8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        js8Var2.R.setDirection(1);
-                        js8Var2.R.setDelegate(fs8Var);
-                        js8Var2.R.setTranslationY(N3.a.getY());
-                        js8Var2.R.e();
-                    }
-                    js8Var2.G = editable;
-                    if (N3 != null) {
-                        js8Var2.u0(js8Var2.k0, N3.a);
-                    }
-                    js8Var2.k0();
-                    break;
-                }
-                break;
-            case 9:
-                js8 js8Var3 = ((hs8) obj).d;
-                f1c f1cVar2 = js8Var3.c;
-                gs8 gs8Var = (gs8) this.b;
-                View I2 = f1cVar2.I(gs8Var);
-                cj9 W2 = I2 != null ? f1cVar2.W(I2) : null;
-                if (W2 != null) {
-                    View view2 = W2.a;
-                    int b5 = W2.b() - js8Var3.o0;
-                    if (b5 >= 0 && b5 < js8Var3.w.length) {
-                        if (js8Var3.R != null) {
-                            for (ImageSpan imageSpan5 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                                editable.removeSpan(imageSpan5);
-                            }
-                            sy3.l(editable, gs8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                            float y2 = (view2.getY() - bm.M(166.0f)) + view2.getMeasuredHeight();
-                            if (y2 > 0.0f) {
-                                js8Var3.R.setDirection(0);
-                                js8Var3.R.setTranslationY(y2);
-                            } else {
-                                js8Var3.R.setDirection(1);
-                                js8Var3.R.setTranslationY(view2.getY());
-                            }
-                            js8Var3.R.setDelegate(gs8Var);
-                            js8Var3.R.e();
-                        }
-                        js8Var3.w[b5] = editable;
-                        js8Var3.u0(b5, gs8Var);
-                        js8Var3.k0();
-                        break;
-                    }
-                }
-                break;
-            case 10:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                if (((TextView) this.b).getAlpha() > 0.0f) {
-                    bm.r(runnableArr[0]);
-                    bm.g3(runnableArr[0]);
-                    break;
-                }
-                break;
-            case 11:
-                ((String[]) this.b)[0] = editable.toString();
-                ((c64) obj).g3.O(true);
-                break;
-            case 12:
-                ((String[]) this.b)[0] = editable.toString();
-                ((c64) obj).g3.O(true);
-                break;
-            case 13:
-                ((String[]) this.b)[0] = editable.toString();
-                ((c64) obj).g3.O(true);
-                break;
-            default:
-                ((ijb) this.b).run();
-                vkb vkbVar = (vkb) obj;
-                bx3 bx3Var = vkbVar.P1;
-                if (!vkbVar.T1) {
-                    if (!vkbVar.U1 || editable == null) {
-                        vkbVar.U0(editable != null ? editable.toString() : null);
-                        break;
-                    } else {
-                        String substring = editable.toString().substring(8);
-                        vkbVar.T1 = true;
-                        bx3Var.d.setText(substring);
-                        ax3 ax3Var = bx3Var.d;
-                        ax3Var.setSelection(0, ax3Var.getText().length());
-                        vkbVar.T1 = false;
-                        vkbVar.U1 = false;
-                        vkbVar.U0(substring);
-                        break;
-                    }
-                }
-                break;
+    public final void a(Canvas canvas, p00 p00Var) {
+        float M = cn.M(12.0f) * p00Var.v;
+        float M2 = cn.M(45.0f) + p00Var.e;
+        if (M < 1.0f) {
+            canvas.clipRect(p00Var.h, p00Var.u, p00Var.i, M2);
+            return;
+        }
+        float f = this.h;
+        float f2 = p00Var.u;
+        if (f != f2 || this.i != M || this.j != p00Var.h || this.k != p00Var.i || this.l != M2) {
+            this.h = f2;
+            this.i = M;
+            this.j = p00Var.h;
+            this.k = p00Var.i;
+            this.l = M2;
+            this.f.rewind();
+            float f3 = p00Var.h;
+            float f4 = p00Var.u;
+            float f5 = p00Var.i;
+            RectF rectF = this.e;
+            rectF.set(f3, f4, f5, M2);
+            float[] fArr = this.g;
+            fArr[3] = M;
+            fArr[2] = M;
+            fArr[1] = M;
+            fArr[0] = M;
+            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
+        }
+        canvas.clipPath(this.f);
+    }
+
+    public final void b(Canvas canvas, p00 p00Var, int i, int i2) {
+        Drawable drawable = this.a;
+        drawable.setAlpha(j38.d4);
+        int i3 = this.b;
+        drawable.setBounds(0, i2 - i3, i, dg9.w(45.0f, p00Var.e, i3));
+        drawable.draw(canvas);
+        if (p00Var.v < 1.0f) {
+            int i4 = p00Var.w;
+            Paint paint = this.c;
+            paint.setColor(i4);
+            paint.setAlpha((int) ((1.0f - p00Var.v) * Color.alpha(p00Var.w)));
+            int M = cn.M(24.0f);
+            float f = i2;
+            float f2 = i2 + M;
+            canvas.drawRect(p00Var.h, f, r10 + M, f2, paint);
+            canvas.drawRect(r8 - M, f, p00Var.i, f2, paint);
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 4:
-                this.b = charSequence.toString();
-                break;
-            case 5:
-                EditText editText = (EditText) this.b;
-                editText.post(new sz5(this, editText, (AtomicReference) this.c, (byte) 26));
-                break;
+    public final void c(Canvas canvas, p00 p00Var, int i, int i2, float f, float f2, float f3, float f4) {
+        if (f3 <= f || f4 <= f2) {
+            return;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int i4;
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-                break;
-            default:
-                vkb vkbVar = (vkb) this.c;
-                if (!vkbVar.T1) {
-                    boolean z = false;
-                    if (charSequence != null && i == 8 && charSequence.subSequence(0, i).toString().equals("https://") && charSequence.length() >= (i4 = i3 + i) && charSequence.subSequence(i, i4).toString().startsWith("https://")) {
-                        z = true;
-                    }
-                    vkbVar.U1 = z;
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ c00(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public c00(ap2 ap2Var) {
-        this.a = (byte) 4;
-        this.c = ap2Var;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void A(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void B(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void h(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void i(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void j(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void k(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void l(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void m(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void n(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void o(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void p(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void q(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void r(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void s(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void t(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void u(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void v(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void w(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void x(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void y(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void z(int i, int i2, int i3, CharSequence charSequence) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        b(canvas, p00Var, i, i2);
+        canvas.restore();
     }
 }

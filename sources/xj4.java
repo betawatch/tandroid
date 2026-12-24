@@ -1,23 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface xj4 {
-    void A(int i);
+import org.telegram.tgnet.TLRPC;
 
-    void Z(int i, int i2);
-
-    void a(float f);
-
-    boolean b();
-
-    int c0(int i);
-
-    void e();
-
-    void e0(yj4 yj4Var, boolean z);
-
-    boolean h(ak4 ak4Var);
-
-    boolean y();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class xj4 {
+    public int a;
+    public long b;
+    public int c;
+    public int d;
+    public long e;
+    public TLRPC.TL_upload_file f;
+    public TLRPC.TL_upload_webFile g;
+    public TLRPC.TL_upload_cdnFile h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public Runnable l;
 }

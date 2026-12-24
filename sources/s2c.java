@@ -1,45 +1,185 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class s2c extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ k3c e;
+public final class s2c extends FrameLayout {
+    public final TableRow H;
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final yg0 f;
+    public final yg0 h;
+    public final h8c n;
+    public final Paint r;
+    private final Path s;
+    public final RectF w;
+    public final FrameLayout x;
+    public final FrameLayout y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public s2c(k3c k3cVar, boolean z, int i, int i2, boolean z2) {
-        this.e = k3cVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public s2c(Context context, h8c h8cVar) {
+        super(context);
+        float f;
+        int i;
+        float f2;
+        int i2;
+        boolean z;
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = new Path();
+        this.w = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        this.n = h8cVar;
+        TextView b = b(xo6.M0(2131753478, null), false);
+        TextView b2 = b(xo6.M0(2131753134, null), false);
+        TextView b3 = b(xo6.M0(2131753456, null), false);
+        TextView b4 = b(xo6.M0(2131753277, null), false);
+        TextView b5 = b(xo6.M0(2131753495, null), false);
+        TextView b6 = b(null, true);
+        this.a = b6;
+        TextView b7 = b(null, true);
+        this.b = b7;
+        TextView b8 = b(null, false);
+        this.c = b8;
+        TextView b9 = b(null, true);
+        this.d = b9;
+        TextView b10 = b(null, false);
+        this.e = b10;
+        yg0 yg0Var = new yg0(context);
+        this.f = yg0Var;
+        yg0Var.setRoundRadius(cn.M(12.0f));
+        yg0 yg0Var2 = new yg0(context);
+        this.h = yg0Var2;
+        yg0Var2.setRoundRadius(cn.M(12.0f));
+        TableRow tableRow = new TableRow(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        boolean z2 = xo6.a0;
+        if (z2) {
+            i = 5;
+            f = 0.0f;
+        } else {
+            f = 12.0f;
+            i = 3;
+        }
+        frameLayout.addView(yg0Var, mgf.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
+        boolean z3 = xo6.a0;
+        frameLayout.addView(b6, mgf.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, xo6.a0 ? 1.0f : 0.0f);
+        layoutParams.gravity = 16;
+        if (xo6.a0) {
+            tableRow.addView(frameLayout, layoutParams);
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+            tableRow.addView(frameLayout, layoutParams);
+        }
+        frameLayout.setPadding(0, cn.M(6.0f), 0, cn.M(6.0f));
+        TableRow tableRow2 = new TableRow(context);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.y = frameLayout2;
+        boolean z4 = xo6.a0;
+        if (z4) {
+            i2 = 5;
+            f2 = 0.0f;
+        } else {
+            f2 = 12.0f;
+            i2 = 3;
+        }
+        frameLayout2.addView(yg0Var2, mgf.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
+        boolean z5 = xo6.a0;
+        frameLayout2.addView(b7, mgf.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
+        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, xo6.a0 ? 1.0f : 0.0f);
+        layoutParams2.gravity = 16;
+        if (xo6.a0) {
+            tableRow2.addView(frameLayout2, layoutParams2);
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+            tableRow2.addView(frameLayout2, layoutParams2);
+        }
+        frameLayout2.setPadding(0, cn.M(6.0f), 0, cn.M(6.0f));
+        TableRow tableRow3 = new TableRow(context);
+        if (xo6.a0) {
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow4 = new TableRow(context);
+        this.H = tableRow4;
+        if (xo6.a0) {
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow5 = new TableRow(context);
+        if (xo6.a0) {
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2));
+        }
+        q2c q2cVar = new q2c(this, context, h8cVar);
+        q2cVar.addView(tableRow);
+        q2cVar.addView(tableRow2);
+        q2cVar.addView(tableRow3);
+        q2cVar.addView(tableRow4);
+        q2cVar.addView(tableRow5);
+        if (xo6.a0) {
+            z = true;
+            q2cVar.setColumnShrinkable(0, true);
+        } else {
+            z = true;
+            q2cVar.setColumnShrinkable(1, true);
+        }
+        addView(q2cVar, mgf.c(-2.0f, -1));
+        q2cVar.setOutlineProvider(new tk((byte) 16));
+        q2cVar.setClipToOutline(z);
+        setPaddingRelative(cn.M(14.0f), cn.M(18.0f), cn.M(14.0f), 0);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        k3c k3cVar = this.e;
-        k3cVar.t1 = null;
-        FrameLayout[] frameLayoutArr = k3cVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (!this.a) {
-            frameLayoutArr[i].setVisibility(4);
-        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-            frameLayoutArr[z ? 1 : 0].setVisibility(4);
+    public final TextView b(String str, boolean z) {
+        TextView textView;
+        int i;
+        h8c h8cVar = this.n;
+        if (z) {
+            textView = new vj6(getContext(), h8cVar);
+            n9c.G(textView, l8c.D6, h8cVar);
+            i = l8c.g5;
+        } else {
+            textView = new TextView(getContext());
+            i = l8c.d5;
         }
-        byte b = k3cVar.b;
-        if (b == 1 || b == 2) {
-            k3cVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
-        } else if (i == 1) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+        n9c.X(textView, i, h8cVar);
+        textView.setTextSize(1, 14.0f);
+        if (!z) {
+            textView.setGravity(xo6.a0 ? 5 : 3);
         }
+        if (str == null) {
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setPadding(cn.M(14.0f), 0, cn.M(14.0f), 0);
+            return textView;
+        }
+        textView.setTypeface(cn.o());
+        textView.setText(str);
+        n9c.h(l8c.Y6, h8cVar, textView);
+        textView.setPadding(cn.M(xo6.a0 ? 32.0f : 12.0f), cn.M(11.0f), cn.M(xo6.a0 ? 12.0f : 32.0f), cn.M(11.0f));
+        return textView;
     }
 }

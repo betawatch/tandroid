@@ -1,119 +1,78 @@
 // default package
 
-import j$.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class pt extends nxa implements Map, j$.util.Map {
-    public lt d;
-    public nt e;
-    public jt f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class pt extends LinearLayout implements e8c {
+    public static final /* synthetic */ int h = 0;
+    public Paint a;
+    public Paint b;
+    public ot c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int v0 = l8c.v0(null, l8c.A6, false);
+        int i = l8c.C6;
+        textView.setTextColor(or2.f(f, v0, l8c.v0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(or2.f(f, or2.p(l8c.v0(null, l8c.G6, false), 63), l8c.v0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, cn.M(cn.V1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Set entrySet() {
-        lt ltVar = this.d;
-        if (ltVar != null) {
-            return ltVar;
-        }
-        lt ltVar2 = new lt(this, (byte) 0);
-        this.d = ltVar2;
-        return ltVar2;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    public final boolean j(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!super.containsKey(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            super.remove(it.next());
-        }
-        return i != this.c;
-    }
-
-    @Override // java.util.Map
-    public final Set keySet() {
-        nt ntVar = this.e;
-        if (ntVar != null) {
-            return ntVar;
-        }
-        nt ntVar2 = new nt(this);
-        this.e = ntVar2;
-        return ntVar2;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
-        }
-        if (this.c != i) {
-            vg.b();
+    public final void b(boolean z, boolean z2) {
+        float f = z ? 1.0f : 0.0f;
+        float f2 = this.e;
+        if (f == f2 && z2) {
             return;
         }
-        for (Map.Entry entry : map.entrySet()) {
-            put(entry.getKey(), entry.getValue());
+        if (!z2) {
+            a(f);
+            return;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+        duration.setInterpolator(zz3.e);
+        duration.addUpdateListener(new f0(this, (byte) 8));
+        duration.start();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = cn.P;
+        ot otVar = this.c;
+        rectF.set(otVar.getLeft() + strokeWidth, otVar.getTop() + strokeWidth, otVar.getRight() - strokeWidth, otVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), paint);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            if (!this.f || this.d == null) {
+                return;
+            }
+            a(this.e);
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Collection values() {
-        jt jtVar = this.f;
-        if (jtVar != null) {
-            return jtVar;
-        }
-        jt jtVar2 = new jt(this);
-        this.f = jtVar2;
-        return jtVar2;
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ea extends c4 {
     public final long a;
@@ -12,8 +12,8 @@ public final class ea extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final ql6 f = new ql6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ea> CREATOR = new nzd((byte) 8);
+    public static final sr6 f = new sr6("AdBreakStatus", null);
+    public static final Parcelable.Creator<ea> CREATOR = new z8e((byte) 8);
 
     public ea(long j, long j2, String str, String str2, long j3) {
         this.a = j;
@@ -31,7 +31,7 @@ public final class ea extends c4 {
             return false;
         }
         ea eaVar = (ea) obj;
-        return this.a == eaVar.a && this.b == eaVar.b && af1.d(this.c, eaVar.c) && af1.d(this.d, eaVar.d) && this.e == eaVar.e;
+        return this.a == eaVar.a && this.b == eaVar.b && vg1.d(this.c, eaVar.c) && vg1.d(this.d, eaVar.d) && this.e == eaVar.e;
     }
 
     public final int hashCode() {
@@ -40,15 +40,15 @@ public final class ea extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 8);
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        vcf.q(parcel, 3, 8);
+        umf.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        vcf.l(parcel, 4, this.c);
-        vcf.l(parcel, 5, this.d);
-        vcf.q(parcel, 6, 8);
+        umf.l(parcel, 4, this.c);
+        umf.l(parcel, 5, this.d);
+        umf.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        vcf.s(parcel, r);
+        umf.s(parcel, r);
     }
 }

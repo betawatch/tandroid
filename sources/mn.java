@@ -1,34 +1,61 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tlgen.TLMethod_messages_getCustomEmojiDocuments;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mn {
-    public final StaticLayout a;
-    public final int b;
-    public final RectF c;
-    public final boolean d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final long j;
-    public final long k;
+public final /* synthetic */ class mn implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nn b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ TLObject d;
 
-    public mn(StaticLayout staticLayout, int i, RectF rectF, boolean z, float f, float f2, float f3, float f4, float f5, long j, long j2) {
-        this.a = staticLayout;
-        this.b = i;
-        this.c = rectF;
-        this.d = z;
-        this.e = f;
-        this.f = f2;
-        this.g = f3;
-        this.h = f4;
-        this.i = f5;
-        this.j = j;
-        this.k = j2;
+    public /* synthetic */ mn(nn nnVar, ArrayList arrayList, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = nnVar;
+        this.c = arrayList;
+        this.d = tLObject;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        ArrayList arrayList = this.c;
+        nn nnVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                cn.g3(new mn(nnVar, arrayList, tLObject, b2));
+                break;
+            default:
+                int i = nnVar.e;
+                HashSet hashSet = new HashSet(arrayList);
+                if (tLObject instanceof Vector) {
+                    ArrayList arrayList2 = ((Vector) tLObject).objects;
+                    et7.a0(i).a.b(new jn(nnVar, arrayList2, b2));
+                    nnVar.d(arrayList2);
+                    byte b3 = 0;
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
+                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
+                        }
+                    }
+                    if (!hashSet.isEmpty()) {
+                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
+                        TLMethod_messages_getCustomEmojiDocuments tLMethod_messages_getCustomEmojiDocuments = new TLMethod_messages_getCustomEmojiDocuments();
+                        tLMethod_messages_getCustomEmojiDocuments.document_id = arrayList3;
+                        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getCustomEmojiDocuments, new ln(nnVar, arrayList3, b3));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

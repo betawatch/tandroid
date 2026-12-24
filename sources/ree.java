@@ -1,26 +1,235 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.Set;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ree extends c4 {
-    public static final Parcelable.Creator<ree> CREATOR = new u8e((byte) 24);
-    public final int a;
-    public final n8e b;
+public final class ree extends mce {
+    public static final ree y;
+    public final transient oae x;
 
-    public ree(int i, n8e n8eVar) {
-        this.a = i;
-        this.b = n8eVar;
+    static {
+        u8e u8eVar = oae.n;
+        y = new ree(gee.w, ude.b);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.k(parcel, 3, this.b, i);
-        vcf.s(parcel, r);
+    public ree(oae oaeVar, Comparator comparator) {
+        super(comparator);
+        this.x = oaeVar;
+    }
+
+    @Override // dbe
+    public final oae A() {
+        return this.x;
+    }
+
+    public final int F(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        return binarySearch >= 0 ? z ? binarySearch + 1 : binarySearch : ~binarySearch;
+    }
+
+    public final int G(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        return binarySearch >= 0 ? z ? binarySearch : binarySearch + 1 : ~binarySearch;
+    }
+
+    public final ree H(int i, int i2) {
+        oae oaeVar = this.x;
+        if (i == 0) {
+            if (i2 == oaeVar.size()) {
+                return this;
+            }
+            i = 0;
+        }
+        Comparator comparator = this.s;
+        return i < i2 ? new ree(oaeVar.subList(i, i2), comparator) : mce.E(comparator);
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object ceiling(Object obj) {
+        int G = G(obj, true);
+        oae oaeVar = this.x;
+        if (G == oaeVar.size()) {
+            return null;
+        }
+        return oaeVar.get(G);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            try {
+                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        if (collection instanceof tde) {
+            collection = ((tde) collection).zza();
+        }
+        Comparator comparator = this.s;
+        if (!muf.a(comparator, collection) || collection.size() <= 1) {
+            return super.containsAll(collection);
+        }
+        u8e listIterator = this.x.listIterator(0);
+        Iterator it = collection.iterator();
+        if (listIterator.hasNext()) {
+            Object next = it.next();
+            Object next2 = listIterator.next();
+            while (true) {
+                try {
+                    int compare = comparator.compare(next2, next);
+                    if (compare >= 0) {
+                        if (compare != 0) {
+                            break;
+                        }
+                        if (!it.hasNext()) {
+                            return true;
+                        }
+                        next = it.next();
+                    } else {
+                        if (!listIterator.hasNext()) {
+                            break;
+                        }
+                        next2 = listIterator.next();
+                    }
+                } catch (ClassCastException | NullPointerException unused) {
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.NavigableSet
+    public final Iterator descendingIterator() {
+        return this.x.y().listIterator(0);
+    }
+
+    @Override // dbe, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            oae oaeVar = this.x;
+            if (oaeVar.size() == set.size()) {
+                if (isEmpty()) {
+                    return true;
+                }
+                Comparator comparator = this.s;
+                if (!muf.a(comparator, set)) {
+                    return containsAll(set);
+                }
+                Iterator it = set.iterator();
+                try {
+                    u8e listIterator = oaeVar.listIterator(0);
+                    while (listIterator.hasNext()) {
+                        Object next = listIterator.next();
+                        Object next2 = it.next();
+                        if (next2 != null && comparator.compare(next, next2) == 0) {
+                        }
+                    }
+                    return true;
+                } catch (ClassCastException | NoSuchElementException unused) {
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // mce, java.util.SortedSet
+    public final Object first() {
+        if (!isEmpty()) {
+            return this.x.get(0);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object floor(Object obj) {
+        int F = F(obj, true) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object higher(Object obj) {
+        int G = G(obj, false);
+        oae oaeVar = this.x;
+        if (G == oaeVar.size()) {
+            return null;
+        }
+        return oaeVar.get(G);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet
+    public final /* synthetic */ Iterator iterator() {
+        return this.x.listIterator(0);
+    }
+
+    @Override // mce, java.util.SortedSet
+    public final Object last() {
+        if (isEmpty()) {
+            ff5.o();
+            return null;
+        }
+        return this.x.get(r1.size() - 1);
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object lower(Object obj) {
+        int F = F(obj, false) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override // esd
+    public final int p(Object[] objArr) {
+        return this.x.p(objArr);
+    }
+
+    @Override // esd
+    public final int q() {
+        return this.x.q();
+    }
+
+    @Override // esd
+    public final int s() {
+        return this.x.s();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.x.size();
+    }
+
+    @Override // esd
+    public final fvc u() {
+        return this.x.listIterator(0);
+    }
+
+    @Override // esd
+    public final Object[] v() {
+        return this.x.v();
     }
 }

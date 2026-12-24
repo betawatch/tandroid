@@ -1,49 +1,14 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class y2c extends kn8 {
-    public final /* synthetic */ xv6 a;
-    public final /* synthetic */ z2c b;
+public final class y2c {
+    public final e3c a;
+    public final g3c b;
+    public boolean c = true;
 
-    public y2c(z2c z2cVar, xv6 xv6Var) {
-        this.b = z2cVar;
-        this.a = xv6Var;
-    }
-
-    @Override // kn8, qn8
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        k3c k3cVar = this.b.a;
-        xv6 xv6Var = this.a;
-        if (xv6Var.h != null) {
-            File file = new File(uf4.B(4), Utilities.b.nextInt() + ".jpg");
-            Point f1 = bm.f1();
-            Bitmap H = fu5.H(xv6Var.h, null, (float) f1.x, (float) f1.y, true);
-            try {
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-            File file2 = new File(xv6Var.h);
-            k3cVar.D1 = new lad(file2, file2, "");
-            k3cVar.E1 = H;
-            k3cVar.d2 = 0;
-            k3cVar.z0.requestLayout();
-            k3cVar.h1(false);
-            k3cVar.y1 = null;
-            k3cVar.o1();
-        }
-    }
-
-    @Override // kn8, qn8
-    public final boolean y() {
-        return false;
+    public y2c(e3c e3cVar, g3c g3cVar) {
+        this.a = e3cVar;
+        this.b = g3cVar;
     }
 }

@@ -1,24 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class n4c extends c4 {
-    public static final Parcelable.Creator<n4c> CREATOR = new t0f(23);
-    public long a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class n4c {
+    public final File a;
     public long b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public TLRPC.InputFile f;
+    public TLRPC.InputEncryptedFile g;
+    public byte[] h;
+    public byte[] i;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        long j = this.a;
-        vcf.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        vcf.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        vcf.s(parcel, r);
+    public n4c(File file) {
+        this.a = file;
     }
 }

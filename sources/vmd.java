@@ -1,62 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vmd extends k65 {
-    public final Bundle F;
+public class vmd {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public vmd(eh4 eh4Var, q65 q65Var, r65 r65Var, Context context, Looper looper) {
-        super(xw7.p3, eh4Var, q65Var, r65Var, context, looper);
-        this.F = new Bundle();
-    }
-
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public vmd(String str) {
+        if (!zpf.a(str)) {
+            wo6.j("'name' is not a valid token.");
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        return queryLocalInterface instanceof pnd ? (pnd) queryLocalInterface : new pnd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+        this.a = str;
+        this.b = new LinkedHashMap();
     }
 
-    @Override // rh0
-    public final vb4[] f() {
-        return gxd.b;
-    }
-
-    @Override // rh0
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

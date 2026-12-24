@@ -1,33 +1,9 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gz7 implements qh9, vd {
-    public final /* synthetic */ NotificationsSettingsActivity a;
-
-    public /* synthetic */ gz7(NotificationsSettingsActivity notificationsSettingsActivity) {
-        this.a = notificationsSettingsActivity;
-    }
-
-    @Override // qh9
-    public final void f(float f, float f2, int i, View view) {
-        this.a.A0(f, i, view);
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        this.a.C0();
-    }
-
-    @Override // qh9
-    public final boolean v(View view) {
-        return false;
-    }
-
-    @Override // qh9
-    public final void s(View view, float f, float f2) {
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface gz7 extends fz7 {
+    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
 }

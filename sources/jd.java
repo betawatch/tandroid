@@ -1,148 +1,91 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.UsersSelectActivity;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RuntimeShader;
+import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jd extends ScrollView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class jd implements rjd {
+    public final Paint a;
+    public final RuntimeShader b;
+    public final ova c;
+    public final float[] d;
+    public final Matrix e;
+    public final Matrix f;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jd(Context context, lf5 lf5Var) {
-        super(context, null, 0, R.style.scrollbarShapeStyle);
-        this.a = (byte) 2;
-        this.b = lf5Var;
+    public jd(String str) {
+        Paint paint = new Paint();
+        this.a = paint;
+        this.c = new ova(Shader.TileMode.REPEAT);
+        this.d = new float[4];
+        this.e = new Matrix();
+        this.f = new Matrix();
+        RuntimeShader b = id.b(str);
+        this.b = b;
+        paint.setShader(b);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                boolean drawChild = super.drawChild(canvas, view, j);
-                BitmapDrawable[] bitmapDrawableArr = ((de) this.b).E;
-                if (bitmapDrawableArr[0].getPaint().getAlpha() != 0) {
-                    bitmapDrawableArr[0].setBounds(0, getScrollY(), getMeasuredWidth(), bm.M(3.0f) + getScrollY());
-                    bitmapDrawableArr[0].draw(canvas);
-                }
-                if (bitmapDrawableArr[1].getPaint().getAlpha() != 0) {
-                    bitmapDrawableArr[1].setBounds(0, (getMeasuredHeight() + getScrollY()) - bm.M(3.0f), getMeasuredWidth(), getMeasuredHeight() + getScrollY());
-                    bitmapDrawableArr[1].draw(canvas);
-                }
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final void a(Canvas canvas, fjd fjdVar) {
+        int i = fjdVar.a;
+        Paint paint = this.a;
+        if (i >= 255) {
+            paint.setXfermode(pd.a);
+            paint.setAlpha(j38.d4);
+        } else {
+            paint.setXfermode(null);
+            paint.setAlpha(fjdVar.a);
+        }
+        canvas.drawRect(fjdVar.b, paint);
+    }
+
+    public final boolean b(fjd fjdVar) {
+        boolean z = this.h;
+        Matrix matrix = this.f;
+        if (z && matrix.equals(fjdVar.c)) {
+            return false;
+        }
+        this.h = true;
+        matrix.set(fjdVar.c);
+        return true;
+    }
+
+    public final void c(String str, ova ovaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (ovaVar.c(bitmap) || z) {
+            ovaVar.d.setLocalMatrix(matrix);
+            this.b.setInputBuffer(str, ovaVar.d);
         }
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(((lf5) obj).getMeasuredWidth(), getMeasuredHeight());
-                break;
-            case 3:
-                k06 k06Var = (k06) obj;
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (bm.S1() || size2 > size) {
-                    M = bm.M(144.0f);
-                    k06Var.i2 = M;
-                } else {
-                    M = bm.M(56.0f);
-                    k06Var.i2 = M;
+    public final void d(fjd fjdVar) {
+        Bitmap bitmap = fjdVar.k;
+        Matrix matrix = fjdVar.d;
+        ova ovaVar = this.c;
+        boolean c = ovaVar.c(bitmap);
+        Matrix matrix2 = this.e;
+        if (c || !matrix2.equals(matrix)) {
+            matrix2.set(matrix);
+            ovaVar.d.setLocalMatrix(matrix);
+            float[] fArr = this.d;
+            ova.d(matrix, fArr);
+            boolean z = false;
+            if (ova.a(fArr[0]) && ova.a(fArr[1])) {
+                z = true;
+            }
+            if (ovaVar.c != z) {
+                ovaVar.c = z;
+                BitmapShader bitmapShader = ovaVar.d;
+                if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
+                    bitmapShader.setFilterMode(z ? 1 : 2);
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-                break;
-            case 4:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 5:
-                ((jb8) obj).t0 = View.MeasureSpec.getSize(i2) - bm.M(30.0f);
-                super.onMeasure(i, i2);
-                break;
+            }
+            this.b.setInputBuffer("shaderPattern", ovaVar.d);
         }
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return super.onRequestFocusInDescendants(i, rect);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                ((ss0) this.b).a();
-                break;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 4:
-                int i = ((cp6) obj).a;
-                if (i == 1 || i == 2 || i == 4) {
-                    rect.bottom = bm.M(40.0f) + rect.bottom;
-                }
-                break;
-            case 5:
-                byte b2 = ((jb8) obj).J1;
-                if (b2 == 1 || b2 == 2 || b2 == 4) {
-                    rect.bottom = bm.M(40.0f) + rect.bottom;
-                }
-                break;
-            case 6:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
-                if (!usersSelectActivity.w) {
-                    rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                    rect.top = nu9.w(20.0f, usersSelectActivity.S, rect.top);
-                    rect.bottom = nu9.w(50.0f, usersSelectActivity.S, rect.bottom);
-                    break;
-                } else {
-                    usersSelectActivity.w = false;
-                    break;
-                }
-        }
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jd(Context context, ss0 ss0Var) {
-        super(context);
-        this.a = (byte) 1;
-        this.b = ss0Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jd(tw7 tw7Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = tw7Var;
     }
 }

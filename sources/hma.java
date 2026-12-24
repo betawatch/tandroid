@@ -1,89 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class hma {
-    public final ina a;
-    public final ina b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class hma extends zk9 {
+    public final /* synthetic */ ima P;
 
-    public hma(ina inaVar, ina inaVar2) {
-        inaVar.getClass();
-        inaVar2.getClass();
-        this.a = inaVar;
-        this.b = inaVar2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hma(int i, cb3 cb3Var, ima imaVar, Context context) {
+        super(1, i, cb3Var, context, false, true);
+        this.P = imaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
+    @Override // zk9
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
-    
-        if (r5.b.a(r0) != r4) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
-    
-        return r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
-    
-        if (r5.a.a(r0) != r4) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(oz2 oz2Var) {
-        gma gmaVar;
-        int i;
-        if (oz2Var instanceof gma) {
-            gmaVar = (gma) oz2Var;
-            int i2 = gmaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                gmaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = gmaVar.a;
-                i = gmaVar.c;
-                j03 j03Var = j03.a;
-                if (i != 0) {
-                    jcf.b(obj);
-                    gmaVar.c = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            jcf.b(obj);
-                            return emc.a;
-                        }
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    jcf.b(obj);
-                }
-                gmaVar.c = 2;
-            }
-        }
-        gmaVar = new gma(this, oz2Var);
-        Object obj2 = gmaVar.a;
-        i = gmaVar.c;
-        j03 j03Var2 = j03.a;
-        if (i != 0) {
-        }
-        gmaVar.c = 2;
+        lwb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, cqb.a(this.P.d.r));
     }
 }

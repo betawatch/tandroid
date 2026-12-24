@@ -1,36 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u35 b;
-    public final /* synthetic */ boolean c;
+public final class s35 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final pl2 e;
 
-    public /* synthetic */ s35(u35 u35Var, boolean z, byte b) {
-        this.a = b;
-        this.b = u35Var;
-        this.c = z;
+    public s35(String str, String str2, String str3, String str4, pl2 pl2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = pl2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        u35 u35Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    u35Var.H.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    u35Var.w.setVisibility(8);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof s35)) {
+            return false;
         }
+        s35 s35Var = (s35) obj;
+        return this.a.equals(s35Var.a) && this.b.equals(s35Var.b) && this.c.equals(s35Var.c) && this.d.equals(s35Var.d) && this.e == s35Var.e;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

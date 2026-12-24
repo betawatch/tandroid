@@ -1,37 +1,7 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class yc7 implements ph9 {
-    public final /* synthetic */ bd7 a;
-
-    public yc7(bd7 bd7Var) {
-        this.a = bd7Var;
-    }
-
-    @Override // ph9
-    public final void e(int i, View view) {
-        bd7 bd7Var = this.a;
-        if (bd7Var.a != 1 || bd7Var.r.f.size() <= 1) {
-            return;
-        }
-        int i1 = ((fc7) bd7Var.r.f.get(i)).i1();
-        boolean z = bd7Var.r.g.get(i1, false);
-        boolean z2 = !z;
-        if (bd7Var.r.g.size() == 1 && z) {
-            return;
-        }
-        hc7 hc7Var = bd7Var.r;
-        if (z) {
-            hc7Var.g.delete(i1);
-        } else {
-            hc7Var.g.put(i1, z2);
-        }
-        if (view instanceof yd2) {
-            ((yd2) view).z3(z2, z2, true);
-        }
-        bd7Var.l(true);
-    }
+public interface yc7 {
+    void a(ha7 ha7Var, int i);
 }

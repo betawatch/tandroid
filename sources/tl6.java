@@ -1,31 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tl6 implements vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp6 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 
-    public /* synthetic */ tl6(cp6 cp6Var, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class tl6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ ul6 c;
+
+    public /* synthetic */ tl6(ul6 ul6Var, float f, byte b) {
         this.a = b;
-        this.b = cp6Var;
+        this.c = ul6Var;
+        this.b = f;
     }
 
-    @Override // vd
-    public final void u(de deVar, int i) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        cp6 cp6Var = this.b;
+        float f = this.b;
+        ul6 ul6Var = this.c;
         switch (b) {
             case 0:
-                cp6Var.b[cp6Var.a].e();
-                cp6Var.H1(true, true);
+                TextView textView = ul6Var.f;
+                int v0 = l8c.v0(null, l8c.s6, false);
+                int v02 = l8c.v0(null, l8c.h6, false);
+                ul6Var.s = f;
+                textView.setTextColor(or2.f(f, v0, v02));
                 break;
             default:
-                cp6Var.o0 = true;
-                if (cp6Var.a != 0) {
-                    cp6Var.T1(0, true, null, true);
-                    break;
-                }
+                TextView textView2 = ul6Var.d;
+                int v03 = l8c.v0(null, l8c.s6, false);
+                int v04 = l8c.v0(null, l8c.h6, false);
+                ul6Var.x = f;
+                textView2.setTextColor(or2.f(f, v03, v04));
                 break;
         }
     }

@@ -1,28 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qz5 extends oc6 {
-    public final /* synthetic */ vz5 N;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qz5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rz5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qz5(vz5 vz5Var, Context context, e eVar, ry0 ry0Var, boolean z) {
-        super(context, eVar, ry0Var, false, z);
-        this.N = vz5Var;
+    public /* synthetic */ qz5(rz5 rz5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = rz5Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // oc6
-    public final void f(SpannableStringBuilder spannableStringBuilder) {
-        a06 a06Var = this.N.c;
-        iy0 iy0Var = a06Var.c;
-        int i = a06.d2;
-        b41 Q = new j41(iy0Var, a06Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                rz5 rz5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = rz5Var.h.u;
+                String str = rz5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                cn.g3(new qz5(rz5Var, j, j2, (byte) 1));
+                break;
+            default:
+                kz5 kz5Var = this.b.a;
+                j38.f(kz5Var.o).k(j38.Z1, kz5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
+        }
     }
 }

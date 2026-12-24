@@ -1,37 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ao2 implements cba {
+    public final cba a;
+    public final boolean b;
+    public boolean c;
+    public final /* synthetic */ bo2 d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ao2 extends xkc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        xkc.h(new ao2());
+    public ao2(bo2 bo2Var, cba cbaVar, boolean z) {
+        this.d = bo2Var;
+        this.a = cbaVar;
+        this.b = z;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        view.requestLayout();
+    @Override // cba
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.s != Long.MIN_VALUE) {
+            a |= 1;
+        }
+        return this.b ? (a & (-3)) | 4 : a;
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        bo2 bo2Var = new bo2(context, k0cVar, (byte) 0);
-        bo2Var.setIsSingleCell(true);
-        bo2Var.setViewType(35);
-        return bo2Var;
+    @Override // cba
+    public final void g() {
+        this.a.g();
     }
 
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
+    @Override // cba
+    public final boolean j() {
+        return !this.d.a() && this.a.j();
     }
 
-    @Override // xkc
-    public final boolean f() {
-        return false;
+    @Override // cba
+    public final int o(long j) {
+        if (this.d.a()) {
+            return -3;
+        }
+        return this.a.o(j);
+    }
+
+    @Override // cba
+    public final int r(aj4 aj4Var, bf3 bf3Var, int i) {
+        bo2 bo2Var = this.d;
+        if (bo2Var.a()) {
+            return -3;
+        }
+        boolean z = bo2Var.x;
+        cba cbaVar = this.a;
+        if (z) {
+            int r = cbaVar.r(aj4Var, bf3Var, i);
+            if (r != -5) {
+                return r;
+            }
+            bo2.g(aj4Var, bo2Var.r, bo2Var.s);
+            return -5;
+        }
+        if (this.c) {
+            bf3Var.setFlags(4);
+            return -4;
+        }
+        long v = bo2Var.v();
+        int r2 = cbaVar.r(aj4Var, bf3Var, i);
+        if (bo2Var.n != -9223372036854775807L && r2 != -3) {
+            bo2Var.n = -9223372036854775807L;
+        }
+        if (r2 == -5) {
+            bo2.g(aj4Var, bo2Var.r, bo2Var.s);
+            return -5;
+        }
+        long j = bo2Var.s;
+        if (j == Long.MIN_VALUE || ((r2 != -4 || bf3Var.e < j) && !(r2 == -3 && v == Long.MIN_VALUE && !bf3Var.d))) {
+            return r2;
+        }
+        bf3Var.clear();
+        bf3Var.setFlags(4);
+        this.c = true;
+        return -4;
     }
 }

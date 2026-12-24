@@ -1,48 +1,55 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class kdd {
-    public static final boolean a;
-    public static final WeakHashMap b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class kdd extends oz7 {
+    public final /* synthetic */ ViewGroup V1;
+    public final /* synthetic */ View[] W1;
+    public final /* synthetic */ Context X1;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kdd(Context context, ViewGroup viewGroup, h8c h8cVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, h8cVar);
+        this.V1 = viewGroup2;
+        this.W1 = viewArr;
+        this.X1 = context2;
     }
 
-    public static void a(WebView webView, String str, Set set, jdd jddVar) {
-        if (!ndd.c.b()) {
-            xhc.g("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
+    @Override // oz7, k11
+    public final void K0(float f) {
+        super.K0(f);
+        if (this.V1 instanceof z5d) {
+            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
-        pdd c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new tz0(new oq9((Object) jddVar, (byte) 15)));
     }
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    @Override // k11
+    public final boolean Q0() {
+        return !(this.V1 instanceof z5d);
     }
 
-    public static pdd c(WebView webView) {
-        if (!ndd.e.b() || !a) {
-            return new pdd(odd.a.createWebView(webView));
+    @Override // oz7
+    public final int U0() {
+        return l8c.u0(l8c.X5, this.K0);
+    }
+
+    @Override // oz7, i01, android.app.Dialog
+    public final void show() {
+        super.show();
+        if (this.V1 instanceof z5d) {
+            View[] viewArr = this.W1;
+            if (viewArr[0] == null) {
+                ana anaVar = new ana(this, this.X1);
+                viewArr[0] = anaVar;
+                this.b.addView(anaVar, 0, mgf.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.m1.setPadding(0, 0, 0, 0);
         }
-        WeakHashMap weakHashMap = b;
-        pdd pddVar = (pdd) weakHashMap.get(webView);
-        if (pddVar != null) {
-            return pddVar;
-        }
-        pdd pddVar2 = new pdd(odd.a.createWebView(webView));
-        weakHashMap.put(webView, pddVar2);
-        return pddVar2;
     }
 }

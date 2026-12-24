@@ -1,75 +1,101 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ske extends q6f {
-    private static final ske zzg;
-    private static volatile gff zzh;
-    private int zzc;
-    private vke zzd;
-    private xke zze;
-    private n8f zzf = xff.d;
+public abstract class ske extends AbstractList implements qve {
+    public boolean a;
 
-    static {
-        ske skeVar = new ske();
-        zzg = skeVar;
-        q6f.g(ske.class, skeVar);
+    public ske(boolean z) {
+        this.a = z;
     }
 
-    public static rke l() {
-        return (rke) ((m6f) zzg.d(5));
+    @Override // java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [gff, java.lang.Object] */
-    @Override // q6f
-    public final Object d(int i) {
-        gff gffVar;
-        switch (ple.a[i - 1]) {
-            case 1:
-                return new ske();
-            case 2:
-                return new rke(zzg);
-            case 3:
-                return new vff(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", lke.class});
-            case 4:
-                return zzg;
-            case 5:
-                gff gffVar2 = zzh;
-                if (gffVar2 != null) {
-                    return gffVar2;
-                }
-                synchronized (ske.class) {
-                    gff gffVar3 = zzh;
-                    gffVar = gffVar3;
-                    if (gffVar3 == null) {
-                        ?? l6fVar = new l6f();
-                        zzh = l6fVar;
-                        gffVar = l6fVar;
-                    }
-                }
-                return gffVar;
-            case 6:
-                return (byte) 1;
-            default:
-                hed.b();
-            case 7:
-                return null;
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        uod.b();
     }
 
-    public final void j(vke vkeVar) {
-        this.zzd = vkeVar;
-        this.zzc |= 1;
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        c();
+        super.clear();
     }
 
-    public final void k(ArrayList arrayList) {
-        n8f n8fVar = this.zzf;
-        if (!n8fVar.zza()) {
-            int size = n8fVar.size();
-            this.zzf = n8fVar.zza(size == 0 ? 10 : size << 1);
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        swe.a(arrayList, this.zzf);
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

@@ -1,145 +1,95 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.util.Log;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class z53 implements i63 {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z53 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+    public String b;
+    public String c;
 
-    public /* synthetic */ z53(FrameLayout frameLayout, byte b) {
+    public z53(ab7 ab7Var) {
+        this.a = (byte) 1;
+        Context context = (Context) ab7Var.b;
+        int e = bs2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+        if (e != 0) {
+            this.b = "Unity";
+            String string = context.getResources().getString(e);
+            this.c = string;
+            String i = y50.i("Unity Editor version is: ", string);
+            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                Log.v("FirebaseCrashlytics", i, null);
+                return;
+            }
+            return;
+        }
+        if (context.getAssets() != null) {
+            try {
+                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
+                if (open != null) {
+                    open.close();
+                }
+                this.b = "Flutter";
+                this.c = null;
+                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
+                    return;
+                }
+                return;
+            } catch (IOException unused) {
+            }
+        }
+        this.b = null;
+        this.c = null;
+    }
+
+    public final fi9 a() {
+        if ("first_party".equals(this.c)) {
+            wo6.j("Serialized doc id must be provided for first party products.");
+            return null;
+        }
+        if (this.b == null) {
+            wo6.j("Product id must be provided.");
+            return null;
+        }
+        if (this.c != null) {
+            return new fi9(this);
+        }
+        wo6.j("Product type must be provided.");
+        return null;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 4:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ z53(String str, String str2, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override // i63
-    public final boolean a() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                b63 b63Var = (b63) frameLayout;
-                b63Var.d.invalidate();
-                return b63Var.f.j();
-            case 1:
-                g63 g63Var = (g63) frameLayout;
-                g63Var.e.invalidate();
-                return g63Var.h.j();
-            default:
-                ri8 ri8Var = ((si8) frameLayout).a;
-                if (ri8Var == null) {
-                    return false;
-                }
-                PhotoViewer photoViewer = ((dl8) ri8Var).a;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return photoViewer.K();
+    public z53(String str, String str2) {
+        this.a = (byte) 0;
+        this.b = str;
+        this.c = str2;
+        if (str.length() > 0) {
+            return;
         }
+        wo6.j("userId should not be empty");
+        throw null;
     }
 
-    @Override // i63
-    public final void b() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((b63) frameLayout).f.o();
-                break;
-            case 1:
-                ((g63) frameLayout).h.o();
-                break;
-            default:
-                ((si8) frameLayout).b.o();
-                break;
-        }
-    }
-
-    @Override // i63
-    public final void c() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((b63) frameLayout).f.a.g(1, true);
-                break;
-            case 1:
-                ((g63) frameLayout).h.a.g(1, true);
-                break;
-            default:
-                ((si8) frameLayout).b.a.g(1, true);
-                break;
-        }
-    }
-
-    @Override // i63
-    public final boolean d() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                b63 b63Var = (b63) frameLayout;
-                y53 y53Var = b63Var.f;
-                boolean m = y53Var.m(-90.0f);
-                y53Var.i();
-                b63Var.d.invalidate();
-                return m;
-            case 1:
-                g63 g63Var = (g63) frameLayout;
-                y53 y53Var2 = g63Var.h;
-                boolean m2 = y53Var2.m(-90.0f);
-                y53Var2.i();
-                g63Var.e.invalidate();
-                return m2;
-            default:
-                ri8 ri8Var = ((si8) frameLayout).a;
-                if (ri8Var == null) {
-                    return false;
-                }
-                PhotoViewer photoViewer = ((dl8) ri8Var).a;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return photoViewer.L(-90.0f, false, null);
-        }
-    }
-
-    @Override // i63
-    public final void e() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((b63) frameLayout).f.k();
-                break;
-            case 1:
-                ((g63) frameLayout).h.k();
-                break;
-            default:
-                ((si8) frameLayout).b.k();
-                break;
-        }
-    }
-
-    @Override // i63
-    public final void f(float f) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((b63) frameLayout).f.setRotation(f);
-                break;
-            case 1:
-                ((g63) frameLayout).h.setRotation(f);
-                break;
-            default:
-                si8 si8Var = (si8) frameLayout;
-                si8Var.b.setRotation(f);
-                ri8 ri8Var = si8Var.a;
-                if (ri8Var != null) {
-                    ((dl8) ri8Var).b(false);
-                    break;
-                }
-                break;
-        }
+    public /* synthetic */ z53() {
+        this.a = (byte) 3;
     }
 }

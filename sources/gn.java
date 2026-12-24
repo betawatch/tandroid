@@ -2,64 +2,59 @@
 
 import android.os.SystemClock;
 import android.view.View;
-import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class gn {
-    public View a;
+    public final View a;
     public final Runnable b;
-    public float c;
-    public float d;
+    public int c;
+    public int d;
     public boolean e;
-    public short f;
-    public long g;
-    public final Interpolator h;
-    public boolean i;
-    public long j;
-    public float k;
+    public final short f;
+    public final m93 g;
+    public boolean h;
+    public long i;
+    public int j;
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public gn(float f, View view, long j, long j2, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public gn(View view, long j, m93 m93Var) {
+        this.f = (short) 200;
+        m93 m93Var2 = m93.f;
         this.a = view;
-        this.d = f;
-        this.c = f;
         this.f = (int) j;
-        this.g = j2;
-        this.h = interpolator;
-        this.e = false;
+        this.g = m93Var;
+        this.e = true;
     }
 
-    public final void a(boolean z) {
-        f(true, z ? 1.0f : 0.0f);
-    }
-
-    public final float b() {
-        if (this.i) {
-            return u7f.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+    public final int a(int i, boolean z) {
+        long j = this.f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z || j <= 0 || this.e) {
+            this.d = i;
+            this.c = i;
+            this.h = false;
+            this.e = false;
+        } else if (this.d != i) {
+            this.h = true;
+            this.d = i;
+            this.j = this.c;
+            this.i = elapsedRealtime;
         }
-        return 0.0f;
-    }
-
-    public final float c() {
-        if (this.i) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = u7f.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
-            if (elapsedRealtime - this.j >= this.f) {
-                float f = this.k;
-                float f2 = this.d;
-                Interpolator interpolator = this.h;
-                if (interpolator == null) {
-                    this.c = bm.V1(f, f2, a);
+        if (this.h) {
+            float a = qhf.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
+            if (elapsedRealtime - this.i >= 0) {
+                int i2 = this.j;
+                int i3 = this.d;
+                m93 m93Var = this.g;
+                if (m93Var == null) {
+                    this.c = or2.f(a, i2, i3);
                 } else {
-                    this.c = bm.V1(f, f2, interpolator.getInterpolation(a));
+                    this.c = or2.f(m93Var.getInterpolation(a), i2, i3);
                 }
             }
             if (a >= 1.0f) {
-                this.i = false;
+                this.h = false;
             } else {
                 View view = this.a;
                 if (view != null) {
@@ -74,125 +69,30 @@ public final class gn {
         return this.c;
     }
 
-    public final float d(float f) {
-        return f(false, f);
-    }
-
-    public final float e(boolean z) {
-        return f(false, z ? 1.0f : 0.0f);
-    }
-
-    public final float f(boolean z, float f) {
-        if (z || this.g <= 0 || this.e) {
-            this.d = f;
-            this.c = f;
-            this.i = false;
-            this.e = false;
-        } else if (Math.abs(this.d - f) > 1.0E-4f) {
-            this.i = true;
-            this.d = f;
-            this.k = this.c;
-            this.j = SystemClock.elapsedRealtime();
-        }
-        return c();
-    }
-
-    public final float g(boolean z, boolean z2) {
-        return f(z2, z ? 1.0f : 0.0f);
-    }
-
-    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public gn(long j, long j2, a73 a73Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.a = null;
-        this.f = (int) j;
-        this.g = j2;
-        this.h = a73Var;
-        this.e = true;
-    }
-
     public gn(View view) {
-        this.f = (short) 0;
-        this.g = 200L;
-        this.h = a73.f;
+        this.f = (short) 200;
+        this.g = m93.f;
         this.a = view;
         this.e = true;
     }
 
-    public gn(long j, View view, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
-        this.a = view;
-        this.g = j;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public gn(View view, long j, long j2, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public gn(View view, long j, m93 m93Var, int i) {
+        this.f = (short) 200;
+        m93 m93Var2 = m93.f;
         this.a = view;
         this.f = (int) j;
-        this.g = j2;
-        this.h = interpolator;
+        this.g = m93Var;
         this.e = true;
     }
 
-    public gn(Runnable runnable) {
-        this.f = (short) 0;
-        this.g = 200L;
-        this.h = a73.f;
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public gn(Runnable runnable, long j, m93 m93Var) {
+        this.f = (short) 200;
+        m93 m93Var2 = m93.f;
         this.b = runnable;
-        this.e = true;
-    }
-
-    public gn(Runnable runnable, long j, a73 a73Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.g = j;
-        this.h = a73Var;
-        this.e = true;
-    }
-
-    public gn(Runnable runnable, long j, a73 a73Var, int i) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.f = (short) 0;
-        this.g = j;
-        this.h = a73Var;
-        this.e = true;
-    }
-
-    public gn(long j, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
-        this.a = null;
-        this.g = j;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public gn(float f, Runnable runnable, long j, long j2, a73 a73Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.d = f;
-        this.c = f;
         this.f = (int) j;
-        this.g = j2;
-        this.h = a73Var;
-        this.e = false;
+        this.g = m93Var;
+        this.e = true;
     }
 }

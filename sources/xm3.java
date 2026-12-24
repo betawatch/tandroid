@@ -1,122 +1,147 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class xm3 extends FrameLayout {
-    public boolean a;
-    public final /* synthetic */ ym3 b;
+public final class xm3 extends uo9 {
+    public final /* synthetic */ byte i3;
+    public final /* synthetic */ vo3 j3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xm3(ym3 ym3Var, Context context) {
-        super(context);
-        this.b = ym3Var;
+    public /* synthetic */ xm3(vo3 vo3Var, Context context, byte b) {
+        super(context, null);
+        this.i3 = b;
+        this.j3 = vo3Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        ym3 ym3Var = this.b;
-        int size = ym3Var.N.size();
-        int i5 = ym3Var.r;
-        boolean z = i5 == 0 && ym3Var.h == 0 && pk7.u1(ym3Var.G).T.f(2305843009213693953L) != null;
-        View view = (View) getParent();
-        int i6 = view instanceof zm0 ? ((zm0) view).f3 : 0;
-        boolean z2 = ym3Var.K;
-        int paddingTop = view.getPaddingTop();
-        int paddingBottom = view.getPaddingBottom();
-        int i7 = paddingTop - i6;
-        if (i5 == 1 && size == 1 && ((wm3) ym3Var.N.get(0)).a == 19) {
-            i3 = View.MeasureSpec.getSize(i2);
-            if (i3 == 0) {
-                i3 = view.getMeasuredHeight();
-            }
-            if (i3 == 0) {
-                i3 = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
-            }
-            if (ym3Var.S.L) {
-                i3 += bm.M(81.0f);
-            }
-        } else {
-            if (size != 0 && (i7 != 0 || z)) {
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (size2 == 0) {
-                    size2 = view.getMeasuredHeight();
+    @Override // uo9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        switch (this.i3) {
+            case 1:
+                vo3 vo3Var = this.j3;
+                ArrayList arrayList = vo3Var.T;
+                arrayList.clear();
+                int i = 0;
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    dn3 dn3Var = (dn3) getChildAt(i2);
+                    int U = RecyclerView.U(dn3Var);
+                    dn3Var.b = U;
+                    boolean z = true;
+                    dn3Var.a = true;
+                    dn3Var.d = U == 0;
+                    if (U != vo3Var.H.size() - 1) {
+                        z = false;
+                    }
+                    dn3Var.c = z;
+                    arrayList.add(dn3Var);
                 }
-                if (size2 == 0) {
-                    size2 = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
-                }
-                int i8 = size2 - i6;
-                int M = bm.M(hqa.m1 ? 76.0f : 70.0f);
-                int i9 = 0;
-                for (int i10 = 0; i10 < size; i10++) {
-                    int i11 = ((wm3) ym3Var.N.get(i10)).a;
-                    ArrayList arrayList = ym3Var.N;
-                    if (i11 == 0) {
-                        if (((wm3) arrayList.get(i10)).f && !z2) {
-                            i9 += bm.M(hqa.m1 ? 86.0f : 91.0f);
-                        }
-                        i9 += M;
+                Collections.sort(arrayList, vo3Var.A0);
+                while (i < arrayList.size()) {
+                    dn3 dn3Var2 = (dn3) arrayList.get(i);
+                    int save = canvas.save();
+                    canvas.translate(dn3Var2.getX(), dn3Var2.getY());
+                    if (dn3Var2.getAlpha() != 1.0f) {
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(-cn.M(4.0f), -cn.M(4.0f), cn.M(50.0f), cn.M(50.0f), (int) (dn3Var2.getAlpha() * 255.0f), 31);
                     } else {
-                        if (((wm3) arrayList.get(i10)).a != 1) {
-                        }
-                        i9 += M;
+                        canvas2 = canvas;
                     }
+                    canvas2.scale(dn3Var2.getScaleX(), dn3Var2.getScaleY(), cn.M(14.0f), dn3Var2.getCy());
+                    dn3Var2.draw(canvas2);
+                    canvas2.restoreToCount(save);
+                    i++;
+                    canvas = canvas2;
                 }
-                int i12 = (size - 1) + i9;
-                ArrayList arrayList2 = ym3Var.d;
-                if (arrayList2 != null) {
-                    i12 = nu9.w(52.0f, (ym3Var.d.size() - 1) + (bm.M(58.0f) * arrayList2.size()), i12);
-                }
-                int i13 = z ? M + 1 : 0;
-                if (i12 < i8) {
-                    i3 = ((i8 - i12) + i13) - paddingBottom;
-                    if (i7 != 0) {
-                        i3 -= bm.m;
-                        if (!z2) {
-                            if (!ym3Var.T) {
-                                i3 -= a.getCurrentActionBarHeight();
-                                if (getParent() instanceof km3) {
-                                    i4 = ((km3) getParent()).A3;
-                                    i3 -= i4;
-                                }
-                            }
-                        }
-                        i3 -= i7;
-                    }
-                } else {
-                    int i14 = i12 - i8;
-                    if (i14 < i13) {
-                        i3 = (i13 - i14) - paddingBottom;
-                        if (i7 != 0) {
-                            i3 -= bm.m;
-                            if (!z2) {
-                                if (!ym3Var.T) {
-                                    i3 -= a.getCurrentActionBarHeight();
-                                    if (getParent() instanceof km3) {
-                                        i4 = ((km3) getParent()).A3;
-                                        i3 -= i4;
-                                    }
-                                }
-                            }
-                            i3 -= i7;
-                        }
-                    }
-                }
-            }
-            i3 = 0;
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        int i15 = i3 >= 0 ? i3 : 0;
-        if (ym3Var.T) {
-            i15 += bm.M(1000.0f);
+    }
+
+    @Override // uo9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    vo3 vo3Var = this.j3;
+                    if (vo3Var.g0 > 0.2f || vo3Var.getAlpha() == 0.0f) {
+                        return false;
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return false;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i15, TLObject.FLAG_30));
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.i3) {
+            case 0:
+                if (!this.j3.T.contains(view)) {
+                    break;
+                }
+                break;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.i3) {
+            case 0:
+                ArrayList arrayList = this.j3.f0;
+                super.onLayout(z, i, i2, i3, i4);
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    ((Runnable) arrayList.get(i5)).run();
+                }
+                arrayList.clear();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        switch (this.i3) {
+            case 1:
+                ws5 ws5Var = this.j3.N;
+                if (ws5Var != null) {
+                    ws5Var.f(true);
+                    break;
+                }
+                break;
+        }
     }
 }

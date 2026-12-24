@@ -1,13 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eo1 implements upc {
-    public /* synthetic */ eo1(zv1 zv1Var) {
-    }
+public final class eo1 {
+    public boolean a;
+    public boolean b;
+    public float c = 1.0f;
+    public final /* synthetic */ fo1 d;
 
-    @Override // upc
-    public final Object run() {
-        return Boolean.valueOf(wzb.c() && nf6.e(65536));
+    public eo1(fo1 fo1Var) {
+        this.d = fo1Var;
     }
 }

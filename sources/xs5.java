@@ -1,148 +1,341 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.Property;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class xs5 extends e {
-    public h9a a;
-    public int b;
+public class xs5 extends FrameLayout {
+    public final ac a;
+    public final ImageView b;
+    public View c;
+    public AnimatorSet d;
+    public Runnable e;
+    public final byte f;
+    public final boolean h;
+    public float n;
+    public float r;
+    public int s;
+    public long w;
+    public boolean x;
+    Path y;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(p0c.U6));
-        hashSet.add(Integer.valueOf(p0c.X5));
-        hashSet.add(Integer.valueOf(p0c.A6));
-        hashSet.add(Integer.valueOf(p0c.v6));
-        hashSet.add(Integer.valueOf(p0c.D6));
+    /* JADX WARN: Multi-variable type inference failed */
+    public xs5(int i, h8c h8cVar, Context context, boolean z) {
+        super(context);
+        int i2;
+        this.w = 2000L;
+        this.f = i;
+        this.h = z;
+        ac acVar = new ac(context, (byte) 18);
+        this.a = acVar;
+        int i3 = l8c.ag;
+        n9c.X(acVar, i3, h8cVar);
+        acVar.setTextSize(1, 14.0f);
+        acVar.setMaxLines(2);
+        if (i == 7 || i == 8 || i == 9) {
+            acVar.setMaxWidth(cn.M(310.0f));
+        } else if (i == 4) {
+            acVar.setMaxWidth(cn.M(280.0f));
+        } else {
+            acVar.setMaxWidth(cn.M(250.0f));
+        }
+        if (i == 3) {
+            acVar.setGravity(19);
+            int M = cn.M(5.0f);
+            i2 = l8c.bg;
+            ShapeDrawable Z = l8c.Z(M, l8c.u0(i2, h8cVar));
+            j9c M2 = n9c.M(i2);
+            acVar.setBackground(Z);
+            n9c.j(acVar, Z, M2, null, h8cVar);
+            acVar.setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
+            addView(acVar, mgf.d(-2, 30.0f, 51, 0.0f, z ? 6.0f : 0.0f, 0.0f, z ? 0.0f : 6.0f));
+        } else {
+            acVar.setGravity(51);
+            int M3 = cn.M(10.0f);
+            i2 = l8c.bg;
+            ShapeDrawable Z2 = l8c.Z(M3, l8c.u0(i2, h8cVar));
+            j9c M4 = n9c.M(i2);
+            acVar.setBackground(Z2);
+            n9c.j(acVar, Z2, M4, null, h8cVar);
+            acVar.setPadding(cn.M(i == 0 ? 54.0f : 12.0f), cn.M(9.0f), cn.M(12.0f), cn.M(10.0f));
+            addView(acVar, mgf.d(-2, -2.0f, 51, 0.0f, z ? 6.0f : 0.0f, 0.0f, z ? 0.0f : 6.0f));
+        }
+        if (i == 0) {
+            acVar.setText(xo6.M0(2131753716, null));
+            ImageView imageView = new ImageView(context);
+            imageView.setImageResource(R.drawable.tooltip_sound);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            n9c.s(imageView, i3, h8cVar, PorterDuff.Mode.MULTIPLY);
+            addView(imageView, mgf.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
+        }
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setImageResource(z ? R.drawable.tooltip_arrow_up : R.drawable.tooltip_arrow);
+        n9c.s(imageView2, i2, h8cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView2, mgf.d(14, 6.0f, (z ? 48 : 80) | 3, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(wi6.M0(2131751088, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 29));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        u1 u1Var = new u1(context, (byte) 9);
-        u1Var.setOrientation(1);
-        h9a h9aVar = new h9a(context, u1Var, this.resourceProvider, false);
-        this.a = h9aVar;
-        h9aVar.setFillViewport(true);
-        this.a.setVerticalScrollBarEnabled(false);
-        r1c.h(p0c.U6, this.resourceProvider, this.a);
-        this.a.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setTag(-33024);
-        frameLayout2.setPadding(0, bm.M(8.0f), 0, bm.M(12.0f));
-        u1Var.addView(frameLayout2, o6f.o(-1, -2));
-        y73 y73Var = new y73(this, context, frameLayout2, (byte) 1);
-        y73Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        this.a.addOnLayoutChangeListener(new yl1(y73Var, (byte) 5));
-        frameLayout2.addView(y73Var, o6f.e(-1, -2, 1));
-        TextView textView = new TextView(context);
-        r1c.h(p0c.X5, this.resourceProvider, textView);
-        r1c.X(textView, p0c.A6, this.resourceProvider);
-        textView.setGravity(17);
-        textView.setTypeface(Typeface.MONOSPACE);
-        textView.setTextSize(1, 16.0f);
-        textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        textView.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
-        u1Var.addView(textView, o6f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        textView2.setTag(-33024);
-        r1c.X(textView2, p0c.v6, this.resourceProvider);
-        r1c.G(textView2, p0c.D6, this.resourceProvider);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLinksClickable(true);
-        textView2.setClickable(true);
-        textView2.setGravity(17);
-        textView2.setMovementMethod(new xl((byte) 2));
-        textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
-        u1Var.addView(textView2, o6f.o(-1, -2));
-        TLRPC.EncryptedChat a1 = pk7.u1(this.currentAccount).a1(Integer.valueOf(this.b));
-        if (a1 != null) {
-            ys5 ys5Var = new ys5();
-            y73Var.setImageDrawable(ys5Var);
-            byte[] bArr = a1.key_hash;
-            ys5Var.a = bArr;
-            if (bArr == null) {
-                byte[] bArr2 = new byte[16];
-                System.arraycopy(Utilities.n(a1.auth_key), 0, bArr2, 0, 16);
-                ys5Var.a = bArr2;
-                a1.key_hash = bArr2;
+    public final void a() {
+        if (getTag() == null) {
+            return;
+        }
+        setTag(null);
+        Runnable runnable = this.e;
+        if (runnable != null) {
+            cn.r(runnable);
+            this.e = null;
+        }
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.d = animatorSet2;
+        boolean z = this.x;
+        byte b = 1;
+        Property property = View.ALPHA;
+        if (z) {
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<xs5, Float>) property, 1.0f, 0.0f), ObjectAnimator.ofFloat(this, (Property<xs5, Float>) View.SCALE_Y, 1.0f, 0.5f), ObjectAnimator.ofFloat(this, (Property<xs5, Float>) View.SCALE_X, 1.0f, 0.5f));
+            this.d.setDuration(150L);
+            this.d.setInterpolator(m93.f);
+        } else {
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<xs5, Float>) property, 0.0f));
+            this.d.setDuration(300L);
+        }
+        this.d.addListener(new ts5(this, b));
+        this.d.start();
+    }
+
+    public final void b() {
+        ac acVar = this.a;
+        n9c.q(acVar);
+        ImageView imageView = this.b;
+        n9c.q(imageView);
+        acVar.setTextColor(-1);
+        imageView.setColorFilter(new PorterDuffColorFilter(-366530760, PorterDuff.Mode.MULTIPLY));
+        byte b = this.f;
+        acVar.setBackground(l8c.Z(cn.M((b == 7 || b == 8) ? 6.0f : 3.0f), -366530760));
+    }
+
+    public final void c(View view) {
+        if (this.c == view || getTag() != null) {
+            if (getTag() != null) {
+                d(view);
+                return;
             }
-            ys5Var.invalidateSelf();
-            TLRPC.User Z1 = pk7.u1(this.currentAccount).Z1(Long.valueOf(a1.user_id));
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            byte[] bArr3 = a1.key_hash;
-            if (bArr3.length > 16) {
-                String f = Utilities.f(bArr3);
-                for (int i = 0; i < 32; i++) {
-                    if (i != 0) {
-                        if (i % 8 == 0) {
-                            spannableStringBuilder.append('\n');
-                        } else if (i % 4 == 0) {
-                            spannableStringBuilder.append(' ');
-                        }
-                    }
-                    int i2 = i << 1;
-                    spannableStringBuilder.append((CharSequence) f.substring(i2, i2 + 2));
-                    if (i % 8 != 7) {
-                        spannableStringBuilder.append(' ');
+            return;
+        }
+        Runnable runnable = this.e;
+        if (runnable != null) {
+            cn.r(runnable);
+            this.e = null;
+        }
+        d(view);
+        this.c = view;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        setTag(1);
+        byte b = 0;
+        setVisibility(0);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.d = animatorSet2;
+        boolean z = this.x;
+        Property property = View.ALPHA;
+        if (z) {
+            ImageView imageView = this.b;
+            setPivotX((imageView.getMeasuredWidth() / 2.0f) + imageView.getX());
+            setPivotY((imageView.getMeasuredHeight() / 2.0f) + imageView.getY());
+            this.d.playTogether(ObjectAnimator.ofFloat(this, (Property<xs5, Float>) property, 0.0f, 1.0f), ObjectAnimator.ofFloat(this, (Property<xs5, Float>) View.SCALE_Y, 0.5f, 1.0f), ObjectAnimator.ofFloat(this, (Property<xs5, Float>) View.SCALE_X, 0.5f, 1.0f));
+            this.d.setDuration(350L);
+            this.d.setInterpolator(m93.h);
+        } else {
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<xs5, Float>) property, 0.0f, 1.0f));
+            this.d.setDuration(300L);
+        }
+        this.d.addListener(new ts5(this, b));
+        this.d.start();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x0135, code lost:
+    
+        if (r3 < 0) goto L56;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0151, code lost:
+    
+        r7 = r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x014f, code lost:
+    
+        if (r3 >= 0) goto L55;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(View view) {
+        int measuredWidth;
+        int i;
+        int i2;
+        int measuredWidth2;
+        Point point = cn.q;
+        measure(View.MeasureSpec.makeMeasureSpec(point.x, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(point.x, TLObject.FLAG_31));
+        int[] iArr = new int[2];
+        view.getLocationInWindow(iArr);
+        int M = iArr[1] - cn.M(4.0f);
+        boolean z = this.h;
+        byte b = this.f;
+        if (b == 4) {
+            M += cn.M(4.0f);
+        } else if (b == 6 && z) {
+            M = dg9.w(10.0f, getMeasuredHeight() + view.getMeasuredHeight(), M);
+        } else {
+            if (b != 7) {
+                if (b == 8) {
+                    if (!z) {
+                        M -= cn.M(10.0f);
                     }
                 }
             }
-            textView.setText(spannableStringBuilder.toString());
-            spannableStringBuilder.clear();
-            String str = Z1.first_name;
-            spannableStringBuilder.append((CharSequence) bm.W2(wi6.a0("EncryptionKeyDescription", null, 2131751087, str, str)));
-            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
-            if (indexOf != -1) {
-                spannableStringBuilder.setSpan(new elc(wi6.M0(2131751086, null), null), indexOf, indexOf + 12, 33);
-            }
-            textView2.setText(spannableStringBuilder);
+            M = dg9.w(8.0f, getMeasuredHeight() + view.getMeasuredHeight(), M);
         }
-        return this.fragmentView;
+        int i3 = 0;
+        if (b != 8 || !z) {
+            measuredWidth = b == 3 ? iArr[0] : (view.getMeasuredWidth() / 2) + iArr[0];
+        } else if (view instanceof p5b) {
+            p5b p5bVar = (p5b) view;
+            Drawable rightDrawable = p5bVar.getRightDrawable();
+            measuredWidth = (iArr[0] + (rightDrawable != null ? rightDrawable.getBounds().centerX() : p5bVar.getTextWidth() / 2)) - cn.M(8.0f);
+        } else {
+            measuredWidth = view instanceof TextView ? (((TextView) view).getMeasuredWidth() + iArr[0]) - cn.M(16.5f) : iArr[0];
+        }
+        View view2 = (View) getParent();
+        view2.getLocationInWindow(iArr);
+        int i4 = measuredWidth - iArr[0];
+        int i5 = (M - iArr[1]) - this.s;
+        int measuredWidth3 = view2.getMeasuredWidth();
+        if (!z || b == 6 || b == 7 || b == 8) {
+            float f = this.r;
+            float measuredHeight = i5 - getMeasuredHeight();
+            this.n = measuredHeight;
+            setTranslationY(f + measuredHeight);
+        } else {
+            float f2 = this.r;
+            float M2 = cn.M(44.0f);
+            this.n = M2;
+            setTranslationY(f2 + M2);
+        }
+        if (getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            i = ((ViewGroup.MarginLayoutParams) getLayoutParams()).leftMargin;
+            i2 = ((ViewGroup.MarginLayoutParams) getLayoutParams()).rightMargin;
+        } else {
+            i = 0;
+            i2 = 0;
+        }
+        ImageView imageView = this.b;
+        if (b == 8 && !z) {
+            i3 = (((measuredWidth3 - i) - i2) - getMeasuredWidth()) / 2;
+        } else if (i4 > view2.getMeasuredWidth() / 2) {
+            if (b == 3) {
+                measuredWidth2 = (int) (measuredWidth3 - (getMeasuredWidth() * 1.5f));
+            } else {
+                i3 = (measuredWidth3 - getMeasuredWidth()) - (i2 + i);
+            }
+        } else if (b == 3) {
+            measuredWidth2 = (i4 - (getMeasuredWidth() / 2)) - imageView.getMeasuredWidth();
+        }
+        setTranslationX(i3);
+        float measuredWidth4 = (i4 - (i + i3)) - (imageView.getMeasuredWidth() / 2.0f);
+        if (b == 7) {
+            measuredWidth4 += cn.M(2.0f);
+        }
+        imageView.setTranslationX(measuredWidth4);
+        if (i4 > view2.getMeasuredWidth() / 2) {
+            if (measuredWidth4 < cn.M(10.0f)) {
+                float M3 = measuredWidth4 - cn.M(10.0f);
+                setTranslationX(getTranslationX() + M3);
+                imageView.setTranslationX(measuredWidth4 - M3);
+                return;
+            }
+            return;
+        }
+        if (measuredWidth4 > getMeasuredWidth() - cn.M(24.0f)) {
+            float measuredWidth5 = (measuredWidth4 - getMeasuredWidth()) + cn.M(24.0f);
+            setTranslationX(measuredWidth5);
+            imageView.setTranslationX(measuredWidth4 - measuredWidth5);
+        } else if (measuredWidth4 < cn.M(10.0f)) {
+            float M4 = measuredWidth4 - cn.M(10.0f);
+            setTranslationX(getTranslationX() + M4);
+            imageView.setTranslationX(measuredWidth4 - M4);
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final h9a getScrollViewForSimpleGlass() {
-        return this.a;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
+    public float getBaseTranslationY() {
+        return this.n;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public eg2 getMessageCell() {
+        return null;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.b = getArguments().getInt("chat_id");
-        return super.onFragmentCreate();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setBottomOffset(int i) {
+        this.s = i;
+    }
+
+    public void setExtraTranslationY(float f) {
+        this.r = f;
+        setTranslationY(f + this.n);
+    }
+
+    public void setOverrideText(String str) {
+        this.a.setText(str);
+    }
+
+    public void setShowingDuration(long j) {
+        this.w = j;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
+    }
+
+    public void setUseScale(boolean z) {
+        this.x = z;
+    }
+
+    public void setVisibleListener(us5 us5Var) {
+    }
+
+    public xs5(Context context, int i) {
+        this(i, null, context, false);
     }
 }

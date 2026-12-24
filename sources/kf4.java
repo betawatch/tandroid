@@ -1,41 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uf4 b;
-    public final /* synthetic */ String c;
+public abstract class kf4 {
+    public static final jf4 a = new jf4();
+    public static final jf4 b;
 
-    public /* synthetic */ kf4(uf4 uf4Var, String str, byte b) {
-        this.a = b;
-        this.b = uf4Var;
-        this.c = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 7;
-        switch (this.a) {
-            case 0:
-                uf4 uf4Var = this.b;
-                ef4 ef4Var = (ef4) uf4Var.w.remove(this.c);
-                if (ef4Var != null && ((ArrayList) ef4Var.f1.d).remove(ef4Var)) {
-                    Utilities.d.b(new ue4(ef4Var, b));
-                    break;
-                }
-                break;
-            default:
-                uf4 uf4Var2 = this.b;
-                ef4 ef4Var2 = (ef4) uf4Var2.w.remove(this.c);
-                if (ef4Var2 != null && ((ArrayList) ef4Var2.f1.d).remove(ef4Var2)) {
-                    Utilities.d.b(new ue4(ef4Var2, b));
-                    break;
-                }
-                break;
+    static {
+        ge9 ge9Var = ge9.c;
+        jf4 jf4Var = null;
+        try {
+            jf4Var = (jf4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        b = jf4Var;
     }
 }

@@ -1,16 +1,24 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface ky2 {
-    oy2 build();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ky2 implements tqa {
+    public final AtomicReference a;
 
-    void c(Uri uri);
+    public ky2(cra craVar) {
+        this.a = new AtomicReference(craVar);
+    }
 
-    void d(int i);
-
-    void setExtras(Bundle bundle);
+    @Override // tqa
+    public final Iterator iterator() {
+        tqa tqaVar = (tqa) this.a.getAndSet(null);
+        if (tqaVar != null) {
+            return tqaVar.iterator();
+        }
+        w5c.h("This sequence can be consumed only once.");
+        return null;
+    }
 }

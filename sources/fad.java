@@ -1,24 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fad implements vd, j3c {
-    public final /* synthetic */ WallpapersListActivity a;
+public final class fad extends Drawable {
+    public final int a = -15130842;
 
-    public /* synthetic */ fad(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
     }
 
-    @Override // j3c
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        this.a.D0();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,34 +1,38 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class g44 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class g44 extends n8f {
+    public final /* synthetic */ ol a;
 
-    public g44(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    public g44(ol olVar) {
+        this.a = olVar;
     }
 
-    public g44(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    @Override // n8f
+    public final void a(Throwable th) {
+        ((k44) this.a.b).d(th);
+    }
+
+    @Override // n8f
+    public final void b(qra qraVar) {
+        ol olVar = this.a;
+        olVar.c = qraVar;
+        olVar.a = new ab7((qra) olVar.c, new q6g((byte) 19), ((k44) olVar.b).h);
+        k44 k44Var = (k44) olVar.b;
+        ArrayList arrayList = new ArrayList();
+        k44Var.a.writeLock().lock();
+        try {
+            k44Var.c = (byte) 1;
+            arrayList.addAll(k44Var.b);
+            k44Var.b.clear();
+            k44Var.a.writeLock().unlock();
+            k44Var.d.post(new i44(arrayList, k44Var.c, null));
+        } catch (Throwable th) {
+            k44Var.a.writeLock().unlock();
+            throw th;
+        }
     }
 }

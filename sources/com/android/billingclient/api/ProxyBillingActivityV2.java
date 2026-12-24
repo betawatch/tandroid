@@ -5,79 +5,79 @@ import android.content.IntentSender;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class ProxyBillingActivityV2 extends ys2 {
-    public y9 K;
-    public y9 L;
-    public y9 M;
-    public ResultReceiver N;
-    public ResultReceiver O;
-    public ResultReceiver P;
+public class ProxyBillingActivityV2 extends iv2 {
+    public y9 N;
+    public y9 O;
+    public y9 P;
+    public ResultReceiver Q;
+    public ResultReceiver R;
+    public ResultReceiver S;
 
-    @Override // ys2, xs2, android.app.Activity
+    @Override // iv2, hv2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.K = s(new oq9(this, (byte) 22), new w9((byte) 2));
-        this.L = s(new k59(this, (byte) 29), new w9((byte) 2));
-        this.M = s(new dgd(this, (byte) 7), new w9((byte) 2));
+        this.N = r(new tld(this, (byte) 7), new w9((byte) 2));
+        this.O = r(new vld(this, (byte) 7), new w9((byte) 2));
+        this.P = r(new hee(this, (byte) 1), new w9((byte) 2));
         if (bundle != null) {
             if (bundle.containsKey("alternative_billing_only_dialog_result_receiver")) {
-                this.N = (ResultReceiver) bundle.getParcelable("alternative_billing_only_dialog_result_receiver");
+                this.Q = (ResultReceiver) bundle.getParcelable("alternative_billing_only_dialog_result_receiver");
             }
             if (bundle.containsKey("external_payment_dialog_result_receiver")) {
-                this.O = (ResultReceiver) bundle.getParcelable("external_payment_dialog_result_receiver");
+                this.R = (ResultReceiver) bundle.getParcelable("external_payment_dialog_result_receiver");
             }
             if (bundle.containsKey("external_offer_flow_result_receiver")) {
-                this.P = (ResultReceiver) bundle.getParcelable("external_offer_flow_result_receiver");
+                this.S = (ResultReceiver) bundle.getParcelable("external_offer_flow_result_receiver");
                 return;
             }
             return;
         }
-        d0e.g("ProxyBillingActivityV2", "Launching Play Store billing dialog");
+        o9e.g("ProxyBillingActivityV2", "Launching Play Store billing dialog");
         if (getIntent().hasExtra("ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT")) {
             PendingIntent pendingIntent = (PendingIntent) getIntent().getParcelableExtra("ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT");
-            this.N = (ResultReceiver) getIntent().getParcelableExtra("alternative_billing_only_dialog_result_receiver");
-            y9 y9Var = this.K;
+            this.Q = (ResultReceiver) getIntent().getParcelableExtra("alternative_billing_only_dialog_result_receiver");
+            y9 y9Var = this.N;
             pendingIntent.getClass();
             IntentSender intentSender = pendingIntent.getIntentSender();
             intentSender.getClass();
-            y9Var.a(new jy5(intentSender, null, 0, 0));
+            y9Var.a(new i46(intentSender, null, 0, 0));
             return;
         }
         if (getIntent().hasExtra("external_payment_dialog_pending_intent")) {
             PendingIntent pendingIntent2 = (PendingIntent) getIntent().getParcelableExtra("external_payment_dialog_pending_intent");
-            this.O = (ResultReceiver) getIntent().getParcelableExtra("external_payment_dialog_result_receiver");
-            y9 y9Var2 = this.L;
+            this.R = (ResultReceiver) getIntent().getParcelableExtra("external_payment_dialog_result_receiver");
+            y9 y9Var2 = this.O;
             pendingIntent2.getClass();
             IntentSender intentSender2 = pendingIntent2.getIntentSender();
             intentSender2.getClass();
-            y9Var2.a(new jy5(intentSender2, null, 0, 0));
+            y9Var2.a(new i46(intentSender2, null, 0, 0));
             return;
         }
         if (getIntent().hasExtra("external_offer_flow_pending_intent")) {
             PendingIntent pendingIntent3 = (PendingIntent) getIntent().getParcelableExtra("external_offer_flow_pending_intent");
-            this.P = (ResultReceiver) getIntent().getParcelableExtra("external_offer_flow_result_receiver");
-            y9 y9Var3 = this.M;
+            this.S = (ResultReceiver) getIntent().getParcelableExtra("external_offer_flow_result_receiver");
+            y9 y9Var3 = this.P;
             pendingIntent3.getClass();
             IntentSender intentSender3 = pendingIntent3.getIntentSender();
             intentSender3.getClass();
-            y9Var3.a(new jy5(intentSender3, null, 0, 0));
+            y9Var3.a(new i46(intentSender3, null, 0, 0));
         }
     }
 
-    @Override // ys2, xs2, android.app.Activity
+    @Override // iv2, hv2, android.app.Activity
     public final void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
-        ResultReceiver resultReceiver = this.N;
+        ResultReceiver resultReceiver = this.Q;
         if (resultReceiver != null) {
             bundle.putParcelable("alternative_billing_only_dialog_result_receiver", resultReceiver);
         }
-        ResultReceiver resultReceiver2 = this.O;
+        ResultReceiver resultReceiver2 = this.R;
         if (resultReceiver2 != null) {
             bundle.putParcelable("external_payment_dialog_result_receiver", resultReceiver2);
         }
-        ResultReceiver resultReceiver3 = this.P;
+        ResultReceiver resultReceiver3 = this.S;
         if (resultReceiver3 != null) {
             bundle.putParcelable("external_offer_flow_result_receiver", resultReceiver3);
         }

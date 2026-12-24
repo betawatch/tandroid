@@ -1,35 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y69 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e79 b;
+import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Consumer;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ y69(e79 e79Var, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y69 implements Consumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ y69(Object obj, byte b) {
         this.a = b;
-        this.b = e79Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
         byte b = this.a;
-        e79 e79Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                e79Var.e0 = true;
-                break;
-            case 1:
-                e79Var.x();
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.o7;
+                HashSet hashSet = profileActivity.w5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().m4.g(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.y4(true);
                 break;
             default:
-                if (!e79Var.k0) {
-                    g17 g17Var = e79Var.J;
-                    g17Var.getClass();
-                    g17Var.f(e79Var);
-                    break;
-                }
+                cn.g3(new abb(obj2, obj, (byte) 27));
                 break;
         }
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

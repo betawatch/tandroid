@@ -1,13 +1,43 @@
 // default package
 
-import java.io.Serializable;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class kj9 implements Serializable {
-    public int a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class kj9 extends MetricAffectingSpan implements LineHeightSpan {
+    public lj9 a;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        lj9 lj9Var = this.a;
+        if (lj9Var.b) {
+            int i5 = lj9Var.f ? 7 : 2;
+            if (i <= lj9Var.c) {
+                fontMetricsInt.ascent -= cn.M((lj9Var.n ? 2 : 0) + i5);
+                fontMetricsInt.top -= cn.M((this.a.n ? 2 : 0) + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = cn.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = cn.M(f) + fontMetricsInt.bottom;
+            }
+        }
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (textPaint == null) {
+            return;
+        }
+        textPaint.setTextSize(cn.M(this.a.a ? 16.0f : yxa.S0 - 2));
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(cn.M(this.a.a ? 16.0f : yxa.S0 - 2));
+        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
     }
 }

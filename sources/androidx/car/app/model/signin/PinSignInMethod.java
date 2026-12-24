@@ -3,9 +3,9 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class PinSignInMethod implements gwa {
+public final class PinSignInMethod implements x3b {
     private static final int MAX_PIN_LENGTH = 12;
     private final CarText mPinCode;
 
@@ -13,13 +13,13 @@ public final class PinSignInMethod implements gwa {
         Objects.requireNonNull(charSequence);
         int length = charSequence.length();
         if (length == 0) {
-            vi6.i("PIN must not be empty");
+            wo6.j("PIN must not be empty");
             throw null;
         }
         if (length <= 12) {
             this.mPinCode = CarText.create(charSequence);
         } else {
-            vi6.i("PIN must not be longer than 12 characters");
+            wo6.j("PIN must not be longer than 12 characters");
             throw null;
         }
     }

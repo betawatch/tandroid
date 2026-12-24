@@ -1,65 +1,22 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.os.Build;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class u21 {
+    public final String a;
+    public int b;
+    public int c;
+    public k21 d;
+    public k21 e;
+    public int f;
+    public long g;
+    public boolean h;
+    public byte[] i;
+    public int j;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class u21 extends Dialog {
-    public final t21 a;
-    public final WindowManager.LayoutParams b;
-
-    public u21(Context context, a00 a00Var) {
-        super(context);
-        bm.T(getWindow());
-        t21 t21Var = new t21(this, context);
-        this.a = t21Var;
-        setContentView(t21Var, new ViewGroup.LayoutParams(-1, -1));
-        mh0 mh0Var = new mh0(this, (byte) 18);
-        WeakHashMap weakHashMap = cvc.a;
-        uuc.i(t21Var, mh0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            t21Var.setSystemUiVisibility(1792);
-        } else {
-            t21Var.setSystemUiVisibility(1280);
-        }
-        t21Var.setTag(R.id.bulletin_delegate_tag, new dz(a00Var, (byte) 4));
-        try {
-            Window window = getWindow();
-            window.setWindowAnimations(R.style.DialogNoAnimation);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            bm.m3(this, bm.B(p0c.v0(null, p0c.U6, false)) > 0.721f);
-        } catch (Exception unused) {
-        }
-    }
-
-    public static t21 a(Context context) {
-        return new u21(context, null).a;
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        if (bm.O1(getContext())) {
-            super.show();
-        }
+    public u21(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 }

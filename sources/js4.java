@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class js4 extends ag9 {
-    public static final js4 c;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        js4 js4Var = new js4();
-        c = js4Var;
-        js4Var.setStackTrace(ag9.b);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class js4 extends y13 {
+    public LinkedHashMap a;
+    public Iterator b;
+    public eta c;
+    public LinkedHashMap d;
+    public Object e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ ks4 h;
+    public int n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public js4(ks4 ks4Var, x13 x13Var) {
+        super(x13Var);
+        this.h = ks4Var;
     }
 
-    public static js4 a() {
-        return ag9.a ? new js4() : c;
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        return this.h.b(this);
     }
 }

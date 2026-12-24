@@ -1,132 +1,24 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public final class bl0 {
-    public final byte[] a;
+    public int a;
     public int b;
-    public int c;
+    public String c;
 
-    public bl0(byte[] bArr, int i, int i2) {
-        this.a = bArr;
-        this.b = i;
-        this.c = i2;
+    public static g1 a() {
+        g1 g1Var = new g1();
+        g1Var.b = 0;
+        g1Var.c = "";
+        return g1Var;
     }
 
-    public final int a() {
-        return ((this.a.length - this.b) << 3) - this.c;
-    }
-
-    public final int b() {
-        int i = this.b;
-        byte[] bArr = this.a;
-        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.b = i + 4;
-        return i2;
-    }
-
-    public final int[] c() {
-        int g = (int) g();
-        int i = this.b + g;
-        int[] iArr = new int[Math.max(4, g)];
-        int i2 = 0;
-        while (this.b < i) {
-            iArr[i2] = (int) g();
-            i2++;
-        }
-        int[] iArr2 = new int[i2];
-        System.arraycopy(iArr, 0, iArr2, 0, i2);
-        return iArr2;
-    }
-
-    public final int d(int i) {
-        int i2 = 0;
-        if (i < 1 || i > 32 || i > a()) {
-            vi6.i(String.valueOf(i));
-            return 0;
-        }
-        int i3 = this.c;
-        byte[] bArr = this.a;
-        if (i3 > 0) {
-            int i4 = 8 - i3;
-            int min = Math.min(i, i4);
-            int i5 = i4 - min;
-            int i6 = (xw7.d4 >> (8 - min)) << i5;
-            int i7 = this.b;
-            int i8 = (bArr[i7] & i6) >> i5;
-            i -= min;
-            int i9 = this.c + min;
-            this.c = i9;
-            if (i9 == 8) {
-                this.c = 0;
-                this.b = i7 + 1;
-            }
-            i2 = i8;
-        }
-        if (i <= 0) {
-            return i2;
-        }
-        while (i >= 8) {
-            int i10 = this.b;
-            i2 = (i2 << 8) | (bArr[i10] & 255);
-            this.b = i10 + 1;
-            i -= 8;
-        }
-        if (i <= 0) {
-            return i2;
-        }
-        int i11 = 8 - i;
-        int i12 = (i2 << i) | ((bArr[this.b] & ((xw7.d4 >> i11) << i11)) >> i11);
-        this.c += i;
-        return i12;
-    }
-
-    public final void e(int i) {
-        if (i == 0) {
-            g();
-            return;
-        }
-        if (i == 1) {
-            this.b += 8;
-            return;
-        }
-        if (i == 2) {
-            this.b += (int) g();
-        } else if (i == 5) {
-            this.b += 4;
-        } else {
-            vi6.l(nu9.k(i, "wire type "));
-        }
-    }
-
-    public final String f() {
-        int g = (int) g();
-        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
-        this.b += g;
-        return str;
-    }
-
-    public final long g() {
-        int i = 0;
-        long j = 0;
-        while (true) {
-            int i2 = this.b;
-            if (i2 >= this.c) {
-                vi6.l("truncated varint");
-                return 0L;
-            }
-            this.b = i2 + 1;
-            j |= (r5 & Byte.MAX_VALUE) << i;
-            if ((this.a[i2] & 128) == 0) {
-                return j;
-            }
-            i += 7;
-        }
-    }
-
-    public bl0(byte[] bArr) {
-        this.a = bArr;
+    public final String toString() {
+        int i = this.a;
+        int i2 = o9e.a;
+        hbe hbeVar = z3e.c;
+        Integer valueOf = Integer.valueOf(i);
+        return yz6.n("Response Code: ", (!hbeVar.containsKey(valueOf) ? z3e.b : (z3e) hbeVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

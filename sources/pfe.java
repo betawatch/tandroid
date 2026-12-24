@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pfe implements m08 {
-    public static final pfe a = new pfe();
-
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class pfe {
+    public static final int a(tu tuVar, Object obj, int i) {
+        int i2 = tuVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw null;
+        try {
+            int a = mx3.a(i2, i, tuVar.a);
+            if (a < 0 || q46.a(obj, tuVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && tuVar.a[i3] == i) {
+                if (q46.a(obj, tuVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && tuVar.a[i4] == i; i4--) {
+                if (q46.a(obj, tuVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            wh.b();
+            return 0;
+        }
     }
 }

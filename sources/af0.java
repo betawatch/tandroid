@@ -1,36 +1,130 @@
 // default package
 
-import android.R;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Spannable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class af0 {
-    public static ExecutorService a;
-    public static final int[] b = {R.attr.name, R.attr.tint, R.attr.height, R.attr.width, R.attr.alpha, R.attr.autoMirrored, R.attr.tintMode, R.attr.viewportWidth, R.attr.viewportHeight};
-    public static final int[] c = {R.attr.name, R.attr.pivotX, R.attr.pivotY, R.attr.scaleX, R.attr.scaleY, R.attr.rotation, R.attr.translateX, R.attr.translateY};
-    public static final int[] d = {R.attr.name, R.attr.fillColor, R.attr.pathData, R.attr.strokeColor, R.attr.strokeWidth, R.attr.trimPathStart, R.attr.trimPathEnd, R.attr.trimPathOffset, R.attr.strokeLineCap, R.attr.strokeLineJoin, R.attr.strokeMiterLimit, R.attr.strokeAlpha, R.attr.fillAlpha, R.attr.fillType};
-    public static final int[] e = {R.attr.name, R.attr.pathData, R.attr.fillType};
-    public static final int[] f = {R.attr.drawable};
-    public static final int[] g = {R.attr.name, R.attr.animation};
-    public static final int[] h = {R.attr.interpolator, R.attr.duration, R.attr.startOffset, R.attr.repeatCount, R.attr.repeatMode, R.attr.valueFrom, R.attr.valueTo, R.attr.valueType};
-    public static final int[] i = {R.attr.ordering};
-    public static final int[] j = {R.attr.valueFrom, R.attr.valueTo, R.attr.valueType, R.attr.propertyName};
-    public static final int[] k = {R.attr.value, R.attr.interpolator, R.attr.valueType, R.attr.fraction};
-    public static final int[] l = {R.attr.propertyName, R.attr.pathData, R.attr.propertyXName, R.attr.propertyYName};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class af0 extends ReplacementSpan {
+    public final Paint a;
+    public final ImageReceiver b;
+    public final le0 c;
+    public float d;
+    public final int e;
+    public View f;
+    public boolean h;
+    public final ke n;
+    public float r;
+    public int s;
+    public boolean w;
 
-    public static synchronized Executor a() {
-        ExecutorService executorService;
-        synchronized (af0.class) {
-            executorService = a;
-            if (executorService == null) {
-                String str = spc.a;
-                executorService = Executors.newSingleThreadExecutor(new zt2("ExoPlayer:BackgroundExecutor", (byte) 1));
-                a = executorService;
+    public af0(float f, int i, View view) {
+        this.h = true;
+        this.n = new ke(this, (byte) 2);
+        this.s = j38.d4;
+        this.w = true;
+        this.e = i;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.N0 = true;
+        this.c = new le0((h8c) null);
+        imageReceiver.p0(cn.M(f));
+        this.d = f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.66f), 855638016);
+        d(view);
+    }
+
+    public static void a(CharSequence charSequence, g5c g5cVar) {
+        if (charSequence == null || !(charSequence instanceof Spannable)) {
+            return;
+        }
+        Spannable spannable = (Spannable) charSequence;
+        for (af0 af0Var : (af0[]) spannable.getSpans(0, spannable.length(), af0.class)) {
+            af0Var.d(g5cVar);
+        }
+    }
+
+    public final void b(TLRPC.Chat chat) {
+        le0 le0Var = this.c;
+        le0Var.p(chat);
+        this.b.T(chat, le0Var, null);
+    }
+
+    public final void c(long j) {
+        int i = this.e;
+        if (j >= 0) {
+            e(pq7.v1(i).a2(Long.valueOf(j)));
+        } else {
+            b(pq7.v1(i).N0(Long.valueOf(-j)));
+        }
+    }
+
+    public final void d(View view) {
+        View view2 = this.f;
+        if (view2 != view) {
+            ke keVar = this.n;
+            ImageReceiver imageReceiver = this.b;
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(keVar);
+                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.J();
+                }
+            }
+            View view3 = this.f;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.H();
+            }
+            this.f = view;
+            imageReceiver.o0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(keVar);
             }
         }
-        return executorService;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (this.h) {
+            int i6 = this.s;
+            int alpha = paint.getAlpha();
+            Paint paint2 = this.a;
+            if (i6 != alpha) {
+                int alpha2 = paint.getAlpha();
+                this.s = alpha2;
+                paint2.setAlpha(alpha2);
+                paint2.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.66f), l8c.q1(this.s / 255.0f, 855638016));
+            }
+            canvas.drawCircle((cn.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, cn.M(this.d) / 2.0f, paint2);
+        }
+        float f2 = 0.0f + f;
+        float M = (((i3 + i5) / 2.0f) + this.r) - (cn.M(this.d) / 2.0f);
+        float M2 = cn.M(this.d);
+        float M3 = cn.M(this.d);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(f2, M, M2, M3);
+        imageReceiver.setAlpha(this.w ? paint.getAlpha() / 255.0f : 1.0f);
+        imageReceiver.g(canvas);
+    }
+
+    public final void e(TLRPC.User user) {
+        le0 le0Var = this.c;
+        le0Var.q(user);
+        this.b.T(user, le0Var, null);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cn.M(this.d);
+    }
+
+    public af0(int i, View view) {
+        this(18.0f, i, view);
     }
 }

@@ -1,23 +1,48 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hgc extends qgc {
-    public final /* synthetic */ ko1 P1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hgc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, ko1 ko1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = ko1Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum hgc extends rhc {
+    public hgc() {
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // qgc, ry0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        String g = on1Var.g(rhc.I0);
+        int length = g.length();
+        wec wecVar = bfcVar.i;
+        if (length > 0) {
+            wecVar.w(g);
+        } else {
+            wecVar.j = true;
+        }
+        char d = on1Var.d();
+        if (d == 0) {
+            bfcVar.m(this);
+            bfcVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            bfcVar.l(this);
+            bfcVar.c = rhc.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                bfcVar.i.v(d);
+                return;
+            } else {
+                bfcVar.c = rhc.h0;
+                return;
+            }
+        }
+        int[] c = bfcVar.c('\'', true);
+        wec wecVar2 = bfcVar.i;
+        if (c != null) {
+            wecVar2.x(c);
+        } else {
+            wecVar2.v('&');
+        }
     }
 }

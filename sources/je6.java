@@ -1,45 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class je6 extends y1 {
-    public final he6 a;
-    public boolean b;
-    public int c;
+import android.animation.ValueAnimator;
+import org.telegram.ui.LaunchActivity;
 
-    public je6(he6 he6Var) {
-        this.a = he6Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class je6 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+
+    public /* synthetic */ je6(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // y1
-    public final boolean b(ql0 ql0Var) {
-        if (!(ql0Var instanceof oe6)) {
-            return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.J1;
+                launchActivity.y0.invalidate();
+                break;
+            default:
+                String str2 = LaunchActivity.J1;
+                launchActivity.getClass();
+                launchActivity.E0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                break;
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override // y1
-    public final ql0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // y1
-    public final an2 h(ps3 ps3Var) {
-        if (ps3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return an2.a(ps3Var.b);
     }
 }

@@ -1,29 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r67 implements z67 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z67 b;
+import android.net.Uri;
+import j$.util.Objects;
 
-    public /* synthetic */ r67(z67 z67Var, byte b) {
-        this.a = b;
-        this.b = z67Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class r67 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
+
+    static {
+        String str = ayc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    @Override // z67
-    public final Object m(i57 i57Var, g47 g47Var, int i) {
-        byte b = this.a;
-        z67 z67Var = this.b;
-        switch (b) {
-            case 0:
-                if (i57Var != null) {
-                    throw new ClassCastException();
-                }
-                c77.e(null, g47Var, i, z67Var, new qh((Object) g47Var, i, (byte) 12));
-                throw null;
-            default:
-                return c77.e(i57Var, g47Var, i, z67Var, new wf(i57Var, g47Var, i, (byte) 9));
+    public r67(q67 q67Var) {
+        this.a = q67Var.a;
+        this.b = q67Var.b;
+        this.c = q67Var.c;
+        this.d = q67Var.d;
+        this.e = q67Var.e;
+        this.f = q67Var.f;
+        this.g = q67Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof r67)) {
+            return false;
+        }
+        r67 r67Var = (r67) obj;
+        return this.a.equals(r67Var.a) && Objects.equals(this.b, r67Var.b) && Objects.equals(this.c, r67Var.c) && this.d == r67Var.d && this.e == r67Var.e && Objects.equals(this.f, r67Var.f) && Objects.equals(this.g, r67Var.g);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.c;
+        int hashCode3 = (((((hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        int hashCode4 = (hashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.g;
+        return hashCode4 + (str4 != null ? str4.hashCode() : 0);
     }
 }

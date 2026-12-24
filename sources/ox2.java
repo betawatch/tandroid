@@ -1,186 +1,107 @@
 // default package
 
-import android.accounts.Account;
-import android.content.ContentResolver;
-import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.provider.ContactsContract;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ox2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yx2 b;
-    public final /* synthetic */ ArrayList c;
+public final class ox2 extends a41 {
+    public final y31 J;
 
-    public /* synthetic */ ox2(yx2 yx2Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = yx2Var;
-        this.c = arrayList;
+    public ox2(int i, y31 y31Var) {
+        super(i);
+        this.J = y31Var;
+        if (y31Var != y31.a) {
+            if (i >= 1) {
+                return;
+            }
+            vga.n(rl4.p(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + iq9.a(a41.class).b() + " instead").toString());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x01a3, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
     
-        if (r12 != null) goto L83;
+        return r8;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x01a5, code lost:
-    
-        r12.close();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
-    
-        zf4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x018e, code lost:
-    
-        if (r12 != null) goto L83;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
-    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        Cursor cursor;
-        long j;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                yx2 yx2Var = this.b;
-                ArrayList arrayList = this.c;
-                long currentTimeMillis = System.currentTimeMillis();
-                try {
-                    try {
-                        Account account = yx2Var.a;
-                        if (!yx2.w() || account == null) {
-                            return;
-                        }
-                        if (!(a.b.checkSelfPermission("android.permission.WRITE_CONTACTS") == 0)) {
-                            return;
-                        }
-                        SharedPreferences sharedPreferences = pk7.u1(yx2Var.currentAccount).a4;
-                        boolean z = sharedPreferences.getBoolean("contacts_updated_v7", false);
-                        boolean z2 = !z;
-                        if (!z) {
-                            sharedPreferences.edit().putBoolean("contacts_updated_v7", true).commit();
-                        }
-                        ContentResolver contentResolver = a.b.getContentResolver();
-                        Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
-                        try {
-                            try {
-                                kp6 kp6Var = new kp6();
-                                if (query == null) {
-                                    j = currentTimeMillis;
-                                    cursor = query;
-                                    break;
-                                } else {
-                                    kp6 kp6Var2 = new kp6();
-                                    ArrayList arrayList2 = new ArrayList();
-                                    while (query.moveToNext()) {
-                                        long j2 = query.getLong(i);
-                                        j = currentTimeMillis;
-                                        try {
-                                            long j3 = query.getLong(1);
-                                            if (j3 != 0) {
-                                                if (account.name.equals(query.getString(2))) {
-                                                    if (!z || kp6Var2.h(j3) >= 0) {
-                                                        arrayList2.add(Long.valueOf(j2));
-                                                    } else {
-                                                        kp6Var2.k(j3, Long.valueOf(j2));
-                                                    }
-                                                }
-                                                kp6Var.k(j3, Long.valueOf(j2));
-                                            }
-                                            currentTimeMillis = j;
-                                            i = 0;
-                                        } catch (Exception e) {
-                                            e = e;
-                                            cursor = query;
-                                            try {
-                                                zf4.g(e, true);
-                                                break;
-                                            } catch (Throwable th) {
-                                                th = th;
-                                                if (cursor != null) {
-                                                    cursor.close();
-                                                }
-                                                throw th;
-                                            }
-                                        }
-                                    }
-                                    j = currentTimeMillis;
-                                    query.close();
-                                    try {
-                                        zf4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + kp6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + yx2Var.currentAccount);
-                                        if (!arrayList2.isEmpty()) {
-                                            yx2Var.k(contentResolver, account, arrayList2, kp6Var2, kp6Var);
-                                        }
-                                        ArrayList arrayList3 = null;
-                                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
-                                            if (!z || kp6Var.h(tL_contact.user_id) < 0) {
-                                                if (arrayList3 == null) {
-                                                    arrayList3 = new ArrayList();
-                                                }
-                                                yx2Var.b(arrayList3, yx2Var.getMessagesController().Z1(Long.valueOf(tL_contact.user_id)));
-                                                if (arrayList3.size() > 450) {
-                                                    contentResolver.applyBatch("com.android.contacts", arrayList3);
-                                                    arrayList3.clear();
-                                                }
-                                            }
-                                        }
-                                        if (arrayList3 != null && !arrayList3.isEmpty()) {
-                                            contentResolver.applyBatch("com.android.contacts", arrayList3);
-                                            arrayList3.clear();
-                                        }
-                                        cursor = null;
-                                        break;
-                                    } catch (Exception e2) {
-                                        e = e2;
-                                        cursor = null;
-                                        zf4.g(e, true);
-                                    }
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                cursor = query;
-                                if (cursor != null) {
-                                }
-                                throw th;
-                            }
-                        } catch (Exception e3) {
-                            e = e3;
-                            j = currentTimeMillis;
-                        }
-                    } catch (Exception e4) {
-                        e = e4;
-                        j = currentTimeMillis;
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                    cursor = null;
-                }
-                break;
-            case 1:
-                yx2 yx2Var2 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size = arrayList4.size();
-                while (i < size) {
-                    Object obj = arrayList4.get(i);
-                    i++;
-                    yx2Var2.j(((TLRPC.User) obj).id);
-                }
-                return;
-            default:
-                this.b.i(this.c, false);
-                return;
+    public final Object G(Object obj, boolean z) {
+        y31 y31Var = this.J;
+        y31 y31Var2 = y31.c;
+        nuc nucVar = nuc.a;
+        if (y31Var == y31Var2) {
+            Object d = super.d(obj);
+            return (!(d instanceof um1) || (d instanceof tm1)) ? d : nucVar;
         }
+        Object obj2 = c41.d;
+        wm1 wm1Var = (wm1) ez.a.getObjectVolatile(this, a41.H);
+        while (true) {
+            long andIncrement = a41.b.getAndIncrement(this);
+            long j = 1152921504606846975L & andIncrement;
+            boolean r = r(andIncrement, false);
+            int i = c41.b;
+            long j2 = i;
+            long j3 = j / j2;
+            int i2 = (int) (j % j2);
+            if (wm1Var.d != j3) {
+                wm1 i3 = i(j3, wm1Var);
+                if (i3 != null) {
+                    wm1Var = i3;
+                } else if (r) {
+                    return new tm1(n());
+                }
+            }
+            int D = D(wm1Var, i2, obj, j, obj2, r);
+            if (D == 0) {
+                wm1Var.b();
+                return nucVar;
+            }
+            if (D == 1) {
+                break;
+            }
+            if (D != 2) {
+                if (D == 3) {
+                    w5c.h("unexpected");
+                    return null;
+                }
+                if (D == 4) {
+                    if (j < m()) {
+                        wm1Var.b();
+                    }
+                    return new tm1(n());
+                }
+                if (D == 5) {
+                    wm1Var.b();
+                }
+            } else {
+                if (r) {
+                    wm1Var.i();
+                    return new tm1(n());
+                }
+                zbd zbdVar = obj2 instanceof zbd ? (zbd) obj2 : null;
+                if (zbdVar != null) {
+                    zbdVar.a(wm1Var, i2 + i);
+                }
+                f((wm1Var.d * j2) + i2);
+            }
+        }
+    }
+
+    @Override // a41, bna
+    public final Object a(x13 x13Var, Object obj) {
+        if (G(obj, true) instanceof tm1) {
+            throw n();
+        }
+        return nuc.a;
+    }
+
+    @Override // a41, bna
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override // a41
+    public final boolean u() {
+        return this.J == y31.b;
     }
 }

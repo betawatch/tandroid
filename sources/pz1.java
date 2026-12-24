@@ -1,30 +1,73 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pz1 extends pic {
-    public final /* synthetic */ qz1 l1;
+public final class pz1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ FrameLayout c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pz1(qz1 qz1Var, Context context, e eVar, djc djcVar, k0c k0cVar) {
-        super(context, eVar, djcVar, k0cVar);
-        this.l1 = qz1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ pz1(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
-    @Override // pic, ry0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        ChatActivityEnterView chatActivityEnterView = this.l1.a;
-        if (chatActivityEnterView.P3 == this) {
-            chatActivityEnterView.P3 = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.s3 = 0;
+                }
+                chatActivityEnterView.Z0 = null;
+                chatActivityEnterView.z2.setTranslationY(0.0f);
+                chatActivityEnterView.z2.setVisibility(8);
+                chatActivityEnterView.C4.e();
+                a22 a22Var = chatActivityEnterView.R3;
+                if (a22Var != null) {
+                    a22Var.i(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                break;
+            case 1:
+                h84 h84Var = (h84) frameLayout;
+                h84Var.r.setVisibility(b2 == 1 ? 0 : 8);
+                h84Var.h.setVisibility(b2 == 2 ? 0 : 8);
+                h84Var.n.setVisibility(b2 != 3 ? 8 : 0);
+                break;
+            default:
+                mo5 mo5Var = (mo5) frameLayout;
+                if (!mo5Var.c()) {
+                    mo5Var.b(b2);
+                }
+                mo5Var.h0 = null;
+                break;
         }
-        xz1 xz1Var = chatActivityEnterView.O3;
-        if (xz1Var != null) {
-            xz1Var.n(false);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                h84 h84Var = (h84) this.c;
+                h84Var.r.setVisibility(0);
+                h84Var.h.setVisibility(0);
+                h84Var.n.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

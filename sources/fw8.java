@@ -1,29 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class fw8 extends uw8 {
-    public final /* synthetic */ gw8 O;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class fw8 {
+    public static final Method a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fw8(gw8 gw8Var, Context context) {
-        super(context);
-        this.O = gw8Var;
-    }
-
-    @Override // uw8, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        hw8 hw8Var = this.O.d;
-        if (this.r.getVisibility() == 0) {
-            RectF rectF = bm.P;
-            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
-            hw8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, hw8Var.n.P);
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), hw8Var.n.o0.f);
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (q46.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (q46.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
         }
-        super.dispatchDraw(canvas);
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !q46.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        }
     }
 }

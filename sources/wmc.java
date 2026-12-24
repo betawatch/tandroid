@@ -1,95 +1,108 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wmc extends sz0 {
-    public static final /* synthetic */ int T1 = 0;
-    public final long O1;
-    public final wn9 P1;
-    public final vmc Q1;
-    public final vmc R1;
-    public zb S1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class wmc {
+    public final nmc a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-    public wmc(Activity activity, int i, long j, wn9 wn9Var, k0c k0cVar) {
-        super(2, k0cVar, (Context) activity, false);
-        vmc vmcVar = new vmc(this, true);
-        this.Q1 = vmcVar;
-        this.R1 = new vmc(this, false);
-        this.a = i;
-        this.O1 = j;
-        this.P1 = wn9Var;
-        F();
-        float f = this.s0 / bm.p;
-        this.k1.w().a(1, R.drawable.msg_close).setContentDescription(wi6.M0(2131751997, null));
-        this.k1.setActionBarMenuOnItemClick(new ey8(this, (byte) 26));
-        jc5 jc5Var = new jc5(3);
-        jc5Var.O = new es0(this, (byte) 20);
-        this.j1.setLayoutManager(jc5Var);
-        this.j1.setPadding(bm.M(8.0f) + this.s0, 0, bm.M(8.0f) + this.s0, bm.M(80.0f));
-        this.j1.setItemSelectorColorProvider(new xhc((byte) 7));
-        this.j1.setOnItemClickListener(new ztb(this, (byte) 11));
-        this.j1.l(new kab(this, (byte) 9));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        r1c.h(p0c.b5, k0cVar, frameLayout);
-        l61 l61Var = new l61(k0cVar, activity, true);
-        l61Var.i(wi6.M0(2131747424, null), false, true);
-        l61Var.setOnClickListener(new umc(this, (byte) 0));
-        float f2 = f + 16.0f;
-        frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, f2, 16.0f, f2, 16.0f));
-        this.b.addView(frameLayout, o6f.e(-1, -2, 87));
-        this.S1.O(false);
-        vmcVar.a();
+    public wmc(nmc nmcVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        alf.f(iArr.length == jArr2.length);
+        alf.f(jArr.length == jArr2.length);
+        alf.f(iArr2.length == jArr2.length);
+        this.a = nmcVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
+        }
     }
 
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        zb zbVar = new zb(this, bi9Var, getContext(), this.a, new bbb(this, (byte) 12), this.H0, (byte) 6);
-        this.S1 = zbVar;
-        return zbVar;
-    }
-
-    @Override // sz0
-    public final CharSequence F0() {
-        return wi6.M0(2131749283, null);
-    }
-
-    public final void U0() {
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
         int i = 0;
-        while (true) {
-            bi9 bi9Var = this.j1;
-            if (i >= bi9Var.getChildCount()) {
-                return;
-            }
-            if (bi9Var.getChildAt(i) instanceof po4) {
-                vmc vmcVar = this.Q1;
-                if (vmcVar.e) {
-                    vmcVar = this.R1;
-                }
-                vmcVar.a();
-                return;
-            }
-            i++;
+        if (this.j) {
+            return ayc.f(jArr, j, false);
         }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int h = j19.h(length, i, 2, i);
+            if (jArr[iArr[h]] <= j) {
+                i = h + 1;
+                i2 = h;
+            } else {
+                length = h - 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    @Override // ry0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        vmc vmcVar = this.Q1;
-        if (vmcVar.f >= 0) {
-            ConnectionsManager.getInstance(vmcVar.g.a).cancelRequest(vmcVar.f, true);
-            vmcVar.f = -1;
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
-        vmc vmcVar2 = this.R1;
-        if (vmcVar2.f >= 0) {
-            ConnectionsManager.getInstance(vmcVar2.g.a).cancelRequest(vmcVar2.f, true);
-            vmcVar2.f = -1;
+        if (this.j) {
+            return ayc.b(jArr, j, true);
         }
-        super.dismiss();
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int h = j19.h(length, i, 2, i);
+            if (jArr[iArr[h]] >= j) {
+                length = h - 1;
+                i2 = h;
+            } else {
+                i = h + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

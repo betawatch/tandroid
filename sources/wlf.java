@@ -1,80 +1,47 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class wlf extends xmc implements ListIterator {
-    public final int b;
-    public int c;
-    public final iqf d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wlf(iqf iqfVar, int i) {
-        super((byte) 3);
-        int size = iqfVar.size();
-        if (i < 0 || i > size) {
-            xu3.e(alf.c(i, size, "index"));
-            throw null;
+public final class wlf {
+    public static olf a(Object obj, Object obj2) {
+        olf olfVar = (olf) obj;
+        olf olfVar2 = (olf) obj2;
+        if (!olfVar2.isEmpty()) {
+            if (!olfVar.a) {
+                if (olfVar.isEmpty()) {
+                    olfVar = new olf();
+                } else {
+                    olf olfVar3 = new olf(olfVar);
+                    olfVar3.a = true;
+                    olfVar = olfVar3;
+                }
+            }
+            olfVar.c();
+            if (!olfVar2.isEmpty()) {
+                olfVar.putAll(olfVar2);
+            }
         }
-        this.b = size;
-        this.c = i;
-        this.d = iqfVar;
+        return olfVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ad5.n();
-            return null;
+    public static void b(Object obj, Object obj2) {
+        olf olfVar = (olf) obj;
+        if (obj2 != null) {
+            w5c.o();
+            return;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ad5.n();
-            return null;
+        if (olfVar.isEmpty()) {
+            return;
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        Iterator it = olfVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
+        }
     }
 }

@@ -1,53 +1,49 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public class clc extends URLSpan {
-    public final boolean a;
-    public final gzb b;
-    public TLObject c;
-    public String d;
+public final class clc extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final /* synthetic */ int c;
+    public final /* synthetic */ jlc d;
 
-    public clc(String str, gzb gzbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = gzbVar;
+    public clc(jlc jlcVar, int i) {
+        this.d = jlcVar;
+        this.c = i;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            s11.u(view.getContext(), url);
-        } else {
-            s11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int u0 = l8c.u0(l8c.I5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        canvas.drawRoundRect(rectF, height, height, paint);
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        gzb gzbVar = this.b;
-        if (gzbVar != null) {
-            gzbVar.a(textPaint);
-        }
-        textPaint.setUnderlineText(i == color && !this.a);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public clc(String str, int i) {
-        this(str, (gzb) null);
-        this.a = true;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    public clc(String str) {
-        this(str, (gzb) null);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

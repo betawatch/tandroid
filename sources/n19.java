@@ -1,24 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class n19 extends dxa {
-    public final /* synthetic */ ProfileActivity Q0;
+public final /* synthetic */ class n19 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q19 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n19(ProfileActivity profileActivity, Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.Q0 = profileActivity;
+    public /* synthetic */ n19(q19 q19Var, byte b) {
+        this.a = b;
+        this.b = q19Var;
     }
 
-    @Override // dxa, nb4
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        super.y(i, f, f2, ob4Var);
-        RectF rectF = ProfileActivity.g7;
-        this.Q0.f4();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q19 q19Var = this.b;
+        switch (b) {
+            case 0:
+                q19Var.invalidate();
+                break;
+            default:
+                yj9 yj9Var = q19Var.L;
+                yj9Var.getAnimatedDrawable().J(0, true, false);
+                yj9Var.d();
+                break;
+        }
     }
 }

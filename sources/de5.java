@@ -1,97 +1,106 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class de5 extends ki5 {
-    public final /* synthetic */ jg5 R0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class de5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ dyc d;
+    public final /* synthetic */ eh5 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public de5(jg5 jg5Var, LaunchActivity launchActivity, rf5 rf5Var, zd5 zd5Var, ArrayList arrayList, ze2 ze2Var, jg5 jg5Var2) {
-        super(launchActivity, rf5Var, zd5Var, arrayList, ze2Var, jg5Var2);
-        this.R0 = jg5Var;
+    public /* synthetic */ de5(c cVar, boolean[] zArr, dyc dycVar, eh5 eh5Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = dycVar;
+        this.e = eh5Var;
     }
 
-    @Override // ki5, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.R0.K4) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // ki5
-    public final void g(boolean z) {
-        jg5 jg5Var = this.R0;
-        bf5 bf5Var = jg5Var.D1;
-        rf5 rf5Var = jg5Var.F1;
-        pg5 pg5Var = jg5Var.d4;
-        de5 de5Var = jg5Var.P3;
-        zd5 zd5Var = jg5Var.a4;
-        jg5Var.h2 = z;
-        if (jg5.r5) {
-            if (z || !de5Var.b) {
-                return;
-            }
-            jg5Var.c4.H(jg5Var.b4, false, true);
-            return;
-        }
-        if (z) {
-            jg5Var.Y1[0].d(1, false);
-            de5Var.L0[0].d(2, false);
-            if (!de5Var.b) {
-                rf5Var.setVisibility(0);
-                bf5Var.setVisibility(0);
-            }
-            jg5Var.H1(true, false);
-            jg5Var.k1.requestLayout();
-            if (zd5Var.getVisibility() != 0) {
-                zd5Var.setVisibility(0);
-                pg5Var.F(zd5Var, true);
-                pg5Var.G(zd5Var, false);
-            } else {
-                pg5Var.F(zd5Var, true);
-                jg5Var.z0(true);
-            }
-        } else {
-            if (de5Var.b) {
-                bf5Var.setVisibility(8);
-                rf5Var.setVisibility(8);
-            } else {
-                zd5Var.setVisibility(8);
-                pg5Var.F(zd5Var, false);
-            }
-            if (zd5Var.getVisibility() == 0) {
-                for (int i = 0; i < zd5Var.getChildCount(); i++) {
-                    View childAt = zd5Var.getChildAt(i);
-                    childAt.setAlpha(1.0f);
-                    childAt.setScaleX(1.0f);
-                    childAt.setScaleY(1.0f);
-                    childAt.setTranslationX(0.0f);
-                    childAt.setTranslationY(0.0f);
-                    ((og5) childAt).setProgressToFullscreen(de5Var.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eh5 eh5Var = this.e;
+        final dyc dycVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 != null) {
+                        walletEngine2.previewTonConnect(eh5Var, new dyc() { // from class: ie5
+                            @Override // dyc
+                            public final void a(Object obj, Object obj2) {
+                                byte b3 = b2;
+                                dyc dycVar2 = dycVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b3) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            dycVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            dycVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        dycVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
                 }
-            }
+                break;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 != null) {
+                        final byte b3 = 1;
+                        walletEngine22.previewTonConnect(eh5Var, new dyc() { // from class: ie5
+                            @Override // dyc
+                            public final void a(Object obj, Object obj2) {
+                                byte b32 = b3;
+                                dyc dycVar2 = dycVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b32) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            dycVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            dycVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        dycVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
+                break;
         }
-        jg5Var.w4.setVisibility(z ? 0 : 8);
-        if (jg5Var.h2) {
-            return;
-        }
-        jg5Var.z0(true);
-    }
-
-    @Override // ki5
-    public final void j() {
-        invalidate();
-        jg5 jg5Var = this.R0;
-        float f = jg5Var.J3;
-        de5 de5Var = jg5Var.P3;
-        jg5Var.F0 = bm.U0(Math.max(f, de5Var == null ? 0.0f : de5Var.c), 1.0f, p0c.v0(null, p0c.Sg, false), p0c.v0(null, p0c.Pg, false));
-        jg5Var.b.invalidate();
-        jg5Var.q1(jg5Var.J3);
     }
 }

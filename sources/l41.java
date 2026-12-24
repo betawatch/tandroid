@@ -1,86 +1,51 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class l41 extends Binder {
-    public final lv5 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l41 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w51 b;
 
-    public l41(List list) {
-        this.a = lv5.q(list);
+    public /* synthetic */ l41(w51 w51Var, byte b) {
+        this.a = b;
+        this.b = w51Var;
     }
 
-    public static lv5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof l41) {
-            return ((l41) iBinder).a;
-        }
-        iv5 p = lv5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w51 w51Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = w51Var.h;
+                a51 a51Var = w51Var.e;
+                s41 s41Var = w51Var.q;
+                if (s41Var != null && !a51Var.top) {
+                    s41Var.b(0.0f);
+                    w51Var.q.c(w51Var);
                 }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        lv5 lv5Var = this.a;
-        int size = lv5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() >= x61.a) {
-                    i3 = 2;
+                a51Var.transitionRunningExit = false;
+                a51Var.onExitTransitionEnd();
+                a51Var.onHide();
+                frameLayout.removeView(w51Var.f);
+                frameLayout.removeOnLayoutChangeListener(w51Var.c);
+                a51Var.onDetach();
+                Runnable runnable = w51Var.w;
+                if (runnable != null) {
+                    runnable.run();
                     break;
                 }
-                parcel2.writeInt(1);
-                parcel2.writeBundle((Bundle) lv5Var.get(readInt));
-                readInt++;
-            } else {
                 break;
-            }
+            case 1:
+                FrameLayout frameLayout2 = w51Var.h;
+                frameLayout2.removeView(w51Var.f);
+                frameLayout2.removeOnLayoutChangeListener(w51Var.c);
+                break;
+            default:
+                w51Var.b();
+                break;
         }
-        parcel2.writeInt(i3);
-        return true;
     }
 }

@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class q77 {
-    public final bi0 a;
-    public final l77 b;
-    public final p77 c;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
 
-    public q77(bi0 bi0Var, l77 l77Var, p77 p77Var) {
-        this.a = bi0Var;
-        this.b = l77Var;
-        this.c = p77Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class q77 extends MediaRouter2$ControllerCallback {
+    public final /* synthetic */ v77 a;
+
+    public q77(v77 v77Var) {
+        this.a = v77Var;
+    }
+
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

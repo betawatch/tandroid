@@ -1,27 +1,166 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yk1 {
-    public static final xk1 b = new xk1();
-    public final Object a;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof yk1) {
-            return this.a.equals(((yk1) obj).a);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class yk1 extends FrameLayout implements e8c {
+    public final int a;
+    public final h8c b;
+    public final ArrayList c;
+    public final b9c d;
+    public final pt4 e;
+    public boolean f;
+    public final wk1 h;
+    public boolean n;
+    public kyc r;
+    public String s;
+    public TLRPC.WallPaper w;
+    public final HashMap x;
+    public final HashMap y;
+
+    public yk1(int i, h8c h8cVar, Activity activity) {
+        super(activity);
+        this.c = new ArrayList();
+        this.x = new HashMap();
+        this.y = new HashMap();
+        this.a = i;
+        this.b = h8cVar;
+        pt4 pt4Var = new pt4(getContext(), h8cVar);
+        this.e = pt4Var;
+        pt4Var.setViewType(14);
+        pt4Var.setVisibility(0);
+        addView(pt4Var, mgf.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        b9c b9cVar = new b9c(activity, h8cVar, (byte) 2);
+        this.d = b9cVar;
+        b9cVar.setClipToPadding(false);
+        b9cVar.setPadding(cn.M(16.0f), cn.M(13.0f), cn.M(16.0f), cn.M(6.0f));
+        getContext();
+        di6 di6Var = new di6();
+        di6Var.i1(0);
+        b9cVar.setLayoutManager(di6Var);
+        b9cVar.setAlpha(0.0f);
+        wk1 wk1Var = new wk1(this, i, h8cVar);
+        this.h = wk1Var;
+        b9cVar.setAdapter(wk1Var);
+        addView(b9cVar, mgf.c(130.0f, -1));
+        b9cVar.setOnItemClickListener(new t(this, (byte) 9));
+        oj2 e = oj2.e(i);
+        e.k(true);
+        e.k(false);
+        e.j(true);
+        e.j(false);
+        e.o(new xk1(this, i), true);
+        if (this.n) {
+            cn.X3(pt4Var, false, 1.0f, true, false);
+        } else {
+            cn.X3(pt4Var, true, 1.0f, true, false);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void a(String str, boolean z) {
+        ArrayList arrayList;
+        int U;
+        this.s = str;
+        int i = -1;
+        int i2 = 0;
+        while (true) {
+            arrayList = this.c;
+            boolean z2 = true;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            bj2 bj2Var = (bj2) arrayList.get(i2);
+            if (!TextUtils.equals(this.s, bj2Var.a()) && (!TextUtils.isEmpty(str) || !bj2Var.a.a)) {
+                z2 = false;
+            }
+            bj2Var.d = z2;
+            if (z2) {
+                i = i2;
+            }
+            i2++;
+        }
+        b9c b9cVar = this.d;
+        if (i >= 0 && !z && (b9cVar.getLayoutManager() instanceof di6)) {
+            ((di6) b9cVar.getLayoutManager()).g1(i, (cn.q.x - cn.M(83.0f)) / 2);
+        }
+        for (int i3 = 0; i3 < b9cVar.getChildCount(); i3++) {
+            View childAt = b9cVar.getChildAt(i3);
+            if ((childAt instanceof sbc) && (U = RecyclerView.U(childAt)) >= 0 && U < arrayList.size()) {
+                ((sbc) childAt).h(((bj2) arrayList.get(U)).d, true);
+            }
+        }
     }
 
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof wk1) {
-            return ((wk1) obj).toString();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
+        this.w = wallPaper;
+        cn.e0(this.d, new uk1(this, (byte) 1));
+        if (this.w != null) {
+            ArrayList arrayList = this.c;
+            if ((arrayList.isEmpty() || ((bj2) arrayList.get(0)).a.a) && this.f) {
+                arrayList.add(0, new bj2(h64.a(this.a)));
+                this.h.f();
+            }
         }
-        return "Value(" + obj + ')';
+    }
+
+    public void setOnEmoticonSelected(kyc kycVar) {
+        this.r = kycVar;
+    }
+
+    public void setWithRemovedStub(boolean z) {
+        this.f = z;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v6 */
+    /* JADX WARN: Type inference failed for: r0v7 */
+    @Override // e8c
+    public final void updateColors() {
+        wk1 wk1Var;
+        h8c h8cVar = this.b;
+        ?? a = h8cVar != null ? h8cVar.a() : l8c.I.o();
+        byte b = 0;
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            bj2 bj2Var = (bj2) arrayList.get(i);
+            if (bj2Var.c != a) {
+                bj2Var.c = a;
+                z = true;
+            }
+            i++;
+        }
+        b9c b9cVar = this.d;
+        if (b9cVar != null) {
+            cn.e0(b9cVar, new uk1(this, b));
+            if (!z || (wk1Var = this.h) == null) {
+                return;
+            }
+            wk1Var.f();
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

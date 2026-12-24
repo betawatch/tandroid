@@ -1,44 +1,41 @@
 // default package
 
-import org.json.JSONException;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h53 implements Runnable {
+public final /* synthetic */ class h53 extends c25 implements a15 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l53 b;
-    public final /* synthetic */ JSONException c;
 
-    public /* synthetic */ h53(l53 l53Var, JSONException jSONException, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = l53Var;
-        this.c = jSONException;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // a15
+    public final Object invoke() {
         byte b = this.a;
-        JSONException jSONException = this.c;
-        l53 l53Var = this.b;
+        nuc nucVar = nuc.a;
         switch (b) {
             case 0:
-                w43 w43Var = l53Var.f;
-                if (w43Var != null) {
-                    w43Var.b(new h43(new i1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    ry5.e("callback");
-                    throw null;
-                }
+                ((i53) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                break;
+            case 1:
+                ((i53) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                break;
+            case 2:
+                ((i53) this.receiver).getClass();
+                break;
+            case 3:
+                ((f88) this.receiver).c();
+                break;
             default:
-                w43 w43Var2 = l53Var.f;
-                if (w43Var2 == null) {
-                    ry5.e("callback");
-                    throw null;
-                }
-                String message = jSONException.getMessage();
-                w43Var2.b((message == null || message.length() <= 0) ? new h43(new i1((byte) 4), "Unknown error") : new h43(new i1((byte) 4), message));
-                return;
+                ((f88) this.receiver).c();
+                break;
         }
+        return nucVar;
     }
 }

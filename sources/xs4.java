@@ -1,72 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class xs4 extends js {
+    public static final xs4 e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xs4 extends l61 implements nb4 {
-    public final mn0 m0;
-    public final k0c n0;
-    public boolean o0;
-
-    public xs4(Context context, k0c k0cVar) {
-        super(k0cVar, context, true);
-        this.m0 = new mn0(0, this, a73.h, 320L, true);
-        this.n0 = k0cVar;
-        f();
-        setOutlineProvider(svc.b);
-    }
-
-    public final int m(int i) {
-        k0c k0cVar = this.n0;
-        return k0cVar != null ? k0cVar.h(i) : p0c.v0(null, i, false);
-    }
-
-    @Override // l61, h0c
-    public final void updateColors() {
-        super.updateColors();
-        mn0 mn0Var = this.m0;
-        if (mn0Var == null || !this.o0) {
-            return;
+    static {
+        int[] iArr = new int[j38.K4];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
-        try {
-            float f = mn0Var.e;
-            int f2 = fp2.f(f, m(p0c.X5), m(p0c.xi));
-            Drawable background = getBackground();
-            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
-                ((ShapeDrawable) background).getPaint().setColor(f2);
-                background.invalidateSelf();
-            }
-            setTextColor(fp2.f(f, m(p0c.k7), m(p0c.Bi)));
-        } catch (Exception e) {
-            zf4.g(e, true);
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
         }
-    }
-
-    @Override // nb4
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        this.o0 = true;
-        k0c k0cVar = this.n0;
-        boolean a = k0cVar != null ? k0cVar.a() : p0c.I.o();
-        float f3 = this.m0.e;
-        setElevation((1.0f - f3) * bm.M(1.0f));
-        setColor(fp2.f(f3, m(p0c.X5), m(p0c.xi)));
-        setTextColor(fp2.f(f3, m(p0c.k7), m(p0c.Bi)));
-        if (Build.VERSION.SDK_INT >= 28) {
-            if (a) {
-                setOutlineAmbientShadowColor(553648127);
-                setOutlineSpotShadowColor(553648127);
-            } else {
-                setOutlineAmbientShadowColor(1610612736);
-                setOutlineSpotShadowColor(1610612736);
-            }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
         }
-    }
-
-    @Override // nb4
-    public final void o0(float f, int i) {
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new xs4(iArr);
     }
 }

@@ -1,34 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ui3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public FrameLayout c;
-    public bi9 d;
-    public r6a e;
-    public int f;
-    public final /* synthetic */ vi3 h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ui3 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ui3(vi3 vi3Var, Context context) {
-        super(context);
-        this.h = vi3Var;
+    public ui3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        ui3 ui3Var;
-        super.setTranslationX(f);
-        vi3 vi3Var = this.h;
-        ui3[] ui3VarArr = vi3Var.f;
-        if (vi3Var.n && (ui3Var = ui3VarArr[0]) == this) {
-            vi3Var.e.j(Math.abs(ui3Var.getTranslationX()) / ui3VarArr[0].getMeasuredWidth(), ui3VarArr[1].f);
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new tc4(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new paa(runnable, (byte) 4));
         }
+    }
+
+    public /* synthetic */ ui3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

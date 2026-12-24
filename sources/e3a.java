@@ -1,53 +1,62 @@
 // default package
 
-import java.util.Map;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class e3a implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public e3a c;
-    public e3a d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class e3a implements w6c {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ j3a d;
 
-    public e3a(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public e3a(j3a j3aVar, Layout layout, int i, int i2) {
+        this.d = j3aVar;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof e3a)) {
-            return false;
-        }
-        e3a e3aVar = (e3a) obj;
-        return this.a.equals(e3aVar.a) && this.b.equals(e3aVar.b);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
+    @Override // w6c, nw7
+    public final Layout a() {
         return this.a;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
+    @Override // w6c
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // w6c
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // w6c
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // w6c
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        nn0 nn0Var = this.d.a;
+        if (nn0Var == null) {
+            return "";
+        }
+        TL_iv.PageBlock pageBlock = nn0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : y3a.r(richText, null, true);
+    }
+
+    @Override // w6c
+    public final int getX() {
         return this.b;
     }
 
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override // w6c
+    public final int getY() {
+        return this.c;
     }
 }

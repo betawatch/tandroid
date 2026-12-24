@@ -1,60 +1,94 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
+import android.opengl.EGLDisplay;
 import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tj3 implements ph9 {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tj3 implements z0d {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ om3 b;
+    public final /* synthetic */ ak3 b;
 
-    public /* synthetic */ tj3(om3 om3Var, byte b) {
+    public /* synthetic */ tj3(ak3 ak3Var, byte b) {
         this.a = b;
-        this.b = om3Var;
+        this.b = ak3Var;
     }
 
-    @Override // ph9
-    public final void e(int i, View view) {
+    @Override // z0d
+    public final void run() {
         byte b = this.a;
-        om3 om3Var = this.b;
+        ak3 ak3Var = this.b;
         switch (b) {
             case 0:
-                Object obj = om3Var.D0.y0.G(i).H;
-                if (!(obj instanceof fc7)) {
-                    if (obj instanceof mhb) {
-                        mhb mhbVar = (mhb) obj;
-                        Bundle j = j47.j(3, TeXSymbolParser.TYPE_ATTR);
-                        j.putString("hashtag", mhbVar.C);
-                        j.putInt("storiesCount", mhbVar.J);
-                        om3Var.presentFragment(new bu6(j, null));
-                        break;
-                    }
-                } else {
-                    fc7 fc7Var = (fc7) obj;
-                    Bundle bundle = new Bundle();
-                    long E0 = fc7.E0(fc7Var.k);
-                    TLRPC.Message message = fc7Var.k;
-                    if (E0 >= 0) {
-                        bundle.putLong("user_id", fc7.E0(message));
-                    } else {
-                        bundle.putLong("chat_id", -fc7.E0(message));
-                    }
-                    bundle.putInt("message_id", fc7Var.i1());
-                    zv1 zv1Var = new zv1(bundle);
-                    om3.C3(zv1Var, fc7Var);
-                    om3Var.presentFragment(zv1Var);
-                    break;
+                sq4 sq4Var = ak3Var.k;
+                qs9 qs9Var = ak3Var.v;
+                String str = ayc.a;
+                boolean z = qs9Var.j == 0;
+                rcc[] rccVarArr = qs9Var.i;
+                long j = z ? -9223372036854775807L : rccVarArr[0].b;
+                ConcurrentLinkedQueue concurrentLinkedQueue = sq4Var.k;
+                sq4Var.A = j;
+                for (int i = 0; i < concurrentLinkedQueue.size(); i++) {
+                    sq4Var.u.Z(((rcc) concurrentLinkedQueue.remove()).a);
                 }
-                break;
+                if (qs9Var.j != 0) {
+                    rcc rccVar = rccVarArr[0];
+                    qs9Var.c.H0(rccVar.a, rccVar.b);
+                    if (qs9Var.j > 1) {
+                        rcc rccVar2 = rccVarArr[1];
+                        qs9Var.c.H0(rccVar2.a, rccVar2.b);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ak3Var.c();
+                return;
+            case 2:
+                EGLDisplay eGLDisplay = ak3Var.e;
+                n95 n95Var = ak3Var.c;
+                boolean z2 = ak3Var.d;
+                ArrayList arrayList = ak3Var.l;
+                try {
+                    try {
+                        ak3Var.f.c();
+                        qs9 qs9Var2 = ak3Var.v;
+                        if (qs9Var2 != null) {
+                            qs9Var2.release();
+                        }
+                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                            ((t95) arrayList.get(i2)).release();
+                        }
+                        ak3Var.k.release();
+                    } catch (Exception e) {
+                        j3e.e("DefaultFrameProcessor", "Error releasing shader program", e);
+                    }
+                    if (z2) {
+                        try {
+                            n95Var.N(eGLDisplay);
+                            return;
+                        } catch (w95 e2) {
+                            j3e.e("DefaultFrameProcessor", "Error releasing GL objects", e2);
+                            return;
+                        }
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (z2) {
+                        try {
+                            n95Var.N(eGLDisplay);
+                        } catch (w95 e3) {
+                            j3e.e("DefaultFrameProcessor", "Error releasing GL objects", e3);
+                        }
+                    }
+                    throw th;
+                }
             default:
-                om3Var.c0.P0(true);
-                ArrayList arrayList = om3Var.c0.f3;
-                om3Var.B2(arrayList.isEmpty() ? ol4.k3[i] : (ml4) arrayList.get(i));
-                break;
+                int i3 = ak3.z;
+                ak3Var.c();
+                return;
         }
     }
 }

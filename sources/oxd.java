@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class oxd extends gtd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public oxd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+public final class oxd implements i5e, pz3, mv2, l7g {
+    @Override // pz3
+    public final int a(Context context, String str, boolean z) {
+        return rz3.d(context, str, z);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dmf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    @Override // pz3
+    public final int b(Context context, String str) {
+        return rz3.a(context, str);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // i5e
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override // mv2
+    public final Object w(rq2 rq2Var) {
+        return new nr9(rq2Var.c(sye.class));
     }
 }

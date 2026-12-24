@@ -1,67 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cl1 implements al1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final z56 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cl1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ll1 b;
 
-    public cl1(long j, long j2, boolean z, z56 z56Var) {
-        vaf.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = z56Var;
+    public /* synthetic */ cl1(ll1 ll1Var, byte b) {
+        this.a = b;
+        this.b = ll1Var;
     }
 
-    @Override // nn7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // nn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ll1 ll1Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new h31(ll1Var, tLObject, (byte) 29));
+                break;
+            case 1:
+                cn.g3(new h31(ll1Var, tL_error, (byte) 28));
+                break;
+            case 2:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    cn.g3(new bl1(ll1Var, (byte) 5));
+                    break;
+                }
+                break;
+            default:
+                cn.g3(new ky0(ll1Var, tL_error, tLObject, (byte) 19));
+                break;
         }
-        if (obj == null || cl1.class != obj.getClass()) {
-            return false;
-        }
-        cl1 cl1Var = (cl1) obj;
-        return this.a == cl1Var.a && this.b == cl1Var.b && this.c == cl1Var.c && Objects.equals(this.d, cl1Var.d);
-    }
-
-    public final int hashCode() {
-        int b = (((m7f.b(this.b) + ((m7f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        z56 z56Var = this.d;
-        return b + (z56Var != null ? z56Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : j47.n(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        z56 z56Var = this.d;
-        if (z56Var != null) {
-            str = ", title=" + z56Var;
-        }
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // nn7
-    public final void b(v07 v07Var) {
     }
 }

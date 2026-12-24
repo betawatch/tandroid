@@ -1,94 +1,65 @@
 // default package
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yz0 implements j18 {
-    public long a;
-    public long b;
-    public Object c;
-    public Object d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yz0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public yz0(long j, int i) {
-        vaf.p(((hk) this.c) == null);
-        this.a = j;
-        this.b = j + i;
-    }
-
-    @Override // j18
-    public final void S(long j) {
-        long[] jArr = (long[]) ((a57) this.d).b;
-        this.b = jArr[spc.f(jArr, j, true)];
-    }
-
-    public final ce4 a(int i, long j) {
-        boolean z = j != 0 && j == this.a;
-        for (int i2 : (int[]) this.d) {
-            z |= i2 == i;
-        }
-        ce4 ce4Var = (ce4) this.c;
-        return new ce4(ce4Var.a, ce4Var.b, z ? "opened" : "neighbour");
-    }
-
-    public final void b(Exception exc) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (((Exception) this.c) == null) {
-            this.c = exc;
-        }
-        if (this.a == -9223372036854775807L) {
-            ((v50) ((zc3) this.d).r).getClass();
-            synchronized (t50.s) {
-                z = t50.u > 0;
-            }
-            if (!z) {
-                this.a = 200 + elapsedRealtime;
-            }
-        }
-        long j = this.a;
-        if (j == -9223372036854775807L || elapsedRealtime < j) {
-            this.b = elapsedRealtime + 50;
-            return;
-        }
-        Exception exc2 = (Exception) this.c;
-        if (exc2 != exc) {
-            exc2.addSuppressed(exc);
-        }
-        Exception exc3 = (Exception) this.c;
-        this.c = null;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-        throw exc3;
-    }
-
-    @Override // j18
-    public final long g(sd3 sd3Var) {
-        long j = this.b;
-        if (j < 0) {
-            return -1L;
-        }
-        long j2 = -(j + 2);
-        this.b = -1L;
-        return j2;
-    }
-
-    @Override // j18
-    public final v9a x() {
-        vaf.p(this.a != -1);
-        return new zd0((bo4) this.c, this.a, (byte) 1);
-    }
-
-    public /* synthetic */ yz0(Object obj, Object obj2, long j, long j2) {
+    public /* synthetic */ yz0(Object obj, int i, byte b) {
+        this.a = b;
         this.c = obj;
-        this.d = obj2;
-        this.a = j;
-        this.b = j2;
+        this.b = i;
     }
 
-    public yz0(zc3 zc3Var) {
-        this.d = zc3Var;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ((i01) obj).s0(i2, intValue, intValue);
+                break;
+            case 1:
+                g14 g14Var = (g14) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g14Var.d.setTranslationY(floatValue);
+                float f = 1.0f - (floatValue / i2);
+                g14Var.b0 = f;
+                if (i2 > 0 && ((i = g14Var.O) == 2 || i == 3)) {
+                    g14Var.d.setAlpha(f);
+                }
+                g14Var.c();
+                break;
+            case 2:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                zn9 zn9Var = (zn9) ((d72) obj).d;
+                zn9Var.b.put(i2, f2);
+                zn9Var.d = true;
+                zn9Var.a.invalidate();
+                break;
+            case 3:
+                y8b y8bVar = (y8b) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y8bVar.n = floatValue2;
+                y8bVar.setAlpha((int) ((1.0f - floatValue2) * i2));
+                y8bVar.p = true;
+                y8bVar.invalidateSelf();
+                break;
+            default:
+                eg2 eg2Var = (eg2) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (eg2Var.getMessageObject() != null && eg2Var.getMessageObject().i1() == i2) {
+                    eg2Var.setSelectedBackgroundProgress(floatValue3);
+                    break;
+                }
+                break;
+        }
     }
 }

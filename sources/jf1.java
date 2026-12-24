@@ -1,244 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jf1 {
-    public final /* synthetic */ byte a;
-    public byte[] b;
-    public int c;
-    public int d;
-    public int e;
+import android.widget.FrameLayout;
 
-    public jf1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
-        this.e = 0;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface jf1 {
+    pf1 A();
 
-    public final void a() {
-        int i;
-        int i2 = this.c;
-        vaf.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
-    }
+    void B0(jb4 jb4Var);
 
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
+    pf1 F();
 
-    public final void c() {
-        if (this.d == 0) {
-            return;
-        }
-        this.d = 0;
-        this.c++;
-        a();
-    }
+    long K();
 
-    public final int d() {
-        vaf.p(this.d == 0);
-        return this.c;
-    }
+    FrameLayout V();
 
-    public final boolean e() {
-        switch (this.a) {
-            case 1:
-                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
-                m();
-                return z;
-            default:
-                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
-                n(1);
-                return z2;
-        }
-    }
+    long X();
 
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 <= 8) {
-                        byte[] bArr = this.b;
-                        int i4 = this.c;
-                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i4 + 1;
-                        }
-                        a();
-                        return i5;
-                    }
-                    int i6 = i3 - 8;
-                    this.d = i6;
-                    byte[] bArr2 = this.b;
-                    int i7 = this.c;
-                    this.c = i7 + 1;
-                    i2 |= (bArr2[i7] & 255) << i6;
-                }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (xw7.d4 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
-                }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
-        }
-    }
+    long k0();
 
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
-            return;
-        }
-        byte b3 = (byte) (bArr[i2] & (xw7.d4 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
+    void o(boolean z);
 
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = spc.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = spc.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
+    void o0(pf1 pf1Var);
 
-    public final void i(int i, byte[] bArr) {
-        vaf.p(this.d == 0);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
+    FrameLayout t();
 
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
+    h8c u();
 
-    public final void k(m88 m88Var) {
-        j(m88Var.c, m88Var.a);
-        l(m88Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
-    }
-
-    public final void n(int i) {
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
-                }
-                a();
-                break;
-            default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                vaf.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
-                break;
-        }
-    }
-
-    public final void o(int i) {
-        vaf.p(this.d == 0);
-        this.c += i;
-        a();
-    }
-
-    public jf1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public jf1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
-
-    public jf1() {
-        this.a = (byte) 1;
-        this.b = spc.b;
-    }
+    void y0(long j);
 }

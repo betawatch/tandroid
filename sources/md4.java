@@ -1,15 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class md4 {
-    public final String a;
-    public final boolean b;
-    public final Runnable c;
+import android.content.Context;
+import android.media.metrics.LogSessionId;
 
-    public md4(Runnable runnable, String str, boolean z) {
-        this.a = str;
-        this.b = z;
-        this.c = runnable;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class md4 {
+    public final Context a;
+    public final j73 b;
+    public final aj3 c;
+    public final LogSessionId d;
+    public final vzb e;
+
+    public md4(Context context, j73 j73Var, LogSessionId logSessionId) {
+        this.a = context;
+        this.b = j73Var;
+        ej3 ej3Var = new ej3();
+        ej3Var.G = true;
+        ej3Var.N = false;
+        this.c = new aj3(new fj3(ej3Var));
+        this.d = logSessionId;
+        this.e = new f70((byte) 3);
     }
 }

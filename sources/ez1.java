@@ -1,31 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ez1 extends View {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ez1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h1d b;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ez1(Context context, h1d h1dVar, byte b) {
-        super(context);
+    public /* synthetic */ ez1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.b = h1dVar;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
             case 0:
-                super.setAlpha(f);
-                this.b.setLanguagePillAlpha(f);
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.P0 = null;
                 break;
             default:
-                super.setAlpha(f);
-                this.b.setPillAlpha(f);
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.P0 = null;
                 break;
         }
     }

@@ -1,21 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class hy7 {
+    public final int a;
+    public final ey7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final float j;
+    public final int k;
+    public final int l;
+    public final int m;
+    public final int n;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hy7 extends Switch {
-    public final /* synthetic */ iy7 b0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hy7(iy7 iy7Var, Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.b0 = iy7Var;
-    }
-
-    @Override // org.telegram.ui.Components.Switch
-    public final int a(int i) {
-        return this.b0.a(i);
+    public hy7(int i, ey7 ey7Var, int i2, int i3, int i4, int i5, int i6, int i7, int i8, float f, int i9, int i10, int i11, int i12) {
+        this.a = i;
+        this.b = ey7Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.j = f;
+        this.k = i9;
+        this.l = i10;
+        this.m = i11;
+        this.n = i12;
+        this.h = i7;
+        this.i = i8;
     }
 }

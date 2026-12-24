@@ -1,42 +1,45 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ub2 extends da2 {
-    @Override // da2, ea2, im1
-    public ImageReceiver getAvatarImage() {
-        return null;
+public final class ub2 {
+    public final View a;
+    public final String b;
+    public qrb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
+
+    public ub2(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    @Override // da2, ea2, im1, mr5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // da2, ea2, im1
-    public xb7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // im1
-    public ac2 getItemType() {
-        return ac2.E;
-    }
-
-    @Override // da2, ea2, im1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // da2, ea2, im1, mr5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // da2
-    public final e61 l0() {
-        return new n05(this, getCurrentAccount(), getResourcesProvider());
+    public final void a() {
+        qrb qrbVar = this.c;
+        if (qrbVar != null) {
+            qrbVar.e();
+            this.c = null;
+        }
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
     }
 }

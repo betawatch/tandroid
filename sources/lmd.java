@@ -1,42 +1,61 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class lmd implements q65, r65 {
-    public final ap a;
-    public final boolean b;
-    public vkd c;
+public final /* synthetic */ class lmd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ omd b;
+    public final /* synthetic */ nmd c;
 
-    public lmd(ap apVar, boolean z) {
-        this.a = apVar;
-        this.b = z;
+    public /* synthetic */ lmd(omd omdVar, nmd nmdVar, byte b) {
+        this.a = b;
+        this.b = omdVar;
+        this.c = nmdVar;
     }
 
-    @Override // q65
-    public final void onConnected(Bundle bundle) {
-        saf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // r65
-    public final void onConnectionFailed(kv2 kv2Var) {
-        ap apVar = this.a;
-        boolean z = this.b;
-        saf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        vkd vkdVar = this.c;
-        vkdVar.a.lock();
-        try {
-            vkdVar.m.q(kv2Var, apVar, z);
-        } finally {
-            vkdVar.a.unlock();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nmd nmdVar = this.c;
+        omd omdVar = this.b;
+        switch (b) {
+            case 0:
+                if (((nmd) omdVar.c) == nmdVar) {
+                    omdVar.d = null;
+                    omdVar.j(nmdVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((nmd) omdVar.c) == nmdVar) {
+                    lmd lmdVar = (lmd) omdVar.d;
+                    if (lmdVar != null) {
+                        cn.r(lmdVar);
+                        omdVar.d = null;
+                    }
+                    int i = nmdVar.d;
+                    if (i != 0) {
+                        lmd lmdVar2 = new lmd(omdVar, nmdVar, (byte) 2);
+                        omdVar.e = lmdVar2;
+                        cn.h3(lmdVar2, 20000L);
+                        wq2 wq2Var = nmdVar.a;
+                        ((ConnectionsManager) wq2Var.b).checkWebProxyInternal(nmdVar.b, i, new mmd(omdVar, nmdVar));
+                        break;
+                    } else {
+                        omdVar.j(nmdVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((nmd) omdVar.c) == nmdVar) {
+                    omdVar.e = null;
+                    omdVar.j(nmdVar);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // q65
-    public final void onConnectionSuspended(int i) {
-        saf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
     }
 }

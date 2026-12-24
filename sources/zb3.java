@@ -1,23 +1,22 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zb3 extends g2 {
+    public static final /* synthetic */ up4 e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class zb3 extends tpa {
-    public final /* synthetic */ ac3 Q2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zb3(ac3 ac3Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.Q2 = ac3Var;
+    static {
+        jg4 jg4Var = new jg4(zb3.class, "DataEntryUrlBox.java");
+        e = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
-    @Override // tpa
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            bm.h3(new qy2(this, kp6Var, i), 250L);
-        }
+    @Override // y1
+    public final long getContentSize() {
+        return 4L;
+    }
+
+    public final String toString() {
+        ds1.q(jg4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

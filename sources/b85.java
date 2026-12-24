@@ -1,27 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b85 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e85 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ b85(e85 e85Var, byte b) {
-        this.a = b;
-        this.b = e85Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class b85 extends gtc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        gtc.h(new b85());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e85 e85Var = this.b;
-        switch (b) {
-            case 0:
-                f85.d(e85Var);
-                break;
-            default:
-                f85.d(e85Var);
-                break;
-        }
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        rla rlaVar = (rla) view;
+        rlaVar.setUser((TLRPC.User) htcVar.H);
+        rlaVar.c(htcVar.e, false);
+        rlaVar.setDivider(z);
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        rla rlaVar = new rla(context, false, true, h8cVar, false);
+        rlaVar.setCellBackgroundVisible(false);
+        return rlaVar;
     }
 }

@@ -1,40 +1,45 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class x1 implements Parcelable {
-    public final Parcelable a;
-    public static final v1 b = new v1();
-    public static final Parcelable.Creator<x1> CREATOR = new w1(0);
+public abstract class x1 {
+    public boolean b(in0 in0Var) {
+        return this instanceof mn0;
+    }
 
-    public x1(Parcelable parcelable) {
-        if (parcelable != null) {
-            this.a = parcelable == b ? null : parcelable;
-        } else {
-            vi6.i("superState must not be null");
-            throw null;
+    public boolean c() {
+        return this instanceof l2c;
+    }
+
+    public abstract in0 e();
+
+    public boolean f() {
+        return this instanceof mn0;
+    }
+
+    public hp2 h(iw3 iw3Var) {
+        char charAt;
+        int i = iw3Var.e;
+        String str = iw3Var.a;
+        if (iw3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
+            return null;
         }
+        int i2 = iw3Var.c + iw3Var.g;
+        int i3 = i2 + 1;
+        String str2 = iw3Var.a;
+        int i4 = i + 1;
+        if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
+            i3 = i2 + 2;
+        }
+        return new hp2(-1, i3, false);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public void d() {
     }
 
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.a, i);
+    public void a(CharSequence charSequence) {
     }
 
-    public x1() {
-        this.a = null;
-    }
-
-    public x1(Parcel parcel, ClassLoader classLoader) {
-        Parcelable readParcelable = parcel.readParcelable(classLoader);
-        this.a = readParcelable == null ? b : readParcelable;
+    public void g(h26 h26Var) {
     }
 }

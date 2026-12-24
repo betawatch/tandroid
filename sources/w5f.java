@@ -1,95 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class w5f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oqf b;
+public abstract class w5f {
+    public static String a;
 
-    public /* synthetic */ w5f(oqf oqfVar, byte b) {
-        this.a = b;
-        this.b = oqfVar;
-    }
-
-    private final void a() {
-        while (true) {
-            oqf oqfVar = this.b;
-            synchronized (oqfVar) {
-                if (oqfVar.a != 2) {
-                    return;
-                }
-                ArrayDeque arrayDeque = oqfVar.d;
-                if (arrayDeque.isEmpty()) {
-                    oqfVar.d();
-                    return;
-                }
-                guf gufVar = (guf) arrayDeque.poll();
-                SparseArray sparseArray = oqfVar.e;
-                int i = gufVar.a;
-                sparseArray.put(i, gufVar);
-                ((ScheduledExecutorService) oqfVar.f.c).schedule(new dx4((Object) oqfVar, (Object) gufVar, (byte) 22), 30L, TimeUnit.SECONDS);
-                if (Log.isLoggable("MessengerIpcClient", 3)) {
-                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(gufVar)));
-                }
-                kzf kzfVar = oqfVar.f;
-                Messenger messenger = oqfVar.b;
-                byte b = gufVar.c;
-                Message obtain = Message.obtain();
-                obtain.what = b;
-                obtain.arg1 = i;
-                obtain.replyTo = messenger;
-                Bundle bundle = new Bundle();
-                bundle.putBoolean("oneWay", gufVar.a());
-                bundle.putString("pkg", ((Context) kzfVar.b).getPackageName());
-                bundle.putBundle("data", gufVar.d);
-                obtain.setData(bundle);
-                try {
-                    zob zobVar = oqfVar.c;
-                    Messenger messenger2 = (Messenger) zobVar.b;
-                    if (messenger2 != null) {
-                        messenger2.send(obtain);
-                    } else {
-                        m6e m6eVar = (m6e) zobVar.c;
-                        if (m6eVar == null) {
-                            throw new IllegalStateException("Both messengers are null");
-                        }
-                        m6eVar.a.send(obtain);
-                    }
-                } catch (RemoteException e) {
-                    oqfVar.b(e.getMessage());
-                }
+    public static String a(LaunchActivity launchActivity) {
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        String str = a;
+        if (str != null) {
+            return str;
+        }
+        PackageManager packageManager2 = launchActivity.getPackageManager();
+        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
+        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
+        String str2 = resolveActivity != null ? resolveActivity.activityInfo.packageName : null;
+        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
+        ArrayList arrayList = new ArrayList();
+        for (ResolveInfo resolveInfo : queryIntentActivities) {
+            Intent intent2 = new Intent();
+            intent2.setAction("android.support.customtabs.action.CustomTabsService");
+            intent2.setPackage(resolveInfo.activityInfo.packageName);
+            if (packageManager2.resolveService(intent2, 0) != null) {
+                arrayList.add(resolveInfo.activityInfo.packageName);
             }
         }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                oqf oqfVar = this.b;
-                synchronized (oqfVar) {
-                    if (oqfVar.a == 1) {
-                        oqfVar.b("Timed out while binding");
+        if (arrayList.isEmpty()) {
+            a = null;
+        } else if (arrayList.size() == 1) {
+            a = (String) arrayList.get(0);
+        } else {
+            if (!TextUtils.isEmpty(str2)) {
+                try {
+                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
+                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
+                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
+                            IntentFilter intentFilter = resolveInfo2.filter;
+                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
+                                break;
+                            }
+                        }
                     }
+                } catch (RuntimeException unused) {
+                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
                 }
-                return;
-            case 1:
-                a();
-                return;
-            default:
-                this.b.b("Service disconnected");
-                return;
+                if (arrayList.contains(str2)) {
+                    a = str2;
+                }
+            }
+            if (arrayList.contains("com.android.chrome")) {
+                a = "com.android.chrome";
+            } else if (arrayList.contains("com.chrome.beta")) {
+                a = "com.chrome.beta";
+            } else if (arrayList.contains("com.chrome.dev")) {
+                a = "com.chrome.dev";
+            } else if (arrayList.contains("com.google.android.apps.chrome")) {
+                a = "com.google.android.apps.chrome";
+            }
         }
+        try {
+            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
+                packageManager.getPackageInfo("com.android.chrome", 1);
+                a = "com.android.chrome";
+            }
+        } catch (Throwable unused2) {
+        }
+        return a;
     }
 }

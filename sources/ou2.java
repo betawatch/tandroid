@@ -1,70 +1,9 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ou2 extends mu2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
-
-    public ou2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
-    }
-
-    @Override // mu2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
-        }
-        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Float.isNaN(f) || Float.isInfinite(f)) {
-            return false;
-        }
-        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-        if (max == this.f) {
-            return false;
-        }
-        this.f = max;
-        editor.putFloat(e(), max);
-        return true;
-    }
-
-    @Override // mu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        float f = this.f;
-        float f2 = this.d;
-        if (f == f2) {
-            return false;
-        }
-        this.f = f2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // mu2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            zf4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ou2 extends v86 implements nu2 {
+    public final boolean P(Throwable th) {
+        return B(new ru2(th, false));
     }
 }

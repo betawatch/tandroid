@@ -1,89 +1,34 @@
 // default package
 
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rt7 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ su7 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class rt7 {
+    public final ct4 a;
+    public final b73 b;
+    public final HashMap c;
 
-    public /* synthetic */ rt7(su7 su7Var, byte b) {
-        this.a = b;
-        this.b = su7Var;
+    public rt7(Context context, b73 b73Var) {
+        ct4 ct4Var = new ct4(context);
+        this.c = new HashMap();
+        this.a = ct4Var;
+        this.b = b73Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        nu7 nu7Var;
-        byte b = this.a;
-        byte b2 = 4;
-        su7 su7Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !su7Var.h) {
-                    bm.h3(new qt7(su7Var, b2), 420L);
-                    break;
-                }
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !su7Var.h) {
-                    bm.h3(new qt7(su7Var, b2), 420L);
-                    su7Var.r1(1, true);
-                    break;
-                }
-                break;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = su7Var.d;
-                if (!su7Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    su7Var.Z1(su7Var.b[0]);
-                    su7Var.a2(true);
-                    break;
-                }
-                break;
-            case 3:
-                su7Var.n1((String) obj);
-                break;
-            case 4:
-                su7Var.getClass();
-                Integer z = Utilities.z((String) obj);
-                HashSet hashSet2 = su7Var.l0;
-                if (!hashSet2.remove(z)) {
-                    hashSet2.add(z);
-                }
-                su7Var.Z1(su7Var.b[1]);
-                su7Var.a2(true);
-                break;
-            case 5:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!su7Var.h && (nu7Var = su7Var.b[0].h) != null) {
-                    for (int i = 0; i < nu7Var.getChildCount(); i++) {
-                        View childAt = nu7Var.getChildAt(i);
-                        if (childAt instanceof cd4) {
-                            cd4 cd4Var = (cd4) childAt;
-                            if (cd4Var.getMessage() != null && cd4Var.getMessage().k == message) {
-                                cd4Var.D(true);
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                HashSet hashSet3 = su7Var.t0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                su7Var.Z1(su7Var.b[0]);
-                su7Var.a2(true);
-                break;
+    public final synchronized kqc a(String str) {
+        if (this.c.containsKey(str)) {
+            return (kqc) this.c.get(str);
         }
+        CctBackendFactory b0 = this.a.b0(str);
+        if (b0 == null) {
+            return null;
+        }
+        b73 b73Var = this.b;
+        kqc create = b0.create(new ic0((Context) b73Var.b, (fo2) b73Var.c, (fo2) b73Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

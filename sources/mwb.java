@@ -1,31 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mwb extends jwb {
-    public final Runnable c;
+import android.graphics.Canvas;
+import android.view.View;
 
-    public mwb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class mwb {
+    public abstract void a(Canvas canvas, float f);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
-    }
+    public abstract void b(boolean z);
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(bc3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.b ? "Blocking" : "Non-blocking");
-        sb.append(']');
-        return sb.toString();
-    }
+    public abstract void c(View view);
 }

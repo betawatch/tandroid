@@ -1,315 +1,331 @@
 // default package
 
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class rl1 {
-    public final char[] a;
-    public final StringReader b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final String[] h;
+public final class rl1 extends zh0 {
+    public final /* synthetic */ byte i;
+    public final Object j;
 
-    public rl1(String str) {
-        StringReader stringReader = new StringReader(str);
-        str.getClass();
-        this.h = new String[128];
-        if (!stringReader.markSupported()) {
-            vi6.i("Must be true");
-            throw null;
-        }
-        this.b = stringReader;
-        this.a = new char[TLObject.FLAG_12];
-        b();
+    public rl1() {
+        this.i = (byte) 0;
+        this.j = new SparseArray();
     }
 
-    public static String c(char[] cArr, String[] strArr, int i, int i2) {
-        if (i2 > 12) {
-            return new String(cArr, i, i2);
-        }
-        if (i2 < 1) {
-            return "";
-        }
-        int i3 = 0;
-        int i4 = i;
-        int i5 = 0;
-        int i6 = 0;
-        while (i5 < i2) {
-            i6 = (i6 * 31) + cArr[i4];
-            i5++;
-            i4++;
-        }
-        int length = i6 & (strArr.length - 1);
-        String str = strArr[length];
-        if (str == null) {
-            String str2 = new String(cArr, i, i2);
-            strArr[length] = str2;
-            return str2;
-        }
-        if (i2 == str.length()) {
-            int i7 = i;
-            int i8 = i2;
-            while (true) {
-                int i9 = i8 - 1;
-                if (i8 == 0) {
-                    return str;
+    @Override // zh0
+    public final d50 a(d50 d50Var) {
+        switch (this.i) {
+            case 0:
+                boolean a = rge.a(d50Var);
+                int i = d50Var.b;
+                if (!a) {
+                    throw new g50(d50Var);
                 }
-                int i10 = i7 + 1;
-                int i11 = i3 + 1;
-                if (cArr[i7] != str.charAt(i3)) {
-                    break;
+                sl1 sl1Var = (sl1) ((SparseArray) this.j).get(i);
+                if (sl1Var != null) {
+                    return sl1Var.e ? d50.e : new d50(d50Var.a, sl1Var.b, d50Var.c);
                 }
-                i7 = i10;
-                i8 = i9;
-                i3 = i11;
-            }
+                throw new g50(rl4.p(i, "No mixing matrix set for input channel count=", ". Please call putChannelMixingMatrix() with the appropriate matrix."), d50Var);
+            default:
+                return d50Var;
         }
-        String str3 = new String(cArr, i, i2);
-        strArr[length] = str3;
-        return str3;
     }
 
-    public final void a() {
-        this.e++;
-    }
-
+    @Override // zh0
     public final void b() {
-        StringReader stringReader = this.b;
-        int i = this.e;
-        if (i >= this.d) {
-            try {
-                stringReader.skip(i);
-                stringReader.mark(TLObject.FLAG_12);
-                int read = stringReader.read(this.a);
-                stringReader.reset();
-                if (read != -1) {
-                    this.c = read;
-                    this.f += this.e;
-                    this.e = 0;
-                    this.g = 0;
-                    if (read > 3072) {
-                        read = 3072;
+        switch (this.i) {
+            case 1:
+                m();
+                break;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00b0  */
+    @Override // h50
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void f(ByteBuffer byteBuffer) {
+        float f;
+        g2d g2dVar;
+        float f2;
+        float f3;
+        switch (this.i) {
+            case 0:
+                sl1 sl1Var = (sl1) ((SparseArray) this.j).get(this.b.b);
+                sl1Var.getClass();
+                int remaining = byteBuffer.remaining() / this.b.d;
+                ByteBuffer l = l(this.c.d * remaining);
+                rge.c(byteBuffer, this.b, l, this.c, sl1Var, remaining, false);
+                l.flip();
+                return;
+            default:
+                int remaining2 = byteBuffer.remaining();
+                if (remaining2 != 0) {
+                    x3a x3aVar = (x3a) this.j;
+                    String str = ayc.a;
+                    ByteBuffer order = byteBuffer.asReadOnlyBuffer().order(byteBuffer.order());
+                    kc9 kc9Var = ((m2d) x3aVar.f).P;
+                    float f4 = 0.0f;
+                    int i = 0;
+                    if (kc9Var != null && order != h50.a) {
+                        int i2 = kc9Var.e;
+                        int i3 = i2 != 4 ? i2 == 2 ? 2 : 0 : 4;
+                        if (kc9Var.f != null && i3 != 0) {
+                            ByteBuffer order2 = order.duplicate().order(ByteOrder.LITTLE_ENDIAN);
+                            int remaining3 = order2.remaining() / (kc9Var.d * i3);
+                            int position = order2.position();
+                            kc9Var.a.lock();
+                            try {
+                                if (kc9Var.b > 0) {
+                                    for (int i4 = 0; i4 < remaining3; i4++) {
+                                        float f5 = 0.0f;
+                                        int i5 = 0;
+                                        while (true) {
+                                            int i6 = kc9Var.d;
+                                            if (i5 < i6) {
+                                                f5 += i3 == 2 ? order2.getShort(position) / 32768.0f : order2.getFloat(position);
+                                                position += i3;
+                                                i5++;
+                                            } else {
+                                                kc9Var.a(f5 / i6);
+                                            }
+                                        }
+                                    }
+                                    f = 32768.0f;
+                                    m2d m2dVar = (m2d) x3aVar.f;
+                                    g2dVar = m2dVar.O;
+                                    if (g2dVar != null) {
+                                        if (order == h50.a || !m2dVar.M) {
+                                            m2dVar.g0.postDelayed(new bpc(x3aVar, (byte) 18), 80L);
+                                        } else if (g2dVar.u()) {
+                                            int limit = order.limit();
+                                            if (limit > 8192) {
+                                                ((m2d) x3aVar.f).g0.removeCallbacksAndMessages(null);
+                                                ((m2d) x3aVar.f).O.M(false, null);
+                                            } else {
+                                                ((ByteBuffer) x3aVar.e).put(order);
+                                                int i7 = x3aVar.a + limit;
+                                                x3aVar.a = i7;
+                                                if (i7 >= 1024) {
+                                                    ((ByteBuffer) x3aVar.e).position(0);
+                                                    for (int i8 = 0; i8 < 1024; i8++) {
+                                                        ((float[]) x3aVar.d)[i8] = ((ByteBuffer) x3aVar.e).getShort() / f;
+                                                    }
+                                                    ((ByteBuffer) x3aVar.e).rewind();
+                                                    x3aVar.a = 0;
+                                                    ay4 ay4Var = (ay4) x3aVar.c;
+                                                    float[] fArr = (float[]) x3aVar.d;
+                                                    if (fArr.length != 1024) {
+                                                        f2 = 0.0f;
+                                                        f3 = 1.0f;
+                                                    } else {
+                                                        for (int i9 = 0; i9 < 1024; i9++) {
+                                                            ay4Var.a[i9] = fArr[ay4Var.f[i9]];
+                                                            ay4Var.b[i9] = 0.0f;
+                                                        }
+                                                        int i10 = 1;
+                                                        while (i10 < ay4Var.a.length) {
+                                                            float f6 = ay4Var.h[i10];
+                                                            float f7 = ay4Var.g[i10];
+                                                            float f8 = f4;
+                                                            int i11 = i;
+                                                            float f9 = 1.0f;
+                                                            while (i11 < i10) {
+                                                                float f10 = f4;
+                                                                int i12 = i11;
+                                                                while (true) {
+                                                                    float[] fArr2 = ay4Var.a;
+                                                                    if (i12 < fArr2.length) {
+                                                                        int i13 = i12 + i10;
+                                                                        float f11 = fArr2[i13];
+                                                                        float[] fArr3 = ay4Var.b;
+                                                                        float f12 = fArr3[i13];
+                                                                        float f13 = (f9 * f11) - (f8 * f12);
+                                                                        float f14 = (f11 * f8) + (f12 * f9);
+                                                                        fArr2[i13] = fArr2[i12] - f13;
+                                                                        fArr3[i13] = fArr3[i12] - f14;
+                                                                        fArr2[i12] = fArr2[i12] + f13;
+                                                                        fArr3[i12] = fArr3[i12] + f14;
+                                                                        i12 += i10 << 1;
+                                                                    }
+                                                                }
+                                                                float f15 = (f9 * f6) - (f8 * f7);
+                                                                f8 = (f8 * f6) + (f9 * f7);
+                                                                i11++;
+                                                                f9 = f15;
+                                                                f4 = f10;
+                                                            }
+                                                            i10 <<= 1;
+                                                            i = 0;
+                                                        }
+                                                        f2 = f4;
+                                                        f3 = 1.0f;
+                                                        int i14 = 0;
+                                                        while (true) {
+                                                            float[] fArr4 = ay4Var.c;
+                                                            if (i14 < fArr4.length) {
+                                                                float f16 = ay4Var.a[i14];
+                                                                float f17 = ay4Var.b[i14];
+                                                                fArr4[i14] = (float) Math.sqrt((f17 * f17) + (f16 * f16));
+                                                                i14++;
+                                                            } else if (ay4Var.e == 1) {
+                                                                int length = fArr4.length / ay4Var.d.length;
+                                                                for (int i15 = 0; i15 < ay4Var.d.length; i15++) {
+                                                                    float f18 = f2;
+                                                                    int i16 = 0;
+                                                                    while (i16 < length) {
+                                                                        int i17 = (i15 * length) + i16;
+                                                                        float[] fArr5 = ay4Var.c;
+                                                                        if (i17 < fArr5.length) {
+                                                                            f18 += fArr5[i17];
+                                                                            i16++;
+                                                                        }
+                                                                    }
+                                                                    ay4Var.d[i15] = f18 / (i16 + 1);
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    float f19 = f2;
+                                                    for (int i18 = 0; i18 < 1024; i18++) {
+                                                        ay4 ay4Var2 = (ay4) x3aVar.c;
+                                                        float f20 = ay4Var2.a[i18];
+                                                        float f21 = ay4Var2.b[i18];
+                                                        float sqrt = ((float) Math.sqrt((f21 * f21) + (f20 * f20))) / 30.0f;
+                                                        if (sqrt > f3) {
+                                                            sqrt = f3;
+                                                        } else if (sqrt < f2) {
+                                                            sqrt = f2;
+                                                        }
+                                                        f19 += sqrt * sqrt;
+                                                    }
+                                                    float sqrt2 = (float) Math.sqrt(f19 / 1024.0f);
+                                                    float[] fArr6 = new float[7];
+                                                    fArr6[6] = sqrt2;
+                                                    int i19 = 0;
+                                                    if (sqrt2 < 0.4f) {
+                                                        while (i19 < 7) {
+                                                            fArr6[i19] = f2;
+                                                            i19++;
+                                                        }
+                                                    } else {
+                                                        while (i19 < 6) {
+                                                            int i20 = j38.z2 * i19;
+                                                            ay4 ay4Var3 = (ay4) x3aVar.c;
+                                                            float f22 = ay4Var3.a[i20];
+                                                            float f23 = ay4Var3.b[i20];
+                                                            float sqrt3 = (float) (Math.sqrt((f23 * f23) + (f22 * f22)) / 30.0d);
+                                                            fArr6[i19] = sqrt3;
+                                                            if (sqrt3 > f3) {
+                                                                fArr6[i19] = f3;
+                                                            } else if (sqrt3 < f2) {
+                                                                fArr6[i19] = f2;
+                                                            }
+                                                            i19++;
+                                                        }
+                                                    }
+                                                    if (System.currentTimeMillis() - x3aVar.b >= 64) {
+                                                        x3aVar.b = System.currentTimeMillis();
+                                                        ((m2d) x3aVar.f).g0.postDelayed(new fxc(x3aVar, fArr6, (byte) 15), 130L);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    l(remaining2).put(byteBuffer).flip();
+                                    return;
+                                }
+                                kc9Var.g += remaining3;
+                                kc9Var.k = 0;
+                                kc9Var.l = 0;
+                                kc9Var.m = 0.0d;
+                                kc9Var.a.unlock();
+                            } finally {
+                                kc9Var.a.unlock();
+                            }
+                        }
                     }
-                    this.d = read;
-                }
-            } catch (IOException e) {
-                throw new is2(e);
-            }
-        }
-    }
-
-    public final char d() {
-        b();
-        int i = this.e;
-        char c = i >= this.c ? (char) 65535 : this.a[i];
-        this.e = i + 1;
-        return c;
-    }
-
-    public final String e() {
-        char[] cArr;
-        char c;
-        b();
-        int i = this.e;
-        while (true) {
-            int i2 = this.e;
-            int i3 = this.c;
-            cArr = this.a;
-            if (i2 >= i3 || (((c = cArr[i2]) < 'A' || c > 'Z') && ((c < 'a' || c > 'z') && !Character.isLetter(c)))) {
-                break;
-            }
-            this.e++;
-        }
-        return c(cArr, this.h, i, this.e - i);
-    }
-
-    public final String f(char c) {
-        char[] cArr;
-        int i;
-        b();
-        int i2 = this.e;
-        while (true) {
-            int i3 = this.c;
-            cArr = this.a;
-            if (i2 >= i3) {
-                i = -1;
-                break;
-            }
-            if (c == cArr[i2]) {
-                i = i2 - this.e;
-                break;
-            }
-            i2++;
-        }
-        String[] strArr = this.h;
-        if (i != -1) {
-            String c2 = c(cArr, strArr, this.e, i);
-            this.e += i;
-            return c2;
-        }
-        b();
-        int i4 = this.e;
-        String c3 = c(cArr, strArr, i4, this.c - i4);
-        this.e = this.c;
-        return c3;
-    }
-
-    public final String g(char... cArr) {
-        int i;
-        char[] cArr2;
-        b();
-        int i2 = this.e;
-        int i3 = this.c;
-        loop0: while (true) {
-            i = this.e;
-            cArr2 = this.a;
-            if (i >= i3) {
-                break;
-            }
-            for (char c : cArr) {
-                int i4 = this.e;
-                if (cArr2[i4] == c) {
-                    i = i4;
-                    break loop0;
-                }
-            }
-            this.e++;
-        }
-        return i > i2 ? c(cArr2, this.h, i2, i - i2) : "";
-    }
-
-    public final String h(char... cArr) {
-        char[] cArr2;
-        b();
-        int i = this.e;
-        int i2 = this.c;
-        while (true) {
-            int i3 = this.e;
-            cArr2 = this.a;
-            if (i3 >= i2 || Arrays.binarySearch(cArr, cArr2[i3]) >= 0) {
-                break;
-            }
-            this.e++;
-        }
-        int i4 = this.e;
-        return i4 > i ? c(cArr2, this.h, i, i4 - i) : "";
-    }
-
-    public final char i() {
-        b();
-        int i = this.e;
-        if (i >= this.c) {
-            return (char) 65535;
-        }
-        return this.a[i];
-    }
-
-    public final boolean j() {
-        b();
-        return this.e >= this.c;
-    }
-
-    public final boolean k(String str) {
-        b();
-        b();
-        int length = str.length();
-        if (length <= this.c - this.e) {
-            for (int i = 0; i < length; i++) {
-                if (str.charAt(i) == this.a[this.e + i]) {
-                }
-            }
-            this.e = str.length() + this.e;
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean l(String str) {
-        b();
-        int length = str.length();
-        if (length <= this.c - this.e) {
-            for (int i = 0; i < length; i++) {
-                if (Character.toUpperCase(str.charAt(i)) == Character.toUpperCase(this.a[this.e + i])) {
-                }
-            }
-            this.e = str.length() + this.e;
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean m(char c) {
-        return !j() && this.a[this.e] == c;
-    }
-
-    public final boolean n(char... cArr) {
-        if (!j()) {
-            b();
-            char c = this.a[this.e];
-            for (char c2 : cArr) {
-                if (c2 == c) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final boolean o() {
-        if (j()) {
-            return false;
-        }
-        char c = this.a[this.e];
-        if (c < 'A' || c > 'Z') {
-            return (c >= 'a' && c <= 'z') || Character.isLetter(c);
-        }
-        return true;
-    }
-
-    public final int p(String str) {
-        b();
-        char charAt = str.charAt(0);
-        int i = this.e;
-        while (i < this.c) {
-            char[] cArr = this.a;
-            if (charAt != cArr[i]) {
-                do {
-                    i++;
-                    if (i >= this.c) {
-                        break;
+                    f = 32768.0f;
+                    m2d m2dVar2 = (m2d) x3aVar.f;
+                    g2dVar = m2dVar2.O;
+                    if (g2dVar != null) {
                     }
-                } while (charAt != cArr[i]);
-            }
-            int i2 = i + 1;
-            int length = (str.length() + i2) - 1;
-            int i3 = this.c;
-            if (i < i3 && length <= i3) {
-                int i4 = i2;
-                for (int i5 = 1; i4 < length && str.charAt(i5) == cArr[i4]; i5++) {
-                    i4++;
+                    l(remaining2).put(byteBuffer).flip();
+                    return;
                 }
-                if (i4 == length) {
-                    return i - this.e;
-                }
-            }
-            i = i2;
+                return;
         }
-        return -1;
     }
 
-    public final void q() {
-        this.e--;
+    @Override // zh0
+    public final void j() {
+        switch (this.i) {
+            case 1:
+                m();
+                break;
+        }
     }
 
-    public final String toString() {
-        int i = this.e;
-        return new String(this.a, i, this.c - i);
+    @Override // zh0
+    public final void k() {
+        switch (this.i) {
+            case 1:
+                m();
+                break;
+        }
+    }
+
+    public final void m() {
+        if (isActive()) {
+            x3a x3aVar = (x3a) this.j;
+            d50 d50Var = this.b;
+            int i = d50Var.a;
+            int i2 = d50Var.b;
+            int i3 = d50Var.c;
+            kc9 kc9Var = ((m2d) x3aVar.f).P;
+            if (kc9Var != null) {
+                ReentrantLock reentrantLock = kc9Var.a;
+                reentrantLock.lock();
+                try {
+                    jc9 jc9Var = kc9Var.f;
+                    if (jc9Var == null || kc9Var.c != i) {
+                        kc9Var.f = new jc9(i / 512.0d);
+                    } else {
+                        jc9Var.b = 0;
+                        jc9Var.i = 0;
+                        jc9Var.j = false;
+                        jc9Var.p = 0.0f;
+                        jc9Var.o = 0.0f;
+                        jc9Var.q = false;
+                        jc9Var.w = 0;
+                        jc9Var.x = null;
+                        jc9Var.z = Double.NEGATIVE_INFINITY;
+                    }
+                    kc9Var.c = i;
+                    kc9Var.d = Math.max(1, i2);
+                    kc9Var.e = i3;
+                    kc9Var.g = 0L;
+                    kc9Var.k = 0;
+                    kc9Var.l = 0;
+                    kc9Var.m = 0.0d;
+                    kc9Var.i = Double.NaN;
+                    int i4 = kc9Var.h + 1;
+                    kc9Var.h = i4;
+                    cn.g3(new ds7((Object) kc9Var, i4, (byte) 13));
+                } finally {
+                    reentrantLock.unlock();
+                }
+            }
+        }
+    }
+
+    public rl1(x3a x3aVar) {
+        this.i = (byte) 1;
+        this.j = x3aVar;
     }
 }

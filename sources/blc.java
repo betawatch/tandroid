@@ -1,59 +1,42 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class blc extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final gzb e;
+public final class blc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jlc b;
 
-    public blc(CharSequence charSequence, int i, int i2, byte b, gzb gzbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = gzbVar;
+    public /* synthetic */ blc(jlc jlcVar, byte b) {
+        this.a = b;
+        this.b = jlcVar;
     }
 
-    public final void a() {
-        bm.g(this.a.subSequence(this.b, this.c).toString());
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(hqa.T0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(p0c.v0(null, p0c.Qc, false));
-        } else {
-            textPaint.setColor(p0c.v0(null, p0c.Pc, false));
-        }
-        gzb gzbVar = this.e;
-        if (gzbVar != null) {
-            gzbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
-        }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(hqa.T0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        gzb gzbVar = this.e;
-        if (gzbVar != null) {
-            gzbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jlc jlcVar = this.b;
+        switch (b) {
+            case 0:
+                if (jlcVar.e0 == animator) {
+                    jlcVar.e0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (jlcVar.n0 == animator) {
+                    jlcVar.n0 = null;
+                }
+                jlcVar.b(1.0f);
+                break;
+            default:
+                if (jlcVar.N == animator) {
+                    jlcVar.N = null;
+                    break;
+                }
+                break;
         }
     }
 }

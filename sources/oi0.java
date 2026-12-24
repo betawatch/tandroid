@@ -1,45 +1,123 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class oi0 extends c4 {
-    public static final Parcelable.Creator<oi0> CREATOR = new fkd((byte) 20);
-    public final boolean a;
-    public final String b;
+public final class oi0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public oi0(String str, boolean z) {
-        if (z) {
-            saf.h(str);
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public oi0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (c46.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        ohf.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        ff5.i();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[fef.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
+            }
+            wo6.j(rl4.p(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
+            }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
         }
-        this.a = z;
-        this.b = str;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof oi0)) {
             return false;
         }
         oi0 oi0Var = (oi0) obj;
-        return this.a == oi0Var.a && p9f.a(this.b, oi0Var.b);
+        return this.h == oi0Var.h && Arrays.equals(this.b, oi0Var.b);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.l(parcel, 2, this.b);
-        vcf.s(parcel, r);
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public oi0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                wo6.j(wnf.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                wo6.j(wnf.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
+        }
     }
 }

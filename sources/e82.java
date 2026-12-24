@@ -1,50 +1,56 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class e82 implements r42 {
-    public final /* synthetic */ cqc a;
-    public final /* synthetic */ l51 b;
-    public final /* synthetic */ e c;
+public final class e82 extends gq6 {
+    public final /* synthetic */ byte H = 1;
+    public final /* synthetic */ f38 I;
 
-    public e82(l51 l51Var, cqc cqcVar, e eVar) {
-        this.a = cqcVar;
-        this.b = l51Var;
-        this.c = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e82(eq6 eq6Var, Context context, h8c h8cVar, boolean z) {
+        super(h8cVar, context, false, z);
+        this.I = eq6Var;
     }
 
-    @Override // r42
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // zo9
+    public final void f() {
+        byte b = this.H;
+        f38 f38Var = this.I;
+        switch (b) {
+            case 0:
+                h82 h82Var = (h82) f38Var;
+                e82 e82Var = h82Var.l0;
+                c5b c5bVar = h82Var.Q;
+                if (c5bVar != null) {
+                    c5bVar.setShowSearchProgress(e82Var.w);
+                }
+                TextView textView = h82Var.P;
+                if (textView != null) {
+                    textView.setText(xo6.a0(null, null, 2131747731, e82Var.h));
+                }
+                super.f();
+                break;
+            default:
+                eq6 eq6Var = (eq6) f38Var;
+                c5b c5bVar2 = eq6Var.r;
+                if (c5bVar2 != null) {
+                    c5bVar2.setShowSearchProgress(eq6Var.W.w);
+                }
+                TextView textView2 = eq6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(xo6.a0(null, null, 2131747731, eq6Var.W.h));
+                }
+                super.f();
+                break;
         }
     }
 
-    @Override // r42
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new pr8((String) arrayList.get(0)));
-        }
-        this.b.V(true);
-    }
-
-    @Override // r42
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new qr8((oia) arrayList.get(0)));
-        }
-        this.b.V(true);
-    }
-
-    @Override // r42
-    public final void S() {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e82(h82 h82Var, Context context, h8c h8cVar, boolean z) {
+        super(h8cVar, context, z, false);
+        this.I = h82Var;
     }
 }

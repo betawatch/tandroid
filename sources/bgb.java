@@ -1,36 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class bgb extends tpa {
-    public final /* synthetic */ ngb Q2;
+public final /* synthetic */ class bgb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bgb(ngb ngbVar, Context context, String str, String str2, k0c k0cVar) {
-        super(context, null, str, false, str2, false, k0cVar);
-        this.Q2 = ngbVar;
+    public /* synthetic */ bgb(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // tpa, ry0
-    public final void E() {
-        super.E();
-        e eVar = this.Q2.B1;
-        if (eVar instanceof zv1) {
-            bm.Z2(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((zv1) eVar).b0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
-            }
-        }
-    }
-
-    @Override // tpa
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            bm.h3(new b29(this, kp6Var, i, (byte) 21), 100L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                f79 f79Var = profileActivity.R;
+                if (f79Var != null) {
+                    f79Var.l1(14);
+                    profileActivity.H3(false);
+                    break;
+                }
+                break;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                profileActivity.presentFragment(new ai1(null));
+                break;
         }
     }
 }

@@ -1,30 +1,22 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class slb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tlb b;
-
-    public /* synthetic */ slb(tlb tlbVar, byte b) {
-        this.a = b;
-        this.b = tlbVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class slb extends Drawable {
+    public final void a() {
+        zl2 e = zl2.e();
+        zl2.d();
+        e.d.add(this);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tlb tlbVar = this.b;
-        switch (b) {
-            case 0:
-                tlbVar.b(valueAnimator);
-                break;
-            default:
-                tlbVar.getClass();
-                tlbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b(int i) {
     }
 }

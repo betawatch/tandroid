@@ -1,38 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pc0 extends pf4 {
+    public final oc0 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pc0 extends FrameLayout {
-    private Path a;
-    public final Paint b;
-    public final /* synthetic */ xc0 c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pc0(xc0 xc0Var, Activity activity) {
-        super(activity);
-        this.c = xc0Var;
-        this.a = new Path();
-        this.b = new Paint(1);
+    public pc0(oc0 oc0Var) {
+        this.a = oc0Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint = this.b;
-        p0c.m(paint);
-        paint.setColor(p0c.u0(p0c.A8, this.c.getResourceProvider()));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof pf4)) {
+            return false;
+        }
+        return this.a.equals(((pc0) ((pf4) obj)).a);
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ExternalPrivacyContext{prequest=" + this.a + "}";
     }
 }

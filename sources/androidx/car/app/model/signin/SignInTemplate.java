@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements ywb {
+public final class SignInTemplate implements s4c {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final gwa mSignInMethod;
+    private final x3b mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements ywb {
         return this.mInstructions;
     }
 
-    public gwa getSignInMethod() {
-        gwa gwaVar = this.mSignInMethod;
-        Objects.requireNonNull(gwaVar);
-        return gwaVar;
+    public x3b getSignInMethod() {
+        x3b x3bVar = this.mSignInMethod;
+        Objects.requireNonNull(x3bVar);
+        return x3bVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements ywb {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(fwa fwaVar) {
+    public SignInTemplate(w3b w3bVar) {
         throw null;
     }
 }

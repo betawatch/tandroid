@@ -1,47 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class u61 extends w61 {
-    public final int e;
-    public final int f;
-
-    public u61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        w61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+public class u61 extends Exception {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public u61(String str, t61 t61Var) {
+        super(r2.toString());
+        StringBuilder l = y50.l(str, ", frames: ");
+        l.append(t61Var.a());
     }
 
-    @Override // w61
-    public final byte c(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
-        }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(nu9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // w61
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override // w61
-    public final int l() {
-        return this.e;
-    }
-
-    @Override // w61
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // w61
-    public final int size() {
-        return this.f;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public u61(String str, t61 t61Var, Exception exc) {
+        super(r2.toString(), exc);
+        StringBuilder l = y50.l(str, ", frames: ");
+        l.append(t61Var.a());
     }
 }

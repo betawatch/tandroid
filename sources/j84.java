@@ -1,33 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class j84 extends c4 {
-    public static final Parcelable.Creator<j84> CREATOR = new nzd((byte) 19);
-    public String a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class j84 extends mb8 {
+    public final /* synthetic */ p94 c;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof j84) {
-            return p9f.a(this.a, ((j84) obj).a);
-        }
-        return false;
+    public j84(p94 p94Var) {
+        this.c = p94Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // mb8
+    public final void a(j5d j5dVar, Object obj) {
+        j5dVar.removeView((View) obj);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    @Override // mb8
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override // mb8
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return xo6.M0(2131751119, null);
+        }
+        if (i == 1) {
+            return xo6.M0(2131754875, null);
+        }
+        if (i != 2) {
+            return null;
+        }
+        return xo6.M0(2131754751, null);
+    }
+
+    @Override // mb8
+    public final Object e(j5d j5dVar, int i) {
+        FrameLayout frameLayout = ((l94) this.c.e.get(i)).b;
+        j5dVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // mb8
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

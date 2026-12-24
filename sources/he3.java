@@ -1,34 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class he3 extends k84 implements Executor {
-    public static final he3 c = new he3();
-    public static final d03 d;
-
-    static {
-        tmc tmcVar = tmc.c;
-        int i = ptb.a;
-        if (64 >= i) {
-            i = 64;
-        }
-        d = tmcVar.f(kef.b(i, 12, "kotlinx.coroutines.io.parallelism"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        d(t54.a, runnable);
-    }
-
-    @Override // d03
-    public final String toString() {
-        return "Dispatchers.IO";
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class he3 implements View.OnTouchListener {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

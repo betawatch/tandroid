@@ -1,49 +1,58 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ee7 extends yd2 {
-    public int Ae;
-    public int Be;
-    public final /* synthetic */ fe7 Ce;
-    public int ze;
+public final class ee7 extends qe7 {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ Object F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ee7(fe7 fe7Var, Context context, int i, k0c k0cVar) {
-        super(context, i, true, null, k0cVar);
-        this.Ce = fe7Var;
-        this.ze = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.Ae = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.Be = -1;
+    public ee7(mx0 mx0Var, mx0 mx0Var2, FrameLayout frameLayout, long j) {
+        super(mx0Var2, frameLayout, j, true);
+        this.F = mx0Var;
     }
 
-    @Override // yd2
-    public final c1b i3() {
-        return c1b.d(1, this, this.Ce.F);
-    }
-
-    @Override // android.view.View
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override // yd2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (!this.Ab.x0 || i2 == 0 || this.ze == Integer.MAX_VALUE || i4 == 0 || this.Ae == Integer.MAX_VALUE) {
-            return;
+    @Override // qe7
+    public final void f(String str, boolean z, boolean z2) {
+        a aVar;
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (!z2) {
+                    super.f(str, z, z2);
+                    break;
+                } else {
+                    aVar = ((e) ((mx0) obj)).actionBar;
+                    aVar.setSearchFieldText("");
+                    break;
+                }
+            default:
+                t22 t22Var = (t22) obj;
+                omb ombVar = t22Var.P1;
+                if (!this.e.isEmpty()) {
+                    if (!z2) {
+                        super.f(str, z, z2);
+                        break;
+                    } else {
+                        t22Var.u1.O.setText("");
+                        break;
+                    }
+                } else if (ombVar.getVisibility() != 4) {
+                    ombVar.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        if (this.Be == (getMessageObject() == null ? 0 : getMessageObject().i1())) {
-            if (!this.Ce.A0) {
-                setTranslationY(-(i2 - this.ze));
-                animate().translationY(0.0f).setDuration(320L).setInterpolator(a73.h).start();
-            }
-            this.ze = getTop();
-            this.Ae = getBottom();
-            this.Be = getMessageObject() != null ? getMessageObject().i1() : 0;
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ee7(t22 t22Var, e eVar, zz0 zz0Var, long j) {
+        super(eVar, zz0Var, j, false);
+        this.F = t22Var;
     }
 }

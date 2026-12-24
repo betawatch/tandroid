@@ -1,83 +1,83 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nb2 extends wxb {
-    public final /* synthetic */ tb2 E;
-    public ValueAnimator x;
-    public int y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class nb2 implements u42 {
+    public final /* synthetic */ a52 a;
+    public final /* synthetic */ qb2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nb2(tb2 tb2Var, Context context, k0c k0cVar) {
-        super(12, k0cVar, context);
-        this.E = tb2Var;
-        this.y = -1;
+    public nb2(qb2 qb2Var, a52 a52Var) {
+        this.b = qb2Var;
+        this.a = a52Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.y != -1) {
-            tb2 tb2Var = this.E;
-            if (tb2Var.n != null) {
-                ArrayList arrayList = new ArrayList();
-                boolean z2 = false;
-                for (int i5 = 0; i5 < tb2Var.n.getChildCount(); i5++) {
-                    View childAt = tb2Var.n.getChildAt(i5);
-                    if (z2) {
-                        arrayList.add(childAt);
-                    } else if (childAt == this) {
-                        z2 = true;
-                    }
+    @Override // u42
+    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        b0a b0aVar = this.b.N;
+        a52 a52Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = a52Var.s1;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            nn0 nn0Var = b0aVar.m4;
+            b0aVar.m4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
                 }
-                float height = this.y - getHeight();
-                ValueAnimator valueAnimator = this.x;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (!(obj instanceof a27)) {
+                    i4++;
+                } else if (nn0Var != null) {
+                    b0aVar.X1(nn0Var, (a27) obj);
+                } else {
+                    b0aVar.i2((a27) obj);
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new un1(arrayList, height, (byte) 4));
-                this.x.setInterpolator(a73.h);
-                this.x.setDuration(350L);
-                this.x.start();
             }
         }
-        this.y = getHeight();
+        b0aVar.m4 = null;
+        a52Var.V(true);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v0, types: [java.lang.Object, nb2, wxb] */
-    /* JADX WARN: Type inference failed for: r8v0, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r8v1, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r8v3, types: [android.text.SpannableStringBuilder] */
-    @Override // wxb
-    public final void setText(CharSequence charSequence) {
-        k0c k0cVar;
-        if (charSequence != 0) {
-            charSequence = bm.W2(charSequence.toString());
-            int indexOf = charSequence.toString().indexOf(10);
-            tb2 tb2Var = this.E;
-            if (indexOf >= 0) {
-                charSequence.replace(indexOf, indexOf + 1, " ");
-                int i = p0c.j7;
-                k0cVar = ((e) tb2Var).resourceProvider;
-                charSequence.setSpan(new fs4(i, k0cVar), 0, indexOf, 33);
-            }
-            vkc[] vkcVarArr = (vkc[]) charSequence.getSpans(0, charSequence.length(), vkc.class);
-            n7 n7Var = tb2Var.b;
-            String obj = (n7Var == null || n7Var.getText() == null) ? "" : tb2Var.b.getText().toString();
-            for (int i2 = 0; i2 < vkcVarArr.length; i2++) {
-                charSequence.setSpan(new r1((Object) this, (Object) obj, (byte) 4), charSequence.getSpanStart(vkcVarArr[i2]), charSequence.getSpanEnd(vkcVarArr[i2]), 33);
-                charSequence.removeSpan(vkcVarArr[i2]);
-            }
-        }
-        super.setText(charSequence);
+    @Override // u42
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // u42
+    public final boolean N0() {
+        return false;
+    }
+
+    @Override // u42
+    public final void u(o1 o1Var) {
+        j38.f(this.b.M).d(o1Var);
+    }
+
+    @Override // u42
+    public final void h0() {
+    }
+
+    @Override // u42
+    public final void k0() {
+    }
+
+    @Override // u42
+    public final void B0(TLRPC.User user) {
+    }
+
+    @Override // u42
+    public final void y0(Object obj) {
+    }
+
+    @Override // u42
+    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

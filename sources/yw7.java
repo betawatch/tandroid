@@ -1,63 +1,27 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
+import android.os.FileObserver;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yw7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+public final class yw7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
 
-    public yw7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = kx7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+    public yw7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
-    public final void a(qk9 qk9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
+    @Override // android.os.FileObserver
+    public final void onEvent(int i, String str) {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            ((c15) it.next()).invoke(str);
         }
-        arrayList.add(qk9Var);
-    }
-
-    public final zw7 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                qk9 qk9Var = (qk9) obj;
-                qk9Var.getClass();
-                arrayList2.add(qk9Var);
-            }
-        }
-        if (!arrayList.isEmpty()) {
-        }
-        return new zw7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (qk9[]) arrayList2.toArray(new qk9[arrayList2.size()]), this.d, this.g, this.h);
     }
 }

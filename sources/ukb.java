@@ -1,99 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ukb extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final jo d;
-    public final jo e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ukb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wkb b;
 
-    public ukb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.filled_link);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, o6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new vi2(bm.M(20.0f), bm.M(2.4f), -15033089));
-        addView(imageView2, o6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.d = joVar;
-        joVar.setTextColor(-15033089);
-        joVar.setTextSize(bm.M(14.21f));
-        joVar.setTypeface(bm.o());
-        joVar.setEllipsizeByGradient(true);
-        io drawable = joVar.getDrawable();
-        Point point = bm.q;
-        drawable.N = point.x;
-        addView(joVar, o6f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        jo joVar2 = new jo(context, false, false, false);
-        this.e = joVar2;
-        joVar2.setTextColor(-8355712);
-        joVar2.setTextSize(bm.M(14.21f));
-        joVar2.setEllipsizeByGradient(true);
-        joVar2.getDrawable().N = point.x;
-        addView(joVar2, o6f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = joVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        fi6 fi6Var = new fi6(bm.M(200.0f), joVar);
-        fi6Var.e = 0.8f;
-        fi6Var.a(p0c.p1(0.4f, textColor), p0c.p1(0.08f, textColor));
-        spannableString.setSpan(fi6Var, 0, spannableString.length(), 33);
-        int textColor2 = joVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        fi6 fi6Var2 = new fi6(bm.M(140.0f), joVar2);
-        fi6Var2.e = 0.8f;
-        fi6Var2.a(p0c.p1(0.4f, textColor2), p0c.p1(0.08f, textColor2));
-        spannableString2.setSpan(fi6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(R.drawable.input_clear);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(p0c.d0(436207615, 1, bm.M(18.0f)));
-        addView(imageView3, o6f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    public /* synthetic */ ukb(wkb wkbVar, byte b) {
+        this.a = b;
+        this.b = wkbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth();
-        float i1 = bm.i1();
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, width, i1, paint);
-        canvas.drawRect(0.0f, getHeight() - bm.i1(), getWidth(), getHeight(), paint);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wkb wkbVar = this.b;
+        switch (b) {
+            case 0:
+                ji0 ji0Var = wkbVar.b;
+                ji0Var.setVisibility(4);
+                ji0Var.N = false;
+                ji0 ji0Var2 = wkbVar.c;
+                ji0Var2.N = true;
+                ji0Var.C0 = (byte) 0;
+                ji0Var2.C0 = (byte) 0;
+                Window window = wkbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                ji0 ji0Var3 = wkbVar.c;
+                ji0Var3.setVisibility(4);
+                ji0 ji0Var4 = wkbVar.b;
+                ji0Var4.C0 = (byte) 0;
+                ji0Var3.C0 = (byte) 0;
+                ji0Var4.N = true;
+                ji0Var3.N = false;
+                if (ji0Var4 instanceof u9b) {
+                    ji0Var4.y0 = false;
+                    ji0Var4.d();
+                } else {
+                    ji0Var4.y0 = true;
+                    ji0Var4.x((ji0Var4.K0 * ji0Var4.k0.k) - ji0.o1);
+                    ji0Var4.c(true);
+                    ji0Var4.invalidate();
+                }
+                Window window2 = wkbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                wkbVar.b.C0 = (byte) 0;
+                wkbVar.e.setVisibility(8);
+                break;
+        }
     }
 }

@@ -1,38 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ji1 implements cqc {
+public final /* synthetic */ class ji1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fj1 b;
+    public final /* synthetic */ aj1 b;
 
-    public /* synthetic */ ji1(fj1 fj1Var, byte b) {
+    public /* synthetic */ ji1(aj1 aj1Var, byte b) {
         this.a = b;
-        this.b = fj1Var;
+        this.b = aj1Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fj1 fj1Var = this.b;
+        aj1 aj1Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
-                fj1Var.F = wallPaper;
-                fj1Var.G = wallPaper;
-                fj1Var.H = wallPaper;
-                fj1Var.f1(false);
-                fj1Var.i1(false);
-                bm.h3(new ki1(fj1Var, (byte) 0), 350L);
+                aj1Var.L0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                aj1Var.q1();
+                aj1Var.M0 = null;
                 break;
             case 1:
-                fj1Var.Y0((fi1) obj);
+                aj1Var.i1(false);
+                aj1Var.I.f();
                 break;
             default:
-                fj1Var.e1((TL_stories.TL_premium_boostsStatus) obj);
+                aj1Var.h1();
                 break;
         }
     }

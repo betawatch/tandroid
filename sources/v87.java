@@ -1,63 +1,130 @@
 // default package
 
+import android.content.Context;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class v87 implements Comparator {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class v87 extends er {
+    public t97 H;
+    public final long I;
+    public long J;
+    public final c1 K;
+    public final v97 f;
+    public final w77 h;
+    public final Context n;
+    public n97 r;
+    public ArrayList s;
+    public u87 w;
+    public RecyclerView x;
+    public boolean y;
 
-    public v87(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public v87(Context context) {
+        super(r3, r0 == 0 ? aif.e(r3) : r0);
+        ContextThemeWrapper a = aif.a(context, false);
+        int g = aif.g(a, R.attr.mediaRouteTheme);
+        this.r = n97.c;
+        this.K = new c1(this, (byte) 8);
+        Context context2 = getContext();
+        this.f = v97.d(context2);
+        this.h = new w77(this, (byte) 2);
+        this.n = context2;
+        this.I = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
     }
 
-    public final int a(a97 a97Var) {
-        TLRPC.Document document = a97Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i >= Math.min(20, arrayList2.size())) {
-                        return -1;
-                    }
-                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                        return (arrayList2.size() - i) + 1000000;
-                    }
-                    i++;
+    public final void e() {
+        if (this.H == null && this.y) {
+            this.f.getClass();
+            v97.b();
+            ArrayList arrayList = new ArrayList(v97.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
                 }
+                t97 t97Var = (t97) arrayList.get(i);
+                if (t97Var.d() || !t97Var.g || !t97Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, y77.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
+            long j = this.I;
+            if (uptimeMillis < j) {
+                c1 c1Var = this.K;
+                c1Var.removeMessages(1);
+                c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
             } else {
-                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                    return i2 + 2000000;
-                }
-                i2++;
+                this.J = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
             }
         }
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        a97 a97Var = (a97) obj;
-        a97 a97Var2 = (a97) obj2;
-        boolean Q2 = fc7.Q2(a97Var.a, true);
-        if (Q2 == fc7.Q2(a97Var2.a, true)) {
-            int a = a(a97Var);
-            int a2 = a(a97Var2);
-            if (a > a2) {
-                return -1;
-            }
-            if (a >= a2) {
-                return 0;
-            }
-        } else if (Q2) {
-            return -1;
+    public final void f(n97 n97Var) {
+        if (n97Var == null) {
+            wo6.j("selector must not be null");
+            return;
         }
-        return 1;
+        if (this.r.equals(n97Var)) {
+            return;
+        }
+        this.r = n97Var;
+        if (this.y) {
+            v97 v97Var = this.f;
+            w77 w77Var = this.h;
+            v97Var.h(w77Var);
+            v97Var.a(n97Var, w77Var, 1);
+        }
+        e();
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
+    }
+
+    @Override // er, kv2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_picker_dialog);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        decorView.setBackgroundColor(context.getColor(aif.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
+        this.w = new u87(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new di6());
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : zhf.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.K.removeMessages(1);
     }
 }

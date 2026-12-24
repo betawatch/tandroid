@@ -1,186 +1,237 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
+import android.net.Uri;
+import android.os.AsyncTask;
+import java.io.ByteArrayOutputStream;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.net.URL;
+import java.net.UnknownHostException;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jz5 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class jz5 extends AsyncTask {
+    public final kz5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
+    public final boolean d;
+    public final /* synthetic */ wz5 e;
 
-    public /* synthetic */ jz5(pk7 pk7Var, de deVar, zv1 zv1Var, an1 an1Var, long j, yz yzVar) {
-        this.a = (byte) 1;
-        this.d = pk7Var;
-        this.b = deVar;
-        this.e = zv1Var;
-        this.f = an1Var;
-        this.c = j;
-        this.g = yzVar;
+    public jz5(wz5 wz5Var, kz5 kz5Var) {
+        this.e = wz5Var;
+        this.a = kz5Var;
+        this.d = Uri.parse(kz5Var.i.g).getQueryParameter("s") != null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01cd  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x01e9  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0207  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01ee  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x01d2  */
-    @Override // cqc
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x00ba, code lost:
+    
+        if (r2 == null) goto L53;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:73:0x00c4, code lost:
+    
+        if (r2 == null) goto L53;
+     */
+    /* JADX WARN: Finally extract failed */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x00ef A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x00e6 A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x011c A[Catch: all -> 0x011f, TRY_LEAVE, TryCatch #15 {all -> 0x011f, blocks: (B:87:0x0118, B:89:0x011c), top: B:86:0x0118 }] */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x012b A[Catch: Exception -> 0x012e, TRY_ENTER, TRY_LEAVE, TryCatch #1 {Exception -> 0x012e, blocks: (B:39:0x00ce, B:93:0x012b), top: B:2:0x0005 }] */
+    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x0121 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // android.os.AsyncTask
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj) {
-        int i;
-        switch (this.a) {
-            case 0:
-                bm.g3(new ax6(this.d, this.b, this.e, this.c, this.f, this.g, obj, (byte) 2));
-                break;
-            case 1:
-                final pk7 pk7Var = (pk7) this.d;
-                de deVar = (de) this.b;
-                zv1 zv1Var = (zv1) this.e;
-                an1 an1Var = (an1) this.f;
-                final long j = this.c;
-                final yz yzVar = (yz) this.g;
-                final TL_account.contentSettings contentsettings = (TL_account.contentSettings) obj;
-                if (deVar != null) {
-                    deVar.b(200L);
+    public final Object doInBackground(Object[] objArr) {
+        InputStream inputStream;
+        ByteArrayOutputStream byteArrayOutputStream;
+        HttpURLConnection httpURLConnection;
+        int read;
+        int responseCode;
+        String str = null;
+        try {
+            try {
+                HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(this.a.i.g.replace("athumb://", "https://")).openConnection();
+                this.c = httpURLConnection2;
+                httpURLConnection2.setConnectTimeout(5000);
+                this.c.setReadTimeout(5000);
+                this.c.connect();
+                try {
+                    HttpURLConnection httpURLConnection3 = this.c;
+                    if (httpURLConnection3 != null && (responseCode = httpURLConnection3.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
+                        this.b = false;
+                    }
+                } catch (Exception e) {
+                    tk4.g(e, false);
                 }
-                Context parentActivity = zv1Var.getParentActivity();
-                if (parentActivity == null) {
-                    parentActivity = bm.X(LaunchActivity.L1);
-                }
-                if (parentActivity == null) {
-                    parentActivity = LaunchActivity.L1;
-                }
-                if (parentActivity == null) {
-                    parentActivity = a.b;
-                }
-                final Context context = parentActivity;
-                e T = LaunchActivity.T();
-                final k0c resourceProvider = T == null ? null : T.getResourceProvider();
-                final boolean[] zArr = new boolean[1];
-                FrameLayout frameLayout = new FrameLayout(context);
-                boolean z = pk7Var.n4.l.f && !TextUtils.isEmpty(pk7Var.n4.e3.f);
-                boolean z2 = (contentsettings == null || !contentsettings.sensitive_can_change) && z;
-                if (!z) {
-                    if (contentsettings != null && contentsettings.sensitive_can_change) {
-                        dj2 dj2Var = new dj2(1, resourceProvider, context);
-                        dj2Var.setBackground(p0c.L0(false));
-                        dj2Var.e(wi6.M0(2131748151, null), "", zArr[0], false, false);
-                        dj2Var.setPadding(wi6.a0 ? bm.M(16.0f) : bm.M(8.0f), 0, wi6.a0 ? bm.M(8.0f) : bm.M(16.0f), 0);
-                        frameLayout.addView(dj2Var, o6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                        dj2Var.setOnClickListener(new xe(zArr, (byte) 10));
-                        i = 1;
-                        final boolean[] zArr2 = new boolean[i];
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, resourceProvider, context);
-                        alertDialog$Builder.a.S = wi6.M0(2131748146, null);
-                        alertDialog$Builder.a.U = wi6.M0(!z2 ? 2131748148 : 2131748149, null);
-                        alertDialog$Builder.n(frameLayout);
-                        alertDialog$Builder.a.H = (byte) 9;
-                        alertDialog$Builder.g(wi6.M0(!z2 ? 2131748147 : 2131752564, null), null);
-                        alertDialog$Builder.a.setOnDismissListener(new bg(zArr2, an1Var, (byte) 12));
-                        if (!z2) {
-                            final boolean z3 = z;
-                            alertDialog$Builder.j(wi6.M0(2131748150, null), new vd() { // from class: zh7
-                                @Override // vd
-                                public final void u(de deVar2, int i2) {
-                                    TL_account.contentSettings contentsettings2;
-                                    pk7 pk7Var2 = pk7.this;
-                                    boolean z4 = z3;
-                                    long j2 = j;
-                                    boolean[] zArr3 = zArr2;
-                                    yz yzVar2 = yzVar;
-                                    if (z4 || (zArr[0] && (contentsettings2 = contentsettings) != null && contentsettings2.sensitive_can_change)) {
-                                        ThemeActivity.J0(pk7Var2.currentAccount, resourceProvider, new qhc(pk7Var2, j2, zArr3, yzVar2, (byte) 6), context);
-                                        return;
+                InputStream inputStream2 = this.c.getInputStream();
+                try {
+                    ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+                    try {
+                        byte[] bArr = new byte[32768];
+                        while (!isCancelled() && (read = inputStream2.read(bArr)) > 0) {
+                            byteArrayOutputStream2.write(bArr, 0, read);
+                        }
+                        this.b = false;
+                        JSONArray jSONArray = new JSONObject(new String(byteArrayOutputStream2.toByteArray())).getJSONArray("results");
+                        if (jSONArray.length() > 0) {
+                            String string = jSONArray.getJSONObject(0).getString("artworkUrl100");
+                            if (this.d) {
+                                try {
+                                    HttpURLConnection httpURLConnection4 = this.c;
+                                    if (httpURLConnection4 != null) {
+                                        httpURLConnection4.disconnect();
                                     }
-                                    pk7Var2.P4.add(Long.valueOf(j2));
-                                    zArr3[0] = true;
-                                    yzVar2.run();
+                                } catch (Throwable unused) {
                                 }
-                            });
+                                if (inputStream2 != null) {
+                                    try {
+                                        inputStream2.close();
+                                    } catch (Throwable th) {
+                                        tk4.g(th, true);
+                                    }
+                                }
+                                try {
+                                    byteArrayOutputStream2.close();
+                                } catch (Exception unused2) {
+                                }
+                                return string;
+                            }
+                            str = string.replace("100x100", "600x600");
+                            try {
+                                HttpURLConnection httpURLConnection5 = this.c;
+                                if (httpURLConnection5 != null) {
+                                    httpURLConnection5.disconnect();
+                                }
+                            } catch (Throwable unused3) {
+                            }
+                        } else {
+                            try {
+                                HttpURLConnection httpURLConnection6 = this.c;
+                                if (httpURLConnection6 != null) {
+                                    httpURLConnection6.disconnect();
+                                }
+                            } catch (Throwable unused4) {
+                            }
                         }
-                        alertDialog$Builder.o();
-                        break;
-                    }
-                } else {
-                    zArr[0] = true;
-                }
-                i = 1;
-                final boolean[] zArr22 = new boolean[i];
-                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, resourceProvider, context);
-                alertDialog$Builder2.a.S = wi6.M0(2131748146, null);
-                alertDialog$Builder2.a.U = wi6.M0(!z2 ? 2131748148 : 2131748149, null);
-                alertDialog$Builder2.n(frameLayout);
-                alertDialog$Builder2.a.H = (byte) 9;
-                alertDialog$Builder2.g(wi6.M0(!z2 ? 2131748147 : 2131752564, null), null);
-                alertDialog$Builder2.a.setOnDismissListener(new bg(zArr22, an1Var, (byte) 12));
-                if (!z2) {
-                }
-                alertDialog$Builder2.o();
-                break;
-            case 2:
-                o6b o6bVar = (o6b) this.d;
-                boolean[] zArr3 = (boolean[]) this.e;
-                de deVar2 = (de) this.b;
-                e35 e35Var = (e35) this.f;
-                long j2 = this.c;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) this.g;
-                Long l = (Long) obj;
-                if (!zArr3[0]) {
-                    zArr3[0] = true;
-                    deVar2.dismiss();
-                    if (o6bVar.isShowing() && e35Var.isShowing()) {
-                        int i2 = o6bVar.a;
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(bm.W2(wi6.a0(null, null, 2131749813, o6bVar.r1(), j2 >= 0 ? moc.l(pk7.u1(i2).Z1(Long.valueOf(j2))) : qi3.r(i2, j2))));
-                        if (l.longValue() > 0) {
-                            spannableStringBuilder.append((CharSequence) "\n\n").append(wi6.V(null, null, 2131742542, c.y(l.longValue(), false)));
+                        try {
+                            inputStream2.close();
+                        } catch (Throwable th2) {
+                            tk4.g(th2, true);
                         }
-                        o6bVar.b2(j2, 0L, spannableStringBuilder, false, new od8(o6bVar, j2, stargiftdepositpayload, l, e35Var));
-                        break;
+                        byteArrayOutputStream2.close();
+                    } catch (Throwable th3) {
+                        inputStream = inputStream2;
+                        th = th3;
+                        byteArrayOutputStream = byteArrayOutputStream2;
+                        try {
+                            if (th instanceof SocketTimeoutException) {
+                                if (th instanceof UnknownHostException) {
+                                    this.b = false;
+                                } else if (th instanceof SocketException) {
+                                    if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
+                                        this.b = false;
+                                    }
+                                } else if (th instanceof FileNotFoundException) {
+                                    this.b = false;
+                                }
+                            } else if (a.r()) {
+                                this.b = false;
+                            }
+                            tk4.g(th, false);
+                            try {
+                                httpURLConnection = this.c;
+                                if (httpURLConnection != null) {
+                                    httpURLConnection.disconnect();
+                                }
+                            } catch (Throwable unused5) {
+                            }
+                            if (inputStream != null) {
+                                try {
+                                    inputStream.close();
+                                } catch (Throwable th4) {
+                                    tk4.g(th4, true);
+                                }
+                            }
+                            if (byteArrayOutputStream != null) {
+                                return null;
+                            }
+                            byteArrayOutputStream.close();
+                            return str;
+                        } catch (Throwable th5) {
+                            try {
+                                HttpURLConnection httpURLConnection7 = this.c;
+                                if (httpURLConnection7 != null) {
+                                    httpURLConnection7.disconnect();
+                                }
+                            } catch (Throwable unused6) {
+                            }
+                            if (inputStream != null) {
+                                try {
+                                    inputStream.close();
+                                } catch (Throwable th6) {
+                                    tk4.g(th6, true);
+                                }
+                            }
+                            if (byteArrayOutputStream == null) {
+                                throw th5;
+                            }
+                            try {
+                                byteArrayOutputStream.close();
+                                throw th5;
+                            } catch (Exception unused7) {
+                                throw th5;
+                            }
+                        }
                     }
+                } catch (Throwable th7) {
+                    inputStream = inputStream2;
+                    th = th7;
+                    byteArrayOutputStream = null;
                 }
-                break;
-            default:
-                bm.g3(new ax6(this.d, obj, this.b, this.e, this.c, this.f, this.g, (byte) 6));
-                break;
+            } catch (Exception unused8) {
+                return str;
+            }
+        } catch (Throwable th8) {
+            th = th8;
+            inputStream = null;
+            byteArrayOutputStream = null;
+            if (th instanceof SocketTimeoutException) {
+            }
+            tk4.g(th, false);
+            httpURLConnection = this.c;
+            if (httpURLConnection != null) {
+            }
+            if (inputStream != null) {
+            }
+            if (byteArrayOutputStream != null) {
+            }
         }
+        return str;
     }
 
-    public /* synthetic */ jz5(o6b o6bVar, boolean[] zArr, de deVar, e35 e35Var, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload) {
-        this.a = (byte) 2;
-        this.d = o6bVar;
-        this.e = zArr;
-        this.b = deVar;
-        this.f = e35Var;
-        this.c = j;
-        this.g = stargiftdepositpayload;
+    @Override // android.os.AsyncTask
+    public final void onCancelled() {
+        this.e.s.b(new iz5(this, (byte) 0));
     }
 
-    public /* synthetic */ jz5(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.f = tLObject;
-        this.g = tLObject2;
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        wz5 wz5Var = this.e;
+        pv3 pv3Var = wz5Var.s;
+        byte b = 1;
+        if (str != null) {
+            pv3Var.b(new ef5(this, str, (byte) 19));
+        } else if (this.b) {
+            pv3Var.b(new az5(wz5Var, this.a.e, b));
+        }
+        pv3Var.b(new iz5(this, b));
     }
 }

@@ -1,29 +1,27 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_fragment;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bv4 implements Runnable {
+public final class bv4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ TL_fragment.TL_collectibleInfo c;
+    public final /* synthetic */ fv4 b;
 
-    public /* synthetic */ bv4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+    public /* synthetic */ bv4(fv4 fv4Var, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = tL_collectibleInfo;
+        this.b = fv4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         switch (this.a) {
             case 0:
-                s11.u(this.b, this.c.url);
+                j38.f(hwc.w0).d(new dp4(this, (byte) 11));
                 break;
             default:
-                s11.u(this.b, this.c.url);
+                j38.f(hwc.w0).d(new dp4(this, (byte) 12));
                 break;
         }
     }

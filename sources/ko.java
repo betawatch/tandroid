@@ -1,181 +1,51 @@
 // default package
 
-import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ko implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public Object b;
+public final class ko implements fk6, kl3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
 
-    public /* synthetic */ ko(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ko(View view) {
+        this.a = view;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                ((no) this.b).invalidateSelf();
-                break;
-            case 1:
-                ((ym0) this.b).invalidateSelf();
-                break;
-            case 2:
-                ((oj2) this.b).invalidateSelf();
-                break;
-            case 3:
-                ((tl2) this.b).invalidateSelf();
-                break;
-            case 4:
-                break;
-            case 5:
-                ((g45) this.b).c.invalidate();
-                break;
-            case 6:
-                ((i45) this.b).c.invalidate();
-                break;
-            case 7:
-                im1 im1Var = ((z29) this.b).g;
-                if (im1Var != null) {
-                    im1Var.invalidate();
-                    break;
-                }
-                break;
-            case 8:
-                tf9 tf9Var = (tf9) this.b;
-                View view = tf9Var.V;
-                if (view != null) {
-                    view.invalidate();
-                    if (tf9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
-                        ((View) view.getParent().getParent()).invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 9:
-                ((jq9) this.b).b.invalidate();
-                break;
-            case 10:
-                ((y9a) this.b).b.run();
-                break;
-            case 11:
-                ((c6b) this.b).h.invalidate();
-                break;
-            default:
-                ((sfc) this.b).invalidateSelf();
-                break;
+    @Override // kl3
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
         }
+        this.c = false;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        switch (this.a) {
-            case 0:
-                ((no) this.b).scheduleSelf(runnable, j);
-                break;
-            case 1:
-                ((ym0) this.b).scheduleSelf(runnable, j);
-                break;
-            case 2:
-                ((oj2) this.b).scheduleSelf(runnable, j);
-                break;
-            case 3:
-                ((tl2) this.b).scheduleSelf(runnable, j);
-                break;
-            case 4:
-                Drawable.Callback callback = (Drawable.Callback) this.b;
-                if (callback != null) {
-                    callback.scheduleDrawable(drawable, runnable, j);
-                    break;
-                }
-                break;
-            case 5:
-                ((g45) this.b).c.invalidate();
-                break;
-            case 6:
-                ((i45) this.b).c.invalidate();
-                break;
-            case 8:
-                View view = ((tf9) this.b).V;
-                if (view != null) {
-                    view.scheduleDrawable(drawable, runnable, j);
-                    break;
-                }
-                break;
+    @Override // fk6
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ko)) {
+            return false;
         }
+        return this.a.equals(((ko) obj).a);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                ((no) this.b).unscheduleSelf(runnable);
-                break;
-            case 1:
-                ((ym0) this.b).unscheduleSelf(runnable);
-                break;
-            case 2:
-                ((oj2) this.b).unscheduleSelf(runnable);
-                break;
-            case 3:
-                ((tl2) this.b).unscheduleSelf(runnable);
-                break;
-            case 4:
-                Drawable.Callback callback = (Drawable.Callback) this.b;
-                if (callback != null) {
-                    callback.unscheduleDrawable(drawable, runnable);
-                    break;
-                }
-                break;
-            case 5:
-                ((g45) this.b).c.invalidate();
-                break;
-            case 6:
-                ((i45) this.b).c.invalidate();
-                break;
-            case 8:
-                View view = ((tf9) this.b).V;
-                if (view != null) {
-                    view.unscheduleDrawable(drawable, runnable);
-                    break;
-                }
-                break;
-        }
+    @Override // fk6
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
     }
 
-    private final void a(Drawable drawable) {
+    @Override // fk6
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
     }
 
-    private final void g(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void h(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void i(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void j(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void k(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void b(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void c(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void d(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void e(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void f(Drawable drawable, Runnable runnable, long j) {
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

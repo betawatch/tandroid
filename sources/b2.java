@@ -1,67 +1,104 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class b2 extends ii0 implements vz0 {
-    public ii0 d;
-    public final String e;
+public abstract class b2 extends v86 implements x13, s23 {
+    public final k23 d;
 
-    public b2(String str) {
-        this.a = null;
-        this.b = new ArrayList();
-        this.e = str;
+    public b2(k23 k23Var, boolean z) {
+        super(z);
+        y((h86) k23Var.get(nu7.b));
+        this.d = k23Var.plus(this);
     }
 
-    public final ByteBuffer e() {
-        ByteBuffer wrap;
-        long size = getSize();
-        String str = this.e;
-        if (size >= 4294967296L) {
-            byte[] bArr = new byte[16];
-            bArr[3] = 1;
-            bArr[4] = str.getBytes()[0];
-            bArr[5] = str.getBytes()[1];
-            bArr[6] = str.getBytes()[2];
-            bArr[7] = str.getBytes()[3];
-            wrap = ByteBuffer.wrap(bArr);
-            wrap.position(8);
-            wrap.putLong(getSize());
+    @Override // v86
+    public String D() {
+        return super.D();
+    }
+
+    @Override // v86
+    public final void G(Object obj) {
+        if (!(obj instanceof ru2)) {
+            Q(obj);
         } else {
-            wrap = ByteBuffer.wrap(new byte[]{0, 0, 0, 0, str.getBytes()[0], str.getBytes()[1], str.getBytes()[2], str.getBytes()[3]});
-            wrap.putInt((int) getSize());
+            ru2 ru2Var = (ru2) obj;
+            P(ru2Var.a, ez.a.getIntVolatile(ru2Var, ru2.b) != 0);
         }
-        wrap.rewind();
-        return wrap;
     }
 
-    @Override // vz0
-    public void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        d(writableByteChannel);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void R(v23 v23Var, b2 b2Var, q15 q15Var) {
+        int ordinal = v23Var.ordinal();
+        nuc nucVar = nuc.a;
+        if (ordinal == 0) {
+            try {
+                we8.b(jef.a(((ki0) q15Var).create(b2Var, this)), nucVar);
+                return;
+            } finally {
+                resumeWith(new tv9(th));
+            }
+        }
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                jef.a(((ki0) q15Var).create(b2Var, this)).resumeWith(nucVar);
+                return;
+            }
+            if (ordinal != 3) {
+                throw new su2();
+            }
+            try {
+                k23 k23Var = this.d;
+                Object c = g6e.c(k23Var, null);
+                try {
+                    wsc.a(2, q15Var);
+                    Object invoke = q15Var.invoke(b2Var, this);
+                    if (invoke != t23.a) {
+                        resumeWith(invoke);
+                    }
+                } finally {
+                    g6e.a(k23Var, c);
+                }
+            } catch (Throwable th) {
+            }
+        }
     }
 
-    @Override // vz0
-    public final dy2 getParent() {
+    @Override // s23
+    public final k23 c() {
         return this.d;
     }
 
-    @Override // vz0
-    public long getSize() {
-        long b = b();
-        return b + (8 + b >= 4294967296L ? 16 : 8);
+    @Override // x13
+    public final k23 getContext() {
+        return this.d;
     }
 
-    @Override // vz0
-    public final String getType() {
-        return this.e;
+    @Override // v86
+    public final String l() {
+        return getClass().getSimpleName().concat(" was cancelled");
     }
 
-    @Override // vz0
-    public final void setParent(dy2 dy2Var) {
-        this.d = (ii0) dy2Var;
+    @Override // x13
+    public final void resumeWith(Object obj) {
+        Throwable a = uv9.a(obj);
+        if (a != null) {
+            obj = new ru2(a, false);
+        }
+        Object C = C(obj);
+        if (C == e3e.b) {
+            return;
+        }
+        g(C);
+    }
+
+    @Override // v86
+    public final void x(su2 su2Var) {
+        q3f.a(this.d, su2Var);
+    }
+
+    public void Q(Object obj) {
+    }
+
+    public void P(Throwable th, boolean z) {
     }
 }

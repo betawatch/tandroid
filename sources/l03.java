@@ -1,28 +1,65 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class l03 {
-    public static final l03 a;
-    public static final l03 b;
-    public static final /* synthetic */ l03[] c;
+import org.telegram.messenger.voip.VoIPPendingCall;
 
-    static {
-        l03 l03Var = new l03("DEFAULT", 0);
-        a = l03Var;
-        l03 l03Var2 = new l03("LAZY", 1);
-        l03 l03Var3 = new l03("ATOMIC", 2);
-        b = l03Var3;
-        c = new l03[]{l03Var, l03Var2, l03Var3, new l03("UNDISPATCHED", 3)};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l03 implements f38 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ l03(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static l03 valueOf(String str) {
-        return (l03) Enum.valueOf(l03.class, str);
-    }
-
-    public static l03[] values() {
-        return (l03[]) c.clone();
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        za zaVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                u50 u50Var = (u50) obj;
+                if (i == 25) {
+                    u50Var.o(false);
+                    break;
+                }
+                break;
+            case 1:
+                b7c b7cVar = (b7c) obj;
+                if (i == 269) {
+                    b7cVar.getTextView().invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                ((a01) obj).invalidate();
+                break;
+            case 3:
+                bi9 bi9Var = (bi9) obj;
+                if (objArr.length > 1 && objArr[1] == bi9Var.n2) {
+                    bi9Var.y0();
+                    break;
+                }
+                break;
+            case 4:
+                l4c l4cVar = (l4c) obj;
+                if (i == 263) {
+                    cn.g3(new vub(l4cVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 5:
+                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
+                break;
+            default:
+                cid cidVar = (cid) obj;
+                if (!cidVar.r && (zaVar = cidVar.a) != null) {
+                    zaVar.j3.O(true);
+                    break;
+                }
+                break;
+        }
     }
 }

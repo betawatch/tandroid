@@ -1,32 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class do7 extends qja {
-    public final ArrayList a;
+public final /* synthetic */ class do7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pq7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Runnable d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public do7(String str, ArrayList arrayList) {
-        super(r3, null);
-        String str2;
-        str.getClass();
-        if (arrayList.size() == 1) {
-            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
-        } else {
-            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
-        }
-        this.a = arrayList;
+    public /* synthetic */ do7(pq7 pq7Var, long j, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = j;
+        this.d = runnable;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public do7(ArrayList arrayList, String str, do7 do7Var) {
-        super(str, do7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.d;
+        long j = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                pq7Var.i3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                pq7Var.i3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

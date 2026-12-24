@@ -1,83 +1,65 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class mvb extends ovb {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class mvb extends ia4 {
-    public final Rect o;
-    public final /* synthetic */ ovb p;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mvb(ovb ovbVar, ovb ovbVar2) {
-        super(ovbVar2);
-        this.p = ovbVar;
-        this.o = new Rect();
+    public /* synthetic */ mvb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
-    @Override // ia4
-    public final int g(float f, float f2) {
-        int i;
-        ovb ovbVar = this.p;
-        int childCount = ovbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            hvb e = ovbVar.e(i2);
-            if (e.k > 0 && (i = e.l) > 0) {
-                if (f >= e.p && f < r5 + r3) {
-                    if (f2 >= e.q && f2 < r2 + i) {
-                        return i2;
-                    }
+    @Override // ovb
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                q79 q79Var = (q79) obj;
+                q79Var.U = false;
+                q79Var.invalidate();
+                break;
+            case 1:
+                jn8 w = ((lwb) obj).w();
+                if (w != null) {
+                    w.W(true);
+                    break;
                 }
-            }
-        }
-        return TLObject.FLAG_31;
-    }
-
-    @Override // ia4
-    public final void h(ArrayList arrayList) {
-        ovb ovbVar = this.p;
-        int childCount = ovbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            hvb e = ovbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
+                break;
+            default:
+                yg0 yg0Var = (yg0) obj;
+                yg0Var.post(new vub(yg0Var, (byte) 2));
+                break;
         }
     }
 
-    @Override // ia4
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            ovb ovbVar = this.p;
-            if (i < ovbVar.getChildCount()) {
-                hvb e = ovbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                gvb gvbVar = e.b;
-                CharSequence text = gvbVar != null ? gvbVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
+    @Override // ovb
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                q79 q79Var = (q79) obj;
+                q79Var.U = true;
+                q79Var.invalidate();
+                break;
+            case 1:
+                jn8 w = ((lwb) obj).w();
+                if (w != null) {
+                    w.W(false);
                 }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
+                qm8 qm8Var = this.f;
+                if (qm8Var != null) {
+                    qm8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    break;
                 }
-                v4Var.k(true);
-                return;
-            }
+                break;
+            default:
+                ((yg0) obj).setVisibility(0);
+                break;
         }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
     }
 }

@@ -1,30 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Outline;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class tia extends LinearLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+public final class tia extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ xja c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tia(Context context, int i, int i2) {
-        super(context);
-        this.a = i;
-        this.b = i2;
+    public tia(xja xjaVar, Integer num) {
+        this.c = xjaVar;
+        this.b = num;
     }
 
-    @Override // android.view.View
-    public final int getSuggestedMinimumWidth() {
-        return bm.M(260.0f);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        xja xjaVar = this.c;
+        byte b = xjaVar.h1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + cn.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean l = xjaVar.l();
+        Rect rect = this.a;
+        if (l) {
+            rect.set((int) ((width - (xjaVar.e1 * width)) + view.getPaddingLeft()), (int) rl4.z(1.0f, xjaVar.f1, cn.M(b), rl4.z(1.0f, xjaVar.f1, height, view.getPaddingTop())), (int) (((width2 - width) * xjaVar.e1) + view.getPaddingLeft() + width), (int) rl4.z(1.0f, xjaVar.f1, cn.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (xjaVar.e1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * xjaVar.e1) + view.getPaddingLeft() + width), (int) ((height * xjaVar.f1) + view.getPaddingTop()));
+        }
+        outline.setRoundRect(rect, cn.M(12.0f));
     }
 }

@@ -1,62 +1,330 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v28 implements Runnable {
-    public final /* synthetic */ f3b E;
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ k0c e;
-    public final /* synthetic */ cqc f;
-    public final /* synthetic */ j41 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ TLRPC.TL_textWithEntities r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ Runnable w;
-    public final /* synthetic */ Runnable x;
-    public final /* synthetic */ j69 y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class v28 {
+    public static final y77 a = new y77((byte) 5);
 
-    public /* synthetic */ v28(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, k0c k0cVar, cqc cqcVar, j41 j41Var, long j2, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, Runnable runnable, Runnable runnable2, j69 j69Var, f3b f3bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = k0cVar;
-        this.f = cqcVar;
-        this.h = j41Var;
-        this.n = j2;
-        this.r = tL_textWithEntities;
-        this.s = z;
-        this.w = runnable;
-        this.x = runnable2;
-        this.y = j69Var;
-        this.E = f3bVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context = this.a;
-        int i = this.b;
-        long j = this.n;
-        TLRPC.TL_textWithEntities tL_textWithEntities = this.r;
-        boolean z = this.s;
-        k0c k0cVar = this.e;
-        cqc cqcVar = this.f;
-        j41 j41Var = this.h;
-        d38 d38Var = new d38(context, i, j, tL_textWithEntities, z, k0cVar, cqcVar, j41Var, this.w, this.x, this.y, this.E);
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        Boolean valueOf = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-        cqcVar.a(Boolean.TRUE);
-        TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
-        tLMethod_payments_getUniqueStarGift.slug = tL_starGiftUnique.slug;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getUniqueStarGift, new x75(cqcVar, i, context, k0cVar, j41Var, valueOf, this.d, d38Var));
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x016c, code lost:
+    
+        r14 = new gv3();
+        r14.a = r10;
+        r14.b = r10 - r5;
+        r14.c = r0 - r10;
+        r14.d = r11;
+        r14.e = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x0181, code lost:
+    
+        r0 = r26 + 2;
+        r18 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x015c, code lost:
+    
+        r26 = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0138, code lost:
+    
+        r10 = r23[(r19 + r5) - 1];
+        r11 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x0186, code lost:
+    
+        r8 = r8 + 1;
+        r0 = r20;
+        r10 = r21;
+        r5 = r22;
+        r2 = r23;
+        r11 = r25;
+        r18 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0094, code lost:
+    
+        if (r5[r21 - 1] < r22[r21 + 1]) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x010b, code lost:
+    
+        r23 = r2;
+        r22 = r5;
+        r21 = r10;
+        r25 = r11;
+        r0 = r6;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x0115, code lost:
+    
+        if (r0 > r8) goto L114;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x0117, code lost:
+    
+        r5 = r0 + r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x011b, code lost:
+    
+        if (r5 == (r8 + r15)) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x011f, code lost:
+    
+        if (r5 == (r6 + r15)) goto L51;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x0121, code lost:
+    
+        r10 = r19 + r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x012b, code lost:
+    
+        if (r23[r10 - 1] < r23[r10 + 1]) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x012d, code lost:
+    
+        r10 = r23[(r19 + r5) + 1] - 1;
+        r11 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x013f, code lost:
+    
+        r16 = r10 - r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x0141, code lost:
+    
+        if (r10 <= 0) goto L119;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:88:0x0143, code lost:
+    
+        if (r16 <= 0) goto L121;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x0145, code lost:
+    
+        r26 = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x0153, code lost:
+    
+        if (r28.b((r21 + r10) - 1, (r12 + r16) - 1) == false) goto L120;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0155, code lost:
+    
+        r10 = r10 - 1;
+        r16 = r16 - 1;
+        r0 = r26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x015e, code lost:
+    
+        r0 = r19 + r5;
+        r23[r0] = r10;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x0162, code lost:
+    
+        if (r20 != 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x0164, code lost:
+    
+        if (r5 < r6) goto L116;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x0166, code lost:
+    
+        if (r5 > r8) goto L117;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0168, code lost:
+    
+        r0 = r22[r0];
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x016a, code lost:
+    
+        if (r0 < r10) goto L118;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00cb A[LOOP:3: B:20:0x00b9->B:24:0x00cb, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d4 A[EDGE_INSN: B:25:0x00d4->B:26:0x00d4 BREAK  A[LOOP:3: B:20:0x00b9->B:24:0x00cb], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0208  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0225  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static tr2 a(k7f k7fVar, boolean z) {
+        int i;
+        int[] iArr;
+        int[] iArr2;
+        gv3 gv3Var;
+        int i2;
+        boolean z2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int d = k7fVar.d();
+        int c = k7fVar.c();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        fv3 fv3Var = new fv3();
+        int i8 = 0;
+        fv3Var.a = 0;
+        fv3Var.b = d;
+        fv3Var.c = 0;
+        fv3Var.d = c;
+        arrayList2.add(fv3Var);
+        int abs = Math.abs(d - c) + d + c;
+        int i9 = abs << 1;
+        int[] iArr3 = new int[i9];
+        int[] iArr4 = new int[i9];
+        ArrayList arrayList3 = new ArrayList();
+        while (!arrayList2.isEmpty()) {
+            fv3 fv3Var2 = (fv3) rl4.n(1, arrayList2);
+            int i10 = fv3Var2.a;
+            int i11 = fv3Var2.b;
+            int i12 = fv3Var2.c;
+            int i13 = i11 - i10;
+            int i14 = fv3Var2.d - i12;
+            if (i13 >= 1 && i14 >= 1) {
+                int i15 = i13 - i14;
+                int i16 = ((i13 + i14) + 1) / 2;
+                boolean z3 = true;
+                int i17 = (abs - i16) - 1;
+                i = abs;
+                int i18 = abs + i16 + 1;
+                Arrays.fill(iArr3, i17, i18, i8);
+                Arrays.fill(iArr4, i17 + i15, i18 + i15, i13);
+                int i19 = i15 % 2 != 0 ? 1 : i8;
+                int i20 = i8;
+                while (i20 <= i16) {
+                    int i21 = -i20;
+                    int i22 = i19;
+                    int i23 = i21;
+                    while (true) {
+                        if (i23 > i20) {
+                            break;
+                        }
+                        if (i23 != i21) {
+                            if (i23 != i20) {
+                                int i24 = i + i23;
+                                iArr = iArr4;
+                                iArr2 = iArr3;
+                            } else {
+                                iArr = iArr4;
+                                iArr2 = iArr3;
+                            }
+                            i2 = iArr2[(i + i23) - 1] + 1;
+                            z2 = z3;
+                            i3 = i10;
+                            i4 = i2 - i23;
+                            while (i2 < i13 && i4 < i14) {
+                                i7 = i4;
+                                i5 = i13;
+                                if (k7fVar.b(i3 + i2, i12 + i7)) {
+                                    break;
+                                }
+                                i2++;
+                                i4 = i7 + 1;
+                                i13 = i5;
+                            }
+                            i5 = i13;
+                            int i25 = i + i23;
+                            iArr2[i25] = i2;
+                            if (i22 == 0 && i23 >= (i15 - i20) + 1 && i23 <= (i15 + i20) - 1 && i2 >= (i6 = iArr[i25])) {
+                                gv3Var = new gv3();
+                                gv3Var.a = i6;
+                                gv3Var.b = i6 - i23;
+                                gv3Var.c = i2 - i6;
+                                gv3Var.d = z2;
+                                gv3Var.e = false;
+                                break;
+                            }
+                            i23 += 2;
+                            i10 = i3;
+                            iArr3 = iArr2;
+                            iArr4 = iArr;
+                            i13 = i5;
+                        } else {
+                            iArr = iArr4;
+                            iArr2 = iArr3;
+                        }
+                        i2 = iArr2[i + i23 + 1];
+                        z2 = false;
+                        i3 = i10;
+                        i4 = i2 - i23;
+                        while (i2 < i13) {
+                            i7 = i4;
+                            i5 = i13;
+                            if (k7fVar.b(i3 + i2, i12 + i7)) {
+                            }
+                        }
+                        i5 = i13;
+                        int i252 = i + i23;
+                        iArr2[i252] = i2;
+                        if (i22 == 0) {
+                        }
+                        i23 += 2;
+                        i10 = i3;
+                        iArr3 = iArr2;
+                        iArr4 = iArr;
+                        i13 = i5;
+                    }
+                }
+                w5c.h("DiffUtil hit an unexpected case while trying to calculate the optimal path. Please make sure your data is not changing during the diff calculation.");
+                return null;
+            }
+            i = abs;
+            iArr = iArr4;
+            iArr2 = iArr3;
+            gv3Var = null;
+            if (gv3Var != null) {
+                if (gv3Var.c > 0) {
+                    arrayList.add(gv3Var);
+                }
+                gv3Var.a += fv3Var2.a;
+                gv3Var.b += fv3Var2.c;
+                fv3 fv3Var3 = arrayList3.isEmpty() ? new fv3() : (fv3) rl4.n(1, arrayList3);
+                fv3Var3.a = fv3Var2.a;
+                fv3Var3.c = fv3Var2.c;
+                if (gv3Var.e) {
+                    fv3Var3.b = gv3Var.a;
+                    fv3Var3.d = gv3Var.b;
+                } else {
+                    boolean z4 = gv3Var.d;
+                    int i26 = gv3Var.a;
+                    if (z4) {
+                        fv3Var3.b = i26 - 1;
+                        fv3Var3.d = gv3Var.b;
+                    } else {
+                        fv3Var3.b = i26;
+                        fv3Var3.d = gv3Var.b - 1;
+                        arrayList2.add(fv3Var3);
+                        if (gv3Var.e) {
+                            int i27 = gv3Var.a;
+                            int i28 = gv3Var.c;
+                            fv3Var2.a = i27 + i28;
+                            fv3Var2.c = gv3Var.b + i28;
+                        } else {
+                            boolean z5 = gv3Var.d;
+                            int i29 = gv3Var.a;
+                            int i30 = gv3Var.c;
+                            int i31 = i29 + i30;
+                            if (z5) {
+                                fv3Var2.a = i31 + 1;
+                                fv3Var2.c = gv3Var.b + i30;
+                            } else {
+                                fv3Var2.a = i31;
+                                fv3Var2.c = gv3Var.b + i30 + 1;
+                            }
+                        }
+                        arrayList2.add(fv3Var2);
+                    }
+                }
+                arrayList2.add(fv3Var3);
+                if (gv3Var.e) {
+                }
+                arrayList2.add(fv3Var2);
+            } else {
+                arrayList3.add(fv3Var2);
+            }
+            abs = i;
+            iArr3 = iArr2;
+            iArr4 = iArr;
+            i8 = 0;
+        }
+        int[] iArr5 = iArr3;
+        Collections.sort(arrayList, a);
+        return new tr2(k7fVar, arrayList, iArr5, iArr4, z);
     }
 }

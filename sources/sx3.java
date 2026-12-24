@@ -1,144 +1,98 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class sx3 extends ai9 {
-    public final Context c;
-    public Drawable d;
-    public Drawable e;
-    public final /* synthetic */ vx3 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class sx3 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    private final Path f;
+    public kg3 h;
+    public boolean n;
+    public final io r;
 
-    public sx3(vx3 vx3Var, Context context) {
-        this.f = vx3Var;
-        this.c = context;
+    public sx3(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Path();
+        io ioVar = new io(this);
+        this.r = ioVar;
+        paint.setColor(-869783512);
+        paint.setPathEffect(new CornerPathEffect(cn.M(6.0f)));
+        textPaint.setTextSize(cn.M(14.0f));
+        textPaint.setColor(-1);
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(xo6.N0("StoryDraftSaved"), textPaint, r1.x, TextUtils.TruncateAt.END), textPaint, cn.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        ioVar.f(true, 0.0f);
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        int i = cj9Var.f;
-        return i == 1 || i == 3;
-    }
-
-    @Override // gi9
-    public final int b() {
-        return this.f.w;
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
+    public final void a(boolean z) {
+        kg3 kg3Var;
+        if (!z && (kg3Var = this.h) != null) {
+            cn.r(kg3Var);
+            this.h = null;
         }
-        vx3 vx3Var = this.f;
-        if (i == vx3Var.h) {
-            return 1;
-        }
-        return i == vx3Var.s ? 0 : 3;
+        this.n = z;
+        invalidate();
     }
 
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        int i2 = cj9Var.f;
-        View view = cj9Var.a;
-        vx3 vx3Var = this.f;
-        if (i2 == 0) {
-            wxb wxbVar = (wxb) view;
-            if (i == vx3Var.s) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                int i3 = vx3Var.x;
-                if (i3 == 0) {
-                    spannableStringBuilder.append((CharSequence) wi6.M0(2131751168, null));
-                } else if (i3 == 1) {
-                    spannableStringBuilder.append((CharSequence) wi6.M0(2131751167, null));
-                }
-                if (hqa.q.length() > 0) {
-                    spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) bm.W2(wi6.M0(2131742245, null)));
-                }
-                wxbVar.setText(spannableStringBuilder);
-                return;
-            }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = this.r.e(this.n);
+        if (e <= 0.0f) {
             return;
         }
-        if (i2 != 1) {
-            if (i2 == 3) {
-                xj5 xj5Var = (xj5) view;
-                Long l = (Long) vx3Var.e.get(i - vx3Var.n);
-                long longValue = l.longValue();
-                if (qi3.D(longValue)) {
-                    xj5Var.e(vx3Var.getMessagesController().Z1(l), null, null, i != vx3Var.r - 1);
-                    return;
-                } else {
-                    xj5Var.e(vx3Var.getMessagesController().M0(Long.valueOf(-longValue)), null, null, i != vx3Var.r - 1);
-                    return;
-                }
-            }
-            return;
-        }
-        gxb gxbVar = (gxb) view;
-        gxbVar.g(-1, p0c.k6);
-        if (this.d == null) {
-            Context context = this.c;
-            this.d = context.getResources().getDrawable(R.drawable.poll_add_circle);
-            this.e = context.getResources().getDrawable(R.drawable.poll_add_plus);
-        }
-        Drawable drawable = this.d;
-        Drawable drawable2 = this.e;
-        int i4 = p0c.H6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        r1c.x(gxbVar, drawable, i4, null, mode);
-        r1c.x(gxbVar, drawable2, p0c.e7, null, mode);
-        gxbVar.p(wi6.M0(2131745252, null), new jp2(drawable, drawable2), vx3Var.n != -1);
-        gxbVar.getImageView().setPadding(0, bm.M(7.0f), 0, 0);
+        canvas.save();
+        canvas.translate(0.0f, (this.n ? m93.k.getInterpolation(e) : 1.0f) * cn.M(12.0f));
+        float interpolation = m93.h.getInterpolation(e);
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float M = cn.M(22.0f) + this.d;
+        float min = (measuredWidth / 2.0f) - Math.min(cn.M(135.0f), 0.35f * measuredWidth);
+        float v = ds1.v(M, 2.0f, min, cn.M(8.0f));
+        this.f.rewind();
+        this.f.moveTo(v, 0.0f);
+        float f = M + v;
+        this.f.lineTo(f, 0.0f);
+        this.f.lineTo(f, measuredHeight - cn.M(18.0f));
+        this.f.lineTo(cn.M(7.0f) + min, measuredHeight - cn.M(18.0f));
+        this.f.lineTo(cn.M(1.0f) + min, measuredHeight - cn.M(12.0f));
+        this.f.lineTo(min - cn.M(1.0f), measuredHeight - cn.M(12.0f));
+        this.f.lineTo(min - cn.M(7.0f), measuredHeight - cn.M(18.0f));
+        this.f.lineTo(v, measuredHeight - cn.M(18.0f));
+        this.f.close();
+        Paint paint = this.a;
+        paint.setAlpha((int) (204.0f * interpolation));
+        canvas.drawPath(this.f, paint);
+        canvas.save();
+        StaticLayout staticLayout = this.c;
+        canvas.translate((v + cn.M(11.0f)) - this.e, ((measuredHeight - cn.M(18.0f)) - staticLayout.getHeight()) / 2.0f);
+        this.b.setAlpha((int) (interpolation * 255.0f));
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = this.c;
-        if (i == 0) {
-            FrameLayout wxbVar = new wxb(context);
-            r1c.Z(wxbVar, context, R.drawable.greydivider_bottom, p0c.V6);
-            frameLayout = wxbVar;
-        } else if (i != 1) {
-            byte b = 2;
-            if (i != 2) {
-                FrameLayout xj5Var = new xj5(context, 0, 0, false);
-                ImageView k = ho4.k(context, R.drawable.list_reorder);
-                k.setScaleType(ImageView.ScaleType.CENTER);
-                xj5Var.setTag(R.id.object_tag, k);
-                xj5Var.addView(k, o6f.d(40, -1.0f, (wi6.a0 ? 3 : 5) | 16, 10.0f, 0.0f, 10.0f, 0.0f));
-                k.setOnTouchListener(new h8(this, xj5Var, b));
-                r1c.s(k, p0c.V8, null, PorterDuff.Mode.MULTIPLY);
-                frameLayout = xj5Var;
-            } else {
-                vx3 vx3Var = this.f;
-                ux3 ux3Var = new ux3(vx3Var, context);
-                vx3Var.f = ux3Var;
-                frameLayout = ux3Var;
-            }
-        } else {
-            FrameLayout gxbVar = new gxb(context);
-            r1c.h(p0c.X5, null, gxbVar);
-            frameLayout = gxbVar;
-        }
-        return new lh9(frameLayout);
-    }
-
-    @Override // gi9
-    public final void y(cj9 cj9Var) {
-        int i = cj9Var.f;
-        if (i == 3 || i == 1) {
-            r1c.h(p0c.X5, null, cj9Var.a);
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f));
     }
 }

@@ -1,27 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class wa3 extends oz2 {
-    public eb3 a;
-    public acb b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ eb3 e;
-    public int f;
+public final class wa3 {
+    public final yu2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa3(eb3 eb3Var, nz2 nz2Var) {
-        super(nz2Var);
-        this.e = eb3Var;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.g(false, this);
+    public wa3(yu2 yu2Var) {
+        this.a = yu2Var;
     }
 }

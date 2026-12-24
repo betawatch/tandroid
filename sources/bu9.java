@@ -1,218 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.VelocityTracker;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bu9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eu9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class bu9 extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ bu9(eu9 eu9Var, byte b) {
-        this.a = b;
-        this.b = eu9Var;
+    static {
+        gtc.h(new bu9());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        vl0 vl0Var;
-        vl0 vl0Var2;
-        TL_iv.pageBlockSlideshow pageblockslideshow;
-        byte b = this.a;
-        final byte b2 = 1;
-        final eu9 eu9Var = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = eu9Var.F;
-                int indexOf = arrayList.indexOf(view);
-                if (eu9Var.O != null && eu9Var.a != null) {
-                    List o = eu9Var.o();
-                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
-                        final a87 a87Var = (a87) o.get(indexOf);
-                        g16 X = eu9Var.O.a.p3.X((View) arrayList.get(indexOf));
-                        if (a87Var.n) {
-                            i = R.drawable.msg_spoiler_off;
-                            i2 = 2131751386;
-                        } else {
-                            i = R.drawable.msg_spoiler;
-                            i2 = 2131751110;
-                        }
-                        X.b(i, wi6.M0(i2, null), new Runnable() { // from class: cu9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                vl0 vl0Var3;
-                                vl0 vl0Var4;
-                                byte b4 = b3;
-                                a87 a87Var2 = a87Var;
-                                eu9 eu9Var2 = eu9Var;
-                                switch (b4) {
-                                    case 0:
-                                        at9 at9Var = eu9Var2.O;
-                                        if (at9Var != null && (vl0Var3 = eu9Var2.a) != null) {
-                                            ht9 ht9Var = at9Var.a;
-                                            wr9 wr9Var = ht9Var.R3;
-                                            if (wr9Var != null) {
-                                                wr9Var.d();
-                                            }
-                                            a87Var2.n = !a87Var2.n;
-                                            TL_iv.PageBlock R3 = ht9.R3(vl0Var3, a87Var2);
-                                            if (R3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) R3).spoiler = a87Var2.n;
-                                            } else if (R3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) R3).spoiler = a87Var2.n;
-                                            }
-                                            ht9Var.w4(vl0Var3);
-                                            wr9 wr9Var2 = ht9Var.R3;
-                                            if (wr9Var2 != null) {
-                                                wr9Var2.h();
-                                            }
-                                            ht9Var.p3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        at9 at9Var2 = eu9Var2.O;
-                                        if (at9Var2 != null && (vl0Var4 = eu9Var2.a) != null) {
-                                            at9Var2.a.v2(vl0Var4, a87Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, false);
-                        X.b(R.drawable.msg_delete, wi6.M0(2131751554, null), new Runnable() { // from class: cu9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                vl0 vl0Var3;
-                                vl0 vl0Var4;
-                                byte b4 = b2;
-                                a87 a87Var2 = a87Var;
-                                eu9 eu9Var2 = eu9Var;
-                                switch (b4) {
-                                    case 0:
-                                        at9 at9Var = eu9Var2.O;
-                                        if (at9Var != null && (vl0Var3 = eu9Var2.a) != null) {
-                                            ht9 ht9Var = at9Var.a;
-                                            wr9 wr9Var = ht9Var.R3;
-                                            if (wr9Var != null) {
-                                                wr9Var.d();
-                                            }
-                                            a87Var2.n = !a87Var2.n;
-                                            TL_iv.PageBlock R3 = ht9.R3(vl0Var3, a87Var2);
-                                            if (R3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) R3).spoiler = a87Var2.n;
-                                            } else if (R3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) R3).spoiler = a87Var2.n;
-                                            }
-                                            ht9Var.w4(vl0Var3);
-                                            wr9 wr9Var2 = ht9Var.R3;
-                                            if (wr9Var2 != null) {
-                                                wr9Var2.h();
-                                            }
-                                            ht9Var.p3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        at9 at9Var2 = eu9Var2.O;
-                                        if (at9Var2 != null && (vl0Var4 = eu9Var2.a) != null) {
-                                            at9Var2.a.v2(vl0Var4, a87Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, true);
-                        X.d0(0.0f, -bm.M(38.0f));
-                        if (eu9Var.I) {
-                            X.u = false;
-                            X.v = true;
-                            X.s = (short) 0;
-                        }
-                        X.c0();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                at9 at9Var = eu9Var.O;
-                if (at9Var != null && (vl0Var = eu9Var.a) != null) {
-                    ht9 ht9Var = at9Var.a;
-                    ht9Var.j4 = vl0Var;
-                    ht9Var.p3.i(0);
-                    break;
-                }
-                break;
-            default:
-                at9 at9Var2 = eu9Var.O;
-                if (at9Var2 != null && (vl0Var2 = eu9Var.a) != null) {
-                    ht9 ht9Var2 = at9Var2.a;
-                    if (ht9.F3(vl0Var2.b)) {
-                        wr9 wr9Var = ht9Var2.R3;
-                        if (wr9Var != null) {
-                            wr9Var.d();
-                        }
-                        ArrayList<TL_iv.PageBlock> k3 = ht9.k3(vl0Var2.b);
-                        TL_iv.PageBlock pageBlock = vl0Var2.b;
-                        TL_iv.PageCaption pageCaption = pageBlock.caption;
-                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
-                            if (k3 == null) {
-                                k3 = new ArrayList<>();
-                            }
-                            pageblockcollage.items = k3;
-                            pageblockcollage.caption = pageCaption;
-                            pageblockslideshow = pageblockcollage;
-                        } else {
-                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
-                            if (k3 == null) {
-                                k3 = new ArrayList<>();
-                            }
-                            pageblockslideshow2.items = k3;
-                            pageblockslideshow2.caption = pageCaption;
-                            pageblockslideshow = pageblockslideshow2;
-                        }
-                        vl0Var2.b = pageblockslideshow;
-                        wr9 wr9Var2 = ht9Var2.R3;
-                        if (wr9Var2 != null) {
-                            wr9Var2.h();
-                        }
-                        View K1 = ht9Var2.K1(vl0Var2);
-                        if (K1 instanceof eu9) {
-                            eu9 eu9Var2 = (eu9) K1;
-                            ValueAnimator valueAnimator = eu9Var2.j0;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                                eu9Var2.j0 = null;
-                            }
-                            if (eu9Var2.getParent() != null) {
-                                eu9Var2.getParent().requestDisallowInterceptTouchEvent(false);
-                            }
-                            VelocityTracker velocityTracker = eu9Var2.i0;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                eu9Var2.i0 = null;
-                            }
-                            eu9Var2.a0 = 0;
-                            eu9Var2.b0 = 0.0f;
-                            eu9Var2.q(true);
-                            eu9Var2.requestLayout();
-                            eu9Var2.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        cu9 cu9Var = (cu9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) htcVar.H;
+        int i = htcVar.A;
+        String str = (String) htcVar.m;
+        boolean z2 = htcVar.e;
+        cu9Var.getClass();
+        ShapeDrawable I = l8c.I(cn.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        CharSequence charSequence = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = cn.y1(charSequence, str, cu9Var.S);
         }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder.append((CharSequence) "  ");
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder.setSpan(new etc(cn.o()), length, spannableStringBuilder.length(), 33);
+            charSequence = spannableStringBuilder;
+        }
+        cu9Var.k(charSequence, 0, I);
+        cu9Var.setChecked(z2);
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        cu9 cu9Var = new cu9(0, h8cVar, context, false, false);
+        cu9Var.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        cu9Var.c(l8c.y8, l8c.z8);
+        cu9Var.h(-1, PorterDuff.Mode.MULTIPLY);
+        cu9Var.c.setTranslationX(cn.M(2.0f));
+        cu9Var.a(2);
+        cu9Var.setBackground(null);
+        return cu9Var;
     }
 }

@@ -1,25 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class u53 extends c4 {
-    public static final Parcelable.Creator<u53> CREATOR = new m41((byte) 14);
-    public final Bundle a;
-
-    public u53(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+public final class u53 extends v53 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u53(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
+                break;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                break;
+            default:
+                break;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = vcf.r(parcel, 20293);
-        vcf.b(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public u53(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        wo6.j("type must not be empty");
+        throw null;
     }
 }

@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ra7 {
-    public final f77 a;
-    public final h17 b;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-    public ra7(f77 f77Var, h17 h17Var) {
-        this.a = f77Var;
-        this.b = h17Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class ra7 extends qa7 {
+    @Override // qa7
+    public final bc7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        bc7 bc7Var = new bc7();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            uod.j("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            wo6.j("packageName should be nonempty");
+            return null;
+        }
+        bc7Var.a = new dc7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return bc7Var;
+    }
+
+    @Override // qa7
+    public final void d(bc7 bc7Var) {
     }
 }

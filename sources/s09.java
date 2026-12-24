@@ -1,54 +1,19 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class s09 extends cc6 {
-    public final /* synthetic */ ProfileActivity I;
-
-    public s09(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum s09 extends w09 {
+    public s09() {
+        super("ALWAYS_TRUE", 0);
     }
 
-    @Override // cc6, ni9
-    public final int n0(int i, yj2 yj2Var, zi9 zi9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.j2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
-                }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().D() && !bm.E1() && ((!profileActivity.o2 && !bm.S1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
-            }
-        }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, yj2Var, zi9Var);
-        }
-        return 0;
+    @Override // q09
+    public final boolean apply(Object obj) {
+        return true;
     }
 
-    @Override // cc6, ni9
-    public final boolean x0() {
-        return this.I.r0 != null;
-    }
-
-    @Override // cc6
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        super.y0(zi9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.g7;
-        iArr[0] = Math.max(i, this.I.i2());
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "Predicates.alwaysTrue()";
     }
 }

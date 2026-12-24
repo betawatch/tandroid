@@ -1,53 +1,54 @@
 // default package
 
-import android.os.Parcel;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pqf extends iid {
-    public final xr5 Z(o08 o08Var, String str, int i) {
-        Parcel R = R();
-        rzd.b(R, o08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        xr5 T = o08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public abstract class pqf {
+    public static lr a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        lr lrVar;
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        byte b = 3;
+        Object obj = null;
+        int i2 = 0;
+        if (attributeValue != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i3 = typedValue.type;
+            if (i3 >= 28 && i3 <= 31) {
+                return new lr(obj, obj, typedValue.data, b);
+            }
+            try {
+                lrVar = lr.h(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                lrVar = null;
+            }
+            if (lrVar != null) {
+                return lrVar;
+            }
+        }
+        return new lr(obj, obj, i2, b);
     }
 
-    public final xr5 a0(o08 o08Var, String str, int i) {
-        Parcel R = R();
-        rzd.b(R, o08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        xr5 T = o08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
     }
 
-    public final xr5 b0(o08 o08Var, String str, boolean z, long j) {
-        Parcel R = R();
-        rzd.b(R, o08Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        xr5 T = o08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
     }
 
-    public final xr5 c0(o08 o08Var, String str, int i, o08 o08Var2) {
-        Parcel R = R();
-        rzd.b(R, o08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        rzd.b(R, o08Var2);
-        Parcel P = P(R, 8);
-        xr5 T = o08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

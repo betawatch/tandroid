@@ -1,55 +1,36 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.logging.Level;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bs7 {
-    public final ArrayList a;
+public final /* synthetic */ class bs7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ et7 b;
+    public final /* synthetic */ TLRPC.TL_chatFull c;
 
-    public bs7(JSONArray jSONArray) {
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new hz8(optJSONObject));
-                }
-            }
-        }
-        this.a = arrayList;
+    public /* synthetic */ bs7(et7 et7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.c = tL_chatFull;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj != null) {
-                xhc.e();
-                return;
-            } else {
-                try {
-                    throw null;
-                } catch (Exception e) {
-                    gs7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        et7 et7Var = this.b;
+        switch (b) {
+            case 0:
+                j38 notificationCenter = et7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
+                break;
+            default:
+                j38 notificationCenter2 = et7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
+                break;
         }
-        arrayList.clear();
-    }
-
-    public bs7() {
-        File file = new File(System.getProperty("java.io.tmpdir"));
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        this.a = new ArrayList();
     }
 }

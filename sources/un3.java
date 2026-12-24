@@ -1,34 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class un3 extends LinearLayout {
-    Path a;
-    public Paint b;
+public final /* synthetic */ class un3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gq3 b;
+    public final /* synthetic */ float c;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = p0c.v0(null, p0c.X5, false);
-        Paint paint = this.b;
-        if (paint.getColor() != v0) {
-            paint.setColor(v0);
-        }
-        canvas.drawPath(this.a, paint);
-        super.onDraw(canvas);
+    public /* synthetic */ un3(gq3 gq3Var, float f, byte b) {
+        this.a = b;
+        this.b = gq3Var;
+        this.c = f;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = bm.P;
-        rectF.set(bm.M(12.0f), bm.M(6.0f), getMeasuredWidth() - bm.M(12.0f), getMeasuredHeight() - bm.M(12.0f));
-        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.c;
+        gq3 gq3Var = this.b;
+        switch (b) {
+            case 0:
+                gq3Var.n4(f, valueAnimator);
+                break;
+            default:
+                gq3Var.b4(f, valueAnimator);
+                break;
+        }
     }
 }

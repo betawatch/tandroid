@@ -1,20 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ce0 implements yd0 {
-    public final int a;
-    public final int b;
-    public final int c;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
 
-    public ce0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ce0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ie0 d;
+
+    public ce0(ie0 ie0Var, float f, float f2, boolean z) {
+        this.d = ie0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    @Override // yd0
-    public final int getType() {
-        return 1751742049;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        v4b v4bVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ie0 ie0Var = this.d;
+        ie0Var.Q = floatValue;
+        float V1 = cn.V1(this.a, this.b, floatValue);
+        v4bVar = ((e) ie0Var).simpleActionBar;
+        v4bVar.setTitlesAlpha(ie0Var.Q);
+        if (ie0Var.J && !this.c) {
+            ie0Var.x0(false, 1.0f - ie0Var.Q);
+        }
+        ie0Var.r.setTranslationY(V1);
+        ie0Var.y.setTranslationY(V1);
+        ie0Var.fragmentView.invalidate();
     }
 }

@@ -1,46 +1,20 @@
 // default package
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rm4 implements OnSuccessListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FirebaseMessaging b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class rm4 extends FrameLayout {
+    public e9b a;
 
-    public /* synthetic */ rm4(FirebaseMessaging firebaseMessaging, byte b) {
-        this.a = b;
-        this.b = firebaseMessaging;
+    public e9b getSubtitleTextView() {
+        return this.a;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z;
-        byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
-        switch (b) {
-            case 0:
-                odc odcVar = (odc) obj;
-                if (!firebaseMessaging.f.z() || odcVar.g.a() == null) {
-                    return;
-                }
-                synchronized (odcVar) {
-                    z = odcVar.f;
-                }
-                if (z) {
-                    return;
-                }
-                odcVar.e(0L);
-                return;
-            default:
-                gm2 gm2Var = (gm2) obj;
-                if (gm2Var != null) {
-                    g8f.b(gm2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

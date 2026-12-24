@@ -1,40 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class we4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ef4 b;
-    public final /* synthetic */ int c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ we4(ef4 ef4Var, int i, byte b) {
-        this.a = b;
-        this.b = ef4Var;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class we4 extends c4 {
+    public static final Parcelable.Creator<we4> CREATOR = new g61((byte) 17);
+    public final Bundle a;
+
+    public we4(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ef4 ef4Var = this.b;
-        switch (b) {
-            case 0:
-                sf4 sf4Var = ef4Var.h0;
-                if (sf4Var != null) {
-                    sf4Var.b(ef4Var, i);
-                }
-                ef4Var.g();
-                break;
-            case 1:
-                ef4Var.G0.add(Integer.valueOf(i));
-                break;
-            case 2:
-                ef4Var.G0.remove(Integer.valueOf(i));
-                break;
-            default:
-                ef4Var.G0.remove(Integer.valueOf(i));
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = umf.r(parcel, 20293);
+        umf.b(parcel, 1, this.a);
+        umf.s(parcel, r);
     }
 }

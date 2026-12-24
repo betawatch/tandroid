@@ -1,67 +1,57 @@
 // default package
 
-import java.util.List;
+import android.app.Activity;
+import android.app.FragmentTransaction;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ha0 extends a23 {
-    public final String a;
-    public final String b;
-    public final List c;
-    public final a23 d;
-    public final int e;
+public abstract class ha0 {
+    public static final long a = SystemClock.elapsedRealtime();
+    public static final /* synthetic */ int b = 0;
 
-    public ha0(String str, String str2, List list, a23 a23Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = a23Var;
-        this.e = i;
+    public static void a(Task task, Activity activity) {
+        v9e v9eVar = new v9e();
+        int incrementAndGet = v9e.f.incrementAndGet();
+        v9eVar.a = incrementAndGet;
+        v9e.e.put(incrementAndGet, v9eVar);
+        v9e.d.postDelayed(v9eVar, 600000L);
+        task.addOnCompleteListener(v9eVar);
+        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
+        int i = v9eVar.a;
+        Bundle bundle = new Bundle();
+        bundle.putInt("resolveCallId", i);
+        bundle.putInt("requestCode", 991);
+        bundle.putLong("initializationElapsedRealtime", a);
+        yfe yfeVar = new yfe();
+        yfeVar.setArguments(bundle);
+        int i2 = v9eVar.a;
+        StringBuilder sb = new StringBuilder(58);
+        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
+        sb.append(i2);
+        beginTransaction.add(yfeVar, sb.toString()).commit();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof a23) {
-            ha0 ha0Var = (ha0) ((a23) obj);
-            if (this.a.equals(ha0Var.a)) {
-                String str = ha0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(ha0Var.c)) {
-                        a23 a23Var = ha0Var.d;
-                        a23 a23Var2 = this.d;
-                        if (a23Var2 != null ? a23Var2.equals(a23Var) : a23Var == null) {
-                            if (this.e == ha0Var.e) {
-                                return true;
-                            }
-                        }
-                    }
+    public static void b(Activity activity, int i, int i2, Intent intent) {
+        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
+        if (createPendingResult == null) {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
+            }
+        } else {
+            try {
+                createPendingResult.send(i2);
+            } catch (PendingIntent.CanceledException e) {
+                if (Log.isLoggable("AutoResolveHelper", 6)) {
+                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
                 }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        a23 a23Var = this.d;
-        return ((hashCode2 ^ (a23Var != null ? a23Var.hashCode() : 0)) * 1000003) ^ this.e;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
-        sb.append(this.a);
-        sb.append(", reason=");
-        sb.append(this.b);
-        sb.append(", frames=");
-        sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return nu9.l(sb, this.e, "}");
     }
 }

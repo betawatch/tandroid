@@ -1,213 +1,142 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getMessageReactionsList;
+import org.telegram.tlgen.TLMethod_messages_getMessageReadParticipants;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class xk9 implements ina {
-    public static final int g;
-    public static final rj9 h;
-    public final q4c a;
-    public final lm4 b;
-    public final rs c;
-    public final zk9 d;
-    public final fna e;
-    public final or7 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xk9 extends FrameLayout {
+    public final pt4 a;
+    public final TextView b;
+    public final df0 c;
+    public final ImageView d;
+    public final yg0 e;
+    public final int f;
+    public boolean h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final fi7 s;
+    public int w;
+    public oy2 x;
 
-    static {
-        int i = dv3.d;
-        g = (int) dv3.d(cye.c(24, hv3.f), hv3.d);
-        h = new rj9("com/google/firebase/sessions//");
+    public xk9(Context context, int i, fi7 fi7Var) {
+        super(context);
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        this.f = i;
+        this.s = fi7Var;
+        pt4 pt4Var = new pt4(context, null);
+        this.a = pt4Var;
+        pt4Var.e(l8c.A8, l8c.c6, -1);
+        pt4Var.setViewType(13);
+        pt4Var.setIsSingleCell(false);
+        addView(pt4Var, mgf.c(-1.0f, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        n9c.X(textView, l8c.y8, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, mgf.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
+        df0 df0Var = new df0(context, false);
+        this.c = df0Var;
+        df0Var.setStyle(11);
+        df0Var.setAvatarsTextSize(cn.M(22.0f));
+        addView(df0Var, mgf.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        addView(imageView, mgf.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
+        n9c.x(this, mutate, l8c.z8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        imageView.setVisibility(8);
+        yg0 yg0Var = new yg0(context);
+        this.e = yg0Var;
+        addView(yg0Var, mgf.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        textView.setAlpha(0.0f);
+        df0Var.setAlpha(0.0f);
+        setBackground(l8c.L0(false));
     }
 
-    public xk9(q4c q4cVar, lm4 lm4Var, rs rsVar, zk9 zk9Var, fna fnaVar) {
-        q4cVar.getClass();
-        lm4Var.getClass();
-        rsVar.getClass();
-        zk9Var.getClass();
-        fnaVar.getClass();
-        this.a = q4cVar;
-        this.b = lm4Var;
-        this.c = rsVar;
-        this.d = zk9Var;
-        this.e = fnaVar;
-        this.f = new or7();
+    public final void a() {
+        int i = this.f;
+        pq7 v1 = pq7.v1(i);
+        TLMethod_messages_getMessageReactionsList tLMethod_messages_getMessageReactionsList = new TLMethod_messages_getMessageReactionsList();
+        fi7 fi7Var = this.s;
+        tLMethod_messages_getMessageReactionsList.peer = v1.m1(fi7.E0(fi7Var.k));
+        tLMethod_messages_getMessageReactionsList.id = fi7Var.i1();
+        tLMethod_messages_getMessageReactionsList.limit = 3;
+        tLMethod_messages_getMessageReactionsList.reaction = null;
+        tLMethod_messages_getMessageReactionsList.offset = null;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getMessageReactionsList, new uk5(this, (byte) 23), 64);
     }
 
-    public static String e(String str) {
-        rj9 rj9Var = h;
-        rj9Var.getClass();
-        String replaceAll = rj9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
+    public List<wk9> getSeenUsers() {
+        return this.n;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:3|(6:5|6|(1:(3:(1:(5:11|12|13|14|15)(2:21|22))(5:23|24|25|26|(3:28|29|30)(4:31|(1:33)|(3:36|14|15)|35))|19|20)(1:39))(2:51|(1:56)(1:55))|40|41|(3:43|44|45)(3:46|(3:48|26|(0)(0))|35)))|58|6|(0)(0)|40|41|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0144, code lost:
-    
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0145, code lost:
-    
-        r2 = r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x006d, code lost:
-    
-        if (r1.d(r2) != r11) goto L60;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009d A[Catch: all -> 0x0142, TRY_LEAVE, TryCatch #0 {all -> 0x0142, blocks: (B:25:0x0048, B:26:0x0091, B:28:0x009d, B:31:0x00a6), top: B:24:0x0048 }] */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00a6 A[Catch: all -> 0x0142, TRY_ENTER, TRY_LEAVE, TryCatch #0 {all -> 0x0142, blocks: (B:25:0x0048, B:26:0x0091, B:28:0x009d, B:31:0x00a6), top: B:24:0x0048 }] */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0075 A[Catch: all -> 0x0144, TRY_LEAVE, TryCatch #1 {all -> 0x0144, blocks: (B:41:0x006f, B:43:0x0075, B:46:0x007e), top: B:40:0x006f }] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e A[Catch: all -> 0x0144, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x0144, blocks: (B:41:0x006f, B:43:0x0075, B:46:0x007e), top: B:40:0x006f }] */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0030  */
-    @Override // ina
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(nz2 nz2Var) {
-        wk9 wk9Var;
-        int i;
-        fna fnaVar;
-        or7 or7Var;
-        or7 or7Var2;
-        or7 or7Var3;
-        String str;
-        if (nz2Var instanceof wk9) {
-            wk9Var = (wk9) nz2Var;
-            int i2 = wk9Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                wk9Var.d = i2 - TLObject.FLAG_31;
-                Object obj = wk9Var.b;
-                i = wk9Var.d;
-                fnaVar = this.e;
-                emc emcVar = emc.a;
-                nz2 nz2Var2 = null;
-                j03 j03Var = j03.a;
-                if (i != 0) {
-                    jcf.b(obj);
-                    or7Var = this.f;
-                    if (!or7Var.c() && !fnaVar.b()) {
-                        return emcVar;
-                    }
-                    wk9Var.a = or7Var;
-                    wk9Var.d = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            or7Var3 = wk9Var.a;
-                            try {
-                                jcf.b(obj);
-                                str = ((jx5) obj).a;
-                                if (!str.equals("")) {
-                                    Log.w("FirebaseSessions", "Error getting Firebase Installation ID. Skipping this Session Event.");
-                                    or7Var3.f(null);
-                                    return emcVar;
-                                }
-                                z78 z78Var = new z78("X-Crashlytics-Installation-ID", str);
-                                z78 z78Var2 = new z78("X-Crashlytics-Device-Model", e(Build.MANUFACTURER + Build.MODEL));
-                                String str2 = Build.VERSION.INCREMENTAL;
-                                str2.getClass();
-                                z78 z78Var3 = new z78("X-Crashlytics-OS-Build-Version", e(str2));
-                                String str3 = Build.VERSION.RELEASE;
-                                str3.getClass();
-                                z78 z78Var4 = new z78("X-Crashlytics-OS-Display-Version", e(str3));
-                                this.c.getClass();
-                                Map c = ss6.c(z78Var, z78Var2, z78Var3, z78Var4, new z78("X-Crashlytics-API-Client-Version", "3.0.8"));
-                                Log.d("FirebaseSessions", "Fetching settings from server.");
-                                zk9 zk9Var = this.d;
-                                rj1 rj1Var = new rj1(this, nz2Var2, (byte) 7);
-                                la3 la3Var = new la3(2, null, (byte) 1);
-                                wk9Var.a = or7Var3;
-                                wk9Var.d = 3;
-                                Object c2 = y8e.c(zk9Var.b, new yk9(zk9Var, c, rj1Var, la3Var, null), wk9Var);
-                                if (c2 != j03Var) {
-                                    c2 = emcVar;
-                                }
-                                if (c2 != j03Var) {
-                                    or7Var2 = or7Var3;
-                                    or7Var2.f(null);
-                                    return emcVar;
-                                }
-                                return j03Var;
-                            } catch (Throwable th) {
-                                th = th;
-                                or7Var2 = or7Var3;
-                            }
-                        } else {
-                            if (i != 3) {
-                                cub.b("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            or7Var2 = wk9Var.a;
-                            try {
-                                jcf.b(obj);
-                                or7Var2.f(null);
-                                return emcVar;
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
-                        }
-                        or7Var2.f(null);
-                        throw th;
-                    }
-                    or7 or7Var4 = wk9Var.a;
-                    jcf.b(obj);
-                    or7Var = or7Var4;
-                }
-                if (fnaVar.b()) {
-                    Log.d("FirebaseSessions", "Remote settings cache not expired. Using cached values.");
-                    or7Var.f(null);
-                    return emcVar;
-                }
-                eyf eyfVar = jx5.c;
-                lm4 lm4Var = this.b;
-                wk9Var.a = or7Var;
-                wk9Var.d = 2;
-                Object B = eyfVar.B(lm4Var, wk9Var);
-                if (B != j03Var) {
-                    or7Var3 = or7Var;
-                    obj = B;
-                    str = ((jx5) obj).a;
-                    if (!str.equals("")) {
-                    }
-                }
-                return j03Var;
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.f;
+        pq7 v1 = pq7.v1(i);
+        fi7 fi7Var = this.s;
+        TLRPC.Chat N0 = v1.N0(Long.valueOf(fi7Var.y0()));
+        TLRPC.ChatFull O0 = v1.O0(fi7Var.y0());
+        if (N0 == null || !fi7Var.a4() || !fi7Var.B4() || fi7Var.k3() || fi7Var.z4() || fi7Var.y4() || fi7Var.k.media_unread || fi7Var.R4() || ConnectionsManager.getInstance(i).getCurrentTime() - fi7Var.k.date >= 604800 || ((!hh2.n0(N0) && hh2.T(N0)) || O0 == null || O0.participants_count > pq7.v1(i).r4.c1.f() || (fi7Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
+            a();
+            return;
         }
-        wk9Var = new wk9(this, (oz2) nz2Var);
-        Object obj2 = wk9Var.b;
-        i = wk9Var.d;
-        fnaVar = this.e;
-        emc emcVar2 = emc.a;
-        nz2 nz2Var22 = null;
-        j03 j03Var2 = j03.a;
-        if (i != 0) {
-        }
-        if (fnaVar.b()) {
-        }
+        TLMethod_messages_getMessageReadParticipants tLMethod_messages_getMessageReadParticipants = new TLMethod_messages_getMessageReadParticipants();
+        tLMethod_messages_getMessageReadParticipants.msg_id = fi7Var.i1();
+        tLMethod_messages_getMessageReadParticipants.peer = pq7.v1(i).m1(fi7.E0(fi7Var.k));
+        TLRPC.Peer peer = fi7Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getMessageReadParticipants, new im7((Object) this, peer != null ? peer.user_id : 0L, (Object) N0, (byte) 14), 64);
     }
 
-    @Override // ina
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override // ina
-    public final dv3 c() {
-        Integer num = this.e.a().c;
-        if (num == null) {
-            return null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.w;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
         }
-        int i = dv3.d;
-        return new dv3(cye.c(num.intValue(), hv3.d));
+        pt4 pt4Var = this.a;
+        if (pt4Var.getVisibility() != 0) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        this.h = true;
+        pt4Var.setVisibility(8);
+        super.onMeasure(i, i2);
+        pt4Var.getLayoutParams().width = getMeasuredWidth();
+        pt4Var.setVisibility(0);
+        this.h = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // ina
-    public final Double d() {
-        return this.e.a().b;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setSeenCallback(oy2 oy2Var) {
+        this.x = oy2Var;
     }
 }

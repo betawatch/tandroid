@@ -1,27 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class khc implements g66, f66 {
-    public final /* synthetic */ bic a;
-    public final /* synthetic */ fc7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ khc(bic bicVar, fc7 fc7Var, long j, int i) {
-        this.a = bicVar;
-        this.b = fc7Var;
-        this.c = j;
-        this.d = i;
+public enum khc extends rhc {
+    public khc() {
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
-    @Override // g66
-    public final void a(String str) {
-        bm.g3(new ghc(this.a, str, this.b, this.c, this.d, (byte) 1));
-    }
-
-    @Override // f66
-    public final void l(Exception exc) {
-        bm.g3(new kf7((Object) this.a, (Object) this.b, this.c, this.d, (byte) 20));
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        mfc mfcVar = rhc.a;
+        if (d == '>') {
+            bfcVar.j();
+            bfcVar.c = mfcVar;
+        } else if (d != 65535) {
+            bfcVar.m(this);
+            bfcVar.c = rhc.G0;
+        } else {
+            bfcVar.l(this);
+            bfcVar.j();
+            bfcVar.c = mfcVar;
+        }
     }
 }

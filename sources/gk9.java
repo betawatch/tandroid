@@ -1,57 +1,59 @@
 // default package
 
-import j$.util.Objects;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class gk9 extends lv5 {
-    public static final gk9 e = new gk9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class gk9 implements q09, Serializable {
+    public static final /* synthetic */ int c = 0;
+    public final va3 a;
+    public final va3 b;
 
-    public gk9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        new gk9(ta3.d, ta3.c);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vaf.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public gk9(va3 va3Var, va3 va3Var2) {
+        this.a = va3Var;
+        this.b = va3Var2;
+        if (va3Var.compareTo(va3Var2) > 0 || va3Var == ta3.c || va3Var2 == ta3.d) {
+            StringBuilder sb = new StringBuilder(16);
+            va3Var.b(sb);
+            sb.append("..");
+            va3Var2.c(sb);
+            wo6.j("Invalid range: ".concat(sb.toString()));
+            throw null;
+        }
     }
 
-    @Override // lv5, fv5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    public static gk9 a(Long l, Long l2) {
+        return new gk9(new ta3(l, (byte) 2), new ua3(l2));
     }
 
-    @Override // fv5
-    public final Object[] j() {
-        return this.c;
+    @Override // q09
+    public final boolean apply(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        comparable.getClass();
+        return this.a.e(comparable) && !this.b.e(comparable);
     }
 
-    @Override // fv5
-    public final int k() {
-        return this.d;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gk9)) {
+            return false;
+        }
+        gk9 gk9Var = (gk9) obj;
+        return this.a.equals(gk9Var.a) && this.b.equals(gk9Var.b);
     }
 
-    @Override // fv5
-    public final int l() {
-        return 0;
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 
-    @Override // fv5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(16);
+        this.a.b(sb);
+        sb.append("..");
+        this.b.c(sb);
+        return sb.toString();
     }
 }

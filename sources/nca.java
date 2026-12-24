@@ -1,31 +1,36 @@
 // default package
 
-import android.os.Build;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class nca extends b2 implements u23 {
+    public final x13 e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nca implements u45, t45 {
-    public final /* synthetic */ oca a;
-
-    public /* synthetic */ nca(oca ocaVar) {
-        this.a = ocaVar;
+    public nca(x13 x13Var, k23 k23Var) {
+        super(k23Var, true);
+        this.e = x13Var;
     }
 
-    @Override // u45
-    public final int i() {
-        return p0c.u0(p0c.X5, this.a.H0);
+    @Override // v86
+    public final boolean A() {
+        return true;
     }
 
-    @Override // t45
-    public final void o(int i) {
-        oca ocaVar = this.a;
-        wt3 wt3Var = ocaVar.c2;
-        if (Build.VERSION.SDK_INT < 31 || wt3Var == null) {
-            return;
+    @Override // v86
+    public void f(Object obj) {
+        we8.b(jef.a(this.e), v1f.a(obj));
+    }
+
+    @Override // v86
+    public void g(Object obj) {
+        this.e.resumeWith(v1f.a(obj));
+    }
+
+    @Override // u23
+    public final u23 getCallerFrame() {
+        x13 x13Var = this.e;
+        if (x13Var instanceof u23) {
+            return (u23) x13Var;
         }
-        if (q7e.a(i, 4)) {
-            wt3Var.h(ocaVar.V0.e());
-        }
-        wt3Var.e(ocaVar.e2, ocaVar.b.getWidth(), ocaVar.b.getHeight());
+        return null;
     }
 }

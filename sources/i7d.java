@@ -1,26 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class i7d extends c4 {
-    public static final Parcelable.Creator<i7d> CREATOR = new fjf((byte) 9);
-    public String a;
-    public String b;
-    public n4c c;
-    public snc d;
-    public snc e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class i7d implements RendererCommon.RendererEvents {
+    public final /* synthetic */ r7d a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.k(parcel, 4, this.c, i);
-        vcf.k(parcel, 5, this.d, i);
-        vcf.k(parcel, 6, this.e, i);
-        vcf.s(parcel, r);
+    public i7d(r7d r7dVar) {
+        this.a = r7dVar;
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        cn.g3(new bpc(this, (byte) 25));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

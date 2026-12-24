@@ -1,49 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class jcc {
+    public static final icc Companion = new icc();
+    public final long a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jcc extends View {
-    public final HashMap a;
-    public final /* synthetic */ kcc b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jcc(kcc kccVar, Activity activity) {
-        super(activity);
-        this.b = kccVar;
-        this.a = new HashMap();
+    public /* synthetic */ jcc(int i, long j, long j2, long j3) {
+        if (1 != (i & 1)) {
+            wkf.a(i, 1, hcc.a.d());
+            throw null;
+        }
+        this.a = j;
+        this.b = (i & 2) == 0 ? j * 1000 : j2;
+        if ((i & 4) == 0) {
+            this.c = j / 1000;
+        } else {
+            this.c = j3;
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        scc sccVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = bm.M(64.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < sccVar.b.size(); i5++) {
-            if (sccVar.b.get(i5) != null && ((lcc) sccVar.b.get(i5)).c != null) {
-                String str = ((lcc) sccVar.b.get(i5)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    bool = Boolean.valueOf(p0c.y0[0].measureText(str) <= ((float) (((size - bm.M(wi6.a0 ? 18.0f : (sccVar.isInPreviewMode() ? 11 : 50) + 4)) - (wi6.a0 ? bm.M((sccVar.isInPreviewMode() ? 11 : 50) + 13) : bm.M(22.0f))) - ((int) Math.ceil((double) p0c.F0.measureText("00:00"))))));
-                    hashMap.put(str, bool);
-                }
-                int M2 = bm.M((!bool.booleanValue() ? 20 : 0) + 64);
-                if (((lcc) sccVar.b.get(i5)).c.id == 1) {
-                    M = M2;
-                }
-                if (((lcc) sccVar.b.get(i5)).c.hidden) {
-                    i3++;
-                }
-                i4 += M2;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((sccVar.O.getMeasuredHeight() - sccVar.O.getPaddingTop()) - sccVar.O.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
+        return (obj instanceof jcc) && this.a == ((jcc) obj).a;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public jcc(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

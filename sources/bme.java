@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bme implements m08 {
-    public static final bme a = new bme();
+import android.content.Context;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bme extends f73 {
+    public final fu7 b;
+
+    public bme(fu7 fu7Var) {
+        super((byte) 4);
+        this.b = fu7Var;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // f73
+    public final Object a(Object obj) {
+        zy5 zy5Var = (zy5) obj;
+        Context b = this.b.b();
+        dc5.b.getClass();
+        return new y4f(zy5Var, xc5.a(b) >= 204700000 ? new ccd(b, zy5Var) : new q61(b, zy5Var), zxf.c());
     }
 }

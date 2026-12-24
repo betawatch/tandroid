@@ -1,27 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qd4 implements hl6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ae4 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qd4 {
-    public final String a;
-    public final String b;
-    public String c;
-    public boolean d;
-    public eu7 e;
-    public Boolean f;
-    public String g;
-    public qt7 h;
-    public cqc k;
-    public Runnable m;
-    public final ArrayList i = new ArrayList();
-    public final HashSet j = new HashSet();
-    public final ArrayList l = new ArrayList();
+    public /* synthetic */ qd4(ae4 ae4Var, byte b) {
+        this.a = b;
+        this.b = ae4Var;
+    }
 
-    public qd4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    @Override // hl6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        ae4 ae4Var = this.b;
+        cx8 cx8Var = (cx8) obj;
+        switch (b) {
+            case 2:
+                cx8Var.L(ae4Var.P);
+                break;
+            default:
+                cx8Var.D(ae4Var.R);
+                break;
+        }
     }
 }

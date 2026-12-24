@@ -1,382 +1,201 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.res.Resources;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.RoundedCorner;
 import android.view.View;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.Set;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ne1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ne1 extends g14 {
+    public xo0 g0;
+    public io0 h0;
+    public final /* synthetic */ h8c i0;
+    public final /* synthetic */ to0 j0;
+    public final /* synthetic */ te1 k0;
 
-    public ne1(vx9 vx9Var, oe1 oe1Var, t97 t97Var, p97 p97Var) {
-        this.a = (byte) 0;
-        this.e = vx9Var;
-        this.b = oe1Var;
-        this.c = t97Var;
-        this.d = p97Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ne1(te1 te1Var, Context context, i6b i6bVar, int i, cb3 cb3Var, h8c h8cVar, to0 to0Var) {
+        super(context, i6bVar, null, i, true, cb3Var);
+        this.k0 = te1Var;
+        this.i0 = h8cVar;
+        this.j0 = to0Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
-    
-        if (r2.isEmpty() == false) goto L9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final void a() {
-        String str;
-        u0g u0gVar;
-        wgf wgfVar = (wgf) this.b;
-        oy oyVar = (oy) this.c;
-        l0f l0fVar = (l0f) this.d;
-        String str2 = (String) this.e;
-        xcd xcdVar = (xcd) oyVar.c;
-        xcdVar.b = l0fVar;
-        ecf ecfVar = (ecf) xcdVar.a;
-        if (ecfVar != null) {
-            str = ecfVar.d;
-            int i = s5f.a;
-            if (str != null) {
-            }
-        }
-        str = "NA";
-        sbf sbfVar = new sbf();
-        sbfVar.a = wgfVar.a;
-        sbfVar.b = wgfVar.b;
-        synchronized (wgf.class) {
-            u0gVar = wgf.j;
-            if (u0gVar == null) {
-                yi6 a = gde.a(Resources.getSystem().getConfiguration());
-                Object[] objArr = new Object[4];
-                int i2 = 0;
-                int i3 = 0;
-                while (i2 < a.a.size()) {
-                    Locale locale = a.a.get(i2);
-                    oh3 oh3Var = rp2.a;
-                    String languageTag = locale.toLanguageTag();
-                    languageTag.getClass();
-                    int i4 = i3 + 1;
-                    int length = objArr.length;
-                    if (length < i4) {
-                        int i5 = length + (length >> 1) + 1;
-                        if (i5 < i4) {
-                            i5 = Integer.highestOneBit(i3) << 1;
-                        }
-                        if (i5 < 0) {
-                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        }
-                        objArr = Arrays.copyOf(objArr, i5);
-                    }
-                    objArr[i3] = languageTag;
-                    i2++;
-                    i3 = i4;
-                }
-                uvf uvfVar = lyf.f;
-                u0gVar = i3 == 0 ? u0g.r : new u0g(i3, objArr);
-                wgf.j = u0gVar;
-            }
-        }
-        sbfVar.k = u0gVar;
-        sbfVar.g = Boolean.TRUE;
-        sbfVar.d = str;
-        sbfVar.c = str2;
-        sbfVar.e = wgfVar.f.isSuccessful() ? (String) wgfVar.f.getResult() : wgfVar.d.a();
-        sbfVar.i = 10;
-        sbfVar.j = Integer.valueOf(wgfVar.h);
-        oyVar.d = sbfVar;
-        wgfVar.c.a(oyVar);
+    @Override // g14
+    public final void C() {
+        this.k0.P.a();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
-    
-        if (r2.isEmpty() == false) goto L9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final void b() {
-        String str;
-        myd mydVar;
-        dnf dnfVar = (dnf) this.b;
-        oy oyVar = (oy) this.c;
-        hcf hcfVar = (hcf) this.d;
-        String str2 = (String) this.e;
-        eq eqVar = (eq) oyVar.c;
-        eqVar.b = hcfVar;
-        gkf gkfVar = (gkf) eqVar.a;
-        if (gkfVar != null) {
-            str = gkfVar.d;
-            int i = buf.a;
-            if (str != null) {
-            }
-        }
-        str = "NA";
-        sbf sbfVar = new sbf();
-        sbfVar.a = dnfVar.a;
-        sbfVar.b = dnfVar.b;
-        synchronized (dnf.class) {
-            mydVar = dnf.k;
-            if (mydVar == null) {
-                yi6 a = gde.a(Resources.getSystem().getConfiguration());
-                Object[] objArr = new Object[4];
-                int i2 = 0;
-                int i3 = 0;
-                while (i2 < a.a.size()) {
-                    Locale locale = a.a.get(i2);
-                    oh3 oh3Var = rp2.a;
-                    String languageTag = locale.toLanguageTag();
-                    languageTag.getClass();
-                    int i4 = i3 + 1;
-                    int length = objArr.length;
-                    if (length < i4) {
-                        int i5 = length + (length >> 1) + 1;
-                        if (i5 < i4) {
-                            i5 = Integer.highestOneBit(i3) << 1;
-                        }
-                        if (i5 < 0) {
-                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        }
-                        objArr = Arrays.copyOf(objArr, i5);
-                    }
-                    objArr[i3] = languageTag;
-                    i2++;
-                    i3 = i4;
-                }
-                ivd ivdVar = tvd.f;
-                mydVar = i3 == 0 ? myd.r : new myd(i3, objArr);
-                dnf.k = mydVar;
-            }
-        }
-        sbfVar.k = mydVar;
-        sbfVar.g = Boolean.TRUE;
-        sbfVar.d = str;
-        sbfVar.c = str2;
-        sbfVar.e = dnfVar.f.isSuccessful() ? (String) dnfVar.f.getResult() : dnfVar.d.a();
-        sbfVar.i = 10;
-        sbfVar.j = Integer.valueOf(dnfVar.h);
-        oyVar.d = sbfVar;
-        dnfVar.c.a(oyVar);
+    @Override // g14
+    public final boolean b() {
+        return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0033, code lost:
-    
-        if (r7.isEmpty() == false) goto L11;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        Task task;
-        String str;
-        zwd zwdVar;
-        nla nlaVar = null;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                pe1 pe1Var = (pe1) ((vx9) this.e).b;
-                t97 t97Var = (t97) this.c;
-                oe1 oe1Var = (oe1) this.b;
-                if (oe1Var != null) {
-                    pe1Var.Q = true;
-                    oe1Var.b.c(false);
-                    pe1Var.Q = false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        te1 te1Var = this.k0;
+        if ((te1Var instanceof df1) && ((df1) te1Var).R1) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // g14
+    public final void g() {
+        super.g();
+        p94 emojiView = getEmojiView();
+        if (emojiView != null) {
+            te1 te1Var = this.k0;
+            if (te1Var.getEditTextStyle() == 2 || te1Var.getEditTextStyle() == 3) {
+                emojiView.A0 = false;
+                emojiView.z2 = false;
+                emojiView.setShouldDrawBackground(false);
+                if (te1Var instanceof xe1) {
+                    emojiView.setPadding(0, 0, 0, cn.n);
+                    emojiView.c = 3;
                 }
-                if (t97Var.isEnabled() && t97Var.hasSubMenu()) {
-                    ((p97) this.d).q(t97Var, null, 4);
-                    return;
-                }
-                return;
-            case 1:
-                igd.h((View) this.b, (mgd) this.c, (awb) this.d);
-                ((ValueAnimator) this.e).start();
-                return;
-            case 2:
-                bvd bvdVar = (bvd) this.b;
-                s37 s37Var = (s37) this.c;
-                s37 s37Var2 = (s37) this.d;
-                eb1 eb1Var = (eb1) this.e;
-                dxd dxdVar = bvdVar.a;
-                dxdVar.getClass();
-                ql6 ql6Var = dxd.i;
-                Set set = dxdVar.b;
-                if (new HashSet(set).isEmpty()) {
-                    ql6Var.b("No need to prepare transfer without any callback", new Object[0]);
-                    eb1Var.a();
-                    return;
-                }
-                if (s37Var.l != 1) {
-                    ql6Var.b("No need to prepare transfer when transferring from local", new Object[0]);
-                    eb1Var.a();
-                    return;
-                }
-                sk9 a = dxdVar.a();
-                if (a == null || !a.h()) {
-                    ql6Var.b("No need to prepare transfer when there is no media session", new Object[0]);
-                    eb1Var.a();
-                    return;
-                }
-                ql6Var.b("Prepare route transfer for changing endpoint", new Object[0]);
-                if (s37Var2.l == 0) {
-                    lof.a(nkf.h0);
-                    b = 1;
+                emojiView.updateColors();
+            }
+        }
+        if (emojiView != null) {
+            emojiView.N2 = true;
+            emojiView.setClipToOutline(true);
+            emojiView.setOutlineProvider(new tk((byte) 1));
+        }
+    }
+
+    @Override // g14
+    public final void h(Canvas canvas, b14 b14Var) {
+        Bitmap bitmap;
+        int i;
+        int i2;
+        WindowInsets rootWindowInsets;
+        View view = b14Var;
+        te1 te1Var = this.k0;
+        sxb sxbVar = te1Var.d;
+        RectF rectF = te1Var.C0;
+        rectF.set(0.0f, 0.0f, view.getWidth(), cn.M(29.0f) + view.getHeight());
+        if (te1Var.k0 != null) {
+            if (this.h0 == null) {
+                if (Build.VERSION.SDK_INT < 31 || (rootWindowInsets = getRootWindowInsets()) == null) {
+                    i = 0;
+                    i2 = 0;
                 } else {
-                    b = CastDevice.b(s37Var2.s) == null ? (byte) 3 : (byte) 2;
+                    RoundedCorner roundedCorner = rootWindowInsets.getRoundedCorner(3);
+                    RoundedCorner roundedCorner2 = rootWindowInsets.getRoundedCorner(2);
+                    i2 = roundedCorner == null ? 0 : roundedCorner.getRadius();
+                    i = roundedCorner2 == null ? 0 : roundedCorner2.getRadius();
                 }
-                dxdVar.e = b;
-                dxdVar.g = eb1Var;
-                ql6Var.b("notify transferring with type = %d", Integer.valueOf(b));
-                Iterator it = new HashSet(set).iterator();
-                while (it.hasNext()) {
-                    b6f b6fVar = (b6f) it.next();
-                    byte b2 = dxdVar.e;
-                    switch (b6fVar.a) {
-                        case 0:
-                            hbf.j.b("onTransferring with type = %d", Integer.valueOf(b2));
-                            hbf hbfVar = (hbf) b6fVar.b;
-                            hbfVar.i = true;
-                            hbfVar.c();
-                            anf b3 = hbfVar.c.b(hbfVar.g);
-                            omf m = pmf.m(b3.d());
-                            m.c();
-                            pmf.v((pmf) m.b, b2);
-                            b3.e((pmf) m.a());
-                            hbfVar.a.a((cnf) b3.a(), xw7.G3);
-                            break;
-                        default:
-                            cp8 cp8Var = new cp8(10);
-                            ko2 ko2Var = (ko2) b6fVar.b;
-                            cp8Var.c = Boolean.valueOf(((upd) ko2Var.c).c == 2);
-                            ko2.J(ko2Var, new z0g(cp8Var));
-                            o0g K = ko2Var.K();
-                            tod todVar = new tod(new l10(b2));
-                            todVar.c = K.h;
-                            K.c.add(todVar);
-                            break;
-                    }
-                }
-                dxdVar.h = null;
-                saf.e("Must be called from the main thread.");
-                if (a.w()) {
-                    a.g = new TaskCompletionSource();
-                    sk9.k.b("create SessionState with cached mediaInfo and mediaStatus", new Object[0]);
-                    MediaInfo d = a.d();
-                    t77 e = a.e();
-                    if (d != null && e != null) {
-                        Boolean bool = Boolean.TRUE;
-                        long a2 = a.a();
-                        n17 n17Var = e.M;
-                        double d2 = e.d;
-                        if (Double.compare(d2, 2.0d) > 0 || Double.compare(d2, 0.5d) < 0) {
-                            vi6.i("playbackRate must be between PLAYBACK_RATE_MIN and PLAYBACK_RATE_MAX");
-                            return;
-                        }
-                        nlaVar = new nla(new u07(d, n17Var, bool, a2, d2, e.w, e.F, null, null, null, null, 0L), null);
-                    }
-                    TaskCompletionSource taskCompletionSource = a.g;
-                    if (nlaVar != null) {
-                        taskCompletionSource.setResult(nlaVar);
-                    } else {
-                        taskCompletionSource.setException(new rrd());
-                    }
-                    task = a.g.getTask();
-                } else {
-                    task = Tasks.forException(new rrd());
-                }
-                task.addOnSuccessListener(new k59((Object) dxdVar, (byte) 27)).addOnFailureListener(new dgd(dxdVar, (byte) 5));
-                dxdVar.c.postDelayed(dxdVar.d, 10000L);
-                return;
-            case 3:
-                a();
-                return;
-            case 4:
-                b();
-                return;
-            default:
-                uxf uxfVar = (uxf) this.b;
-                oy oyVar = (oy) this.c;
-                sof sofVar = (sof) this.d;
-                String str2 = (String) this.e;
-                qac qacVar = (qac) oyVar.c;
-                qacVar.c = sofVar;
-                dwf dwfVar = (dwf) qacVar.b;
-                if (dwfVar != null) {
-                    str = dwfVar.d;
-                    int i2 = hve.a;
-                    if (str != null) {
-                        break;
-                    }
-                }
-                str = "NA";
-                sbf sbfVar = new sbf();
-                sbfVar.a = uxfVar.a;
-                sbfVar.b = uxfVar.b;
-                synchronized (uxf.class) {
-                    zwdVar = uxf.k;
-                    if (zwdVar == null) {
-                        yi6 a3 = gde.a(Resources.getSystem().getConfiguration());
-                        Object[] objArr = new Object[4];
-                        int i3 = 0;
-                        while (i < a3.a.size()) {
-                            Locale locale = a3.a.get(i);
-                            oh3 oh3Var = rp2.a;
-                            String languageTag = locale.toLanguageTag();
-                            languageTag.getClass();
-                            int i4 = i3 + 1;
-                            int length = objArr.length;
-                            if (length < i4) {
-                                int i5 = length + (length >> 1) + 1;
-                                if (i5 < i4) {
-                                    i5 = Integer.highestOneBit(i3) << 1;
-                                }
-                                if (i5 < 0) {
-                                    i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                                }
-                                objArr = Arrays.copyOf(objArr, i5);
-                            }
-                            objArr[i3] = languageTag;
-                            i++;
-                            i3 = i4;
-                        }
-                        zwdVar = gtd.m(i3, objArr);
-                        uxf.k = zwdVar;
-                    }
-                }
-                sbfVar.k = zwdVar;
-                sbfVar.g = Boolean.TRUE;
-                sbfVar.d = str;
-                sbfVar.c = str2;
-                sbfVar.e = uxfVar.f.isSuccessful() ? (String) uxfVar.f.getResult() : uxfVar.d.a();
-                sbfVar.i = 10;
-                sbfVar.j = Integer.valueOf(uxfVar.h);
-                oyVar.d = sbfVar;
-                uxfVar.c.a(oyVar);
-                return;
+                io0 c = te1Var.k0.c(view, null, false);
+                c.q(fie.i(this.i0));
+                this.h0 = c;
+                c.u(cn.M(29.0f), cn.M(29.0f), i, i2, true);
+                io0 io0Var = this.h0;
+                io0Var.X = true;
+                io0Var.v(cn.M(32.0f));
+                io0 io0Var2 = this.h0;
+                io0Var2.V.g = 0.4f;
+                io0Var2.o();
+            }
+            Rect rect = cn.Q;
+            rectF.round(rect);
+            this.h0.setBounds(rect);
+            this.h0.draw(canvas);
+            return;
         }
+        if (te1Var.g()) {
+            xo0 xo0Var = this.g0;
+            if (xo0Var == null) {
+                xo0Var = new xo0(this.j0, view, 7, false);
+                this.g0 = xo0Var;
+            }
+            te1Var.h(xo0Var, canvas, te1Var.C0, cn.M(29.0f), false, 0.0f, -view.getY(), false);
+            sxbVar.m = cn.M(29.0f);
+            sxbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, cn.M(29.0f) + ((int) rectF.bottom));
+            sxbVar.draw(canvas);
+            return;
+        }
+        Paint paint = te1Var.e;
+        FrameLayout frameLayout = te1Var.N;
+        if (te1Var.r0 > 0.0f && te1Var.x0 != null && te1Var.v0 != null && (bitmap = te1Var.u0) != null && !bitmap.isRecycled()) {
+            te1Var.w0.reset();
+            te1Var.w0.postScale(frameLayout.getWidth() / te1Var.u0.getWidth(), frameLayout.getHeight() / te1Var.u0.getHeight());
+            float f = 0.0f;
+            float f2 = 0.0f;
+            for (int i3 = 0; i3 < 8 && view != null; i3++) {
+                f += view.getX();
+                f2 += view.getY();
+                Object parent = view.getParent();
+                view = parent instanceof View ? (View) parent : null;
+            }
+            te1Var.w0.postTranslate(-f, -f2);
+            te1Var.v0.setLocalMatrix(te1Var.w0);
+            te1Var.x0.setAlpha((int) (te1Var.r0 * 255.0f * 0.95f));
+            canvas.drawRoundRect(rectF, 0.0f, 0.0f, te1Var.x0);
+        }
+        paint.setAlpha((int) (te1Var.x0 == null ? 128.0f : cn.Y1(te1Var.r0, 128, j38.i2) * 0.95f));
+        canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
     }
 
-    public /* synthetic */ ne1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    @Override // g14
+    public final void r() {
+        this.k0.P.a();
+    }
+
+    @Override // g14
+    public final void t(int i, int i2) {
+        this.k0.s(i, i2);
+    }
+
+    @Override // g14
+    public final boolean w(int i) {
+        te1 te1Var = this.k0;
+        ne1 ne1Var = te1Var.f;
+        ObjectAnimator objectAnimator = te1Var.j0;
+        if (objectAnimator != null && objectAnimator.isRunning() && i == te1Var.f0) {
+            return false;
+        }
+        te1Var.invalidate();
+        if (!te1Var.d0) {
+            return true;
+        }
+        te1Var.d0 = false;
+        if (te1Var.e0 == i) {
+            return true;
+        }
+        ObjectAnimator objectAnimator2 = te1Var.j0;
+        if (objectAnimator2 != null && objectAnimator2.isRunning() && i == te1Var.f0) {
+            return true;
+        }
+        ObjectAnimator objectAnimator3 = te1Var.j0;
+        if (objectAnimator3 != null) {
+            objectAnimator3.cancel();
+        }
+        ne1Var.getEditText().setScrollY(te1Var.e0);
+        t04 editText = ne1Var.getEditText();
+        int i2 = te1Var.e0;
+        te1Var.f0 = i;
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", i2, i);
+        te1Var.j0 = ofInt;
+        ofInt.setDuration(240L);
+        te1Var.j0.setInterpolator(m93.h);
+        te1Var.j0.addListener(new q01(this, (byte) 4));
+        te1Var.j0.start();
+        return false;
+    }
+
+    @Override // g14
+    public final void x() {
+        this.k0.P.e = true;
     }
 }

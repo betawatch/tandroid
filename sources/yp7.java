@@ -1,98 +1,273 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_search;
+import org.telegram.tlgen.TLMethod_photos_getUserPhotos;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yp7 extends Drawable {
-    public xp7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yp7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ pq7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public yp7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = xw7.d4;
-        this.d = xw7.d4;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(1.0f));
-        this.e = System.currentTimeMillis();
+    public yp7(pq7 pq7Var, long j) {
+        this.h = pq7Var;
+        this.a = j;
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(fp2.p(i, (int) ((alpha / 255.0f) * this.c)));
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
         }
+        if (i2 == this.g && i == this.f) {
+            return;
+        }
+        final byte b = 1;
+        this.e = true;
         this.f = i;
-    }
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        pq7 pq7Var = this.h;
+        if (j < 0) {
+            TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
+            tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+            tLMethod_messages_search.add_offset = i;
+            tLMethod_messages_search.limit = i2;
+            tLMethod_messages_search.offset_id = 0;
+            tLMethod_messages_search.q = "";
+            tLMethod_messages_search.peer = pq7Var.m1(j);
+            pq7Var.getConnectionsManager().sendRequest(tLMethod_messages_search, new RequestDelegate(this) { // from class: xp7
+                public final /* synthetic */ yp7 b;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float M = (min >> 1) - bm.M(0.5f);
-        Paint paint = this.b;
-        canvas.drawCircle(centerX, centerY, M, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - bm.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bm.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
+                {
+                    this.b = this;
+                }
 
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        xp7 xp7Var = this.a;
-        if (xp7Var != null) {
-            return xp7Var;
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                yp7 yp7Var = this.b;
+                                yp7Var.h.getMessagesStorage().q1(photos_photos.users, null, true, true);
+                                cn.g3(new at1(yp7Var, photos_photos, i, i2, (byte) 8));
+                                break;
+                            }
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                yp7 yp7Var2 = this.b;
+                                yp7Var2.h.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+                                cn.g3(new at1(yp7Var2, messages_messages, i, i2, (byte) 9));
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+            return;
         }
-        xp7 xp7Var2 = new xp7();
-        this.a = xp7Var2;
-        return xp7Var2;
+        TLRPC.User a2 = pq7Var.a2(Long.valueOf(j));
+        if (a2 == null) {
+            this.e = false;
+            return;
+        }
+        TLMethod_photos_getUserPhotos tLMethod_photos_getUserPhotos = new TLMethod_photos_getUserPhotos();
+        tLMethod_photos_getUserPhotos.offset = i;
+        tLMethod_photos_getUserPhotos.limit = i2;
+        tLMethod_photos_getUserPhotos.max_id = 0L;
+        tLMethod_photos_getUserPhotos.user_id = pq7Var.t1(a2);
+        pq7Var.getConnectionsManager().sendRequest(tLMethod_photos_getUserPhotos, new RequestDelegate(this) { // from class: xp7
+            public final /* synthetic */ yp7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                            yp7 yp7Var = this.b;
+                            yp7Var.h.getMessagesStorage().q1(photos_photos.users, null, true, true);
+                            cn.g3(new at1(yp7Var, photos_photos, i, i2, (byte) 8));
+                            break;
+                        }
+                        break;
+                    default:
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            yp7 yp7Var2 = this.b;
+                            yp7Var2.h.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+                            cn.g3(new at1(yp7Var2, messages_messages, i, i2, (byte) 9));
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            this.b.setAlpha((int) ((this.d / 255.0f) * i));
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 > 0) {
+                        a(i, i2);
+                        return;
+                    }
+                    return;
+                }
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
+                }
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
+                return;
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(j38.k3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(j38.k3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(j38.k3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.b(new wp7(this, (byte) 1));
     }
 }

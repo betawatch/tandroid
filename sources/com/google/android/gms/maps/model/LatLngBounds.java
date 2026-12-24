@@ -5,19 +5,19 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class LatLngBounds extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LatLngBounds> CREATOR = new u8e(29);
+    public static final Parcelable.Creator<LatLngBounds> CREATOR = new hie(29);
     public final LatLng a;
     public final LatLng b;
 
     public LatLngBounds(LatLng latLng, LatLng latLng2) {
-        saf.i(latLng, "southwest must not be null.");
-        saf.i(latLng2, "northeast must not be null.");
+        zkf.i(latLng, "southwest must not be null.");
+        zkf.i(latLng2, "northeast must not be null.");
         double d = latLng2.a;
         double d2 = latLng.a;
-        saf.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
+        zkf.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
         this.a = latLng;
         this.b = latLng2;
     }
@@ -38,17 +38,17 @@ public final class LatLngBounds extends c4 implements ReflectedParcelable {
     }
 
     public final String toString() {
-        xq4 xq4Var = new xq4(this);
-        xq4Var.l(this.a, "southwest");
-        xq4Var.l(this.b, "northeast");
-        return xq4Var.toString();
+        ct4 ct4Var = new ct4(this);
+        ct4Var.b(this.a, "southwest");
+        ct4Var.b(this.b, "northeast");
+        return ct4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 2, this.a, i);
-        vcf.k(parcel, 3, this.b, i);
-        vcf.s(parcel, r);
+        int r = umf.r(parcel, 20293);
+        umf.k(parcel, 2, this.a, i);
+        umf.k(parcel, 3, this.b, i);
+        umf.s(parcel, r);
     }
 }

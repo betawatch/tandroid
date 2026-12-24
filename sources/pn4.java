@@ -1,41 +1,74 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pn4 extends io {
-    public final /* synthetic */ byte e0;
-    public final /* synthetic */ Object f0;
+public final class pn4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pn4(Runnable runnable) {
-        super(false, true, true, true, false);
-        this.e0 = (byte) 1;
-        this.f0 = runnable;
+    public pn4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        n9c.X(textView, l8c.k6, null);
+        ax2.q(16.0f, 1, 2131751636, textView, null);
+        textView.setGravity(xo6.a0 ? 5 : 3);
+        if (xo6.a0) {
+            i2 = 16;
+            i = 0;
+        } else {
+            i = 16;
+            i2 = 0;
+        }
+        textView.setPadding(i2, 0, i, 0);
+        boolean z = xo6.a0;
+        addView(textView, mgf.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
+        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
+        int i3 = l8c.xi;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        n9c.x(this, drawable, i3, null, mode);
+        n9c.x(this, drawable2, l8c.e7, null, mode);
+        imageView.setImageDrawable(new sr2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = xo6.a0;
+        addView(imageView, mgf.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        Object obj = this.f0;
-        switch (b) {
-            case 0:
-                ((View) obj).invalidate();
-                break;
-            case 1:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((l0b) obj).invalidate();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), l8c.h0);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pn4(View view, byte b) {
-        super(false, false, false, true, true);
-        this.e0 = b;
-        this.f0 = view;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setEnabled(boolean z) {
+        super.setEnabled(z);
+        this.a.setAlpha(z ? 1.0f : 0.5f);
+        this.b.setAlpha(z ? 1.0f : 0.5f);
     }
 }

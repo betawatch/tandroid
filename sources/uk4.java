@@ -1,17 +1,9 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
 public interface uk4 {
-    boolean b(nk4 nk4Var);
+    void b();
 
-    void c();
-
-    void f(fc7 fc7Var, View view, int i);
-
-    void h(fc7 fc7Var);
-
-    boolean m();
+    String c();
 }

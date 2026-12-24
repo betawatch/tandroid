@@ -1,14 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class mu4 extends RuntimeException {
-    public final et4 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class mu4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ su4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mu4(et4 et4Var, String str) {
-        super(str);
-        et4Var.getClass();
-        this.a = et4Var;
+    public /* synthetic */ mu4(su4 su4Var, byte b) {
+        this.a = b;
+        this.b = su4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        su4 su4Var = this.b;
+        switch (b) {
+            case 0:
+                su4Var.t();
+                if (su4Var.b.g()) {
+                    cn.h3(this, 500L);
+                    break;
+                }
+                break;
+            default:
+                if (!su4Var.b.B()) {
+                    su4Var.y = false;
+                    su4Var.q(false);
+                    su4Var.A = false;
+                    break;
+                } else {
+                    cn.h3(this, 1500L);
+                    break;
+                }
+        }
     }
 }

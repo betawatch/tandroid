@@ -1,177 +1,80 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.widget.EditText;
+import android.credentials.CreateCredentialRequest;
+import android.credentials.CredentialManager;
+import android.credentials.CredentialOption;
+import android.credentials.GetCredentialRequest;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import java.util.concurrent.Executor;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class a83 extends ViewGroup {
-    public final y73 a;
-    public EditText b;
-    public final View[] c;
-    public View d;
-    public boolean e;
-    public boolean f;
-    public final x73 h;
-    public boolean n;
-    public final x73 r;
-    public int s;
-    public int w;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class a83 implements m73 {
+    public final CredentialManager a;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public a83(Context context) {
-        super(context);
-        String str;
-        this.c = new View[12];
-        int i = 0;
-        Object[] objArr = 0;
-        this.h = new x73(this, (byte) 0);
-        byte b = 1;
-        this.r = new x73(this, (byte) 1);
-        int i2 = 0;
-        while (i2 < 11) {
-            if (i2 != 9) {
-                switch (i2) {
-                    case 1:
-                        str = "ABC";
-                        break;
-                    case 2:
-                        str = "DEF";
-                        break;
-                    case 3:
-                        str = "GHI";
-                        break;
-                    case 4:
-                        str = "JKL";
-                        break;
-                    case 5:
-                        str = "MNO";
-                        break;
-                    case 6:
-                        str = "PQRS";
-                        break;
-                    case 7:
-                        str = "TUV";
-                        break;
-                    case 8:
-                        str = "WXYZ";
-                        break;
-                    case 9:
-                    default:
-                        str = "";
-                        break;
-                    case 10:
-                        str = "+";
-                        break;
-                }
-                String valueOf = String.valueOf(i2 != 10 ? i2 + 1 : 0);
-                this.c[i2] = new z73(context, valueOf, str);
-                this.c[i2].setOnClickListener(new cd1((Object) this, (Object) valueOf, (byte) 28));
-                addView(this.c[i2]);
-            }
-            i2++;
+        context.getClass();
+        this.a = (CredentialManager) context.getSystemService("credential");
+    }
+
+    @Override // m73
+    public final boolean isAvailableOnDevice() {
+        return Build.VERSION.SDK_INT >= 34 && this.a != null;
+    }
+
+    @Override // m73
+    public final void onCreateCredential(Context context, b63 b63Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
+        context.getClass();
+        n4a n4aVar = (n4a) i73Var;
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            n4aVar.b(new u53("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
-        y73 y73Var = new y73(this, context, new pr4(context, new m32(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)), objArr == true ? 1 : 0);
-        this.a = y73Var;
-        y73Var.setImageResource(R.drawable.msg_clear_input);
-        r1c.s(y73Var, p0c.A6, null, PorterDuff.Mode.SRC_ATOP);
-        int M = bm.M(11.0f);
-        y73Var.setPadding(M, M, M, M);
-        y73Var.setOnClickListener(new f20(b));
-        this.c[11] = y73Var;
-        addView(y73Var);
-        while (true) {
-            View[] viewArr = this.c;
-            if (i >= viewArr.length) {
-                return;
-            }
-            View view = viewArr[i];
-            if (view != null) {
-                cdf.b(view, 0.02f, 1.2f);
-                a(i, view);
-            }
-            i++;
+        z73 z73Var = new z73(n4aVar, (t63) b63Var, this);
+        credentialManager.getClass();
+        Bundle bundle = b63Var.a;
+        z53 z53Var = b63Var.c;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", z53Var.b);
+        String str = z53Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
         }
+        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, R.drawable.adx_ic_passkey));
+        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
+        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, b63Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
+        alwaysSendAppInfoToProvider.getClass();
+        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
+        build.getClass();
+        credentialManager.createCredential(context, build, cancellationSignal, executor, z73Var);
     }
 
-    public static void a(int i, View view) {
-        boolean z = i < 3;
-        int i2 = i % 3;
-        boolean z2 = i2 == 0;
-        boolean z3 = i2 == 2;
-        boolean z4 = i > 8;
-        int i3 = p0c.c6;
-        int v0 = p0c.v0(null, i3, false);
-        int p = fp2.p(p0c.v0(null, i3, false), 30);
-        float f = 12.0f;
-        int M = bm.M((z2 && z) ? 24.0f : 12.0f);
-        int M2 = bm.M((z3 && z) ? 24.0f : 12.0f);
-        int M3 = bm.M((z3 && z4) ? 24.0f : 12.0f);
-        if (z2 && z4) {
-            f = 24.0f;
+    @Override // m73
+    public final void onGetCredential(Context context, y45 y45Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
+        executor.getClass();
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            i73Var.b(new v45("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
-        tx9 h0 = p0c.h0(M, M2, M3, bm.M(f), v0, p, p);
-        n1c M4 = r1c.M(i3);
-        n1c g = r1c.g(i3, 30);
-        view.setBackground(h0);
-        r1c.j(view, h0, M4, g, null);
-    }
-
-    @Override // android.view.View
-    public final boolean canScrollHorizontally(int i) {
-        return true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int E = vu8.E(32.0f, getWidth(), 3);
-        int E2 = vu8.E(42.0f, getHeight(), 4);
-        int i5 = 0;
-        while (true) {
-            View[] viewArr = this.c;
-            if (i5 >= viewArr.length) {
-                return;
-            }
-            int M = bm.M(6.0f) + E;
-            int M2 = bm.M(10.0f) + (M * (i5 % 3));
-            int M3 = bm.M(6.0f) + E2;
-            int M4 = bm.M(10.0f) + (M3 * (i5 / 3));
-            View view = viewArr[i5];
-            if (view != null) {
-                view.layout(M2, M4, M2 + E, M4 + E2);
-            }
-            i5++;
+        z73 z73Var = new z73(i73Var, this);
+        credentialManager.getClass();
+        Bundle m = ax2.m("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
+        m.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", y45Var.b);
+        m.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
+        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(m);
+        for (l73 l73Var : y45Var.a) {
+            builder.addCredentialOption(new CredentialOption.Builder(l73Var.a, l73Var.b, l73Var.c).setIsSystemProviderRequired(false).setAllowedProviders(l73Var.d).build());
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int E = vu8.E(32.0f, getWidth(), 3);
-        int E2 = vu8.E(42.0f, getHeight(), 4);
-        for (View view : this.c) {
-            if (view != null) {
-                view.measure(View.MeasureSpec.makeMeasureSpec(E, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(E2, TLObject.FLAG_30));
-            }
-        }
-    }
-
-    public void setDispatchBackWhenEmpty(boolean z) {
-        this.e = z;
-    }
-
-    public void setEditText(EditText editText) {
-        this.b = editText;
-        this.e = false;
-    }
-
-    public void setViewToFindFocus(View view) {
-        this.d = view;
+        GetCredentialRequest build = builder.build();
+        build.getClass();
+        credentialManager.getCredential(context, build, cancellationSignal, executor, z73Var);
     }
 }

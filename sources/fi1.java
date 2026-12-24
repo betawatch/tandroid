@@ -1,100 +1,94 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fi1 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public int g;
-    public TL_stories.TL_premium_myBoosts h;
-    public int i = 0;
-    public long j;
-    public TLRPC.Chat k;
-    public boolean l;
-    public boolean m;
+public final /* synthetic */ class fi1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aj1 b;
 
-    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
-        this.h = tL_premium_myBoosts;
-        this.i = 0;
-        this.g = 0;
-        this.d = false;
-        this.a = false;
-        this.e = false;
-        this.c = 0L;
-        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
-            this.b = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            if (this.j == qi3.n(tL_myBoost.peer)) {
-                this.i++;
-            }
-        }
-        if (this.i > 0) {
-            this.d = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size2) {
-                break;
-            }
-            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
-            i2++;
-            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
-            if (tL_myBoost3.peer == null) {
-                this.g = tL_myBoost3.slot;
-                break;
-            }
-        }
-        if (this.g == 0) {
-            ArrayList arrayList3 = new ArrayList();
-            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
-            int size3 = arrayList4.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
-                i3++;
-                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
-                TLRPC.Peer peer = tL_myBoost5.peer;
-                if (peer != null && qi3.n(peer) != (-this.k.id)) {
-                    arrayList3.add(tL_myBoost5);
+    public /* synthetic */ fi1(aj1 aj1Var, byte b) {
+        this.a = b;
+        this.b = aj1Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final aj1 aj1Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject != null) {
+                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
+                    final byte b3 = 1;
+                    cn.g3(new Runnable() { // from class: di1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = tL_channels_adminLogResults;
+                            aj1 aj1Var2 = aj1Var;
+                            switch (b4) {
+                                case 0:
+                                    aj1Var2.d1(tL_channels_adminLogResults2);
+                                    break;
+                                default:
+                                    aj1Var2.e1(tL_channels_adminLogResults2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
                 }
-            }
-            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
-                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                this.c = qi3.n(tL_myBoost6.peer);
-                this.g = tL_myBoost6.slot;
-                this.a = true;
-            } else if (arrayList3.size() >= 1) {
-                this.e = true;
-                if (!vo0.k()) {
-                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                    this.c = qi3.n(tL_myBoost7.peer);
-                    this.g = tL_myBoost7.slot;
+                break;
+            case 1:
+                aj1Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) instanceof TLRPC.User) {
+                            arrayList2.add((TLRPC.User) arrayList.get(i));
+                        }
+                    }
+                    aj1Var.getMessagesController().o4(arrayList2, false);
+                    break;
                 }
-                this.a = true;
-            } else {
-                this.a = false;
-            }
-        } else {
-            this.a = true;
-        }
-        if (this.m) {
-            this.a = false;
+                break;
+            case 2:
+                aj1Var.getClass();
+                cn.g3(new h31(aj1Var, tLObject, (byte) 22));
+                break;
+            case 3:
+                if (tLObject != null) {
+                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
+                    cn.g3(new Runnable() { // from class: di1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults22 = tL_channels_adminLogResults2;
+                            aj1 aj1Var2 = aj1Var;
+                            switch (b4) {
+                                case 0:
+                                    aj1Var2.d1(tL_channels_adminLogResults22);
+                                    break;
+                                default:
+                                    aj1Var2.e1(tL_channels_adminLogResults22);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            default:
+                cn.g3(new ky0(aj1Var, tL_error, tLObject, (byte) 15));
+                break;
         }
     }
 }

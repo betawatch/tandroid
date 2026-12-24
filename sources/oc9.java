@@ -1,84 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class oc9 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final gn f;
+public final class oc9 extends d6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ rc9 b;
 
-    public oc9(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = xw7.d4;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(1.0f));
-        this.f = new gn(view, 0L, 350L, a73.h);
-        float O = bm.O(4.66f);
-        float O2 = bm.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+    public oc9(rc9 rc9Var, String str) {
+        this.b = rc9Var;
+        this.a = str;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float e = this.f.e(this.e);
-        float O = bm.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(bm.V1(-1.0f, 1.0f, e), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(bm.V1(-1.0f, 1.0f, e), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        rc9 rc9Var = this.b;
+        long j = rc9Var.h;
+        long j2 = rc9Var.f;
+        String str = this.a;
+        if (i == -1) {
+            if (!rc9Var.n && rc9Var.r) {
+                i8 = ((e) rc9Var).currentAccount;
+                pq7.v1(i8).c4.edit().putInt("notify2_" + str, 0).apply();
+            }
+        } else if (i == 1) {
+            i2 = ((e) rc9Var).currentAccount;
+            SharedPreferences sharedPreferences = pq7.v1(i2).c4;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("custom_" + str, true);
+            i3 = ((e) rc9Var).currentAccount;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) pq7.v1(i3).W.f(j2);
+            if (rc9Var.r) {
+                edit.putInt("notify2_" + str, 0);
+                if (j == 0) {
+                    i7 = ((e) rc9Var).currentAccount;
+                    et7.a0(i7).J1(j2, 0L);
+                    if (dialog != null) {
+                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+                    }
+                }
+            } else {
+                edit.putInt("notify2_" + str, 2);
+                if (j == 0) {
+                    i4 = ((e) rc9Var).currentAccount;
+                    h58.n(i4).N(j2);
+                    i5 = ((e) rc9Var).currentAccount;
+                    et7.a0(i5).J1(j2, 1L);
+                    if (dialog != null) {
+                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
+                        dialog.notify_settings = tL_peerNotifySettings;
+                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+            }
+            edit.apply();
+            i6 = ((e) rc9Var).currentAccount;
+            h58.n(i6).c0(rc9Var.f, rc9Var.h, true);
+            if (rc9Var.s != null) {
+                v58 v58Var = new v58();
+                v58Var.d = j2;
+                v58Var.b = true;
+                int f = yz6.f("notify2_", str, sharedPreferences, 0);
+                v58Var.c = f;
+                if (f != 0) {
+                    v58Var.a = yz6.f("notifyuntil_", str, sharedPreferences, 0);
+                }
+                rc9Var.s.h(v58Var);
+            }
+        }
+        rc9Var.finishFragment();
     }
 }

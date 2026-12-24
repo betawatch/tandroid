@@ -1,51 +1,36 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pj6 extends si9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ck6 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pj6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public /* synthetic */ pj6(ck6 ck6Var, byte b) {
-        this.a = b;
-        this.b = ck6Var;
-    }
-
-    @Override // si9
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        ck6 ck6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && ck6Var.u0 && ck6Var.v0) {
-                    bm.x1(ck6Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                boolean z = i != 0;
-                ck6Var.N = z;
-                if (!z && ck6Var.I != null) {
-                    ck6Var.I = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ck6 ck6Var = this.b;
-                ck6Var.O0(false);
-                if (ck6Var.I != null) {
-                    ck6Var.K += i2;
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.i) {
+            String a = wb4.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? wb4.a(sb.toString()) : null;
+            String str = this.e;
+            oj6 oj6Var = new oj6();
+            oj6Var.g = str;
+            oj6Var.h = a;
+            oj6Var.i = a2;
+            this.c.add(oj6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
     }
 }

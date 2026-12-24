@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yfc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum yfc extends rhc {
+    public yfc() {
+        super("ScriptDataDoubleEscapedDash", 29);
+    }
+
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        wfc wfcVar = rhc.V;
+        if (d == 0) {
+            bfcVar.m(this);
+            bfcVar.f((char) 65533);
+            bfcVar.c = wfcVar;
+        } else if (d == '-') {
+            bfcVar.f(d);
+            bfcVar.c = rhc.X;
+        } else if (d == '<') {
+            bfcVar.f(d);
+            bfcVar.c = rhc.Y;
+        } else if (d != 65535) {
+            bfcVar.f(d);
+            bfcVar.c = wfcVar;
+        } else {
+            bfcVar.l(this);
+            bfcVar.c = rhc.a;
+        }
+    }
 }

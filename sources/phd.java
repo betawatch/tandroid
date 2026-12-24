@@ -1,49 +1,63 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class phd {
-    public static final phd a;
-    public static final phd b;
-    public static final phd c;
-    public static final phd d;
-    public static final phd e;
-    public static final phd f;
-    public static final phd h;
-    public static final phd n;
-    public static final phd r;
-    public static final /* synthetic */ phd[] s;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-    static {
-        phd phdVar = new phd("INT", 0);
-        a = phdVar;
-        phd phdVar2 = new phd("LONG", 1);
-        b = phdVar2;
-        phd phdVar3 = new phd("FLOAT", 2);
-        c = phdVar3;
-        phd phdVar4 = new phd("DOUBLE", 3);
-        d = phdVar4;
-        phd phdVar5 = new phd("BOOLEAN", 4);
-        e = phdVar5;
-        phd phdVar6 = new phd("STRING", 5);
-        f = phdVar6;
-        w61 w61Var = w61.c;
-        phd phdVar7 = new phd("BYTE_STRING", 6);
-        h = phdVar7;
-        phd phdVar8 = new phd("ENUM", 7);
-        n = phdVar8;
-        phd phdVar9 = new phd("MESSAGE", 8);
-        r = phdVar9;
-        s = new phd[]{phdVar, phdVar2, phdVar3, phdVar4, phdVar5, phdVar6, phdVar7, phdVar8, phdVar9};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class phd extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public rhd h;
+    public rhd n;
+    public final /* synthetic */ shd r;
+
+    public phd(shd shdVar, String str, boolean z, boolean z2) {
+        this.r = shdVar;
+        this.a = str;
+        this.b = z ? shdVar.T : "";
+        this.c = z2;
     }
 
-    public static phd valueOf(String str) {
-        return (phd) Enum.valueOf(phd.class, str);
+    public final int a() {
+        return Math.round((shd.W.getInterpolation(this.r.M) * (this.f - r0)) + this.e);
     }
 
-    public static phd[] values() {
-        return (phd[]) s.clone();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
+        }
+        float f2 = f - this.d;
+        rhd rhdVar = this.n;
+        if (rhdVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            rhdVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return a();
     }
 }

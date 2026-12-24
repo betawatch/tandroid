@@ -1,70 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class noc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ toc b;
+public final class noc extends voc {
+    public final /* synthetic */ vub S1;
 
-    public /* synthetic */ noc(toc tocVar, byte b) {
-        this.a = b;
-        this.b = tocVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public noc(Context context, String str, String str2, CharSequence charSequence, vub vubVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.S1 = vubVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        toc tocVar = this.b;
-        switch (b) {
-            case 0:
-                tocVar.Y0(true);
-                break;
-            case 1:
-                tocVar.U1.setVisibility(8);
-                break;
-            case 2:
-                tocVar.U0();
-                tocVar.c1(true, false);
-                break;
-            case 3:
-                cq7 cq7Var = tocVar.Q1;
-                cq7Var.b.s(wi6.M0(2131745426, null), true);
-                break;
-            case 4:
-                cq7 cq7Var2 = tocVar.Q1;
-                cq7Var2.b.s(wi6.M0(2131749369, null), true);
-                break;
-            case 5:
-                tocVar.U0();
-                tocVar.c1(true, false);
-                break;
-            case 6:
-                tocVar.U1.setVisibility(8);
-                break;
-            case 7:
-                ArrayList arrayList = tocVar.Z1;
-                if (arrayList.isEmpty()) {
-                    arrayList.addAll(uz6.e0(tocVar.a).j1);
-                    tocVar.b1(true, true);
-                    break;
-                }
-                break;
-            case 8:
-                tocVar.U0();
-                tocVar.c1(true, false);
-                break;
-            case 9:
-                tocVar.b1(true, true);
-                break;
-            case 10:
-                tocVar.dismiss();
-                break;
-            default:
-                tocVar.U0();
-                tocVar.c1(true, false);
-                break;
+    @Override // voc, i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        vub vubVar = this.S1;
+        if (vubVar != null) {
+            vubVar.run();
         }
     }
 }

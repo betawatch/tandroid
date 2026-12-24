@@ -1,24 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class t07 {
-    public final byte a;
-    public final int b;
-    public final is4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t07(int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = is4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+    public t07(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != t07.class) {
+            return false;
+        }
+        t07 t07Var = (t07) obj;
+        return TextUtils.equals(this.a, t07Var.a) && this.b == t07Var.b && this.c == t07Var.c;
+    }
+
+    public final int hashCode() {
+        return ((ax2.k(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
     }
 }

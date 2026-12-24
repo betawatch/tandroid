@@ -1,26 +1,14 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class hka implements View.OnClickListener {
-    public final /* synthetic */ c02 a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ jka c;
-
-    public hka(jka jkaVar, c02 c02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = jkaVar;
-        this.a = c02Var;
-        this.b = tL_authorization;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ((Switch) this.a.f).c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.A0();
+public final class hka extends FrameLayout {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(240.0f), TLObject.FLAG_30));
     }
 }

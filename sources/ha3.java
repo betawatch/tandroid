@@ -1,169 +1,353 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.Spanned;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ha3 {
-    public final /* synthetic */ mr7 a;
-    public final /* synthetic */ jj9 b;
-    public final /* synthetic */ mj9 c;
-    public final /* synthetic */ eb3 d;
-
-    public ha3(mr7 mr7Var, jj9 jj9Var, mj9 mj9Var, eb3 eb3Var) {
-        this.a = mr7Var;
-        this.b = jj9Var;
-        this.c = mj9Var;
-        this.d = eb3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class ha3 {
+    public static void a(c7c c7cVar, StringBuilder sb) {
+        if (c7cVar != null) {
+            if ((c7cVar.a & 768) > 0) {
+                sb.append("<spoiler>");
+            }
+            if ((c7cVar.a & 1) > 0) {
+                sb.append("<b>");
+            }
+            if ((c7cVar.a & 2) > 0) {
+                sb.append("<i>");
+            }
+            if ((c7cVar.a & 16) > 0) {
+                sb.append("<u>");
+            }
+            if ((c7cVar.a & 8) > 0) {
+                sb.append("<s>");
+            }
+            if ((c7cVar.a & 4) > 0) {
+                sb.append("<code>");
+            }
+            if ((c7cVar.a & 128) <= 0 || c7cVar.d == null) {
+                return;
+            }
+            sb.append("<a href=\"");
+            sb.append(c7cVar.d.url);
+            sb.append("\">");
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0084, code lost:
-    
-        if (r10.d(r0) != r6) goto L50;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00a9 A[Catch: all -> 0x00c9, TRY_LEAVE, TryCatch #2 {all -> 0x00c9, blocks: (B:27:0x004b, B:28:0x00a1, B:30:0x00a9), top: B:26:0x004b }] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00be  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x008a A[Catch: all -> 0x00d4, TRY_LEAVE, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00cc A[Catch: all -> 0x00d4, TRY_ENTER, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0024  */
-    /* JADX WARN: Type inference failed for: r4v3, types: [mr7] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(o93 o93Var, oz2 oz2Var) {
-        ga3 ga3Var;
+    public static void b(c7c c7cVar, StringBuilder sb) {
+        if (c7cVar != null) {
+            if ((c7cVar.a & 128) > 0 && c7cVar.d != null) {
+                sb.append("</a>");
+            }
+            if ((c7cVar.a & 4) > 0) {
+                sb.append("</code>");
+            }
+            if ((c7cVar.a & 8) > 0) {
+                sb.append("</s>");
+            }
+            if ((c7cVar.a & 16) > 0) {
+                sb.append("</u>");
+            }
+            if ((c7cVar.a & 2) > 0) {
+                sb.append("</i>");
+            }
+            if ((c7cVar.a & 1) > 0) {
+                sb.append("</b>");
+            }
+            if ((c7cVar.a & 768) > 0) {
+                sb.append("</spoiler>");
+            }
+        }
+    }
+
+    public static String c(Spanned spanned) {
         int i;
-        jj9 jj9Var;
-        mj9 mj9Var;
-        eb3 eb3Var;
-        or7 or7Var;
-        ow4 ow4Var;
-        mr7 mr7Var;
-        mr7 mr7Var2;
-        mj9 mj9Var2;
-        Object obj;
-        try {
-            if (oz2Var instanceof ga3) {
-                ga3Var = (ga3) oz2Var;
-                int i2 = ga3Var.n;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    ga3Var.n = i2 - TLObject.FLAG_31;
-                    Object obj2 = ga3Var.f;
-                    i = ga3Var.n;
-                    j03 j03Var = j03.a;
-                    if (i != 0) {
-                        jcf.b(obj2);
-                        ga3Var.a = o93Var;
-                        mr7 mr7Var3 = this.a;
-                        ga3Var.b = mr7Var3;
-                        jj9Var = this.b;
-                        ga3Var.c = jj9Var;
-                        mj9Var = this.c;
-                        ga3Var.d = mj9Var;
-                        eb3Var = this.d;
-                        ga3Var.e = eb3Var;
-                        ga3Var.n = 1;
-                        or7Var = (or7) mr7Var3;
-                        ow4Var = o93Var;
-                    } else {
-                        if (i != 1) {
-                            if (i != 2) {
-                                if (i != 3) {
-                                    cub.b("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                obj = ga3Var.c;
-                                mj9Var2 = (mj9) ga3Var.b;
-                                mr7Var = (mr7) ga3Var.a;
-                                try {
-                                    jcf.b(obj2);
-                                    mj9Var2.a = obj;
-                                    Object obj3 = mj9Var2.a;
-                                    ((or7) mr7Var).f(null);
-                                    return obj3;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    ((or7) mr7Var).f(null);
-                                    throw th;
-                                }
-                            }
-                            eb3Var = (eb3) ga3Var.c;
-                            mj9Var2 = (mj9) ga3Var.b;
-                            mr7Var2 = (mr7) ga3Var.a;
-                            try {
-                                jcf.b(obj2);
-                                if (!ry5.a(obj2, mj9Var2.a)) {
-                                    mr7Var = mr7Var2;
-                                    Object obj32 = mj9Var2.a;
-                                    ((or7) mr7Var).f(null);
-                                    return obj32;
-                                }
-                                ga3Var.a = mr7Var2;
-                                ga3Var.b = mj9Var2;
-                                ga3Var.c = obj2;
-                                ga3Var.n = 3;
-                                if (eb3Var.i(obj2, false, ga3Var) != j03Var) {
-                                    obj = obj2;
-                                    mr7Var = mr7Var2;
-                                    mj9Var2.a = obj;
-                                    Object obj322 = mj9Var2.a;
-                                    ((or7) mr7Var).f(null);
-                                    return obj322;
-                                }
-                                return j03Var;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                mr7Var = mr7Var2;
-                                ((or7) mr7Var).f(null);
-                                throw th;
-                            }
-                        }
-                        eb3Var = ga3Var.e;
-                        mj9 mj9Var3 = ga3Var.d;
-                        jj9Var = (jj9) ga3Var.c;
-                        ?? r4 = (mr7) ga3Var.b;
-                        ow4 ow4Var2 = (ow4) ga3Var.a;
-                        jcf.b(obj2);
-                        mj9Var = mj9Var3;
-                        ow4Var = ow4Var2;
-                        or7Var = r4;
-                    }
-                    if (!jj9Var.a) {
-                        throw new IllegalStateException("InitializerApi.updateData should not be called after initialization is complete.");
-                    }
-                    Object obj4 = mj9Var.a;
-                    ga3Var.a = or7Var;
-                    ga3Var.b = mj9Var;
-                    ga3Var.c = eb3Var;
-                    ga3Var.d = null;
-                    ga3Var.e = null;
-                    ga3Var.n = 2;
-                    Object invoke = ow4Var.invoke(obj4, ga3Var);
-                    if (invoke != j03Var) {
-                        mr7Var2 = or7Var;
-                        obj2 = invoke;
-                        mj9Var2 = mj9Var;
-                        if (!ry5.a(obj2, mj9Var2.a)) {
-                        }
-                    }
-                    return j03Var;
+        int i2;
+        String str;
+        int i3;
+        int i4;
+        String str2;
+        int i5;
+        StringBuilder sb = new StringBuilder();
+        int length = spanned.length();
+        int i6 = 0;
+        while (i6 < length) {
+            int nextSpanTransition = spanned.nextSpanTransition(i6, length, lj9.class);
+            if (nextSpanTransition < 0) {
+                nextSpanTransition = length;
+            }
+            lj9[] lj9VarArr = (lj9[]) spanned.getSpans(i6, nextSpanTransition, lj9.class);
+            if (lj9VarArr != null) {
+                for (lj9 lj9Var : lj9VarArr) {
+                    sb.append(lj9Var.e ? "<blockquote collapsed>" : "<blockquote>");
                 }
             }
-            if (!jj9Var.a) {
+            while (i6 < nextSpanTransition) {
+                int nextSpanTransition2 = spanned.nextSpanTransition(i6, nextSpanTransition, d7c.class);
+                if (nextSpanTransition2 < 0) {
+                    nextSpanTransition2 = nextSpanTransition;
+                }
+                d7c[] d7cVarArr = (d7c[]) spanned.getSpans(i6, nextSpanTransition2, d7c.class);
+                String str3 = "<pre>";
+                if (d7cVarArr != null) {
+                    for (d7c d7cVar : d7cVarArr) {
+                        if (d7cVar != null) {
+                            a(d7cVar.b, sb);
+                        }
+                    }
+                }
+                while (i6 < nextSpanTransition2) {
+                    int nextSpanTransition3 = spanned.nextSpanTransition(i6, nextSpanTransition2, ntc.class);
+                    if (nextSpanTransition3 < 0) {
+                        nextSpanTransition3 = nextSpanTransition2;
+                    }
+                    ntc[] ntcVarArr = (ntc[]) spanned.getSpans(i6, nextSpanTransition3, ntc.class);
+                    String str4 = "\">";
+                    if (ntcVarArr != null) {
+                        for (ntc ntcVar : ntcVarArr) {
+                            a(ntcVar.a, sb);
+                            sb.append("<a href=\"");
+                            sb.append(ntcVar.getURL());
+                            sb.append("\">");
+                        }
+                    }
+                    while (i6 < nextSpanTransition3) {
+                        int nextSpanTransition4 = spanned.nextSpanTransition(i6, nextSpanTransition3, ktc.class);
+                        if (nextSpanTransition4 < 0) {
+                            nextSpanTransition4 = nextSpanTransition3;
+                        }
+                        ktc[] ktcVarArr = (ktc[]) spanned.getSpans(i6, nextSpanTransition4, ktc.class);
+                        if (ktcVarArr != null) {
+                            for (ktc ktcVar : ktcVarArr) {
+                                if (ktcVar != null) {
+                                    sb.append(str3);
+                                }
+                            }
+                        }
+                        while (i6 < nextSpanTransition4) {
+                            int nextSpanTransition5 = spanned.nextSpanTransition(i6, nextSpanTransition4, zo2.class);
+                            int i7 = length;
+                            int i8 = nextSpanTransition5 < 0 ? nextSpanTransition4 : nextSpanTransition5;
+                            zo2[] zo2VarArr = (zo2[]) spanned.getSpans(i6, i8, zo2.class);
+                            int i9 = i6;
+                            int i10 = nextSpanTransition;
+                            if (zo2VarArr != null) {
+                                int i11 = 0;
+                                while (i11 < zo2VarArr.length) {
+                                    zo2 zo2Var = zo2VarArr[i11];
+                                    if (zo2Var != null) {
+                                        String str5 = zo2Var.a;
+                                        if (TextUtils.isEmpty(str5)) {
+                                            sb.append(str3);
+                                        } else {
+                                            i5 = i11;
+                                            j19.A("<pre lang=\"", str5, str4, sb);
+                                            i11 = i5 + 1;
+                                        }
+                                    }
+                                    i5 = i11;
+                                    i11 = i5 + 1;
+                                }
+                            }
+                            int i12 = i9;
+                            while (i12 < i8) {
+                                int nextSpanTransition6 = spanned.nextSpanTransition(i12, i8, co.class);
+                                int i13 = i8;
+                                if (nextSpanTransition6 >= 0) {
+                                    i8 = nextSpanTransition6;
+                                }
+                                co[] coVarArr = (co[]) spanned.getSpans(i12, i8, co.class);
+                                int i14 = i12;
+                                int i15 = nextSpanTransition2;
+                                if (coVarArr != null) {
+                                    int i16 = 0;
+                                    while (i16 < coVarArr.length) {
+                                        co coVar = coVarArr[i16];
+                                        int i17 = i16;
+                                        if (coVar == null || coVar.standard) {
+                                            str2 = str3;
+                                        } else {
+                                            str2 = str3;
+                                            sb.append("<animated-emoji data-document-id=\"" + coVar.documentId + str4);
+                                        }
+                                        i16 = i17 + 1;
+                                        str3 = str2;
+                                    }
+                                }
+                                String str6 = str3;
+                                int i18 = i14;
+                                while (i18 < i8) {
+                                    char charAt = spanned.charAt(i18);
+                                    if (charAt == '\n') {
+                                        sb.append("<br>");
+                                    } else if (charAt == '<') {
+                                        sb.append("&lt;");
+                                    } else if (charAt == '>') {
+                                        sb.append("&gt;");
+                                    } else if (charAt == '&') {
+                                        sb.append("&amp;");
+                                    } else {
+                                        i = i18;
+                                        i2 = nextSpanTransition3;
+                                        if (charAt < 55296 || charAt > 57343) {
+                                            str = str4;
+                                            if (charAt > '~' || charAt < ' ') {
+                                                sb.append("&#");
+                                                sb.append((int) charAt);
+                                                sb.append(";");
+                                            } else if (charAt == ' ') {
+                                                i3 = i;
+                                                while (true) {
+                                                    int i19 = i3 + 1;
+                                                    if (i19 >= i8 || spanned.charAt(i19) != ' ') {
+                                                        break;
+                                                    }
+                                                    sb.append("&nbsp;");
+                                                    i3 = i19;
+                                                }
+                                                sb.append(' ');
+                                                i18 = i3 + 1;
+                                                nextSpanTransition3 = i2;
+                                                str4 = str;
+                                            } else {
+                                                sb.append(charAt);
+                                            }
+                                            i3 = i;
+                                            i18 = i3 + 1;
+                                            nextSpanTransition3 = i2;
+                                            str4 = str;
+                                        } else {
+                                            if (charAt < 56320 && (i4 = i + 1) < i8) {
+                                                str = str4;
+                                                char charAt2 = spanned.charAt(i4);
+                                                if (charAt2 >= 56320 && charAt2 <= 57343) {
+                                                    sb.append("&#");
+                                                    sb.append(((charAt - 55296) << 10) | 65536 | (charAt2 - 56320));
+                                                    sb.append(";");
+                                                    i3 = i4;
+                                                    i18 = i3 + 1;
+                                                    nextSpanTransition3 = i2;
+                                                    str4 = str;
+                                                }
+                                                i3 = i;
+                                                i18 = i3 + 1;
+                                                nextSpanTransition3 = i2;
+                                                str4 = str;
+                                            }
+                                            str = str4;
+                                            i3 = i;
+                                            i18 = i3 + 1;
+                                            nextSpanTransition3 = i2;
+                                            str4 = str;
+                                        }
+                                    }
+                                    i = i18;
+                                    i2 = nextSpanTransition3;
+                                    str = str4;
+                                    i3 = i;
+                                    i18 = i3 + 1;
+                                    nextSpanTransition3 = i2;
+                                    str4 = str;
+                                }
+                                int i20 = nextSpanTransition3;
+                                String str7 = str4;
+                                if (coVarArr != null) {
+                                    for (co coVar2 : coVarArr) {
+                                        if (coVar2 != null && !coVar2.standard) {
+                                            sb.append("</animated-emoji>");
+                                        }
+                                    }
+                                }
+                                i12 = i8;
+                                i8 = i13;
+                                nextSpanTransition2 = i15;
+                                str3 = str6;
+                                nextSpanTransition3 = i20;
+                                str4 = str7;
+                            }
+                            int i21 = i8;
+                            int i22 = nextSpanTransition2;
+                            String str8 = str3;
+                            int i23 = nextSpanTransition3;
+                            String str9 = str4;
+                            if (zo2VarArr != null) {
+                                for (zo2 zo2Var2 : zo2VarArr) {
+                                    if (zo2Var2 != null) {
+                                        sb.append("</pre>");
+                                    }
+                                }
+                            }
+                            length = i7;
+                            nextSpanTransition = i10;
+                            i6 = i21;
+                            nextSpanTransition2 = i22;
+                            str3 = str8;
+                            nextSpanTransition3 = i23;
+                            str4 = str9;
+                        }
+                        int i24 = length;
+                        int i25 = nextSpanTransition;
+                        int i26 = nextSpanTransition2;
+                        String str10 = str3;
+                        int i27 = nextSpanTransition3;
+                        String str11 = str4;
+                        if (ktcVarArr != null) {
+                            for (ktc ktcVar2 : ktcVarArr) {
+                                if (ktcVar2 != null) {
+                                    sb.append("</pre>");
+                                }
+                            }
+                        }
+                        i6 = nextSpanTransition4;
+                        length = i24;
+                        nextSpanTransition = i25;
+                        nextSpanTransition2 = i26;
+                        str3 = str10;
+                        nextSpanTransition3 = i27;
+                        str4 = str11;
+                    }
+                    int i28 = length;
+                    int i29 = nextSpanTransition;
+                    int i30 = nextSpanTransition2;
+                    String str12 = str3;
+                    int i31 = nextSpanTransition3;
+                    if (ntcVarArr != null) {
+                        for (ntc ntcVar2 : ntcVarArr) {
+                            sb.append("</a>");
+                            b(ntcVar2.a, sb);
+                        }
+                    }
+                    length = i28;
+                    nextSpanTransition = i29;
+                    nextSpanTransition2 = i30;
+                    str3 = str12;
+                    i6 = i31;
+                }
+                int i32 = length;
+                int i33 = nextSpanTransition;
+                int i34 = nextSpanTransition2;
+                if (d7cVarArr != null) {
+                    for (d7c d7cVar2 : d7cVarArr) {
+                        if (d7cVar2 != null) {
+                            b(d7cVar2.b, sb);
+                        }
+                    }
+                }
+                length = i32;
+                nextSpanTransition = i33;
+                i6 = i34;
             }
-        } catch (Throwable th3) {
-            th = th3;
-            mr7Var = or7Var;
-            ((or7) mr7Var).f(null);
-            throw th;
+            int i35 = length;
+            int i36 = nextSpanTransition;
+            if (lj9VarArr != null) {
+                for (int length2 = lj9VarArr.length - 1; length2 >= 0; length2--) {
+                    sb.append("</blockquote>");
+                }
+            }
+            length = i35;
+            i6 = i36;
         }
-        ga3Var = new ga3(this, oz2Var);
-        Object obj22 = ga3Var.f;
-        i = ga3Var.n;
-        j03 j03Var2 = j03.a;
-        if (i != 0) {
-        }
+        return sb.toString();
     }
 }

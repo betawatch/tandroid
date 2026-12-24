@@ -1,39 +1,20 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vu1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jv1 b;
-    public final /* synthetic */ TLRPC.Chat c;
+public final class vu1 extends y24 {
+    public final /* synthetic */ yx1 R;
 
-    public /* synthetic */ vu1(jv1 jv1Var, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = jv1Var;
-        this.c = chat;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vu1(yx1 yx1Var, yx1 yx1Var2, FrameLayout frameLayout, vt1 vt1Var, int i, long j, long j2) {
+        super(yx1Var2, frameLayout, vt1Var, i, j, j2);
+        this.R = yx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        jv1 jv1Var = this.b;
-        switch (b) {
-            case 0:
-                j41.b0(jv1Var.a).Q(R.raw.contact_check, 36, wi6.a0(null, null, 2131742210, chat.title)).k(true);
-                break;
-            case 1:
-                jv1Var.j(chat);
-                break;
-            case 2:
-                jv1Var.a(chat);
-                break;
-            default:
-                jv1Var.a.za(chat);
-                break;
-        }
+    @Override // y24
+    public final void h() {
+        this.R.qd();
     }
 }

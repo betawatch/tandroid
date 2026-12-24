@@ -1,15 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class dt8 extends gt8 {
-    public final /* synthetic */ et8 e;
+public final class dt8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dt8(et8 et8Var, Context context) {
-        super(et8Var.s, context);
-        this.e = et8Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ dt8(PhotoViewer photoViewer, int i, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = i;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                et8 et8Var = photoViewer.R1;
+                et8Var.e.setVisibility(0);
+                FrameLayout frameLayout = et8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(cn.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                m93 m93Var = m93.h;
+                j19.u(translationY, m93Var, 320L);
+                et8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(m93Var).setDuration(320L).start();
+                photoViewer.w4 = b2;
+                photoViewer.s6 = null;
+                photoViewer.q6 = -1;
+                break;
+            default:
+                photoViewer.w4 = b2;
+                photoViewer.s6 = null;
+                photoViewer.q6 = -1;
+                break;
+        }
     }
 }

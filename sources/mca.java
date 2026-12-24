@@ -1,179 +1,645 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
 import java.util.Arrays;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.WallpapersListActivity;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mca implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class mca {
+    public static final Class a;
+    public static final bvc b;
+    public static final bvc c;
 
-    public /* synthetic */ mca(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        Class<?> cls;
+        Class<?> cls2;
+        ge9 ge9Var = ge9.c;
+        bvc bvcVar = null;
+        try {
+            cls = Class.forName("androidx.datastore.preferences.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            ge9 ge9Var2 = ge9.c;
+            try {
+                cls2 = Class.forName("androidx.datastore.preferences.protobuf.UnknownFieldSetSchema");
+            } catch (Throwable unused2) {
+                cls2 = null;
+            }
+            if (cls2 != null) {
+                bvcVar = (bvc) cls2.getConstructor(null).newInstance(null);
+            }
+        } catch (Throwable unused3) {
+        }
+        b = bvcVar;
+        c = new bvc();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 11;
-        byte b3 = 14;
-        byte b4 = 20;
-        byte b5 = 7;
-        byte b6 = 2;
-        byte b7 = 12;
-        byte b8 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new ay9((oca) obj, tLObject, b4));
-                break;
-            case 1:
-                bm.g3(new dra((zsa) obj, tL_error, tLObject, b8));
-                break;
-            case 2:
-                bm.g3(new c7b(tLObject, (gr9) obj, b8));
-                break;
-            case 3:
-                bm.g3(new c7b(obj, (Object) tLObject, (byte) 3));
-                break;
-            case 4:
-                wbb wbbVar = (wbb) obj;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    en7.a0(wbbVar.i1).n1(new ArrayList(Arrays.asList(wbbVar.B1.k)), true, true, true, 0, false, 0, 0L);
-                    break;
-                }
-                break;
-            case 5:
-                bm.g3(new tfb((StickersActivity) obj, (byte) 1));
-                break;
-            case 6:
-                bm.g3(new dra(obj, (Object) tL_error, (Object) tLObject, (byte) 24));
-                break;
-            case 7:
-                bm.g3(new c7b((xw1) obj, tL_error, b2));
-                break;
-            case 8:
-                bm.g3(new mcb((mlb) obj, b5));
-                break;
-            case 9:
-                bm.g3(new c7b((mhb) obj, tLObject, b7));
-                break;
-            case 10:
-                bm.g3(new c7b((nhb) obj, tLObject, b3));
-                break;
-            case 11:
-                bm.g3(new ijb((hkb) obj, tLObject, b8));
-                break;
-            case 12:
-                bm.g3(new ijb((vkb) obj, tLObject, b6));
-                break;
-            case 13:
-                cac cacVar = (cac) obj;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    for (int i = 0; i < tL_messages_inactiveChats.chats.size(); i++) {
-                        TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
-                        int currentTime = (cacVar.getConnectionsManager().getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
-                        String G = currentTime < 30 ? wi6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? wi6.G(currentTime / 30, "Months", new Object[0]) : wi6.G(currentTime / 365, "Years", new Object[0]);
-                        if (bf2.n0(chat)) {
-                            arrayList.add(wi6.a0("InactiveChatSignature", null, 2131748883, wi6.G(chat.participants_count, "Members", new Object[0]), G));
-                        } else if (bf2.T(chat)) {
-                            arrayList.add(wi6.a0("InactiveChannelSignature", null, 2131748884, G));
-                        } else {
-                            arrayList.add(wi6.a0("InactiveChatSignature", null, 2131748883, wi6.G(chat.participants_count, "Members", new Object[0]), G));
-                        }
-                    }
-                    bm.g3(new djb(cacVar, arrayList, tL_messages_inactiveChats, (byte) 15));
-                    break;
-                }
-                break;
-            case 14:
-                sbc sbcVar = (sbc) obj;
-                if (tLObject != null) {
-                    sbcVar.getMessagesController().b4((TLRPC.Updates) tLObject, false);
-                    break;
-                } else {
-                    sbcVar.getClass();
-                    break;
-                }
-            case 15:
-                kec kecVar = (kec) obj;
-                if (tLObject != null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    pk7.u1(kecVar.e).b4(updates, false);
-                    if (!updates.chats.isEmpty()) {
-                        bm.h3(new ijb((Object) kecVar, (Object) updates, (byte) 28), 1000L);
-                        break;
-                    }
-                }
-                break;
-            case 16:
-                bm.g3(new pfc((qgc) obj, tLObject, b8));
-                break;
-            case 17:
-                cjc cjcVar = (cjc) obj;
-                cjcVar.getClass();
-                bm.g3(new djb(cjcVar, tL_error, tLObject, (byte) 19));
-                break;
-            case 18:
-                int i2 = UndoView.j0;
-                bm.g3(new pfc((UndoView) obj, tLObject, (byte) 9));
-                break;
-            case 19:
-                bm.g3(new pfc((vmc) obj, tLObject, b2));
-                break;
-            case 20:
-                znc zncVar = (znc) obj;
-                zncVar.getClass();
-                bm.g3(new pfc(zncVar, tLObject, b7));
-                break;
-            case 21:
-                doc docVar = (doc) obj;
-                docVar.getClass();
-                bm.g3(new pfc(docVar, tLObject, (byte) 13));
-                break;
-            case 22:
-                bm.g3(new pfc((toc) obj, tLObject, b3));
-                break;
-            case 23:
-                bm.g3(new djb((cpc) obj, tLObject, tL_error, b4));
-                break;
-            case 24:
-                ((VideoAds) obj).lambda$load$1(tLObject, tL_error);
-                break;
-            case 25:
-                VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
-                break;
-            case 26:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                wallpapersListActivity.getClass();
-                bm.g3(new j6d(wallpapersListActivity, b5));
-                break;
-            case 27:
-                nad nadVar = (nad) obj;
-                if (tLObject != null) {
-                    bm.g3(new c5d(nadVar, tLObject, b7));
-                    break;
-                }
-                break;
-            case 28:
-                bm.g3(new c5d((bcd) obj, tLObject, (byte) 17));
-                break;
-            default:
-                bm.g3(new c5d(tLObject, (yed) obj, (byte) 27));
-                break;
+    public static int a(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
         }
+        if (list instanceof b46) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += op2.i(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int b(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (op2.g(i) + 4) * size;
+    }
+
+    public static int c(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (op2.g(i) + 8) * size;
+    }
+
+    public static int d(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof b46) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += op2.i(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int e(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof iv6) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += op2.i(((Long) list.get(i2)).longValue());
+        }
+        return i;
+    }
+
+    public static int f(List list) {
+        int size = list.size();
+        if (size != 0) {
+            if (!(list instanceof b46)) {
+                int i = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    int intValue = ((Integer) list.get(i2)).intValue();
+                    i += op2.h((intValue << 1) ^ (intValue >> 31));
+                }
+                return i;
+            }
+            ax2.u(list);
+            if (size > 0) {
+                throw null;
+            }
+        }
+        return 0;
+    }
+
+    public static int g(List list) {
+        int size = list.size();
+        if (size != 0) {
+            if (!(list instanceof iv6)) {
+                int i = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    long longValue = ((Long) list.get(i2)).longValue();
+                    i += op2.i((longValue << 1) ^ (longValue >> 63));
+                }
+                return i;
+            }
+            ax2.u(list);
+            if (size > 0) {
+                throw null;
+            }
+        }
+        return 0;
+    }
+
+    public static int h(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof b46) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += op2.h(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int i(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof iv6) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += op2.i(((Long) list.get(i2)).longValue());
+        }
+        return i;
+    }
+
+    public static void k(bvc bvcVar, Object obj, Object obj2) {
+        bvcVar.getClass();
+        h45 h45Var = (h45) obj;
+        avc avcVar = h45Var.unknownFields;
+        avc avcVar2 = ((h45) obj2).unknownFields;
+        avc avcVar3 = avc.f;
+        if (!avcVar3.equals(avcVar2)) {
+            if (avcVar3.equals(avcVar)) {
+                int i = avcVar.a + avcVar2.a;
+                int[] copyOf = Arrays.copyOf(avcVar.b, i);
+                System.arraycopy(avcVar2.b, 0, copyOf, avcVar.a, avcVar2.a);
+                Object[] copyOf2 = Arrays.copyOf(avcVar.c, i);
+                System.arraycopy(avcVar2.c, 0, copyOf2, avcVar.a, avcVar2.a);
+                avcVar = new avc(i, copyOf, copyOf2, true);
+            } else {
+                avcVar.getClass();
+                if (!avcVar2.equals(avcVar3)) {
+                    if (!avcVar.e) {
+                        uod.b();
+                        return;
+                    }
+                    int i2 = avcVar.a + avcVar2.a;
+                    avcVar.a(i2);
+                    System.arraycopy(avcVar2.b, 0, avcVar.b, avcVar.a, avcVar2.a);
+                    System.arraycopy(avcVar2.c, 0, avcVar.c, avcVar.a, avcVar2.a);
+                    avcVar.a = i2;
+                }
+            }
+        }
+        h45Var.unknownFields = avcVar;
+    }
+
+    public static boolean l(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
+    }
+
+    public static void m(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof gp0) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.n(i, ((Boolean) list.get(i2)).booleanValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Boolean) list.get(i4)).getClass();
+            i3++;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.l(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
+            i2++;
+        }
+    }
+
+    public static void n(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof lw3) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.s(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Double) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.t(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+            i2++;
+        }
+    }
+
+    public static void o(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof b46) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.u(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += op2.i(((Integer) list.get(i4)).intValue());
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.v(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void p(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof b46) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.q(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Integer) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.r(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void q(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof iv6) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.s(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Long) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.t(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void r(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof qt4) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.q(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Float) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.r(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+            i2++;
+        }
+    }
+
+    public static void s(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof b46) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.u(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += op2.i(((Integer) list.get(i4)).intValue());
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.v(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void t(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof iv6) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.D(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += op2.i(((Long) list.get(i4)).longValue());
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.E(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void u(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof b46) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.q(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Integer) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.r(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void v(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof iv6) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.s(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Long) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.t(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void w(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof b46) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                int intValue = ((Integer) list.get(i2)).intValue();
+                op2Var.B(i, (intValue << 1) ^ (intValue >> 31));
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            int intValue2 = ((Integer) list.get(i4)).intValue();
+            i3 += op2.h((intValue2 << 1) ^ (intValue2 >> 31));
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            int intValue3 = ((Integer) list.get(i2)).intValue();
+            op2Var.C((intValue3 << 1) ^ (intValue3 >> 31));
+            i2++;
+        }
+    }
+
+    public static void x(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof iv6) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                long longValue = ((Long) list.get(i2)).longValue();
+                op2Var.D(i, (longValue << 1) ^ (longValue >> 63));
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            long longValue2 = ((Long) list.get(i4)).longValue();
+            i3 += op2.i((longValue2 << 1) ^ (longValue2 >> 63));
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            long longValue3 = ((Long) list.get(i2)).longValue();
+            op2Var.E((longValue3 << 1) ^ (longValue3 >> 63));
+            i2++;
+        }
+    }
+
+    public static void y(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof b46) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.B(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += op2.h(((Integer) list.get(i4)).intValue());
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.C(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void z(int i, List list, fxd fxdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        op2 op2Var = (op2) fxdVar.b;
+        if (list instanceof iv6) {
+            w5c.o();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                op2Var.D(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        op2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += op2.i(((Long) list.get(i4)).longValue());
+        }
+        op2Var.C(i3);
+        while (i2 < list.size()) {
+            op2Var.E(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static Object j(Object obj, int i, k46 k46Var, Object obj2, bvc bvcVar) {
+        return obj2;
     }
 }

@@ -1,40 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dw0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ew0 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tlgen.TLMethod_payments_getConnectedStarRefBots;
 
-    public /* synthetic */ dw0(ew0 ew0Var, byte b) {
-        this.a = b;
-        this.b = ew0Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class dw0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
+    public long f;
+    public boolean g;
+    public boolean h;
+    public int i;
+
+    public dw0(int i, long j) {
+        this.g = false;
+        this.h = false;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.h = false;
+            this.d = false;
+            if (this.i != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
+                this.i = 0;
+            }
+            this.g = false;
+            a();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ew0 ew0Var = this.b;
-        switch (b) {
-            case 0:
-                qw0 qw0Var = ew0Var.e;
-                vw0 vw0Var = qw0Var.R;
-                if (vw0Var != null) {
-                    qw0Var.h = false;
-                    vw0Var.B(false, null);
-                    break;
-                }
-                break;
-            case 1:
-                vw0 vw0Var2 = ew0Var.e.R;
-                if (vw0Var2 != null) {
-                    vw0Var2.G(!r2.canGoBack(), !r2.canGoForward());
-                    break;
-                }
-                break;
-            default:
-                s11.u(ew0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
+    public final void a() {
+        if (this.g || this.h || this.d) {
+            return;
         }
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        TLMethod_payments_getConnectedStarRefBots tLMethod_payments_getConnectedStarRefBots = new TLMethod_payments_getConnectedStarRefBots();
+        int i = this.a;
+        tLMethod_payments_getConnectedStarRefBots.peer = pq7.v1(i).m1(this.b);
+        tLMethod_payments_getConnectedStarRefBots.limit = 20;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) y50.g(1, arrayList);
+            tLMethod_payments_getConnectedStarRefBots.flags |= 4;
+            tLMethod_payments_getConnectedStarRefBots.offset_date = connectedbotstarref.date;
+            tLMethod_payments_getConnectedStarRefBots.offset_link = connectedbotstarref.url;
+        }
+        this.i = ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getConnectedStarRefBots, new ug(this, (byte) 6));
     }
 }

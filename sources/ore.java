@@ -1,41 +1,70 @@
 // default package
 
-import java.util.Comparator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ore implements Comparator {
-    public static final ore a;
-    public static final /* synthetic */ ore[] b;
+public final class ore extends AsyncTask {
+    public static final sr6 c = new sr6("FetchBitmapTask", null);
+    public final laf a;
+    public final rq2 b;
 
-    static {
-        ore oreVar = new ore("INSTANCE", 0);
-        a = oreVar;
-        b = new ore[]{oreVar};
+    public ore(Context context, int i, int i2, rq2 rq2Var) {
+        laf lafVar;
+        this.b = rq2Var;
+        Context applicationContext = context.getApplicationContext();
+        pyd pydVar = new pyd(this);
+        sr6 sr6Var = ozd.a;
+        try {
+            j0e b = ozd.b(applicationContext.getApplicationContext());
+            a78 a78Var = new a78(applicationContext.getApplicationContext());
+            Parcel T = b.T(b.R(), 8);
+            int readInt = T.readInt();
+            T.recycle();
+            lafVar = readInt >= 233700000 ? b.d0(a78Var, new a78(this), pydVar, i, i2) : b.c0(new a78(this), pydVar, i, i2);
+        } catch (RemoteException | uu7 e) {
+            ozd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", j0e.class.getSimpleName());
+            lafVar = null;
+        }
+        this.a = lafVar;
     }
 
-    public static ore[] values() {
-        return (ore[]) b.clone();
-    }
-
-    @Override // java.util.Comparator
-    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Uri uri;
+        laf lafVar;
+        Uri[] uriArr = (Uri[]) objArr;
+        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (lafVar = this.a) != null) {
+            try {
+                rye ryeVar = (rye) lafVar;
+                Parcel R = ryeVar.R();
+                a9e.c(R, uri);
+                Parcel T = ryeVar.T(R, 1);
+                Bitmap bitmap = (Bitmap) a9e.a(T, Bitmap.CREATOR);
+                T.recycle();
+                return bitmap;
+            } catch (RemoteException e) {
+                c.a(e, "Unable to call %s on %s.", "doFetch", laf.class.getSimpleName());
             }
         }
-        return bArr.length - bArr2.length;
+        return null;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        rq2 rq2Var = this.b;
+        if (rq2Var != null) {
+            wxd wxdVar = (wxd) rq2Var.f;
+            if (wxdVar != null) {
+                wxdVar.h(bitmap);
+            }
+            rq2Var.e = null;
+        }
     }
 }

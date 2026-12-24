@@ -1,51 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zpd extends fqd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ fqd w;
+public final class zpd extends WindowInsetsAnimation$Callback {
+    public final ppd a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zpd(fqd fqdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = fqdVar;
-        this.r = i;
-        this.s = i2;
+    public zpd(ppd ppdVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = ppdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        pnf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final cqd a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        cqd cqdVar = (cqd) hashMap.get(windowInsetsAnimation);
+        if (cqdVar == null) {
+            cqdVar = new cqd(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                cqdVar.a = new aqd(windowInsetsAnimation);
+            }
+            hashMap.put(windowInsetsAnimation, cqdVar);
+        }
+        return cqdVar;
     }
 
-    @Override // oid
-    public final Object[] r() {
-        return this.w.r();
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
     }
 
-    @Override // oid
-    public final int s() {
-        return this.w.s() + this.r;
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
+        }
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            cqd a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        rqd h = rqd.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
     }
 
-    @Override // oid
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // fqd, java.util.List
-    /* renamed from: z */
-    public final fqd subList(int i, int i2) {
-        pnf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        e6b e = this.a.e(a(windowInsetsAnimation), new e6b(bounds));
+        e.getClass();
+        si3.d();
+        return si3.a(((b36) e.b).d(), ((b36) e.c).d());
     }
 }

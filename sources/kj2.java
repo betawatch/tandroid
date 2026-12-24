@@ -1,6 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface kj2 extends f26 {
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kj2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Bitmap c;
+
+    public /* synthetic */ kj2(long j, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = bitmap;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                srf.d(srf.c(j), bitmap);
+                break;
+            default:
+                srf.d("thumb_" + j, bitmap);
+                break;
+        }
+    }
 }

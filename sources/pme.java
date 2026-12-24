@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class pme implements m08 {
-    public static final pme a = new pme();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pme extends c4 {
+    public static final Parcelable.Creator<pme> CREATOR = new hie((byte) 20);
+    public final int a;
+    public final String b;
+
+    public pme(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.l(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

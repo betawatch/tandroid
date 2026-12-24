@@ -1,35 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.util.LruCache;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class d35 extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d35 extends LruCache {
+    public final /* synthetic */ byte a;
 
-    static {
-        xkc.h(new d35());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ d35(int i, byte b) {
+        super(i);
+        this.a = b;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        aea aeaVar = (aea) view;
-        aeaVar.setUser((TLRPC.User) ykcVar.H);
-        CharSequence charSequence = ykcVar.n;
-        if (charSequence != null) {
-            aeaVar.setSubtitle(charSequence);
-            aeaVar.setSubtitleColorKey(p0c.l5);
+    @Override // android.util.LruCache
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                if (!bitmap.isRecycled() && !e35.i0.containsKey(str)) {
+                    bitmap.recycle();
+                    break;
+                }
+                break;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                break;
         }
-        aeaVar.setOptions(ykcVar.E);
-        aeaVar.setDivider(z);
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        aea aeaVar = new aea(context, false, false, k0cVar, false);
-        aeaVar.setCellBackgroundVisible(false);
-        return aeaVar;
+    @Override // android.util.LruCache
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                return ((ya5) obj2).d;
+            case 2:
+                return ((Bitmap) obj2).getByteCount() / 1024;
+            case 3:
+                pv8 pv8Var = (pv8) obj2;
+                return Math.max(1, uv8.a(pv8Var.q) + uv8.a(pv8Var.o) + uv8.a(pv8Var.n) + uv8.a(pv8Var.m) + uv8.a(pv8Var.l) + uv8.a(pv8Var.k) + uv8.a(pv8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
+        }
     }
 }

@@ -1,27 +1,39 @@
 // default package
 
-import android.view.TextureView;
+import android.content.Intent;
+import android.net.Uri;
 import android.view.View;
-import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface qcd {
-    void a(boolean z, mcd mcdVar, float f, boolean z2);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qcd implements we, iyc, jyc {
+    public final /* synthetic */ ied a;
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public /* synthetic */ qcd(ied iedVar) {
+        this.a = iedVar;
+    }
 
-    void c();
+    @Override // jyc
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.j0(htcVar, view));
+    }
 
-    void d(float f);
+    @Override // iyc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.i0((htc) obj, (View) obj2);
+    }
 
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(tcd tcdVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override // we
+    public final void y(ef efVar, int i) {
+        ied iedVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            iedVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
 }

@@ -1,17 +1,20 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class bvd {
-    public static final ql6 c = new ql6("MediaRouterOPTListener", null);
-    public final dxd a;
-    public final yj9 b;
+    public final gl6 a;
+    public final pg4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ wq9 e;
 
-    public bvd(dxd dxdVar) {
-        saf.h(dxdVar);
-        this.a = dxdVar;
-        this.b = new yj9(Looper.getMainLooper(), (byte) 3);
+    /* JADX WARN: Multi-variable type inference failed */
+    public bvd(wq9 wq9Var, gl6 gl6Var, pg4[] pg4VarArr, boolean z, int i) {
+        this.e = wq9Var;
+        this.a = gl6Var;
+        this.b = pg4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

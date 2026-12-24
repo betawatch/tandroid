@@ -1,6 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface y18 {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y18 implements kyc {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ei3 d;
+    public final /* synthetic */ boolean e;
+
+    public /* synthetic */ y18(boolean[] zArr, int[] iArr, boolean z, ei3 ei3Var, boolean z2) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = z;
+        this.d = ei3Var;
+        this.e = z2;
+    }
+
+    @Override // kyc
+    public final void a(Object obj) {
+        ei3 ei3Var;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        boolean[] zArr = this.a;
+        if (!booleanValue) {
+            zArr[0] = true;
+        }
+        int[] iArr = this.b;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i != 0 || zArr[0] || !this.c || (ei3Var = this.d) == null) {
+            return;
+        }
+        c18 c18Var = (c18) ei3Var.a;
+        if (c18Var.h) {
+            return;
+        }
+        if (this.e) {
+            c18Var.y1(1, true);
+        }
+        cn.h3(new c08(c18Var, (byte) 4), 150L);
+    }
 }

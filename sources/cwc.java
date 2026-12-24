@@ -1,61 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cwc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ owc b;
-
-    public /* synthetic */ cwc(owc owcVar, byte b) {
-        this.a = b;
-        this.b = owcVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        owc owcVar = this.b;
-        switch (b) {
-            case 0:
-                owcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View[] viewArr = owcVar.e;
-                View view = viewArr[1];
-                if (view != null) {
-                    if (owcVar.E) {
-                        owcVar.F(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
-                        owcVar.F(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
-                    } else {
-                        owcVar.F(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
-                        owcVar.F(viewArr[0], r0.getMeasuredWidth() * floatValue);
-                    }
-                    owcVar.c = floatValue;
-                    owcVar.x(true);
-                    ewc ewcVar = owcVar.N;
-                    if (ewcVar != null) {
-                        ewcVar.w.invalidate();
-                        owcVar.N.w.n1();
-                        owcVar.N.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                owcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 2:
-                owcVar.O.onAnimationUpdate(valueAnimator);
-                owcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                owcVar.N.w.n1();
-                owcVar.N.invalidate();
-                break;
-            default:
-                owcVar.getClass();
-                owcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-        }
+public final class cwc extends qn {
+    @Override // qn, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, cn.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

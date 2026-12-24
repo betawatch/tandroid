@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzlg extends lsb implements ow4 {
+final class zzlg extends i0c implements q15 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -12,21 +12,21 @@ final class zzlg extends lsb implements ow4 {
     final /* synthetic */ String zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlg(zzly zzlyVar, zzhk zzhkVar, String str, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzlg(zzly zzlyVar, zzhk zzhkVar, String str, x13 x13Var) {
+        super(2, x13Var);
         this.zzc = zzlyVar;
         this.zzd = zzhkVar;
         this.zze = str;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        return new zzlg(this.zzc, this.zzd, this.zze, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        return new zzlg(this.zzc, this.zzd, this.zze, x13Var);
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlg) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzlg) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0052, code lost:
@@ -45,28 +45,28 @@ final class zzlg extends lsb implements ow4 {
     
         if (r6 != r4) goto L11;
      */
-    @Override // yg0
+    @Override // ki0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        j03 j03Var = j03.a;
+        t23 t23Var = t23.a;
         if (i == 0) {
-            jcf.b(obj);
+            jmf.b(obj);
             zzly zzlyVar = this.zzc;
             this.zzb = 1;
             obj = zzlyVar.zzv(this);
         } else if (i == 1) {
-            jcf.b(obj);
+            jmf.b(obj);
         } else {
             if (i != 2) {
-                jcf.b(obj);
-                return emc.a;
+                jmf.b(obj);
+                return nuc.a;
             }
             zzhkVar = (zzhk) this.zza;
-            jcf.b(obj);
+            jmf.b(obj);
             this.zza = null;
             this.zzb = 3;
         }

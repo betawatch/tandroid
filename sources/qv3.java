@@ -1,61 +1,137 @@
 // default package
 
-import android.view.View;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qv3 extends ro4 {
-    public final /* synthetic */ byte a;
+public class qv3 extends Thread {
+    private static final int THREAD_PRIORITY_DEFAULT = -1000;
+    private static int indexPointer;
+    public final int index;
+    private long lastTaskTime;
+    private int threadPriority;
+    private volatile Handler handler = null;
+    private CountDownLatch syncLatch = new CountDownLatch(1);
 
-    @Override // ro4
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((View) obj).getAlpha();
-            case 1:
-                return ((View) obj).getTranslationX();
-            case 2:
-                return ((View) obj).getTranslationY();
-            case 3:
-                return ((View) obj).getScaleX();
-            case 4:
-                return ((View) obj).getScaleY();
-            case 5:
-                return ((View) obj).getRotation();
-            case 6:
-                return ((View) obj).getRotationX();
-            default:
-                return ((View) obj).getRotationY();
+    public qv3(String str, boolean z) {
+        int i = indexPointer;
+        indexPointer = i + 1;
+        this.index = i;
+        this.threadPriority = THREAD_PRIORITY_DEFAULT;
+        setName(str);
+        if (z) {
+            start();
         }
     }
 
-    @Override // ro4
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setAlpha(f);
-                break;
-            case 1:
-                ((View) obj).setTranslationX(f);
-                break;
-            case 2:
-                ((View) obj).setTranslationY(f);
-                break;
-            case 3:
-                ((View) obj).setScaleX(f);
-                break;
-            case 4:
-                ((View) obj).setScaleY(f);
-                break;
-            case 5:
-                ((View) obj).setRotation(f);
-                break;
-            case 6:
-                ((View) obj).setRotationX(f);
-                break;
-            default:
-                ((View) obj).setRotationY(f);
-                break;
+    public void cancelRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacks(runnable);
+        } catch (Exception e) {
+            tk4.g(e, false);
         }
+    }
+
+    public void cancelRunnables(Runnable[] runnableArr) {
+        try {
+            this.syncLatch.await();
+            for (Runnable runnable : runnableArr) {
+                this.handler.removeCallbacks(runnable);
+            }
+        } catch (Exception e) {
+            tk4.g(e, false);
+        }
+    }
+
+    public void cleanupQueue() {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacksAndMessages(null);
+        } catch (Exception e) {
+            tk4.g(e, false);
+        }
+    }
+
+    public Handler getHandler() {
+        return this.handler;
+    }
+
+    public long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public boolean isReady() {
+        return this.syncLatch.getCount() == 0;
+    }
+
+    public boolean postRunnable(Runnable runnable, long j) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            tk4.g(e, false);
+        }
+        Handler handler = this.handler;
+        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+    }
+
+    public boolean postToFrontRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            tk4.g(e, false);
+        }
+        return this.handler.postAtFrontOfQueue(runnable);
+    }
+
+    public void recycle() {
+        this.handler.getLooper().quit();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public void run() {
+        Looper.prepare();
+        this.handler = new Handler(Looper.myLooper(), new mv3(this, (byte) 0));
+        this.syncLatch.countDown();
+        int i = this.threadPriority;
+        if (i != THREAD_PRIORITY_DEFAULT) {
+            Process.setThreadPriority(i);
+        }
+        Looper.loop();
+    }
+
+    public void sendMessage(Message message, int i) {
+        try {
+            this.syncLatch.await();
+            Handler handler = this.handler;
+            if (i <= 0) {
+                handler.sendMessage(message);
+            } else {
+                handler.sendMessageDelayed(message, i);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public void handleMessage(Message message) {
+    }
+
+    public boolean postRunnable(Runnable runnable) {
+        this.lastTaskTime = SystemClock.elapsedRealtime();
+        return postRunnable(runnable, 0L);
+    }
+
+    public qv3(String str, int i) {
+        int i2 = indexPointer;
+        indexPointer = i2 + 1;
+        this.index = i2;
+        this.threadPriority = i;
+        setName(str);
+        start();
     }
 }

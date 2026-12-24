@@ -1,218 +1,154 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public final class qx4 {
-    public int a;
-    public int b;
-    public int c;
-    public int d = 0;
-    public Serializable e;
+    public final eg2 a;
+    public final v71 d;
+    public int f;
+    public l4a g;
+    public do6 h;
+    public final Path b = new Path();
+    public final Rect c = new Rect();
+    public final RectF e = new RectF();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qx4(byte[] bArr, int i, int i2) {
-        this.e = bArr;
-        this.b = i;
-        this.c = i;
-        this.a = i2;
-        b();
+    public qx4(eg2 eg2Var) {
+        this.a = eg2Var;
+        this.d = new v71(eg2Var, 0.8f, 1.4f);
     }
 
-    /* JADX WARN: Type inference failed for: r3v3, types: [int[], java.io.Serializable] */
-    public final void a(int i, int i2, int i3) {
-        if (i == 0) {
-            this.b += i3;
-        } else if (i == 1) {
-            this.c += i3;
-        } else if (i == 2) {
-            this.d += i3;
+    public final void a(Canvas canvas, boolean z) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        l4a l4aVar = this.g;
+        Rect rect = this.c;
+        if (l4aVar != null) {
+            l4aVar.setBounds(rect);
+            this.g.draw(canvas);
         }
-        int i4 = this.a;
-        if (i4 > 0) {
-            int i5 = (i4 - 1) * 3;
-            int[] iArr = (int[]) this.e;
-            if (iArr[i5] == i) {
-                int i6 = i5 + 1;
-                if (i != 0) {
-                    int i7 = iArr[i6];
-                    int i8 = i5 + 2;
-                    int i9 = iArr[i8];
-                    if (i7 + i9 == i2) {
-                        iArr[i8] = i9 + i3;
-                        return;
-                    }
-                } else if (iArr[i6] == i2) {
-                    int i10 = i5 + 2;
-                    iArr[i10] = iArr[i10] + i3;
-                    return;
-                }
+        do6 do6Var = this.h;
+        if (z) {
+            if (do6Var == null) {
+                do6 do6Var2 = new do6();
+                this.h = do6Var2;
+                do6Var2.D = true;
+            } else if (do6Var.c() || this.h.d()) {
+                do6 do6Var3 = this.h;
+                do6Var3.b = -1L;
+                do6Var3.c = -1L;
             }
+        } else if (do6Var != null && !do6Var.d() && !this.h.c()) {
+            this.h.a();
         }
-        int i11 = (i4 + 1) * 3;
-        int[] iArr2 = (int[]) this.e;
-        int length = iArr2.length;
-        int[] iArr3 = iArr2;
-        if (i11 > length) {
-            ?? copyOf = Arrays.copyOf(iArr2, iArr2.length << 1);
-            this.e = copyOf;
-            iArr3 = copyOf;
+        canvas.restore();
+        do6 do6Var4 = this.h;
+        if (do6Var4 == null || do6Var4.c()) {
+            return;
         }
-        int i12 = this.a;
-        int i13 = i12 * 3;
-        iArr3[i13] = i;
-        iArr3[i13 + 1] = i2;
-        iArr3[i13 + 2] = i3;
-        this.a = i12 + 1;
+        this.h.m(this.b);
+        this.h.h(l8c.q1(0.7f, this.f), l8c.q1(1.3f, this.f), l8c.q1(1.5f, this.f), l8c.q1(2.0f, this.f));
+        this.h.setBounds(rect);
+        canvas.save();
+        this.h.draw(canvas);
+        canvas.restore();
+        this.a.invalidate();
     }
 
-    public final void b() {
-        int i;
-        int i2 = this.c;
-        vaf.p(i2 >= 0 && (i2 < (i = this.a) || (i2 == i && this.d == 0)));
-    }
-
-    public final boolean c(int i) {
-        int i2 = this.c;
-        int i3 = i / 8;
-        int i4 = i2 + i3;
-        int i5 = (this.d + i) - (i3 << 3);
-        if (i5 > 7) {
-            i4++;
-            i5 -= 8;
+    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
+        float M;
+        int M2 = cn.M(4.0f) + (((int) l8c.R2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, yxa.U0) - 1);
+        float min = Math.min(9, yxa.U0);
+        float min2 = Math.min(3, yxa.U0);
+        float f = -cn.M(y50.B(min, 9.0f, 2.66f, 4.0f));
+        float f2 = -cn.M(3.0f);
+        float M3 = cn.M(5.0f) + M2;
+        float lineWidth = staticLayoutArr[0].getLineWidth(0) + cn.M(r1);
+        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + cn.M(r1);
+        this.b.rewind();
+        if (!z) {
+            max = yxa.U0 / 2.0f;
         }
-        while (true) {
-            i2++;
-            if (i2 > i4 || i4 > this.a) {
-                break;
+        float M4 = cn.M(max) << 1;
+        RectF rectF = this.e;
+        rectF.set(f, f2, f + M4, M4 + f2);
+        this.b.arcTo(rectF, 180.0f, 90.0f);
+        float f3 = lineWidth - lineWidth2;
+        float max2 = Math.abs(f3) < ((float) cn.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
+        if (Math.abs(f3) > cn.M(r14)) {
+            float M5 = cn.M(min2) << 1;
+            if (lineWidth < lineWidth2) {
+                float z2 = rl4.z(M3, f2, 0.45f, f2);
+                M = cn.M(min) << 1;
+                rectF.set(max2 - M, f2, max2, f2 + M);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(lineWidth, z2 - M5, M5 + lineWidth, z2);
+                this.b.arcTo(rectF, 180.0f, -90.0f);
+                float f4 = lineWidth2 - (M3 - z2);
+                rectF.set(f4, z2, lineWidth2, M3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(f4, z2, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            } else {
+                float z3 = rl4.z(M3, f2, 0.55f, f2);
+                float f5 = z3 - f2;
+                rectF.set(max2 - f5, f2, max2, z3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                M = cn.M(min) << 1;
+                rectF.set(lineWidth - f5, f2, lineWidth, z3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+                rectF.set(lineWidth2, z3, lineWidth2 + M5, M5 + z3);
+                this.b.arcTo(rectF, 270.0f, -90.0f);
+                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
             }
-            if (j(i2)) {
-                i4++;
-                i2 += 2;
+        } else {
+            M = cn.M(min) << 1;
+            float f6 = max2 - M;
+            rectF.set(f6, f2, max2, f2 + M);
+            this.b.arcTo(rectF, 270.0f, 90.0f);
+            rectF.set(f6, M3 - M, max2, M3);
+            this.b.arcTo(rectF, 0.0f, 90.0f);
+        }
+        rectF.set(f, M3 - M, M + f, M3);
+        this.b.arcTo(rectF, 90.0f, 90.0f);
+        this.b.close();
+        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
+    }
+
+    public final void c(int i) {
+        if (this.f != i) {
+            l4a l4aVar = this.g;
+            if (l4aVar == null) {
+                this.g = l8c.d0(i, 2, -1);
+            } else {
+                l8c.G1(l4aVar, i, true);
             }
+            this.g.setCallback(this.a);
+            this.f = i;
         }
-        int i6 = this.a;
-        return i4 < i6 || (i4 == i6 && i5 == 0);
     }
 
-    public final boolean d() {
-        int i = this.c;
-        int i2 = this.d;
-        int i3 = 0;
-        while (this.c < this.a && !e()) {
-            i3++;
+    public final void d(boolean z) {
+        l4a l4aVar;
+        Rect rect = this.c;
+        float centerX = rect.centerX();
+        float centerY = rect.centerY();
+        this.d.c(z);
+        if (z && (l4aVar = this.g) != null) {
+            l4aVar.setHotspot(centerX, centerY);
         }
-        boolean z = this.c == this.a;
-        this.c = i;
-        this.d = i2;
-        return !z && c((i3 << 1) + 1);
-    }
-
-    public final boolean e() {
-        boolean z = (((byte[]) this.e)[this.c] & (128 >> this.d)) != 0;
-        k();
-        return z;
-    }
-
-    public final int f(int i) {
-        int i2;
-        this.d += i;
-        int i3 = 0;
-        while (true) {
-            i2 = this.d;
-            if (i2 <= 8) {
-                break;
-            }
-            int i4 = i2 - 8;
-            this.d = i4;
-            byte[] bArr = (byte[]) this.e;
-            int i5 = this.c;
-            i3 |= (bArr[i5] & 255) << i4;
-            if (!j(i5 + 1)) {
-                r3 = 1;
-            }
-            this.c = i5 + r3;
+        l4a l4aVar2 = this.g;
+        if (l4aVar2 != null) {
+            l4aVar2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
         }
-        byte[] bArr2 = (byte[]) this.e;
-        int i6 = this.c;
-        int i7 = (i3 | ((bArr2[i6] & 255) >> (8 - i2))) & ((-1) >>> (32 - i));
-        if (i2 == 8) {
-            this.d = 0;
-            this.c = i6 + (j(i6 + 1) ? 2 : 1);
-        }
-        b();
-        return i7;
-    }
-
-    public final int g() {
-        int i = 0;
-        while (!e()) {
-            i++;
-        }
-        return ((1 << i) - 1) + (i > 0 ? f(i) : 0);
-    }
-
-    public final int h() {
-        int g = g();
-        return ((g + 1) / 2) * (g % 2 == 0 ? -1 : 1);
-    }
-
-    public final long i() {
-        int i = this.c;
-        if (i == 0) {
-            ad5.n();
-            return 0L;
-        }
-        long[] jArr = (long[]) this.e;
-        int i2 = this.a;
-        long j = jArr[i2];
-        this.a = (i2 + 1) & this.d;
-        this.c = i - 1;
-        return j;
-    }
-
-    public final boolean j(int i) {
-        int i2 = i - 2;
-        if (this.b > i2 || i >= this.a) {
-            return false;
-        }
-        byte[] bArr = (byte[]) this.e;
-        return bArr[i] == 3 && bArr[i2] == 0 && bArr[i - 1] == 0;
-    }
-
-    public final void k() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            int i2 = this.c;
-            this.c = i2 + (j(i2 + 1) ? 2 : 1);
-        }
-        b();
-    }
-
-    public final void l(int i) {
-        int i2 = this.c;
-        int i3 = i / 8;
-        int i4 = i2 + i3;
-        this.c = i4;
-        int i5 = (i - (i3 << 3)) + this.d;
-        this.d = i5;
-        if (i5 > 7) {
-            this.c = i4 + 1;
-            this.d = i5 - 8;
-        }
-        while (true) {
-            i2++;
-            if (i2 > this.c) {
-                b();
-                return;
-            } else if (j(i2)) {
-                this.c++;
-                i2 += 2;
-            }
-        }
+        this.a.invalidate();
     }
 }

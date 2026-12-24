@@ -1,35 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oo3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ so3 b;
-    public final /* synthetic */ int c;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-    public /* synthetic */ oo3(so3 so3Var, int i, byte b) {
-        this.a = b;
-        this.b = so3Var;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class oo3 extends ChatActivityEnterView {
+    public final /* synthetic */ gq3 A9;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo3(gq3 gq3Var, Activity activity, zp3 zp3Var) {
+        super(activity, zp3Var, null, false, null);
+        this.A9 = gq3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                so3 so3Var = this.b;
-                so3Var.postOnAnimation(new oo3(so3Var, this.c, b));
-                break;
-            default:
-                so3 so3Var2 = this.b;
-                int i = this.c;
-                if (so3Var2.e && !so3Var2.r && i == so3Var2.F) {
-                    so3Var2.y = true;
-                    so3Var2.requestRender();
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int i;
+        if (motionEvent.getAction() == 0) {
+            gq3 gq3Var = this.A9;
+            Activity parentActivity = gq3Var.getParentActivity();
+            i = ((e) gq3Var).classGuid;
+            cn.Z2(parentActivity, i);
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        gq3 gq3Var = this.A9;
+        int i = gq3Var.X0;
+        oo3 oo3Var = gq3Var.G1;
+        return Math.max(1, i + (!TextUtils.isEmpty(oo3Var == null ? "" : oo3Var.getFieldText()) ? 1 : 0));
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        gq3 gq3Var = this.A9;
+        ArrayList arrayList = gq3Var.N2;
+        if (arrayList == null) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            long P1 = gq3Var.getMessagesController().P1(longValue);
+            if (P1 <= 0 && longValue > 0) {
+                P1 = km3.j(gq3Var.getMessagesController().S2(longValue));
+            }
+            j += P1;
+        }
+        return j;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void l1(float f) {
+        gq3 gq3Var = this.A9;
+        gq3Var.D1.setInputBubbleHeight(f);
+        gq3Var.V2();
+        gq3Var.W2();
     }
 }

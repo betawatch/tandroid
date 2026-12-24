@@ -1,36 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mi6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ l66 d;
+import android.content.Context;
 
-    public /* synthetic */ mi6(wi6 wi6Var, String str, l66 l66Var, byte b) {
-        this.a = b;
-        this.b = wi6Var;
-        this.c = str;
-        this.d = l66Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class mi6 extends cg9 {
+    public final /* synthetic */ pi6 s1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi6(pi6 pi6Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.s1 = pi6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        l66 l66Var = this.d;
-        String str = this.c;
-        wi6 wi6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new mi6(wi6Var, str, l66Var, b2));
-                break;
-            default:
-                pk7.e1().edit().putBoolean("langpack_patched" + str, true).apply();
-                l66Var.run();
-                wi6Var.Q = false;
-                break;
-        }
+    @Override // i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        this.s1.I = null;
     }
 }

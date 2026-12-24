@@ -1,275 +1,185 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class t6b {
-    public long a;
-    public final int b;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public float n;
-    public long o;
-    public float p;
-    public float q;
-    public float r;
-    public final /* synthetic */ u6b t;
-    public float c = 1.0f;
-    public boolean s = true;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class t6b extends sv9 implements q15 {
+    public Object b;
+    public Iterator c;
+    public int d;
+    public int e;
+    public byte f;
+    public /* synthetic */ Object h;
+    public final /* synthetic */ Iterator n;
 
-    public t6b(u6b u6bVar) {
-        this.t = u6bVar;
-        int i = u6bVar.S;
-        u6bVar.S = i + 1;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t6b(Iterator it, x13 x13Var) {
+        super(2, x13Var);
+        this.n = it;
     }
 
-    public final void a(Canvas canvas, long j, float f) {
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        u6b u6bVar = this.t;
-        boolean z = u6bVar.G;
-        RectF rectF = u6bVar.c;
-        float f6 = u6bVar.A;
-        if (z) {
-            int[] iArr = u6bVar.E;
-            int i = this.l;
-            int i2 = iArr[i];
-            float[] fArr = u6bVar.D[i];
-            int i3 = i2 << 1;
-            this.h = fArr[i3];
-            this.i = fArr[i3 + 1];
-            iArr[i] = i2 + 1;
-        } else {
-            this.h = this.d;
-            this.i = this.e;
-        }
-        if (rectF.isEmpty() || !rectF.contains(this.h, this.i)) {
-            canvas.save();
-            canvas.translate(this.h, this.i);
-            float f7 = this.n;
-            if (f7 != 0.0f) {
-                f3 = 1000.0f;
-                f2 = 2.0f;
-                canvas.rotate(f7, u6bVar.d[this.l].getWidth() / 2.0f, u6bVar.d[this.l].getHeight() / 2.0f);
-            } else {
-                f2 = 2.0f;
-                f3 = 1000.0f;
-            }
-            long j2 = this.a - j;
-            float i4 = j2 < 200 ? Utilities.i(1.0f - (j2 / 150.0f), 1.0f, 0.0f) : 0.0f;
-            float f8 = this.q;
-            if (f8 < 1.0f || fx4.a != 1.0f) {
-                float interpolation = bm.H.getInterpolation(f8) * fx4.a;
-                canvas.scale(interpolation, interpolation, 0.0f, 0.0f);
-            }
-            if (u6bVar.f[this.l]) {
-                float min = (Math.min(u6bVar.o, 3.5f) * (f6 / f3)) + this.r;
-                this.r = min;
-                canvas.scale((float) Math.cos(min * 3.141592653589793d), 1.0f, 0.0f, 0.0f);
-            }
-            dqc dqcVar = u6bVar.l;
-            Paint paint = dqcVar != null ? (Paint) dqcVar.a(Integer.valueOf(this.b)) : u6bVar.i;
-            if (u6bVar.M) {
-                f4 = f6;
-                long j3 = this.o;
-                float i5 = 1.0f - Utilities.i((j - j3) / Math.max(1L, this.a - j3), 1.0f, 0.0f);
-                f5 = m0c.z((float) Math.sin((j * 0.011f) + this.p), 0.28f, 0.72f, m0c.B(i5, f2, 3.0f, i5 * i5));
-                i4 = 0.0f;
-            } else {
-                f4 = f6;
-                f5 = 1.0f;
-            }
-            float f9 = 1.0f - i4;
-            paint.setAlpha((int) m0c.C(this.m, f9, f, f5));
-            Bitmap bitmap = u6bVar.d[this.l];
-            if (u6bVar.m) {
-                float f10 = this.c * f9 * f * this.q * (u6bVar.M ? 0.75f + (f5 * 0.25f) : 1.0f);
-                canvas.scale(f10, f10);
-            }
-            canvas.drawBitmap(bitmap, -(bitmap.getWidth() >> 1), -(bitmap.getHeight() >> 1), paint);
-            canvas.restore();
-        } else {
-            f4 = f6;
-            f3 = 1000.0f;
-        }
-        if (u6bVar.g) {
-            return;
-        }
-        float M = (f4 / 660.0f) * bm.M(4.0f);
-        boolean z2 = u6bVar.f[this.l];
-        float f11 = u6bVar.o;
-        float min2 = z2 ? Math.min(f11, 3.5f) * 4.0f * M : M * f11;
-        if (u6bVar.M) {
-            long j4 = this.o;
-            float i6 = 1.0f - Utilities.i((j - j4) / Math.max(1L, this.a - j4), 1.0f, 0.0f);
-            min2 *= (2.2f * i6 * i6) + 0.15f;
-            this.e = nu9.x(f4, f3, bm.M(5.0f), this.e);
-        }
-        this.d = (this.j * min2) + this.d;
-        this.e = (this.k * min2) + this.e;
-        float f12 = this.q;
-        if (f12 != 1.0f) {
-            float f13 = (f4 / 200.0f) + f12;
-            this.q = f13;
-            if (f13 > 1.0f) {
-                this.q = 1.0f;
-            }
-        }
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        t6b t6bVar = new t6b(this.n, x13Var);
+        t6bVar.h = obj;
+        return t6bVar;
     }
 
-    public final void b(long j) {
-        cid cidVar;
-        int abs;
-        float f;
-        float f2;
-        float f3;
-        cid cidVar2;
+    @Override // q15
+    public final Object invoke(Object obj, Object obj2) {
+        return ((t6b) create((xqa) obj, (x13) obj2)).invokeSuspend(nuc.a);
+    }
+
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        byte b;
         int i;
-        float f4;
-        float f5;
-        float f6;
-        u6b u6bVar = this.t;
-        int i2 = u6bVar.N;
-        ArrayList arrayList = u6bVar.n;
-        RectF rectF = u6bVar.a;
-        if (i2 == 28) {
-            cidVar = Utilities.c;
-            if (cidVar.nextFloat() < 0.13f) {
-                this.l = 0;
-                abs = 0;
-            } else {
-                abs = (int) Math.floor((r7 * (u6bVar.d.length - 2)) + 1.0f);
-                this.l = abs;
-            }
+        int i2;
+        ArrayList arrayList;
+        Iterator it;
+        int i3;
+        int i4;
+        int i5;
+        g4a g4aVar;
+        xqa xqaVar = (xqa) this.h;
+        byte b2 = this.f;
+        boolean z = true;
+        t23 t23Var = t23.a;
+        if (b2 == 0) {
+            b = 1;
+            jmf.b(obj);
+            i = 0;
+            i2 = 0;
+            arrayList = new ArrayList(20);
+            it = this.n;
+            i3 = 20;
         } else {
-            cidVar = Utilities.c;
-            abs = Math.abs(((int) cidVar.nextLong()) % u6bVar.d.length);
-            this.l = abs;
-        }
-        this.a = cidVar.nextInt(u6bVar.y * (u6bVar.f[abs] ? (short) 3 : (short) 1)) + u6bVar.x + j;
-        this.o = j;
-        this.p = cidVar.nextFloat() * 6.28f;
-        float f7 = 0.0f;
-        this.n = 0.0f;
-        float f8 = 0.6f;
-        if (u6bVar.m) {
-            this.c = (cidVar.nextFloat() * 0.6f) + 0.4f;
-        }
-        if (u6bVar.B) {
-            float abs2 = Math.abs(((int) cidVar.nextLong()) % rectF.width()) + rectF.left;
-            float abs3 = Math.abs(((int) cidVar.nextLong()) % rectF.height()) + rectF.top;
-            float f9 = 0.0f;
-            int i3 = 0;
-            while (i3 < 10) {
-                float f10 = rectF.left;
-                cid cidVar3 = Utilities.c;
-                float f11 = f7;
-                int i4 = i3;
-                float abs4 = Math.abs(((int) cidVar3.nextLong()) % rectF.width()) + f10;
-                float abs5 = Math.abs(((int) cidVar3.nextLong()) % rectF.height()) + rectF.top;
-                float f12 = 2.1474836E9f;
-                int i5 = 0;
-                while (i5 < arrayList.size()) {
-                    if (u6bVar.h) {
-                        f5 = ((t6b) arrayList.get(i5)).f - abs4;
-                        f4 = f8;
-                        f6 = ((t6b) arrayList.get(i5)).g;
+            if (b2 != 1) {
+                if (b2 != 2) {
+                    if (b2 == 3) {
+                        i4 = this.e;
+                        int i6 = this.d;
+                        Iterator it2 = this.c;
+                        g4a g4aVar2 = (g4a) this.b;
+                        jmf.b(obj);
+                        g4aVar2.g();
+                        while (true) {
+                            int i7 = g4aVar2.b;
+                            Object[] objArr = g4aVar2.a;
+                            if (!it2.hasNext()) {
+                                i5 = i6;
+                                g4aVar = g4aVar2;
+                                break;
+                            }
+                            Object next = it2.next();
+                            boolean z2 = z;
+                            if (g4aVar2.c() == i7) {
+                                w5c.h("ring buffer is full");
+                                return null;
+                            }
+                            int i8 = g4aVar2.c;
+                            int i9 = g4aVar2.d;
+                            objArr[(i8 + i9) % i7] = next;
+                            g4aVar2.d = i9 + 1;
+                            if (g4aVar2.c() == i7) {
+                                if (g4aVar2.d >= 20) {
+                                    ArrayList arrayList2 = new ArrayList(g4aVar2);
+                                    this.h = xqaVar;
+                                    this.b = g4aVar2;
+                                    this.c = it2;
+                                    this.d = i6;
+                                    this.e = i4;
+                                    this.f = (byte) 3;
+                                    xqaVar.c(arrayList2, this);
+                                    return t23Var;
+                                }
+                                int i10 = i7 + (i7 >> 1) + 1;
+                                if (i10 > 20) {
+                                    i10 = 20;
+                                }
+                                g4aVar2 = new g4a(g4aVar2.d, g4aVar2.c == 0 ? Arrays.copyOf(objArr, i10) : g4aVar2.toArray(new Object[i10]));
+                            }
+                            z = z2;
+                        }
+                    } else if (b2 == 4) {
+                        i4 = this.e;
+                        i5 = this.d;
+                        g4aVar = (g4a) this.b;
+                        jmf.b(obj);
+                        g4aVar.g();
                     } else {
-                        f4 = f8;
-                        f5 = ((t6b) arrayList.get(i5)).d - abs4;
-                        f6 = ((t6b) arrayList.get(i5)).e;
+                        if (b2 != 5) {
+                            w5c.h("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
                     }
-                    float f13 = f6 - abs5;
-                    float f14 = (f13 * f13) + (f5 * f5);
-                    if (f14 < f12) {
-                        f12 = f14;
+                    if (g4aVar.d > 20) {
+                        ArrayList arrayList3 = new ArrayList(g4aVar);
+                        this.h = xqaVar;
+                        this.b = g4aVar;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 4;
+                        xqaVar.c(arrayList3, this);
+                        return t23Var;
                     }
-                    i5++;
-                    f8 = f4;
+                    if (!g4aVar.isEmpty()) {
+                        this.h = null;
+                        this.b = null;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 5;
+                        xqaVar.c(g4aVar, this);
+                        return t23Var;
+                    }
+                    return nuc.a;
                 }
-                float f15 = f8;
-                if (f12 > f9) {
-                    abs2 = abs4;
-                    f9 = f12;
-                    abs3 = abs5;
-                }
-                i3 = i4 + 1;
-                f7 = f11;
-                f8 = f15;
+                jmf.b(obj);
+                return nuc.a;
             }
-            f = f7;
-            f2 = f8;
-            this.d = abs2;
-            this.e = abs3;
-        } else {
-            f = 0.0f;
-            f2 = 0.6f;
-            if (u6bVar.I) {
-                float width = rectF.width();
-                float f16 = u6bVar.j;
-                float z = ho4.z(width, f16, Math.abs(((int) cidVar.nextLong()) % 1000) / 1000.0f, f16);
-                float abs6 = Math.abs(((int) cidVar.nextLong()) % 360);
-                if (!u6bVar.f[this.l] || this.s) {
-                    f3 = 0.0f;
-                } else {
-                    z = Math.min(z, bm.M(10.0f));
-                    f3 = bm.M(30.0f) + 0.0f;
-                }
-                double d = z;
-                double d2 = abs6;
-                this.d = rectF.centerX() + 0.0f + ((float) (Math.sin(Math.toRadians(d2)) * d));
-                this.e = rectF.centerY() + f3 + u6bVar.k + ((float) (Math.cos(Math.toRadians(d2)) * d));
+            b = 1;
+            i = this.e;
+            int i11 = this.d;
+            Iterator it3 = this.c;
+            jmf.b(obj);
+            arrayList = new ArrayList(20);
+            it = it3;
+            i3 = i11;
+            i2 = i;
+        }
+        while (it.hasNext()) {
+            Object next2 = it.next();
+            if (i > 0) {
+                i--;
             } else {
-                this.d = Math.abs(((int) cidVar.nextLong()) % rectF.width()) + rectF.left;
-                this.e = Math.abs(((int) cidVar.nextLong()) % rectF.height()) + rectF.top;
+                arrayList.add(next2);
+                if (arrayList.size() == 20) {
+                    this.h = xqaVar;
+                    this.b = arrayList;
+                    this.c = it;
+                    this.d = i3;
+                    this.e = i2;
+                    this.f = b;
+                    xqaVar.c(arrayList, this);
+                    return t23Var;
+                }
             }
         }
-        if (u6bVar.f[this.l]) {
-            this.r = Math.abs(Utilities.c.nextFloat() * 2.0f);
+        if (!arrayList.isEmpty()) {
+            this.h = null;
+            this.b = null;
+            this.c = null;
+            this.d = i3;
+            this.e = i2;
+            this.f = (byte) 2;
+            xqaVar.c(arrayList, this);
+            return t23Var;
         }
-        double radians = u6bVar.f[this.l] ? Math.toRadians(280.0f - (Utilities.c.nextFloat() * 200.0f)) : u6bVar.h ? Utilities.c.nextDouble() * 3.141592653589793d * 2.0d : Math.atan2(this.e - (rectF.centerY() + u6bVar.k), this.d - (rectF.centerX() + f));
-        this.j = (float) Math.cos(radians);
-        this.k = (float) Math.sin(radians);
-        if (u6bVar.e[this.l]) {
-            cidVar2 = Utilities.c;
-            this.m = (int) (((cidVar2.nextInt(50) + 50) / 100.0f) * 120.0f);
-        } else {
-            cidVar2 = Utilities.c;
-            this.m = (int) (((cidVar2.nextInt(50) + 50) / 100.0f) * 255.0f);
-        }
-        int i6 = u6bVar.N;
-        if ((i6 == 6 && ((i = this.l) == 1 || i == 2)) || i6 == 9 || i6 == 3 || i6 == 7 || i6 == 24 || i6 == 11 || i6 == 22 || i6 == 4) {
-            this.n = (int) (((((int) cidVar2.nextLong()) % 100) / 100.0f) * 45.0f);
-        }
-        if (u6bVar.N != 101) {
-            this.q = f;
-        }
-        if (u6bVar.h) {
-            float min = (Math.min(rectF.width(), rectF.height()) * ((cidVar2.nextFloat() * 1.2f) + f2)) / 2.0f;
-            float cos = (((float) Math.cos(radians)) * min) + rectF.centerX() + 0.0f;
-            this.d = cos;
-            this.f = cos;
-            float sin = (((float) Math.sin(radians)) * min) + rectF.centerY() + u6bVar.k;
-            this.e = sin;
-            this.g = sin;
-        }
-        this.s = false;
+        return nuc.a;
     }
 }

@@ -1,22 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class x74 extends y74 {
-    public final p5c c;
-
-    public x74(long j, p5c p5cVar) {
-        super(j);
-        this.c = p5cVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
-    }
-
-    @Override // y74
-    public final String toString() {
-        return super.toString() + this.c;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface x74 {
 }

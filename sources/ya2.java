@@ -1,52 +1,93 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ya2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eb2 b;
+public final class ya2 extends to9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public String e;
+    public final /* synthetic */ ab2 f;
 
-    public /* synthetic */ ya2(eb2 eb2Var, byte b) {
-        this.a = b;
-        this.b = eb2Var;
+    public ya2(ab2 ab2Var, Context context) {
+        this.f = ab2Var;
+        this.c = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 0:
-                eb2Var.l0();
-                break;
-            case 1:
-                eb2Var.b.dismiss();
-                eb2Var.finishFragment();
-                break;
-            case 2:
-                eb2Var.k0();
-                break;
-            case 3:
-                eb2Var.e.setImageDrawable(eb2Var.r);
-                eb2Var.d0.o(R.drawable.msg_addphoto, wi6.M0(2131752168, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = eb2Var.E0;
-                if (user != null) {
-                    user.photo = null;
-                    eb2Var.getMessagesController().l4(eb2Var.E0, true, false);
-                }
-                eb2Var.Q0 = true;
-                if (eb2Var.T0 == null) {
-                    eb2Var.T0 = new cd9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
-                }
-                eb2Var.d0.e.setTranslationX(-bm.M(8.0f));
-                eb2Var.d0.e.setAnimation(eb2Var.T0);
-                break;
-            default:
-                eb2Var.O.setChecked(eb2Var.y0.autotranslation);
-                break;
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return vp9Var.f == 0;
+    }
+
+    @Override // zo9
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
         }
+        return i == b() - 1 ? 2 : 0;
+    }
+
+    @Override // zo9
+    public final void f() {
+        super.f();
+        this.f.d0();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
+    @Override // zo9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(vp9 vp9Var, int i) {
+        Object obj;
+        if (vp9Var.f != 0) {
+            return;
+        }
+        qi9 qi9Var = (qi9) vp9Var.a;
+        boolean z = i != b() + (-2);
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                obj = arrayList.get(i2);
+                if (obj instanceof ui9) {
+                    return;
+                }
+                ui9 ui9Var = (ui9) obj;
+                qi9Var.a(ui9Var, this.e, z);
+                qi9Var.d.a(this.f.Q.contains(Integer.valueOf(ui9Var.a)), false);
+                return;
+            }
+        }
+        obj = null;
+        if (obj instanceof ui9) {
+        }
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View qi9Var;
+        Context context = this.c;
+        if (i == 0) {
+            qi9Var = new qi9(this.f.c, context, false);
+        } else if (i != 1) {
+            qi9Var = new View(context);
+            qi9Var.setTag(-33024);
+        } else {
+            qi9Var = new View(context);
+            qi9Var.setLayoutParams(new hp9(-1, cn.M(56.0f)));
+            qi9Var.setTag(-33024);
+        }
+        return new eo9(qi9Var);
     }
 }

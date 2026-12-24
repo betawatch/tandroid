@@ -1,30 +1,152 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hd implements um0, vd {
-    public final /* synthetic */ de a;
+public final class hd extends FrameLayout {
+    public final h8c a;
+    public final yg0 b;
+    public final le0 c;
+    public final pn d;
+    public final TextView e;
+    public final TextView f;
+    public final ImageView h;
+    public final ImageView n;
+    public boolean r;
 
-    public /* synthetic */ hd(de deVar) {
-        this.a = deVar;
-    }
-
-    @Override // um0
-    public final int m(k0c k0cVar, boolean z) {
-        de deVar = this.a;
-        ce ceVar = deVar.g1;
-        return fp2.l(p0c.p1(deVar.B0, deVar.S0), fp2.p(-16777216, (int) ((ceVar != null ? ceVar.h() : deVar.O0) * 255.0f)));
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        de deVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = deVar2.K;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(deVar2);
+    public hd(int i, h8c h8cVar, Context context) {
+        super(context);
+        le0 le0Var = new le0((h8c) null);
+        this.c = le0Var;
+        this.a = h8cVar;
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(8.0f));
+        le0Var.r = cn.M(8.0f);
+        addView(yg0Var, mgf.d(28, 28.0f, (xo6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
+        pn pnVar = new pn(cn.M(28.0f), 7, yg0Var, false);
+        this.d = pnVar;
+        pnVar.y = Integer.valueOf(i);
+        LinearLayout j = dg9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(l8c.u0(l8c.A6, h8cVar));
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity(xo6.a0 ? 5 : 3);
+        j.addView(textView, mgf.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTextColor(l8c.u0(l8c.s6, h8cVar));
+        textView2.setSingleLine();
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity(xo6.a0 ? 5 : 3);
+        j.addView(textView2, mgf.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        boolean z = xo6.a0;
+        addView(j, mgf.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.h = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.checkbig);
+        int u0 = l8c.u0(l8c.vi, h8cVar);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
+        addView(imageView, mgf.d(24, 24.0f, (xo6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.n = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        imageView2.setColorFilter(new PorterDuffColorFilter(l8c.u0(l8c.g6, h8cVar), mode));
+        if (xo6.a0) {
+            imageView2.setScaleX(-1.0f);
         }
-        deVar2.dismiss();
+        addView(imageView2, mgf.d(24, 24.0f, (xo6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        setWillNotDraw(false);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0061  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x006b  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0063  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(TL_agent.agentProvider agentprovider, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        if (agentprovider != null) {
+            str = agentprovider.title;
+        }
+        String str2 = str;
+        this.e.setText(str2);
+        TextView textView = this.f;
+        if (agentprovider == null) {
+            textView.setText("");
+        } else if (z || !agentprovider.models_searchable) {
+            textView.setText(agentprovider.vendor);
+        } else {
+            textView.setText(xo6.M0(2131754274, null));
+        }
+        yg0 yg0Var = this.b;
+        pn pnVar = this.d;
+        if (agentprovider != null && (agentprovider.flags & 2) != 0) {
+            long j = agentprovider.icon_emoji_id;
+            if (j != 0) {
+                pnVar.j(j, false);
+                yg0Var.setImageDrawable(pnVar);
+                this.h.setVisibility(!z2 ? 0 : 8);
+                this.n.setVisibility(z3 ? 0 : 8);
+                this.r = z4;
+                invalidate();
+            }
+        }
+        pnVar.i(null, false);
+        long hashCode = str2 != null ? str2.hashCode() : 0L;
+        le0 le0Var = this.c;
+        le0Var.j(hashCode, str2, null, null);
+        yg0Var.setImageDrawable(le0Var);
+        this.h.setVisibility(!z2 ? 0 : 8);
+        this.n.setVisibility(z3 ? 0 : 8);
+        this.r = z4;
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.b();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.drawLine(xo6.a0 ? 0.0f : cn.M(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(61.0f) : 0), getMeasuredHeight() - 1, l8c.V0(this.a));
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(60.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
     }
 }

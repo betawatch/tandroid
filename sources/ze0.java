@@ -1,103 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.ComponentCallbacks2;
-import android.content.res.Configuration;
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ze0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
-    public static final ze0 e = new ze0();
-    public final AtomicBoolean a = new AtomicBoolean();
-    public final AtomicBoolean b = new AtomicBoolean();
-    public final ArrayList c = new ArrayList();
-    public boolean d = false;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ze0 extends ue0 {
+    @Override // ue0
+    public final void a() {
+        pq7.v1(hwc.w0).s3(this.d, (TLRPC.User) this.c, false);
+    }
 
-    public static void b(Application application) {
-        ze0 ze0Var = e;
-        synchronized (ze0Var) {
-            if (!ze0Var.d) {
-                application.registerActivityLifecycleCallbacks(ze0Var);
-                application.registerComponentCallbacks(ze0Var);
-                ze0Var.d = true;
+    @Override // ue0
+    public final void b(Object... objArr) {
+        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
+            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
+            boolean z = this.g;
+            if (z) {
+                if (z) {
+                    this.g = false;
+                    this.b.n(this.a, this.e);
+                }
+                this.f.accept(userFull);
             }
         }
-    }
-
-    public final void a(ye0 ye0Var) {
-        synchronized (e) {
-            this.c.add(ye0Var);
-        }
-    }
-
-    public final void c(boolean z) {
-        synchronized (e) {
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((ye0) obj).a(z);
-            }
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        boolean compareAndSet = this.a.compareAndSet(true, false);
-        this.b.set(true);
-        if (compareAndSet) {
-            c(false);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        boolean compareAndSet = this.a.compareAndSet(true, false);
-        this.b.set(true);
-        if (compareAndSet) {
-            c(false);
-        }
-    }
-
-    @Override // android.content.ComponentCallbacks2
-    public final void onTrimMemory(int i) {
-        if (i == 20 && this.a.compareAndSet(false, true)) {
-            this.b.set(true);
-            c(true);
-        }
-    }
-
-    @Override // android.content.ComponentCallbacks
-    public final void onLowMemory() {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override // android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

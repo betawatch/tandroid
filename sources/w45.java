@@ -1,23 +1,11 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class w45 extends Exception {
+    public static final /* synthetic */ int a = 0;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class w45 {
-    public final View a;
-    public final n45 b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public boolean h;
-    public boolean i;
-
-    public w45(View view, n45 n45Var) {
-        this.a = view;
-        this.b = n45Var;
+    public w45(CharSequence charSequence, String str) {
+        super(charSequence != null ? charSequence.toString() : null);
     }
 }

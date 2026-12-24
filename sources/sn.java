@@ -1,56 +1,104 @@
 // default package
 
+import android.graphics.Rect;
 import java.util.ArrayList;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sn extends ro4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class sn {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public long i;
+    public boolean j;
+    public float k;
+    public final /* synthetic */ tn l;
 
-    public /* synthetic */ sn(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public sn(tn tnVar) {
+        this.l = tnVar;
     }
 
-    @Override // ro4
-    public final float a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
-                if (intValue < arrayList.size()) {
-                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
+    public final void a() {
+        long j;
+        tn tnVar = this.l;
+        boolean z = tnVar.f;
+        ArrayList arrayList = tnVar.c;
+        Rect rect = tnVar.b;
+        float f = 0.0f;
+        this.h = 0.0f;
+        float b = b();
+        float c = c();
+        for (int i = 0; i < 20; i++) {
+            float b2 = b();
+            float c2 = c();
+            float f2 = 2.1474836E9f;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                float f3 = ((sn) arrayList.get(i2)).c - b2;
+                float f4 = ((sn) arrayList.get(i2)).d - c2;
+                float f5 = (f4 * f4) + (f3 * f3);
+                if (f5 < f2) {
+                    f2 = f5;
                 }
-                return 0.0f;
-            default:
-                return ((to4) obj2).a;
+            }
+            if (f2 > f) {
+                b = b2;
+                c = c2;
+                f = f2;
+            }
         }
+        float f6 = z ? 0.8f : 0.5f;
+        this.c = b;
+        if (b > rect.width() * f6) {
+            this.a = rect.width() * f6;
+        } else {
+            float width = rect.width() * f6;
+            this.a = width;
+            if (this.c > width) {
+                this.c = width - 0.1f;
+            }
+        }
+        float height = rect.height() * 0.1f;
+        srd srdVar = Utilities.c;
+        this.b = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, height, rect.height() * 0.45f);
+        if (z) {
+            float B = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B;
+            this.g = (((Math.abs(((int) srdVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.e = rect.height() + this.f;
+            j = Math.abs(((int) srdVar.nextLong()) % 600) + 1000;
+            this.i = j;
+        } else {
+            float B2 = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B2;
+            this.g = (((Math.abs(((int) srdVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.d = c;
+            this.e = c + rect.height();
+            j = 1800;
+            this.i = 1800L;
+        }
+        this.i = (long) (j / 1.75f);
+        this.j = srdVar.nextBoolean();
+        this.k = ((((int) srdVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
-    @Override // ro4
-    public final void b(Object obj, float f) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
-                ArrayList arrayList = animatedPhoneNumberEditText.X1;
-                if (intValue < arrayList.size()) {
-                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
-                    animatedPhoneNumberEditText.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((to4) obj2).a = f;
-                break;
+    public final float b() {
+        tn tnVar = this.l;
+        boolean z = tnVar.f;
+        Rect rect = tnVar.b;
+        if (!z) {
+            return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
         }
+        return y50.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, rect.width() * 1.5f, rect.width() * (-0.25f));
+    }
+
+    public final float c() {
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
     }
 }

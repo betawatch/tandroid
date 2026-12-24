@@ -1,11 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import j$.util.function.IntConsumer$-CC;
+import java.lang.ref.WeakReference;
+import java.util.function.IntConsumer;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zd4 {
-    public final String a;
+    public final WeakReference a;
+    public final xd4 b;
+    public final /* synthetic */ ae4 c;
 
-    public zd4(String str) {
-        this.a = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [java.util.function.IntConsumer, xd4] */
+    public zd4(ae4 ae4Var, Context context) {
+        this.c = ae4Var;
+        this.a = new WeakReference(context);
+        ?? r0 = new IntConsumer() { // from class: xd4
+            @Override // java.util.function.IntConsumer
+            public final void accept(int i) {
+                ae4 ae4Var2 = zd4.this.c;
+                if (ae4Var2.i0) {
+                    return;
+                }
+                ae4Var2.n1(1, 19, Integer.valueOf(i));
+            }
+
+            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+                return IntConsumer$-CC.$default$andThen(this, intConsumer);
+            }
+        };
+        this.b = r0;
+        context.registerDeviceIdChangeListener(new yd4(ae4Var.v.a(ae4Var.t, null), (byte) 0), r0);
+    }
+
+    public final void a() {
+        Context context = (Context) this.a.get();
+        if (context == null) {
+            return;
+        }
+        context.unregisterDeviceIdChangeListener(this.b);
     }
 }

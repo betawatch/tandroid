@@ -1,34 +1,35 @@
 // default package
 
-import android.text.TextUtils;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sy1 implements ph9 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final /* synthetic */ class sy1 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public sy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public /* synthetic */ sy1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // ph9
-    public final void e(int i, View view) {
-        if (view instanceof jq0) {
-            String command = ((jq0) view).getCommand();
-            if (TextUtils.isEmpty(command)) {
-                return;
-            }
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            if (chatActivityEnterView.c()) {
-                dk.I(chatActivityEnterView.D3, chatActivityEnterView.F3, new n11(this, command, (byte) 21), chatActivityEnterView.K4);
-                return;
-            }
-            zv1 zv1Var = chatActivityEnterView.E3;
-            if (zv1Var == null || !zv1Var.p5(view)) {
-                dk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new nx1(this, command, (byte) 1));
-            }
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                w02 w02Var = chatActivityEnterView.I0;
+                if (w02Var != null && w02Var.length() > 0) {
+                    break;
+                }
+                break;
+            default:
+                float f2 = ChatActivityEnterView.s9;
+                break;
         }
+        return chatActivityEnterView.q1(view);
     }
 }

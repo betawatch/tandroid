@@ -1,15 +1,18 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public interface fj9 {
-    void U(View view, boolean z);
-
-    void e(boolean z);
-
-    boolean e0(int i);
-
-    boolean g(int i);
+public final class fj9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public int i;
+    public w6c j;
+    public float k;
+    public float l;
 }

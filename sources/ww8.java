@@ -1,38 +1,23 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ww8 extends ImageView {
-    public final byte a;
-    public final /* synthetic */ yw8 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ww8 implements c1d {
+    public static final vzb a = eof.a(new f70((byte) 6));
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ww8(yw8 yw8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = yw8Var;
-        this.a = i;
-        setBackground(p0c.d0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new lb(this, i, (byte) 5));
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(40.0f), bm.M(40.0f));
+    @Override // c1d
+    public final e1d a(Context context, tq2 tq2Var, boolean z, pl2 pl2Var) {
+        try {
+            Class cls = (Class) a.get();
+            Object newInstance = cls.getConstructor(null).newInstance(null);
+            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
+            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
+            invoke.getClass();
+            return ((c1d) invoke).a(context, tq2Var, z, pl2Var);
+        } catch (Exception e) {
+            throw new v0d(e);
+        }
     }
 }

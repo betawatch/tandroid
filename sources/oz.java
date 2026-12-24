@@ -1,81 +1,74 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class oz implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public pz c;
+public final class oz implements el3 {
+    public final char a;
 
-    public final Object clone() {
-        try {
-            return (oz) super.clone();
-        } catch (CloneNotSupportedException e) {
-            cub.c(e);
-            return null;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public oz(byte b) {
+        this('*');
+        switch (b) {
+            case 1:
+                this('_');
+                break;
+            default:
+                break;
         }
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // el3
+    public final void a(a5c a5cVar, a5c a5cVar2, int i) {
+        String.valueOf(this.a);
+        q94 q94Var = i == 1 ? new q94((byte) 0) : new q94((byte) 3);
+        lw6 lw6Var = (lw6) a5cVar.f;
+        while (lw6Var != null && lw6Var != a5cVar2) {
+            lw6 lw6Var2 = (lw6) lw6Var.f;
+            q94Var.b(lw6Var);
+            lw6Var = lw6Var2;
         }
-        if (obj != null && oz.class == obj.getClass()) {
-            oz ozVar = (oz) obj;
-            String str = this.a;
-            String str2 = ozVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = ozVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
+        q94Var.g();
+        lw6 lw6Var3 = (lw6) a5cVar.f;
+        q94Var.f = lw6Var3;
+        if (lw6Var3 != null) {
+            lw6Var3.e = q94Var;
         }
-        return false;
+        q94Var.e = a5cVar;
+        a5cVar.f = q94Var;
+        lw6 lw6Var4 = (lw6) a5cVar.b;
+        q94Var.b = lw6Var4;
+        if (((lw6) q94Var.f) == null) {
+            lw6Var4.d = q94Var;
+        }
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
+    @Override // el3
+    public final char b() {
         return this.a;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
+    @Override // el3
+    public final int c() {
+        return 1;
     }
 
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
+    @Override // el3
+    public final int d(dl3 dl3Var, dl3 dl3Var2) {
+        if (dl3Var.d || dl3Var2.c) {
+            int i = dl3Var2.h;
+            if (i % 3 != 0 && (dl3Var.h + i) % 3 == 0) {
+                return 0;
+            }
+        }
+        return (dl3Var.g < 2 || dl3Var2.g < 2) ? 1 : 2;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        pz pzVar = this.c;
-        String str3 = this.a;
-        int c = pzVar.c(str3);
-        String str4 = "";
-        if (c != -1 && (str = pzVar.c[c]) != null) {
-            str4 = str;
-        }
-        int c2 = pzVar.c(str3);
-        if (c2 != -1) {
-            pzVar.c[c2] = str2;
-        }
-        this.b = str2;
-        return str4;
+    @Override // el3
+    public final char e() {
+        return this.a;
+    }
+
+    public oz(char c) {
+        this.a = c;
     }
 }

@@ -1,34 +1,23 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ns1 extends ag2 {
-    public final /* synthetic */ zv1 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class ns1 extends o54 {
+    public final /* synthetic */ os1 P1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ns1(zv1 zv1Var, Context context) {
-        super(context);
-        this.f = zv1Var;
+    public ns1(os1 os1Var, e eVar, Activity activity, h8c h8cVar, ArrayList arrayList) {
+        super(eVar, activity, h8cVar, arrayList);
+        this.P1 = os1Var;
     }
 
-    @Override // ag2
-    public final void a(boolean z) {
-        zv1 zv1Var = this.f;
-        zv1Var.E5();
-        zv1Var.C5();
-        zv1Var.F5();
-        zv1Var.G5();
-        gt1 gt1Var = zv1Var.bc;
-        if (gt1Var != null) {
-            gt1Var.setTranslationY(zv1Var.X9 + getCurrentHeight());
-        }
-        if (!z) {
-            zv1Var.L7();
-        } else {
-            zv1Var.ha = true;
-            zv1Var.Uc();
-        }
+    @Override // o54, i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.p.E6(false, true, 0.0f);
     }
 }

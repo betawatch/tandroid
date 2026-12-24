@@ -1,176 +1,110 @@
 // default package
 
-import android.util.Pair;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jla implements Comparator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class jla extends FrameLayout implements e8c {
+    public int a;
+    public final h8c b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final ag0 f;
+    public final Paint h;
 
-    public /* synthetic */ jla(byte b) {
-        this.a = b;
+    public jla(Context context, h8c h8cVar) {
+        super(context);
+        this.h = new Paint(1);
+        this.b = h8cVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        j19.w(textView, 1, 20.0f);
+        textView.setGravity(xo6.a0 ? 5 : 3);
+        int i = l8c.d5;
+        n9c.X(textView, i, h8cVar);
+        boolean z = xo6.a0;
+        addView(textView, mgf.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ag0 ag0Var = new ag0(false);
+        this.f = ag0Var;
+        imageView.setImageDrawable(ag0Var);
+        int u0 = l8c.u0(i, h8cVar);
+        this.a = u0;
+        ag0Var.a(u0);
+        ag0Var.b(l8c.u0(i, h8cVar));
+        ag0Var.k = 220.0f;
+        addView(imageView, mgf.d(24, 24.0f, (xo6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new h29(this, (byte) 27));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x0192, code lost:
-    
-        if (r9 > r3) goto L90;
-     */
-    /* JADX WARN: Type inference failed for: r3v1, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r9v31, types: [boolean] */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return ((q90) ((r13) obj)).a.compareTo(((q90) ((r13) obj2)).a);
-            case 1:
-                long j = znc.h(((Integer) obj).intValue()).Z;
-                long j2 = znc.h(((Integer) obj2).intValue()).Z;
-                if (j > j2) {
-                    return 1;
-                }
-                return j < j2 ? -1 : 0;
-            case 2:
-                int i = ((ipa) obj).c;
-                int i2 = ((ipa) obj2).c;
-                if (i < i2) {
-                    return 1;
-                }
-                return i > i2 ? -1 : 0;
-            case 3:
-                gqa gqaVar = (gqa) obj;
-                gqa gqaVar2 = (gqa) obj2;
-                gqa gqaVar3 = hqa.y1;
-                long j3 = gqaVar3 == gqaVar ? -200000L : 0L;
-                if (!gqaVar.d) {
-                    j3 += 100000;
-                }
-                long j4 = gqaVar3 == gqaVar2 ? -200000L : 0L;
-                if (!gqaVar2.d) {
-                    j4 += 100000;
-                }
-                return Long.compare(gqaVar.b + j3, gqaVar2.b + j4);
-            case 4:
-                return ((kta) obj2).c - ((kta) obj).c;
-            case 5:
-                return ((xya) obj).a - ((xya) obj2).a;
-            case 6:
-                return Float.compare(((xya) obj).c, ((xya) obj2).c);
-            case 7:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 8:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 9:
-                return (int) (((rbb) obj2).d - ((rbb) obj).d);
-            case 10:
-                return (int) (((Long) obj2).longValue() - ((Long) obj).longValue());
-            case 11:
-                n0c n0cVar = (n0c) obj;
-                n0c n0cVar2 = (n0c) obj2;
-                if (!p0c.j1(n0cVar)) {
-                    if (!p0c.j1(n0cVar2)) {
-                        ?? r9 = n0cVar.z;
-                        ?? r3 = n0cVar2.z;
-                        if (r9 == r3) {
-                            int i3 = n0cVar.a;
-                            int i4 = n0cVar2.a;
-                            if (r9 != 0) {
-                                if (i3 <= i4) {
-                                    if (i3 >= i4) {
-                                        return 0;
-                                    }
-                                }
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                    return 0;
-                                }
-                            }
-                        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int u0 = l8c.u0(l8c.X6, this.b);
+        Paint paint = this.h;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, getHeight() - cn.i1(), getWidth(), getHeight(), paint);
+    }
+
+    public int getHeaderHeight() {
+        return cn.M(56.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), TLObject.FLAG_30));
+    }
+
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
+
+    public void setCloseImageVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
+        boolean z2 = xo6.a0;
+        this.d.setLayoutParams(mgf.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        ag0 ag0Var = this.f;
+        if (ag0Var != null) {
+            try {
+                int u0 = l8c.u0(l8c.d5, this.b);
+                if (u0 != this.a) {
+                    this.a = u0;
+                    ag0Var.a(u0);
+                    ag0Var.b(u0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
                     }
-                    return 1;
                 }
-                return -1;
-            case 12:
-                o0c o0cVar = (o0c) obj;
-                o0c o0cVar2 = (o0c) obj2;
-                if (o0cVar.b == null && o0cVar.d == null) {
-                    return -1;
-                }
-                if (o0cVar2.b == null && o0cVar2.d == null) {
-                    return 1;
-                }
-                return o0cVar.a.compareTo(o0cVar2.a);
-            case 13:
-                return Integer.compare(((o0c) obj).W, ((o0c) obj2).W);
-            case 14:
-                return String.valueOf(yef.c(((Integer) obj).intValue())).compareTo(String.valueOf(yef.c(((Integer) obj2).intValue())));
-            case 15:
-                i4c i4cVar = (i4c) obj;
-                i4c i4cVar2 = (i4c) obj2;
-                int i5 = i4cVar.a;
-                int i6 = i4cVar2.a;
-                return i5 != i6 ? Integer.compare(i5, i6) : Float.compare(i4cVar.b, i4cVar2.b);
-            case 16:
-                return Integer.compare(((i4c) obj2).a, ((i4c) obj).a);
-            case 17:
-                return (int) (((g5c) obj2).e - ((g5c) obj).e);
-            case 18:
-                return Long.compare(((TLRPC.PollAnswer) obj).shuffle_hash ^ Long.MIN_VALUE, ((TLRPC.PollAnswer) obj2).shuffle_hash ^ Long.MIN_VALUE);
-            case 19:
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj;
-                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) obj2;
-                boolean z = tL_forumTopic.hidden;
-                if (z == tL_forumTopic2.hidden) {
-                    boolean z2 = tL_forumTopic.pinned;
-                    boolean z3 = tL_forumTopic2.pinned;
-                    if (z2 == z3) {
-                        if (z2 && z3) {
-                            return tL_forumTopic.pinnedOrder - tL_forumTopic2.pinnedOrder;
-                        }
-                        TLRPC.Message message = tL_forumTopic2.topMessage;
-                        int i7 = message != null ? message.date : 0;
-                        TLRPC.Message message2 = tL_forumTopic.topMessage;
-                        return i7 - (message2 != null ? message2.date : 0);
-                    }
-                    if (z2) {
-                        return -1;
-                    }
-                } else if (z) {
-                    return -1;
-                }
-                return 1;
-            case 20:
-                long j5 = znc.h(((Integer) obj).intValue()).Z;
-                long j6 = znc.h(((Integer) obj2).intValue()).Z;
-                if (j5 > j6) {
-                    return 1;
-                }
-                return j5 < j6 ? -1 : 0;
-            case 21:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
-            case 22:
-                long j7 = znc.h(((Integer) obj).intValue()).Z;
-                long j8 = znc.h(((Integer) obj2).intValue()).Z;
-                if (j7 > j8) {
-                    return 1;
-                }
-                return j7 < j8 ? -1 : 0;
-            case 23:
-                return Integer.compare(((zdd) obj).a.b, ((zdd) obj2).a.b);
-            case 24:
-                return Long.compare(((ydd) obj).b, ((ydd) obj2).b);
-            default:
-                return Long.compare(((wed) obj2).A, ((wed) obj).A);
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
         }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

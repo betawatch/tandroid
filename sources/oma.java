@@ -1,30 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bna b;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public /* synthetic */ oma(bna bnaVar, byte b) {
-        this.a = b;
-        this.b = bnaVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class oma extends j5d {
+    public boolean A0;
+    public final /* synthetic */ tma B0;
+    public final /* synthetic */ tma C0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oma(tma tmaVar, Context context) {
+        super(context);
+        this.C0 = tmaVar;
+        this.B0 = tmaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bna bnaVar = this.b;
-        switch (b) {
-            case 0:
-                bnaVar.c0();
-                break;
-            case 1:
-                s11.u(bnaVar.getParentActivity(), wi6.M0(2131752110, null));
-                break;
-            default:
-                bnaVar.c.g3.O(true);
-                break;
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
         }
+        if (this.A0 && this.B0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (!this.A0 || this.B0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.C0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // j5d, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        tma tmaVar = this.C0;
+        currentTopOffset = tmaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = tmaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - tmaVar.d) > cn.M(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // j5d, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        tma tmaVar = this.C0;
+        currentTopOffset = tmaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = tmaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - tmaVar.d) > cn.M(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

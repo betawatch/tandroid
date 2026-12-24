@@ -1,46 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ws4 implements wec {
-    public final wec a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public ws4(wec wecVar) {
-        this.a = wecVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ws4 extends View {
+    public final /* synthetic */ byte a;
+    public final byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public ws4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                break;
+            default:
+                this.b = i;
+                break;
+        }
     }
 
-    @Override // wec
-    public void a(long j, int i, int i2, int i3, vec vecVar) {
-        this.a.a(j, i, i2, i3, vecVar);
-    }
-
-    @Override // wec
-    public void b(m88 m88Var, int i, int i2) {
-        this.a.b(m88Var, i, i2);
-    }
-
-    @Override // wec
-    public int c(p93 p93Var, int i, boolean z) {
-        return this.a.c(p93Var, i, z);
-    }
-
-    @Override // wec
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override // wec
-    public void e(int i, m88 m88Var) {
-        this.a.e(i, m88Var);
-    }
-
-    @Override // wec
-    public int f(p93 p93Var, int i, boolean z) {
-        return this.a.f(p93Var, i, z);
-    }
-
-    @Override // wec
-    public void g(is4 is4Var) {
-        this.a.g(is4Var);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(this.b), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(this.b), TLObject.FLAG_30));
+                break;
+        }
     }
 }

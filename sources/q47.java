@@ -1,61 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class q47 {
-    public final MediaSession a;
-    public final p47 b;
-    public final z47 c;
-    public final Bundle e;
-    public fq8 g;
-    public ArrayList h;
-    public z07 i;
-    public byte j;
-    public int k;
-    public n47 l;
-    public a67 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+public final /* synthetic */ class q47 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u57 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    public q47(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        p47 p47Var = new p47(this);
-        this.b = p47Var;
-        this.c = new z47(a.getSessionToken(), p47Var);
-        this.e = bundle;
-        a.setFlags(3);
+    public /* synthetic */ q47(u57 u57Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = u57Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final n47 b() {
-        n47 n47Var;
-        synchronized (this.d) {
-            n47Var = this.l;
-        }
-        return n47Var;
-    }
-
-    public a67 c() {
-        a67 a67Var;
-        synchronized (this.d) {
-            a67Var = this.m;
-        }
-        return a67Var;
-    }
-
-    public void d(a67 a67Var) {
-        synchronized (this.d) {
-            this.m = a67Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        u57 u57Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new q47(u57Var, arrayList, str, (byte) 2));
+                break;
+            case 1:
+                u57Var.c(str, arrayList);
+                break;
+            default:
+                u57Var.c(str, arrayList);
+                break;
         }
     }
 }

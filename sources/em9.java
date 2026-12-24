@@ -1,44 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class em9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ j41 c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ k0c e;
+public final class em9 extends oja {
+    public final /* synthetic */ gm9 e;
 
-    public /* synthetic */ em9(Runnable runnable, j41 j41Var, Context context, k0c k0cVar, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j41Var;
-        this.d = context;
-        this.e = k0cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public em9(gm9 gm9Var, dm9 dm9Var) {
+        super(dm9Var);
+        this.e = gm9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k0c k0cVar = this.e;
-        Context context = this.d;
-        j41 j41Var = this.c;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                j41Var.c(bm.R2(wi6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 10), k0cVar)).j();
-                break;
-            case 1:
-                runnable.run();
-                j41Var.c(bm.R2(wi6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 12), k0cVar)).j();
-                break;
-            default:
-                runnable.run();
-                j41Var.c(bm.R2(wi6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 13), k0cVar)).j();
-                break;
-        }
+    @Override // oja, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

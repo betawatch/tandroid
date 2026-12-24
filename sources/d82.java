@@ -1,139 +1,66 @@
 // default package
 
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class d82 implements o44 {
-    public final /* synthetic */ cqc a;
-    public final /* synthetic */ l51 b;
+public final class d82 extends lp9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h82 b;
 
-    public d82(cqc cqcVar, l51 l51Var) {
-        this.a = cqcVar;
-        this.b = l51Var;
+    public /* synthetic */ d82(h82 h82Var, byte b) {
+        this.a = b;
+        this.b = h82Var;
     }
 
-    @Override // o44
-    public final boolean A() {
-        return false;
+    @Override // lp9
+    public final void a(RecyclerView recyclerView, int i) {
+        eo9 eo9Var;
+        byte b = this.a;
+        h82 h82Var = this.b;
+        switch (b) {
+            case 0:
+                ew ewVar = h82Var.j0;
+                a52 a52Var = h82Var.d;
+                boolean z = i != 0;
+                h82Var.f0 = z;
+                if (!z && h82Var.d0 != null) {
+                    h82Var.d0 = null;
+                }
+                if (i == 0) {
+                    int p0 = a52Var.p0();
+                    int i2 = a52Var.s;
+                    if (((a52Var.i3.b[0] - i2) - p0) + i2 < a52Var.N0() && (eo9Var = (eo9) ewVar.N(0)) != null) {
+                        View view = eo9Var.a;
+                        if (view.getTop() > 0) {
+                            ewVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (i == 1 && h82Var.x0 && h82Var.y0) {
+                    a52 a52Var2 = h82Var.d;
+                    a52Var2.j(a52Var2.getCurrentFocus());
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // o44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // o44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // o44
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // o44
-    public final int f() {
-        return 0;
-    }
-
-    @Override // o44
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // o44
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // o44
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // o44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // o44
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new wr8(null, document));
-        this.b.V(true);
-    }
-
-    @Override // o44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, bc7 bc7Var, boolean z, int i) {
-        this.a.a(new wr8(obj, document));
-        this.b.V(true);
-    }
-
-    @Override // o44
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // o44
-    public final void n() {
-    }
-
-    @Override // o44
-    public final void p() {
-    }
-
-    @Override // o44
-    public final void t() {
-    }
-
-    @Override // o44
-    public final void v() {
-    }
-
-    @Override // o44
-    public final void g(djc djcVar) {
-    }
-
-    @Override // o44
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // o44
-    public final void j(int i) {
-    }
-
-    @Override // o44
-    public final void m(String str) {
-    }
-
-    @Override // o44
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // o44
-    public final void r(int i) {
-    }
-
-    @Override // o44
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // o44
-    public final void y(long j) {
-    }
-
-    @Override // o44
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // o44
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // o44
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                h82 h82Var = this.b;
+                h82Var.x0();
+                if (h82Var.d0 != null) {
+                    h82Var.e0 += i2;
+                }
+                h82Var.d.q1(h82Var, i2);
+                break;
+        }
     }
 }

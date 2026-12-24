@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class k33 extends l33 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k33(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                break;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
-            default:
-                break;
-        }
+import android.view.View;
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k33 implements pz4, x78 {
+    public final /* synthetic */ p33 a;
+
+    public /* synthetic */ k33(p33 p33Var) {
+        this.a = p33Var;
     }
 
-    public k33(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
+    @Override // x78
+    public final rqd A1(View view, rqd rqdVar) {
+        WindowInsets g = rqdVar.g();
+        p33 p33Var = this.a;
+        p33Var.m0(g);
+        p33Var.S1.a(rqdVar.a.f(8).d > 0, true);
+        return rqd.b;
+    }
+
+    @Override // pz4
+    public final void a(int i) {
+        int min = Math.min(i, cn.M(144.0f));
+        if (i > 0) {
+            min -= cn.M(8.0f);
         }
-        vi6.i("type must not be empty");
-        throw null;
+        p33 p33Var = this.a;
+        if (p33Var.f2 != min) {
+            p33Var.f2 = min;
+            p33Var.R1.a(min);
+            p33Var.b2.postOnAnimation(new mg2(p33Var, (byte) 21));
+        }
     }
 }

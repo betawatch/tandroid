@@ -5,17 +5,17 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.ITabCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class TabCallbackDelegateImpl implements jub {
+public class TabCallbackDelegateImpl implements f2c {
     private final ITabCallback mStubCallback;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
     static class TabCallbackStub extends ITabCallback.Stub {
-        private final mub mCallback;
+        private final i2c mCallback;
 
-        public TabCallbackStub(mub mubVar) {
+        public TabCallbackStub(i2c i2cVar) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -29,21 +29,21 @@ public class TabCallbackDelegateImpl implements jub {
         }
     }
 
-    private TabCallbackDelegateImpl(mub mubVar) {
-        this.mStubCallback = new TabCallbackStub(mubVar);
+    private TabCallbackDelegateImpl(i2c i2cVar) {
+        this.mStubCallback = new TabCallbackStub(i2cVar);
     }
 
-    public static jub create(mub mubVar) {
-        return new TabCallbackDelegateImpl(mubVar);
+    public static f2c create(i2c i2cVar) {
+        return new TabCallbackDelegateImpl(i2cVar);
     }
 
-    public void sendTabSelected(String str, a28 a28Var) {
+    public void sendTabSelected(String str, m88 m88Var) {
         try {
             ITabCallback iTabCallback = this.mStubCallback;
             Objects.requireNonNull(iTabCallback);
             iTabCallback.onTabSelected(str, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            cub.c(e);
+            w5c.m(e);
         }
     }
 

@@ -1,44 +1,40 @@
 // default package
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class my implements MediaCodec.OnFrameRenderedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wu6 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class my extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
+    public final boolean d;
 
-    public /* synthetic */ my(gu6 gu6Var, wu6 wu6Var, byte b) {
-        this.a = b;
-        this.b = wu6Var;
+    public my(o oVar, Activity activity, boolean z) {
+        super(activity);
+        this.d = z;
+        setTag(90);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        rl4.u(12.0f, z ? 2131746479 : 2131746480, 1, textView, null);
+        textView.setGravity(17);
+        textView.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        addView(textView, mgf.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setGravity(19);
+        textView2.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        addView(textView2, mgf.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    @Override // android.media.MediaCodec.OnFrameRenderedListener
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        wu6 wu6Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = wu6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    wu6Var.a(j);
-                    break;
-                } else {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
-            default:
-                Handler handler2 = wu6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    wu6Var.a(j);
-                    break;
-                } else {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(44.0f), TLObject.FLAG_30));
     }
 }

@@ -1,12 +1,55 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class iy2 {
-    public static /* synthetic */ ContentInfo.Builder a(ClipData clipData, int i) {
-        return new ContentInfo.Builder(clipData, i);
+public final class iy2 extends hy2 implements nha {
+    public final long i;
+    public final long j;
+
+    public iy2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
+    }
+
+    @Override // nha
+    public final long a() {
+        return this.j;
+    }
+
+    @Override // nha
+    public final long b() {
+        return this.b;
+    }
+
+    @Override // nha
+    public final long d(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override // hy2, iha
+    public final hha f(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                kha khaVar = new kha(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new hha(khaVar, khaVar);
+            }
+        }
+        return super.f(j);
+    }
+
+    @Override // nha
+    public final int g() {
+        return this.e;
+    }
+
+    @Override // hy2, iha
+    public final long h() {
+        long j = this.i;
+        return j != -9223372036854775807L ? j : this.f;
     }
 }

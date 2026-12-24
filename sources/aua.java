@@ -1,128 +1,197 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.View;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class aua extends fta {
-    public TextPaint k3;
-    public StaticLayout l3;
-    public float m3;
-    public float n3;
-    public joc o3;
-    public pc5 p3;
-    public tc5 q3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public class aua extends AbstractCollection implements Set {
+    public final Set a;
+    public final q09 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void I1(View view) {
-        if (view instanceof mc5) {
-            pc5 pc5Var = this.p3;
-            if (pc5Var == null || !pc5Var.g()) {
-                ((mc5) view).a(1.0f, 1.0f);
-            } else if (view.getWidth() > 0) {
-                ((mc5) view).a(this.p3.c.B / view.getWidth(), 1.0f);
+    public aua(Set set, q09 q09Var) {
+        this.a = set;
+        this.b = q09Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        alf.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            alf.f(this.b.apply(it.next()));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        q09 q09Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            q09Var.getClass();
+            while (it.hasNext()) {
+                if (q09Var.apply(it.next())) {
+                    it.remove();
+                }
             }
-        }
-    }
-
-    public final void J1() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            I1(getChildAt(i));
-        }
-    }
-
-    @Override // bi9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        pc5 pc5Var = this.p3;
-        if (pc5Var == null || !pc5Var.g()) {
-            super.Q0(canvas, rectF, j);
             return;
         }
-        int itemDecorationCount = getItemDecorationCount();
-        for (int i = 0; i < itemDecorationCount; i++) {
-            Object b0 = b0(i);
-            if (b0 instanceof vp5) {
-                ((vp5) b0).e(canvas, rectF);
-            }
-        }
-        this.q3.a(canvas, rectF, j);
-    }
-
-    @Override // bi9, vp5
-    public final void a(erb erbVar, RectF rectF) {
-        pc5 pc5Var = this.p3;
-        if (pc5Var == null || !pc5Var.g()) {
-            super.a(erbVar, rectF);
-        } else {
-            erbVar.b = true;
-        }
-    }
-
-    @Override // bi9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            int R = kua.R(childAt);
-            float f = 1.0f;
-            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
-                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
-            }
-            if (childAt instanceof nua) {
-                nua nuaVar = (nua) childAt;
-                H1(nuaVar);
-                if (nuaVar.w != f) {
-                    nuaVar.w = f;
-                    nuaVar.invalidate();
+        List list = (List) set;
+        q09Var.getClass();
+        int i = 0;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!q09Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        xef.d(list, q09Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        xef.d(list, q09Var, i, i2);
+                        return;
+                    }
                 }
-            } else if (childAt instanceof jqa) {
-                ((jqa) childAt).setEnterAnimationAlpha(f);
-            } else if (childAt instanceof fqa) {
-                ((fqa) childAt).setEnterAnimationAlpha(f);
+                i++;
             }
         }
-        super.dispatchDraw(canvas);
-        tc5 tc5Var = this.q3;
-        if (tc5Var != null) {
-            tc5Var.a(canvas, null, getDrawingTime());
-        }
+        list.subList(i, list.size()).clear();
     }
 
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        tc5 tc5Var = this.q3;
-        if (tc5Var == null || tc5Var.d || !tc5Var.b.g() || !(view.getLayoutParams() instanceof oi9)) {
-            return super.drawChild(canvas, view, j);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
         }
         return false;
     }
 
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView
-    public final void k0(View view) {
-        super.k0(view);
-        I1(view);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        pc5 pc5Var = this.p3;
-        if (pc5Var != null) {
-            pc5Var.i();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
         }
-        J1();
+        return true;
     }
 
-    public void H1(nua nuaVar) {
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return inf.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return inf.c(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return !xef.a(this.a, this.b);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        q09 q09Var = this.b;
+        q09Var.getClass();
+        return new o76(it, q09Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        return contains(obj) && this.a.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.apply(it.next())) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            o76 o76Var = (o76) it;
+            if (!o76Var.hasNext()) {
+                return arrayList.toArray();
+            }
+            arrayList.add(o76Var.next());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            o76 o76Var = (o76) it;
+            if (o76Var.hasNext()) {
+                arrayList.add(o76Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

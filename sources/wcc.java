@@ -1,109 +1,233 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wcc extends oa {
-    public final /* synthetic */ ycc d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class wcc {
+    public static final scc a = new scc();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public wcc(ycc yccVar) {
-        this.d = yccVar;
+    static {
+        String str = ayc.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        int i = cj9Var.f;
-        return i == 1 || i == 2 || i == 4;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
     }
 
-    @Override // gi9
-    public final int b() {
-        return this.d.d.size();
+    public int b(Object obj) {
+        return obj == kz6.h ? 0 : -1;
     }
 
-    @Override // gi9
-    public final int d(int i) {
-        return ((xcc) this.d.d.get(i)).a;
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        String M0;
-        ycc yccVar = this.d;
-        ArrayList arrayList = yccVar.d;
-        if (((xcc) arrayList.get(i)).a == 2) {
-            zac zacVar = (zac) cj9Var.a;
-            long j = yccVar.c;
-            TLRPC.TL_forumTopic tL_forumTopic = ((xcc) arrayList.get(i)).c;
-            mf0 mf0Var = zacVar.b;
-            ps4.p(mf0Var, tL_forumTopic, false, false, null);
-            if (mf0Var != null && mf0Var.getImageReceiver() != null && (mf0Var.getImageReceiver().s() instanceof os4)) {
-                ((os4) mf0Var.getImageReceiver().s()).a(p0c.v0(null, p0c.W8, false));
-            }
-            zacVar.c.setText(tL_forumTopic.title);
-            TextView textView = zacVar.d;
-            pk7 u1 = pk7.u1(znc.t0);
-            long j2 = tL_forumTopic.id;
-            if (u1.getMessagesController().r2(j, j2, null)) {
-                int i2 = u1.Z3.getInt("notifyuntil_" + vy7.p(j, j2, false), 0);
-                M0 = i2 >= u1.getConnectionsManager().getCurrentTime() ? wi6.a0("NotificationsMutedForHint", null, 2131747493, wi6.c0(i2)) : wi6.M0(2131747494, null);
-            } else {
-                M0 = wi6.M0(2131747449, null);
-            }
-            textView.setText(M0);
-            zacVar.a = i == arrayList.size() - 1 || ((xcc) arrayList.get(i + 1)).a == 2;
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
+        return o() - 1;
     }
 
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2 = null;
-        if (i == 1) {
-            gxb gxbVar = new gxb(viewGroup.getContext());
-            gxbVar.o(R.drawable.msg_contact_add, wi6.M0(2131747516, null), true);
-            gxbVar.g(p0c.p6, p0c.o6);
-            r1c.h(p0c.X5, null, gxbVar);
-            view = gxbVar;
-        } else if (i == 2) {
-            Context context = viewGroup.getContext();
-            zac zacVar = new zac(context);
-            mf0 mf0Var = new mf0(context);
-            zacVar.b = mf0Var;
-            zacVar.addView(mf0Var, o6f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
-            TextView textView = new TextView(context);
-            zacVar.c = textView;
-            xu2.s(textView, p0c.A6, null, 1, 16.0f);
-            textView.setMaxLines(1);
-            zacVar.addView(textView, o6f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
-            TextView textView2 = new TextView(context);
-            zacVar.d = textView2;
-            r1c.X(textView2, p0c.s6, null);
-            textView2.setTextSize(1, 14.0f);
-            zacVar.addView(textView2, o6f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
-            r1c.h(p0c.X5, null, zacVar);
-            view = zacVar;
-        } else {
-            if (i != 3) {
-                if (i == 4) {
-                    gxb gxbVar2 = new gxb(viewGroup.getContext());
-                    gxbVar2.k(wi6.M0(2131747508, null), false);
-                    gxbVar2.g(-1, p0c.j7);
-                    r1c.h(p0c.X5, null, gxbVar2);
-                    view = gxbVar2;
+    public final int d(int i, tcc tccVar, vcc vccVar, int i2, boolean z) {
+        int i3 = f(i, tccVar, false).c;
+        if (m(i3, vccVar, 0L).n != i) {
+            return i + 1;
+        }
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
+        }
+        return m(e, vccVar, 0L).m;
+    }
+
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                w5c.e();
+                return 0;
+            }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
+        }
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof wcc) {
+                wcc wccVar = (wcc) obj;
+                if (wccVar.o() == o() && wccVar.h() == h()) {
+                    vcc vccVar = new vcc();
+                    tcc tccVar = new tcc();
+                    vcc vccVar2 = new vcc();
+                    tcc tccVar2 = new tcc();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == wccVar.a(true) && (c2 = c(true)) == wccVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == wccVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, tccVar, true).equals(wccVar.f(i2, tccVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, vccVar, 0L).equals(wccVar.m(i, vccVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
                 }
-                return j47.h(view2, view2, -1, -2);
             }
-            view = new aoa(viewGroup.getContext(), (nu9) null);
+            return false;
         }
-        view2 = view;
-        return j47.h(view2, view2, -1, -2);
+        return true;
+    }
+
+    public tcc f(int i, tcc tccVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = kz6.h;
+        } else {
+            num = null;
+            obj = null;
+        }
+        ha haVar = ha.c;
+        tccVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return tccVar;
+    }
+
+    public tcc g(Object obj, tcc tccVar) {
+        return f(b(obj), tccVar, true);
+    }
+
+    public int h() {
+        return 1;
+    }
+
+    public final int hashCode() {
+        int i;
+        vcc vccVar = new vcc();
+        tcc tccVar = new tcc();
+        int o = o() + j38.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, vccVar, 0L).hashCode();
+            i2++;
+        }
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, tccVar, true).hashCode();
+        }
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
+    }
+
+    public final Pair i(vcc vccVar, tcc tccVar, int i, long j) {
+        Pair j2 = j(vccVar, tccVar, i, j, 0L);
+        j2.getClass();
+        return j2;
+    }
+
+    public final Pair j(vcc vccVar, tcc tccVar, int i, long j, long j2) {
+        alf.j(i, o());
+        m(i, vccVar, j2);
+        if (j == -9223372036854775807L) {
+            j = vccVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
+        }
+        int i2 = vccVar.m;
+        f(i2, tccVar, false);
+        while (i2 < vccVar.n && tccVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, tccVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, tccVar, true);
+        long j3 = j - tccVar.e;
+        long j4 = tccVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = tccVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                w5c.e();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return kz6.h;
+    }
+
+    public vcc m(int i, vcc vccVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, vcc vccVar) {
+        m(i, vccVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

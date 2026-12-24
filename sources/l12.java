@@ -1,40 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class l12 extends kn8 {
-    public final /* synthetic */ xv6 a;
-    public final /* synthetic */ u22 b;
+public final class l12 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ w02 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ChatActivityEnterView d;
 
-    public l12(u22 u22Var, xv6 xv6Var) {
-        this.b = u22Var;
-        this.a = xv6Var;
+    public l12(ChatActivityEnterView chatActivityEnterView, w02 w02Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = w02Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // kn8, qn8
-    public final void L(int i, fsc fscVar, final boolean z, final int i2, int i3, final boolean z2) {
-        u22 u22Var = this.b;
-        u22Var.u4 = true;
-        if (u22Var.d3 == null) {
-            return;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        qqa qqaVar;
+        w02 w02Var = this.a;
+        w02Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        vz1 vz1Var = chatActivityEnterView.U0;
+        if (chatActivityEnterView.I0 == w02Var && (qqaVar = chatActivityEnterView.t0) != null && qqaVar.getVisibility() != 0) {
+            float left = (this.b - w02Var.getLeft()) - chatActivityEnterView.L;
+            float left2 = this.c - vz1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(m93.f);
+            duration.addUpdateListener(new k12(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 14));
+            chatActivityEnterView.t0.setTag(duration);
+            chatActivityEnterView.K = left;
+            chatActivityEnterView.I2();
+            vz1Var.setTranslationX(left2);
+            duration.start();
         }
-        final xv6 xv6Var = this.a;
-        xv6Var.s = fscVar;
-        dk.X(u22Var.N2, 0L, u22Var.e0() + 1, new cqc() { // from class: k12
-            @Override // cqc
-            public final void a(Object obj) {
-                ArrayList arrayList = ChatAttachAlertPhotoLayout.T1;
-                arrayList.clear();
-                HashMap hashMap = ChatAttachAlertPhotoLayout.S1;
-                hashMap.clear();
-                arrayList.add(0);
-                hashMap.put(0, xv6Var);
-                l12.this.b.d3.E0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
-            }
-        });
+        return true;
     }
 }

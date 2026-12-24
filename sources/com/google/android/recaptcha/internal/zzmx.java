@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class zzmx {
     private final String zza;
@@ -25,12 +25,12 @@ public class zzmx {
         Class cls = this.zzb;
         String name = getClass().getName();
         String name2 = cls.getName();
-        StringBuilder m = o40.m(name, "/");
-        m.append(this.zza);
-        m.append("[");
-        m.append(name2);
-        m.append("]");
-        return m.toString();
+        StringBuilder l = y50.l(name, "/");
+        l.append(this.zza);
+        l.append("[");
+        l.append(name2);
+        l.append("]");
+        return l.toString();
     }
 
     public final boolean zzb() {

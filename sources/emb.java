@@ -1,170 +1,185 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class emb extends Drawable {
-    public int a;
-    public final View b;
-    public final Paint c;
-    public final Paint d;
-    public final gn g;
-    public boolean h;
-    public Paint i;
-    public int e = xw7.d4;
-    public final float[] f = new float[15];
-    Path j = new Path();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class emb extends yj9 implements e8c {
+    public float H;
+    public float I;
+    public ValueAnimator J;
+    public ValueAnimator K;
+    public final /* synthetic */ imb L;
+    public int r;
+    public float s;
+    public ValueAnimator w;
+    public boolean x;
+    public long y;
 
-    public emb(View view) {
-        this.b = view;
-        this.g = new gn(350L, view, a73.h);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setShadowLayer(bm.M(4.0f), 0.0f, 0.0f, 1593835520);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setColor(-1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public emb(imb imbVar, Context context) {
+        super(context);
+        h8c h8cVar = imbVar.r2;
+        this.L = imbVar;
+        this.x = false;
+        this.H = 1.0f;
+        k(imbVar.H3 ? or2.p(l8c.u0(l8c.Fl, h8cVar), j38.m1) : l8c.u0(l8c.yf, h8cVar));
+        setScaleType(ImageView.ScaleType.CENTER);
+        setLayerNum(null);
     }
 
-    public final void a() {
-        int i = this.a + 1;
-        this.a = i;
-        if (i >= 2) {
-            this.a = 0;
+    @Override // yj9
+    public final void c() {
+        this.x = true;
+        if (this.H < 1.0f) {
+            ValueAnimator valueAnimator = this.K;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.K = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, 1.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new bmb(this, (byte) 2));
+            this.K.addListener(new dmb(this, (byte) 0));
+            this.K.setDuration(320L);
+            this.K.setInterpolator(m93.h);
+            this.K.start();
         }
     }
 
-    public final void b(boolean z, boolean z2) {
-        this.h = z;
-        if (z2) {
-            this.b.invalidate();
-        } else {
-            this.g.f(true, z ? 1.0f : 0.0f);
-        }
-    }
-
-    public final void c(float f) {
-        this.c.setShadowLayer(bm.M(2.0f) / f, 0.0f, bm.O(0.7f) / f, fp2.p(-16777216, 45));
-    }
-
-    @Override // android.graphics.drawable.Drawable
+    @Override // android.view.View
     public final void draw(Canvas canvas) {
-        int i;
-        Paint paint;
-        int i2;
-        int i3;
-        float centerX = getBounds().centerX();
-        float[] fArr = this.f;
-        int i4 = 0;
-        fArr[0] = centerX;
-        int i5 = 1;
-        fArr[1] = getBounds().centerY();
-        int i6 = 2;
-        fArr[2] = getBounds().height() / 2.0f;
-        int i7 = 3;
-        fArr[3] = (getBounds().width() * 1.027f) + getBounds().left;
-        int i8 = 4;
-        fArr[4] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[5] = getBounds().height() * 0.055f;
-        fArr[6] = (getBounds().width() * 0.843f) + getBounds().left;
-        fArr[7] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[8] = getBounds().height() * 0.132f;
-        fArr[9] = (getBounds().width() * (-0.02699995f)) + getBounds().left;
-        fArr[10] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[11] = getBounds().height() * 0.055f;
-        fArr[12] = (getBounds().width() * 0.157f) + getBounds().left;
-        fArr[13] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[14] = getBounds().height() * 0.132f;
-        float f = this.g.f(false, this.h ? 1.0f : 0.0f);
-        int i9 = this.a;
-        Paint paint2 = this.d;
-        if (i9 == 0) {
-            paint2.setColor(-1);
-        } else if (i9 == 1) {
-            if (this.i == null) {
-                Paint paint3 = new Paint(1);
-                this.i = paint3;
-                paint3.setColor(-16777216);
-                this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                this.i.setStrokeWidth(bm.M(3.0f));
+        if (isPressed()) {
+            float f = this.I;
+            if (f != 1.0f) {
+                this.I = Utilities.i(((1000.0f / cn.r) / 100.0f) + f, 1.0f, 0.0f);
+                invalidate();
+                this.L.invalidate();
             }
-            paint2.setColor(fp2.p(-16777216, xw7.K1));
         }
-        if (this.e != 255 || this.a == 1) {
-            canvas.saveLayerAlpha(getBounds().left - (getBounds().width() * 0.2f), getBounds().top, (getBounds().width() * 0.2f) + getBounds().right, (getBounds().height() * 0.2f) + getBounds().bottom, this.e, 31);
-        } else {
+        float z = rl4.z(1.0f, this.I, 0.15f, 0.85f) * this.H;
+        if (z != 1.0f) {
             canvas.save();
+            canvas.scale(z, z, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
-        this.j.rewind();
-        int i10 = 0;
-        while (i10 < i6) {
-            if (this.a == i5 && i10 == 0) {
-                i2 = i6;
-            } else {
-                if (i10 == 0) {
-                    paint = this.c;
-                    i = i5;
-                } else {
-                    i = i4;
-                    paint = paint2;
-                }
-                int i11 = i4;
-                while (i11 < 5) {
-                    if (i11 == i5 || i11 == i6) {
-                        i3 = i6;
-                        if (f != 1.0f) {
-                            int i12 = i11 * 3;
-                            this.j.addCircle(fArr[i12], fArr[i12 + 1], ((1.0f - f) * fArr[i12 + 2]) - i, Path.Direction.CW);
-                        }
-                    } else if (i11 == i7 || i11 == i8) {
-                        i3 = i6;
-                        if (f != 0.0f) {
-                            int i13 = i11 * 3;
-                            this.j.addCircle(fArr[i13], fArr[i13 + 1], (fArr[i13 + 2] * f) - i, Path.Direction.CW);
-                        }
-                    } else {
-                        int i14 = i11 * 3;
-                        i3 = i6;
-                        this.j.addCircle(fArr[i14], fArr[i14 + 1], fArr[i14 + 2] - i, Path.Direction.CW);
-                    }
-                    i11++;
-                    i6 = i3;
-                    i7 = 3;
-                    i5 = 1;
-                    i8 = 4;
-                }
-                i2 = i6;
-                canvas.drawPath(this.j, paint);
+        super.draw(canvas);
+        if (z != 1.0f) {
+            canvas.restore();
+        }
+    }
+
+    public final void j() {
+        if (System.currentTimeMillis() - this.y > 250) {
+            this.y = System.currentTimeMillis();
+            vj9 animatedDrawable = getAnimatedDrawable();
+            if (animatedDrawable == null && getImageReceiver() != null) {
+                animatedDrawable = getImageReceiver().x();
             }
-            i10++;
-            i6 = i2;
-            i7 = 3;
-            i4 = 0;
-            i5 = 1;
-            i8 = 4;
+            if (animatedDrawable != null) {
+                animatedDrawable.stop();
+                animatedDrawable.I(0);
+                animatedDrawable.D(true);
+            } else if (animatedDrawable == null) {
+                setProgress(0.0f);
+                d();
+            }
         }
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
+    public final void k(int i) {
+        if (this.r != i) {
+            this.r = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
+    public final void l(boolean z, boolean z2) {
+        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            if (!z2) {
+                m(z ? 1.0f : 0.0f);
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
+            this.w = ofFloat;
+            ofFloat.addUpdateListener(new bmb(this, (byte) 1));
+            this.w.addListener(new dmb(this, (byte) 1));
+            this.w.setDuration(350L);
+            this.w.setInterpolator(m93.h);
+            this.w.start();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void m(float f) {
+        this.s = f;
+        imb imbVar = this.L;
+        h8c h8cVar = imbVar.r2;
+        if (imbVar.H3) {
+            k(or2.p(l8c.u0(l8c.Fl, h8cVar), (int) (cn.V1(0.4f, 0.8f, f) * 255.0f)));
+        } else {
+            k(or2.f(this.s, l8c.u0(l8c.yf, h8cVar), l8c.u0(l8c.Af, h8cVar)));
+        }
+        invalidate();
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        super.onMeasure(j19.g(4.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            this.L.invalidate();
+            if (z && (valueAnimator = this.J) != null) {
+                valueAnimator.removeAllListeners();
+                this.J.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.I;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.J = ofFloat;
+                ofFloat.addUpdateListener(new bmb(this, (byte) 0));
+                this.J.addListener(new dmb(this, (byte) 2));
+                y50.p(3.0f, this.J);
+                this.J.setDuration(350L);
+                this.J.start();
+            }
+        }
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            if (this.w == null) {
+                m(this.s);
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

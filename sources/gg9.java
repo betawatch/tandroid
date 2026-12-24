@@ -1,23 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gg9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ fg9 a;
-    public final /* synthetic */ hg9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class gg9 {
+    public final String a;
+    public final PointF[] b;
+    public final float c;
+    public final float d;
 
-    public gg9(hg9 hg9Var, fg9 fg9Var) {
-        this.b = hg9Var;
-        this.a = fg9Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        fg9 fg9Var = this.a;
-        fg9Var.setLayerType(0, null);
-        this.b.d.removeView(fg9Var);
+    public gg9(String str, PointF[] pointFArr) {
+        this.a = str;
+        this.b = pointFArr;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (PointF pointF : pointFArr) {
+            f += pointF.x;
+            f2 += pointF.y;
+        }
+        this.c = f / pointFArr.length;
+        this.d = f2 / pointFArr.length;
     }
 }

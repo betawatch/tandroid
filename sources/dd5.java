@@ -1,51 +1,55 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dd5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final class dd5 extends f81 {
+    public final RectF p0;
+    public boolean q0;
+    public float r0;
+    public final jh1 s0;
 
-    public /* synthetic */ dd5(wi6 wi6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = wi6Var;
-        this.b = z;
-        this.c = i;
+    public dd5(Context context, h8c h8cVar) {
+        super(h8cVar, context, true);
+        this.p0 = new RectF();
+        jh1 jh1Var = new jh1();
+        this.s0 = jh1Var;
+        jh1Var.n = 1.2f;
+        jh1Var.k = false;
+        jh1Var.m = 4.0f;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                bm.g3(new pt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
-                break;
-            case 1:
-                wi6 wi6Var = (wi6) obj;
-                if (tLObject instanceof Vector) {
-                    bm.g3(new pt1((Object) wi6Var, tLObject, this.b, this.c, (byte) 7));
-                    break;
-                }
-                break;
-            default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
-                break;
+    @Override // f81, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.q0;
+        float f = this.r0;
+        if (z) {
+            float f2 = f + 0.016f;
+            this.r0 = f2;
+            if (f2 > 3.0f) {
+                this.q0 = false;
+            }
+        } else {
+            float f3 = f - 0.016f;
+            this.r0 = f3;
+            if (f3 < 1.0f) {
+                this.q0 = true;
+            }
         }
-    }
-
-    public /* synthetic */ dd5(tw7 tw7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = tw7Var;
-        this.c = i;
-        this.b = z;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.p0;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        d29.d().f((-getMeasuredWidth()) * 0.1f * this.r0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), d29.d().e());
+        int measuredWidth2 = getMeasuredWidth();
+        jh1 jh1Var = this.s0;
+        jh1Var.f = measuredWidth2;
+        jh1Var.a(cn.M(8.0f), canvas, rectF, null);
+        super.onDraw(canvas);
+        invalidate();
     }
 }

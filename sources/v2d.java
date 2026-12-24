@@ -1,47 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v2d implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ s8b b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class v2d extends ci6 {
-    public final Paint M;
-    public final /* synthetic */ x2d N;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v2d(x2d x2dVar, k0c k0cVar) {
-        super(k0cVar);
-        this.N = x2dVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public /* synthetic */ v2d(s8b s8bVar, int i, long j) {
+        this.b = s8bVar;
+        this.d = i;
+        this.c = j;
     }
 
-    @Override // ci6
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        x2d x2dVar = this.N;
-        RectF rectF = x2dVar.f;
-        if (x2dVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            x2dVar.o0.c((x2dVar.getWidth() - x2dVar.o0.j()) / 2.0f, (rectF.bottom - bm.M(7.0f)) - x2dVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        s8b s8bVar = this.b;
+        switch (b) {
+            case 0:
+                x2d x2dVar = (x2d) s8bVar.c;
+                String str = ayc.a;
+                nf3 nf3Var = ((ud4) x2dVar).a.s;
+                pl R = nf3Var.R((fd7) nf3Var.d.e);
+                nf3Var.V(R, 1018, new jf3(R, i, j));
+                break;
+            default:
+                x2d x2dVar2 = (x2d) s8bVar.c;
+                String str2 = ayc.a;
+                nf3 nf3Var2 = ((ud4) x2dVar2).a.s;
+                pl R2 = nf3Var2.R((fd7) nf3Var2.d.e);
+                nf3Var2.V(R2, 1021, new jf3(R2, j, i));
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    public /* synthetic */ v2d(s8b s8bVar, long j, int i) {
+        this.b = s8bVar;
+        this.c = j;
+        this.d = i;
     }
 }

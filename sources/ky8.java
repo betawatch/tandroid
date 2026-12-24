@@ -1,54 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ky8 implements wvc {
-    public int a = 0;
-    public byte b;
-    public final /* synthetic */ my8 c;
+public final class ky8 extends ay8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-    public ky8(my8 my8Var) {
-        this.c = my8Var;
+    public ky8(Object obj, TLRPC.Document document) {
+        this.b = document;
+        this.c = obj;
+        fi7.R2(document);
+        ImageReceiver imageReceiver = this.a;
+        boolean z = fi7.F4(document) || fi7.Z4(document);
+        fi7.U2(document, true);
+        imageReceiver.b0(xz5.b(document), "38_38", hw3.f(document, l8c.Wc, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    @Override // wvc
-    public final void a(int i) {
-        int i2 = this.a;
-        my8 my8Var = this.c;
-        ?? r2 = my8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                my8Var.n = (byte) 1;
-            } else {
-                my8Var.n = (byte) 2;
-            }
-            my8Var.b();
-            return;
-        }
-        if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
-        }
-    }
-
-    @Override // wvc
-    public final void b(float f, int i, int i2) {
-        my8 my8Var = this.c;
-        my8Var.y = i;
-        my8Var.x = f;
-        my8Var.d();
-    }
-
-    @Override // wvc
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            my8 my8Var = this.c;
-            my8Var.n = b;
-            my8Var.b();
-        }
+    @Override // ay8
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

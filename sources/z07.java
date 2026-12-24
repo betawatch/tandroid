@@ -1,78 +1,30 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class z07 implements Parcelable {
-    public static final Parcelable.Creator<z07> CREATOR;
-    public static final pt c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
+public final class z07 implements i3d {
+    public final /* synthetic */ k07 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ c17 c;
 
-    static {
-        pt ptVar = new pt(0);
-        c = ptVar;
-        ptVar.put("android.media.metadata.TITLE", 1);
-        ptVar.put("android.media.metadata.ARTIST", 1);
-        ptVar.put("android.media.metadata.DURATION", 0);
-        ptVar.put("android.media.metadata.ALBUM", 1);
-        ptVar.put("android.media.metadata.AUTHOR", 1);
-        ptVar.put("android.media.metadata.WRITER", 1);
-        ptVar.put("android.media.metadata.COMPOSER", 1);
-        ptVar.put("android.media.metadata.COMPILATION", 1);
-        ptVar.put("android.media.metadata.DATE", 1);
-        ptVar.put("android.media.metadata.YEAR", 0);
-        ptVar.put("android.media.metadata.GENRE", 1);
-        ptVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        ptVar.put("android.media.metadata.NUM_TRACKS", 0);
-        ptVar.put("android.media.metadata.DISC_NUMBER", 0);
-        ptVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        ptVar.put("android.media.metadata.ART", 2);
-        ptVar.put("android.media.metadata.ART_URI", 1);
-        ptVar.put("android.media.metadata.ALBUM_ART", 2);
-        ptVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        ptVar.put("android.media.metadata.USER_RATING", 3);
-        ptVar.put("android.media.metadata.RATING", 3);
-        ptVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        ptVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        ptVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        ptVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        ptVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        ptVar.put("android.media.metadata.MEDIA_ID", 1);
-        ptVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        ptVar.put("android.media.metadata.MEDIA_URI", 1);
-        ptVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        ptVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new m41((byte) 28);
+    public z07(c17 c17Var, k07 k07Var, int i, long j) {
+        this.c = c17Var;
+        this.a = k07Var;
+        this.b = i;
     }
 
-    public z07(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = a57.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    @Override // i3d
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public z07(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(a57.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+    @Override // i3d
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.f(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
     }
 }

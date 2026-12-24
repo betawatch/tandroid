@@ -1,70 +1,38 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ui5 extends xxa {
-    public float O0;
-    public final /* synthetic */ int P0;
-    public final /* synthetic */ xi5 Q0;
+public final /* synthetic */ class ui5 implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yl5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ui5(xi5 xi5Var, Context context, int i) {
-        super(context);
-        this.Q0 = xi5Var;
-        this.P0 = i;
+    public /* synthetic */ ui5(yl5 yl5Var, byte b) {
+        this.a = b;
+        this.b = yl5Var;
     }
 
-    @Override // android.view.View
-    public final float getAlpha() {
-        return this.O0;
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        this.O0 = f;
-        xi5 xi5Var = this.Q0;
-        xxa[] xxaVarArr = xi5Var.d;
-        if (this.P0 != 4) {
-            super.setAlpha((1.0f - xxaVarArr[4].getFullAlpha()) * f);
-            return;
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        yl5 yl5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    pq7.v1(yl5Var.m1.a).d4(updates, false);
+                } else {
+                    yl5Var.getClass();
+                }
+                cn.g3(new ni5(yl5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    pq7.v1(yl5Var.m1.a).d4(updates, false);
+                    break;
+                }
+                break;
         }
-        float fullAlpha = xxaVarArr[4].getFullAlpha();
-        if (xi5Var.c()) {
-            float f2 = xi5Var.f0;
-            if (f2 > 0.0f) {
-                super.setAlpha(1.0f - f2);
-                return;
-            }
-        }
-        if (fullAlpha > 0.0f) {
-            super.setAlpha(Math.max(f, fullAlpha));
-        } else {
-            super.setAlpha(f);
-        }
-    }
-
-    @Override // xxa
-    public final void setFullAlpha(float f) {
-        super.setFullAlpha(f);
-        int i = 0;
-        while (true) {
-            xxa[] xxaVarArr = this.Q0.d;
-            if (i >= xxaVarArr.length) {
-                return;
-            }
-            xxa xxaVar = xxaVarArr[i];
-            xxaVar.setAlpha(xxaVar.getAlpha());
-            i++;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (this.P0 == 4 && getFullAlpha() > 0.0f) {
-            f = 0.0f;
-        }
-        super.setTranslationY(f);
     }
 }

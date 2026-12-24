@@ -1,309 +1,151 @@
 // default package
 
-import android.text.Html;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class sqb implements frb {
-    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
-    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
-    public final StringBuilder a = new StringBuilder();
-    public final ArrayList b = new ArrayList();
-    public final m88 c = new m88();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class sqb {
+    public static CharSequence[] y;
+    public int a;
+    public Long b;
+    public Integer c;
+    public Integer d;
+    public boolean e;
+    public TLRPC.Document g;
+    public SpannableStringBuilder k;
+    public String l;
+    public boolean m;
+    public z4c n;
+    public z4c o;
+    public boolean p;
+    public boolean q;
+    public View r;
+    public Runnable s;
+    public int x;
+    public boolean f = true;
+    public final io h = new io(0, 350, m93.h);
+    public final v71 i = new v71((View) null);
+    public final l4a j = l8c.W(553648127, 0, 0);
+    public final Paint t = new Paint(1);
+    public final Paint u = new Paint(1);
+    private final Path v = new Path();
+    public final RectF w = new RectF();
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x006e, code lost:
-    
-        r1 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0089, code lost:
-    
-        if (r22.equals("{\\an9}") != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0099, code lost:
-    
-        r3 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
-    
-        if (r22.equals("{\\an8}") != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0097, code lost:
-    
-        if (r22.equals("{\\an7}") != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ab, code lost:
-    
-        if (r22.equals("{\\an3}") != false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00bb, code lost:
-    
-        r3 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
-    
-        if (r22.equals("{\\an2}") != false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b9, code lost:
-    
-        if (r22.equals("{\\an1}") != false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0053, code lost:
-    
-        if (r22.equals("{\\an7}") != false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x007a, code lost:
-    
-        r1 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x005a, code lost:
-    
-        if (r22.equals("{\\an6}") != false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0065, code lost:
-    
-        if (r22.equals("{\\an4}") != false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x006c, code lost:
-    
-        if (r22.equals("{\\an3}") != false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0078, code lost:
-    
-        if (r22.equals("{\\an1}") != false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0048, code lost:
-    
-        if (r22.equals("{\\an9}") != false) goto L25;
-     */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static c73 a(Spanned spanned, String str) {
-        int i;
-        int i2;
-        float f;
-        if (str == null) {
-            return new c73(spanned, null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    public static CharSequence d() {
+        CharSequence[] charSequenceArr = y;
+        if (charSequenceArr == null) {
+            charSequenceArr = new CharSequence[2];
+            y = charSequenceArr;
         }
-        switch (str.hashCode()) {
-            case -685620710:
-                break;
-            case -685620679:
-                str.equals("{\\an2}");
-                i = 1;
-                break;
-            case -685620648:
-                break;
-            case -685620617:
-                break;
-            case -685620586:
-                str.equals("{\\an5}");
-                i = 1;
-                break;
-            case -685620555:
-                break;
-            case -685620524:
-                break;
-            case -685620493:
-                str.equals("{\\an8}");
-                i = 1;
-                break;
-            case -685620462:
-                break;
-            default:
-                i = 1;
-                break;
+        if (charSequenceArr[0] == null) {
+            charSequenceArr[0] = new SpannableStringBuilder("u");
+            pr2 pr2Var = new pr2(R.drawable.filled_widget_music, 0);
+            pr2Var.c(cn.M(16.0f));
+            pr2Var.K = 1.0f;
+            float f = -cn.M(1.0f);
+            float M = cn.M(1.0f);
+            pr2Var.r = f;
+            pr2Var.s = M;
+            ((SpannableStringBuilder) y[0]).setSpan(pr2Var, 0, 1, 33);
         }
-        switch (str.hashCode()) {
-            case -685620710:
-                break;
-            case -685620679:
-                break;
-            case -685620648:
-                break;
-            case -685620617:
-                str.equals("{\\an4}");
-                i2 = 1;
-                break;
-            case -685620586:
-                str.equals("{\\an5}");
-                i2 = 1;
-                break;
-            case -685620555:
-                str.equals("{\\an6}");
-                i2 = 1;
-                break;
-            case -685620524:
-                break;
-            case -685620493:
-                break;
-            case -685620462:
-                break;
-            default:
-                i2 = 1;
-                break;
-        }
-        float f2 = 0.92f;
-        if (i == 0) {
-            f = 0.08f;
-        } else if (i == 1) {
-            f = 0.5f;
-        } else {
-            if (i != 2) {
-                ze8.h();
-                return null;
+        return y[0];
+    }
+
+    public final void a(Canvas canvas, float f) {
+        Typeface o;
+        float f2;
+        if (this.n == null) {
+            CharSequence charSequence = this.k;
+            if (charSequence == null) {
+                charSequence = "";
             }
-            f = 0.92f;
-        }
-        if (i2 == 0) {
-            f2 = 0.08f;
-        } else if (i2 == 1) {
-            f2 = 0.5f;
-        } else if (i2 != 2) {
-            ze8.h();
-            return null;
-        }
-        return new c73(spanned, null, null, null, f2, 0, i2, f, i, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-    }
-
-    public static long b(Matcher matcher, int i) {
-        String group = matcher.group(i + 1);
-        long parseLong = group != null ? Long.parseLong(group) * 3600000 : 0L;
-        String group2 = matcher.group(i + 2);
-        group2.getClass();
-        long parseLong2 = (Long.parseLong(group2) * 60000) + parseLong;
-        String group3 = matcher.group(i + 3);
-        group3.getClass();
-        long parseLong3 = (Long.parseLong(group3) * 1000) + parseLong2;
-        String group4 = matcher.group(i + 4);
-        if (group4 != null) {
-            parseLong3 += Long.parseLong(group4);
-        }
-        return parseLong3 * 1000;
-    }
-
-    @Override // frb
-    public final /* synthetic */ vqb k(int i, int i2, byte[] bArr) {
-        return nu9.c(this, bArr, i2);
-    }
-
-    @Override // frb
-    public final void n(byte[] bArr, int i, int i2, erb erbVar, cw2 cw2Var) {
-        String n;
-        String str;
-        sqb sqbVar = this;
-        long j = erbVar.a;
-        m88 m88Var = sqbVar.c;
-        m88Var.L(i + i2, bArr);
-        m88Var.N(i);
-        Charset J = m88Var.J();
-        if (J == null) {
-            J = StandardCharsets.UTF_8;
-        }
-        long j2 = -9223372036854775807L;
-        ArrayList arrayList = (j == -9223372036854775807L || !erbVar.b) ? null : new ArrayList();
-        while (true) {
-            String n2 = m88Var.n(J);
-            if (n2 == null) {
-                break;
+            if (this.g != null) {
+                o = null;
+                f2 = 12.0f;
+            } else {
+                o = cn.o();
+                f2 = 14.0f;
             }
-            if (!n2.isEmpty()) {
-                try {
-                    Integer.parseInt(n2);
-                    n = m88Var.n(J);
-                } catch (NumberFormatException unused) {
-                    rtd.f("SubripParser", "Skipping invalid index: ".concat(n2));
-                }
-                if (n == null) {
-                    rtd.f("SubripParser", "Unexpected end");
-                    break;
-                }
-                Matcher matcher = d.matcher(n);
-                if (matcher.matches()) {
-                    long b = b(matcher, 1);
-                    long b2 = b(matcher, 6);
-                    StringBuilder sb = sqbVar.a;
-                    sb.setLength(0);
-                    long j3 = j2;
-                    ArrayList arrayList2 = sqbVar.b;
-                    arrayList2.clear();
-                    for (String n3 = m88Var.n(J); !TextUtils.isEmpty(n3); n3 = m88Var.n(J)) {
-                        if (sb.length() > 0) {
-                            sb.append("<br>");
-                        }
-                        String trim = n3.trim();
-                        StringBuilder sb2 = new StringBuilder(trim);
-                        Matcher matcher2 = e.matcher(trim);
-                        int i3 = 0;
-                        while (matcher2.find()) {
-                            String group = matcher2.group();
-                            arrayList2.add(group);
-                            int start = matcher2.start() - i3;
-                            int length = group.length();
-                            sb2.replace(start, start + length, "");
-                            i3 += length;
-                            j = j;
-                        }
-                        sb.append(sb2.toString());
-                    }
-                    long j4 = j;
-                    Spanned fromHtml = Html.fromHtml(sb.toString());
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList2.size()) {
-                            str = null;
-                            break;
-                        }
-                        str = (String) arrayList2.get(i4);
-                        if (str.matches("\\{\\\\an[1-9]\\}")) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (j4 == j3 || b2 >= j4) {
-                        cw2Var.accept(new f73(b, b2 - b, lv5.u(a(fromHtml, str))));
-                    } else if (arrayList != null) {
-                        arrayList.add(new f73(b, b2 - b, lv5.u(a(fromHtml, str))));
-                    }
-                    sqbVar = this;
-                    j2 = j3;
-                    j = j4;
-                } else {
-                    rtd.f("SubripParser", "Skipping invalid timing: ".concat(n));
-                    sqbVar = this;
-                }
-            }
+            this.n = new z4c(charSequence, f2, o);
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i5 = 0;
-            while (i5 < size) {
-                Object obj = arrayList.get(i5);
-                i5++;
-                cw2Var.accept((f73) obj);
-            }
+        if (this.o == null || this.m) {
+            String str = this.l;
+            this.o = new z4c(str != null ? str : "", 14.0f, null);
         }
+        float e = this.h.e(this.f);
+        Paint paint = this.t;
+        paint.setColor(TLObject.FLAG_30);
+        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + cn.Y1(e, cn.M(20.0f), cn.M(18.0f)));
+        this.x = min;
+        int Y1 = cn.Y1(e, cn.M(42.0f), cn.M(22.0f));
+        float f3 = min;
+        RectF rectF = this.w;
+        rectF.set(0.0f, 0.0f, f3, Y1);
+        canvas.save();
+        float a = this.i.a(0.02f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        float Y12 = cn.Y1(e, cn.M(5.0f), cn.M(11.0f));
+        canvas.drawRoundRect(rectF, Y12, Y12, paint);
+        canvas.save();
+        this.v.rewind();
+        this.v.addRoundRect(rectF, Y12, Y12, Path.Direction.CW);
+        canvas.clipPath(this.v);
+        l4a l4aVar = this.j;
+        l4aVar.setBounds(0, 0, min, Y1);
+        l4aVar.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.clipRect(0, 0, cn.M(3.0f), cn.M(42.0f));
+        RectF rectF2 = cn.P;
+        rectF2.set(0.0f, 0.0f, cn.M(10.0f), cn.M(42.0f));
+        Paint paint2 = this.u;
+        paint2.setColor(-1);
+        float f4 = 1.0f - e;
+        paint2.setAlpha((int) (255.0f * f4));
+        canvas.drawRoundRect(rectF2, cn.M(5.0f), cn.M(5.0f), paint2);
+        canvas.restore();
+        int M = min - cn.M(20.0f);
+        if (f3 < f) {
+            M = (int) Math.min(cn.M(12.0f) + M, f - cn.M(20.0f));
+        }
+        z4c z4cVar = this.n;
+        float f5 = M;
+        z4cVar.p = f5;
+        z4cVar.c(cn.Y1(e, cn.M(10.0f), cn.M(7.0f)), cn.Y1(e, cn.M(12.0f), cn.M(11.0f)), 1.0f, -1, canvas);
+        z4c z4cVar2 = this.o;
+        z4cVar2.p = f5;
+        z4cVar2.c(cn.M(10.0f), cn.M(30.0f), f4, -1, canvas);
+        canvas.restore();
     }
 
-    @Override // frb
-    public final int o() {
-        return 1;
+    public final int b() {
+        return cn.M(this.f ? 22.0f : 42.0f);
     }
 
-    @Override // frb
-    public final void reset() {
+    public final void c() {
+        if (this.p || this.q || this.b == null || this.c == null || this.r == null) {
+            return;
+        }
+        this.q = true;
+        pq7.v1(this.a).R1().f0(this.c.intValue(), this.b.longValue(), new fz9(this, (byte) 18));
+    }
+
+    public final void e(float f, float f2, boolean z) {
+        this.i.c(z);
+        int[] iArr = z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0];
+        l4a l4aVar = this.j;
+        l4aVar.setState(iArr);
+        if (z) {
+            l4aVar.setHotspot(f, f2);
+        }
     }
 }

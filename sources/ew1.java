@@ -1,130 +1,183 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.util.Property;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.Components.RadialProgressView;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ew1 extends FrameLayout implements h0c {
-    private Path a;
-    public float b;
-    public int c;
-    public final boolean d;
-    public int e;
-    public int f;
-    public final View h;
-    public lq0 n;
+public final class ew1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eg2 b;
+    public final /* synthetic */ gw1 c;
 
-    public ew1(Context context) {
-        super(context);
-        this.a = new Path();
-        this.c = p0c.v0(null, p0c.xi, false);
-        this.d = true;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 14.0f);
-        textView.setSingleLine();
-        textView.setAlpha(0.0f);
-        textView.setGravity(17);
-        textView.setTypeface(bm.o());
-        addView(textView, o6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(bm.M(18.0f));
-        radialProgressView.setAlpha(0.0f);
-        radialProgressView.setScaleX(0.0f);
-        radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, o6f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
-        View view = new View(context);
-        this.h = view;
-        int i = p0c.zi;
-        Drawable d0 = p0c.d0(p0c.v0(null, i, false), 2, -1);
-        n1c M = r1c.M(i);
-        view.setBackground(d0);
-        r1c.j(view, d0, null, M, null);
-        addView(view, o6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
-        setWillNotDraw(false);
+    public /* synthetic */ ew1(gw1 gw1Var, eg2 eg2Var, byte b) {
+        this.a = b;
+        this.c = gw1Var;
+        this.b = eg2Var;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.Of));
-        hashSet.add(Integer.valueOf(p0c.xi));
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float height = (getHeight() - bm.M(32.0f)) / 2.0f;
-        float max = Math.max((getWidth() - this.f) - bm.M(4.0f), getHeight()) * this.b;
-        float M = bm.M(16.0f) + max;
-        RectF rectF = bm.P;
-        rectF.set(bm.M(14.0f) - max, (bm.M(4.0f) + height) - max, bm.M(6.0f) + this.f + max, (getHeight() - bm.M(12.0f)) + max);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.clipPath(this.a);
-        canvas.drawColor(this.e);
-        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
-        canvas.translate(bm.M(10.0f), height);
-        lq0 lq0Var = this.n;
-        if (lq0Var != null) {
-            lq0Var.setDrawBackgroundDrawable(false);
-            this.n.draw(canvas);
-            this.n.setDrawBackgroundDrawable(true);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        eg2 eg2Var = this.b;
+        gw1 gw1Var = this.c;
+        switch (b) {
+            case 0:
+                MediaController.x().n0(false);
+                eg2Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                ImageReceiver photoImage = eg2Var.getPhotoImage();
+                float f = photoImage.Q0;
+                yx1 yx1Var = gw1Var.U;
+                RectF cameraRect = yx1Var.u3.getCameraRect();
+                final float width = f / cameraRect.width();
+                eg2Var.getTransitionParams().y0 = true;
+                eg2Var.setAlpha(0.0f);
+                eg2Var.setTimeAlpha(0.0f);
+                int[] iArr = {(int) ((photoImage.O0 - eg2Var.getAnimationOffsetX()) + r12), (int) (((photoImage.P0 + eg2Var.getPaddingTop()) - eg2Var.getTranslationY()) + r12)};
+                eg2Var.getLocationOnScreen(iArr);
+                float f2 = iArr[0];
+                float f3 = iArr[1];
+                final v36 cameraContainer = yx1Var.u3.getCameraContainer();
+                cameraContainer.getLocationOnScreen(new int[2]);
+                cameraContainer.setPivotX(cameraRect.left - r12[0]);
+                cameraContainer.setPivotY(cameraRect.top - r12[1]);
+                cameraContainer.setImageReceiver(photoImage);
+                AnimatorSet animatorSet = new AnimatorSet();
+                float centerX = cameraRect.centerX();
+                float centerY = cameraRect.centerY();
+                float f4 = (f / 2.0f) + iArr[0];
+                float f5 = (photoImage.R0 / 2.0f) + iArr[1];
+                float translationX = cameraContainer.getTranslationX() + (centerX - r12[0]);
+                float translationY = cameraContainer.getTranslationY() + (centerY - r12[1]);
+                cameraContainer.setOutlineProvider(new dw1(translationX, cameraRect.width() / 2.0f, translationY));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                View buttonsLayout = yx1Var.u3.getButtonsLayout();
+                Property property = View.ALPHA;
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(buttonsLayout, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofInt(yx1Var.u3.getPaint(), up.b, 0), ObjectAnimator.ofFloat(yx1Var.u3.getMuteImageView(), (Property<View, Float>) property, 0.0f));
+                animatorSet2.setDuration(200L);
+                animatorSet2.setInterpolator(m93.h);
+                final float f6 = f4 - centerX;
+                final float f7 = f5 - centerY;
+                cameraContainer.setPivotX(translationX);
+                cameraContainer.setPivotY(translationY);
+                final float translationX2 = cameraContainer.getTranslationX();
+                final float translationY2 = cameraContainer.getTranslationY();
+                float max = Math.max(1.0f, (float) Math.hypot(f6, f7));
+                final float f8 = 0.35f * f6;
+                final float min = Math.min(0.0f, f7) - (0.14f * max);
+                final float f9 = max / 0.3f;
+                final float translationZ = cameraContainer.getTranslationZ();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.setDuration(640L);
+                ofFloat.setInterpolator(new LinearInterpolator());
+                final float[] fArr = {-1.0f, 0.0f, 0.0f};
+                ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: u1d
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        float f10;
+                        float f11;
+                        float animatedFraction = (valueAnimator.getAnimatedFraction() * 640.0f) / 1000.0f;
+                        float d = valueAnimator.getAnimatedFraction() >= 1.0f ? 1.0f : v1d.d(animatedFraction, 0.5f, 0.74f);
+                        float f12 = 2.0f * d * (1.0f - d);
+                        float f13 = d * d;
+                        float f14 = (f6 * f13) + (f8 * f12);
+                        float f15 = (f13 * f7) + (f12 * min);
+                        float[] fArr2 = fArr;
+                        float f16 = fArr2[0];
+                        if (f16 < 0.0f || animatedFraction <= f16) {
+                            f10 = 0.0f;
+                            f11 = 0.0f;
+                        } else {
+                            float f17 = animatedFraction - f16;
+                            f10 = (f14 - fArr2[1]) / f17;
+                            f11 = (f15 - fArr2[2]) / f17;
+                        }
+                        fArr2[0] = animatedFraction;
+                        fArr2[1] = f14;
+                        fArr2[2] = f15;
+                        double d2 = f10;
+                        double d3 = f11;
+                        float hypot = (float) Math.hypot(d2, d3);
+                        float f18 = f9;
+                        float min2 = Math.min(hypot / f18, 1.0f);
+                        float z = rl4.z(width, 1.0f, d, 1.0f);
+                        float f19 = (min2 * 0.1f) + 1.0f;
+                        double atan2 = (float) Math.atan2(d3, d2);
+                        float cos = (float) (Math.cos(atan2) * Math.cos(atan2));
+                        float f20 = 1.0f - cos;
+                        float f21 = (f20 / f19) + (f19 * cos);
+                        float f22 = (cos / f19) + (f20 * f19);
+                        float max2 = Math.max(-1.0f, Math.min(1.0f, f10 / f18)) * 0.12f;
+                        float f23 = translationX2 + f14;
+                        v36 v36Var = cameraContainer;
+                        v36Var.setTranslationX(f23);
+                        v36Var.setTranslationY(translationY2 + f15);
+                        if (hypot <= 0.0f) {
+                            f21 = 1.0f;
+                        }
+                        v36Var.setScaleX(f21 * z);
+                        if (hypot <= 0.0f) {
+                            f22 = 1.0f;
+                        }
+                        v36Var.setScaleY(z * f22);
+                        v36Var.setRotation((float) Math.toDegrees(max2));
+                        v36Var.setTranslationZ((cn.M(14.0f) * ((float) Math.sin(Math.max(0.0f, Math.min(1.0f, d)) * 3.141592653589793d))) + translationZ);
+                    }
+                });
+                animatorSet.playTogether(ofFloat, animatorSet2);
+                s sVar = yx1Var.u3;
+                if (sVar != null) {
+                    sVar.setIsMessageTransition(true);
+                }
+                animatorSet.addListener(new v5(this, cameraContainer, (byte) 9));
+                animatorSet.start();
+                break;
+            default:
+                yx1 yx1Var2 = gw1Var.U;
+                eg2Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                bi7 bi7Var = eg2Var.getMessageObject().N1;
+                if (bi7Var != null) {
+                    yx1Var2.J6.add(eg2Var);
+                    ImageReceiver photoImage2 = eg2Var.getPhotoImage();
+                    float f10 = bi7Var.h ? 1.0f : bi7Var.c / photoImage2.Q0;
+                    int[] iArr2 = new int[2];
+                    eg2Var.getTransitionParams().y0 = true;
+                    eg2Var.getLocationInWindow(iArr2);
+                    iArr2[1] = (int) (iArr2[1] - eg2Var.getTranslationY());
+                    if (yx1Var2.e0.g1()) {
+                        iArr2[1] = cn.M(48.0f) + iArr2[1];
+                    }
+                    AnimatorSet animatorSet3 = new AnimatorSet();
+                    ro roVar = new ro("p1", (byte) 8);
+                    fw1 fw1Var = new fw1(this, (byte) 0);
+                    AnimatorSet animatorSet4 = new AnimatorSet();
+                    animatorSet4.playTogether(ObjectAnimator.ofFloat(bi7Var, roVar, f10, 1.0f), ObjectAnimator.ofFloat(bi7Var, new fw1(this, (byte) 1), 0.0f, 1.0f));
+                    animatorSet3.playTogether(ObjectAnimator.ofFloat(bi7Var, fw1Var, bi7Var.a, iArr2[0] + (bi7Var.h ? 0.0f : photoImage2.q())), animatorSet4);
+                    animatorSet3.setInterpolator(m93.h);
+                    animatorSet3.setDuration(460L);
+                    animatorSet3.addListener(new q01(this, (byte) 12));
+                    animatorSet3.start();
+                    fw1 fw1Var2 = new fw1(this, (byte) 2);
+                    AnimatorSet animatorSet5 = new AnimatorSet();
+                    animatorSet5.playTogether(ObjectAnimator.ofFloat(bi7Var, fw1Var2, 0.0f, 1.0f));
+                    animatorSet5.setDuration(100L);
+                    animatorSet5.setStartDelay(150L);
+                    animatorSet5.setInterpolator(new DecelerateInterpolator());
+                    animatorSet5.start();
+                    break;
+                }
+                break;
         }
-        canvas.restore();
-        canvas.translate((1.0f - this.b) * (-bm.M(8.0f)), 0.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
-        if (height > 0) {
-            size = Math.min(size, height);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
-    }
-
-    public void setBotMenuButton(lq0 lq0Var) {
-        this.n = lq0Var;
-        invalidate();
-    }
-
-    public void setMeasuredButtonWidth(int i) {
-        this.f = i;
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        this.e = fp2.f(f, p0c.v0(null, p0c.Of, false), this.c);
-        for (int i = 0; i < getChildCount(); i++) {
-            getChildAt(i).setAlpha(f);
-        }
-        invalidate();
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            if (this.d) {
-                this.c = p0c.v0(null, p0c.xi, false);
-            }
-            if (this.e != 0) {
-                this.e = fp2.f(this.b, p0c.v0(null, p0c.Of, false), this.c);
-                invalidate();
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+        return true;
     }
 }

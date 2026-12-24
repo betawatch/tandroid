@@ -1,45 +1,33 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class mi3 extends r1f {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ et4 b;
+public final class mi3 extends qc4 {
+    public static final mi3 d;
+    public r23 c;
 
-    public mi3(ni3 ni3Var, mi3 mi3Var) {
-        this.b = ni3Var;
+    static {
+        int i = i4c.c;
+        int i2 = i4c.d;
+        long j = i4c.e;
+        String str = i4c.a;
+        mi3 mi3Var = new mi3();
+        mi3Var.c = new r23(i, j, str, i2);
+        d = mi3Var;
     }
 
-    @Override // r1f
-    public final View b(int i) {
-        byte b = this.a;
-        et4 et4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((ni3) et4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + et4Var + " does not have a view");
-        }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
     }
 
-    @Override // r1f
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((ni3) this.b).A0;
-            default:
-                return false;
-        }
+    @Override // n23
+    public final void d(k23 k23Var, Runnable runnable) {
+        this.c.b(runnable, false);
     }
 
-    public mi3(et4 et4Var) {
-        this.b = et4Var;
+    @Override // n23
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

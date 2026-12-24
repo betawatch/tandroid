@@ -1,94 +1,77 @@
 // default package
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ThemeActivity;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class a1c extends FrameLayout implements h0c {
-    public final q9a a;
-    public final byte b;
-    public final TextPaint c;
-    public int d;
-    public final /* synthetic */ ThemeActivity e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class a1c extends BroadcastReceiver {
+    public final /* synthetic */ byte a = 0;
+    public Context b;
+    public Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a1c(ThemeActivity themeActivity, Context context) {
-        super(context);
-        this.e = themeActivity;
-        this.b = (byte) 17;
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(bm.M(16.0f));
-        q9a q9aVar = new q9a(context);
-        this.a = q9aVar;
-        q9aVar.setReportChanges(true);
-        q9aVar.setSeparatorsCount(18);
-        q9aVar.setDelegate(new k59(this, (byte) 17));
-        q9aVar.setImportantForAccessibility(2);
-        addView(q9aVar, o6f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+    public a1c(vsf vsfVar) {
+        this.c = vsfVar;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.Ej));
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = p0c.v0(null, p0c.C6, false);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(v0);
-        canvas.drawText(String.valueOf(hqa.V0), getMeasuredWidth() - bm.M(39.0f), bm.M(28.0f), textPaint);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        this.a.setProgress(hqa.V0 / this.b);
-    }
-
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        q9a q9aVar = this.a;
-        if (q9aVar == null) {
-            return;
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
-        try {
-            int v0 = p0c.v0(null, p0c.Ej, false);
-            if (v0 != this.d) {
-                this.d = v0;
-                q9aVar.setOuterColor(v0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        lu0 lu0Var = (lu0) this.c;
+        if (lu0Var != null) {
+            Context context = ((FirebaseMessaging) lu0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
         }
+    }
+
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                lu0 lu0Var = (lu0) this.c;
+                if (lu0Var != null && lu0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    lu0 lu0Var2 = (lu0) this.c;
+                    Object obj = lu0Var2.d;
+                    FirebaseMessaging.b(lu0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    break;
+                }
+                break;
+            default:
+                Uri data = intent.getData();
+                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
+                    ((vsf) this.c).a();
+                    b();
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ a1c() {
     }
 }

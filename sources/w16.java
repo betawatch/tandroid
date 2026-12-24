@@ -1,25 +1,11 @@
 // default package
 
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class w16 {
+    public final v16 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class w16 extends sw5 {
-    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
-
-    @Override // sw5
-    public final jq6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        x16 x16Var = new x16();
-        x16Var.g = xu2.l(2, 2, a);
-        return x16Var;
-    }
-
-    @Override // sw5
-    public final char c() {
-        return '$';
+    public w16(v16 v16Var) {
+        this.a = v16Var;
     }
 }

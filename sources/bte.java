@@ -1,47 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class bte extends ste {
-    public final int d;
-    public final int e;
+public abstract class bte {
+    public static final mte a;
 
-    public bte(byte[] bArr, int i, int i2) {
-        super(bArr);
-        ste.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        a = (kse.f && kse.e) ? new mte((byte) 1) : new mte((byte) 0);
     }
 
-    @Override // ste
-    public final byte c(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(nu9.k(i, "Index < 0: "));
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                ff5.i();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
         }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // ste
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // ste
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // ste
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // ste
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        return i4 ^ i3;
     }
 }

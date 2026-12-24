@@ -1,34 +1,76 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class um4 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ zh3 a;
+public final class um4 extends FrameLayout implements e8c {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public /* synthetic */ um4(zh3 zh3Var) {
-        this.a = zh3Var;
+    public um4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(l8c.v0(null, l8c.xi, false));
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        zf4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (lrc lrcVar : (List) obj) {
-            if (lrcVar.c == 1) {
-                arrayList.add(lrcVar);
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - cn.Y1(this.d, 0, cn.M(4.0f)), getMeasuredHeight());
+        a(cn.M(8.0f), cn.Y1(this.d, 0, cn.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + cn.Y1(this.d, 0, cn.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(cn.Y1(this.d, 0, cn.M(8.0f)), cn.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            this.a.setColor(l8c.v0(null, l8c.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-        this.a.a(arrayList);
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

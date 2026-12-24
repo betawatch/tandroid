@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class jef implements m08 {
-    public static final jef a = new jef();
-
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public abstract class jef {
+    public static x13 a(x13 x13Var) {
+        x13 intercepted;
+        x13Var.getClass();
+        y13 y13Var = x13Var instanceof y13 ? (y13) x13Var : null;
+        return (y13Var == null || (intercepted = y13Var.intercepted()) == null) ? x13Var : intercepted;
     }
 }

@@ -1,62 +1,59 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class iu5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
+public final class iu5 implements ot7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public iu5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
+    public iu5(String str, String str2, List list) {
         this.a = str;
-        this.e = i;
-        if (str != null) {
-            fu5.z().D(this.a);
-        }
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = fu5.z().l(this.a);
-        if (!fu5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof cd9) {
-                        ((cd9) drawable).y(false);
-                    } else if (drawable instanceof fn) {
-                        ((fn) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
-        }
-        this.a = null;
-        this.c = null;
-        this.d = null;
+    @Override // ot7
+    public final ix4 a() {
+        return null;
     }
 
-    public iu5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
+    @Override // ot7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && iu5.class == obj.getClass()) {
+            iu5 iu5Var = (iu5) obj;
+            if (TextUtils.equals(this.a, iu5Var.a) && TextUtils.equals(this.b, iu5Var.b) && this.c.equals(iu5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
+    }
+
+    public final String toString() {
+        String str = this.a;
+        return "HlsTrackMetadataEntry".concat(str != null ? y50.k(j19.p(" [", str, ", "), this.b, "]") : "");
+    }
+
+    @Override // ot7
+    public final void b(y67 y67Var) {
     }
 }

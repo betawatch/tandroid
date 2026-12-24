@@ -1,12 +1,10 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public final class thc {
     public int a;
-    public String b;
-    public String c;
-    public TLRPC.TL_textWithEntities d;
+    public int b;
+    public byte[] c;
+    public int[] d;
 }

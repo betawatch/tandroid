@@ -1,22 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class j29 extends View {
-    public final /* synthetic */ int a;
+public final /* synthetic */ class j29 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n29 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j29(Context context, int i) {
-        super(context);
-        this.a = i;
+    public /* synthetic */ j29(n29 n29Var, byte b) {
+        this.a = b;
+        this.b = n29Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        n29 n29Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n29Var.H2.getLayoutParams().height = cn.Y1(floatValue, n29Var.I2[0].getHeight(), n29Var.I2[1].getHeight());
+                n29Var.H2.requestLayout();
+                break;
+            default:
+                n29Var.A2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n29Var.c.invalidate();
+                break;
+        }
     }
 }

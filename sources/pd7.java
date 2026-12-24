@@ -1,188 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getMessageReadParticipants;
+import android.util.Pair;
+import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class pd7 extends FrameLayout implements h0c {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final sd0 d;
-    public final xxa e;
-    public final int f;
-    public final boolean h;
-    public final po4 n;
-    public boolean r;
-    public f1c s;
-    public int w;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pd7 implements jd7, jy3 {
+    public final rd7 a;
+    public final /* synthetic */ sd7 b;
 
-    public pd7(Context context, int i, fc7 fc7Var, TLRPC.Chat chat) {
-        super(context);
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.f = i;
-        boolean z = fc7Var.q4() || fc7.b5(fc7Var.k);
-        this.h = z;
-        po4 po4Var = new po4(context, null);
-        this.n = po4Var;
-        po4Var.e(p0c.A8, p0c.c6, -1);
-        po4Var.setViewType(13);
-        po4Var.setIsSingleCell(false);
-        addView(po4Var, o6f.c(-1.0f, -2));
-        xxa xxaVar = new xxa(context);
-        this.e = xxaVar;
-        xxaVar.setTextSize(16);
-        xxaVar.setEllipsizeByGradient(true);
-        xxaVar.setRightPadding(bm.M(62.0f));
-        addView(xxaVar, o6f.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
-        sd0 sd0Var = new sd0(context, false);
-        this.d = sd0Var;
-        sd0Var.setStyle(11);
-        sd0Var.setAvatarsTextSize(bm.M(22.0f));
-        addView(sd0Var, o6f.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-        r1c.W(xxaVar, p0c.y8, null);
-        TLMethod_messages_getMessageReadParticipants tLMethod_messages_getMessageReadParticipants = new TLMethod_messages_getMessageReadParticipants();
-        tLMethod_messages_getMessageReadParticipants.msg_id = fc7Var.i1();
-        tLMethod_messages_getMessageReadParticipants.peer = pk7.u1(i).l1(fc7.E0(fc7Var.k));
-        ImageView imageView = new ImageView(context);
-        addView(imageView, o6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(z ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
-        r1c.x(this, mutate, p0c.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        sd0Var.setAlpha(0.0f);
-        xxaVar.setAlpha(0.0f);
-        TLRPC.Peer peer = fc7Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getMessageReadParticipants, new ah(this, peer != null ? peer.user_id : 0L, i, chat));
-        int v0 = p0c.v0(null, p0c.C5, false);
-        this.w = v0;
-        setBackground(p0c.W(v0, 6, 0));
-        setEnabled(false);
+    public pd7(sd7 sd7Var, rd7 rd7Var) {
+        this.b = sd7Var;
+        this.a = rd7Var;
     }
 
-    public final bi9 a() {
-        f1c f1cVar = this.s;
-        if (f1cVar != null) {
-            return f1cVar;
+    @Override // jy3
+    public final void J(int i, fd7 fd7Var) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new od7(this, b, (byte) 0));
         }
-        f1c f1cVar2 = new f1c(getContext(), null, (byte) 9);
-        this.s = f1cVar2;
-        getContext();
-        f1cVar2.setLayoutManager(new cc6());
-        this.s.i(new ks(this, (byte) 8));
-        this.s.setAdapter(new sy0(this, (byte) 5));
-        return this.s;
     }
 
-    public final void b() {
-        sd0 sd0Var;
-        ArrayList arrayList = this.c;
-        setEnabled(arrayList.size() > 0);
-        int i = 0;
-        while (true) {
-            sd0Var = this.d;
-            if (i >= 3) {
-                break;
+    @Override // jd7
+    public final void O(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, int i2) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new fl7((Object) this, (Object) b, (Object) rn6Var, (Object) w67Var, i2, (byte) 22));
+        }
+    }
+
+    @Override // jy3
+    public final void a(int i, fd7 fd7Var, Exception exc) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new yt6((Object) this, (Object) b, (Object) exc, (byte) 19));
+        }
+    }
+
+    public final Pair b(int i, fd7 fd7Var) {
+        fd7 fd7Var2;
+        rd7 rd7Var = this.a;
+        fd7 fd7Var3 = null;
+        if (fd7Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= rd7Var.c.size()) {
+                    fd7Var2 = null;
+                    break;
+                }
+                if (((fd7) rd7Var.c.get(i2)).d == fd7Var.d) {
+                    Object obj = fd7Var.a;
+                    Object obj2 = rd7Var.b;
+                    int i3 = sx8.n;
+                    fd7Var2 = fd7Var.a(Pair.create(obj2, obj));
+                    break;
+                }
+                i2++;
             }
-            int size = arrayList.size();
-            int i2 = this.f;
-            if (i < size) {
-                sd0Var.b(i, i2, (TLObject) arrayList.get(i));
-            } else {
-                sd0Var.b(i, i2, null);
+            if (fd7Var2 == null) {
+                return null;
             }
-            i++;
+            fd7Var3 = fd7Var2;
         }
-        if (arrayList.size() == 1) {
-            sd0Var.setTranslationX(bm.M(24.0f));
-        } else if (arrayList.size() == 2) {
-            sd0Var.setTranslationX(bm.M(12.0f));
-        } else {
-            sd0Var.setTranslationX(0.0f);
-        }
-        int M = bm.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
-        xxa xxaVar = this.e;
-        xxaVar.setRightPadding(M);
-        sd0Var.a(false);
-        ArrayList arrayList2 = this.a;
-        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
-            xxaVar.l(yx2.o((TLObject) arrayList.get(0)), false);
-        } else if (arrayList2.size() == 0) {
-            xxaVar.l(wi6.M0(2131747721, null), false);
-        } else {
-            xxaVar.l(wi6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
-        }
-        xxaVar.animate().alpha(1.0f).setDuration(220L).start();
-        sd0Var.animate().alpha(1.0f).setDuration(220L).start();
-        po4 po4Var = this.n;
-        po4Var.animate().alpha(0.0f).setDuration(220L).setListener(new xk4(po4Var)).start();
-        f1c f1cVar = this.s;
-        if (f1cVar != null) {
-            f1cVar.getAdapter();
+        return Pair.create(Integer.valueOf(i + rd7Var.d), fd7Var3);
+    }
+
+    @Override // jd7
+    public final void i(int i, fd7 fd7Var, w67 w67Var) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new md7(this, b, w67Var, (byte) 1));
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
-        }
-        this.r = true;
-        po4 po4Var = this.n;
-        boolean z = po4Var.getVisibility() == 0;
-        xxa xxaVar = this.e;
-        xxaVar.setVisibility(8);
-        if (z) {
-            po4Var.setVisibility(8);
-        }
-        super.onMeasure(i, i2);
-        if (z) {
-            po4Var.getLayoutParams().width = getMeasuredWidth();
-            po4Var.setVisibility(0);
-        }
-        xxaVar.setVisibility(0);
-        xxaVar.getLayoutParams().width = getMeasuredWidth() - bm.M(40.0f);
-        this.r = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.r) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        try {
-            int v0 = p0c.v0(null, p0c.C5, false);
-            if (getBackground() != null && v0 != this.w) {
-                this.w = v0;
-                p0c.F1(getBackground(), v0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // jd7
+    public final void k(int i, fd7 fd7Var, w67 w67Var) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new md7(this, b, w67Var, (byte) 0));
         }
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // jy3
+    public final void m(int i, fd7 fd7Var, o7g o7gVar) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new yt6((Object) this, (Object) b, (Object) o7gVar, (byte) 18));
+        }
+    }
+
+    @Override // jy3
+    public final void o(int i, fd7 fd7Var, int i2) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new jk4((Object) this, (Object) b, i2, (byte) 9));
+        }
+    }
+
+    @Override // jd7
+    public final void t(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new nd7(this, b, rn6Var, w67Var, (byte) 0));
+        }
+    }
+
+    @Override // jd7
+    public final void v(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new nd7(this, b, rn6Var, w67Var, (byte) 1));
+        }
+    }
+
+    @Override // jd7
+    public final void x(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, IOException iOException, boolean z) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new zoa((Object) this, (Object) b, (Object) rn6Var, (Object) w67Var, (Serializable) iOException, z, (byte) 10));
+        }
+    }
+
+    @Override // jy3
+    public final void z(int i, fd7 fd7Var) {
+        Pair b = b(i, fd7Var);
+        if (b != null) {
+            this.b.j.f(new od7(this, b, (byte) 1));
+        }
     }
 }

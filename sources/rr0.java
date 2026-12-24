@@ -1,28 +1,70 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class rr0 {
-    public static void a(e eVar, int i, TLRPC.User user) {
-        if (eVar == null || user == null) {
-            return;
+public final class rr0 extends mhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ rr0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // mhe
+    public final void a(int i, CharSequence charSequence) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                tk4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                tr0 tr0Var = (tr0) obj;
+                ej2 ej2Var = tr0Var.j;
+                if (ej2Var != null) {
+                    tr0Var.j = null;
+                    ej2Var.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+            default:
+                tk4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((ag8) obj).o(true);
+                break;
         }
-        String r = moc.r(user);
-        if (!user.bot || !user.bot_can_edit) {
-            j41.b0(eVar).t(bm.W2(wi6.a0(null, null, 2131753039, r)), null).j();
-            return;
+    }
+
+    @Override // mhe
+    public final void b() {
+        switch (this.a) {
+            case 0:
+                tk4.b("BotBiometry onAuthenticationFailed");
+                break;
+            default:
+                tk4.b("PasscodeView onAuthenticationFailed");
+                ((ag8) this.b).o(true);
+                break;
         }
-        String M0 = wi6.M0(2131753038, null);
-        String M02 = wi6.M0(2131748846, null);
-        qr0 qr0Var = new qr0(i, user, (byte) 0);
-        e35 e35Var = e35.o2;
-        a35 a35Var = new a35();
-        a35Var.a = M0;
-        a35Var.b = M02;
-        a35Var.c = qr0Var;
-        e35.b1(eVar, false, null, a35Var);
+    }
+
+    @Override // mhe
+    public final void c(bm0 bm0Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                tk4.b("BotBiometry onAuthenticationSucceeded");
+                tr0 tr0Var = (tr0) obj;
+                ej2 ej2Var = tr0Var.j;
+                if (ej2Var != null) {
+                    tr0Var.j = null;
+                    ej2Var.a(Boolean.TRUE, bm0Var);
+                    break;
+                }
+                break;
+            default:
+                tk4.b("PasscodeView onAuthenticationSucceeded");
+                ((ag8) obj).n(true);
+                break;
+        }
     }
 }

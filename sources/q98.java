@@ -1,55 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PasskeysActivity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q98 implements vpc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasskeysActivity b;
+public final /* synthetic */ class q98 implements kyc {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.TL_textWithEntities d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ h8c f;
+    public final /* synthetic */ kyc g;
+    public final /* synthetic */ d61 h;
+    public final /* synthetic */ Runnable i;
+    public final /* synthetic */ Runnable j;
+    public final /* synthetic */ h99 k;
+    public final /* synthetic */ cbb l;
 
-    public /* synthetic */ q98(PasskeysActivity passkeysActivity, byte b) {
-        this.a = b;
-        this.b = passkeysActivity;
+    public /* synthetic */ q98(Context context, int i, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, h8c h8cVar, kyc kycVar, d61 d61Var, Runnable runnable, Runnable runnable2, h99 h99Var, cbb cbbVar) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = tL_textWithEntities;
+        this.e = z;
+        this.f = h8cVar;
+        this.g = kycVar;
+        this.h = d61Var;
+        this.i = runnable;
+        this.j = runnable2;
+        this.k = h99Var;
+        this.l = cbbVar;
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = wi6.M0(2131747222, null);
-                ykc ykcVar = new ykc(2);
-                ykcVar.m = M0;
-                ykcVar.k = R.raw.passkey;
-                arrayList.add(ykcVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    TL_account.Passkey passkey = (TL_account.Passkey) arrayList2.get(i);
-                    v17 v17Var = new v17(passkeysActivity, (byte) 11);
-                    int i2 = r98.b;
-                    ykc M = ykc.M(r98.class);
-                    M.H = passkey;
-                    M.E = v17Var;
-                    arrayList.add(M);
-                }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().n4.M.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    ykc c = ykc.c(-1, R.drawable.menu_passkey_add, wi6.M0(2131747243, null));
-                    c.r = true;
-                    arrayList.add(c);
-                }
-                arrayList.add(ykc.E(bm.H2(bm.R2(wi6.M0(2131747228, null), -1, 0, new a58(passkeysActivity, (byte) 5), null), true)));
-                break;
-            default:
-                passkeysActivity.b0((TL_account.Passkey) obj, (String) obj2);
-                break;
-        }
+    @Override // kyc
+    public final void a(Object obj) {
+        cbb cbbVar = this.l;
+        z98.d(this.a, this.b, (TL_stars.TL_starGiftUnique) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, cbbVar);
     }
 }

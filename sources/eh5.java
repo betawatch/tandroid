@@ -1,48 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eh5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jh5 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class eh5 {
+    public final long a;
+    public final List b;
+    public final long c;
 
-    public /* synthetic */ eh5(jh5 jh5Var, byte b) {
-        this.a = b;
-        this.b = jh5Var;
+    public eh5(JSONObject jSONObject) {
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
+            throw new JSONException("Invalid transaction");
+        }
+        ArrayList arrayList = new ArrayList();
+        long j = 0;
+        int i = 0;
+        while (i < jSONArray.length()) {
+            dh5 dh5Var = new dh5(jSONArray.getJSONObject(i));
+            long j2 = dh5Var.e;
+            long j3 = j + j2;
+            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
+                throw new ArithmeticException();
+            }
+            arrayList.add(dh5Var);
+            i++;
+            j = j3;
+        }
+        this.c = j;
+        this.b = DesugarCollections.unmodifiableList(arrayList);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        jh5 jh5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jh5Var.a0 = floatValue;
-                jh5Var.b0.setAlpha(floatValue);
-                jh5Var.a.invalidate();
-                break;
-            default:
-                fh5 fh5Var = jh5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
-                }
-                if (z && !jh5Var.I0) {
-                    jh5Var.x0.setAlpha(1.0f);
-                    jh5Var.I0 = true;
-                    fh5Var.d.a();
-                }
-                float f = floatValue2 * 180.0f;
-                jh5Var.x0.setRotationY(f);
-                fh5Var.d.setRotationY(f);
-                break;
+    public final String[] a() {
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            dh5 dh5Var = (dh5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = dh5Var.a;
+            strArr[i2 + 1] = Long.toString(dh5Var.e);
+            strArr[i2 + 2] = dh5Var.b;
+            strArr[i2 + 3] = dh5Var.c;
+            strArr[i2 + 4] = dh5Var.f ? "1" : "0";
         }
+        return strArr;
     }
 }

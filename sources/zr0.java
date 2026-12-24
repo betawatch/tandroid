@@ -1,129 +1,192 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.animation.ObjectAnimator;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class zr0 extends Drawable implements jz {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public final Drawable f;
-    public int h;
+public abstract class zr0 extends FrameLayout {
+    public ObjectAnimator a;
+    public gi9 b;
+    public ew c;
+    public Paint d;
+    public float e;
+    public boolean f;
+    public float h;
+    public boolean n;
+    public io0 r;
 
-    public zr0(Context context, TLRPC.User user, TLRPC.User user2) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.e = imageReceiver2;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-1);
-        Drawable mutate = context.getResources().getDrawable(R.drawable.filled_location).mutate();
-        this.f = mutate;
-        int v0 = p0c.v0(null, p0c.F5, false);
-        this.h = v0;
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        ad0 ad0Var = new ad0((k0c) null);
-        ad0Var.q(user);
-        imageReceiver.S(user, ad0Var, null);
-        imageReceiver.o0(bm.M(25.0f));
-        ad0 ad0Var2 = new ad0((k0c) null);
-        ad0Var2.q(user2);
-        imageReceiver2.S(user2, ad0Var2, null);
-        imageReceiver2.o0(bm.M(25.0f));
-    }
-
-    @Override // jz
-    public final void a(fd9 fd9Var) {
-        this.e.n0(fd9Var);
-        this.d.n0(fd9Var);
-    }
-
-    @Override // jz
-    public final void b(ImageReceiver imageReceiver) {
-        this.d.J();
-        this.e.J();
-    }
-
-    @Override // jz
-    public final void c(ImageReceiver imageReceiver) {
-        this.d.H();
-        this.e.H();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = p0c.F5;
-        int v0 = p0c.v0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        float M = bm.M(136.0f) / 2.0f;
-        float centerY = bounds.centerY() - bm.M(25.0f);
-        float M2 = bm.M(50.0f);
-        float M3 = bm.M(50.0f);
-        ImageReceiver imageReceiver = this.d;
-        imageReceiver.g0(bounds.centerX() - M, centerY, M2, M3);
-        imageReceiver.g(canvas);
-        float centerX = (bounds.centerX() - M) + bm.M(41.0f);
-        float M4 = bm.M(16.0f) + bounds.centerY();
-        canvas.drawCircle(centerX, M4, bm.M(14.0f), paint);
-        canvas.drawCircle(centerX, M4, bm.M(12.0f), this.c);
-        int v02 = p0c.v0(null, i, false);
-        int i2 = this.h;
-        Drawable drawable = this.f;
-        if (v02 != i2) {
-            this.h = v02;
-            drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+    public final void a() {
+        ObjectAnimator objectAnimator = this.a;
+        if (objectAnimator != null) {
+            objectAnimator.removeAllListeners();
+            this.a.cancel();
+            this.a = null;
         }
-        drawable.setBounds((int) (centerX - bm.M(9.0f)), (int) (M4 - bm.M(9.0f)), (int) (centerX + bm.M(9.0f)), (int) (M4 + bm.M(9.0f)));
-        drawable.draw(canvas);
-        float centerX2 = bounds.centerX() - bm.M(3.33f);
-        float centerY2 = bounds.centerY() - bm.M(7.0f);
-        float M5 = bm.M(3.33f) + bounds.centerX();
-        float centerY3 = bounds.centerY();
-        Paint paint2 = this.a;
-        canvas.drawLine(centerX2, centerY2, M5, centerY3, paint2);
-        canvas.drawLine(bounds.centerX() - bm.M(3.33f), bm.M(7.0f) + bounds.centerY(), bm.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
-        float centerY4 = bounds.centerY() - bm.M(25.0f);
-        float M6 = bm.M(50.0f);
-        float M7 = bm.M(50.0f);
-        ImageReceiver imageReceiver2 = this.e;
-        imageReceiver2.g0((bounds.centerX() + M) - bm.M(50.0f), centerY4, M6, M7);
-        imageReceiver2.g(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final void b() {
+        ew ewVar = this.c;
+        io0 io0Var = this.r;
+        if (io0Var != null) {
+            io0Var.setBounds(0, ((int) this.h) - cn.M(25.0f), getMeasuredWidth(), cn.M(5.0f) + getMeasuredHeight());
+            ewVar.invalidateOutline();
+            ewVar.invalidate();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public final void c() {
+        if (this.f) {
+            return;
+        }
+        this.f = true;
+        a();
+        ew ewVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ewVar, (Property<ew, Float>) FrameLayout.TRANSLATION_Y, ewVar.getTranslationY(), (getMeasuredHeight() - this.h) + cn.M(40.0f));
+        this.a = ofFloat;
+        ofFloat.addListener(new g0(this, (byte) 27));
+        this.a.setDuration(150L);
+        this.a.setInterpolator(m93.f);
+        this.a.start();
+        ds0 ds0Var = ((u02) this).w.p0;
+        if (ds0Var != null) {
+            ds0Var.setOpened(false);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void d(boolean z) {
+        if (this.f) {
+            return;
+        }
+        ew ewVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ewVar, (Property<ew, Float>) FrameLayout.TRANSLATION_Y, ewVar.getTranslationY(), 0.0f);
+        this.a = ofFloat;
+        if (z) {
+            ofFloat.setDuration(320L);
+            this.a.setInterpolator(new OvershootInterpolator(0.8f));
+        } else {
+            ofFloat.setDuration(150L);
+            this.a.setInterpolator(m93.f);
+        }
+        this.a.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h - cn.M(24.0f)) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    public uo9 getListView() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup
+    public int getNestedScrollAxes() {
+        return this.b.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ew ewVar = this.c;
+        super.onMeasure(i, i2);
+        if (this.n && !this.f) {
+            ewVar.setTranslationY(cn.M(16.0f) + (ewVar.getMeasuredHeight() - ewVar.getPaddingTop()));
+            d(true);
+            this.n = false;
+        }
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        ew ewVar = this.c;
+        if (this.f) {
+            return;
+        }
+        a();
+        float translationY = ewVar.getTranslationY();
+        if (translationY <= 0.0f || i2 <= 0) {
+            return;
+        }
+        float f = translationY - i2;
+        iArr[1] = i2;
+        ewVar.setTranslationY(f >= 0.0f ? f : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        ew ewVar = this.c;
+        if (this.f) {
+            return;
+        }
+        a();
+        if (i4 != 0) {
+            float translationY = ewVar.getTranslationY() - i4;
+            if (translationY < 0.0f) {
+                translationY = 0.0f;
+            }
+            ewVar.setTranslationY(translationY);
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.b.b = i;
+        if (this.f) {
+            return;
+        }
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        return !this.f && i == 2;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+        this.b.b = 0;
+        boolean z = this.f;
+        if (z || z) {
+            return;
+        }
+        if (this.c.getTranslationY() > cn.M(16.0f)) {
+            c();
+        } else {
+            d(false);
+        }
+    }
+
+    public void setBackgroundDrawable(io0 io0Var) {
+        this.r = io0Var;
+        io0Var.s(cn.M(22.0f));
+        this.r.r(cn.M(5.0f));
+        ew ewVar = this.c;
+        co0 co0Var = io0Var.W;
+        if (co0Var == null) {
+            co0Var = new co0(io0Var, (byte) 0);
+            io0Var.W = co0Var;
+        }
+        ewVar.setOutlineProvider(co0Var);
     }
 }

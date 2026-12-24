@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ts3 implements w79 {
-    public static final Object c = new Object();
-    public volatile w79 a;
-    public volatile Object b;
+import org.telegram.ui.Dictation.DictationAsr;
 
-    public static w79 a(w79 w79Var) {
-        if (w79Var instanceof ts3) {
-            return w79Var;
-        }
-        ts3 ts3Var = new ts3();
-        ts3Var.b = c;
-        ts3Var.a = w79Var;
-        return ts3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ts3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b73 b;
+
+    public /* synthetic */ ts3(b73 b73Var, byte b) {
+        this.a = b;
+        this.b = b73Var;
     }
 
-    @Override // w79
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
-        }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b73 b73Var = this.b;
+        switch (b) {
+            case 0:
+                ft3[] ft3VarArr = DictationAsr.a;
+                ft3 ft3Var = (ft3) b73Var.b;
+                if (DictationAsr.o(ft3Var) != 0) {
+                    DictationAsr.s0(ft3Var);
+                    break;
                 }
-                this.b = obj;
-                this.a = null;
-            }
+                break;
+            default:
+                DictationAsr.O0((ft3) b73Var.b, false, new yl6());
+                break;
         }
-        return obj;
     }
 }

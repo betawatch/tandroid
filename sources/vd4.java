@@ -1,61 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vd4 implements Continuation, NativeLifecycleLock.NativePointerCallable, fkb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class vd4 implements u0d, mx8 {
+    public u0d a;
+    public vd4 b;
 
-    public /* synthetic */ vd4(ko2 ko2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override // fkb
-    public final Bitmap i(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
-                }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(ko2.q(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+    @Override // u0d
+    public final void a(long j, long j2, ix4 ix4Var, MediaFormat mediaFormat) {
+        u0d u0dVar = this.a;
+        if (u0dVar != null) {
+            u0dVar.a(j, j2, ix4Var, mediaFormat);
         }
     }
 
-    public /* synthetic */ vd4(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public final void b() {
+        vd4 vd4Var = this.b;
+        if (vd4Var != null) {
+            vd4Var.b();
+        }
+    }
+
+    public final void c() {
+        vd4 vd4Var = this.b;
+        if (vd4Var != null) {
+            vd4Var.c();
+        }
+    }
+
+    @Override // mx8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (u0d) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (vd4) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            w5c.o();
+        }
     }
 }

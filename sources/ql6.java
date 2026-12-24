@@ -1,53 +1,54 @@
 // default package
 
-import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ql6 {
-    public final String a;
-    public final boolean b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ql6 extends na {
     public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    public ql6(String str, String str2) {
-        saf.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        this.b = str.length() <= 23;
-        this.c = TextUtils.isEmpty(str2) ? null : ho4.x("[", str2, "] ");
+    /* JADX WARN: Multi-variable type inference failed */
+    public ql6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr), exc);
-        }
+    public static ql6 b(int i, String str) {
+        return new ql6(4, 0, i, 0, str);
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr));
-        }
+    public static ql6 c(int i, int i2, String str) {
+        return new ql6(3, i, i2, 0, str);
     }
 
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        String str2 = this.c;
-        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
+        if (!(obj instanceof ql6)) {
+            return false;
+        }
+        ql6 ql6Var = (ql6) obj;
+        int i = ql6Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        if (i2 == 3 && ql6Var.d != this.d) {
+            return false;
+        }
+        if (i2 == 5 && ql6Var.f != this.f) {
+            return false;
+        }
+        if ((i2 == 3 || i2 == 4) && ql6Var.e != this.e) {
+            return false;
+        }
+        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(ql6Var.c, this.c);
     }
 }

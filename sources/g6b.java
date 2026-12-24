@@ -1,42 +1,43 @@
 // default package
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g6b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k6b b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class g6b extends FrameLayout {
+    public final f6b a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ i6b e;
 
-    public /* synthetic */ g6b(k6b k6bVar, byte b) {
-        this.a = b;
-        this.b = k6bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g6b(i6b i6bVar, Context context) {
+        super(context);
+        this.e = i6bVar;
+        setVisibility(4);
+        f6b f6bVar = new f6b(i6bVar, context, (byte) 1);
+        this.a = f6bVar;
+        addView(f6bVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        k6b k6bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = k6bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (k6bVar.Q.getVisibility() == 0 && (onClickListener = k6bVar.b0) != null) {
-                    onClickListener.onClick(view);
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.e.P == null) {
+            return;
         }
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        f6b f6bVar;
+        setVisibility(((!this.d || (f6bVar = this.e.P) == null) ? 4 : f6bVar.getVisibility()) == 0 ? 0 : 4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

@@ -1,80 +1,149 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class szf {
-    public static final szf c = new szf();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final mnd a = new mnd((byte) 2);
+public abstract class szf extends r1e implements List, RandomAccess {
+    public static final gvf f = new gvf(w7g.r, 0);
 
-    public final vzf a(Class cls) {
-        vzf j;
-        Class cls2;
-        Charset charset = gyf.a;
-        if (cls == null) {
-            hed.e("messageType");
-            return null;
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r1e
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        vzf vzfVar = (vzf) concurrentHashMap.get(cls);
-        if (vzfVar != null) {
-            return vzfVar;
+        return size;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
         }
-        Class cls3 = wzf.a;
-        if (!xxf.class.isAssignableFrom(cls) && (cls2 = wzf.a) != null && !cls2.isAssignableFrom(cls)) {
-            vi6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        uzf zzb = ((czf) this.a.b).zzb(cls);
-        if ((zzb.d & 2) == 2) {
-            if (xxf.class.isAssignableFrom(cls)) {
-                j = new ozf(wzf.c, rxf.a, zzb.a);
-            } else {
-                f0g f0gVar = wzf.b;
-                qxf qxfVar = rxf.b;
-                if (qxfVar == null) {
-                    cub.b("Protobuf runtime is not correctly loaded.");
-                    return null;
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
                 }
-                j = new ozf(f0gVar, qxfVar, zzb.a);
+                gvf listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
-        } else if (xxf.class.isAssignableFrom(cls)) {
-            if (zzb.a() - 1 != 1) {
-                int i = qzf.a;
-                yyf yyfVar = azf.b;
-                f0g f0gVar2 = wzf.c;
-                qxf qxfVar2 = rxf.a;
-                int i2 = ezf.a;
-                j = nzf.j(zzb, yyfVar, f0gVar2, qxfVar2);
-            } else {
-                int i3 = qzf.a;
-                yyf yyfVar2 = azf.b;
-                f0g f0gVar3 = wzf.c;
-                int i4 = ezf.a;
-                j = nzf.j(zzb, yyfVar2, f0gVar3, null);
-            }
-        } else if (zzb.a() - 1 != 1) {
-            int i5 = qzf.a;
-            wyf wyfVar = azf.a;
-            f0g f0gVar4 = wzf.b;
-            qxf qxfVar3 = rxf.b;
-            if (qxfVar3 == null) {
-                cub.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            int i6 = ezf.a;
-            j = nzf.j(zzb, wyfVar, f0gVar4, qxfVar3);
-        } else {
-            int i7 = qzf.a;
-            wyf wyfVar2 = azf.a;
-            f0g f0gVar5 = wzf.b;
-            int i8 = ezf.a;
-            j = nzf.j(zzb, wyfVar2, f0gVar5, null);
         }
-        vzf vzfVar2 = (vzf) concurrentHashMap.putIfAbsent(cls, j);
-        return vzfVar2 == null ? j : vzfVar2;
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public szf subList(int i, int i2) {
+        yuf.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? w7g.r : new lxf(this, i, i3);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final gvf listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new gvf(this, i);
+        }
+        hv3.e(yuf.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

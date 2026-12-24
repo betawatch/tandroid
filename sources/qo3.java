@@ -1,157 +1,123 @@
 // default package
 
-import android.opengl.GLES20;
-import android.opengl.GLSurfaceView;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.opengles.GL10;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qo3 implements GLSurfaceView.Renderer {
-    public long a;
-    public boolean b;
-    public int c;
-    public final /* synthetic */ so3 d;
+public final class qo3 extends g22 {
+    public final /* synthetic */ byte C0 = 3;
+    public final /* synthetic */ Object D0;
 
-    public qo3(so3 so3Var) {
-        this.d = so3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qo3(g0a g0aVar, Context context, h8c h8cVar) {
+        super(R.drawable.send_plane_24, h8cVar, context, true);
+        this.D0 = g0aVar;
     }
 
-    @Override // android.opengl.GLSurfaceView.Renderer
-    public final void onDrawFrame(GL10 gl10) {
-        if (this.d.r) {
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(TLObject.FLAG_14);
-            return;
-        }
-        final byte b = 1;
-        if (!this.d.y) {
-            final byte b2 = 0;
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(TLObject.FLAG_14);
-            if (this.d.E) {
-                return;
-            }
-            this.d.E = true;
-            final int i = this.d.F;
-            this.d.post(new Runnable(this) { // from class: po3
-                public final /* synthetic */ qo3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    switch (b2) {
-                        case 0:
-                            qo3 qo3Var = this.b;
-                            qo3Var.d.d(i);
-                            break;
-                        default:
-                            qo3 qo3Var2 = this.b;
-                            int i2 = i;
-                            so3 so3Var = qo3Var2.d;
-                            if (so3Var.e && !so3Var.r && i2 == qo3Var2.d.H) {
-                                so3 so3Var2 = qo3Var2.d;
-                                so3Var2.s = true;
-                                Runnable runnable = so3Var2.w;
-                                so3Var2.w = null;
-                                if (runnable != null) {
-                                    runnable.run();
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        try {
-            long nanoTime = System.nanoTime();
-            this.d.a.G = this.a == 0 ? 0.016666668f : Math.min(0.1f, (nanoTime - r5) / 1.0E9f);
-            this.a = nanoTime;
-            so3 so3Var = this.d;
-            so3Var.a.c.A = so3Var.x;
-            this.d.a.onDrawFrame(gl10);
-            int glGetError = GLES20.glGetError();
-            if (glGetError != 0) {
-                throw new IllegalStateException("Diamond GL error: " + glGetError);
-            }
-            if (this.b) {
-                return;
-            }
-            this.b = true;
-            final int i2 = this.c;
-            this.d.post(new Runnable(this) { // from class: po3
-                public final /* synthetic */ qo3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    switch (b) {
-                        case 0:
-                            qo3 qo3Var = this.b;
-                            qo3Var.d.d(i2);
-                            break;
-                        default:
-                            qo3 qo3Var2 = this.b;
-                            int i22 = i2;
-                            so3 so3Var2 = qo3Var2.d;
-                            if (so3Var2.e && !so3Var2.r && i22 == qo3Var2.d.H) {
-                                so3 so3Var22 = qo3Var2.d;
-                                so3Var22.s = true;
-                                Runnable runnable = so3Var22.w;
-                                so3Var22.w = null;
-                                if (runnable != null) {
-                                    runnable.run();
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                }
-            });
-        } catch (RuntimeException e) {
-            zf4.g(e, true);
-            this.d.r = true;
-            this.d.post(new uf3(this, (byte) 13));
+    @Override // g22
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((ly9) this.D0).p0();
+            default:
+                return super.b();
         }
     }
 
-    @Override // android.opengl.GLSurfaceView.Renderer
-    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
-        this.b = false;
-        this.c = this.d.H;
-        if (this.d.r) {
-            return;
+    @Override // g22
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 2:
+                if (((ly9) obj).P0 || this.w > 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if (((g0a) obj).d0 || this.w > 0) {
+                    break;
+                }
+                break;
         }
-        this.d.a.onSurfaceChanged(gl10, i, i2);
+        return true;
     }
 
-    @Override // android.opengl.GLSurfaceView.Renderer
-    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        so3 so3Var = this.d;
-        int i = so3Var.H + 1;
-        so3Var.H = i;
-        this.c = i;
-        this.b = false;
-        this.a = 0L;
-        this.d.r = false;
-        ex4 ex4Var = this.d.a;
-        ex4Var.c = null;
-        try {
-            ex4Var.onSurfaceCreated(gl10, eGLConfig);
-        } catch (RuntimeException e) {
-            zf4.g(e, true);
-            this.d.r = true;
-            this.d.post(new uf3(this, (byte) 13));
+    @Override // g22
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = l8c.ig;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return ((PhotoViewer) obj).z0(i);
+            case 4:
+                return l8c.u0(l8c.M5, ((jxa) obj).K0);
+            default:
+                return super.getFillColor();
         }
+    }
+
+    @Override // g22
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(xo6.G(((gq3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qo3(ly9 ly9Var, Context context, int i, h8c h8cVar) {
+        super(i, h8cVar, context, true);
+        this.D0 = ly9Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qo3(jxa jxaVar, Context context, h8c h8cVar) {
+        super(R.drawable.send_plane_24, h8cVar, context, false);
+        this.D0 = jxaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qo3(gq3 gq3Var, Context context, h8c h8cVar) {
+        super(R.drawable.send_plane_24, h8cVar, context, false);
+        this.D0 = gq3Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qo3(PhotoViewer photoViewer, Context context, h8c h8cVar) {
+        super(R.drawable.send_plane_24, h8cVar, context, false);
+        this.D0 = photoViewer;
     }
 }

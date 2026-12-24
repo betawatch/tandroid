@@ -1,78 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f7a b;
+    public final /* synthetic */ Exception c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class s6a extends hxe {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ ArrayList i;
-    public final /* synthetic */ w6a j;
-
-    public s6a(w6a w6aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = w6aVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public /* synthetic */ s6a(f7a f7aVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = f7aVar;
+        this.c = exc;
     }
 
-    @Override // hxe
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // hxe
-    public final boolean b(int i, int i2) {
-        fc7 fc7Var;
-        w6a w6aVar = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i == this.b && i2 == w6aVar.s) {
-                return true;
-            }
-            if (i == this.c && i2 == w6aVar.y) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        f7a f7aVar = this.b;
+        switch (b) {
+            case 0:
+                f7aVar.k(exc);
+                break;
+            case 1:
+                f7aVar.k(exc);
+                break;
+            case 2:
+                f7aVar.k(exc);
+                break;
+            default:
+                f7aVar.k(exc);
+                break;
         }
-        fc7 fc7Var2 = null;
-        int i3 = this.d;
-        if (i < i3 || i >= this.e) {
-            int i4 = this.g;
-            fc7Var = (i < i4 || i >= this.h) ? null : (fc7) this.i.get(i - i4);
-        } else {
-            fc7Var = (fc7) this.f.get(i - i3);
-        }
-        int i5 = w6aVar.w;
-        if (i2 < i5 || i2 >= w6aVar.x) {
-            int i6 = w6aVar.E;
-            if (i2 >= i6 && i2 < w6aVar.F) {
-                fc7Var2 = (fc7) w6aVar.f.get(i2 - i6);
-            }
-        } else {
-            fc7Var2 = (fc7) w6aVar.e.get(i2 - i5);
-        }
-        return (fc7Var2 == null || fc7Var == null || fc7Var2.I0() == null || fc7Var.I0() == null || fc7Var2.I0().id != fc7Var.I0().id) ? false : true;
-    }
-
-    @Override // hxe
-    public final int c() {
-        return this.j.r;
-    }
-
-    @Override // hxe
-    public final int d() {
-        return this.a;
     }
 }

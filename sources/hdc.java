@@ -1,28 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
 public final class hdc {
-    public TLRPC.TL_forumTopic a;
-    public g4a b;
-    public final /* synthetic */ ldc c;
+    public final Bitmap a;
+    public final io b;
 
-    public hdc(ldc ldcVar) {
-        this.c = ldcVar;
-    }
-
-    public final long a() {
-        g4a g4aVar = this.b;
-        if (g4aVar != null) {
-            return g4aVar.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = ldc.r0;
-        return this.c.c ? qi3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
+    public hdc(idc idcVar, Bitmap bitmap) {
+        this.b = new io(0.0f, idcVar.q, 0L, 240L, m93.h);
+        this.a = bitmap;
     }
 }

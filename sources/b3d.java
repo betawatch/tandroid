@@ -1,39 +1,27 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b3d implements vd, aqc, bqc {
-    public final /* synthetic */ s4d a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class b3d extends sr2 {
+    public final /* synthetic */ c3d H;
 
-    public /* synthetic */ b3d(s4d s4dVar) {
-        this.a = s4dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b3d(c3d c3dVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = c3dVar;
     }
 
-    @Override // bqc
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(ykcVar, view));
-    }
-
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((ykc) obj, (View) obj2);
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        s4d s4dVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            s4dVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        c3d c3dVar = this.H;
+        boolean z = c3dVar.n;
+        float f = c3dVar.U;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
     }
 }

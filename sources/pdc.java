@@ -1,45 +1,24 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pdc extends BroadcastReceiver {
-    public qdc a;
-    public final /* synthetic */ qdc b;
+public class pdc {
+    public final String c;
+    public int d;
+    public final /* synthetic */ qdc e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-    public pdc(qdc qdcVar, qdc qdcVar2) {
-        this.b = qdcVar;
-        this.a = qdcVar2;
+    public pdc(qdc qdcVar, String str) {
+        this.e = qdcVar;
+        this.c = str;
+        qdcVar.a++;
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final synchronized void onReceive(Context context, Intent intent) {
-        qdc qdcVar = this.a;
-        if (qdcVar == null) {
-            return;
-        }
-        if (qdcVar.d()) {
-            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-            }
-            qdc qdcVar2 = this.a;
-            qdcVar2.d.e.schedule(qdcVar2, 0L, TimeUnit.SECONDS);
-            context.unregisterReceiver(this);
-            this.a = null;
-        }
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : yz6.p(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

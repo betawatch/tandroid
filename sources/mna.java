@@ -1,178 +1,53 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.PointF;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mna extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public byte e;
+public final class mna extends fp9 {
+    public final PointF a = new PointF();
+    public final /* synthetic */ nna b;
 
-    public mna(Context context) {
-        super(context);
-        int i;
+    public mna(nna nnaVar) {
+        this.b = nnaVar;
+    }
+
+    @Override // fp9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
         float f;
-        int i2;
-        float f2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        r1c.X(textView, p0c.A6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(wi6.a0 ? 5 : 3);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = wi6.a0;
-        if (z) {
-            f = 16.0f;
-            i = 5;
+        f6b f6bVar;
+        float height = recyclerView.getHeight();
+        float width = recyclerView.getWidth();
+        nna nnaVar = this.b;
+        ina inaVar = nnaVar.n2;
+        hna hnaVar = nnaVar.b2;
+        uo9 uo9Var = nnaVar.m1;
+        PointF pointF = this.a;
+        float f2 = 0.0f;
+        if (c6d.b(hnaVar, uo9Var, pointF)) {
+            float f3 = pointF.x;
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(0.0f, pointF.y + hnaVar.getMeasuredHeight());
+            f = f3;
+            width = hnaVar.getMeasuredWidth() + f3;
         } else {
-            i = 3;
-            f = 71.0f;
+            f = 0.0f;
         }
-        addView(textView, o6f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 16.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        r1c.X(textView2, p0c.t6, null);
-        vu8.x(textView2, 1, 13.0f, 1, 1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(wi6.a0 ? 5 : 3);
-        boolean z2 = wi6.a0;
-        if (z2) {
-            f2 = 16.0f;
-            i2 = 5;
-        } else {
-            i2 = 3;
-            f2 = 71.0f;
+        if (c6d.b(inaVar, uo9Var, pointF)) {
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(f2, pointF.y + inaVar.getMeasuredHeight() + cn.M(12.0f));
         }
-        addView(textView2, o6f.d(-2, -2.0f, i2, f2, 33.0f, z2 ? 71.0f : 16.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        r1c.s(imageView, p0c.g6, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, o6f.d(48, 48.0f, wi6.a0 ? 5 : 3, 10.0f, 8.0f, 10.0f, 0.0f));
-    }
-
-    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
-        TextView textView = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        TextView textView2 = this.b;
-        if (z) {
-            textView2.setText(charSequence);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i = 0; i < strArr.length; i++) {
-                if (i != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    r1c.x(this, mutate, p0c.A6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new lna(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i]);
-            }
-            textView.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = bm.M(10.0f);
-        } else {
-            textView.setText(charSequence);
-            if (strArr != null) {
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                for (int i2 = 0; i2 < strArr.length; i2++) {
-                    if (i2 != 0) {
-                        spannableStringBuilder2.append((CharSequence) " > ");
-                        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                        r1c.x(this, mutate2, p0c.t6, null, PorterDuff.Mode.MULTIPLY);
-                        spannableStringBuilder2.setSpan(new lna(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
-                    }
-                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
-                }
-                textView2.setText(spannableStringBuilder2);
-                textView2.setVisibility(0);
-                layoutParams.topMargin = bm.M(10.0f);
-            } else {
-                layoutParams.topMargin = bm.M(21.0f);
-                textView2.setVisibility(8);
-            }
+        if (height >= f2 || (f6bVar = hnaVar.P) == null) {
+            return;
         }
-        int M = bm.M(16.0f);
-        layoutParams.rightMargin = M;
-        layoutParams.leftMargin = M;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M2 = bm.M(16.0f);
-        layoutParams2.rightMargin = M2;
-        layoutParams2.leftMargin = M2;
-        this.c.setVisibility(8);
-        this.d = z2;
-        setWillNotDraw(!z2);
-        this.e = (byte) 16;
-    }
-
-    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.leftMargin = bm.M(wi6.a0 ? 16.0f : 71.0f);
-        layoutParams.rightMargin = bm.M(wi6.a0 ? 71.0f : 16.0f);
-        TextView textView2 = this.b;
-        if (strArr != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i2 = 0; i2 < strArr.length; i2++) {
-                if (i2 != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    r1c.x(this, mutate, p0c.t6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new lna(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i2]);
-            }
-            textView2.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = bm.M(10.0f);
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            layoutParams2.leftMargin = bm.M(wi6.a0 ? 16.0f : 71.0f);
-            layoutParams2.rightMargin = bm.M(wi6.a0 ? 71.0f : 16.0f);
-        } else {
-            layoutParams.topMargin = bm.M(21.0f);
-            textView2.setVisibility(8);
-        }
-        ImageView imageView = this.c;
-        if (i != 0) {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        this.e = (byte) 69;
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(wi6.a0 ? 0.0f : bm.M(this.e), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(this.e) : 0), getMeasuredHeight() - 1, p0c.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+        float height2 = (f2 - height) / f6bVar.getHeight();
+        canvas.save();
+        canvas.clipRect(f, height, width, f2);
+        canvas.translate(f, height);
+        canvas.scale(height2, height2);
+        hnaVar.P.draw(canvas);
+        canvas.restore();
     }
 }

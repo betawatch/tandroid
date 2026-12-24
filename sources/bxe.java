@@ -1,143 +1,128 @@
 // default package
 
-import android.content.Context;
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class bxe {
-    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:5|(9:7|8|(2:11|9)|12|13|(1:15)|16|17|(2:21|22)))|(4:(4:69|70|(1:72)|40)|31|32|(4:(1:35)|(1:37)|(1:39)|40)(2:42|43))|26|27|28|29|(1:(1:49))) */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0122, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x0123, code lost:
-    
-        r1 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x011f, code lost:
-    
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x0120, code lost:
-    
-        r1 = 0;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:57:? A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(Context context, String str, String str2) {
-        Throwable th;
-        int i;
-        RuntimeException runtimeException;
-        Throwable th2;
-        int a;
-        int glCreateProgram = GLES20.glCreateProgram();
-        String glGetString = GLES20.glGetString(7938);
-        int i2 = 0;
-        AtomicFile atomicFile = null;
-        if (glGetString != null && glGetString.startsWith("OpenGL ES 3.")) {
-            int[] iArr = new int[1];
-            GLES20.glGetIntegerv(34814, iArr, 0);
-            if (iArr[0] != 0) {
-                try {
-                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                    String[] strArr = {"gl-program-v1", "diamond", str, str2, "position", "normal", GLES20.glGetString(7936), GLES20.glGetString(7937), GLES20.glGetString(7938), GLES20.glGetString(35724)};
-                    for (int i3 = 0; i3 < 10; i3++) {
-                        messageDigest.update(strArr[i3].getBytes(StandardCharsets.UTF_8));
-                        messageDigest.update((byte) 0);
-                    }
-                    StringBuilder sb = new StringBuilder();
-                    for (byte b : messageDigest.digest()) {
-                        sb.append(Character.forDigit((b >> 4) & 15, 16));
-                        sb.append(Character.forDigit(b & 15, 16));
-                    }
-                    File file = new File(context.getCodeCacheDir(), "gl-programs");
-                    if (file.isDirectory() || file.mkdirs()) {
-                        atomicFile = new AtomicFile(new File(file, ((Object) sb) + ".bin"));
-                    }
-                } catch (Exception unused) {
-                }
-            }
-        }
+    public static final void b(bxe bxeVar, byte[] bArr, int i) {
         try {
-            if (atomicFile != null) {
-                try {
-                    if (!z1f.b(glCreateProgram, atomicFile)) {
-                        GLES30.glProgramParameteri(glCreateProgram, 33367, 1);
-                    }
-                    return glCreateProgram;
-                } catch (RuntimeException e) {
-                    runtimeException = e;
-                    i = 0;
-                    try {
-                        GLES20.glDeleteProgram(glCreateProgram);
-                        throw runtimeException;
-                    } catch (Throwable th3) {
-                        th2 = th3;
-                        th = th2;
-                        if (i2 != 0) {
-                            GLES20.glDeleteShader(i2);
-                        }
-                        if (i == 0) {
-                            throw th;
-                        }
-                        GLES20.glDeleteShader(i);
-                        throw th;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    i = 0;
-                    if (i2 != 0) {
-                    }
-                    if (i == 0) {
-                    }
+            tld tldVar = new tld(i, bArr);
+            bxeVar.a(tldVar);
+            ByteBuffer byteBuffer = (ByteBuffer) tldVar.b;
+            if (byteBuffer.remaining() == 0) {
+                return;
+            }
+            throw new IllegalStateException("Did not write as much data as expected, " + byteBuffer.remaining() + " bytes remaining.");
+        } catch (IOException e) {
+            w5c.i("Serializing to a byte array threw an IOException (should never happen).", e);
+        }
+    }
+
+    public abstract void a(tld tldVar);
+
+    public final int c() {
+        int[] iArr;
+        h5f h5fVar = (h5f) this;
+        String str = h5fVar.x;
+        String str2 = h5fVar.r;
+        String str3 = h5fVar.n;
+        String str4 = h5fVar.h;
+        byte[] bArr = h5fVar.e;
+        long j = h5fVar.a;
+        int i = 0;
+        int s = j != 0 ? tld.s(j) + tld.t(1) : 0;
+        m5f[] m5fVarArr = h5fVar.d;
+        if (m5fVarArr != null && m5fVarArr.length > 0) {
+            int i2 = 0;
+            while (true) {
+                m5f[] m5fVarArr2 = h5fVar.d;
+                if (i2 >= m5fVarArr2.length) {
+                    break;
                 }
-            }
-            GLES20.glAttachShader(glCreateProgram, a);
-            GLES20.glAttachShader(glCreateProgram, i);
-            GLES20.glBindAttribLocation(glCreateProgram, 0, "position");
-            GLES20.glBindAttribLocation(glCreateProgram, 1, "normal");
-            GLES20.glLinkProgram(glCreateProgram);
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(glCreateProgram, 35714, iArr2, 0);
-            if (iArr2[0] == 0) {
-                throw new IllegalStateException(GLES20.glGetProgramInfoLog(glCreateProgram));
-            }
-            if (atomicFile != null) {
-                z1f.c(glCreateProgram, atomicFile);
-            }
-            if (a != 0) {
-                GLES20.glDeleteShader(a);
-            }
-            if (i != 0) {
-                GLES20.glDeleteShader(i);
-            }
-            return glCreateProgram;
-        } catch (RuntimeException e2) {
-            e = e2;
-            i2 = a;
-            runtimeException = e;
-            GLES20.glDeleteProgram(glCreateProgram);
-            throw runtimeException;
-        } catch (Throwable th5) {
-            th2 = th5;
-            i2 = a;
-            th = th2;
-            if (i2 != 0) {
-            }
-            if (i == 0) {
+                m5f m5fVar = m5fVarArr2[i2];
+                i2++;
             }
         }
-        a = z1f.a(35633, str);
-        i = z1f.a(35632, str2);
+        byte[] bArr2 = qce.b;
+        if (!Arrays.equals(bArr, bArr2)) {
+            s += tld.u(bArr.length) + bArr.length + tld.t(4);
+        }
+        if (!Arrays.equals(h5fVar.f, bArr2)) {
+            byte[] bArr3 = h5fVar.f;
+            s += tld.u(bArr3.length) + bArr3.length + tld.t(6);
+        }
+        if (str4 != null && !str4.equals("")) {
+            s += tld.n(8, str4);
+        }
+        int i3 = h5fVar.c;
+        if (i3 != 0) {
+            s += (i3 >= 0 ? tld.u(i3) : 10) + tld.t(11);
+        }
+        if (str3 != null && !str3.equals("")) {
+            s += tld.n(13, str3);
+        }
+        if (str2 != null && !str2.equals("")) {
+            s += tld.n(14, str2);
+        }
+        long j2 = h5fVar.s;
+        if (j2 != 180000) {
+            s += tld.s((j2 << 1) ^ (j2 >> 63)) + tld.t(15);
+        }
+        long j3 = h5fVar.b;
+        if (j3 != 0) {
+            s += tld.s(j3) + tld.t(17);
+        }
+        if (!Arrays.equals(h5fVar.w, bArr2)) {
+            byte[] bArr4 = h5fVar.w;
+            s += tld.u(bArr4.length) + bArr4.length + tld.t(18);
+        }
+        int[] iArr2 = h5fVar.y;
+        if (iArr2 != null && iArr2.length > 0) {
+            int i4 = 0;
+            while (true) {
+                iArr = h5fVar.y;
+                if (i >= iArr.length) {
+                    break;
+                }
+                int i5 = iArr[i];
+                i4 += i5 >= 0 ? tld.u(i5) : 10;
+                i++;
+            }
+            s = s + i4 + (iArr.length << 1);
+        }
+        if (str != null && !str.equals("")) {
+            s += tld.n(24, str);
+        }
+        return h5fVar.H ? tld.t(25) + 1 + s : s;
+    }
+
+    public final bxe d() {
+        bxe bxeVar = (bxe) super.clone();
+        Object obj = zxe.a;
+        return bxeVar;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuffer stringBuffer = new StringBuffer();
+        try {
+            vvf.a(null, this, new StringBuffer(), stringBuffer);
+            return stringBuffer.toString();
+        } catch (IllegalAccessException e) {
+            valueOf = String.valueOf(e.getMessage());
+            if (valueOf.length() == 0) {
+                return new String("Error printing proto: ");
+            }
+            return "Error printing proto: ".concat(valueOf);
+        } catch (InvocationTargetException e2) {
+            valueOf = String.valueOf(e2.getMessage());
+            if (valueOf.length() == 0) {
+                return new String("Error printing proto: ");
+            }
+            return "Error printing proto: ".concat(valueOf);
+        }
     }
 }

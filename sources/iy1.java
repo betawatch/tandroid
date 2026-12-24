@@ -1,51 +1,47 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class iy1 implements bk {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class iy1 {
+    public vt1 a;
+    public int b;
+    public long c;
+    public TLRPC.Message d;
+    public int e;
+    public boolean f;
 
-    public /* synthetic */ iy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public final boolean a(fi7 fi7Var) {
+        if (fi7Var == null) {
+            return false;
+        }
+        if (fi7Var.i1() == this.b) {
+            return true;
+        }
+        TLRPC.Message message = this.d;
+        if (message == null || fi7Var.k != message) {
+            return this.c != 0 && fi7Var.g1() == this.c;
+        }
+        return true;
     }
 
-    @Override // bk
-    public final void F(int i, int i2, boolean z) {
-        this.a.F1(z, i, i2, 0L, true);
+    public final boolean b(int i, long j) {
+        this.d = null;
+        if (this.b == i && this.c == j) {
+            return false;
+        }
+        this.b = i;
+        this.c = j;
+        if (i != 0) {
+            return true;
+        }
+        this.f = false;
+        return true;
     }
 
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.V7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
-        }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        fd9 fd9Var = chatActivityEnterView.h1;
-        if (fd9Var != null) {
-            fd9Var.setRotation(0.0f);
-            chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
-            chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
-            }
-        }
-        dz1 dz1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (dz1Var != null) {
-            dz1Var.run();
-        }
+    public final void c(fi7 fi7Var) {
+        b(fi7Var.i1(), fi7Var.g1());
+        this.d = fi7Var.k;
     }
 }

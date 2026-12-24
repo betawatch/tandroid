@@ -1,41 +1,154 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fj7 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class fj7 extends View implements e8c {
+    public final jp a;
+    public final h8c b;
+    public final bj7 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    public /* synthetic */ fj7(pk7 pk7Var, byte b) {
-        this.a = b;
-        this.b = pk7Var;
+    public fj7(Context context, int i, String str, int i2, String str2, h8c h8cVar) {
+        super(context);
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = h8cVar;
+        int i3 = l8c.c6;
+        l4a d0 = l8c.d0(l8c.u0(i3, h8cVar), 2, -1);
+        j9c M = n9c.M(i3);
+        setBackground(d0);
+        n9c.j(this, d0, null, M, h8cVar);
+        jp jpVar = new jp(true, true, true);
+        this.a = jpVar;
+        jpVar.n(0.35f, 300L, m93.h);
+        jpVar.w(cn.M(16.0f));
+        jpVar.u(l8c.u0(l8c.y8, h8cVar));
+        jpVar.setCallback(this);
+        jpVar.q(!xo6.a0);
+        if (xo6.a0) {
+            jpVar.b = 5;
+        }
+        float M2 = cn.M(77.0f);
+        TextPaint textPaint = jpVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        jpVar.N = max;
+        bj7 bj7Var = new bj7((byte) 0);
+        vj9 vj9Var = new vj9(i, cn.M(24.0f), cn.M(24.0f));
+        bj7Var.c = vj9Var;
+        vj9Var.N(this);
+        vj9Var.F(true);
+        vj9Var.h = true;
+        vj9Var.G(0);
+        vj9 vj9Var2 = new vj9(i2, cn.M(24.0f), cn.M(24.0f));
+        bj7Var.d = vj9Var2;
+        vj9Var2.N(this);
+        vj9Var2.F(true);
+        vj9Var2.h = true;
+        vj9Var2.G(0);
+        bj7Var.e = vj9Var;
+        this.c = bj7Var;
+        n9c.x(this, bj7Var, l8c.z8, h8cVar, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
-                if (pk7Var.b5 != messages_availableeffects) {
-                    pk7Var.b5 = messages_availableeffects;
-                    if (messages_availableeffects != null) {
-                        qm.g(pk7Var.currentAccount).f(pk7Var.b5.documents);
-                    }
-                    pk7Var.getNotificationCenter().k(xw7.A3, new Object[0]);
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !xo6.a0;
+            jp jpVar = this.a;
+            jpVar.t(str, z3, true);
+            bj7 bj7Var = this.c;
+            vj9 vj9Var = (vj9) bj7Var.d;
+            vj9 vj9Var2 = (vj9) bj7Var.c;
+            bj7Var.b = z;
+            if (z2) {
+                bj7Var.e = z ? vj9Var2 : vj9Var;
+                vj9Var2.I(0);
+                vj9Var.I(0);
+                ((vj9) bj7Var.e).start();
+            } else {
+                if (z) {
+                    vj9Var = vj9Var2;
                 }
-                pk7Var.a5 = false;
-                break;
-            case 1:
-                bm.g3(new uf7(pk7Var, (TLRPC.TL_help_appConfig) obj, (byte) 7));
-                break;
-            default:
-                bm.g3(new dg7(pk7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 1));
-                break;
+                bj7Var.e = vj9Var;
+                vj9Var.I(vj9Var.e[0] - 1);
+            }
+            this.d = false;
+            setContentDescription(jpVar.i);
         }
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.y8));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = xo6.a0;
+        jp jpVar = this.a;
+        bj7 bj7Var = this.c;
+        if (z) {
+            bj7Var.setBounds(getMeasuredWidth() - cn.M(41.0f), j19.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - cn.M(17.0f), (cn.M(24.0f) + getMeasuredHeight()) / 2);
+            jpVar.setBounds(0, 0, getMeasuredWidth() - cn.M(59.0f), getMeasuredHeight());
+        } else {
+            bj7Var.setBounds(cn.M(17.0f), j19.E(24.0f, getMeasuredHeight(), 2), cn.M(41.0f), (cn.M(24.0f) + getMeasuredHeight()) / 2);
+            jpVar.setBounds(cn.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+        jpVar.draw(canvas);
+        bj7Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        try {
+            jp jpVar = this.a;
+            if (jpVar != null) {
+                jpVar.u(l8c.u0(l8c.y8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

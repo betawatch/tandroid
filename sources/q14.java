@@ -1,258 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class q14 extends LinearLayout {
-    public final kp6 a;
-    public final Paint b;
-    public final RectF c;
-    public final RectF d;
-    public final RectF e;
-    private final Path f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ x14 r;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class q14 {
+    public final s67 a;
+    public final boolean b;
+    public final boolean c;
+    public final long d;
+    public final int e;
+    public final x14 f;
+    public final bs5 g;
+    public final b16 h;
+    public long i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q14(x14 x14Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.r = x14Var;
-        this.h = z;
-        this.n = z2;
-        this.a = new kp6();
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = new RectF();
-        this.f = new Path();
+    public q14(p14 p14Var) {
+        boolean z = p14Var.b;
+        bs5 bs5Var = p14Var.g;
+        alf.p("Audio and video cannot both be removed", (z && p14Var.c) ? false : true);
+        if (d(p14Var.a)) {
+            alf.f(p14Var.d != -9223372036854775807L);
+            alf.f(!p14Var.b);
+            alf.f(p14Var.f.a.isEmpty());
+            alf.f(bs5Var == bs5.c);
+        }
+        bs5Var.getClass();
+        this.a = p14Var.a;
+        this.b = p14Var.b;
+        this.c = p14Var.c;
+        this.d = p14Var.d;
+        this.e = p14Var.e;
+        this.f = p14Var.f;
+        this.g = bs5Var;
+        this.h = p14Var.h;
+        this.i = -9223372036854775807L;
     }
 
-    public final void a(RectF rectF, int i) {
-        View childAt = getChildAt(u7f.b(i, 0, getChildCount() - 1));
-        if (childAt == null) {
-            return;
-        }
-        rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
-        rectF.set(rectF.centerX() - (childAt.getScaleX() * (rectF.width() / 2.0f)), rectF.centerY() - (childAt.getScaleY() * (rectF.height() / 2.0f)), (childAt.getScaleX() * (rectF.width() / 2.0f)) + rectF.centerX(), (childAt.getScaleY() * (rectF.height() / 2.0f)) + rectF.centerY());
+    public static boolean d(s67 s67Var) {
+        return Objects.equals(s67Var.a, "androidx-media3-GapMediaItem");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        x14 x14Var = this.r;
-        boolean z = x14Var.h;
-        w14 w14Var = x14Var.G;
-        for (Map.Entry entry : x14Var.H.entrySet()) {
-            View view = (View) entry.getKey();
-            if (view != null) {
-                Rect rect = (Rect) entry.getValue();
-                canvas.save();
-                canvas.translate(rect.left, rect.top);
-                canvas.scale(view.getScaleX(), view.getScaleY(), rect.width() / 2.0f, rect.height() / 2.0f);
-                view.draw(canvas);
-                canvas.restore();
-            }
+    public static JSONObject e(s67 s67Var) {
+        String uri;
+        int lastIndexOf;
+        JSONObject jSONObject = new JSONObject();
+        n67 n67Var = s67Var.b;
+        i67 i67Var = s67Var.e;
+        jSONObject.put("extension", (n67Var == null || (lastIndexOf = (uri = n67Var.a.toString()).lastIndexOf(46)) <= 0 || lastIndexOf >= uri.length() + (-1)) ? "UNSET" : uri.substring(lastIndexOf + 1));
+        if (i67Var.equals(h67.i)) {
+            jSONObject.put("clipping", "UNSET");
+            return jSONObject;
         }
-        gn gnVar = x14Var.r;
-        if (gnVar == null) {
-            gnVar = new gn(350L, this, a73.h);
-            x14Var.r = gnVar;
-        }
-        float f2 = gnVar.f(false, x14Var.n ? 1.0f : 0.0f);
-        int floor = (int) Math.floor(x14Var.K);
-        int ceil = (int) Math.ceil(x14Var.K);
-        RectF rectF = this.c;
-        a(rectF, floor);
-        RectF rectF2 = this.d;
-        a(rectF2, ceil);
-        float f3 = x14Var.K - floor;
-        RectF rectF3 = this.e;
-        bm.Z1(f3, rectF, rectF2, rectF3);
-        float l = w14Var != null ? 1.0f - Utilities.l(Math.abs(x14Var.K - ((x14Var.E != null ? 1 : 0) + 1))) : 0.0f;
-        float f4 = x14Var.L;
-        float f5 = (1.0f - f4) * 4.0f * f4;
-        float z2 = m0c.z(f5, 0.3f, 1.0f, rectF3.width() / 2.0f);
-        float B = m0c.B(f5, 0.05f, 1.0f, rectF3.height() / 2.0f);
-        rectF3.set(rectF3.centerX() - z2, rectF3.centerY() - B, rectF3.centerX() + z2, rectF3.centerY() + B);
-        float M = bm.M(bm.V1(8.0f, 16.0f, l));
-        int k = x14Var.k();
-        Paint paint = this.b;
-        paint.setColor(k);
+        long j = i67Var.c;
+        String valueOf = j == Long.MIN_VALUE ? "END_OF_SOURCE" : String.valueOf(j);
+        jSONObject.put("clippingStartMs", i67Var.a);
+        jSONObject.put("clippingEndMs", valueOf);
+        return jSONObject;
+    }
+
+    public final p14 a() {
+        p14 p14Var = new p14();
+        p14Var.a = this.a;
+        p14Var.b = this.b;
+        p14Var.c = this.c;
+        p14Var.d = this.d;
+        p14Var.e = this.e;
+        p14Var.f = this.f;
+        p14Var.g = this.g;
+        p14Var.h = this.h;
+        return p14Var;
+    }
+
+    public final long b(long j) {
+        long j2;
+        boolean z = this.b;
+        x14 x14Var = this.f;
+        long j3 = -9223372036854775807L;
         if (z) {
-            paint.setAlpha((int) m0c.B(l, 0.5f, 1.0f, paint.getAlpha() * f2));
+            j2 = -9223372036854775807L;
         } else {
-            paint.setAlpha((int) (paint.getAlpha() * f2));
+            bw4 listIterator = x14Var.a.listIterator(0);
+            j2 = j;
+            while (listIterator.hasNext()) {
+                j2 = ((h50) listIterator.next()).i(j2);
+            }
         }
-        this.f.rewind();
-        Path path = this.f;
-        if (this.n) {
-            float height = rectF3.height() / 2.0f;
-            M = rectF3.height() / 2.0f;
-            f = height;
-        } else {
-            f = M;
+        if (!this.c) {
+            bw4 listIterator2 = x14Var.b.listIterator(0);
+            while (listIterator2.hasNext()) {
+                j = ((w14) listIterator2.next()).g(j);
+            }
+            j3 = j;
         }
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF3, f, M, direction);
-        canvas.drawPath(this.f, paint);
-        if (z) {
-            this.f.rewind();
-            a(rectF3, 1);
-            this.f.addRoundRect(rectF3, bm.O(16.0f), bm.O(16.0f), direction);
-            paint.setColor(x14Var.k());
-            paint.setAlpha((int) (paint.getAlpha() * 0.5f));
-            canvas.drawPath(this.f, paint);
-        }
-        if (w14Var != null) {
-            this.f.addCircle(bm.M(15.0f) + w14Var.getLeft(), (w14Var.getBottom() + w14Var.getTop()) / 2.0f, bm.M(15.0f), direction);
-        }
-        super.dispatchDraw(canvas);
+        return Math.max(j2, j3);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.r.G) {
-            return super.drawChild(canvas, view, j);
+    public final long c() {
+        long j = this.d;
+        alf.q(j != -9223372036854775807L);
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L) {
+            return j2;
         }
-        canvas.save();
-        canvas.clipPath(this.f);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        kp6 kp6Var;
-        TLRPC.StickerSet stickerSet;
-        x14 x14Var = this.r;
-        u14 u14Var = x14Var.F;
-        int i5 = (i4 - i2) / 2;
-        if (!this.h) {
-            int childCount = (getChildCount() - (!x14Var.W ? 1 : 0)) - (!x14Var.b0 ? 1 : 0);
-            int paddingLeft = (int) (((((i3 - i) - getPaddingLeft()) - getPaddingRight()) - (bm.M(30.0f) * childCount)) / Math.max(1, childCount - 1));
-            int paddingLeft2 = getPaddingLeft();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = getChildAt((!x14Var.W ? 1 : 0) + (!x14Var.b0 ? 1 : 0) + i6);
-                if (childAt != null) {
-                    childAt.layout(paddingLeft2, i5 - (childAt.getMeasuredHeight() / 2), childAt.getMeasuredWidth() + paddingLeft2, (childAt.getMeasuredHeight() / 2) + i5);
-                    paddingLeft2 = childAt.getMeasuredWidth() + paddingLeft + paddingLeft2;
-                }
-            }
-            return;
-        }
-        int paddingLeft3 = getPaddingLeft();
-        int i7 = 0;
-        while (true) {
-            int childCount2 = getChildCount();
-            kp6Var = this.a;
-            if (i7 >= childCount2) {
-                break;
-            }
-            View childAt2 = getChildAt(i7);
-            if (childAt2 != u14Var && !x14Var.H.containsKey(childAt2) && childAt2 != null) {
-                childAt2.layout(paddingLeft3, i5 - (childAt2.getMeasuredHeight() / 2), childAt2.getMeasuredWidth() + paddingLeft3, (childAt2.getMeasuredHeight() / 2) + i5);
-                boolean z2 = childAt2 instanceof u14;
-                Long l = null;
-                if (z2) {
-                    u14 u14Var2 = (u14) childAt2;
-                    Long l2 = u14Var2.a;
-                    if (l2 == null) {
-                        b44 b44Var = u14Var2.w;
-                        if (b44Var == null || (stickerSet = b44Var.b) == null) {
-                            l2 = u14Var2.r;
-                            if (l2 == null) {
-                                TLRPC.Document document = u14Var2.s;
-                                if (document != null) {
-                                    l = Long.valueOf(document.id);
-                                }
-                            }
-                        } else {
-                            l = Long.valueOf(stickerSet.id);
-                        }
-                    }
-                    l = l2;
-                } else if (childAt2 instanceof w14) {
-                    l = Long.valueOf(((w14) childAt2).h);
-                }
-                if (x14Var.O && z2) {
-                    u14 u14Var3 = (u14) childAt2;
-                    if (u14Var3.b) {
-                        u14Var3.b = false;
-                        childAt2.setScaleX(0.0f);
-                        childAt2.setScaleY(0.0f);
-                        childAt2.setAlpha(0.0f);
-                        childAt2.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(op5.d() ? 0L : 200L).setInterpolator(a73.h).start();
-                    }
-                }
-                if (l != null) {
-                    Integer num = (Integer) kp6Var.f(l.longValue());
-                    if (num != null && num.intValue() != paddingLeft3 && Math.abs(num.intValue() - paddingLeft3) < bm.M(45.0f)) {
-                        childAt2.setTranslationX(num.intValue() - paddingLeft3);
-                        childAt2.animate().translationX(0.0f).setDuration(250L).setInterpolator(a73.h).start();
-                    }
-                    kp6Var.k(l.longValue(), Integer.valueOf(paddingLeft3));
-                }
-                if ((childAt2 != x14Var.y || x14Var.W) && (childAt2 != x14Var.E || x14Var.b0)) {
-                    paddingLeft3 = nu9.w(3.0f, childAt2.getMeasuredWidth(), paddingLeft3);
-                }
-            }
-            i7++;
-        }
-        if (u14Var != null) {
-            Long l3 = u14Var.a;
-            if (getPaddingRight() + u14Var.getMeasuredWidth() + paddingLeft3 <= x14Var.getMeasuredWidth()) {
-                int i8 = i3 - i;
-                paddingLeft3 = (i8 - getPaddingRight()) - u14Var.getMeasuredWidth();
-                u14Var.layout(paddingLeft3, i5 - (u14Var.getMeasuredHeight() / 2), i8 - getPaddingRight(), (u14Var.getMeasuredHeight() / 2) + i5);
+        i67 i67Var = this.a.e;
+        boolean equals = i67Var.equals(h67.i);
+        long j3 = i67Var.b;
+        long j4 = i67Var.d;
+        if (!equals) {
+            alf.f(!i67Var.f);
+            if (j4 == Long.MIN_VALUE) {
+                j -= j3;
             } else {
-                u14Var.layout(paddingLeft3, i5 - (u14Var.getMeasuredHeight() / 2), u14Var.getMeasuredWidth() + paddingLeft3, (u14Var.getMeasuredHeight() / 2) + i5);
+                alf.f(j4 <= j);
+                j = j4 - j3;
             }
-            if (l3 != null) {
-                if (kp6Var.f(l3.longValue()) != null && ((Integer) kp6Var.f(l3.longValue())).intValue() != paddingLeft3) {
-                    u14Var.setTranslationX(((Integer) kp6Var.f(l3.longValue())).intValue() - paddingLeft3);
-                    u14Var.animate().translationX(0.0f).setDuration(350L).start();
-                }
-                kp6Var.k(l3.longValue(), Integer.valueOf(paddingLeft3));
-            }
+        }
+        this.i = j;
+        long b = b(j);
+        this.i = b;
+        return b;
+    }
+
+    public final JSONObject f() {
+        long j = this.d;
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("mediaItem", e(this.a));
+            jSONObject.put("effects", this.f.a());
+            jSONObject.put("removeAudio", this.b);
+            jSONObject.put("removeVideo", this.c);
+            jSONObject.put("durationUs", j);
+            jSONObject.put("presentationDuration", j != -9223372036854775807L ? Long.valueOf(c()) : "N/A");
+            return jSONObject;
+        } catch (JSONException e) {
+            j3e.h("EditedMediaItem", "JSON conversion failed.", e);
+            return new JSONObject();
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        u14 u14Var;
-        u14 u14Var2;
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        x14 x14Var = this.r;
-        float f = 0.0f;
-        int alpha = paddingRight - ((int) ((x14Var.W || (u14Var2 = x14Var.y) == null) ? 0.0f : u14Var2.getAlpha() * bm.M(33.0f)));
-        if (!x14Var.b0 && (u14Var = x14Var.E) != null) {
-            f = u14Var.getAlpha() * bm.M(33.0f);
-        }
-        int i3 = alpha - ((int) f);
-        for (int i4 = 0; i4 < getChildCount(); i4++) {
-            View childAt = getChildAt(i4);
-            if (childAt != null) {
-                childAt.measure(-2047483649, i2);
-                i3 = childAt.getMeasuredWidth() + (i4 + 1 < getChildCount() ? bm.M(3.0f) : 0) + i3;
-            }
-        }
-        if (this.h) {
-            setMeasuredDimension(Math.max(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getSize(i2));
-        } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        }
+    public final String toString() {
+        return f().toString();
     }
 }

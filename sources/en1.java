@@ -1,21 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.function.Supplier;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class en1 extends ln1 {
+    public final ln1 a;
+    public final ln1 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class en1 implements Supplier {
-    public final /* synthetic */ byte a;
+    public en1(ln1 ln1Var, ln1 ln1Var2) {
+        this.a = ln1Var;
+        ln1Var2.getClass();
+        this.b = ln1Var2;
+    }
 
-    @Override // java.util.function.Supplier
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return new ArrayList();
-            default:
-                return new HashSet();
-        }
+    @Override // ln1
+    public final boolean b(char c) {
+        return this.a.b(c) && this.b.b(c);
+    }
+
+    public final String toString() {
+        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
     }
 }

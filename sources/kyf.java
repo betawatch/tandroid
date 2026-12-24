@@ -1,34 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kyf extends c4 {
-    public static final Parcelable.Creator<kyf> CREATOR = new zyf((byte) 5);
-    public final boolean a;
+public final class kyf extends h7g {
+    private static final kyf zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-    public kyf(boolean z) {
-        this.a = z;
+    static {
+        kyf kyfVar = new kyf();
+        zzb = kyfVar;
+        h7g.e(kyf.class, kyfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return (obj instanceof kyf) && this.a == ((kyf) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a ? 1 : 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+        if (i2 == 2) {
+            return new e9g(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+        }
+        if (i2 == 3) {
+            return new kyf();
+        }
+        if (i2 == 4) {
+            return new j1f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

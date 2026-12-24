@@ -1,71 +1,70 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ju7 extends si9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ nu7 b;
-    public final /* synthetic */ ou7 c;
-    public final /* synthetic */ su7 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ju7 implements nha {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
 
-    public ju7(su7 su7Var, int i, nu7 nu7Var, ou7 ou7Var) {
-        this.d = su7Var;
-        this.a = i;
-        this.b = nu7Var;
-        this.c = ou7Var;
+    public ju7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? ayc.X(jArr2[jArr2.length - 1]) : j;
     }
 
-    @Override // si9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            su7 su7Var = this.d;
-            ku7[] ku7VarArr = su7Var.Y;
-            int i2 = this.a;
-            ku7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (su7Var.getParentActivity() != null) {
-                    bm.x1(su7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (su7Var.N && TextUtils.isEmpty(su7Var.R)) {
-                su7Var.x0();
-            }
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        int f = ayc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
     }
 
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        su7 su7Var = this.d;
-        in5 in5Var = su7Var.B0;
-        if (in5Var != null) {
-            in5Var.invalidate();
-        }
-        int i3 = this.a;
-        if (i3 == 0) {
-            su7Var.u1();
-        }
-        if (i3 != 2) {
-            su7Var.f2();
-            su7Var.W1(i3);
-            su7Var.c2(i3, true);
-        }
-        ou7 ou7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.f3.M0() >= r2.g3.E.size() - 5 && !ou7Var.w) {
-                su7Var.r1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            su7Var.s1(ou7Var);
-        }
-        if (su7Var.V0()) {
-            return;
-        }
-        su7Var.X1(i3);
-        su7Var.e2(i3);
-        su7Var.C1(i3);
-        su7Var.A1(i3);
+    @Override // nha
+    public final long a() {
+        return -1L;
+    }
+
+    @Override // nha
+    public final long b() {
+        return 0L;
+    }
+
+    @Override // iha
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // nha
+    public final long d(long j) {
+        return ayc.X(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override // iha
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // iha
+    public final hha f(long j) {
+        Pair i = i(ayc.n0(ayc.k(j, 0L, this.c)), this.b, this.a);
+        kha khaVar = new kha(ayc.X(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new hha(khaVar, khaVar);
+    }
+
+    @Override // nha
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override // iha
+    public final long h() {
+        return this.c;
     }
 }

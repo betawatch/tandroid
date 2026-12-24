@@ -1,46 +1,20 @@
 // default package
 
-import android.app.Activity;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zj3 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zj3 {
+    public final byte a;
+    public final ix4 b;
+    public final List c;
+    public final long d;
 
-    public /* synthetic */ zj3(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
-    }
-
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Activity activity = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                if (bool.booleanValue()) {
-                    if (!iaf.a()) {
-                        iaf.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (bool.booleanValue()) {
-                    if (!iaf.a()) {
-                        iaf.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public zj3(int i, long j, ix4 ix4Var, List list) {
+        this.a = i;
+        this.b = ix4Var;
+        this.c = list;
+        this.d = j;
     }
 }

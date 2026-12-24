@@ -1,41 +1,61 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gtc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerHolderBase b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class gtc {
+    public final int a;
 
-    public /* synthetic */ gtc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public gtc() {
+        int i = htc.K;
+        htc.K = i + 1;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$new$13();
-                break;
-            case 1:
-                videoPlayerHolderBase.lambda$start$1();
-                break;
-            case 2:
-                videoPlayerHolderBase.lambda$new$14();
-                break;
-            case 3:
-                videoPlayerHolderBase.lambda$play$6();
-                break;
-            case 4:
-                videoPlayerHolderBase.lambda$pause$4();
-                break;
-            default:
-                videoPlayerHolderBase.lambda$loopBack$9();
-                break;
+    public static void h(gtc gtcVar) {
+        if (htc.M == null) {
+            htc.M = new HashMap();
         }
+        if (htc.L == null) {
+            htc.L = new LongSparseArray();
+        }
+        Class<?> cls = gtcVar.getClass();
+        if (htc.M.containsKey(cls)) {
+            return;
+        }
+        htc.M.put(cls, gtcVar);
+        htc.L.put(gtcVar.a, gtcVar);
+    }
+
+    public boolean c(htc htcVar, htc htcVar2) {
+        return htcVar.K(htcVar2);
+    }
+
+    public View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        o5 o5Var = new o5(i, h8cVar, context);
+        o5Var.setLayoutParams(mgf.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(htc htcVar, htc htcVar2) {
+        return htcVar.L(htcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof k1a);
+    }
+
+    public boolean g() {
+        return this instanceof i52;
+    }
+
+    public void a(uo9 uo9Var, View view, htc htcVar) {
+    }
+
+    public void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
     }
 }

@@ -4,18 +4,18 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
-    private final r40 mRemixer;
-    private final y40 mResampler;
+    private final b60 mRemixer;
+    private final i60 mResampler;
 
     public AudioBufferConverter() {
         byte b = 17;
-        this.mRemixer = new bm2(b);
-        this.mResampler = new nm5(b);
+        this.mRemixer = new q6g(b);
+        this.mResampler = new o7g(b);
     }
 
     private void checkChannels(int i, int i2) {
@@ -23,12 +23,12 @@ public class AudioBufferConverter {
             return;
         }
         if (i != 1 && i != 2) {
-            xhc.g(ho4.n(i, "Input channel count (", ") not supported."));
+            yid.d(rl4.p(i, "Input channel count (", ") not supported."));
         } else {
             if (i2 == 1 || i2 == 2) {
                 return;
             }
-            xhc.g(ho4.n(i2, "Output channel count (", ") not supported."));
+            yid.d(rl4.p(i2, "Output channel count (", ") not supported."));
         }
     }
 
@@ -41,17 +41,17 @@ public class AudioBufferConverter {
 
     public int calculateRequiredOutputSize(int i, int i2, int i3, int i4, int i5) {
         checkChannels(i3, i5);
-        return (int) Math.ceil((this.mRemixer.i1(i, i3, i5) * i4) / i2);
+        return (int) Math.ceil((this.mRemixer.n(i, i3, i5) * i4) / i2);
     }
 
     public ShortBuffer convert(ShortBuffer shortBuffer, int i, int i2, int i3, int i4) {
         checkChannels(i2, i4);
-        int i1 = this.mRemixer.i1(shortBuffer.remaining(), i2, i4);
-        ShortBuffer createBuffer = createBuffer(i1);
-        this.mRemixer.S(shortBuffer, i2, createBuffer, i4);
+        int n = this.mRemixer.n(shortBuffer.remaining(), i2, i4);
+        ShortBuffer createBuffer = createBuffer(n);
+        this.mRemixer.m(shortBuffer, i2, createBuffer, i4);
         createBuffer.rewind();
-        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((i1 * i3) / i)) + 10);
-        this.mResampler.h(createBuffer, i, createBuffer2, i3, i4);
+        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((n * i3) / i)) + 10);
+        this.mResampler.L(createBuffer, i, createBuffer2, i3, i4);
         createBuffer2.limit(createBuffer2.position());
         createBuffer2.rewind();
         return createBuffer2;

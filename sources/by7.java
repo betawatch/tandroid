@@ -1,247 +1,337 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Message;
-import android.os.RemoteException;
-import android.provider.Settings;
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.math.RoundingMode;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class by7 implements Handler.Callback, ServiceConnection {
-    public final Context a;
-    public final Handler b;
-    public final HashMap c = new HashMap();
-    public HashSet d = new HashSet();
+public final class by7 {
+    public static final long t = ayc.X(500);
+    public final String a;
+    public final ei3 b;
+    public final n4a c;
+    public final SparseArray d;
+    public final ix4 e;
+    public boolean f;
+    public boolean g;
+    public int h;
+    public long i;
+    public long j;
+    public long k;
+    public xx7 l;
+    public final byte m;
+    public boolean n;
+    public boolean o;
+    public long p;
+    public long q;
+    public volatile int r;
+    public volatile int s;
 
-    public by7(Context context) {
-        this.a = context;
-        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper(), this);
-    }
-
-    public final void a(ay7 ay7Var) {
-        boolean z;
-        ArrayDeque arrayDeque = ay7Var.d;
-        ComponentName componentName = ay7Var.a;
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
-        }
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        if (ay7Var.b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public by7(String str, ei3 ei3Var, n4a n4aVar, int i, ix4 ix4Var) {
+        this.a = str;
+        this.b = ei3Var;
+        this.c = n4aVar;
+        boolean z = false;
+        alf.f(i == 0 || i == 1);
+        this.m = i;
+        if ((i == 0 && ix4Var == null) || (i == 1 && ix4Var != null)) {
             z = true;
-        } else {
-            Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
-            Context context = this.a;
-            boolean bindService = context.bindService(component, this, 33);
-            ay7Var.b = bindService;
-            if (bindService) {
-                ay7Var.e = 0;
-            } else {
-                Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
-                context.unbindService(this);
-            }
-            z = ay7Var.b;
         }
-        if (!z || ay7Var.c == null) {
-            b(ay7Var);
-            return;
-        }
-        while (true) {
-            yx7 yx7Var = (yx7) arrayDeque.peek();
-            if (yx7Var == null) {
-                break;
-            }
-            try {
-                if (Log.isLoggable("NotifManCompat", 3)) {
-                    Log.d("NotifManCompat", "Sending task " + yx7Var);
-                }
-                yx7Var.a(ay7Var.c);
-                arrayDeque.remove();
-            } catch (DeadObjectException unused) {
-                if (Log.isLoggable("NotifManCompat", 3)) {
-                    Log.d("NotifManCompat", "Remote service has died: " + componentName);
-                }
-            } catch (RemoteException e) {
-                Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
-            }
-        }
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        b(ay7Var);
+        alf.e("appendVideoFormat must be present if and only if muxerMode is MUXER_MODE_MUX_PARTIAL.", z);
+        this.e = ix4Var;
+        this.d = new SparseArray();
+        this.h = -2;
+        this.p = -9223372036854775807L;
+        this.j = Long.MAX_VALUE;
     }
 
-    public final void b(ay7 ay7Var) {
-        ComponentName componentName = ay7Var.a;
-        ArrayDeque arrayDeque = ay7Var.d;
-        Handler handler = this.b;
-        if (handler.hasMessages(3, componentName)) {
-            return;
+    public static ay7 c(SparseArray sparseArray) {
+        if (sparseArray.size() == 0) {
+            return null;
         }
-        int i = ay7Var.e;
-        int i2 = i + 1;
-        ay7Var.e = i2;
-        if (i2 <= 6) {
-            int i3 = (1 << i) * 1000;
-            if (Log.isLoggable("NotifManCompat", 3)) {
-                Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+        ay7 ay7Var = (ay7) sparseArray.valueAt(0);
+        for (int i = 1; i < sparseArray.size(); i++) {
+            ay7 ay7Var2 = (ay7) sparseArray.valueAt(i);
+            if (ay7Var2.f < ay7Var.f) {
+                ay7Var = ay7Var2;
             }
-            handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
-            return;
         }
-        Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + ay7Var.e + " retries");
-        arrayDeque.clear();
+        return ay7Var;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        HashSet hashSet;
-        int i = message.what;
-        wr5 wr5Var = null;
-        if (i == 0) {
-            yx7 yx7Var = (yx7) message.obj;
-            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
-            synchronized (cy7.c) {
-                if (string != null) {
-                    if (!string.equals(cy7.d)) {
-                        String[] split = string.split(":", -1);
-                        HashSet hashSet2 = new HashSet(split.length);
-                        for (String str : split) {
-                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
-                            if (unflattenFromString != null) {
-                                hashSet2.add(unflattenFromString.getPackageName());
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(ix4 ix4Var) {
+        int i;
+        String str = ix4Var.t;
+        int h = zt7.h(str);
+        int i2 = 0;
+        alf.h(h == 1 || h == 2, "Unsupported track format: %s", str);
+        if (h == 2) {
+            hx4 a = ix4Var.a();
+            a.F = (ix4Var.G + this.r) % 360;
+            ix4Var = new ix4(a);
+            if (this.m == 1) {
+                ix4 ix4Var2 = this.e;
+                ix4Var2.getClass();
+                boolean c = ix4Var.c(ix4Var2);
+                List list = ix4Var.w;
+                List list2 = ix4Var2.w;
+                if (!c) {
+                    if (Objects.equals(ix4Var2.t, "video/avc") && Objects.equals(ix4Var.t, "video/avc") && list2.size() == 2 && list.size() == 2 && Arrays.equals((byte[]) list2.get(1), (byte[]) list.get(1))) {
+                        byte[] bArr = (byte[]) list2.get(0);
+                        byte[] bArr2 = (byte[]) list.get(0);
+                        if (7 < bArr.length && bArr.length == bArr2.length) {
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 >= bArr.length) {
+                                    int i4 = 0;
+                                    while (true) {
+                                        byte[] bArr3 = v3e.c;
+                                        if (i4 < 4) {
+                                            if (bArr[i4] != bArr3[i4]) {
+                                                break;
+                                            } else {
+                                                i4++;
+                                            }
+                                        } else if ((bArr[4] & 31) == 7 && bArr[5] != 0) {
+                                            if (bArr2[7] < bArr[7]) {
+                                                list = list2;
+                                            }
+                                        }
+                                    }
+                                } else if (i3 != 7 && bArr[i3] != bArr2[i3]) {
+                                    break;
+                                } else {
+                                    i3++;
+                                }
                             }
                         }
-                        cy7.e = hashSet2;
-                        cy7.d = string;
                     }
+                    list = null;
                 }
-                hashSet = cy7.e;
+                if (list == null) {
+                    throw new zx7("Switching to MUXER_MODE_APPEND will fail.");
+                }
+                hx4 a2 = ix4Var.a();
+                a2.v = list;
+                ix4Var = new ix4(a2);
             }
-            if (!hashSet.equals(this.d)) {
-                this.d = hashSet;
-                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
-                HashSet hashSet3 = new HashSet();
-                for (ResolveInfo resolveInfo : queryIntentServices) {
-                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
-                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
-                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
-                        if (resolveInfo.serviceInfo.permission != null) {
-                            Log.w("NotifManCompat", "Permission present on component " + componentName + ", not adding listener record.");
-                        } else {
-                            hashSet3.add(componentName);
-                        }
-                    }
-                }
-                Iterator it = hashSet3.iterator();
-                while (it.hasNext()) {
-                    ComponentName componentName2 = (ComponentName) it.next();
-                    if (!this.c.containsKey(componentName2)) {
-                        if (Log.isLoggable("NotifManCompat", 3)) {
-                            Log.d("NotifManCompat", "Adding listener record for " + componentName2);
-                        }
-                        this.c.put(componentName2, new ay7(componentName2));
-                    }
-                }
-                Iterator it2 = this.c.entrySet().iterator();
-                while (it2.hasNext()) {
-                    Map.Entry entry = (Map.Entry) it2.next();
-                    if (!hashSet3.contains(entry.getKey())) {
-                        if (Log.isLoggable("NotifManCompat", 3)) {
-                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
-                        }
-                        ay7 ay7Var = (ay7) entry.getValue();
-                        if (ay7Var.b) {
-                            this.a.unbindService(this);
-                            ay7Var.b = false;
-                        }
-                        ay7Var.c = null;
-                        it2.remove();
-                    }
+        }
+        if (this.m != 2) {
+            int i5 = this.s;
+            alf.p("The track count should be set before the formats are added.", i5 > 0);
+            alf.p("All track formats have already been added.", this.d.size() < i5);
+            alf.o(h, "There is already a track of type %s", !(this.d.indexOfKey(h) >= 0));
+            xx7 xx7Var = this.l;
+            if (xx7Var == null) {
+                ei3 ei3Var = this.b;
+                String str2 = this.a;
+                Object obj = ei3Var.a;
+                try {
+                    fi3 fi3Var = new fi3(new t16(new tv7(new vk4(new FileOutputStream(str2)))));
+                    this.l = fi3Var;
+                    xx7Var = fi3Var;
+                } catch (FileNotFoundException e) {
+                    throw new yx7("Error creating file output stream", e);
                 }
             }
-            for (ay7 ay7Var2 : this.c.values()) {
-                ay7Var2.d.add(yx7Var);
-                a(ay7Var2);
+            ay7 ay7Var = new ay7(xx7Var.k(ix4Var), ix4Var);
+            if (h == 1 && (i = ix4Var.R) > 0) {
+                this.q = ayc.g0(i, 1000000L, ix4Var.P, RoundingMode.FLOOR);
             }
-        } else if (i == 1) {
-            zx7 zx7Var = (zx7) message.obj;
-            ComponentName componentName3 = zx7Var.a;
-            IBinder iBinder = zx7Var.b;
-            ay7 ay7Var3 = (ay7) this.c.get(componentName3);
-            if (ay7Var3 != null) {
-                int i2 = vr5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface(wr5.g);
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof wr5)) {
-                        ur5 ur5Var = new ur5();
-                        ur5Var.a = iBinder;
-                        wr5Var = ur5Var;
-                    } else {
-                        wr5Var = (wr5) queryLocalInterface;
+            this.d.put(h, ay7Var);
+            ayc.M(h);
+            LinkedHashMap linkedHashMap = re3.a;
+            synchronized (re3.class) {
+            }
+            if (ix4Var.m != null) {
+                while (true) {
+                    ot7[] ot7VarArr = ix4Var.m.a;
+                    if (i2 >= ot7VarArr.length) {
+                        break;
+                    }
+                    this.l.g(ot7VarArr[i2]);
+                    i2++;
+                }
+            }
+            if (this.d.size() == i5) {
+                this.f = true;
+                return;
+            }
+            return;
+        }
+        if (h != 2) {
+            if (h == 1) {
+                alf.q(this.d.indexOfKey(1) >= 0);
+                ix4 ix4Var3 = ((ay7) this.d.get(1)).a;
+                if (!Objects.equals(ix4Var3.t, ix4Var.t)) {
+                    throw new zx7("Audio format mismatch - sampleMimeType: " + ix4Var3.t + " != " + ix4Var.t);
+                }
+                if (ix4Var3.N != ix4Var.N) {
+                    throw new zx7("Audio format mismatch - channelCount: " + ix4Var3.N + " != " + ix4Var.N);
+                }
+                if (ix4Var3.P == ix4Var.P) {
+                    if (!ix4Var3.c(ix4Var)) {
+                        throw new zx7("Audio format mismatch - initializationData.");
+                    }
+                    return;
+                }
+                throw new zx7("Audio format mismatch - sampleRate: " + ix4Var3.P + " != " + ix4Var.P);
+            }
+            return;
+        }
+        alf.q(this.d.indexOfKey(2) >= 0);
+        ix4 ix4Var4 = ((ay7) this.d.get(2)).a;
+        if (!Objects.equals(ix4Var4.t, ix4Var.t)) {
+            throw new zx7("Video format mismatch - sampleMimeType: " + ix4Var4.t + " != " + ix4Var.t);
+        }
+        if (ix4Var4.A != ix4Var.A) {
+            throw new zx7("Video format mismatch - width: " + ix4Var4.A + " != " + ix4Var.A);
+        }
+        if (ix4Var4.B != ix4Var.B) {
+            throw new zx7("Video format mismatch - height: " + ix4Var4.B + " != " + ix4Var.B);
+        }
+        if (ix4Var4.G == ix4Var.G) {
+            ix4 ix4Var5 = this.e;
+            ix4Var5.getClass();
+            if (!ix4Var.c(ix4Var5)) {
+                throw new zx7("The initialization data of the newly added track format doesn't match appendVideoFormat.");
+            }
+            return;
+        }
+        throw new zx7("Video format mismatch - rotationDegrees: " + ix4Var4.G + " != " + ix4Var.G);
+    }
+
+    public final void b(int i) {
+        boolean z = true;
+        if (i == 0 && this.m == 1) {
+            return;
+        }
+        this.f = false;
+        xx7 xx7Var = this.l;
+        if (xx7Var != null) {
+            try {
+                xx7Var.close();
+            } catch (yx7 e) {
+                if (i == 1) {
+                    String message = e.getMessage();
+                    message.getClass();
+                    if (message.equals("Failed to stop the MediaMuxer")) {
+                        return;
                     }
                 }
-                ay7Var3.c = wr5Var;
-                ay7Var3.e = 0;
-                a(ay7Var3);
-                return true;
+                throw e;
             }
-        } else if (i == 2) {
-            ay7 ay7Var4 = (ay7) this.c.get((ComponentName) message.obj);
-            if (ay7Var4 != null) {
-                if (ay7Var4.b) {
-                    this.a.unbindService(this);
-                    ay7Var4.b = false;
+        }
+        if (i == 0) {
+            long length = new File(this.a).length();
+            if (length <= 0) {
+                length = -1;
+            }
+            ye4 ye4Var = ((wg3) this.c.b).o;
+            if (length <= 0 && length != -1) {
+                z = false;
+            }
+            alf.d(length, "Invalid file size = %s", z);
+            ye4Var.c = length;
+        }
+    }
+
+    public final boolean d(String str) {
+        return ((s16) this.b.a).a(zt7.h(str)).contains(str);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0043, code lost:
+    
+        if (zt7.h(r4.a.t) != r11) goto L14;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x005a, code lost:
+    
+        if ((r14 - r10.i) <= r6) goto L19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0067 A[DONT_GENERATE] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean e(int i, ByteBuffer byteBuffer, boolean z, long j) {
+        Object[] objArr;
+        alf.f(this.d.indexOfKey(i) >= 0);
+        ay7 ay7Var = (ay7) this.d.get(i);
+        SparseArray sparseArray = this.d;
+        if (this.f) {
+            if (sparseArray.size() != 1) {
+                long j2 = j - ((ay7) sparseArray.get(i)).f;
+                long j3 = t;
+                if (j2 > j3) {
+                    ay7 c = c(sparseArray);
+                    c.getClass();
                 }
-                ay7Var4.c = null;
-                return true;
+                if (i != this.h) {
+                    ay7 c2 = c(sparseArray);
+                    c2.getClass();
+                    this.i = c2.f;
+                }
             }
-        } else {
-            if (i != 3) {
+            objArr = true;
+            ayc.M(i);
+            LinkedHashMap linkedHashMap = re3.a;
+            synchronized (re3.class) {
+            }
+            if (i == 2) {
+                if (this.p == -9223372036854775807L) {
+                    this.p = j;
+                }
+            } else if (i == 1) {
+                j -= this.q;
+            }
+            if (objArr != true) {
                 return false;
             }
-            ay7 ay7Var5 = (ay7) this.c.get((ComponentName) message.obj);
-            if (ay7Var5 != null) {
-                a(ay7Var5);
-                return true;
+            if (ay7Var.e == 0) {
+                if (i == 2 && this.d.indexOfKey(1) >= 0 && j > 0) {
+                    alf.q(this.p != -9223372036854775807L);
+                    j3e.g("MuxerWrapper", "Shifting first video timestamp from " + j + " to zero.");
+                    j = 0L;
+                }
+                ay7Var.c = j;
             }
+            ay7Var.e++;
+            ay7Var.d += byteBuffer.remaining();
+            ay7Var.f = Math.max(ay7Var.f, j);
+            ync yncVar = (ync) ((wg3) this.c.b).h.b;
+            kf9 kf9Var = yncVar.t;
+            if (kf9Var != null) {
+                ScheduledFuture scheduledFuture = (ScheduledFuture) kf9Var.d;
+                scheduledFuture.getClass();
+                scheduledFuture.cancel(false);
+                kf9Var.d = ((ScheduledExecutorService) kf9Var.b).schedule(new g8d((jzb) kf9Var.c, (byte) 22), kf9Var.a, TimeUnit.MILLISECONDS);
+            } else {
+                alf.q(((long) yncVar.e) == -9223372036854775807L);
+            }
+            this.l.getClass();
+            this.l.h(ay7Var.b, byteBuffer, new x31(j, byteBuffer.remaining(), z ? 1 : 0));
+            ayc.M(i);
+            re3.b();
+            this.h = i;
+            return true;
         }
-        return true;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Connected to service " + componentName);
+        objArr = false;
+        ayc.M(i);
+        LinkedHashMap linkedHashMap2 = re3.a;
+        synchronized (re3.class) {
         }
-        this.b.obtainMessage(1, new zx7(componentName, iBinder)).sendToTarget();
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Disconnected from service " + componentName);
-        }
-        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

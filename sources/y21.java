@@ -1,10 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class y21 extends b41 {
-    @Override // b41
-    public final b41 j() {
-        return this;
+import android.media.MediaDataSource;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class y21 extends MediaDataSource {
+    public final byte[] a;
+
+    public y21(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.a.length;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
+        }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

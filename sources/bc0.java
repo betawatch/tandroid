@@ -1,61 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class bc0 {
-    public final String a;
-    public final long b;
-    public final int c;
+    public dc0 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public bc0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final cc0 a() {
+        dc0 dc0Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (dc0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new cc0(dc0Var, str, str2, this.d);
         }
-        if (!(obj instanceof bc0)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        bc0 bc0Var = (bc0) obj;
-        String str = bc0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
+        if (this.b == null) {
+            sb.append(" parameterKey");
         }
-        if (this.b != bc0Var.b) {
-            return false;
+        if (this.c == null) {
+            sb.append(" parameterValue");
         }
-        int i = bc0Var.c;
-        int i2 = this.c;
-        return i2 == 0 ? i == 0 : vu8.c(i2, i);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str == null ? 0 : str.hashCode();
-        long j = this.b;
-        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i2 = this.c;
-        return i ^ (i2 != 0 ? vu8.F(i2) : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
-        sb.append("}");
-        return sb.toString();
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 }

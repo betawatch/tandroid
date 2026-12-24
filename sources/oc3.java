@@ -1,17 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class oc3 {
-    public final long a;
-    public final long b;
-    public long c;
-    public int d;
+import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 
-    public oc3(int i, long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class oc3 implements tm0 {
+    public static final vzb e = eof.a(new f70((byte) 1));
+    public final vu7 a;
+    public final ab7 b;
+    public final BitmapFactory.Options c;
+    public final int d;
+
+    public oc3(u8g u8gVar) {
+        this.b = new ab7((Context) u8gVar.b, (byte) 20);
+        vu7 vu7Var = (vu7) u8gVar.c;
+        if (vu7Var == null) {
+            vu7Var = (vu7) e.get();
+            vu7Var.getClass();
+        }
+        this.a = vu7Var;
+        this.c = (BitmapFactory.Options) u8gVar.d;
+        this.d = u8gVar.a;
+    }
+
+    @Override // tm0
+    public final dl6 J(a77 a77Var) {
+        byte[] bArr = a77Var.k;
+        if (bArr != null) {
+            return Z(bArr);
+        }
+        Uri uri = a77Var.n;
+        if (uri != null) {
+            return a(uri);
+        }
+        return null;
+    }
+
+    @Override // tm0
+    public final dl6 Z(byte[] bArr) {
+        return this.a.a(new nc3(this, bArr, (byte) 0));
+    }
+
+    public final dl6 a(Uri uri) {
+        return this.a.a(new nc3(this, uri, (byte) 1));
     }
 }

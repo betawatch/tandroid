@@ -1,177 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ydb b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class sdb extends FrameLayout {
-    public final qdb a;
-    public final rdb b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final Paint h;
-    public final ad0 n;
-    public final lib r;
-    public final k0c s;
-    public mdb w;
-    public final TLRPC.ChatFull x;
-    public boolean y;
+    public /* synthetic */ sdb(ydb ydbVar, byte b) {
+        this.a = b;
+        this.b = ydbVar;
+    }
 
-    public sdb(Context context, TLRPC.ChatFull chatFull, k0c k0cVar) {
-        super(context);
-        this.h = new Paint(1);
-        this.n = new ad0((k0c) null);
-        this.r = new lib(null, false);
-        this.x = chatFull;
-        this.s = k0cVar;
-        qdb qdbVar = new qdb(this, context, k0cVar);
-        this.a = qdbVar;
-        setClipChildren(false);
-        boolean z = wi6.a0;
-        addView(qdbVar, o6f.d(46, 46.0f, (!z ? 8388611 : 8388613) | 16, !z ? 12.0f : 16.0f, 0.0f, !z ? 16.0f : 12.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        LinearLayout i = nu9.i(context, 0);
-        rdb rdbVar = new rdb(context);
-        this.b = rdbVar;
-        xw7.i(rdbVar);
-        rdbVar.setTypeface(bm.o());
-        rdbVar.setTextSize(16);
-        rdbVar.setMaxLines(1);
-        rdbVar.setTextColor(-16777216);
-        rdbVar.setGravity(wi6.a0 ? 5 : 3);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-16777216);
-        if (wi6.a0) {
-            i.addView(textView, o6f.r(-2, -2, 80));
-            i.addView(rdbVar, o6f.q(0, -2, 1.0f, 0, 16, 0, 0, 0));
-        } else {
-            i.addView(rdbVar, o6f.q(0, -2, 1.0f, 0, 0, 0, 16, 0));
-            i.addView(textView, o6f.r(-2, -2, 80));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ydb ydbVar = this.b;
+        switch (b) {
+            case 0:
+                ydbVar.b();
+                break;
+            case 1:
+                ieb iebVar = ydbVar.a;
+                if (!ydbVar.u) {
+                    ydbVar.v = false;
+                    if (ydbVar.o) {
+                        ydbVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min((currentTimeMillis - ydbVar.m) / 1000.0f, 0.25f);
+                        float f = ydbVar.n + min;
+                        ydbVar.n = f;
+                        float f2 = ydbVar.j.f(f > cn.V1(0.1f, 1.0f, ydbVar.t), min);
+                        float f3 = ydbVar.k.f(ydbVar.n > cn.V1(0.1f, 1.0f, ydbVar.t), min);
+                        float f4 = ydbVar.i.f(ydbVar.j.b(0.5f), min);
+                        float f5 = ydbVar.h.f(ydbVar.j.b(0.5f) && ydbVar.i.b(0.5f), min);
+                        ydbVar.m = currentTimeMillis;
+                        if (ydbVar.j.c() && ydbVar.i.c() && ydbVar.h.c() && !ydbVar.p) {
+                            ydbVar.p = true;
+                            cn.g3(new sdb(ydbVar, (byte) 2));
+                        }
+                        if (ydbVar.j.c() && ydbVar.i.c() && ydbVar.h.b(0.25f) && !ydbVar.q) {
+                            ydbVar.q = true;
+                            cn.g3(new sdb(ydbVar, (byte) 3));
+                        }
+                        deb debVar = ydbVar.b;
+                        if (debVar != null) {
+                            udb udbVar = ydbVar.h;
+                            tdb tdbVar = udbVar.b;
+                            float f6 = udbVar.e - f5;
+                            float f7 = f6 - 1.0f;
+                            tdb tdbVar2 = udbVar.i;
+                            boolean z = tdbVar == tdbVar2;
+                            tdb tdbVar3 = udbVar.c;
+                            boolean z2 = tdbVar3 == tdbVar2;
+                            tdb tdbVar4 = udbVar.d;
+                            debVar.a(tdbVar, f7, z, tdbVar3, f6, z2, tdbVar4, f6 + 1.0f, tdbVar4 == tdbVar2);
+                        }
+                        deb debVar2 = ydbVar.c;
+                        if (debVar2 != null) {
+                            udb udbVar2 = ydbVar.i;
+                            tdb tdbVar5 = udbVar2.b;
+                            float f8 = udbVar2.e - f4;
+                            float f9 = f8 - 1.0f;
+                            tdb tdbVar6 = udbVar2.i;
+                            boolean z3 = tdbVar5 == tdbVar6;
+                            tdb tdbVar7 = udbVar2.c;
+                            boolean z4 = tdbVar7 == tdbVar6;
+                            tdb tdbVar8 = udbVar2.d;
+                            debVar2.a(tdbVar5, f9, z3, tdbVar7, f8, z4, tdbVar8, f8 + 1.0f, tdbVar8 == tdbVar6);
+                        }
+                        deb debVar3 = ydbVar.d;
+                        if (debVar3 != null) {
+                            udb udbVar3 = ydbVar.k;
+                            tdb tdbVar9 = udbVar3.b;
+                            float f10 = udbVar3.e - f3;
+                            float f11 = f10 - 1.0f;
+                            tdb tdbVar10 = udbVar3.i;
+                            boolean z5 = tdbVar9 == tdbVar10;
+                            tdb tdbVar11 = udbVar3.c;
+                            boolean z6 = tdbVar11 == tdbVar10;
+                            tdb tdbVar12 = udbVar3.d;
+                            debVar3.a(tdbVar9, f11, z5, tdbVar11, f10, z6, tdbVar12, f10 + 1.0f, tdbVar12 == tdbVar10);
+                        }
+                        iebVar.g(0, ((xdb) ydbVar.i.c).c, true);
+                        beb bebVar = iebVar.c;
+                        udb udbVar4 = ydbVar.h;
+                        tdb tdbVar13 = udbVar4.b;
+                        wdb wdbVar = (wdb) tdbVar13;
+                        float f12 = udbVar4.e - f5;
+                        float f13 = f12 - 1.0f;
+                        tdb tdbVar14 = udbVar4.i;
+                        boolean z7 = tdbVar13 == tdbVar14;
+                        tdb tdbVar15 = udbVar4.c;
+                        wdb wdbVar2 = (wdb) tdbVar15;
+                        boolean z8 = tdbVar15 == tdbVar14;
+                        tdb tdbVar16 = udbVar4.d;
+                        wdb wdbVar3 = (wdb) tdbVar16;
+                        float f14 = f12 + 1.0f;
+                        boolean z9 = tdbVar16 == tdbVar14;
+                        udb udbVar5 = ydbVar.j;
+                        vdb vdbVar = (vdb) udbVar5.b;
+                        float f15 = udbVar5.e - f2;
+                        vdb vdbVar2 = (vdb) udbVar5.c;
+                        vdb vdbVar3 = (vdb) udbVar5.d;
+                        bebVar.a = wdbVar;
+                        bebVar.b = wdbVar2;
+                        bebVar.c = wdbVar3;
+                        bebVar.d = f13;
+                        bebVar.e = f12;
+                        bebVar.f = f14;
+                        bebVar.h = z7;
+                        bebVar.n = z8;
+                        bebVar.r = z9;
+                        bebVar.s = vdbVar;
+                        bebVar.w = vdbVar2;
+                        bebVar.x = vdbVar3;
+                        bebVar.y = f15 - 1.0f;
+                        bebVar.H = f15;
+                        bebVar.I = f15 + 1.0f;
+                        bebVar.invalidate();
+                        ydbVar.u = false;
+                        ydbVar.b();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                ydbVar.o = false;
+                ydbVar.a.c.c();
+                tab tabVar = ydbVar.r;
+                if (tabVar != null) {
+                    tabVar.run();
+                    break;
+                }
+                break;
+            default:
+                tab tabVar2 = ydbVar.s;
+                if (tabVar2 != null) {
+                    tabVar2.run();
+                    break;
+                }
+                break;
         }
-        linearLayout.addView(i, o6f.d(-1, -2.0f, 8388659, 0.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTextColor(-16777216);
-        textView2.setLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        TextView textView3 = new TextView(context);
-        this.d = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTextColor(-16777216);
-        textView3.setGravity(16);
-        TextView textView4 = new TextView(context);
-        this.f = textView4;
-        textView4.setTextSize(1, 13.0f);
-        textView4.setTextColor(-16777216);
-        textView4.setGravity(16);
-        LinearLayout i2 = nu9.i(context, 0);
-        if (wi6.a0) {
-            i2.addView(textView3, o6f.t(-2, -2, 16, 0, 0, 10, 0));
-            i2.addView(textView4, o6f.r(-2, -2, 16));
-            i2.addView(textView2, o6f.q(0, -2, 1.0f, 0, 8, 0, 0, 0));
-        } else {
-            i2.addView(textView2, o6f.q(0, -2, 1.0f, 0, 0, 0, 8, 0));
-            i2.addView(textView4, o6f.r(-2, -2, 16));
-            i2.addView(textView3, o6f.t(-2, -2, 16, 10, 0, 0, 0));
-        }
-        linearLayout.addView(i2, o6f.d(-1, -2.0f, 8388659, 0.0f, 3.0f, 0.0f, 9.0f));
-        boolean z2 = wi6.a0;
-        addView(linearLayout, o6f.d(-1, -2.0f, 0, !z2 ? 72.0f : 18.0f, 0.0f, !z2 ? 18.0f : 72.0f, 0.0f));
-        int i3 = p0c.d5;
-        r1c.W(rdbVar, i3, null);
-        r1c.X(textView, i3, null);
-        int i4 = p0c.u6;
-        r1c.X(textView2, i4, null);
-        r1c.X(textView3, i4, null);
-        r1c.X(textView4, i4, null);
-        Drawable mutate = context.getDrawable(R.drawable.mini_stats_likes).mutate();
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        r1c.x(textView4, mutate, i4, null, mode);
-        Drawable mutate2 = context.getDrawable(R.drawable.mini_stats_shares).mutate();
-        r1c.x(textView3, mutate2, i4, null, mode);
-        jp2 jp2Var = new jp2(null, mutate, 0, bm.M(1.0f));
-        int intrinsicWidth = mutate2.getIntrinsicWidth();
-        int intrinsicHeight = mutate2.getIntrinsicHeight();
-        jp2Var.h = intrinsicWidth;
-        jp2Var.n = intrinsicHeight;
-        textView4.setCompoundDrawablesWithIntrinsicBounds(jp2Var, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView4.setCompoundDrawablePadding(bm.M(2.0f));
-        jp2 jp2Var2 = new jp2(null, mutate2, 0, bm.M(1.0f));
-        int intrinsicWidth2 = mutate2.getIntrinsicWidth();
-        int intrinsicHeight2 = mutate2.getIntrinsicHeight();
-        jp2Var2.h = intrinsicWidth2;
-        jp2Var2.n = intrinsicHeight2;
-        textView3.setCompoundDrawablesWithIntrinsicBounds(jp2Var2, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView3.setCompoundDrawablePadding(bm.M(2.0f));
-        setWillNotDraw(false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.y) {
-            int u0 = p0c.u0(p0c.X6, this.s);
-            Paint paint = this.h;
-            paint.setColor(u0);
-            if (wi6.a0) {
-                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - bm.M(72.0f), getHeight(), paint);
-            } else {
-                canvas.drawRect(bm.M(72.0f), getHeight() - 1, getWidth(), getHeight(), paint);
-            }
-        }
-    }
-
-    public mf0 getImageView() {
-        return this.a;
-    }
-
-    public mdb getPostInfo() {
-        return this.w;
-    }
-
-    public lib getStoryAvatarParams() {
-        return this.r;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.g();
-    }
-
-    public void setData(idb idbVar) {
-        TLRPC.User user = idbVar.a;
-        ad0 ad0Var = this.n;
-        ad0Var.q(user);
-        TLRPC.User user2 = idbVar.a;
-        qdb qdbVar = this.a;
-        qdbVar.g(user2, ad0Var);
-        qdbVar.setRoundRadius(bm.M(46.0f) >> 1);
-        this.b.k(idbVar.a.first_name);
-        this.e.setText(idbVar.b);
-        this.c.setVisibility(8);
-        this.d.setVisibility(8);
-        this.f.setVisibility(8);
-    }
-
-    public void setImageViewAction(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
     }
 }

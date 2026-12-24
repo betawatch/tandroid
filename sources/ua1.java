@@ -1,16 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ua1 {
-    public final vo8 a;
-    public final byte b;
-    public final byte c;
+import android.content.Context;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ua1(vo8 vo8Var, int i, int i2) {
-        this.a = vo8Var;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ua1 extends d2b {
+    public final /* synthetic */ va1 K0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ua1(va1 va1Var, Context context, qv2 qv2Var, int i) {
+        super(context, qv2Var, i);
+        this.K0 = va1Var;
+    }
+
+    @Override // d2b
+    public final void i() {
+        this.K0.w.J.h(null, (ga1) getTag(), true);
     }
 }

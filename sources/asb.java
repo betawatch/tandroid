@@ -1,44 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class asb implements zrb, Serializable {
-    public final transient Object a = new Object();
-    public final zrb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class asb {
+    public int a;
+    public int b;
 
-    public asb(zrb zrbVar) {
-        this.b = zrbVar;
-    }
-
-    @Override // zrb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
+    public final int a() {
+        if (this.a != 6) {
+            return 0;
         }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
+        int i = this.b;
+        if (i == 7) {
+            return 1;
         }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+        return i == 6 ? 2 : 0;
     }
 }

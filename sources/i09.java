@@ -1,54 +1,44 @@
 // default package
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i09 implements Consumer {
+public final /* synthetic */ class i09 implements we, iyc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ j09 b;
 
-    public /* synthetic */ i09(Object obj, byte b) {
+    public /* synthetic */ i09(j09 j09Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = j09Var;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.g7;
-                HashSet hashSet = profileActivity.o5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().j4.g(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.o4(true);
-                break;
-            default:
-                bm.g3(new c7b(obj2, obj, (byte) 13));
-                break;
+    @Override // iyc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        if (((htc) obj).d == 1) {
+            g5c g5cVar = (g5c) view;
+            boolean z = !g5cVar.e.h;
+            j09 j09Var = this.b;
+            j09Var.n = z;
+            g5cVar.setChecked(z);
+            j09Var.d.j3.O(true);
+            j09Var.g0(true);
         }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+    @Override // we
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        return Consumer$-CC.$default$andThen(this, consumer);
+        j09 j09Var = this.b;
+        switch (b) {
+            case 0:
+                j09Var.k0();
+                break;
+            default:
+                j09Var.finishFragment();
+                break;
+        }
     }
 }

@@ -1,39 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.os.Build;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class fq {
-    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
-    public static fq c;
-    public po9 a;
+public abstract class fq {
+    public static final HashSet c = new HashSet();
+    public final String a;
+    public final String b;
 
-    public static synchronized fq a() {
-        fq fqVar;
-        synchronized (fq.class) {
-            if (c == null) {
-                c();
-            }
-            fqVar = c;
-        }
-        return fqVar;
+    public fq(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    public static synchronized void c() {
-        synchronized (fq.class) {
-            if (c == null) {
-                fq fqVar = new fq();
-                c = fqVar;
-                fqVar.a = po9.d();
-                c.a.l(new eq((byte) 0));
-            }
-        }
+    public boolean a() {
+        return Build.VERSION.SDK_INT >= 33;
     }
 
-    public final synchronized Drawable b(Context context, int i) {
-        return this.a.g(context, i);
+    public boolean b() {
+        HashSet hashSet = dq.a;
+        String str = this.b;
+        if (hashSet.contains(str)) {
+            return true;
+        }
+        String str2 = Build.TYPE;
+        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
     }
 }

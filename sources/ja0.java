@@ -1,38 +1,26 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ja0 extends d23 {
-    public final String a;
-    public final int b;
-    public final List c;
+public final class ja0 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    public ja0(String str, int i, List list) {
-        this.a = str;
-        this.b = i;
-        this.c = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
         }
-        if (obj instanceof d23) {
-            ja0 ja0Var = (ja0) ((d23) obj);
-            if (this.a.equals(ja0Var.a) && this.b == ja0Var.b && this.c.equals(ja0Var.c)) {
-                return true;
-            }
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return cl6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
+        float f = this.g;
+        return (cl6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

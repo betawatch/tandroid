@@ -1,42 +1,61 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class xaa {
+    public final by7 a;
+    public final int b;
+    public final qt7 c;
+    public boolean d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xaa extends jc5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ jca R;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xaa(jca jcaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = jcaVar;
+    public xaa(ix4 ix4Var, by7 by7Var) {
+        this.a = by7Var;
+        this.c = ix4Var.m;
+        this.b = kqf.b(ix4Var.t);
     }
 
-    @Override // ni9
-    public final void u0(RecyclerView recyclerView, zi9 zi9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    dz3 dz3Var = new dz3((byte) 3, recyclerView.getContext(), this);
-                    dz3Var.a = i;
-                    v0(dz3Var);
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                }
-            default:
-                try {
-                    dz3 dz3Var2 = new dz3((byte) 5, recyclerView.getContext(), this);
-                    dz3Var2.a = i;
-                    v0(dz3Var2);
-                    break;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
+    public static String i(ix4 ix4Var, b16 b16Var) {
+        String str = ix4Var.t;
+        tq2 tq2Var = ix4Var.L;
+        str.getClass();
+        boolean m = zt7.m(str);
+        m16 m16Var = new m16(4);
+        m16Var.f(str);
+        if (m) {
+            m16Var.c("video/hevc");
+            m16Var.c("video/avc");
         }
+        m16Var.g(b16Var);
+        b16 c = m16Var.h().c();
+        for (int i = 0; i < c.size(); i++) {
+            String str2 = (String) c.get(i);
+            if (b16Var.contains(str2)) {
+                if (m && tq2.h(tq2Var)) {
+                    if (!qa4.f(str2, tq2Var).isEmpty()) {
+                        return str2;
+                    }
+                } else if (!qa4.e(str2).isEmpty()) {
+                    return str2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public abstract uh5 j(q14 q14Var, ix4 ix4Var, int i);
+
+    public abstract bf3 k();
+
+    public abstract ix4 l();
+
+    public abstract boolean m();
+
+    public boolean n() {
+        return false;
+    }
+
+    public abstract void p();
+
+    public void o() {
     }
 }

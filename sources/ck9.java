@@ -1,207 +1,102 @@
 // default package
 
-import android.content.ComponentName;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ck9 extends l37 implements ServiceConnection {
-    public static final /* synthetic */ int H = 0;
-    public wj9 E;
-    public boolean F;
-    public gh9 G;
-    public final ComponentName r;
-    public final yj9 s;
-    public final ArrayList w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class ck9 extends FrameLayout {
+    public final TextView a;
+    public final RadioButton b;
+    public boolean c;
 
-    static {
-        Log.isLoggable("MediaRouteProviderProxy", 3);
+    public ck9(Context context, h8c h8cVar) {
+        super(context);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        n9c.X(textView, l8c.A6, h8cVar);
+        j19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((xo6.a0 ? 5 : 3) | 16);
+        addView(textView, mgf.d(-1, -1.0f, (xo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(cn.M(20.0f));
+        n9c.O(radioButton, l8c.a7, l8c.b7, h8cVar);
+        boolean z = xo6.a0;
+        addView(radioButton, mgf.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
     }
 
-    public ck9(Context context, ComponentName componentName) {
-        super(context, new gm3((Object) componentName, (byte) 21));
-        this.w = new ArrayList();
-        this.r = componentName;
-        this.s = new yj9();
+    public final void a(boolean z, boolean z2) {
+        this.b.a(z, z2);
     }
 
-    @Override // l37
-    public final j37 c(String str) {
-        if (str == null) {
-            vi6.i("initialMemberRouteId cannot be null.");
-            return null;
-        }
-        ds4 ds4Var = (ds4) this.n;
-        if (ds4Var != null) {
-            List list = ds4Var.b;
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                if (((o27) list.get(i)).d().equals(str)) {
-                    ak9 ak9Var = new ak9(this, str);
-                    this.w.add(ak9Var);
-                    if (this.F) {
-                        ak9Var.b(this.E);
-                    }
-                    r();
-                    return ak9Var;
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override // l37
-    public final k37 d(String str) {
-        if (str != null) {
-            return o(str, null);
-        }
-        vi6.i("routeId cannot be null");
-        return null;
-    }
-
-    @Override // l37
-    public final k37 e(String str, String str2) {
-        if (str == null) {
-            vi6.i("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return o(str, str2);
-        }
-        vi6.i("routeGroupId cannot be null");
-        return null;
-    }
-
-    @Override // l37
-    public final void f(q27 q27Var) {
-        if (this.F) {
-            wj9 wj9Var = this.E;
-            int i = wj9Var.d;
-            wj9Var.d = i + 1;
-            wj9Var.b(10, i, 0, q27Var != null ? q27Var.a : null, null);
-        }
-        r();
-    }
-
-    public final void n() {
-        if (this.y) {
-            return;
-        }
-        Intent intent = new Intent("android.media.MediaRouteProviderService");
-        intent.setComponent(this.r);
-        try {
-            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
-        } catch (SecurityException unused) {
-        }
-    }
-
-    public final bk9 o(String str, String str2) {
-        ds4 ds4Var = (ds4) this.n;
-        if (ds4Var == null) {
-            return null;
-        }
-        List list = ds4Var.b;
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            if (((o27) list.get(i)).d().equals(str)) {
-                bk9 bk9Var = new bk9(this, str, str2);
-                this.w.add(bk9Var);
-                if (this.F) {
-                    bk9Var.b(this.E);
-                }
-                r();
-                return bk9Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (this.y) {
-            p();
-            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
-            if (messenger != null) {
-                try {
-                    if (messenger.getBinder() != null) {
-                        wj9 wj9Var = new wj9(this, messenger);
-                        int i = wj9Var.d;
-                        wj9Var.d = i + 1;
-                        wj9Var.h = i;
-                        if (wj9Var.b(1, i, 4, null, null)) {
-                            try {
-                                wj9Var.a.getBinder().linkToDeath(wj9Var, 0);
-                                this.E = wj9Var;
-                                return;
-                            } catch (RemoteException unused) {
-                                wj9Var.binderDied();
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                } catch (NullPointerException unused2) {
-                }
-            }
-            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        p();
-    }
-
-    public final void p() {
-        if (this.E != null) {
-            g(null);
-            this.F = false;
-            ArrayList arrayList = this.w;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                ((xj9) arrayList.get(i)).c();
-            }
-            wj9 wj9Var = this.E;
-            wj9Var.b(2, 0, 0, null, null);
-            wj9Var.b.b.clear();
-            wj9Var.a.getBinder().unlinkToDeath(wj9Var, 0);
-            wj9Var.r.s.post(new vj9(wj9Var, (byte) 0));
-            this.E = null;
-        }
-    }
-
-    public final void q() {
-        if (this.y) {
-            this.y = false;
-            p();
-            try {
-                this.a.unbindService(this);
-            } catch (IllegalArgumentException e) {
-                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
-            }
-        }
-    }
-
-    public final void r() {
-        if (!this.x || (((q27) this.h) == null && this.w.isEmpty())) {
-            q();
+    public final void b(ArrayList arrayList, boolean z) {
+        super.setEnabled(z);
+        RadioButton radioButton = this.b;
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
         } else {
-            n();
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
         }
     }
 
-    public final String toString() {
-        return "Service connection " + this.r.flattenToShortString();
+    public final void c(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(xo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, l8c.h0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f) + (this.c ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(34.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setRadioIcon(Drawable drawable) {
+        this.b.setIcon(drawable);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public ck9(Context context) {
+        this(context, null);
     }
 }

@@ -1,42 +1,38 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class dyb extends gyb {
+    public final gyb c;
+    public final Object[][] d;
+    public final gyb[] e;
+    public final gyb f;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public class dyb extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public dyb(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
+    public dyb(gyb gybVar, Object[][] objArr, gyb[] gybVarArr, gyb gybVar2) {
+        this.c = gybVar;
+        this.d = objArr;
+        this.e = gybVarArr;
+        this.f = gybVar2;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
+    @Override // gyb
+    public final Object c(s65 s65Var) {
+        Object c = this.c.c(s65Var);
+        if (c != null) {
+            int i = 0;
+            while (true) {
+                Object[][] objArr = this.d;
+                if (i >= objArr.length) {
+                    break;
+                }
+                for (Object obj : objArr[i]) {
+                    if (gyb.b(c, obj)) {
+                        return this.e[i].c(s65Var);
+                    }
+                }
+                i++;
+            }
         }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+        return this.f.c(s65Var);
     }
 }

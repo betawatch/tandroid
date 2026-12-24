@@ -1,31 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PrivacySettingsActivity;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class t49 extends qe3 {
-    public final /* synthetic */ mra F;
+public final /* synthetic */ class t49 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public t49(mra mraVar) {
-        this.F = mraVar;
+    public /* synthetic */ t49(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    @Override // qe3
-    public final void M() {
-        this.F.s();
-    }
-
-    @Override // qe3
-    public final void O() {
-        this.F.s();
-    }
-
-    @Override // qe3
-    public final void P(cj9 cj9Var) {
-        this.F.s();
-    }
-
-    @Override // qe3
-    public final void Q() {
-        this.F.s();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.V = true;
+                break;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                break;
+            default:
+                privacySettingsActivity.getClass();
+                d51 d51Var = new d51(privacySettingsActivity.getParentActivity(), null);
+                d51Var.h(R.raw.email_check_inbox, new String[0]);
+                d51Var.b.setText(xo6.M0(2131742154, null));
+                w51.g(privacySettingsActivity, d51Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.M0();
+                break;
+        }
     }
 }

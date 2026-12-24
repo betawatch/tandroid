@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class jo0 {
-    public final /* synthetic */ hp0 a;
-    public final /* synthetic */ k0c b;
-    public final /* synthetic */ ko0 c;
+public interface jo0 {
+    io0 b();
 
-    public jo0(ko0 ko0Var, hp0 hp0Var, k0c k0cVar) {
-        this.c = ko0Var;
-        this.a = hp0Var;
-        this.b = k0cVar;
-    }
+    void c(io0 io0Var);
 }

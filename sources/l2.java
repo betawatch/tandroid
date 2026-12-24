@@ -1,22 +1,77 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class l2 {
-    public static final l2 d = new l2();
-    public final Runnable a;
-    public final Executor b;
-    public l2 c;
+public final class l2 extends xde {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    public l2() {
-        this.a = null;
-        this.b = null;
+    public l2(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    public l2(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override // xde
+    public final boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
+        AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
+        do {
+            atomicReferenceFieldUpdater = this.d;
+            if (atomicReferenceFieldUpdater.compareAndSet(t2Var, k2Var, k2Var2)) {
+                return true;
+            }
+        } while (atomicReferenceFieldUpdater.get(t2Var) == k2Var);
+        return false;
+    }
+
+    @Override // xde
+    public final boolean b(t2 t2Var, Object obj, Object obj2) {
+        AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
+        do {
+            atomicReferenceFieldUpdater = this.e;
+            if (atomicReferenceFieldUpdater.compareAndSet(t2Var, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceFieldUpdater.get(t2Var) == obj);
+        return false;
+    }
+
+    @Override // xde
+    public final boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
+        AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
+        do {
+            atomicReferenceFieldUpdater = this.c;
+            if (atomicReferenceFieldUpdater.compareAndSet(t2Var, s2Var, s2Var2)) {
+                return true;
+            }
+        } while (atomicReferenceFieldUpdater.get(t2Var) == s2Var);
+        return false;
+    }
+
+    @Override // xde
+    public final k2 d(t2 t2Var) {
+        return (k2) this.d.getAndSet(t2Var, k2.d);
+    }
+
+    @Override // xde
+    public final s2 e(t2 t2Var) {
+        return (s2) this.c.getAndSet(t2Var, s2.c);
+    }
+
+    @Override // xde
+    public final void f(s2 s2Var, s2 s2Var2) {
+        this.b.lazySet(s2Var, s2Var2);
+    }
+
+    @Override // xde
+    public final void g(s2 s2Var, Thread thread) {
+        this.a.lazySet(s2Var, thread);
     }
 }

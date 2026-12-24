@@ -1,93 +1,84 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class f96 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final /* synthetic */ LaunchActivity f;
-    public final qo a = new qo((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+public abstract class f96 extends i01 {
+    public boolean k1;
 
-    public f96(LaunchActivity launchActivity) {
-        this.f = launchActivity;
-    }
-
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        if (bm.S1() || (actionBarLayout = this.f.p0) == null || !actionBarLayout.j1) {
-            return;
-        }
-        actionBarLayout.j1 = false;
-        actionBarLayout.d(true);
-    }
-
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean S1 = bm.S1();
-        LaunchActivity launchActivity = this.f;
-        if (S1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.e0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.j1) {
-                actionBarLayout.F();
+    public f96(Context context, TLRPC.Chat chat) {
+        super(context, true);
+        this.x0 = false;
+        this.w0 = false;
+        LinearLayout j = dg9.j(context, 1);
+        this.Q = j;
+        yg0 yg0Var = new yg0(context);
+        yg0Var.setRoundRadius(cn.M(45.0f));
+        j.addView(yg0Var, mgf.t(90, 90, 49, 0, 29, 0, 0));
+        yg0Var.g(chat, new le0(chat));
+        TextView textView = new TextView(context);
+        j19.w(textView, 1, 18.0f);
+        n9c.X(textView, l8c.d5, null);
+        textView.setGravity(1);
+        TextView l = dg9.l(j, textView, mgf.t(-2, -2, 49, 17, 24, 17, 0), context);
+        l.setTextSize(1, 14.0f);
+        n9c.X(l, l8c.l5, null);
+        l.setGravity(1);
+        j.addView(l, mgf.t(-2, -2, 49, 30, 8, 30, 0));
+        fh2 h1 = pq7.v1(k5.a(this.a).a).h1(chat.id, false, null);
+        if (h1 != null) {
+            if (TextUtils.isEmpty(h1.b.title)) {
+                textView.setText(chat.title);
             } else {
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
+                textView.setText(h1.b.title);
             }
+            int i = h1.b.participants_count;
+            if (i == 0) {
+                l.setText(xo6.M0(2131747752, null));
+            } else {
+                l.setText(xo6.G(i, "Participants", new Object[0]));
+            }
+        } else {
+            textView.setText(chat.title);
+            l.setText(xo6.M0(2131747752, null));
+        }
+        e96 e96Var = new e96(context);
+        View view = new View(context);
+        e96Var.a = view;
+        view.setBackground(d8c.f(l8c.xi, 4.0f));
+        e96Var.addView(view, mgf.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView2 = new TextView(context);
+        e96Var.b = textView2;
+        textView2.setLines(1);
+        textView2.setSingleLine(true);
+        textView2.setGravity(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setGravity(17);
+        rl4.w(textView2, l8c.Bi, null, 1, 14.0f);
+        e96Var.addView(textView2, mgf.e(-2, -2, 17));
+        e96Var.setBackground(null);
+        if (hh2.W(chat)) {
+            e96Var.setText(xo6.M0(2131742917, null));
+        } else {
+            e96Var.setText(xo6.M0(2131742807, null));
+        }
+        view.setOnClickListener(new e95(this, (byte) 18));
+        j.addView(e96Var, mgf.t(-1, 50, 51, 0, 30, 0, 0));
+    }
+
+    @Override // i01
+    public final void D() {
+        super.D();
+        if (this.k1) {
+            z0();
         }
     }
 
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (this.c && this.d) {
-            return;
-        }
-        float progress = backEvent.getProgress();
-        boolean z = this.e;
-        LaunchActivity launchActivity = this.f;
-        if (!z && progress > 0.015f) {
-            this.e = true;
-            if (!bm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.p0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                this.a.d();
-                this.b = true;
-            }
-        }
-        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-        if (bm.S1() || (actionBarLayout = launchActivity.p0) == null || !actionBarLayout.j1) {
-            return;
-        }
-        float interpolation = a73.l.getInterpolation(max) * bm.M(56.0f);
-        actionBarLayout.l1 = max > 0.0f;
-        actionBarLayout.s.setTranslationX(interpolation);
-        actionBarLayout.setInnerTranslationX(interpolation);
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
-    }
+    public abstract void z0();
 }

@@ -1,10 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xzb extends ql0 {
-    @Override // jq6
-    public final void a(t4e t4eVar) {
-        t4eVar.p(this);
+public final class xzb implements vzb {
+    public static final f70 d = new f70(7);
+    public final Object a = new Object();
+    public volatile vzb b;
+    public Object c;
+
+    public xzb(vzb vzbVar) {
+        this.b = vzbVar;
+    }
+
+    @Override // vzb
+    public final Object get() {
+        vzb vzbVar = this.b;
+        f70 f70Var = d;
+        if (vzbVar != f70Var) {
+            synchronized (this.a) {
+                if (this.b != f70Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = f70Var;
+                    return obj;
+                }
+            }
+        }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

@@ -1,37 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ls1 extends iw1 {
-    public final /* synthetic */ byte f;
-    public boolean h;
+public final class ls1 implements t90 {
+    public final /* synthetic */ yx1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ls1(Context context, tr5 tr5Var, Bundle bundle, byte b) {
-        super(context, tr5Var, bundle);
-        this.f = b;
+    public ls1(yx1 yx1Var) {
+        this.a = yx1Var;
     }
 
-    @Override // iw1
-    public final void a() {
-        switch (this.f) {
-            case 0:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
-                }
-                break;
-            default:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
-                }
-                break;
+    @Override // t90
+    public final void dismiss() {
+        o8 o8Var = this.a.o9;
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
+    }
+
+    @Override // t90
+    public final void f(int i, int i2) {
+        yx1 yx1Var = this.a;
+        yx1Var.getMessagesController().a5(i, yx1Var.p6);
+        if (yx1Var.y8 == null && yx1Var.x8 == null) {
+            return;
+        }
+        yx1Var.o6();
+        UndoView undoView = yx1Var.R3;
+        if (undoView == null) {
+            return;
+        }
+        long j = yx1Var.p6;
+        TLRPC.User user = yx1Var.f;
+        TLRPC.UserFull userFull = yx1Var.y8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : yx1Var.x8.ttl_period), null, null);
+    }
+
+    @Override // t90
+    public final void l() {
     }
 }

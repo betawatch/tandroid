@@ -1,147 +1,146 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.window.OnBackInvokedDispatcher;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kv2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final kv2 f = new kv2(0, null, null);
-    public static final Parcelable.Creator<kv2> CREATOR = new ynd(2);
+public class kv2 extends Dialog implements ng6, yba {
+    public pg6 a;
+    public final tz b;
+    public final f88 c;
 
-    public kv2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
+    public kv2(Context context, int i) {
+        super(context, i);
+        this.b = new tz(this);
+        this.c = new f88(new mg2(this, (byte) 14));
     }
 
-    public static String e(int i) {
-        if (i == 99) {
-            return "UNFINISHED";
+    public static final void b(kv2 kv2Var) {
+        super.onBackPressed();
+    }
+
+    public final void a() {
+        Window window = getWindow();
+        window.getClass();
+        View decorView = window.getDecorView();
+        decorView.getClass();
+        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+        Window window2 = getWindow();
+        window2.getClass();
+        View decorView2 = window2.getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
+        Window window3 = getWindow();
+        window3.getClass();
+        View decorView3 = window3.getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
+    }
+
+    @Override // android.app.Dialog
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.addContentView(view, layoutParams);
+    }
+
+    @Override // yba
+    public final pq g() {
+        return (pq) this.b.d;
+    }
+
+    @Override // ng6
+    public final pg6 m() {
+        pg6 pg6Var = this.a;
+        if (pg6Var != null) {
+            return pg6Var;
         }
-        if (i == 1500) {
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
+        pg6 pg6Var2 = new pg6(this);
+        this.a = pg6Var2;
+        return pg6Var2;
+    }
+
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        this.c.a();
+    }
+
+    @Override // android.app.Dialog
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        if (Build.VERSION.SDK_INT >= 33) {
+            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
+            onBackInvokedDispatcher.getClass();
+            f88 f88Var = this.c;
+            f88Var.getClass();
+            f88Var.e = onBackInvokedDispatcher;
+            f88Var.b(f88Var.g);
         }
-        switch (i) {
-            case -1:
-                return "UNKNOWN";
-            case 0:
-                return "SUCCESS";
-            case 1:
-                return "SERVICE_MISSING";
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 9:
-                return "SERVICE_INVALID";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 11:
-                return "LICENSE_CHECK_FAILED";
-            default:
-                switch (i) {
-                    case 13:
-                        return "CANCELED";
-                    case 14:
-                        return "TIMEOUT";
-                    case 15:
-                        return "INTERRUPTED";
-                    case 16:
-                        return "API_UNAVAILABLE";
-                    case 17:
-                        return "SIGN_IN_FAILED";
-                    case 18:
-                        return "SERVICE_UPDATING";
-                    case 19:
-                        return "SERVICE_MISSING_PERMISSION";
-                    case 20:
-                        return "RESTRICTED_PROFILE";
-                    case 21:
-                        return "API_VERSION_UPDATE_REQUIRED";
-                    case 22:
-                        return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                    case 23:
-                        return "API_DISABLED";
-                    case 24:
-                        return "API_DISABLED_FOR_CONNECTION";
-                    case 25:
-                        return "API_INSTALL_REQUIRED";
-                    default:
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("UNKNOWN_ERROR_CODE(");
-                        sb.append(i);
-                        sb.append(")");
-                        return sb.toString();
-                }
+        this.b.g(bundle);
+        pg6 pg6Var = this.a;
+        if (pg6Var == null) {
+            pg6Var = new pg6(this);
+            this.a = pg6Var;
         }
+        pg6Var.e(dg6.ON_CREATE);
     }
 
-    public final boolean b() {
-        return (this.b == 0 || this.c == null) ? false : true;
+    @Override // android.app.Dialog
+    public final Bundle onSaveInstanceState() {
+        Bundle onSaveInstanceState = super.onSaveInstanceState();
+        onSaveInstanceState.getClass();
+        this.b.h(onSaveInstanceState);
+        return onSaveInstanceState;
     }
 
-    public final boolean d() {
-        return this.b == 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.app.Dialog
+    public final void onStart() {
+        super.onStart();
+        pg6 pg6Var = this.a;
+        if (pg6Var == null) {
+            pg6Var = new pg6(this);
+            this.a = pg6Var;
         }
-        if (!(obj instanceof kv2)) {
-            return false;
+        pg6Var.e(dg6.ON_RESUME);
+    }
+
+    @Override // android.app.Dialog
+    public void onStop() {
+        pg6 pg6Var = this.a;
+        if (pg6Var == null) {
+            pg6Var = new pg6(this);
+            this.a = pg6Var;
         }
-        kv2 kv2Var = (kv2) obj;
-        return this.b == kv2Var.b && p9f.a(this.c, kv2Var.c) && p9f.a(this.d, kv2Var.d) && p9f.a(this.e, kv2Var.e);
+        pg6Var.e(dg6.ON_DESTROY);
+        this.a = null;
+        super.onStop();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    @Override // android.app.Dialog
+    public void setContentView(View view) {
+        view.getClass();
+        a();
+        super.setContentView(view);
     }
 
-    public final String toString() {
-        xq4 xq4Var = new xq4(this);
-        xq4Var.l(e(this.b), "statusCode");
-        xq4Var.l(this.c, "resolution");
-        xq4Var.l(this.d, "message");
-        xq4Var.l(this.e, "clientMethodKey");
-        return xq4Var.toString();
+    @Override // android.app.Dialog
+    public void setContentView(int i) {
+        a();
+        super.setContentView(i);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        vcf.k(parcel, 3, this.c, i);
-        vcf.l(parcel, 4, this.d);
-        vcf.i(parcel, 5, this.e);
-        vcf.s(parcel, r);
-    }
-
-    public kv2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+    @Override // android.app.Dialog
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.setContentView(view, layoutParams);
     }
 }

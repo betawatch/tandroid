@@ -1,65 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sp4 extends ViewGroup {
+public final class sp4 implements cya {
     public final /* synthetic */ tp4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sp4(tp4 tp4Var, Activity activity) {
-        super(activity);
+    public sp4(tp4 tp4Var) {
         this.a = tp4Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        tp4 tp4Var = this.a;
-        boolean z = tp4Var.d;
-        if (z && p0c.e3 != null) {
-            int M = z ? bm.M(3.0f) : 0;
-            p0c.e3.setAlpha(xw7.d4);
-            p0c.e3.setBounds(M - bm.M(2.0f), M - bm.M(1.0f), bm.M(2.0f) + (tp4Var.A - M), bm.M(2.0f) + (tp4Var.B - M));
-            p0c.e3.draw(canvas);
-            Paint paint = p0c.Q1;
-            if (paint != null) {
-                paint.setColor(p0c.v0(null, p0c.la, false));
-                canvas.drawCircle(tp4Var.A / 2.0f, tp4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - bm.M(0.5f), p0c.Q1);
-            }
-        }
-        super.dispatchDraw(canvas);
+    @Override // cya
+    public final void a(TLRPC.WebPage webPage, fi7 fi7Var) {
+        xp4 xp4Var = this.a.w;
+        SpannableStringBuilder[] spannableStringBuilderArr = xp4.w0;
+        n24.E0(xp4Var.P, fi7Var, xp4Var.k0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
+    @Override // cya
+    public final boolean b() {
+        return !this.a.w.s0.r();
+    }
+
+    @Override // cya
+    public final void c(String str, boolean z) {
+        xp4 xp4Var = this.a.w;
+        if (!z) {
+            SpannableStringBuilder[] spannableStringBuilderArr = xp4.w0;
+            xp4Var.g(str);
             return;
         }
-        canvas.save();
-        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        tp4 tp4Var = this.a;
-        int M = tp4Var.d ? bm.M(3.0f) : 0;
-        tp4Var.k.layout(M, M, tp4Var.A - M, tp4Var.B - M);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        tp4 tp4Var = this.a;
-        int M = (tp4Var.d ? bm.M(3.0f) : 0) << 1;
-        tp4Var.k.measure(View.MeasureSpec.makeMeasureSpec(tp4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(tp4Var.B - M, TLObject.FLAG_30));
+        i01 j = j19.j(xp4Var.O, false, 1, null);
+        j.R = str;
+        j.S = false;
+        CharSequence[] charSequenceArr = {xo6.M0(2131747379, null), xo6.M0(2131751690, null)};
+        jj jjVar = new jj((Object) this, (Object) str, (byte) 5);
+        j.O = charSequenceArr;
+        j.N = jjVar;
+        xp4Var.P.showDialog(j);
     }
 }

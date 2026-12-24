@@ -1,20 +1,37 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class i4c {
-    public int a;
-    public float b;
-    public String[] c;
-    public float d;
-    public float e;
-    public float[] f;
-    public float g;
-    public final RectF h = new RectF();
-    public Paint i;
-    public Paint j;
-    public float k;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class i4c {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final cyf f;
+
+    static {
+        String str;
+        int i = n1c.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = iof.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = n1c.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = iof.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = iof.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(iof.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = cyf.d;
+    }
 }

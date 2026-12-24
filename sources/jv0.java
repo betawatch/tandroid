@@ -1,155 +1,75 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_checkChatInvite;
-import org.telegram.tlgen.TLMethod_stickers_addStickerToSet;
-import org.telegram.ui.LaunchActivity;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jv0 implements RequestDelegate {
+public final /* synthetic */ class jv0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ wv0 b;
 
-    public /* synthetic */ jv0(l61 l61Var, ry0[] ry0VarArr, int i, TLObject tLObject, String str) {
-        this.a = (byte) 12;
-        this.c = l61Var;
-        this.e = ry0VarArr;
-        this.b = i;
-        this.f = tLObject;
-        this.d = str;
+    public /* synthetic */ jv0(wv0 wv0Var, byte b) {
+        this.a = b;
+        this.b = wv0Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.f;
-        Object obj4 = this.c;
+        wv0 wv0Var = this.b;
         switch (b) {
             case 0:
-                bm.g3(new pu((vw0) obj4, (String) obj, tLObject, tL_error, this.b, (qw0) obj2, (sw0) obj3));
+                jv0 jv0Var = wv0Var.w0;
+                int currentTime = wv0Var.getConnectionsManager().getCurrentTime();
+                wv0Var.e0.setEnabled(wv0Var.c0 > 0 || wv0Var.T > currentTime);
+                int i = wv0Var.T;
+                xb xbVar = wv0Var.e0;
+                if (currentTime >= i) {
+                    xbVar.g(null, true);
+                    wv0Var.e0.i(djb.h1(false, wv0Var.b0 ? xo6.M0(2131752912, null) : xo6.H(' ', "BotStarsButtonWithdrawShort", (int) wv0Var.c0), wv0Var.g0), true, true);
+                    break;
+                } else {
+                    xbVar.i(xo6.M0(2131752911, null), true, true);
+                    if (wv0Var.v0 == null) {
+                        wv0Var.v0 = new SpannableStringBuilder("l");
+                        pr2 pr2Var = new pr2(R.drawable.mini_switch_lock, 0);
+                        pr2Var.n = 1;
+                        wv0Var.v0.setSpan(pr2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) wv0Var.v0).append((CharSequence) wv0.F0(wv0Var.T - currentTime));
+                    wv0Var.e0.g(spannableStringBuilder, true);
+                    w51 w51Var = wv0Var.n0;
+                    if (w51Var != null) {
+                        a51 a51Var = w51Var.e;
+                        if ((a51Var instanceof d51) && a51Var.isAttachedToWindow()) {
+                            dg9.r(null, null, 2131752895, new Object[]{wv0.F0(wv0Var.T - currentTime)}, ((d51) wv0Var.n0.e).b);
+                        }
+                    }
+                    cn.r(jv0Var);
+                    cn.h3(jv0Var, 1000L);
+                    break;
+                }
                 break;
             case 1:
-                bm.g3(new of(tLObject, this.b, (de) obj4, (Context) obj, (k0c) obj2, (ej5) obj3));
+                wv0Var.C0();
                 break;
             case 2:
-                bm.g3(new of(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
+                m31.u(wv0Var.getParentActivity(), xo6.M0(2131752899, null));
                 break;
             case 3:
-                bm.g3(new pu(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (op1) obj3));
+                wv0Var.A0();
                 break;
             case 4:
-                bm.g3(new pu((de) obj4, (r11) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
+                m31.u(wv0Var.getParentActivity(), xo6.M0(2131752975, null));
                 break;
             case 5:
-                String str = LaunchActivity.G1;
-                bm.g3(new pu((tw7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 11));
-                break;
-            case 6:
-                String str2 = LaunchActivity.G1;
-                bm.g3(new pu((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (n86) obj3, this.b, (String) obj));
-                break;
-            case 7:
-                String str3 = LaunchActivity.G1;
-                bm.g3(new pu((LaunchActivity) obj4, tL_error, tLObject, this.b, (de) obj2, (n86) obj3, (String) obj));
-                break;
-            case 8:
-                bm.g3(new pu((x87) obj4, this.b, (ArrayList) obj, (kp6) obj2, tL_error, tLObject, (pk7) obj3));
-                break;
-            case 9:
-                bm.g3(new of((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 9));
-                break;
-            case 10:
-                bm.g3(new of(obj4, obj, this.b, (Object) tLObject, obj2, obj3, (byte) 10));
-                break;
-            case 11:
-                bm.g3(new of((l61) obj4, tLObject, (ry0[]) obj, (k0c) obj2, this.b, (TLMethod_messages_checkChatInvite) obj3));
-                break;
-            case 12:
-                bm.g3(new ef7(obj4, obj2, this.b, obj3, obj, (byte) 29));
-                break;
-            case 13:
-                bm.g3(new pu((de) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLMethod_stickers_addStickerToSet) obj3));
+                m31.u(wv0Var.getParentActivity(), xo6.M0(2131752995, null));
                 break;
             default:
-                bm.g3(new of((zjb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                wv0Var.f0.setLoading(false);
                 break;
         }
-    }
-
-    public /* synthetic */ jv0(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public /* synthetic */ jv0(l61 l61Var, ry0[] ry0VarArr, k0c k0cVar, int i, TLMethod_messages_checkChatInvite tLMethod_messages_checkChatInvite) {
-        this.a = (byte) 11;
-        this.c = l61Var;
-        this.d = ry0VarArr;
-        this.e = k0cVar;
-        this.b = i;
-        this.f = tLMethod_messages_checkChatInvite;
-    }
-
-    public /* synthetic */ jv0(zjb zjbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 14;
-        this.c = zjbVar;
-        this.d = obj;
-        this.e = arrayList;
-        this.f = zArr;
-        this.b = i;
-    }
-
-    public /* synthetic */ jv0(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-    }
-
-    public /* synthetic */ jv0(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public /* synthetic */ jv0(LaunchActivity launchActivity, int i, de deVar, n86 n86Var, String str) {
-        this.a = (byte) 7;
-        this.c = launchActivity;
-        this.b = i;
-        this.e = deVar;
-        this.f = n86Var;
-        this.d = str;
-    }
-
-    public /* synthetic */ jv0(LaunchActivity launchActivity, Object obj, Object obj2, int i, String str, byte b) {
-        this.a = b;
-        this.c = launchActivity;
-        this.e = obj;
-        this.f = obj2;
-        this.b = i;
-        this.d = str;
     }
 }

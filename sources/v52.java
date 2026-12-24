@@ -1,33 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v52 implements bk {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c62 b;
-    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
+public final class v52 extends ei6 {
+    public final /* synthetic */ w52 r;
 
-    public /* synthetic */ v52(c62 c62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
-        this.a = b;
-        this.b = c62Var;
-        this.c = tL_messageMediaVenue;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v52(w52 w52Var, Context context) {
+        super(context);
+        this.r = w52Var;
     }
 
-    @Override // bk
-    public final void F(int i, int i2, boolean z) {
-        byte b = this.a;
-        c62 c62Var = this.b;
-        switch (b) {
-            case 0:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.V(true);
-                break;
-            default:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.V(true);
-                break;
-        }
+    @Override // ei6
+    public final int k(int i, View view) {
+        return dg9.f(7.0f, ((y52) this.r.R).M.getPaddingTop(), super.k(i, view));
+    }
+
+    @Override // ei6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

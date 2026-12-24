@@ -1,31 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oo0 implements RequestDelegate {
+public final /* synthetic */ class oo0 implements mo0 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cqc b;
-    public final /* synthetic */ cqc c;
+    public final /* synthetic */ h8c b;
 
-    public /* synthetic */ oo0(cqc cqcVar, cqc cqcVar2, byte b) {
+    public /* synthetic */ oo0(h8c h8cVar, byte b) {
         this.a = b;
-        this.b = cqcVar;
-        this.c = cqcVar2;
+        this.b = h8cVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // mo0
+    public final int n(h8c h8cVar, boolean z) {
+        byte b = this.a;
+        h8c h8cVar2 = this.b;
+        switch (b) {
             case 0:
-                bm.g3(new lz6(tL_error, this.b, this.c));
-                break;
+                if (fie.d(hwc.w0, h8cVar2)) {
+                    return l8c.q1(ol6.e(262144) ? 0.85f : 0.76f, l8c.u0(l8c.De, h8cVar));
+                }
+                return or2.p(l8c.u0(l8c.De, h8cVar), j38.d4);
+            case 1:
+                if (fie.d(hwc.w0, h8cVar2)) {
+                    return l8c.q1(ol6.e(262144) ? 0.85f : 0.76f, l8c.u0(l8c.Ne, h8cVar));
+                }
+                return or2.p(l8c.u0(z ? l8c.m8 : l8c.Ne, h8cVar), j38.d4);
             default:
-                bm.g3(new og7(tL_error, this.b, tLObject, this.c, (byte) 9));
-                break;
+                if (fie.d(hwc.w0, h8cVar2)) {
+                    return l8c.E(l8c.q1(ol6.e(262144) ? 0.85f : 0.76f, l8c.u0(l8c.Ne, h8cVar)), h8cVar);
+                }
+                return l8c.E(or2.p(l8c.u0(z ? l8c.m8 : l8c.Ne, h8cVar), j38.d4), h8cVar);
         }
     }
 }

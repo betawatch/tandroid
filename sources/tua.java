@@ -1,91 +1,101 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class tua extends lsb implements qw4 {
-    public /* synthetic */ wua a;
-    public /* synthetic */ ir7 b;
+public final class tua extends i0c implements q15 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ vua c;
 
-    @Override // qw4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        tua tuaVar = new tua(3, (nz2) obj3);
-        tuaVar.a = (wua) obj;
-        tuaVar.b = (ir7) obj2;
-        return tuaVar.invokeSuspend(emc.a);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tua(vua vuaVar, x13 x13Var, byte b) {
+        super(2, x13Var);
+        this.a = b;
+        this.c = vuaVar;
     }
 
-    @Override // yg0
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        byte b = this.a;
+        vua vuaVar = this.c;
+        switch (b) {
+            case 0:
+                return new tua(vuaVar, x13Var, (byte) 0);
+            default:
+                return new tua(vuaVar, x13Var, (byte) 1);
+        }
+    }
+
+    @Override // q15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        nuc nucVar = nuc.a;
+        s23 s23Var = (s23) obj;
+        x13 x13Var = (x13) obj2;
+        switch (b) {
+        }
+        return ((tua) create(s23Var, x13Var)).invokeSuspend(nucVar);
+    }
+
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
-        jcf.b(obj);
-        wua wuaVar = this.a;
-        ir7 ir7Var = this.b;
-        Set keySet = ir7Var.a().keySet();
-        ArrayList arrayList = new ArrayList(eo2.c(keySet, 10));
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            arrayList.add(((mu8) it.next()).a);
+        byte b = this.a;
+        vua vuaVar = this.c;
+        t23 t23Var = t23.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    jmf.b(obj);
+                    iv4 data = vuaVar.b.getData();
+                    final AtomicReference atomicReference = vuaVar.c;
+                    jv4 jv4Var = new jv4() { // from class: sua
+                        @Override // jv4
+                        public final Object c(Object obj2, x13 x13Var) {
+                            atomicReference.set((hsa) obj2);
+                            return nuc.a;
+                        }
+
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof jv4) && (obj2 instanceof sua)) {
+                                return new ja(atomicReference).equals(new ja(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.e(jv4Var, this) == t23Var) {
+                        return t23Var;
+                    }
+                } else {
+                    if (!z) {
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    jmf.b(obj);
+                }
+                return nuc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        jmf.b(obj);
+                        return obj;
+                    }
+                    w5c.h("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                jmf.b(obj);
+                iv4 data2 = vuaVar.b.getData();
+                this.b = true;
+                Object a = obf.a(data2, this);
+                return a == t23Var ? t23Var : a;
         }
-        Map<String, ?> all = wuaVar.a.getAll();
-        all.getClass();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            Map.Entry<String, ?> next = it2.next();
-            String key = next.getKey();
-            LinkedHashSet linkedHashSet = wuaVar.b;
-            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
-                linkedHashMap.put(next.getKey(), next.getValue());
-            }
-        }
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(ss6.b(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Object key2 = entry.getKey();
-            Object value = entry.getValue();
-            if (value instanceof Set) {
-                value = co2.m((Iterable) value);
-            }
-            linkedHashMap2.put(key2, value);
-        }
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
-            if (!arrayList.contains((String) entry2.getKey())) {
-                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
-            }
-        }
-        ir7 ir7Var2 = new ir7(new LinkedHashMap(ir7Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
-            String str = (String) entry3.getKey();
-            Object value2 = entry3.getValue();
-            if (value2 instanceof Boolean) {
-                str.getClass();
-                ir7Var2.d(new mu8(str), value2);
-            } else if (value2 instanceof Float) {
-                str.getClass();
-                ir7Var2.d(new mu8(str), value2);
-            } else if (value2 instanceof Integer) {
-                str.getClass();
-                ir7Var2.d(new mu8(str), value2);
-            } else if (value2 instanceof Long) {
-                str.getClass();
-                ir7Var2.d(new mu8(str), value2);
-            } else if (value2 instanceof String) {
-                str.getClass();
-                ir7Var2.d(new mu8(str), value2);
-            } else if (value2 instanceof Set) {
-                str.getClass();
-                ir7Var2.d(new mu8(str), (Set) value2);
-            }
-        }
-        return new ir7(new LinkedHashMap(ir7Var2.a()), true);
     }
 }

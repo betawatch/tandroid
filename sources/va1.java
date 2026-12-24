@@ -1,109 +1,75 @@
 // default package
 
+import android.graphics.drawable.ColorDrawable;
+import android.view.ViewGroup;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class va1 {
-    public static boolean a;
+public final class va1 extends na1 {
+    public qv2 n;
+    public final ArrayList r;
+    public sr2 s;
+    public final /* synthetic */ ab1 w;
 
-    public static void a(int i, ArrayList arrayList, boolean z) {
-        ze2 ze2Var;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || i <= 0) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public va1(ab1 ab1Var) {
+        super(ab1Var, 1);
+        this.w = ab1Var;
+        this.r = new ArrayList();
+    }
+
+    @Override // na1, ma1
+    public final void F() {
+        super.F();
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
+            }
+            arrayList.add(new a27(0, ((ta1) arrayList2.get(i)).d.a.getPath(), 0, ((ta1) arrayList2.get(i)).d.d == 1, 0, 0));
+            i++;
         }
-        ArrayList arrayList2 = new ArrayList(3);
-        int i2 = 0;
-        if (z && sharedInstance.mutedByAdmin()) {
-            ze2 ze2Var2 = sharedInstance.groupCall;
-            TLRPC.GroupCallParticipant groupCallParticipant = ze2Var2 != null ? (TLRPC.GroupCallParticipant) ze2Var2.d.f(sharedInstance.getSelfId()) : null;
-            boolean z2 = (groupCallParticipant == null || groupCallParticipant.raise_hand_rating == 0) ? false : true;
-            arrayList2.add(new ua1(new vo8(1, R.drawable.msg_voice_muted, wi6.M0(z2 ? 2131742867 : 2131742763, null), !z2), 100, 0));
-        } else if (sharedInstance.isMicMute()) {
-            arrayList2.add(new ua1(new vo8(1, R.drawable.msg_voice_muted, wi6.M0(2131742703, null), true), 100, 0));
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        if (this.s == null) {
+            sr2 sr2Var = new sr2(new ColorDrawable(l8c.v0(null, l8c.R9, false)), l8c.L4);
+            this.s = sr2Var;
+            sr2Var.x = true;
+        }
+        d2b d2bVar = (d2b) vp9Var.a;
+        ga1 ga1Var = ((ta1) this.e.get(i)).d;
+        Object tag = d2bVar.getTag();
+        ImageReceiver imageReceiver = d2bVar.c;
+        boolean z = ga1Var == tag;
+        d2bVar.setTag(ga1Var);
+        int max = (int) Math.max(100.0f, cn.f1().x / cn.p);
+        byte b = ga1Var.d;
+        File file = ga1Var.a;
+        if (b == 1) {
+            imageReceiver.c0(xz5.g("vthumb://0:" + file.getAbsolutePath()), rl4.o(max, max, "_"), this.s, null, null, 0);
+            d2bVar.m(cn.j0(ga1Var.c, false, false), true);
         } else {
-            arrayList2.add(new ua1(new vo8(1, R.drawable.msg_voice_unmuted, wi6.M0(2131742766, null), true), 100, 0));
+            imageReceiver.c0(xz5.g("thumb://0:" + file.getAbsolutePath()), rl4.o(max, max, "_"), this.s, null, null, 0);
+            d2bVar.m(cn.j0(ga1Var.c, false, false), false);
         }
-        int videoState = sharedInstance.getVideoState(false);
-        if (videoState == 2) {
-            arrayList2.add(new ua1(new vo8(2, R.drawable.pip_camera_on, wi6.M0(2131742710, null), true), 90, 1));
-        } else if (a || videoState == 1) {
-            arrayList2.add(new ua1(new vo8(2, R.drawable.pip_camera_off, wi6.M0(2131742711, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((ze2Var = sharedInstance.groupCall) != null && ze2Var.c()))), 60, 1));
-        }
-        arrayList2.add(new ua1(new vo8(3, R.drawable.msg_endcall, wi6.M0(z ? 2131742837 : 2131742885, null), true), 80, 2));
-        Collections.sort(arrayList2, new wa((byte) 15));
-        while (arrayList2.size() > i) {
-            ho4.v(1, arrayList2);
-        }
-        Collections.sort(arrayList2, new wa((byte) 16));
-        int size = arrayList2.size();
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            arrayList.add(((ua1) obj).a);
-        }
+        d2bVar.j(this.w.h.j.contains(ga1Var), z);
     }
 
-    public static void b(int i, boolean z) {
-        ze2 ze2Var;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            if (l21.a) {
-                StringBuilder m = nu9.m(i, "call pip: action ", ", camera ");
-                m.append(sharedInstance.getVideoState(false));
-                m.append(", mic muted ");
-                m.append(sharedInstance.isMicMute());
-                zf4.b(m.toString());
-            }
-            if (i == 1) {
-                if (z && sharedInstance.mutedByAdmin()) {
-                    sharedInstance.editCallMember(znc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
-                    return;
-                } else {
-                    sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
-                    return;
-                }
-            }
-            if (i != 2) {
-                if (i == 3) {
-                    if (z) {
-                        jg5.h1(a.b, null, false, true);
-                        return;
-                    } else {
-                        sharedInstance.hangUp();
-                        return;
-                    }
-                }
-                return;
-            }
-            int videoState = sharedInstance.getVideoState(false);
-            if (videoState == 2) {
-                sharedInstance.setVideoState(false, 0);
-                return;
-            }
-            if (a.b.checkSelfPermission("android.permission.CAMERA") == 0) {
-                if (!z || ((ze2Var = sharedInstance.groupCall) != null && ze2Var.c())) {
-                    if (videoState == 0) {
-                        sharedInstance.createCaptureDevice(false);
-                        sharedInstance.requestVideoCall(false);
-                    }
-                    sharedInstance.setVideoState(false, 2);
-                }
-            }
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        if (this.n == null) {
+            this.n = new qv2(viewGroup.getContext(), (h8c) null);
         }
-    }
-
-    public static long c() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return 0L;
-        }
-        return (((sharedInstance.getVideoState(false) << 1) + (sharedInstance.isMicMute() ? 1L : 0L)) << 1) + (sharedInstance.mutedByAdmin() ? 1L : 0L);
+        ua1 ua1Var = new ua1(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
+        ua1Var.setStyle(1);
+        return new eo9(ua1Var);
     }
 }

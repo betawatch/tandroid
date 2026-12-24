@@ -1,51 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class u0g extends lyf {
-    public static final u0g r = new u0g(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class u0g extends h7g {
+    private static final u0g zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private int zzg;
 
-    public u0g(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+    static {
+        u0g u0gVar = new u0g();
+        zzb = u0gVar;
+        h7g.e(u0g.class, u0gVar);
     }
 
-    @Override // lyf, dsd
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        nmf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // dsd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // dsd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // dsd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new e9g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", vrf.w, "zzf", "zzg", ho2.n});
+        }
+        if (i2 == 3) {
+            return new u0g();
+        }
+        if (i2 == 4) {
+            return new j1f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

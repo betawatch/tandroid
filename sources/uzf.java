@@ -1,44 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class uzf {
-    public final lwf a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+    public Object a;
+    public u6g b;
+    public r8g c;
+    public boolean d;
 
-    public uzf(lwf lwfVar, String str, Object[] objArr) {
-        this.a = lwfVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
+    public final void a(Object obj) {
+        this.d = true;
+        u6g u6gVar = this.b;
+        if (u6gVar != null) {
+            g5g g5gVar = u6gVar.b;
+            g5gVar.getClass();
+            if (obj == null) {
+                obj = mxf.h;
+            }
+            if (mxf.f.d(g5gVar, null, obj)) {
+                mxf.d(g5gVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
             }
         }
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public final void finalize() {
+        r8g r8gVar;
+        u6g u6gVar = this.b;
+        if (u6gVar != null) {
+            g5g g5gVar = u6gVar.b;
+            if (!g5gVar.isDone()) {
+                if (mxf.f.d(g5gVar, null, new pye(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    mxf.d(g5gVar);
+                }
+            }
         }
-        return (i & 4) == 4 ? 3 : 2;
+        if (this.d || (r8gVar = this.c) == null) {
+            return;
+        }
+        r8gVar.i(null);
     }
 }

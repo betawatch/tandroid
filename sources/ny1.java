@@ -1,69 +1,75 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ny1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a = 1;
-    public final Rect b = new Rect();
-    public final /* synthetic */ tw7 c;
+public final /* synthetic */ class ny1 implements cl, hc6, jsc {
+    public final /* synthetic */ Object a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ f38 c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public ny1(ei8 ei8Var) {
-        this.c = ei8Var;
+    public /* synthetic */ ny1(yx1 yx1Var, fi7 fi7Var, eqa eqaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.c = eqaVar;
+        this.b = z;
+        this.d = fi7Var;
+        this.a = keyboardButtonProto;
+        this.e = twoStepVerificationActivity;
+        this.f = yx1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        oy1 oy1Var;
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        tw7 tw7Var = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) tw7Var;
-                if (motionEvent.getActionMasked() == 0 && (oy1Var = chatActivityEnterView.O0) != null && oy1Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.O0.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ei8 ei8Var = (ei8) tw7Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var = ei8Var.L) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ei8Var.L.d(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                rj8 rj8Var = (rj8) tw7Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = rj8Var.n0) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        rj8Var.n0.d(true);
-                        break;
-                    }
-                }
-                break;
-        }
-        return false;
+    @Override // cl
+    public final void B(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        TLRPC.Document document = (TLRPC.Document) this.d;
+        String str = (String) this.a;
+        bi7 bi7Var = (bi7) this.f;
+        float f = ChatActivityEnterView.s9;
+        chatActivityEnterView.e(document, str, this.e, bi7Var, this.b, z, i, i2);
     }
 
-    public ny1(rj8 rj8Var) {
-        this.c = rj8Var;
+    @Override // hc6
+    public final void a(String str) {
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        String[] strArr = (String[]) this.d;
+        boolean[] zArr = (boolean[]) this.e;
+        String str2 = (String) this.a;
+        rv rvVar = (rv) this.f;
+        RectF rectF = ProfileActivity.o7;
+        strArr[0] = str;
+        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !rv9.j0().contains(str)) || ((chat = profileActivity.I2) != null && ((chat.has_link || hh2.t0(chat)) && ("uk".equals(str) || "ru".equals(str)))));
+        rvVar.run();
     }
 
-    public ny1(ChatActivityEnterView chatActivityEnterView) {
+    @Override // jsc
+    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((eqa) this.c).m0(this.b, (fi7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (yx1) this.f);
+    }
+
+    public /* synthetic */ ny1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z) {
         this.c = chatActivityEnterView;
+        this.d = document;
+        this.a = str;
+        this.e = obj;
+        this.f = bi7Var;
+        this.b = z;
+    }
+
+    public /* synthetic */ ny1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, rv rvVar) {
+        this.c = profileActivity;
+        this.d = strArr;
+        this.e = zArr;
+        this.a = str;
+        this.b = z;
+        this.f = rvVar;
     }
 }

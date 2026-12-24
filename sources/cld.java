@@ -1,13 +1,16 @@
 // default package
 
-import android.os.Bundle;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class cld extends dld {
+    public final /* synthetic */ vv d;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public interface cld {
-    void c(kv2 kv2Var);
+    public cld(vv vvVar) {
+        this.d = vvVar;
+    }
 
-    void n(int i);
-
-    void o(Bundle bundle);
+    public final void a() {
+        invalidateSelf();
+        this.d.S.setContentDescription(xo6.M0(2131750505, null));
+    }
 }

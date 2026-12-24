@@ -1,166 +1,106 @@
 // default package
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class ln2 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Path d;
-    public final float[] e;
-    public final boolean f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ln2 extends NestedScrollView {
+    public boolean c0;
+    public final /* synthetic */ pn2 d0;
 
-    public ln2(kn2 kn2Var, boolean z) {
-        kn2 kn2Var2 = kn2Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        Path path = new Path();
-        this.d = path;
-        this.e = new float[8];
-        this.f = z;
-        paint.setColor(-1);
-        float O = bm.O(13.333333f);
-        float O2 = bm.O(18.666666f);
-        float O3 = bm.O(3.0f);
-        float O4 = bm.O(10.0f);
-        float O5 = bm.O(15.333333f);
-        float O6 = bm.O(1.0f);
-        float f = 1.33f;
-        float O7 = bm.O(1.33f);
-        path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = bm.P;
-        float f2 = 2.0f;
-        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
-        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
-        ArrayList arrayList = kn2Var2.e;
-        int i = kn2Var2.c;
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            int i4 = i3 + 1;
-            jn2 jn2Var = (jn2) obj;
-            int[] iArr = kn2Var2.d;
-            float f3 = f;
-            int i5 = jn2Var.c;
-            int i6 = jn2Var.b;
-            int i7 = iArr[i5];
-            float f4 = f2;
-            int i8 = i7 - 1;
-            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
-            int i9 = i - 1;
-            int i10 = i2;
-            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = bm.P;
-            ArrayList arrayList2 = arrayList;
-            float f5 = (-O4) / f4;
-            int i11 = i;
-            float f6 = i6;
-            float f7 = (max * f6) + f5;
-            float f8 = f6 * O7;
-            int i12 = size;
-            float f9 = (-O5) / f4;
-            float f10 = O4;
-            float f11 = i5;
-            float f12 = (max2 * f11) + f9;
-            float f13 = f11 * O7;
-            float f14 = O5;
-            float f15 = f13 + f12;
-            float f16 = O6;
-            rectF2.set(f8 + f7, f15, xu2.f(max, i6 + 1, f5, f8), xu2.f(max2, i5 + 1, f9, f13));
-            float[] fArr = this.e;
-            float f17 = 0.0f;
-            float f18 = (i6 == 0 && i5 == 0) ? f16 : 0.0f;
-            fArr[1] = f18;
-            fArr[i10] = f18;
-            float f19 = (i6 == i8 && i5 == 0) ? f16 : 0.0f;
-            fArr[3] = f19;
-            fArr[2] = f19;
-            float f20 = (i6 == i8 && i5 == i9) ? f16 : 0.0f;
-            fArr[5] = f20;
-            fArr[4] = f20;
-            if (i6 == 0 && i5 == i9) {
-                f17 = f16;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ln2(pn2 pn2Var, Activity activity) {
+        super(activity);
+        this.d0 = pn2Var;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        pn2 pn2Var = this.d0;
+        int scrollY = (int) ((getScrollY() + (pn2Var.p1 - pn2Var.u0)) - getTranslationY());
+        Drawable drawable = pn2Var.k1;
+        drawable.setBounds(0, scrollY, getMeasuredWidth(), cn.M(19.0f) + pn2Var.m1.getMeasuredHeight() + scrollY + pn2Var.u0);
+        drawable.draw(canvas);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            pn2 pn2Var = this.d0;
+            if (pn2Var.p1 != 0 && motionEvent.getY() < pn2Var.p1) {
+                pn2Var.dismiss();
+                return true;
             }
-            fArr[7] = f17;
-            fArr[6] = f17;
-            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            kn2Var2 = kn2Var;
-            f = f3;
-            f2 = f4;
-            i2 = i10;
-            arrayList = arrayList2;
-            i = i11;
-            i3 = i4;
-            size = i12;
-            O4 = f10;
-            O6 = f16;
-            O5 = f14;
         }
-        Paint paint2 = this.b;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.b.setStrokeWidth(bm.M(3.33f));
-        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.c.setStyle(style);
-        this.c.setStrokeWidth(bm.M(f));
-        this.c.setColor(-1);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.c.setStrokeJoin(Paint.Join.ROUND);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        boolean z = this.f;
-        if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, xw7.d4, 31);
-        } else {
-            canvas.save();
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d0.z0();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0049  */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        pn2 pn2Var = this.d0;
+        measureChildWithMargins(pn2Var.m1, i, 0, i2, 0);
+        int measuredHeight = pn2Var.m1.getMeasuredHeight();
+        int i3 = (size / 5) * 3;
+        int i4 = size - i3;
+        if (!pn2Var.o1 && measuredHeight - i4 >= cn.M(90.0f)) {
+            if (measuredHeight >= cn.M(90.0f) + (size / 2)) {
+                int M = cn.M(108.0f) + (measuredHeight / 2);
+                if (i4 < M) {
+                    i3 = size - M;
+                }
+                if (getPaddingTop() != i3) {
+                    this.c0 = true;
+                    setPadding(0, i3, 0, 0);
+                    this.c0 = false;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+            }
         }
-        canvas.translate(getBounds().centerX(), getBounds().centerY());
-        canvas.drawPath(this.d, this.a);
-        if (z) {
-            canvas.drawLine(-bm.M(8.66f), -bm.M(8.66f), bm.M(8.66f), bm.M(8.66f), this.b);
-            canvas.drawLine(-bm.M(8.66f), -bm.M(8.66f), bm.M(8.66f), bm.M(8.66f), this.c);
+        i3 = size - measuredHeight;
+        if (getPaddingTop() != i3) {
         }
-        canvas.restore();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.d0.z0();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.d0.L && super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c0) {
+            return;
+        }
+        super.requestLayout();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d0.z0();
     }
 }

@@ -1,46 +1,26 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class r74 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final gpe d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class r74 extends ai5 {
+    public final /* synthetic */ p94 Q;
 
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new gpe();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r74(p94 p94Var) {
+        super(8);
+        this.Q = p94Var;
     }
 
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
+    @Override // gp9
+    public final void u0(RecyclerView recyclerView, sp9 sp9Var, int i) {
+        try {
+            f34 f34Var = new f34((byte) 2, recyclerView.getContext(), this);
+            f34Var.a = i;
+            v0(f34Var);
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(ap5.a(group));
-            }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
-        }
-        return sb.toString();
     }
 }

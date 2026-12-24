@@ -1,56 +1,40 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class yub {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class yub extends wy3 {
+    public final /* synthetic */ svb f0;
 
-    public final int a(int i) {
-        if (i <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        int i2 = 0;
-        for (float f : this.f) {
-            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
-        }
-        return Math.max(1, i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yub(svb svbVar, Context context, boolean z) {
+        super(context, z);
+        this.f0 = svbVar;
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
+    @Override // wy3
+    public final void k0(boolean z) {
+        svb svbVar = this.f0;
+        svbVar.s1.b(svbVar.g1.getText());
+        svbVar.s1.a(false, z, svbVar.o0);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        nn9 nn9Var = this.f0.S0;
+        if (nn9Var != null) {
+            nn9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+    }
+
+    @Override // wy3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        svb svbVar = this.f0;
+        svbVar.J0.setValue(isDual());
+        svbVar.J0.setContentDescription(xo6.M0(isDual() ? 2131754882 : 2131754883, null));
+        svbVar.e0(svbVar.B());
     }
 }

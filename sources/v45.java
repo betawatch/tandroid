@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class v45 {
-    public final u55 a;
-    public final u45 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class v45 extends w45 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v45(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                break;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                break;
+            default:
+                break;
+        }
+    }
 
-    public v45(u55 u55Var, u45 u45Var) {
-        this.a = u55Var;
-        this.b = u45Var;
+    public v45(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        wo6.j("type must not be empty");
+        throw null;
     }
 }

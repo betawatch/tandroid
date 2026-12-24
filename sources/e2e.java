@@ -1,83 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class e2e {
-    public static final /* synthetic */ int a = 0;
+public final class e2e extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final u2e d;
 
-    static {
-        int i = j2e.D;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e2e(u2e u2eVar, int i) {
+        super((byte) 7);
+        int size = u2eVar.size();
+        if (i < 0 || i > size) {
+            hv3.e(wwf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = u2eVar;
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = d0e.a;
-            return str.length() > 40 ? str.substring(0, 40) : str;
-        } catch (Throwable th) {
-            d0e.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public static h0f b(int i, int i2, pj0 pj0Var, String str, f3f f3fVar) {
-        try {
-            o1f s = h2f.s();
-            int i3 = pj0Var.a;
-            s.b();
-            h2f.r((h2f) s.b, i3);
-            String str2 = pj0Var.c;
-            s.b();
-            h2f.o((h2f) s.b, str2);
-            int i4 = pj0Var.b;
-            if (i4 != 0) {
-                s.b();
-                h2f.p((h2f) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                h2f.q((h2f) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                h2f.n((h2f) s.b, str);
-            }
-            vze u = h0f.u();
-            u.c(s);
-            u.b();
-            h0f.t((h0f) u.b, i2);
-            if (!f3fVar.equals(f3f.b)) {
-                u.b();
-                h0f.p((h0f) u.b, f3fVar);
-            }
-            return (h0f) u.a();
-        } catch (Throwable th) {
-            d0e.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
-        }
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static h1f c(int i, f3f f3fVar) {
-        try {
-            p0f s = h1f.s();
-            s.b();
-            h1f.r((h1f) s.b, i);
-            if (!f3fVar.equals(f3f.b)) {
-                s.b();
-                h1f.o((h1f) s.b, f3fVar);
-            }
-            return (h1f) s.a();
-        } catch (Exception e) {
-            d0e.i("BillingLogger", "Unable to create logging payload", e);
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ff5.o();
             return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ff5.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

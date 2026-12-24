@@ -1,70 +1,27 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vjb extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile fh4 c;
-    public long d = -1;
-    public volatile boolean e;
+public final class vjb extends ux4 {
+    public final /* synthetic */ iha b;
+    public final /* synthetic */ pl2 c;
 
-    public vjb(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vjb(pl2 pl2Var, iha ihaVar, iha ihaVar2) {
+        super(ihaVar);
+        this.c = pl2Var;
+        this.b = ihaVar2;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.e = true;
-        fh4 fh4Var = this.c;
-        if (fh4Var != null) {
-            try {
-                fh4Var.close();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (j >= this.b) {
-            return -1;
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.c == null || j != this.d) {
-            fh4 fh4Var = this.c;
-            this.c = null;
-            if (fh4Var != null) {
-                fh4Var.close();
-            }
-            fh4 fh4Var2 = new fh4();
-            fh4Var2.open(new da3(j, this.a));
-            this.c = fh4Var2;
-            this.d = j;
-        }
-        int read = this.c.read(bArr, i, i2);
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (read <= 0) {
-            return read == 0 ? 0 : -1;
-        }
-        this.d += read;
-        return read;
+    @Override // ux4, iha
+    public final hha f(long j) {
+        hha f = this.b.f(j);
+        kha khaVar = f.a;
+        long j2 = khaVar.a;
+        long j3 = khaVar.b;
+        long j4 = this.c.b;
+        kha khaVar2 = new kha(j2, j3 + j4);
+        kha khaVar3 = f.b;
+        return new hha(khaVar2, new kha(khaVar3.a, khaVar3.b + j4));
     }
 }

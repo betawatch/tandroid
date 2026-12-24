@@ -1,63 +1,190 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class cp2 extends LinearLayout {
-    public final ap2 a;
-    public final ap2 b;
-    public final ap2 c;
-    public final EditTextBoldCursor d;
-    public boolean e;
-    public final /* synthetic */ dp2 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class cp2 {
+    public static int c;
+    public static final c49 a = new c49(new b02(18), new b02(19));
+    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
+    public static final Object d = new Object();
+    public static final ArrayList e = new ArrayList();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cp2(dp2 dp2Var, Context context) {
-        super(context);
-        this.f = dp2Var;
-        setOrientation(1);
-        setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        ap2 ap2Var = new ap2(dp2Var, context);
-        this.a = ap2Var;
-        ap2Var.a(0);
-        addView(ap2Var, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        ap2 ap2Var2 = new ap2(dp2Var, context);
-        this.b = ap2Var2;
-        ap2Var2.a(1);
-        addView(ap2Var2, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        ap2 ap2Var3 = new ap2(dp2Var, context);
-        this.c = ap2Var3;
-        ap2Var3.a(2);
-        addView(ap2Var3, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(21);
-        addView(linearLayout, o6f.c(64.0f, -1));
-        TextView textView = new TextView(context);
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(wi6.M0(2131747258, null).toUpperCase());
-        textView.setTypeface(bm.o());
-        linearLayout.addView(textView, o6f.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.d = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(p0c.Z(bm.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(wi6.M0(2131751310, null), 6);
-        editTextBoldCursor.setTypeface(bm.o());
-        editTextBoldCursor.addTextChangedListener(new bp2(this));
-        byte b = 3;
-        editTextBoldCursor.setOnFocusChangeListener(new yt0(this, b));
-        editTextBoldCursor.setOnEditorActionListener(new gi(b));
-        linearLayout.addView(editTextBoldCursor, o6f.o(72, 36));
+    public static void a(Spannable spannable, int i, int i2, of6 of6Var) {
+        Object[] spans;
+        Object[] spans2;
+        if (i != i2) {
+            boolean z = spannable instanceof wo2;
+            if (z) {
+                int i3 = wo2.b;
+                spans = ((wo2) spannable).c(i, i2, vo2.class);
+            } else {
+                spans = spannable.getSpans(i, i2, vo2.class);
+            }
+            for (vo2 vo2Var : (vo2[]) spans) {
+                d(spannable, i, i2, vo2Var);
+                spannable.removeSpan(vo2Var);
+            }
+            if (z) {
+                int i4 = wo2.b;
+                spans2 = ((wo2) spannable).c(i, i2, ap2.class);
+            } else {
+                spans2 = spannable.getSpans(i, i2, ap2.class);
+            }
+            for (ap2 ap2Var : (ap2[]) spans2) {
+                d(spannable, i, i2, ap2Var);
+                spannable.removeSpan(ap2Var);
+            }
+            if (of6Var != null) {
+                int[] b2 = of6Var.b();
+                for (int i5 = 0; i5 < b2.length; i5 += 3) {
+                    int i6 = b2[i5] + i;
+                    int i7 = b2[i5 + 1] + i;
+                    int i8 = b2[i5 + 2];
+                    if (i6 >= i && i7 <= i2 && i6 < i7) {
+                        int i9 = i8 & j38.d4;
+                        if (i9 != 0) {
+                            spannable.setSpan(new vo2(i9), i6, i7, 33);
+                        }
+                        if ((i8 & 768) != 0) {
+                            spannable.setSpan(new ap2(i8), i6, i7, 33);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public static SpannableString b(CharSequence charSequence, String str) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        String b2 = c49.b(str);
+        if (b2.isEmpty() || charSequence.length() == 0) {
+            return new SpannableString(charSequence);
+        }
+        String charSequence2 = charSequence.toString();
+        uo2 uo2Var = new uo2(b2, charSequence2);
+        boolean z = !(charSequence instanceof Spanned) && charSequence2.length() <= 65536;
+        LinkedHashMap linkedHashMap = b;
+        synchronized (linkedHashMap) {
+            if (z) {
+                SpannableString spannableString = (SpannableString) linkedHashMap.get(uo2Var);
+                if (spannableString != null) {
+                    return spannableString;
+                }
+            }
+            wo2 wo2Var = new wo2(charSequence);
+            if (z) {
+                linkedHashMap.put(uo2Var, wo2Var);
+                c += charSequence2.length();
+                while (true) {
+                    LinkedHashMap linkedHashMap2 = b;
+                    if (linkedHashMap2.size() <= 8 && c <= 65536) {
+                        break;
+                    }
+                    Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+                    c -= ((uo2) entry.getKey()).b.length();
+                    linkedHashMap2.remove(entry.getKey());
+                }
+            }
+            c(wo2Var, 0, wo2Var.length(), b2);
+            return wo2Var;
+        }
+    }
+
+    public static void c(Spannable spannable, final int i, final int i2, String str) {
+        bp2 bp2Var;
+        b49 b49Var;
+        if (spannable == null) {
+            return;
+        }
+        if (i < 0 || i2 < i || i2 > spannable.length()) {
+            throw new IndexOutOfBoundsException();
+        }
+        final yo2 yo2Var = new yo2(spannable.subSequence(i, i2).toString());
+        final long j = (i << 32) | (i2 & 4294967295L);
+        synchronized (d) {
+            ArrayList arrayList = e;
+            Iterator it = arrayList.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    bp2Var = new bp2(spannable);
+                    arrayList.add(bp2Var);
+                    break;
+                }
+                bp2Var = (bp2) it.next();
+                Spannable spannable2 = (Spannable) bp2Var.a.get();
+                if (spannable2 == null) {
+                    it.remove();
+                } else if (spannable2 == spannable) {
+                    break;
+                }
+            }
+            yo2 yo2Var2 = (yo2) bp2Var.b.put(Long.valueOf(j), yo2Var);
+            if (yo2Var2 != null && (b49Var = yo2Var2.b) != null) {
+                b49Var.a = null;
+            }
+        }
+        final bp2 bp2Var2 = bp2Var;
+        b49 e2 = a.e(yo2Var.a, str, new z39() { // from class: so2
+            @Override // z39
+            public final void g(ct4 ct4Var) {
+                boolean z;
+                bp2 bp2Var3 = bp2.this;
+                long j2 = j;
+                yo2 yo2Var3 = yo2Var;
+                int i3 = i;
+                int i4 = i2;
+                synchronized (cp2.d) {
+                    Spannable spannable3 = (Spannable) bp2Var3.a.get();
+                    if (spannable3 == null || bp2Var3.b.get(Long.valueOf(j2)) != yo2Var3) {
+                        return;
+                    }
+                    if (!(spannable3 instanceof wo2) || ((wo2) spannable3).a) {
+                        z = false;
+                    } else {
+                        cp2.a(spannable3, i3, i4, (of6) ct4Var.b);
+                        z = true;
+                    }
+                    cn.g3(new e37(bp2Var3, j2, yo2Var3, i3, i4, z, ct4Var));
+                }
+            }
+        });
+        synchronized (d) {
+            if (bp2Var2.b.get(Long.valueOf(j)) == yo2Var) {
+                yo2Var.b = e2;
+            } else {
+                e2.a = null;
+            }
+        }
+    }
+
+    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
+        int spanStart;
+        int spanEnd;
+        if (spannable instanceof wo2) {
+            wo2 wo2Var = (wo2) spannable;
+            int i3 = wo2.b;
+            spanStart = wo2Var.b(characterStyle);
+            spanEnd = wo2Var.a(characterStyle);
+        } else {
+            spanStart = spannable.getSpanStart(characterStyle);
+            spanEnd = spannable.getSpanEnd(characterStyle);
+        }
+        if (spanStart >= 0 && spanStart < i) {
+            spannable.setSpan(characterStyle instanceof vo2 ? new vo2(((vo2) characterStyle).a) : new ap2(((ap2) characterStyle).b), spanStart, Math.min(i, spanEnd), 33);
+        }
+        if (spanEnd > i2) {
+            spannable.setSpan(characterStyle instanceof vo2 ? new vo2(((vo2) characterStyle).a) : new ap2(((ap2) characterStyle).b), Math.max(i2, spanStart), spanEnd, 33);
+        }
     }
 }

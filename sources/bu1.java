@@ -1,51 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bu1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fc7 b;
+public final class bu1 extends ajc {
+    public final /* synthetic */ yx1 e;
 
-    public /* synthetic */ bu1(pia piaVar, fc7 fc7Var) {
-        this.a = (byte) 2;
-        this.b = fc7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bu1(yx1 yx1Var, Context context, int i, h8c h8cVar) {
+        super(i, h8cVar, context);
+        this.e = yx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        fc7 fc7Var = this.b;
-        switch (b) {
-            case 0:
-                fc7Var.q = false;
-                break;
-            case 1:
-                tfc.f(fc7Var);
-                break;
-            case 2:
-                if (fc7Var != null && (message = fc7Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                x50 x50Var = (x50) p0c.Y4.remove(fc7Var);
-                if (x50Var != null) {
-                    x50Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                xw7.f(fc7Var.K1).k(xw7.C1, fc7Var);
-                break;
+    @Override // ajc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
         }
+        yx1 yx1Var = this.e;
+        aVar = ((e) yx1Var).actionBar;
+        if (aVar.D() || yx1Var.i8()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public /* synthetic */ bu1(fc7 fc7Var, byte b) {
-        this.a = b;
-        this.b = fc7Var;
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

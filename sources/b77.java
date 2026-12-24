@@ -1,90 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.media.MediaMetadata;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class b77 extends y4c {
-    public final y4c e;
-    public final bv5 f;
-    public final bv5 g;
+public final class b77 implements Parcelable {
+    public static final Parcelable.Creator<b77> CREATOR;
+    public static final ru c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
-    public b77(y4c y4cVar, bv5 bv5Var, bv5 bv5Var2) {
-        this.e = y4cVar;
-        this.f = bv5Var;
-        this.g = bv5Var2;
+    static {
+        ru ruVar = new ru(0);
+        c = ruVar;
+        ruVar.put("android.media.metadata.TITLE", 1);
+        ruVar.put("android.media.metadata.ARTIST", 1);
+        ruVar.put("android.media.metadata.DURATION", 0);
+        ruVar.put("android.media.metadata.ALBUM", 1);
+        ruVar.put("android.media.metadata.AUTHOR", 1);
+        ruVar.put("android.media.metadata.WRITER", 1);
+        ruVar.put("android.media.metadata.COMPOSER", 1);
+        ruVar.put("android.media.metadata.COMPILATION", 1);
+        ruVar.put("android.media.metadata.DATE", 1);
+        ruVar.put("android.media.metadata.YEAR", 0);
+        ruVar.put("android.media.metadata.GENRE", 1);
+        ruVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        ruVar.put("android.media.metadata.NUM_TRACKS", 0);
+        ruVar.put("android.media.metadata.DISC_NUMBER", 0);
+        ruVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        ruVar.put("android.media.metadata.ART", 2);
+        ruVar.put("android.media.metadata.ART_URI", 1);
+        ruVar.put("android.media.metadata.ALBUM_ART", 2);
+        ruVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        ruVar.put("android.media.metadata.USER_RATING", 3);
+        ruVar.put("android.media.metadata.RATING", 3);
+        ruVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        ruVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        ruVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        ruVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        ruVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        ruVar.put("android.media.metadata.MEDIA_ID", 1);
+        ruVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        ruVar.put("android.media.metadata.MEDIA_URI", 1);
+        ruVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        ruVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new g61((byte) 28);
     }
 
-    @Override // y4c
-    public final int a(boolean z) {
-        return this.e.a(z);
+    public b77(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = ab7.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
-    @Override // y4c
-    public final int b(Object obj) {
-        Object obj2;
-        boolean z = obj instanceof String;
-        y4c y4cVar = this.e;
-        return (!z || (obj2 = ((fk9) this.g).n.get(obj)) == null) ? y4cVar.b(obj) : y4cVar.b(obj2);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // y4c
-    public final int c(boolean z) {
-        return this.e.c(z);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    @Override // y4c
-    public final int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // y4c
-    public final v4c f(int i, v4c v4cVar, boolean z) {
-        String str;
-        String str2;
-        this.e.f(i, v4cVar, z);
-        if (z) {
-            Object obj = v4cVar.a;
-            bv5 bv5Var = this.g;
-            if (obj != null && (str2 = (String) bv5Var.get(obj)) != null) {
-                v4cVar.a = str2;
-            }
-            Object obj2 = v4cVar.b;
-            if (obj2 != null && (str = (String) bv5Var.get(obj2)) != null) {
-                v4cVar.b = str;
-            }
-        }
-        return v4cVar;
-    }
-
-    @Override // y4c
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // y4c
-    public final int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // y4c
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        String str = (String) this.g.get(l);
-        return str == null ? l : str;
-    }
-
-    @Override // y4c
-    public final x4c m(int i, x4c x4cVar, long j) {
-        String str;
-        this.e.m(i, x4cVar, j);
-        Object obj = x4cVar.a;
-        if (obj != null && (str = (String) this.f.get(obj)) != null) {
-            x4cVar.a = str;
-        }
-        return x4cVar;
-    }
-
-    @Override // y4c
-    public final int o() {
-        return this.e.o();
+    public b77(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(ab7.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

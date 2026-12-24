@@ -1,51 +1,39 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class mqd implements wxd {
-    public transient iod a;
-    public transient e3 b;
+public class mqd extends lqd {
+    public static final rqd r;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        oqd oqdVar = (oqd) this;
-        e3 e3Var2 = new e3(oqdVar, oqdVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = rqd.h(null, windowInsets);
     }
 
-    public final Set b() {
-        iod iodVar = this.a;
-        if (iodVar != null) {
-            return iodVar;
-        }
-        oqd oqdVar = (oqd) this;
-        iod iodVar2 = new iod(oqdVar, oqdVar.c);
-        this.a = iodVar2;
-        return iodVar2;
+    public mqd(rqd rqdVar, WindowInsets windowInsets) {
+        super(rqdVar, windowInsets);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof wxd) {
-            return a().equals(((mqd) ((wxd) obj)).a());
-        }
-        return false;
+    @Override // iqd, oqd
+    public b36 f(int i) {
+        return b36.c(this.c.getInsets(pqd.a(i)));
     }
 
-    public final int hashCode() {
-        return ((ur2) ((e3) a()).d).hashCode();
+    @Override // iqd, oqd
+    public b36 g(int i) {
+        return b36.c(this.c.getInsetsIgnoringVisibility(pqd.a(i)));
     }
 
-    public final String toString() {
-        return ((ur2) ((e3) a()).d).toString();
+    @Override // iqd, oqd
+    public boolean p(int i) {
+        return this.c.isVisible(pqd.a(i));
+    }
+
+    @Override // iqd, oqd
+    public final void d(View view) {
     }
 }

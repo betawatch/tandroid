@@ -1,27 +1,36 @@
 // default package
 
-import android.database.ContentObserver;
-import android.os.Handler;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ze1 extends ContentObserver {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ze1 implements kyc {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ jvb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ze1(Handler handler, byte b) {
-        super(handler);
+    public /* synthetic */ ze1(jvb jvbVar, byte b) {
         this.a = b;
+        this.b = jvbVar;
     }
 
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        switch (this.a) {
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        jvb jvbVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
             case 0:
-                gp.C(gp.g());
+                jvbVar.setPeriod(num.intValue());
+                kyc kycVar = jvbVar.E1;
+                if (kycVar != null) {
+                    kycVar.a(num);
+                    break;
+                }
                 break;
             default:
-                s0g.e.set(true);
+                kyc kycVar2 = jvbVar.F1;
+                if (kycVar2 != null) {
+                    kycVar2.a(num);
+                    break;
+                }
                 break;
         }
     }

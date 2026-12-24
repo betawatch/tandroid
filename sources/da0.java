@@ -1,32 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class da0 {
-    public fa0 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public f23 e;
-    public List f;
-    public int g;
-    public byte h;
+public final class da0 implements y68 {
+    public static final da0 a = new da0();
 
-    public final ea0 a() {
-        fa0 fa0Var;
-        if (this.h == 1 && (fa0Var = this.a) != null) {
-            return new ea0(fa0Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    static {
+        jj4.c("messagingClientEventExtension");
+    }
+
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
-        }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
+        throw null;
     }
 }

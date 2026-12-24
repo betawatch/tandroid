@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class dwf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final zwd e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+    public final awf a;
+    public final Integer b;
 
-    public /* synthetic */ dwf(sbf sbfVar) {
-        this.a = sbfVar.a;
-        this.b = sbfVar.b;
-        this.c = sbfVar.c;
-        this.d = sbfVar.d;
-        this.e = (zwd) sbfVar.k;
-        this.f = sbfVar.e;
-        this.g = sbfVar.f;
-        this.h = sbfVar.g;
-        this.i = sbfVar.h;
-        this.j = sbfVar.i;
-        this.k = sbfVar.j;
+    public /* synthetic */ dwf(s8b s8bVar) {
+        this.a = (awf) s8bVar.b;
+        this.b = (Integer) s8bVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof dwf)) {
+            return false;
+        }
+        dwf dwfVar = (dwf) obj;
+        return tjf.a(this.a, dwfVar.a) && tjf.a(this.b, dwfVar.b) && tjf.a(null, null) && tjf.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

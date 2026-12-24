@@ -1,38 +1,77 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pa2 extends bn {
-    public final Bitmap a;
+public final class pa2 extends az8 {
+    public final /* synthetic */ int J;
+    public final /* synthetic */ ta2 K;
 
-    public pa2(qa2 qa2Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(bm.M(24.0f), bm.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = qa2Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
-        mutate.setBounds(0, 0, bm.M(24.0f), bm.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pa2(ta2 ta2Var, Context context, int i, h8c h8cVar, int i2) {
+        super(context, i, null, h8cVar);
+        this.K = ta2Var;
+        this.J = i2;
     }
 
-    @Override // bn, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - bm.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + bm.M(12.0f), bm.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
+    @Override // az8
+    public final void h(g10 g10Var, ActionMode actionMode) {
+        va2 va2Var = (va2) this.K.e;
+        if (!va2Var.M && this.J == 11 && g10Var.isFocused() && g10Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                yx1.L6(menu, ((yx1) va2Var.d.n1).h, false, true, true, true);
+            }
+        }
     }
 
-    @Override // bn, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    @Override // az8
+    public final void j(boolean z) {
+        va2 va2Var = (va2) this.K.e;
+        m93 m93Var = va2.H1;
+        va2Var.p0(this, z);
+    }
+
+    @Override // az8
+    public final void k(az8 az8Var) {
+        va2 va2Var = (va2) this.K.e;
+        m93 m93Var = va2.H1;
+        va2Var.q0(az8Var);
+    }
+
+    @Override // az8
+    public final void l(g10 g10Var) {
+        ((va2) this.K.e).d.A0(g10Var, true);
+    }
+
+    @Override // az8
+    public final boolean m(ArrayList arrayList) {
+        va2 va2Var = (va2) this.K.e;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        g10 g10Var = this.d;
+        g10Var.getText().replace(g10Var.getSelectionStart(), g10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < va2Var.b0) {
+            for (int length = va2Var.c0.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = va2Var.c0;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            va2Var.c0[i] = (CharSequence) arrayList.remove(0);
+            va2Var.e0++;
+            i++;
+        }
+        m93 m93Var = va2.H1;
+        va2Var.C0();
+        va2Var.z0 = (va2Var.I0 + i) - 1;
+        va2Var.O.setItemAnimator(va2Var.P);
+        va2Var.N.f();
+        return true;
     }
 }

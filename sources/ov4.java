@@ -1,13 +1,26 @@
 // default package
 
-import android.view.FrameMetrics;
-import android.view.Window;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ov4 implements Window.OnFrameMetricsAvailableListener {
-    @Override // android.view.Window.OnFrameMetricsAvailableListener
-    public final void onFrameMetricsAvailable(Window window, FrameMetrics frameMetrics, int i) {
-        sv4.c(frameMetrics);
+public final class ov4 extends y13 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ aj4 c;
+    public aj4 d;
+    public jv4 e;
+    public gaa f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ov4(aj4 aj4Var, x13 x13Var) {
+        super(x13Var);
+        this.c = aj4Var;
+    }
+
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.e(null, this);
     }
 }

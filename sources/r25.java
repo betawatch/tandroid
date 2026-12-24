@@ -1,34 +1,20 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class r25 implements TextWatcher {
-    public final /* synthetic */ s25 a;
+public final class r25 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final u25 d;
+    public final u25[] e;
 
-    public r25(s25 s25Var) {
-        this.a = s25Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        int indexOf;
-        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
-        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-        }
-        s25 s25Var = this.a;
-        s25Var.A0(!z ? ik.i(editable.toString(), s25Var.w1.a) : ik.j(0L, s25Var.w1.a), false, false, true);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public r25(int i, int i2, String str, u25 u25Var, u25[] u25VarArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = u25Var;
+        this.e = u25VarArr;
     }
 }

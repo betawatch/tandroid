@@ -1,22 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class be9 {
-    public final TLObject a;
-    public final long b;
-    public int c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class be9 {
+    public static final je9 a;
 
-    public be9(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        if (tLObject instanceof TLRPC.User) {
-            this.b = ((TLRPC.User) tLObject).id;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            this.b = -((TLRPC.Chat) tLObject).id;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(be9.class, da0.a);
+        hashMap2.remove(be9.class);
+        hashMap.put(kt7.class, ca0.a);
+        hashMap2.remove(kt7.class);
+        hashMap.put(jt7.class, ba0.a);
+        hashMap2.remove(jt7.class);
+        a = new je9(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

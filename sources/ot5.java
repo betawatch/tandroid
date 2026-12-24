@@ -1,55 +1,42 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class ot5 implements Comparable {
+    public final String a;
+    public final nt5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final dy3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ot5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-
-    public /* synthetic */ ot5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public ot5(String str, nt5 nt5Var, long j, int i, long j2, dy3 dy3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = nt5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = dy3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                xw7.f(i).k(xw7.X1, str, Boolean.valueOf(z));
-                break;
-            default:
-                wed wedVar = (wed) zed.a.get(str);
-                if (wedVar != null && wedVar.v != null) {
-                    if (!zed.g.contains(wedVar)) {
-                        wedVar.M = i;
-                        wedVar.N = z;
-                        ArrayList arrayList = zed.f;
-                        arrayList.remove(wedVar);
-                        arrayList.add(wedVar);
-                        zed.o();
-                        break;
-                    } else {
-                        wedVar.M = i;
-                        wedVar.v.m(i);
-                        break;
-                    }
-                }
-                break;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
         }
-    }
-
-    public /* synthetic */ ot5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+        return j < l.longValue() ? -1 : 0;
     }
 }

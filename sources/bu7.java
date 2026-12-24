@@ -1,46 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bu7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ su7 b;
-    public final /* synthetic */ tu7 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bu7 {
+    public final lu7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final bu7 e;
+    public final int f;
 
-    public /* synthetic */ bu7(su7 su7Var, tu7 tu7Var, byte b) {
-        this.a = b;
-        this.b = su7Var;
-        this.c = tu7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tu7 tu7Var = this.c;
-        su7 su7Var = this.b;
-        switch (b) {
-            case 0:
-                su7Var.y0(tu7Var.g);
-                break;
-            case 1:
-                su7Var.y0(tu7Var.h);
-                break;
-            case 2:
-                su7Var.y0(tu7Var.d);
-                break;
-            default:
-                su7Var.getClass();
-                if (!tu7Var.j) {
-                    tu7Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        nu7 nu7Var = su7Var.b[i].h;
-                        if (nu7Var != null) {
-                            nu7Var.g3.O(true);
-                        }
-                    }
-                    break;
-                }
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public bu7(vq4 vq4Var, lu7 lu7Var, int i, int i2, int i3, bu7 bu7Var, vzc vzcVar) {
+        this.a = lu7Var;
+        this.b = i;
+        lu7 lu7Var2 = lu7.h;
+        int i4 = (lu7Var == lu7Var2 || bu7Var == null) ? i2 : bu7Var.c;
+        this.c = i4;
+        this.d = i3;
+        this.e = bu7Var;
+        boolean z = false;
+        int i5 = bu7Var != null ? bu7Var.f : 0;
+        if ((lu7Var == lu7Var2 && bu7Var == null && i4 != 0) || (bu7Var != null && i4 != bu7Var.c)) {
+            z = true;
         }
+        i5 = (bu7Var == null || lu7Var != bu7Var.a || z) ? i5 + lu7Var.a(vzcVar) + 4 : i5;
+        int ordinal = lu7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                i5 += i3 != 1 ? 11 : 6;
+            } else if (ordinal == 4) {
+                i5 += ((String) vq4Var.b).substring(i, i3 + i).getBytes(((tz3) vq4Var.c).a[i2].charset()).length << 3;
+                if (z) {
+                    i5 += 12;
+                }
+            } else if (ordinal == 6) {
+                i5 += 13;
+            }
+        } else {
+            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
+        }
+        this.f = i5;
     }
 }

@@ -1,46 +1,10 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ok {
-    public final long a;
-    public final y4c b;
-    public final int c;
-    public final f77 d;
-    public final long e;
-    public final y4c f;
-    public final int g;
-    public final f77 h;
-    public final long i;
-    public final long j;
-
-    public ok(long j, y4c y4cVar, int i, f77 f77Var, long j2, y4c y4cVar2, int i2, f77 f77Var2, long j3, long j4) {
-        this.a = j;
-        this.b = y4cVar;
-        this.c = i;
-        this.d = f77Var;
-        this.e = j2;
-        this.f = y4cVar2;
-        this.g = i2;
-        this.h = f77Var2;
-        this.i = j3;
-        this.j = j4;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ok.class != obj.getClass()) {
-            return false;
-        }
-        ok okVar = (ok) obj;
-        return this.a == okVar.a && this.c == okVar.c && this.e == okVar.e && this.g == okVar.g && this.i == okVar.i && this.j == okVar.j && this.b.equals(okVar.b) && Objects.equals(this.d, okVar.d) && Objects.equals(this.f, okVar.f) && Objects.equals(this.h, okVar.h);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ok extends h68 {
+    @Override // h68
+    public final CharSequence d(int i) {
+        return xo6.G(i + 1, "Times", new Object[0]);
     }
 }

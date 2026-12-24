@@ -1,48 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum i8c extends t9c {
-    public i8c() {
-        super("AttributeValue_doubleQuoted", 37);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class i8c extends Drawable {
+    public final float[] b;
+    private Path a = new Path();
+    public boolean c = true;
+
+    public i8c(float f, float f2, float f3, float f4) {
+        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
+        float M = cn.M(f);
+        float M2 = cn.M(f2);
+        float M3 = cn.M(f3);
+        float M4 = cn.M(f4);
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        String g = rl1Var.g(t9c.G0);
-        int length = g.length();
-        y6c y6cVar = d7cVar.i;
-        if (length > 0) {
-            y6cVar.w(g);
-        } else {
-            y6cVar.j = true;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c) {
+            this.c = false;
+            this.a.reset();
+            RectF rectF = cn.P;
+            rectF.set(getBounds());
+            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
         }
-        char d = rl1Var.d();
-        if (d == 0) {
-            d7cVar.m(this);
-            d7cVar.i.v((char) 65533);
-            return;
-        }
-        if (d == '\"') {
-            d7cVar.c = t9c.e0;
-            return;
-        }
-        if (d != '&') {
-            if (d != 65535) {
-                d7cVar.i.v(d);
-                return;
-            } else {
-                d7cVar.l(this);
-                d7cVar.c = t9c.a;
-                return;
-            }
-        }
-        int[] c = d7cVar.c('\"', true);
-        y6c y6cVar2 = d7cVar.i;
-        if (c != null) {
-            y6cVar2.x(c);
-        } else {
-            y6cVar2.v('&');
-        }
+        canvas.drawPath(this.a, l8c.z);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public i8c(float f, float f2) {
+        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
+        float M = cn.M(f);
+        float M2 = cn.M(f2);
     }
 }

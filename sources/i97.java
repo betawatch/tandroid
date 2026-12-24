@@ -1,18 +1,19 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class i97 {
+    public final o87 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface i97 {
-    void E(int i, int i2, CharSequence charSequence, boolean z);
-
-    void I(String str);
-
-    void k(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
-
-    Paint.FontMetricsInt r();
-
-    void z(TLRPC.TL_document tL_document, String str, Object obj);
+    public i97(o87 o87Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = o87Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+    }
 }

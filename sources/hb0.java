@@ -1,32 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.List;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class hb0 {
+public final class hb0 extends z43 {
     public final String a;
     public final String b;
     public final String c;
-    public final bc0 d;
-    public final int e;
+    public final long d;
+    public final Long e;
+    public final boolean f;
+    public final ib0 g;
+    public final hc0 h;
+    public final gc0 i;
+    public final lb0 j;
+    public final List k;
+    public final int l;
 
-    public hb0(String str, String str2, String str3, bc0 bc0Var, int i) {
+    public hb0(String str, String str2, String str3, long j, Long l, boolean z, ib0 ib0Var, hc0 hc0Var, gc0 gc0Var, lb0 lb0Var, List list, int i) {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = bc0Var;
-        this.e = i;
+        this.d = j;
+        this.e = l;
+        this.f = z;
+        this.g = ib0Var;
+        this.h = hc0Var;
+        this.i = gc0Var;
+        this.j = lb0Var;
+        this.k = list;
+        this.l = i;
+    }
+
+    public final gb0 a() {
+        gb0 gb0Var = new gb0();
+        gb0Var.a = this.a;
+        gb0Var.b = this.b;
+        gb0Var.c = this.c;
+        gb0Var.d = this.d;
+        gb0Var.e = this.e;
+        gb0Var.f = this.f;
+        gb0Var.g = this.g;
+        gb0Var.h = this.h;
+        gb0Var.i = this.i;
+        gb0Var.j = this.j;
+        gb0Var.k = this.k;
+        gb0Var.l = this.l;
+        gb0Var.m = (byte) 7;
+        return gb0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof hb0)) {
+        if (!(obj instanceof z43)) {
             return false;
         }
-        hb0 hb0Var = (hb0) obj;
-        String str = hb0Var.a;
-        String str2 = this.a;
+        hb0 hb0Var = (hb0) ((z43) obj);
+        if (!this.a.equals(hb0Var.a) || !this.b.equals(hb0Var.b)) {
+            return false;
+        }
+        String str = hb0Var.c;
+        String str2 = this.c;
         if (str2 == null) {
             if (str != null) {
                 return false;
@@ -34,64 +71,102 @@ public final class hb0 {
         } else if (!str2.equals(str)) {
             return false;
         }
-        String str3 = hb0Var.b;
-        String str4 = this.b;
-        if (str4 == null) {
-            if (str3 != null) {
-                return false;
-            }
-        } else if (!str4.equals(str3)) {
+        if (this.d != hb0Var.d) {
             return false;
         }
-        String str5 = hb0Var.c;
-        String str6 = this.c;
-        if (str6 == null) {
-            if (str5 != null) {
+        Long l = hb0Var.e;
+        Long l2 = this.e;
+        if (l2 == null) {
+            if (l != null) {
                 return false;
             }
-        } else if (!str6.equals(str5)) {
+        } else if (!l2.equals(l)) {
             return false;
         }
-        bc0 bc0Var = hb0Var.d;
-        bc0 bc0Var2 = this.d;
-        if (bc0Var2 == null) {
-            if (bc0Var != null) {
+        if (this.f != hb0Var.f || !this.g.equals(hb0Var.g)) {
+            return false;
+        }
+        hc0 hc0Var = hb0Var.h;
+        hc0 hc0Var2 = this.h;
+        if (hc0Var2 == null) {
+            if (hc0Var != null) {
                 return false;
             }
-        } else if (!bc0Var2.equals(bc0Var)) {
+        } else if (!hc0Var2.equals(hc0Var)) {
             return false;
         }
-        int i = hb0Var.e;
-        int i2 = this.e;
-        return i2 == 0 ? i == 0 : vu8.c(i2, i);
+        gc0 gc0Var = hb0Var.i;
+        gc0 gc0Var2 = this.i;
+        if (gc0Var2 == null) {
+            if (gc0Var != null) {
+                return false;
+            }
+        } else if (!gc0Var2.equals(gc0Var)) {
+            return false;
+        }
+        lb0 lb0Var = hb0Var.j;
+        lb0 lb0Var2 = this.j;
+        if (lb0Var2 == null) {
+            if (lb0Var != null) {
+                return false;
+            }
+        } else if (!lb0Var2.equals(lb0Var)) {
+            return false;
+        }
+        List list = hb0Var.k;
+        List list2 = this.k;
+        if (list2 == null) {
+            if (list != null) {
+                return false;
+            }
+        } else if (!list2.equals(list)) {
+            return false;
+        }
+        return this.l == hb0Var.l;
     }
 
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003;
-        String str2 = this.b;
-        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
-        String str3 = this.c;
-        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
-        bc0 bc0Var = this.d;
-        int hashCode4 = (hashCode3 ^ (bc0Var == null ? 0 : bc0Var.hashCode())) * 1000003;
-        int i = this.e;
-        return hashCode4 ^ (i != 0 ? vu8.F(i) : 0);
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = str == null ? 0 : str.hashCode();
+        long j = this.d;
+        int i = (((hashCode ^ hashCode2) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        Long l = this.e;
+        int hashCode3 = (((((i ^ (l == null ? 0 : l.hashCode())) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g.hashCode()) * 1000003;
+        hc0 hc0Var = this.h;
+        int hashCode4 = (hashCode3 ^ (hc0Var == null ? 0 : hc0Var.hashCode())) * 1000003;
+        gc0 gc0Var = this.i;
+        int hashCode5 = (hashCode4 ^ (gc0Var == null ? 0 : gc0Var.hashCode())) * 1000003;
+        lb0 lb0Var = this.j;
+        int hashCode6 = (hashCode5 ^ (lb0Var == null ? 0 : lb0Var.hashCode())) * 1000003;
+        List list = this.k;
+        return ((hashCode6 ^ (list != null ? list.hashCode() : 0)) * 1000003) ^ this.l;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
+        StringBuilder sb = new StringBuilder("Session{generator=");
         sb.append(this.a);
-        sb.append(", fid=");
+        sb.append(", identifier=");
         sb.append(this.b);
-        sb.append(", refreshToken=");
+        sb.append(", appQualitySessionId=");
         sb.append(this.c);
-        sb.append(", authToken=");
+        sb.append(", startedAt=");
         sb.append(this.d);
-        sb.append(", responseCode=");
-        int i = this.e;
-        sb.append(i != 1 ? i != 2 ? "null" : "BAD_CONFIG" : "OK");
-        sb.append("}");
-        return sb.toString();
+        sb.append(", endedAt=");
+        sb.append(this.e);
+        sb.append(", crashed=");
+        sb.append(this.f);
+        sb.append(", app=");
+        sb.append(this.g);
+        sb.append(", user=");
+        sb.append(this.h);
+        sb.append(", os=");
+        sb.append(this.i);
+        sb.append(", device=");
+        sb.append(this.j);
+        sb.append(", events=");
+        sb.append(this.k);
+        sb.append(", generatorType=");
+        return xyb.i(sb, this.l, "}");
     }
 }

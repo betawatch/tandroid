@@ -1,37 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class na0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+public final class na0 implements y68 {
+    public static final na0 a = new na0();
+    public static final jj4 b = jj4.c("processName");
+    public static final jj4 c = jj4.c("pid");
+    public static final jj4 d = jj4.c("importance");
+    public static final jj4 e = jj4.c("defaultProcess");
 
-    public final oa0 a() {
-        if (this.g == 31) {
-            return new oa0(this.a, this.b, this.c, this.d, this.e, this.f);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" batteryVelocity");
-        }
-        if ((this.g & 2) == 0) {
-            sb.append(" proximityOn");
-        }
-        if ((this.g & 4) == 0) {
-            sb.append(" orientation");
-        }
-        if ((this.g & 8) == 0) {
-            sb.append(" ramUsed");
-        }
-        if ((this.g & 16) == 0) {
-            sb.append(" diskUsed");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        r59 r59Var = (r59) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, r59Var.a);
+        z68Var.e(c, r59Var.b);
+        z68Var.e(d, r59Var.c);
+        z68Var.d(e, r59Var.d);
     }
 }

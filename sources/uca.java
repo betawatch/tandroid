@@ -1,18 +1,18 @@
 // default package
 
-import android.view.View;
+import android.os.Build;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class uca implements View.OnLayoutChangeListener {
-    public final /* synthetic */ yca a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class uca {
+    public final tca a;
 
-    public uca(yca ycaVar) {
-        this.a = ycaVar;
-    }
-
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.W0();
+    public uca(NestedScrollView nestedScrollView) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.a = new sca(nestedScrollView);
+        } else {
+            this.a = new wuf((byte) 26);
+        }
     }
 }

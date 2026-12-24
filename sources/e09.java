@@ -1,35 +1,31 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e09 implements View.OnClickListener {
+public final /* synthetic */ class e09 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ h09 b;
 
-    public /* synthetic */ e09(ProfileActivity profileActivity, String str, byte b) {
+    public /* synthetic */ e09(h09 h09Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+        this.b = h09Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
+        h09 h09Var = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.g7;
-                s11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
+                h09Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h09Var.c(true);
                 break;
             default:
-                RectF rectF2 = ProfileActivity.g7;
-                s11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
+                h09Var.getClass();
+                h09Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h09Var.c(true);
                 break;
         }
     }

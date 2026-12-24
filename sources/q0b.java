@@ -1,37 +1,22 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class q0b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final /* synthetic */ r0b g;
+public interface q0b {
+    void N();
 
-    public q0b(r0b r0bVar) {
-        this.g = r0bVar;
-    }
+    void c0();
 
-    public final void a(long j, boolean z) {
-        r0b r0bVar = this.g;
-        RectF rectF = r0bVar.a;
-        cid cidVar = Utilities.c;
-        this.e = j + 2000 + cidVar.nextInt(1000);
-        RectF rectF2 = z ? r0bVar.b : rectF;
-        float abs = Math.abs(((int) cidVar.nextLong()) % rectF2.width()) + rectF2.left;
-        float abs2 = Math.abs(((int) cidVar.nextLong()) % rectF2.height()) + rectF2.top;
-        this.a = abs;
-        this.b = abs2;
-        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        cidVar.nextInt(50);
-        this.f = 0.0f;
-    }
+    uo9 d();
+
+    TLRPC.Chat e();
+
+    boolean e0();
+
+    boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean x();
 }

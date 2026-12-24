@@ -1,472 +1,129 @@
 // default package
 
 import j$.util.Objects;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class dg3 extends cg3 {
-    public final int E;
-    public final int F;
-    public final int G;
-    public final boolean H;
-    public final int I;
-    public final boolean J;
-    public final byte K;
-    public final boolean L;
-    public final boolean M;
-    public final boolean N;
-    public final byte O;
-    public final boolean P;
-    public final String Q;
-    public final boolean e;
-    public final zf3 f;
-    public final boolean h;
-    public final boolean n;
-    public final boolean r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+public final class dg3 {
+    public final zn6 a;
+    public final qra b;
+    public final int[] c;
+    public final int d;
+    public final mc3 e;
+    public final long f;
+    public final gx8 g;
+    public final bg3[] h;
+    public ne4 i;
+    public eb3 j;
+    public int k;
+    public fk0 l;
+    public boolean m;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x0194  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x01b5  */
-    /* JADX WARN: Removed duplicated region for block: B:156:0x013f  */
-    /* JADX WARN: Removed duplicated region for block: B:157:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:162:0x0119 A[EDGE_INSN: B:162:0x0119->B:84:0x0119 BREAK  A[LOOP:1: B:77:0x0104->B:160:0x0116], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:163:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:166:0x00b8 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x00c8 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00d9  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x00e7  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x00fc  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0108  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0129 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0132  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x013d  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x0147  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public dg3(int i, sec secVar, int i2, zf3 zf3Var, int i3, String str, int i4, boolean z) {
-        super(i, secVar, i2);
-        boolean z2;
-        boolean z3;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        String str2;
-        int i9;
-        int i10;
-        boolean z4;
-        byte b;
-        boolean z5;
-        boolean z6;
-        zf3 zf3Var2;
-        is4 is4Var;
-        boolean z7;
-        String c;
-        int i11;
-        is4 is4Var2;
-        int i12;
-        int i13;
-        float f;
-        int i14;
-        is4 is4Var3;
-        int i15;
-        int i16;
-        int i17;
-        this.f = zf3Var;
-        boolean z8 = zf3Var.x0;
-        gk9 gk9Var = zf3Var.m;
-        gk9 gk9Var2 = zf3Var.o;
-        int i18 = z8 ? 24 : 16;
-        byte b2 = 0;
-        this.J = false;
-        if (z && (((i15 = (is4Var3 = this.d).A) == -1 || i15 <= zf3Var.a) && ((i16 = is4Var3.B) == -1 || i16 <= zf3Var.b))) {
-            float f2 = is4Var3.F;
-            if ((f2 == -1.0f || f2 <= zf3Var.c) && ((i17 = is4Var3.k) == -1 || i17 <= zf3Var.d)) {
-                z2 = true;
-                this.e = z2;
-                if (z && (((i12 = (is4Var2 = this.d).A) == -1 || i12 >= zf3Var.e) && ((i13 = is4Var2.B) == -1 || i13 >= zf3Var.f))) {
-                    f = is4Var2.F;
-                    if ((f != -1.0f || f >= zf3Var.g) && ((i14 = is4Var2.k) == -1 || i14 >= zf3Var.h)) {
-                        z3 = true;
-                        this.h = z3;
-                        this.n = j47.c(i3, false);
-                        is4 is4Var4 = this.d;
-                        float f3 = is4Var4.F;
-                        this.r = f3 == -1.0f && f3 >= 10.0f;
-                        this.s = is4Var4.k;
-                        int i19 = is4Var4.A;
-                        this.w = (i19 != -1 || (i11 = is4Var4.B) == -1) ? -1 : i19 * i11;
-                        i5 = 0;
-                        while (true) {
-                            i6 = gk9Var2.d;
-                            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            if (i5 < i6) {
-                                i8 = 0;
-                                i5 = Integer.MAX_VALUE;
-                                break;
-                            } else {
-                                i8 = eg3.g(this.d, (String) gk9Var2.get(i5), false);
-                                if (i8 > 0) {
-                                    break;
-                                } else {
-                                    i5++;
-                                }
-                            }
-                        }
-                        this.y = i5;
-                        this.E = i8;
-                        int i20 = this.d.f;
-                        int i21 = zf3Var.p;
-                        h48 h48Var = eg3.l;
-                        this.F = (i20 == 0 && i20 == i21) ? Integer.MAX_VALUE : Integer.bitCount(i20 & i21);
-                        int i22 = this.d.f;
-                        this.H = (i22 == 0 && (i22 & 1) == 0) ? false : true;
-                        this.I = eg3.g(this.d, str, eg3.h(str) != null);
-                        is4 is4Var5 = this.d;
-                        str2 = is4Var5.t;
-                        i9 = i3 & 384;
-                        if (i9 == 256 && (c = su6.c(is4Var5)) != null) {
-                            str2 = c;
-                        }
-                        i10 = 0;
-                        while (true) {
-                            if (i10 < gk9Var.d) {
-                                if (str2 != null && str2.equals(gk9Var.get(i10))) {
-                                    i7 = i10;
-                                    break;
-                                }
-                                i10++;
-                            } else {
-                                break;
-                            }
-                        }
-                        this.x = i7;
-                        this.G = eg3.f(this.d, zf3Var.n);
-                        this.L = i9 != 128 || i9 == 256;
-                        z4 = i9 != 128;
-                        this.M = z4;
-                        this.N = (i3 & 64) != 64;
-                        this.Q = str2;
-                        if (str2 != null) {
-                            b = 4;
-                            switch (str2.hashCode()) {
-                                case -1851077871:
-                                    if (str2.equals("video/dolby-vision")) {
-                                        z7 = false;
-                                        break;
-                                    }
-                                    z7 = -1;
-                                    break;
-                                case -1662735862:
-                                    if (str2.equals("video/av01")) {
-                                        z7 = true;
-                                        break;
-                                    }
-                                    z7 = -1;
-                                    break;
-                                case -1662541442:
-                                    if (str2.equals("video/hevc")) {
-                                        z7 = 2;
-                                        break;
-                                    }
-                                    z7 = -1;
-                                    break;
-                                case 1331836730:
-                                    if (str2.equals("video/avc")) {
-                                        z7 = 3;
-                                        break;
-                                    }
-                                    z7 = -1;
-                                    break;
-                                case 1599127257:
-                                    if (str2.equals("video/x-vnd.on2.vp9")) {
-                                        z7 = 4;
-                                        break;
-                                    }
-                                    z7 = -1;
-                                    break;
-                                default:
-                                    z7 = -1;
-                                    break;
-                            }
-                            switch (z7) {
-                                case false:
-                                    b = 5;
-                                    break;
-                                case true:
-                                    b = 3;
-                                    break;
-                                case true:
-                                    b = 1;
-                                    break;
-                                case true:
-                                    b = 2;
-                                    break;
-                            }
-                            this.O = b;
-                            if (z4) {
-                                lo2 lo2Var = this.d.L;
-                                if (lo2Var != null) {
-                                    int i23 = lo2Var.c;
-                                    if (i23 == 7 || i23 == 6) {
-                                        z5 = true;
-                                        this.P = z5;
-                                        z6 = this.e;
-                                        zf3Var2 = this.f;
-                                        is4Var = this.d;
-                                        if ((is4Var.f & TLObject.FLAG_14) == 0 && j47.c(i3, zf3Var2.B0) && (z6 || zf3Var2.w0)) {
-                                            b2 = (j47.c(i3, false) || !this.h || !z6 || is4Var.k == -1 || zf3Var2.G || zf3Var2.F || (i3 & i18) == 0) ? (byte) 1 : (byte) 2;
-                                        }
-                                        this.K = b2;
-                                    }
-                                } else {
-                                    lo2 lo2Var2 = lo2.h;
-                                }
-                            }
-                            z5 = false;
-                            this.P = z5;
-                            z6 = this.e;
-                            zf3Var2 = this.f;
-                            is4Var = this.d;
-                            if ((is4Var.f & TLObject.FLAG_14) == 0) {
-                                if (j47.c(i3, false)) {
-                                }
-                            }
-                            this.K = b2;
-                        }
-                        b = 0;
-                        this.O = b;
-                        if (z4) {
-                        }
-                        z5 = false;
-                        this.P = z5;
-                        z6 = this.e;
-                        zf3Var2 = this.f;
-                        is4Var = this.d;
-                        if ((is4Var.f & TLObject.FLAG_14) == 0) {
-                        }
-                        this.K = b2;
-                    }
+    public dg3(n61 n61Var, zn6 zn6Var, eb3 eb3Var, qra qraVar, int i, int[] iArr, ne4 ne4Var, int i2, mc3 mc3Var, long j, boolean z, zq9 zq9Var, gx8 gx8Var) {
+        nt9 nt9Var;
+        bg3[] bg3VarArr;
+        tf4 n05Var;
+        ix4 ix4Var;
+        o61 o61Var;
+        this.a = zn6Var;
+        this.j = eb3Var;
+        this.b = qraVar;
+        this.c = iArr;
+        this.i = ne4Var;
+        this.d = i2;
+        this.e = mc3Var;
+        this.k = i;
+        this.f = j;
+        gx8 gx8Var2 = gx8Var;
+        this.g = gx8Var2;
+        long d = eb3Var.d(i);
+        ArrayList a = a();
+        this.h = new bg3[ne4Var.length()];
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < this.h.length) {
+            nt9 nt9Var2 = (nt9) a.get(ne4Var.j(i4));
+            sj0 b0 = qraVar.b0(nt9Var2.b);
+            bg3[] bg3VarArr2 = this.h;
+            sj0 sj0Var = b0 == null ? (sj0) nt9Var2.b.get(i3) : b0;
+            ix4 ix4Var2 = nt9Var2.a;
+            String str = ix4Var2.s;
+            if (!zt7.l(str)) {
+                if (str != null && (str.startsWith("video/webm") || str.startsWith("audio/webm") || str.startsWith("application/webm") || str.startsWith("video/x-matroska") || str.startsWith("audio/x-matroska") || str.startsWith("application/x-matroska"))) {
+                    nt9Var = nt9Var2;
+                    ix4Var = ix4Var2;
+                    bg3VarArr = bg3VarArr2;
+                    n05Var = new wz6((wuf) n61Var.c, !n61Var.b ? 3 : 1);
+                } else if (Objects.equals(str, "image/jpeg")) {
+                    n05Var = new is5(1, (byte) 1);
+                } else if (Objects.equals(str, "image/png")) {
+                    n05Var = new zo0((byte) 1);
+                } else {
+                    int i5 = z ? 4 : 0;
+                    nt9Var = nt9Var2;
+                    bg3VarArr = bg3VarArr2;
+                    n05Var = new n05((wuf) n61Var.c, (n61Var.b ? i5 : i5 | 32) | n05.g(3), null, zq9Var, gx8Var2);
+                    ix4Var = ix4Var2;
                 }
-                z3 = false;
-                this.h = z3;
-                this.n = j47.c(i3, false);
-                is4 is4Var42 = this.d;
-                float f32 = is4Var42.F;
-                this.r = f32 == -1.0f && f32 >= 10.0f;
-                this.s = is4Var42.k;
-                int i192 = is4Var42.A;
-                this.w = (i192 != -1 || (i11 = is4Var42.B) == -1) ? -1 : i192 * i11;
-                i5 = 0;
-                while (true) {
-                    i6 = gk9Var2.d;
-                    i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    if (i5 < i6) {
-                    }
-                    i5++;
-                }
-                this.y = i5;
-                this.E = i8;
-                int i202 = this.d.f;
-                int i212 = zf3Var.p;
-                h48 h48Var2 = eg3.l;
-                this.F = (i202 == 0 && i202 == i212) ? Integer.MAX_VALUE : Integer.bitCount(i202 & i212);
-                int i222 = this.d.f;
-                this.H = (i222 == 0 && (i222 & 1) == 0) ? false : true;
-                this.I = eg3.g(this.d, str, eg3.h(str) != null);
-                is4 is4Var52 = this.d;
-                str2 = is4Var52.t;
-                i9 = i3 & 384;
-                if (i9 == 256) {
-                    str2 = c;
-                }
-                i10 = 0;
-                while (true) {
-                    if (i10 < gk9Var.d) {
-                    }
-                    i10++;
-                }
-                this.x = i7;
-                this.G = eg3.f(this.d, zf3Var.n);
-                this.L = i9 != 128 || i9 == 256;
-                if (i9 != 128) {
-                }
-                this.M = z4;
-                this.N = (i3 & 64) != 64;
-                this.Q = str2;
-                if (str2 != null) {
-                }
-                b = 0;
-                this.O = b;
-                if (z4) {
-                }
-                z5 = false;
-                this.P = z5;
-                z6 = this.e;
-                zf3Var2 = this.f;
-                is4Var = this.d;
-                if ((is4Var.f & TLObject.FLAG_14) == 0) {
-                }
-                this.K = b2;
+                o61Var = new o61(n05Var, i2, ix4Var);
+                o61 o61Var2 = o61Var;
+                long j2 = d;
+                int i6 = i4;
+                bg3VarArr[i6] = new bg3(j2, nt9Var, sj0Var, o61Var2, 0L, nt9Var.b());
+                i4 = i6 + 1;
+                gx8Var2 = gx8Var;
+                d = j2;
+                i3 = 0;
+            } else if (n61Var.b) {
+                n05Var = new uyb(((wuf) n61Var.c).M(ix4Var2), ix4Var2);
+            } else {
+                o61Var = null;
+                nt9Var = nt9Var2;
+                bg3VarArr = bg3VarArr2;
+                o61 o61Var22 = o61Var;
+                long j22 = d;
+                int i62 = i4;
+                bg3VarArr[i62] = new bg3(j22, nt9Var, sj0Var, o61Var22, 0L, nt9Var.b());
+                i4 = i62 + 1;
+                gx8Var2 = gx8Var;
+                d = j22;
+                i3 = 0;
             }
+            nt9Var = nt9Var2;
+            ix4Var = ix4Var2;
+            bg3VarArr = bg3VarArr2;
+            o61Var = new o61(n05Var, i2, ix4Var);
+            o61 o61Var222 = o61Var;
+            long j222 = d;
+            int i622 = i4;
+            bg3VarArr[i622] = new bg3(j222, nt9Var, sj0Var, o61Var222, 0L, nt9Var.b());
+            i4 = i622 + 1;
+            gx8Var2 = gx8Var;
+            d = j222;
+            i3 = 0;
         }
-        z2 = false;
-        this.e = z2;
-        if (z) {
-            f = is4Var2.F;
-            if (f != -1.0f) {
-            }
-            z3 = true;
-            this.h = z3;
-            this.n = j47.c(i3, false);
-            is4 is4Var422 = this.d;
-            float f322 = is4Var422.F;
-            this.r = f322 == -1.0f && f322 >= 10.0f;
-            this.s = is4Var422.k;
-            int i1922 = is4Var422.A;
-            this.w = (i1922 != -1 || (i11 = is4Var422.B) == -1) ? -1 : i1922 * i11;
-            i5 = 0;
-            while (true) {
-                i6 = gk9Var2.d;
-                i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (i5 < i6) {
-                }
-                i5++;
-            }
-            this.y = i5;
-            this.E = i8;
-            int i2022 = this.d.f;
-            int i2122 = zf3Var.p;
-            h48 h48Var22 = eg3.l;
-            this.F = (i2022 == 0 && i2022 == i2122) ? Integer.MAX_VALUE : Integer.bitCount(i2022 & i2122);
-            int i2222 = this.d.f;
-            this.H = (i2222 == 0 && (i2222 & 1) == 0) ? false : true;
-            this.I = eg3.g(this.d, str, eg3.h(str) != null);
-            is4 is4Var522 = this.d;
-            str2 = is4Var522.t;
-            i9 = i3 & 384;
-            if (i9 == 256) {
-            }
-            i10 = 0;
-            while (true) {
-                if (i10 < gk9Var.d) {
-                }
-                i10++;
-            }
-            this.x = i7;
-            this.G = eg3.f(this.d, zf3Var.n);
-            this.L = i9 != 128 || i9 == 256;
-            if (i9 != 128) {
-            }
-            this.M = z4;
-            this.N = (i3 & 64) != 64;
-            this.Q = str2;
-            if (str2 != null) {
-            }
-            b = 0;
-            this.O = b;
-            if (z4) {
-            }
-            z5 = false;
-            this.P = z5;
-            z6 = this.e;
-            zf3Var2 = this.f;
-            is4Var = this.d;
-            if ((is4Var.f & TLObject.FLAG_14) == 0) {
-            }
-            this.K = b2;
-        }
-        z3 = false;
-        this.h = z3;
-        this.n = j47.c(i3, false);
-        is4 is4Var4222 = this.d;
-        float f3222 = is4Var4222.F;
-        this.r = f3222 == -1.0f && f3222 >= 10.0f;
-        this.s = is4Var4222.k;
-        int i19222 = is4Var4222.A;
-        this.w = (i19222 != -1 || (i11 = is4Var4222.B) == -1) ? -1 : i19222 * i11;
-        i5 = 0;
-        while (true) {
-            i6 = gk9Var2.d;
-            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            if (i5 < i6) {
-            }
-            i5++;
-        }
-        this.y = i5;
-        this.E = i8;
-        int i20222 = this.d.f;
-        int i21222 = zf3Var.p;
-        h48 h48Var222 = eg3.l;
-        this.F = (i20222 == 0 && i20222 == i21222) ? Integer.MAX_VALUE : Integer.bitCount(i20222 & i21222);
-        int i22222 = this.d.f;
-        this.H = (i22222 == 0 && (i22222 & 1) == 0) ? false : true;
-        this.I = eg3.g(this.d, str, eg3.h(str) != null);
-        is4 is4Var5222 = this.d;
-        str2 = is4Var5222.t;
-        i9 = i3 & 384;
-        if (i9 == 256) {
-        }
-        i10 = 0;
-        while (true) {
-            if (i10 < gk9Var.d) {
-            }
-            i10++;
-        }
-        this.x = i7;
-        this.G = eg3.f(this.d, zf3Var.n);
-        this.L = i9 != 128 || i9 == 256;
-        if (i9 != 128) {
-        }
-        this.M = z4;
-        this.N = (i3 & 64) != 64;
-        this.Q = str2;
-        if (str2 != null) {
-        }
-        b = 0;
-        this.O = b;
-        if (z4) {
-        }
-        z5 = false;
-        this.P = z5;
-        z6 = this.e;
-        zf3Var2 = this.f;
-        is4Var = this.d;
-        if ((is4Var.f & TLObject.FLAG_14) == 0) {
-        }
-        this.K = b2;
     }
 
-    public static int c(dg3 dg3Var, dg3 dg3Var2) {
-        yr2 c = yr2.a.c(dg3Var.n, dg3Var2.n);
-        Integer valueOf = Integer.valueOf(dg3Var.y);
-        Integer valueOf2 = Integer.valueOf(dg3Var2.y);
-        is7 is7Var = is7.c;
-        return c.b(valueOf, valueOf2, is7Var).a(dg3Var.E, dg3Var2.E).a(dg3Var.F, dg3Var2.F).b(Integer.valueOf(dg3Var.G), Integer.valueOf(dg3Var2.G), is7Var).c(dg3Var.H, dg3Var2.H).a(dg3Var.I, dg3Var2.I).c(dg3Var.r, dg3Var2.r).c(dg3Var.e, dg3Var2.e).c(dg3Var.h, dg3Var2.h).b(Integer.valueOf(dg3Var.x), Integer.valueOf(dg3Var2.x), is7Var).c(dg3Var.L, dg3Var2.L).c(dg3Var.N, dg3Var2.N).e();
-    }
-
-    @Override // cg3
-    public final int a() {
-        return this.K;
-    }
-
-    @Override // cg3
-    public final boolean b(cg3 cg3Var) {
-        dg3 dg3Var = (dg3) cg3Var;
-        if (!this.J && !Objects.equals(this.Q, dg3Var.Q)) {
-            return false;
+    public final ArrayList a() {
+        List list = this.j.b(this.k).c;
+        ArrayList arrayList = new ArrayList();
+        for (int i : this.c) {
+            arrayList.addAll(((ia) list.get(i)).c);
         }
-        this.f.getClass();
-        return this.L == dg3Var.L && this.N == dg3Var.N;
+        return arrayList;
+    }
+
+    public final bg3 b(int i) {
+        bg3[] bg3VarArr = this.h;
+        bg3 bg3Var = bg3VarArr[i];
+        sj0 b0 = this.b.b0(bg3Var.b.b);
+        if (b0 == null || b0.equals(bg3Var.c)) {
+            return bg3Var;
+        }
+        bg3 bg3Var2 = new bg3(bg3Var.e, bg3Var.b, b0, bg3Var.a, bg3Var.f, bg3Var.d);
+        bg3VarArr[i] = bg3Var2;
+        return bg3Var2;
     }
 }

@@ -3,7 +3,7 @@
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tlgen.TLMethod_bots_updateStarRefProgram;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sb implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,19 +21,19 @@ public final /* synthetic */ class sb implements Runnable {
         fc fcVar = this.b;
         switch (b) {
             case 0:
-                s11.u(fcVar.getParentActivity(), wi6.M0((fcVar.Z || fcVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
+                m31.u(fcVar.getParentActivity(), xo6.M0((fcVar.c0 || fcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                fcVar.W.g(fcVar.b0.end_date != 0 ? aea.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
-                if (fcVar.b0.end_date != 0 && fcVar.e0) {
-                    bm.h3(fcVar.Y, 1000L);
+                fcVar.Z.g(fcVar.e0.end_date != 0 ? rla.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                if (fcVar.e0.end_date != 0 && fcVar.h0) {
+                    cn.h3(fcVar.b0, 1000L);
                     break;
                 }
                 break;
             default:
                 TLMethod_bots_updateStarRefProgram tLMethod_bots_updateStarRefProgram = new TLMethod_bots_updateStarRefProgram();
-                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().q1(fcVar.S);
-                TL_payments.starRefProgram starrefprogram = fcVar.b0;
+                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().r1(fcVar.V);
+                TL_payments.starRefProgram starrefprogram = fcVar.e0;
                 tLMethod_bots_updateStarRefProgram.commission_permille = starrefprogram.commission_permille;
                 int i = starrefprogram.duration_months;
                 tLMethod_bots_updateStarRefProgram.duration_months = i;
@@ -45,9 +45,9 @@ public final /* synthetic */ class sb implements Runnable {
                     tLMethod_bots_updateStarRefProgram.flags = i2 & (-2);
                     starrefprogram.duration_months = i & (-2);
                 }
-                de deVar = new de(3, null, fcVar.getParentActivity());
-                deVar.r(150L);
-                fcVar.getConnectionsManager().sendRequest(tLMethod_bots_updateStarRefProgram, new tb(fcVar, deVar, b2));
+                ef efVar = new ef(3, null, fcVar.getParentActivity());
+                efVar.r(150L);
+                fcVar.getConnectionsManager().sendRequest(tLMethod_bots_updateStarRefProgram, new tb(fcVar, efVar, b2));
                 break;
         }
     }

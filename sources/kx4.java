@@ -1,38 +1,59 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class kx4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ox4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class kx4 {
+    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
+    public final tb4 a;
+    public final byte b;
 
-    public /* synthetic */ kx4(ox4 ox4Var, byte b) {
-        this.a = b;
-        this.b = ox4Var;
+    public kx4(int i) {
+        int i2 = (i >> 3) & 3;
+        if (i2 < 0 || i2 >= 4) {
+            qf8.d();
+            throw null;
+        }
+        this.a = tb4.e[i2];
+        this.b = (byte) (i & 7);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ValueAnimator valueAnimator;
-        byte b = this.a;
-        ox4 ox4Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = ox4Var.e0;
-                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = ox4Var.d0) != null && valueAnimator.isRunning())) {
-                    ox4Var.j(ox4Var.M);
-                    break;
-                } else {
-                    ox4Var.n();
-                    break;
-                }
-                break;
-            default:
-                ox4Var.l();
-                break;
+    public static kx4 a(int i, int i2) {
+        int bitCount;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i4 = 0;
+        for (int i5 = 0; i5 < 32; i5++) {
+            int[] iArr = c[i5];
+            int i6 = iArr[0];
+            if (i6 == i || i6 == i2) {
+                return new kx4(iArr[1]);
+            }
+            int bitCount2 = Integer.bitCount(i ^ i6);
+            if (bitCount2 < i3) {
+                i4 = iArr[1];
+                i3 = bitCount2;
+            }
+            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
+                i4 = iArr[1];
+                i3 = bitCount;
+            }
         }
+        if (i3 <= 3) {
+            return new kx4(i4);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kx4)) {
+            return false;
+        }
+        kx4 kx4Var = (kx4) obj;
+        return this.a == kx4Var.a && this.b == kx4Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a.ordinal() << 3) | this.b;
     }
 }

@@ -1,108 +1,54 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class bm5 extends jmc {
-    public final int Q;
-    public final ArrayList R;
-    public boolean S;
-    public mhb T;
-    public boolean U;
-    public boolean V;
-    public int W;
-    public int X;
-    public boolean Y;
-    public int Z;
-    public String a0;
-    public String b0;
-    public int c0;
-    public ga5 d0;
-    public final boolean[] e0;
+public final class bm5 extends k7f {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ em5 c;
 
-    public bm5(bi9 bi9Var, Activity activity, int i) {
-        super(bi9Var, activity, i, 0, false, null, null);
-        this.R = new ArrayList();
-        this.W = 0;
-        this.X = -1;
-        this.e0 = new boolean[1];
-        this.w = new ny4((Object) this, (byte) 12);
-        this.Q = i;
+    public bm5(em5 em5Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = em5Var;
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    public static String Y(String str, boolean[] zArr) {
-        if (zArr != null) {
-            zArr[0] = false;
-        }
-        if (str == null || str.isEmpty()) {
-            return null;
-        }
-        String trim = str.trim();
-        if (trim.length() <= 1) {
-            return null;
-        }
-        if ((trim.charAt(0) != '#' && trim.charAt(0) != '$') || trim.indexOf(64) >= 0) {
-            return null;
-        }
-        if (zArr != null) {
-            zArr[0] = trim.charAt(0) == '$';
-        }
-        return trim.substring(1);
+    @Override // k7f
+    public final boolean a(int i, int i2) {
+        return true;
     }
 
-    public final void W() {
-        mhb mhbVar = this.T;
-        if (mhbVar != null && mhbVar.I != 0) {
-            ConnectionsManager.getInstance(mhbVar.c).cancelRequest(mhbVar.I, true);
-            mhbVar.I = 0;
+    @Override // k7f
+    public final boolean b(int i, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        em5 em5Var = this.c;
+        if (i < size && i2 < em5Var.e.size()) {
+            return ((gh2) arrayList.get(i)).equals(em5Var.e.get(i2));
         }
-        this.S = false;
-        if (this.X >= 0) {
-            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
-            this.X = -1;
+        int size2 = i - arrayList.size();
+        ArrayList arrayList2 = em5Var.e;
+        ArrayList arrayList3 = em5Var.e;
+        ArrayList arrayList4 = em5Var.f;
+        int size3 = i2 - arrayList2.size();
+        ArrayList arrayList5 = this.b;
+        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
+            return fi7.F1((i < arrayList.size() ? ((gh2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == fi7.F1((i2 < arrayList3.size() ? ((gh2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
         }
-        bm.r(this.d0);
-        this.W++;
-        this.V = false;
+        return fi7.F1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == fi7.F1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
     }
 
-    public final void X() {
-        bi9 bi9Var;
-        if (TextUtils.isEmpty(this.a0) || this.Y || this.V || (bi9Var = this.d) == null) {
-            return;
-        }
-        for (int i = 0; i < bi9Var.getChildCount(); i++) {
-            if (bi9Var.getChildAt(i) instanceof po4) {
-                Z(this.a0);
-                return;
-            }
-        }
+    @Override // k7f
+    public final int c() {
+        em5 em5Var = this.c;
+        return em5Var.f.size() + em5Var.e.size();
     }
 
-    public final void Z(String str) {
-        this.a0 = str;
-        String Y = Y(str, this.e0);
-        if (!TextUtils.equals(this.b0, Y)) {
-            this.R.clear();
-            this.Y = false;
-            this.Z = 0;
-            W();
-        } else if (this.V) {
-            return;
-        }
-        int i = this.W + 1;
-        this.W = i;
-        if (Y == null) {
-            return;
-        }
-        this.V = true;
-        O(true);
-        ga5 ga5Var = new ga5(this, i, Y, (byte) 3);
-        this.d0 = ga5Var;
-        bm.h3(ga5Var, 300L);
+    @Override // k7f
+    public final int d() {
+        return this.b.size() + this.a.size();
     }
 }

@@ -1,73 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class o5b extends wyb {
+    public final /* synthetic */ sk3 c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class o5b extends View {
-    public final c6b a;
-    public final ImageReceiver b;
-    public final Drawable c;
-
-    public o5b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        c6b c6bVar = new c6b(this, starGift, 60, 0.27f);
-        this.a = c6bVar;
-        c6bVar.L = (byte) 3;
-        ad0 ad0Var = new ad0((k0c) null);
-        ad0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.o0(bm.M(30.0f));
-        imageReceiver.S(tLObject, ad0Var, null);
-        Drawable mutate = context.getDrawable(R.drawable.chats_undo).mutate();
-        this.c = mutate;
-        r1c.x(this, mutate, p0c.t6, null, PorterDuff.Mode.MULTIPLY);
-        mutate.setBounds(bm.M(-12.0f), bm.M(-12.0f), bm.M(12.0f), bm.M(12.0f));
+    public o5b(sk3 sk3Var) {
+        this.c = sk3Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.J();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
-        int height = (getHeight() / 2) - bm.M(30.0f);
-        int M = bm.M(60.0f) + width;
-        int M2 = bm.M(60.0f) + height;
-        c6b c6bVar = this.a;
-        c6bVar.setBounds(width, height, M, M2);
-        c6bVar.draw(canvas);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-        this.c.draw(canvas);
-        canvas.restore();
-        float M3 = bm.M(60.0f);
-        float M4 = bm.M(60.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.g0(bm.M(96.0f) + width, height, M3, M4);
-        imageReceiver.g(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_30));
+    @Override // df3
+    public final void release() {
+        this.c.o(this);
     }
 }

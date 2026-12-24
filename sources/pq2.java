@@ -1,21 +1,20 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import java.util.AbstractCollection;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pq2 implements aqc, l18 {
-    public final /* synthetic */ rq2 a;
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        this.a.Z(bhdVar.a.f(519).d);
-        return bhd.b;
-    }
-
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((ykc) obj);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class pq2 extends oq2 {
+    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
+        if (iterable instanceof Collection) {
+            abstractCollection.addAll((Collection) iterable);
+            return;
+        }
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            abstractCollection.add(it.next());
+        }
     }
 }

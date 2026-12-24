@@ -1,72 +1,63 @@
 // default package
 
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.TextView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ba8 implements View.OnTouchListener {
+public final /* synthetic */ class ba8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jb8 b;
+    public final /* synthetic */ ea8 b;
 
-    public /* synthetic */ ba8(jb8 jb8Var, byte b) {
+    public /* synthetic */ ba8(ea8 ea8Var, byte b) {
         this.a = b;
-        this.b = jb8Var;
+        this.b = ea8Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        jb8 jb8Var = this.b;
+        ea8 ea8Var = this.b;
         switch (b) {
             case 0:
-                if (jb8Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        y03 y03Var = new y03(null, false);
-                        y03Var.r = new yo6(jb8Var, view, (byte) 17);
-                        jb8Var.presentFragment(y03Var);
-                    }
-                    break;
+                TextView textView = ea8Var.t1;
+                g76 I = g76.I(ea8Var.c, ea8Var.K0, textView);
+                int[] iArr = ea8.y1;
+                for (int i = 0; i < 6; i++) {
+                    int i2 = iArr[i];
+                    I.h(new ds7((Object) ea8Var, i2, (byte) 7), xo6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == ea8Var.w1);
                 }
+                I.Y(5);
+                ea8Var.x0(textView, I, true);
                 break;
             case 1:
-                if (jb8Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(jb8Var.getParentActivity());
-                        String M0 = wi6.M0(2131747059, null);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{wi6.M0(2131747101, null), wi6.M0(2131747162, null)}, new y30(jb8Var, b3));
-                        alertDialog$Builder.j(wi6.M0(2131752564, null), null);
-                        jb8Var.showDialog(deVar);
+                ea8 ea8Var2 = this.b;
+                f81 f81Var = ea8Var2.u1;
+                if (f81Var.h0 && !f81Var.U) {
+                    if (pq7.v1(ea8Var2.a).A2()) {
+                        i5.b(ea8Var2.a);
+                        break;
+                    } else {
+                        cn.x1(ea8Var2.q1);
+                        long j = ea8Var2.v1;
+                        int i3 = ea8Var2.w1;
+                        f81Var.setLoading(true);
+                        int i4 = ea8Var2.a;
+                        String str = ea8Var2.k1.slug;
+                        g18 g18Var = new g18(ea8Var2, j, i3, (byte) 1);
+                        HashMap hashMap = g98.a;
+                        eqa.B(i4);
+                        long D = eqa.D();
+                        et7 a0 = et7.a0(i4);
+                        a0.a.b(new sg2(a0, D, str, j, i3, g18Var));
+                        break;
                     }
-                    break;
-                }
-                break;
-            case 2:
-                if (jb8Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        y03 y03Var2 = new y03(null, false);
-                        y03Var2.r = new ca8(jb8Var, b2);
-                        jb8Var.presentFragment(y03Var2);
-                    }
-                    break;
                 }
                 break;
             default:
-                if (jb8Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        y03 y03Var3 = new y03(null, false);
-                        y03Var3.r = new ca8(jb8Var, b3);
-                        jb8Var.presentFragment(y03Var3);
-                    }
-                    break;
-                }
+                ied.W0(ea8Var.a, ea8Var.K0, ea8Var.getContext());
                 break;
         }
-        return true;
     }
 }

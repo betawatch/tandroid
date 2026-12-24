@@ -1,34 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kk6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qk6 b;
-    public final /* synthetic */ Integer c;
+public final class kk6 extends x1 {
+    public final ik6 a;
+    public boolean b;
+    public int c;
 
-    public /* synthetic */ kk6(qk6 qk6Var, Integer num, byte b) {
-        this.a = b;
-        this.b = qk6Var;
-        this.c = num;
+    public kk6(ik6 ik6Var) {
+        this.a = ik6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Integer num = this.c;
-        qk6 qk6Var = this.b;
-        switch (b) {
-            case 0:
-                if (!qk6Var.b.isEmpty()) {
-                    bm.g3(new kk6(qk6Var, num, b2));
-                    break;
-                }
-                break;
-            default:
-                qk6Var.getNotificationCenter().k(79, num);
-                break;
+    @Override // x1
+    public final boolean b(in0 in0Var) {
+        if (!(in0Var instanceof pk6)) {
+            return false;
         }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override // x1
+    public final in0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // x1
+    public final hp2 h(iw3 iw3Var) {
+        if (iw3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return hp2.a(iw3Var.b);
     }
 }

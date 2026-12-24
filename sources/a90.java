@@ -1,27 +1,20 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class a90 implements m08 {
+public final class a90 implements y68 {
     public static final a90 a = new a90();
-    public static final pe4 b = pe4.c("appId");
-    public static final pe4 c = pe4.c("deviceModel");
-    public static final pe4 d = pe4.c("sessionSdkVersion");
-    public static final pe4 e = pe4.c("osVersion");
-    public static final pe4 f = pe4.c("logEnvironment");
-    public static final pe4 g = pe4.c("androidAppInfo");
+    public static final jj4 b = jj4.c("name");
+    public static final jj4 c = jj4.c("code");
+    public static final jj4 d = jj4.c("address");
 
-    @Override // k64
+    @Override // na4
     public final void a(Object obj, Object obj2) {
-        rs rsVar = (rs) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, rsVar.a);
-        n08Var.a(c, Build.MODEL);
-        n08Var.a(d, "3.0.8");
-        n08Var.a(e, Build.VERSION.RELEASE);
-        n08Var.a(f, il6.b);
-        n08Var.a(g, rsVar.b);
+        l43 l43Var = (l43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((tb0) l43Var).a);
+        tb0 tb0Var = (tb0) l43Var;
+        z68Var.a(c, tb0Var.b);
+        z68Var.g(d, tb0Var.c);
     }
 }

@@ -1,57 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.view.GestureDetector;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class xea extends dea {
-    public final /* synthetic */ qob O;
-    public final /* synthetic */ dfa P;
+public final class xea implements TextWatcher {
+    public final j40 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xea(dfa dfaVar, qob qobVar, Context context) {
-        super(context);
-        this.P = dfaVar;
-        this.O = qobVar;
-        this.x = -1;
-        this.F = new ArrayList();
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.J = new GestureDetector(new bea(this));
-        this.d = new Scroller(context, new OvershootInterpolator());
-        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, fp2.p(-16777216, xw7.p2)});
+    public xea(n7 n7Var, j40 j40Var) {
+        this.a = j40Var;
+        this.b = n7Var;
     }
 
-    @Override // dea
-    public final void b(int i) {
-        mob mobVar;
-        dfa dfaVar = this.P;
-        yea yeaVar = dfaVar.F;
-        if (dfaVar.x) {
+    public final void a() {
+        this.e = true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
+        }
+        this.c = obj;
+        this.a.l(this.b);
+        if (isEmpty || !isEmpty2 || this.e) {
             return;
         }
-        if (yeaVar.getCurrentItem() != i) {
-            try {
-                yeaVar.x(i, false);
-            } catch (Throwable th) {
-                zf4.g(th, true);
-                yeaVar.getAdapter().g();
-                yeaVar.x(i, false);
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            j40 j40Var = this.a;
+            if (j40Var.c()) {
+                if (z) {
+                    j40Var.i();
+                } else {
+                    j40Var.h();
+                }
+                this.d = z;
             }
         }
-        qob qobVar = this.O;
-        if (qobVar.O0 == null || (mobVar = qobVar.u0) == null) {
-            return;
-        }
-        if (i < 10) {
-            mobVar.h(false);
-        } else if (i >= this.F.size() - 10) {
-            qobVar.u0.h(true);
-        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

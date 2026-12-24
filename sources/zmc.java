@@ -1,110 +1,133 @@
 // default package
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zmc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+public class zmc {
+    public boolean A;
+    public zq9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public zq9 m;
+    public zq9 n;
+    public zq9 o;
+    public int p;
+    public zq9 q;
+    public zq9 r;
+    public int s;
+    public int t;
+    public int u;
+    public zq9 v;
+    public ymc w;
+    public boolean x;
+    public zq9 y;
+    public int z;
+    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public boolean k = true;
+    public boolean l = true;
 
-    public zmc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public zmc() {
+        bw4 bw4Var = b16.b;
+        zq9 zq9Var = zq9.e;
+        this.m = zq9Var;
+        this.n = zq9Var;
+        this.o = zq9Var;
+        this.p = 0;
+        this.q = zq9Var;
+        this.r = zq9Var;
+        this.s = 0;
+        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.v = zq9Var;
+        this.w = ymc.d;
+        this.x = false;
+        this.y = zq9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = zq9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    public final void a() {
-        Spannable spannable = this.b;
-        if (!this.a) {
-            byte b = 28;
-            if ((Build.VERSION.SDK_INT < 28 ? new mo7(b) : new ymc(b)).c(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+    public static zq9 e(String[] strArr) {
+        z06 p = b16.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(ayc.Y(str));
         }
-        this.a = true;
+        return p.g();
     }
 
-    @Override // java.lang.CharSequence
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public void a(xmc xmcVar) {
+        this.H.put(xmcVar.a, xmcVar);
     }
 
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
+    public anc b() {
+        return new anc(this);
     }
 
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
+    public zmc c() {
+        this.H.clear();
+        return this;
     }
 
-    @Override // android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override // java.lang.CharSequence
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.Spannable
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override // android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override // java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override // java.lang.CharSequence
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream chars() {
-        return ui0.b(this.b);
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream codePoints() {
-        return ui0.c(this.b);
-    }
-
-    public zmc(Spannable spannable) {
-        this.b = spannable;
+    public final void d(anc ancVar) {
+        this.a = ancVar.a;
+        this.b = ancVar.b;
+        this.c = ancVar.c;
+        this.d = ancVar.d;
+        this.e = ancVar.e;
+        this.f = ancVar.f;
+        this.g = ancVar.g;
+        this.h = ancVar.h;
+        this.i = ancVar.i;
+        this.j = ancVar.j;
+        this.k = ancVar.k;
+        this.l = ancVar.l;
+        this.n = ancVar.n;
+        this.m = ancVar.m;
+        this.o = ancVar.o;
+        this.p = ancVar.p;
+        this.q = ancVar.q;
+        this.s = ancVar.s;
+        this.r = ancVar.r;
+        this.t = ancVar.t;
+        this.u = ancVar.u;
+        this.v = ancVar.v;
+        this.w = ancVar.w;
+        this.x = ancVar.x;
+        this.y = ancVar.y;
+        this.z = ancVar.A;
+        this.A = ancVar.B;
+        this.B = ancVar.z;
+        this.C = ancVar.C;
+        this.D = ancVar.D;
+        this.E = ancVar.E;
+        this.F = ancVar.F;
+        this.G = ancVar.G;
+        this.I = new HashSet(ancVar.I);
+        this.H = new HashMap(ancVar.H);
     }
 }

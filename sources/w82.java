@@ -1,72 +1,95 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class w82 implements Runnable {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class w82 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l92 b;
-    public final /* synthetic */ vl0 c;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    public /* synthetic */ w82(l92 l92Var, vl0 vl0Var, byte b) {
+    public /* synthetic */ w82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
         this.a = b;
-        this.b = l92Var;
-        this.c = vl0Var;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vl0 vl0Var = this.c;
-        l92 l92Var = this.b;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         switch (b) {
             case 0:
-                ht9 ht9Var = l92Var.K;
-                View K1 = ht9Var.K1(vl0Var);
-                if (!(K1 instanceof yt9)) {
-                    ht9Var.g3.O(false);
-                    break;
-                } else {
-                    ((yt9) K1).g(vl0Var, ht9Var.getMapDelegate());
-                    break;
-                }
+                ImageView imageView = chatAttachAlertPhotoLayout.G0;
+                i92 i92Var = chatAttachAlertPhotoLayout.h0;
+                imageView.setImageResource((i92Var == null || !i92Var.isFrontface()) ? R.drawable.camera_revert2 : R.drawable.camera_revert1);
+                ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.SCALE_X, 1.0f).setDuration(100L).start();
+                break;
             case 1:
-                l92Var.K.h5(vl0Var, 0);
+                chatAttachAlertPhotoLayout.B0 = null;
                 break;
             case 2:
-                l92Var.K.h5(vl0Var, 1);
-                break;
-            case 3:
-                l92Var.K.h5(vl0Var, 2);
-                break;
-            case 4:
-                l92Var.K.h5(vl0Var, 3);
-                break;
-            case 5:
-                l92Var.K.g5(vl0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 6:
-                ht9 ht9Var2 = l92Var.K;
-                ArrayList arrayList = ht9.A4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                ht9Var2.f5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 7:
-                ht9 ht9Var3 = l92Var.K;
-                ArrayList arrayList2 = ht9.A4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                ht9Var3.f5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 8:
-                l92Var.K.g5(vl0Var, new TL_iv.pageBlockPreformatted());
+                chatAttachAlertPhotoLayout.D1.e();
+                chatAttachAlertPhotoLayout.s0 = false;
+                i92 i92Var2 = chatAttachAlertPhotoLayout.h0;
+                if (i92Var2 != null) {
+                    i92Var2.invalidateOutline();
+                    chatAttachAlertPhotoLayout.h0.invalidate();
+                }
+                if (chatAttachAlertPhotoLayout.q0) {
+                    chatAttachAlertPhotoLayout.d.g3.k0();
+                }
+                i92 i92Var3 = chatAttachAlertPhotoLayout.h0;
+                if (i92Var3 != null) {
+                    i92Var3.setSystemUiVisibility(1028);
+                }
+                x82 x82Var = chatAttachAlertPhotoLayout.T;
+                if (x82Var != null) {
+                    x82Var.invalidate();
+                    break;
+                }
                 break;
             default:
-                l92Var.K.g5(vl0Var, new TL_iv.pageBlockFooter());
+                urd urdVar = chatAttachAlertPhotoLayout.A0;
+                chatAttachAlertPhotoLayout.D1.e();
+                chatAttachAlertPhotoLayout.K1 = false;
+                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
+                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
+                chatAttachAlertPhotoLayout.s0 = false;
+                x82 x82Var2 = chatAttachAlertPhotoLayout.T;
+                if (x82Var2 != null) {
+                    x82Var2.invalidate();
+                }
+                i92 i92Var4 = chatAttachAlertPhotoLayout.h0;
+                if (i92Var4 != null) {
+                    i92Var4.invalidateOutline();
+                    chatAttachAlertPhotoLayout.h0.invalidate();
+                }
+                chatAttachAlertPhotoLayout.q0 = false;
+                me meVar = chatAttachAlertPhotoLayout.y0;
+                if (meVar != null) {
+                    meVar.setVisibility(8);
+                }
+                if (urdVar != null) {
+                    urdVar.setVisibility(8);
+                    urdVar.setTag(null);
+                }
+                x82 x82Var3 = chatAttachAlertPhotoLayout.N;
+                if (x82Var3 != null) {
+                    x82Var3.setVisibility(8);
+                }
+                i92 i92Var5 = chatAttachAlertPhotoLayout.h0;
+                if (i92Var5 != null) {
+                    i92Var5.setFpsLimit(30);
+                    chatAttachAlertPhotoLayout.h0.setSystemUiVisibility(1024);
+                    break;
+                }
                 break;
         }
     }

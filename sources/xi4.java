@@ -1,126 +1,117 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class xi4 extends oa {
-    public final /* synthetic */ yi4 d;
+public final class xi4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final vi4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-    public xi4(yi4 yi4Var) {
-        this.d = yi4Var;
+    public xi4(long j, long j2, int i, String str, String str2, String str3, vi4 vi4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = vi4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    @Override // ai9
-    public final boolean D(cj9 cj9Var) {
-        int i = cj9Var.f;
-        return i == 8 || i == 7;
-    }
-
-    public final gi9 F() {
-        return this.d.j1.getAdapter();
-    }
-
-    @Override // gi9
-    public final int b() {
-        return this.d.V1.size();
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        return ((cj4) this.d.V1.get(i)).a;
-    }
-
-    @Override // gi9
-    public final void f() {
-        F().f();
-    }
-
-    @Override // gi9
-    public final void g(int i) {
-        F().g(i + 1);
-    }
-
-    @Override // gi9
-    public final void j(int i, int i2) {
-        F().j(i + 1, i2);
-    }
-
-    @Override // gi9
-    public final void m(int i, int i2) {
-        F().m(i + 1, i2);
-    }
-
-    @Override // gi9
-    public final void n(int i, int i2, Object obj) {
-        F().n(i + 1, i2, obj);
-    }
-
-    @Override // gi9
-    public final void p(int i, int i2) {
-        F().p(i + 1, i2);
-    }
-
-    @Override // gi9
-    public final void q(int i, int i2) {
-        F().q(i + 1, i2);
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        int i2;
-        int i3 = cj9Var.f;
-        View view = cj9Var.a;
-        ArrayList arrayList = this.d.V1;
-        cj4 cj4Var = (cj4) arrayList.get(i);
-        int i4 = i + 1;
-        boolean z = (i4 >= arrayList.size() || (i2 = ((cj4) arrayList.get(i4)).a) == 3 || i2 == 6) ? false : true;
-        if (i3 == 7) {
-            ((ej4) view).e(cj4Var.m, z);
-            return;
-        }
-        if (i3 == 6 || i3 == 3) {
-            wxb wxbVar = (wxb) view;
-            if (i3 == 6) {
-                wxbVar.setFixedSize(0);
-                wxbVar.setText(cj4Var.d);
-                return;
-            } else {
-                wxbVar.setFixedSize(12);
-                wxbVar.setText("");
-                return;
-            }
-        }
-        if (i3 == 0 || i3 != 8) {
-            return;
-        }
-        ti4 ti4Var = (ti4) view;
-        ti4Var.a.setText(wi6.M0(2131751670, null));
-        if (ti4Var.c != z) {
-            ti4Var.c = z;
-            ti4Var.setWillNotDraw(!z);
-        }
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        View wxbVar;
-        yi4 yi4Var = this.d;
-        if (i == 8) {
-            wxbVar = new ti4(yi4Var.getContext());
-            r1c.h(p0c.b5, null, wxbVar);
-        } else if (i == 7) {
-            wi4 wi4Var = new wi4(this, yi4Var.getContext(), yi4Var.a, yi4Var.P1.a);
-            r1c.h(p0c.b5, null, wi4Var);
-            wxbVar = wi4Var;
-        } else if (i == 6 || i == 3) {
-            wxbVar = new wxb(yi4Var.getContext());
-            r1c.h(p0c.U6, null, wxbVar);
+    public static xi4 a(String str) {
+        vi4 vi4Var;
+        String[] split = str.split("\t");
+        Long valueOf = split[6].equals("null") ? null : Long.valueOf(split[6]);
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str2 = split[3];
+        String str3 = split[4];
+        String str4 = str3.equals("null") ? null : str3;
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            vi4Var = null;
         } else {
-            wxbVar = new kd(yi4Var, yi4Var.getContext());
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
+            }
+            vi4Var = new vi4(valueOf, parseInt2, str6);
         }
-        return new lh9(wxbVar);
+        xi4 xi4Var = new xi4(parseLong, parseLong2, parseInt, str2, str4, str5, vi4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        xi4Var.i = split[9].equals("null") ? null : Integer.valueOf(split[9]);
+        xi4Var.k = Long.parseLong(split[12]);
+        xi4Var.l = Integer.parseInt(split[13]);
+        return xi4Var;
+    }
+
+    public final String b() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        vi4 vi4Var = this.f;
+        if (vi4Var == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = vi4Var.a + "\t" + vi4Var.b + "\t" + vi4Var.c;
+        }
+        sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str = "";
+        sb.append(this.h != null ? y50.k(new StringBuilder("("), this.h, ")") : "");
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        if (this.i != null) {
+            str = " " + this.i + "ms";
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

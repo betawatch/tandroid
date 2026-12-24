@@ -1,18 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class ggf {
-    public static long a(m88 m88Var, int i, int i2) {
-        m88Var.N(i);
-        if (m88Var.a() < 5) {
-            return -9223372036854775807L;
+    public static void a(String str, hc6 hc6Var, gc6 gc6Var) {
+        b(str, hc6Var, gc6Var, false);
+    }
+
+    public static void b(String str, hc6 hc6Var, gc6 gc6Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (fu7.b) {
+                    try {
+                        fu7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, hc6Var, gc6Var, true);
+                    return;
+                } else {
+                    gc6Var.j(e);
+                    tk4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                gc6Var.j(e2);
+                tk4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                gc6Var.j(null);
+                tk4.g(th, false);
+                return;
+            }
         }
-        int m = m88Var.m();
-        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || m88Var.A() < 7 || m88Var.a() < 7 || (m88Var.A() & 16) != 16) {
-            return -9223372036854775807L;
-        }
-        m88Var.k(0, 6, new byte[6]);
-        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
+        hgf.a().d(str).addOnSuccessListener(new g75((Object) hc6Var, (byte) 23)).addOnFailureListener(new g75((Object) gc6Var, (byte) 24));
     }
 }

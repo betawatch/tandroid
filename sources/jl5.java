@@ -1,37 +1,81 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class jl5 {
-    private static volatile Choreographer choreographer;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jl5 implements l06 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public xz5 d;
+    public final long e;
+    public final /* synthetic */ yl5 f;
 
-    static {
-        Object ap9Var;
-        try {
-            ap9Var = new il5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            ap9Var = new ap9(th);
-        }
-        if (ap9Var instanceof ap9) {
-            ap9Var = null;
+    public jl5(yl5 yl5Var, long j) {
+        this.f = yl5Var;
+        this.e = j;
+    }
+
+    @Override // l06
+    public final boolean C() {
+        return false;
+    }
+
+    @Override // l06
+    public final void M(float f) {
+        this.f.k1.O(this.d, f);
+        a(f);
+    }
+
+    public final void a(float f) {
+        this.a = f;
+        hl5 hl5Var = this.f.I1;
+        if (hl5Var != null) {
+            for (int i = 0; i < hl5Var.getChildCount(); i++) {
+                View childAt = hl5Var.getChildAt(i);
+                if (childAt instanceof mo5) {
+                    mo5 mo5Var = (mo5) childAt;
+                    if (mo5Var.c()) {
+                        io5 io5Var = mo5Var.y;
+                        io5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            cn.X3(io5Var, true, 1.0f, true, true);
+                        } else {
+                            cn.X3(io5Var, false, 1.0f, true, true);
+                        }
+                    }
+                }
+            }
         }
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
-        }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
+    @Override // l06
+    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        cn.g3(new gl1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    @Override // l06
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // l06
+    public final du8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // l06
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // l06
+    public final void a0() {
+    }
+
+    @Override // l06
+    public final void U(boolean z, boolean z2) {
     }
 }

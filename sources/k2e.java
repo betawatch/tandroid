@@ -1,45 +1,7 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class k2e {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
-
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new b4e("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw b4e.a();
-            }
-        } catch (b4e e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public static b2e a(Object obj, Object obj2) {
-        b2e b2eVar = (b2e) ((msd) obj);
-        z1e z1eVar = (z1e) b2eVar.a(5);
-        z1eVar.a(b2eVar);
-        msd msdVar = (msd) obj2;
-        if (z1eVar.a.getClass().isInstance(msdVar)) {
-            z1eVar.a((b2e) msdVar);
-            return z1eVar.c();
-        }
-        vi6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
+    public static final o7g a = new o7g((byte) 20);
 }

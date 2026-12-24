@@ -1,43 +1,125 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class jh8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getPassword;
+import org.telegram.ui.ActionBar.e;
 
-    public jh8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jh8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mh8 b;
+
+    public /* synthetic */ jh8(mh8 mh8Var, byte b) {
+        this.a = b;
+        this.b = mh8Var;
     }
 
-    public static jh8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new jh8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 1;
+        final mh8 mh8Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() { // from class: lh8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        byte b3 = 4;
+                        switch (b2) {
+                            case 0:
+                                mh8 mh8Var2 = mh8Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
+                                    i = ((e) mh8Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new jh8(mh8Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.b(new r98(mh8Var2, mh8Var2.b, mh8Var2.d, b3));
+                                    break;
+                                }
+                                break;
+                            default:
+                                mh8 mh8Var3 = mh8Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                wh8 wh8Var = mh8Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TLMethod_account_getPassword tLMethod_account_getPassword2 = new TLMethod_account_getPassword();
+                                    i2 = ((e) wh8Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_getPassword2, new jh8(mh8Var3, b3), 8);
+                                    break;
+                                } else {
+                                    if (wh8Var.H == null) {
+                                        wh8Var.H = new TL_account.authorizationForm();
+                                    }
+                                    mh8Var3.a();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                cn.g3(new kh8(mh8Var, tLObject, tL_error));
+                break;
+            case 2:
+                final byte b3 = 0;
+                cn.g3(new Runnable() { // from class: lh8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        byte b32 = 4;
+                        switch (b3) {
+                            case 0:
+                                mh8 mh8Var2 = mh8Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
+                                    i = ((e) mh8Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new jh8(mh8Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.b(new r98(mh8Var2, mh8Var2.b, mh8Var2.d, b32));
+                                    break;
+                                }
+                                break;
+                            default:
+                                mh8 mh8Var3 = mh8Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                wh8 wh8Var = mh8Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TLMethod_account_getPassword tLMethod_account_getPassword2 = new TLMethod_account_getPassword();
+                                    i2 = ((e) wh8Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_getPassword2, new jh8(mh8Var3, b32), 8);
+                                    break;
+                                } else {
+                                    if (wh8Var.H == null) {
+                                        wh8Var.H = new TL_account.authorizationForm();
+                                    }
+                                    mh8Var3.a();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 3:
+                cn.g3(new kh8(mh8Var, tL_error, tLObject, b2));
+                break;
+            default:
+                cn.g3(new kh8(mh8Var, tL_error, tLObject, (byte) 2));
+                break;
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = o40.c(f12, f10, f14 * f9, f15);
-        float c2 = o40.c(f9, f13, f11 * f10, f15);
-        return new jh8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

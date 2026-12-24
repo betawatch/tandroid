@@ -1,41 +1,54 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class fcb extends dk2 {
-    public static final /* synthetic */ gm3 h;
-    public static final /* synthetic */ gm3 n;
-    public long[] f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fcb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ meb b;
 
-    static {
-        pb4 pb4Var = new pb4(fcb.class, "StaticChunkOffsetBox.java");
-        h = pb4Var.e(pb4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
-        n = pb4Var.e(pb4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    public /* synthetic */ fcb(meb mebVar, byte b) {
+        this.a = b;
+        this.b = mebVar;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = v9e.a(q4f.g(byteBuffer));
-        this.f = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.f[i] = q4f.g(byteBuffer);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        meb mebVar = this.b;
+        switch (b) {
+            case 0:
+                mebVar.a2();
+                break;
+            case 1:
+                mebVar.onBackPressed();
+                break;
+            case 2:
+                w51 Q = mebVar.U0().Q(R.raw.timer_toast, 24, xo6.M0(2131749638, null));
+                ldb.a(Q);
+                Q.j();
+                break;
+            case 3:
+                Bundle bundle = new Bundle();
+                long j = mebVar.R1;
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                if (j == hwc.h(mebVar.a).e()) {
+                    bundle.putBoolean("my_profile", true);
+                }
+                bundle.putBoolean("open_gifts", true);
+                bundle.putBoolean("open_gifts_upgradable", true);
+                meb.h2(new ProfileActivity(bundle, null));
+                break;
+            default:
+                new iq5(mebVar.getContext()).show();
+                break;
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.f.length);
-        for (long j : this.f) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.f.length << 2) + 8;
     }
 }

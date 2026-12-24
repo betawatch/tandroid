@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class al implements vid {
-    private final zid a;
-    private final zid b;
-    private final zid c;
+public final class al implements lsd {
+    private final psd a;
+    private final psd b;
+    private final psd c;
 
-    public al(zid zidVar, zid zidVar2, zid zidVar3, zid zidVar4) {
-        this.a = zidVar;
-        this.b = zidVar2;
-        this.c = zidVar3;
+    public al(psd psdVar, psd psdVar2, psd psdVar3, psd psdVar4) {
+        this.a = psdVar;
+        this.b = psdVar2;
+        this.c = psdVar3;
     }
 
-    @Override // zid
+    @Override // psd
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (ujd) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (ktd) this.b.a(), ((au) this.c).a(), new i());
     }
 }

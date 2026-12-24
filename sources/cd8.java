@@ -1,75 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.p;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cd8 extends WebView {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class cd8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xd8 b;
+    public final /* synthetic */ r7a c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cd8(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
+    public /* synthetic */ cd8(xd8 xd8Var, r7a r7aVar, byte b) {
+        this.a = b;
+        this.b = xd8Var;
+        this.c = r7aVar;
     }
 
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r7a r7aVar = this.c;
+        xd8 xd8Var = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(i, i2);
+                xd8Var.x0(r7aVar, true);
                 break;
             default:
-                super.onMeasure(i, i2);
+                xd8Var.v0(r7aVar);
                 break;
         }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cd8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
     }
 }

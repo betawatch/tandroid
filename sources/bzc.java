@@ -1,13 +1,35 @@
 // default package
 
-import android.media.MediaPlayer;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bzc implements MediaPlayer.OnPreparedListener {
-    @Override // android.media.MediaPlayer.OnPreparedListener
-    public final void onPrepared(MediaPlayer mediaPlayer) {
-        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+public final /* synthetic */ class bzc implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ OutputSerializedData b;
+
+    public /* synthetic */ bzc(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
+    }
+
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                break;
+            default:
+                outputSerializedData.writeString((String) obj);
+                break;
+        }
     }
 }

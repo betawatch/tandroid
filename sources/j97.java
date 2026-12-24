@@ -1,40 +1,45 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class j97 extends mi9 {
-    public final /* synthetic */ k97 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class j97 extends k97 {
+    public final Object a = new Object();
+    public Executor b;
+    public ei3 c;
+    public o87 d;
+    public ArrayList e;
 
-    public j97(k97 k97Var) {
-        this.a = k97Var;
+    public String j() {
+        return null;
     }
 
-    @Override // mi9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        int U;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        ni9 layoutManager = recyclerView.getLayoutManager();
-        l97 l97Var = this.a.j3;
-        if (layoutManager != l97Var.d || (U = RecyclerView.U(view)) == 0 || l97Var.f.N()) {
+    public String k() {
+        return null;
+    }
+
+    public final void l(o87 o87Var, ArrayList arrayList) {
+        if (o87Var == null) {
+            uod.j("groupRoute must not be null");
             return;
         }
-        if (l97Var.f.I() == null && l97Var.f.V == null) {
-            rect.top = bm.M(2.0f);
-        } else {
-            U--;
-            e97 e97Var = l97Var.d;
-            e97Var.z1();
-            if (U > e97Var.U) {
-                rect.top = bm.M(2.0f);
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new h97(this, this.c, o87Var, arrayList, (byte) 1));
+            } else {
+                this.d = o87Var;
+                this.e = new ArrayList(arrayList);
             }
         }
-        rect.right = l97Var.d.C1(U) ? 0 : bm.M(2.0f);
     }
+
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

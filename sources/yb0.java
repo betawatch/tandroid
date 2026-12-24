@@ -1,57 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class yb0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final a57 f;
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yb0(String str, String str2, String str3, String str4, int i, a57 a57Var) {
-        if (str == null) {
-            hed.e("Null appIdentifier");
-            throw null;
+    public final zb0 a() {
+        if (this.g == 31) {
+            return new zb0(this.a, this.b, this.c, this.d, this.e, this.f);
         }
-        this.a = str;
-        if (str2 == null) {
-            hed.e("Null versionCode");
-            throw null;
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" batteryVelocity");
         }
-        this.b = str2;
-        if (str3 == null) {
-            hed.e("Null versionName");
-            throw null;
+        if ((this.g & 2) == 0) {
+            sb.append(" proximityOn");
         }
-        this.c = str3;
-        if (str4 == null) {
-            hed.e("Null installUuid");
-            throw null;
+        if ((this.g & 4) == 0) {
+            sb.append(" orientation");
         }
-        this.d = str4;
-        this.e = i;
-        this.f = a57Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if ((this.g & 8) == 0) {
+            sb.append(" ramUsed");
         }
-        if (obj instanceof yb0) {
-            yb0 yb0Var = (yb0) obj;
-            return this.a.equals(yb0Var.a) && this.b.equals(yb0Var.b) && this.c.equals(yb0Var.c) && this.d.equals(yb0Var.d) && this.e == yb0Var.e && this.f == yb0Var.f;
+        if ((this.g & 16) == 0) {
+            sb.append(" diskUsed");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
-    }
-
-    public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 }

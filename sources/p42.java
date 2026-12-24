@@ -1,75 +1,68 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class p42 extends bi9 {
-    public final /* synthetic */ byte f3;
-    public final Paint g3;
-    public final /* synthetic */ b52 h3;
+public final class p42 extends r42 {
+    public TLRPC.User b;
+    public TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ a52 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p42(b52 b52Var, Context context, k0c k0cVar, byte b) {
-        super(context, k0cVar);
-        this.f3 = b;
-        switch (b) {
-            case 1:
-                this.h3 = b52Var;
-                super(context, k0cVar);
-                this.g3 = new Paint();
-                break;
-            default:
-                this.h3 = b52Var;
-                this.g3 = new Paint();
-                break;
-        }
+    public p42(a52 a52Var, Context context) {
+        super(context);
+        this.d = a52Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        h8c h8cVar = a52Var.a;
+        ob5 ob5Var = new ob5(context);
+        ob5Var.d = h8cVar;
+        ob5Var.a0 = true;
+        TextView textView = ob5Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
+        ob5Var.b.setVisibility(8);
+        ob5Var.b(false);
+        yg0 yg0Var = new yg0(context);
+        ob5Var.c = yg0Var;
+        ob5Var.addView(yg0Var, mgf.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        ob5Var.x = l8c.u0(l8c.Ll, h8cVar);
+        ob5Var.s = l8c.u0(l8c.Jl, h8cVar);
+        ob5Var.w = l8c.u0(l8c.Kl, h8cVar);
+        ob5Var.a();
+        this.a = ob5Var;
+        ob5Var.getBackupImageView().a.k1 = new b02((byte) 2);
+        addView(this.a, mgf.c(-1.0f, -1));
     }
 
-    @Override // bi9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.f3;
-        Paint paint = this.g3;
-        float f = 2.1474836E9f;
-        b52 b52Var = this.h3;
-        switch (b) {
-            case 0:
-                if (b52Var.J == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
-                        }
-                    }
-                    paint.setColor(p0c.v0(null, p0c.b5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                if (b52Var.J == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(p0c.v0(null, p0c.b5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
+    public final void a(boolean z) {
+        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
+        this.a.f(z2, z);
+        vj9 x = this.a.getBackupImageView().getImageReceiver().x();
+        if (!z) {
+            if (x != null) {
+                x.stop();
+                x.P(false, 0.0f);
+                return;
+            }
+            return;
         }
+        if (!z2 || x == null) {
+            return;
+        }
+        x.G(0);
+        x.L(-1);
+        x.P(false, 0.0f);
+        x.start();
     }
 
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (this.h3.J == 0) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

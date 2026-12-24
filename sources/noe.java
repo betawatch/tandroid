@@ -1,14 +1,26 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class noe {
-    public static final Object a;
+public final class noe extends c4 {
+    public static final Parcelable.Creator<noe> CREATOR = new hie((byte) 25);
+    public final int a;
+    public final String b;
 
-    static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
+    public noe(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.l(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

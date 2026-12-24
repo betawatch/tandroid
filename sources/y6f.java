@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class y6f extends gle {
-    private static final y6f zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public abstract class y6f {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    static {
-        y6f y6fVar = new y6f();
-        zzb = y6fVar;
-        gle.k(y6f.class, y6fVar);
-    }
-
-    @Override // gle
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        if (i2 == 2) {
-            return new xte(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", bae.h, "zzf"});
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
         }
-        if (i2 == 3) {
-            return new y6f();
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
         }
-        if (i2 == 4) {
-            return new h8e(zzb);
+        if (bool2.booleanValue()) {
+            return !vkf.a() || Build.VERSION.SDK_INT >= 30;
         }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return false;
     }
 }

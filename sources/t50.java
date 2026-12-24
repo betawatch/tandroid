@@ -1,546 +1,748 @@
 // default package
 
-import android.media.AudioTimestamp;
-import android.media.AudioTrack;
-import android.media.metrics.LogSessionId;
-import android.os.Build;
-import java.lang.reflect.Method;
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.HashSet;
-import java.util.concurrent.ScheduledExecutorService;
+import android.os.Handler;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class t50 {
-    public static final Object s = new Object();
-    public static ScheduledExecutorService t;
-    public static int u;
-    public final AudioTrack a;
-    public final z10 b;
-    public final cq6 c;
-    public o50 d;
-    public final w50 e;
-    public final boolean f;
-    public final int g;
-    public final s50 h;
-    public final jf6 i = new jf6(Thread.currentThread());
-    public boolean j;
-    public long k;
-    public long l;
-    public long m;
-    public ByteBuffer n;
-    public int o;
-    public int p;
-    public int q;
-    public boolean r;
+public final class t50 implements cx8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public t50(AudioTrack audioTrack, z10 z10Var, cq6 cq6Var, itb itbVar) {
+    public /* synthetic */ t50(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // cx8
+    public final void A(cnc cncVar) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void B(int i, dx8 dx8Var, dx8 dx8Var2) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void C(a77 a77Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void D(a77 a77Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void E(wcc wccVar, int i) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void F(jd4 jd4Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void G(jd4 jd4Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((a60) obj).h(jd4Var);
+                break;
+            case 1:
+                f7a f7aVar = (f7a) obj;
+                f7aVar.o.b("preview player error: code=" + jd4Var.a);
+                f7aVar.k(jd4Var);
+                break;
+            case 2:
+                tk4.e("[RtmpStream] player error", jd4Var);
+                s9a s9aVar = (s9a) obj;
+                s9aVar.j.clear();
+                ae4 ae4Var = s9aVar.f;
+                if (ae4Var != null) {
+                    ae4Var.t();
+                    s9aVar.f.d();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // cx8
+    public final void H(zq9 zq9Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void I(int i, boolean z) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            default:
+                m2d m2dVar = (m2d) this.b;
+                if (!m2dVar.L && i == 3) {
+                    m2dVar.L = true;
+                    if (m2dVar.K && m2dVar.M) {
+                        m2dVar.g0();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // cx8
+    public final void K(ow8 ow8Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void L(ax8 ax8Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void M(qt7 qt7Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void N(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void P(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                a60 a60Var = (a60) obj;
+                r50 r50Var = a60Var.E;
+                Handler handler = a60Var.i;
+                if (a60Var.u != z) {
+                    a60Var.u = z;
+                    handler.removeCallbacks(r50Var);
+                    if (z) {
+                        handler.post(r50Var);
+                    }
+                    a60Var.f.getClass();
+                    a60Var.n();
+                    break;
+                }
+                break;
+            case 1:
+                f7a f7aVar = (f7a) obj;
+                if (f7aVar.k0 == 5) {
+                    f7aVar.H(z);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // cx8
+    public final void b(l3d l3dVar) {
         int i;
-        this.a = audioTrack;
-        this.b = z10Var;
-        this.c = cq6Var;
-        int i2 = z10Var.a;
-        boolean N = spc.N(i2);
-        this.f = N;
-        if (N) {
-            i = spc.u(i2) * Integer.bitCount(z10Var.c);
-            this.g = i;
-        } else {
-            i = -1;
-            this.g = -1;
-        }
-        this.e = new w50(new d65(this), itbVar, audioTrack, z10Var.a, i, z10Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && cq6Var != null) {
-            this.d = new o50(audioTrack, cq6Var);
-        }
-        this.h = c() ? new s50(this) : null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x02fe  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x02bd  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x0233  */
-    /* JADX WARN: Removed duplicated region for block: B:135:0x0157  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0305  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0331  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0339  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0324  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0300  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0122  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x015d  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0240  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long a() {
-        long j;
-        w50 w50Var;
-        itb itbVar;
-        int i;
-        AudioTrack audioTrack;
-        long j2;
-        boolean z;
-        long b;
-        long j3;
-        long Z;
-        byte b2;
-        String str;
-        long j4;
-        boolean z2;
-        j50 j50Var;
-        j50 j50Var2;
-        boolean timestamp;
-        boolean z3;
-        long j5;
-        AudioTimestamp audioTimestamp;
-        j50 j50Var3;
-        byte b3;
-        byte b4;
-        Method method;
-        Method method2;
-        long intValue;
-        long b5 = b();
-        w50 w50Var2 = this.e;
-        itb itbVar2 = w50Var2.b;
-        int i2 = w50Var2.e;
-        k50 k50Var = w50Var2.h;
-        AudioTrack audioTrack2 = w50Var2.d;
-        if (audioTrack2.getPlayState() == 3) {
-            long[] jArr = w50Var2.c;
-            itbVar2.getClass();
-            j2 = 1000;
-            long nanoTime = System.nanoTime() / 1000;
-            if (nanoTime - w50Var2.l >= 30000) {
-                long Z2 = spc.Z(i2, w50Var2.a());
-                if (Z2 != 0) {
-                    jArr[w50Var2.s] = spc.H(Z2, w50Var2.i) - nanoTime;
-                    w50Var2.s = (w50Var2.s + 1) % 10;
-                    int i3 = w50Var2.t;
-                    if (i3 < 10) {
-                        w50Var2.t = i3 + 1;
-                    }
-                    w50Var2.l = nanoTime;
-                    w50Var2.k = 0L;
-                    int i4 = 0;
-                    while (true) {
-                        int i5 = w50Var2.t;
-                        if (i4 >= i5) {
-                            break;
-                        }
-                        w50Var2.k = (jArr[i4] / i5) + w50Var2.k;
-                        i4++;
-                    }
-                } else {
-                    j = b5;
-                    w50Var = w50Var2;
-                    itbVar = itbVar2;
-                    i = i2;
-                    audioTrack = audioTrack2;
-                }
-            }
-            long j6 = w50Var2.n;
-            if (!w50Var2.g || (method = w50Var2.m) == null) {
-                str = "AudioTrackAudioOutput";
-                j4 = 500000;
-            } else {
-                j4 = 500000;
-                if (nanoTime - w50Var2.o >= 500000) {
-                    try {
-                        Integer num = (Integer) method.invoke(audioTrack2, null);
-                        String str2 = spc.a;
-                        try {
-                            intValue = (num.intValue() * 1000) - w50Var2.f;
-                            w50Var2.n = intValue;
-                            str = "AudioTrackAudioOutput";
-                        } catch (Exception unused) {
-                            str = "AudioTrackAudioOutput";
-                        }
-                    } catch (Exception unused2) {
-                        str = "AudioTrackAudioOutput";
-                        method2 = null;
-                    }
-                    try {
-                        long max = Math.max(intValue, 0L);
-                        w50Var2.n = max;
-                        if (max > 10000000) {
-                            rtd.f(str, "Ignoring impossibly large audio latency: " + max);
-                            w50Var2.n = 0L;
-                        }
-                    } catch (Exception unused3) {
-                        method2 = null;
-                        w50Var2.m = method2;
-                        w50Var2.o = nanoTime;
-                        if (j6 == w50Var2.n) {
-                        }
-                        float f = w50Var2.i;
-                        long b6 = w50Var2.b(nanoTime);
-                        j50Var = k50Var.a;
-                        j50Var2 = k50Var.a;
-                        itbVar = itbVar2;
-                        int i6 = k50Var.b;
-                        audioTrack = audioTrack2;
-                        if (z2) {
-                        }
-                        k50Var.g = nanoTime;
-                        AudioTrack audioTrack3 = j50Var.a;
-                        AudioTimestamp audioTimestamp2 = j50Var.b;
-                        timestamp = audioTrack3.getTimestamp(audioTimestamp2);
-                        j = b5;
-                        if (timestamp) {
-                        }
-                        if (z3) {
-                        }
-                        j50Var3 = j50Var2;
-                        b3 = 4;
-                        b4 = k50Var.d;
-                        if (b4 == 0) {
-                        }
-                        itbVar.getClass();
-                        long nanoTime2 = System.nanoTime() / j2;
-                        if (k50Var.d != 2) {
-                        }
-                        w50 w50Var3 = w50Var;
-                        if (z) {
-                        }
-                        j3 = b;
-                        Z = spc.Z(i, j);
-                        if (j3 < Z) {
-                        }
-                    }
-                    w50Var2.o = nanoTime;
-                } else {
-                    str = "AudioTrackAudioOutput";
-                }
-            }
-            z2 = j6 == w50Var2.n;
-            float f2 = w50Var2.i;
-            long b62 = w50Var2.b(nanoTime);
-            j50Var = k50Var.a;
-            j50Var2 = k50Var.a;
-            itbVar = itbVar2;
-            int i62 = k50Var.b;
-            audioTrack = audioTrack2;
-            if (!z2 || nanoTime - k50Var.g >= k50Var.f) {
-                k50Var.g = nanoTime;
-                AudioTrack audioTrack32 = j50Var.a;
-                AudioTimestamp audioTimestamp22 = j50Var.b;
-                timestamp = audioTrack32.getTimestamp(audioTimestamp22);
-                j = b5;
-                if (timestamp) {
-                    z3 = timestamp;
-                    j5 = b62;
-                } else {
-                    long j7 = audioTimestamp22.framePosition;
-                    j5 = b62;
-                    long j8 = j50Var.d;
-                    if (j8 > j7) {
-                        z3 = timestamp;
-                        if (j50Var.f) {
-                            j50Var.g += j8;
-                            j50Var.f = false;
-                        } else {
-                            j50Var.c++;
-                        }
-                    } else {
-                        z3 = timestamp;
-                    }
-                    j50Var.d = j7;
-                    j50Var.e = j7 + j50Var.g + (j50Var.c << 32);
-                }
-                if (z3) {
-                    w50Var = w50Var2;
-                    i = i2;
-                    audioTimestamp = audioTimestamp22;
-                } else {
-                    d65 d65Var = k50Var.c;
-                    long j9 = audioTimestamp22.nanoTime / 1000;
-                    audioTimestamp = audioTimestamp22;
-                    long Z3 = spc.Z(i62, j50Var2.e) + spc.D(nanoTime - (j50Var2.b.nanoTime / 1000), f2);
-                    if (Math.abs(j9 - nanoTime) > 5000000) {
-                        long j10 = j50Var.e;
-                        d65Var.getClass();
-                        i = i2;
-                        String str3 = "Spurious audio timestamp (system clock mismatch): " + j10 + ", " + j9 + ", " + nanoTime + ", " + j5 + ", " + ((t50) d65Var.a).b();
-                        HashSet hashSet = q07.a;
-                        rtd.f(str, str3);
-                        k50Var.a(4);
-                        w50Var = w50Var2;
-                    } else {
-                        long j11 = j5;
-                        i = i2;
-                        if (Math.abs(Z3 - j11) > 5000000) {
-                            long j12 = j50Var.e;
-                            d65Var.getClass();
-                            w50Var = w50Var2;
-                            j50Var3 = j50Var2;
-                            String str4 = "Spurious audio timestamp (frame position mismatch): " + j12 + ", " + j9 + ", " + nanoTime + ", " + j11 + ", " + ((t50) d65Var.a).b();
-                            HashSet hashSet2 = q07.a;
-                            rtd.f(str, str4);
-                            b3 = 4;
-                            k50Var.a(4);
-                        } else {
-                            w50Var = w50Var2;
-                            j50Var3 = j50Var2;
-                            b3 = 4;
-                            if (k50Var.d == 4) {
-                                k50Var.a(0);
-                            }
-                        }
-                        b4 = k50Var.d;
-                        if (b4 == 0) {
-                            AudioTimestamp audioTimestamp3 = audioTimestamp;
-                            if (z3) {
-                                long j13 = audioTimestamp3.nanoTime;
-                                if (j13 / 1000 >= k50Var.e) {
-                                    k50Var.h = j50Var.e;
-                                    k50Var.i = j13 / 1000;
-                                    k50Var.a(1);
-                                }
-                            } else if (nanoTime - k50Var.e > j4) {
-                                k50Var.a(3);
-                            }
-                        } else if (b4 != 1) {
-                            if (b4 != 2) {
-                                if (b4 != 3) {
-                                    if (b4 != b3) {
-                                        cub.a();
-                                        return 0L;
-                                    }
-                                } else if (z3) {
-                                    k50Var.a(0);
-                                }
-                            } else if (!z3) {
-                                k50Var.a(0);
-                            }
-                        } else if (z3) {
-                            long j14 = j50Var.e;
-                            long j15 = k50Var.h;
-                            if (j14 > j15) {
-                                j50 j50Var4 = j50Var3;
-                                if (Math.abs((spc.D(nanoTime - (j50Var4.b.nanoTime / 1000), f2) + spc.Z(i62, j50Var4.e)) - (spc.D(nanoTime - k50Var.i, f2) + spc.Z(i62, j15))) < 1000) {
-                                    k50Var.a(2);
-                                }
-                            }
-                            if (nanoTime - k50Var.e > 2000000) {
-                                k50Var.a(3);
-                            } else {
-                                k50Var.h = j50Var.e;
-                                k50Var.i = audioTimestamp.nanoTime / 1000;
-                            }
-                        } else {
-                            k50Var.a(0);
-                        }
-                    }
-                }
-                j50Var3 = j50Var2;
-                b3 = 4;
-                b4 = k50Var.d;
-                if (b4 == 0) {
-                }
-            } else {
-                j = b5;
-                w50Var = w50Var2;
-                i = i2;
-            }
-        } else {
-            j = b5;
-            w50Var = w50Var2;
-            itbVar = itbVar2;
-            i = i2;
-            audioTrack = audioTrack2;
-            j2 = 1000;
-        }
-        itbVar.getClass();
-        long nanoTime22 = System.nanoTime() / j2;
-        z = k50Var.d != 2;
-        w50 w50Var32 = w50Var;
-        if (z) {
-            b = w50Var32.b(nanoTime22);
-        } else {
-            float f3 = w50Var32.i;
-            j50 j50Var5 = k50Var.a;
-            b = spc.D(nanoTime22 - (j50Var5.b.nanoTime / j2), f3) + spc.Z(k50Var.b, j50Var5.e);
-        }
-        j3 = b;
-        Z = spc.Z(i, j);
-        if (j3 < Z) {
-            w50Var32.e();
-            k50Var.a(0);
-            return Z;
-        }
-        int playState = audioTrack.getPlayState();
-        if (playState == 3) {
-            if (z || ((b2 = k50Var.d) != 0 && b2 != 1)) {
-                w50Var32.d(j3);
-            }
-            long j16 = w50Var32.z;
-            if (j16 != -9223372036854775807L) {
-                long j17 = j3 - w50Var32.y;
-                long D = spc.D(nanoTime22 - j16, w50Var32.i);
-                long j18 = w50Var32.y + D;
-                long abs = Math.abs(j18 - j3);
-                if (j17 != 0 && abs < 1000000) {
-                    long j19 = (D * 10) / 100;
-                    j3 = spc.j(j3, j18 - j19, j18 + j19);
-                }
-            }
-            w50Var32.z = nanoTime22;
-            w50Var32.y = j3;
-        } else if (playState == 1) {
-            w50Var32.d(j3);
-        }
-        return j3;
-    }
-
-    public final long b() {
-        if (!this.f) {
-            return this.l;
-        }
-        long j = this.k;
-        long j2 = this.g;
-        String str = spc.a;
-        return ((j + j2) - 1) / j2;
-    }
-
-    public final boolean c() {
-        return Build.VERSION.SDK_INT >= 29 && this.a.isOffloadedPlayback();
-    }
-
-    public final void d(int i, int i2) {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
-        }
-        this.a.setOffloadDelayPadding(i, i2);
-    }
-
-    public final void e() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            AudioTrack audioTrack = this.a;
-            if (audioTrack.getPlayState() != 3) {
-                return;
-            }
-            audioTrack.setOffloadEndOfStream();
-            w50 w50Var = this.e;
-            w50Var.A = true;
-            w50Var.h.a.f = true;
-        }
-    }
-
-    public final void f(vq8 vq8Var) {
-        LogSessionId logSessionId;
-        if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = vq8Var.a();
-            logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-            if (a.equals(logSessionId)) {
-                return;
-            }
-            this.a.setLogSessionId(a);
-        }
-    }
-
-    public final boolean g(long j, int i, ByteBuffer byteBuffer) {
-        AudioTrack audioTrack;
-        int write;
-        boolean z;
-        cq6 cq6Var;
-        v50 v50Var;
-        f10 f10Var;
         int i2;
-        long j2 = j;
-        z10 z10Var = this.b;
-        boolean z2 = this.f;
-        if (!z2 && this.p == 0) {
-            this.p = zc3.k(z10Var.a, byteBuffer);
-        }
-        jf6 jf6Var = this.i;
-        jf6Var.getClass();
-        Thread currentThread = Thread.currentThread();
-        Thread thread = jf6Var.a;
-        AudioTrack audioTrack2 = this.a;
-        if (currentThread == thread) {
-            long b = b();
-            if (Build.VERSION.SDK_INT >= 24) {
-                i2 = audioTrack2.getUnderrunCount();
-                audioTrack = audioTrack2;
-            } else {
-                boolean z3 = this.r;
-                audioTrack = audioTrack2;
-                boolean z4 = b > spc.b0(a(), (long) audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP);
-                this.r = z4;
-                i2 = (!z3 || z4 || audioTrack.getPlayState() == 1) ? this.q : this.q + 1;
-            }
-            boolean z5 = i2 > this.q;
-            this.q = i2;
-            if (z5) {
-                jf6Var.e(-1, new sz((byte) 3));
-            }
-        } else {
-            audioTrack = audioTrack2;
-        }
-        int remaining = byteBuffer.remaining();
-        if (z10Var.d) {
-            if (j2 == Long.MIN_VALUE) {
-                j2 = this.m;
-            } else {
-                this.m = j2;
-            }
-            int remaining2 = byteBuffer.remaining();
-            if (Build.VERSION.SDK_INT >= 26) {
-                write = audioTrack.write(byteBuffer, remaining2, 1, j2 * 1000);
-            } else {
-                AudioTrack audioTrack3 = audioTrack;
-                if (this.n == null) {
-                    ByteBuffer allocate = ByteBuffer.allocate(16);
-                    this.n = allocate;
-                    allocate.order(ByteOrder.BIG_ENDIAN);
-                    this.n.putInt(1431633921);
+        switch (this.a) {
+            case 2:
+                r9a r9aVar = ((s9a) this.b).g;
+                if (r9aVar != null && (i = l3dVar.a) > 0 && (i2 = l3dVar.b) > 0) {
+                    r9aVar.a(i, i2);
+                    break;
                 }
-                if (this.o == 0) {
-                    this.n.putInt(4, remaining2);
-                    this.n.putLong(8, j2 * 1000);
-                    this.n.position(0);
-                    this.o = remaining2;
-                }
-                int remaining3 = this.n.remaining();
-                if (remaining3 > 0) {
-                    int write2 = audioTrack3.write(this.n, remaining3, 1);
-                    if (write2 < 0) {
-                        this.o = 0;
-                        write = write2;
-                    } else if (write2 < remaining3) {
-                        write = 0;
-                    }
-                }
-                write = audioTrack3.write(byteBuffer, remaining2, 1);
-                if (write < 0) {
-                    this.o = 0;
-                } else {
-                    this.o -= write;
-                }
-            }
-        } else {
-            write = audioTrack.write(byteBuffer, byteBuffer.remaining(), 1);
+                break;
         }
-        if (write >= 0) {
-            z = write == remaining;
-            if (z2) {
-                this.k += write;
-                return z;
-            }
-            if (z) {
-                this.l = (this.p * i) + this.l;
-            }
-            return z;
+    }
+
+    @Override // cx8
+    public final void c(int i) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void d(bx8 bx8Var) {
+        switch (this.a) {
+            case 3:
+                kc0 kc0Var = (kc0) this.b;
+                ((uxb) kc0Var.g).a();
+                ((vxb) kc0Var.h).a();
+                ((wxb) kc0Var.i).a();
+                ((xxb) kc0Var.j).a();
+                break;
         }
-        z = (Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32;
-        if (z && (cq6Var = this.c) != null && (f10Var = (v50Var = (v50) cq6Var.b).h) != null) {
-            c10 c10Var = c10.f;
-            v50Var.g = c10Var;
-            f10Var.n(c10Var);
+    }
+
+    @Override // cx8
+    public final void e(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void f(int i) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void g(int i) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void h(int i) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void j(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void l(e20 e20Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void n(anc ancVar) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void onRenderedFirstFrame() {
+        switch (this.a) {
+            case 1:
+                f7a f7aVar = (f7a) this.b;
+                if (f7aVar.k0 == 5) {
+                    ((s) f7aVar.d.b).w();
+                    break;
+                }
+                break;
         }
-        throw new t10(write, z);
+    }
+
+    @Override // cx8
+    public final void p(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void q(int i, boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void r(float f) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void s(int i, s67 s67Var) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void u(int i) {
+        ae4 ae4Var;
+        ae4 ae4Var2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                a60 a60Var = (a60) obj;
+                if (i == 4 && a60Var.G == 5 && (ae4Var = a60Var.A) != null) {
+                    ae4Var.l1(a60Var.r);
+                    a60Var.A.V(false);
+                    break;
+                }
+                break;
+            case 1:
+                f7a f7aVar = (f7a) obj;
+                f7aVar.o.b("preview playback state=" + i);
+                if (f7aVar.k0 == 5 && i == 4 && (ae4Var2 = f7aVar.e0) != null) {
+                    ae4Var2.l1(f7aVar.S);
+                    f7aVar.e0.V(true);
+                    break;
+                }
+                break;
+            case 2:
+                s9a s9aVar = (s9a) obj;
+                s9aVar.l = i == 4;
+                if (s9aVar.f != null) {
+                    StringBuilder sb = new StringBuilder("player state ");
+                    sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? String.valueOf(i) : "ended" : "ready" : "buffering" : "idle");
+                    sb.append(" at item ");
+                    sb.append(s9aVar.f.l0());
+                    sb.append("/");
+                    sb.append(s9aVar.j.size());
+                    sb.append(" +");
+                    sb.append(s9aVar.f.k());
+                    sb.append(" ms");
+                    s9aVar.a(sb.toString());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // cx8
+    public final void w(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // cx8
+    public final void y(p93 p93Var) {
+        byte b = this.a;
+    }
+
+    private final void B1() {
+    }
+
+    private final void C1() {
+    }
+
+    private final void D1() {
+    }
+
+    private final void E1() {
+    }
+
+    private final void A0(a77 a77Var) {
+    }
+
+    private final void B0(a77 a77Var) {
+    }
+
+    private final void C0(a77 a77Var) {
+    }
+
+    private final void D0(a77 a77Var) {
+    }
+
+    private final void E0(a77 a77Var) {
+    }
+
+    private final void F0(qt7 qt7Var) {
+    }
+
+    private final void F1(int i) {
+    }
+
+    private final void G0(qt7 qt7Var) {
+    }
+
+    private final void G1(int i) {
+    }
+
+    private final void H0(qt7 qt7Var) {
+    }
+
+    private final void H1(int i) {
+    }
+
+    private final void I0(qt7 qt7Var) {
+    }
+
+    private final void I1(int i) {
+    }
+
+    private final void J(int i) {
+    }
+
+    private final void J0(qt7 qt7Var) {
+    }
+
+    private final void J1(int i) {
+    }
+
+    private final void K1(boolean z) {
+    }
+
+    private final void L1(boolean z) {
+    }
+
+    private final void M1(boolean z) {
+    }
+
+    private final void N1(boolean z) {
+    }
+
+    private final void O(ax8 ax8Var) {
+    }
+
+    private final void O1(boolean z) {
+    }
+
+    private final void P0(ow8 ow8Var) {
+    }
+
+    private final void P1(boolean z) {
+    }
+
+    private final void Q(ax8 ax8Var) {
+    }
+
+    private final void Q0(ow8 ow8Var) {
+    }
+
+    private final void Q1(boolean z) {
+    }
+
+    private final void R(ax8 ax8Var) {
+    }
+
+    private final void R0(ow8 ow8Var) {
+    }
+
+    private final void R1(boolean z) {
+    }
+
+    private final void S(ax8 ax8Var) {
+    }
+
+    private final void S0(ow8 ow8Var) {
+    }
+
+    private final void S1(boolean z) {
+    }
+
+    private final void T(ax8 ax8Var) {
+    }
+
+    private final void T0(ow8 ow8Var) {
+    }
+
+    private final void T1(boolean z) {
+    }
+
+    private final void U(p93 p93Var) {
+    }
+
+    private final void U0(int i) {
+    }
+
+    private final void V(zq9 zq9Var) {
+    }
+
+    private final void V0(int i) {
+    }
+
+    private final void W(p93 p93Var) {
+    }
+
+    private final void W0(int i) {
+    }
+
+    private final void X(zq9 zq9Var) {
+    }
+
+    private final void X0(int i) {
+    }
+
+    private final void Y(p93 p93Var) {
+    }
+
+    private final void Y0(int i) {
+    }
+
+    private final void Z(zq9 zq9Var) {
+    }
+
+    private final void Z0(int i) {
+    }
+
+    private final void a(e20 e20Var) {
+    }
+
+    private final void a0(p93 p93Var) {
+    }
+
+    private final void a1(int i) {
+    }
+
+    private final void b0(zq9 zq9Var) {
+    }
+
+    private final void b1(jd4 jd4Var) {
+    }
+
+    private final void c0(p93 p93Var) {
+    }
+
+    private final void c1(jd4 jd4Var) {
+    }
+
+    private final void d0(zq9 zq9Var) {
+    }
+
+    private final void d1(jd4 jd4Var) {
+    }
+
+    private final void e0(bx8 bx8Var) {
+    }
+
+    private final void e1(jd4 jd4Var) {
+    }
+
+    private final void e2(anc ancVar) {
+    }
+
+    private final void f0(bx8 bx8Var) {
+    }
+
+    private final void f1(jd4 jd4Var) {
+    }
+
+    private final void f2(anc ancVar) {
+    }
+
+    private final void g0(bx8 bx8Var) {
+    }
+
+    private final void g1(jd4 jd4Var) {
+    }
+
+    private final void g2(anc ancVar) {
+    }
+
+    private final void h0(bx8 bx8Var) {
+    }
+
+    private final void h1(jd4 jd4Var) {
+    }
+
+    private final void h2(anc ancVar) {
+    }
+
+    private final void i(e20 e20Var) {
+    }
+
+    private final void i0(boolean z) {
+    }
+
+    private final void i2(anc ancVar) {
+    }
+
+    private final void j0(boolean z) {
+    }
+
+    private final void j2(cnc cncVar) {
+    }
+
+    private final void k(e20 e20Var) {
+    }
+
+    private final void k0(boolean z) {
+    }
+
+    private final void k2(cnc cncVar) {
+    }
+
+    private final void l0(boolean z) {
+    }
+
+    private final void l2(cnc cncVar) {
+    }
+
+    private final void m(e20 e20Var) {
+    }
+
+    private final void m0(boolean z) {
+    }
+
+    private final void m1(a77 a77Var) {
+    }
+
+    private final void m2(cnc cncVar) {
+    }
+
+    private final void n0(boolean z) {
+    }
+
+    private final void n1(a77 a77Var) {
+    }
+
+    private final void n2(cnc cncVar) {
+    }
+
+    private final void o(e20 e20Var) {
+    }
+
+    private final void o0(boolean z) {
+    }
+
+    private final void o1(a77 a77Var) {
+    }
+
+    private final void o2(l3d l3dVar) {
+    }
+
+    private final void p0(boolean z) {
+    }
+
+    private final void p1(a77 a77Var) {
+    }
+
+    private final void p2(l3d l3dVar) {
+    }
+
+    private final void q0(boolean z) {
+    }
+
+    private final void q1(a77 a77Var) {
+    }
+
+    private final void q2(l3d l3dVar) {
+    }
+
+    private final void r0(boolean z) {
+    }
+
+    private final void r1(int i) {
+    }
+
+    private final void r2(l3d l3dVar) {
+    }
+
+    private final void s0(boolean z) {
+    }
+
+    private final void s2(float f) {
+    }
+
+    private final void t(int i) {
+    }
+
+    private final void t0(boolean z) {
+    }
+
+    private final void t1(int i) {
+    }
+
+    private final void t2(float f) {
+    }
+
+    private final void u0(boolean z) {
+    }
+
+    private final void u2(float f) {
+    }
+
+    private final void v(int i) {
+    }
+
+    private final void v1(int i) {
+    }
+
+    private final void v2(float f) {
+    }
+
+    private final void w2(float f) {
+    }
+
+    private final void x(int i) {
+    }
+
+    private final void x1(int i) {
+    }
+
+    private final void z(int i) {
+    }
+
+    private final void z1(int i) {
+    }
+
+    private final void K0(int i, boolean z) {
+    }
+
+    private final void L0(int i, boolean z) {
+    }
+
+    private final void M0(int i, boolean z) {
+    }
+
+    private final void N0(int i, boolean z) {
+    }
+
+    private final void O0(int i, boolean z) {
+    }
+
+    private final void U1(int i, int i2) {
+    }
+
+    private final void V1(int i, int i2) {
+    }
+
+    private final void W1(int i, int i2) {
+    }
+
+    private final void X1(int i, int i2) {
+    }
+
+    private final void Y1(int i, int i2) {
+    }
+
+    private final void Z1(wcc wccVar, int i) {
+    }
+
+    private final void a2(wcc wccVar, int i) {
+    }
+
+    private final void b2(wcc wccVar, int i) {
+    }
+
+    private final void c2(wcc wccVar, int i) {
+    }
+
+    private final void d2(wcc wccVar, int i) {
+    }
+
+    private final void i1(int i, boolean z) {
+    }
+
+    private final void j1(int i, boolean z) {
+    }
+
+    private final void k1(int i, boolean z) {
+    }
+
+    private final void l1(int i, boolean z) {
+    }
+
+    private final void v0(int i, s67 s67Var) {
+    }
+
+    private final void w0(int i, s67 s67Var) {
+    }
+
+    private final void x0(int i, s67 s67Var) {
+    }
+
+    private final void y0(int i, s67 s67Var) {
+    }
+
+    private final void z0(int i, s67 s67Var) {
+    }
+
+    private final void A1(int i, dx8 dx8Var, dx8 dx8Var2) {
+    }
+
+    private final void s1(int i, dx8 dx8Var, dx8 dx8Var2) {
+    }
+
+    private final void u1(int i, dx8 dx8Var, dx8 dx8Var2) {
+    }
+
+    private final void w1(int i, dx8 dx8Var, dx8 dx8Var2) {
+    }
+
+    private final void y1(int i, dx8 dx8Var, dx8 dx8Var2) {
     }
 }

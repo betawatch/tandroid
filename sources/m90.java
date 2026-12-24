@@ -1,40 +1,15 @@
 // default package
 
 import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class m90 {
-    public final l90 a;
-    public final String b;
-    public final File c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class m90 extends y81 {
+    public final long e;
 
-    public m90(l90 l90Var, String str, File file) {
-        this.a = l90Var;
-        if (str == null) {
-            hed.e("Null sessionId");
-            throw null;
-        }
-        this.b = str;
-        this.c = file;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof m90)) {
-            return false;
-        }
-        m90 m90Var = (m90) obj;
-        return this.a.equals(m90Var.a) && this.b.equals(m90Var.b) && this.c.equals(m90Var.c);
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
+    public m90(File file) {
+        super(file);
+        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
     }
 }

@@ -1,120 +1,198 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class xx3 extends j1b {
-    public final rd6 V;
-    public vd6 W;
-    public boolean a0;
-    public boolean b0;
-    public boolean c0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class xx3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    public xx3(Context context) {
-        super(null, context, true);
-        this.V = new rd6(this);
+    public xx3(int i) {
+        this.a = i;
+        if (this.e || this.f) {
+            return;
+        }
+        this.f = true;
+        tx3 tx3Var = new tx3(this, (byte) 0);
+        et7 a0 = et7.a0(i);
+        a0.a.b(new xn7((Object) a0, true, (Object) tx3Var, (byte) 18));
     }
 
-    @Override // j1b
-    public final ClickableSpan a(int i, int i2) {
-        Layout layout = getLayout();
-        if (layout == null) {
+    public final void a(wx3 wx3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        et7 a0 = et7.a0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(wx3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(wx3Var.G);
+        if (wx3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(wx3Var.H);
+            sb3.append(", ");
+            if (wx3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = wx3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = wx3Var.K;
+            }
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(wx3Var.L);
+            str = sb3.toString();
+        } else {
+            str = "";
+        }
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        tk4.b(sb2.toString());
+        a0.a.b(new vx3(a0, wx3Var, (byte) 1));
+        j38.f(i).k(j38.H5, new Object[0]);
+    }
+
+    public final void b(bsb bsbVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(bsbVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        byte b;
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                bsb bsbVar = (bsb) arrayList.get(i);
+                if (bsbVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(bsbVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(bsbVar.g);
+                    if (bsbVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(bsbVar.f);
+                        sb3.append(", ");
+                        if (bsbVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = bsbVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = bsbVar.I;
+                        }
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(bsbVar.J);
+                        str = sb3.toString();
+                    } else {
+                        str = "";
+                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    tk4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(bsbVar.b));
+                    bsbVar.i(true);
+                }
+                i++;
+            }
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            et7 a0 = et7.a0(i2);
+            a0.a.b(new q71(a0, arrayList2, b));
+            j38.f(i2).k(j38.H5, new Object[0]);
+        }
+    }
+
+    public final void d(bsb bsbVar) {
+        if (bsbVar == null) {
+            return;
+        }
+        e(bsbVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(bsbVar);
+        byte b = 0;
+        if (!bsbVar.w) {
+            arrayList.add(0, bsbVar);
+        }
+        wx3 wx3Var = new wx3(bsbVar);
+        int i = this.a;
+        et7 a0 = et7.a0(i);
+        a0.a.b(new vx3(a0, wx3Var, b));
+        j38.f(i).k(j38.H5, new Object[0]);
+    }
+
+    public final void e(bsb bsbVar) {
+        if (bsbVar == null) {
+            return;
+        }
+        if (bsbVar.b == 0) {
+            bsbVar.b = Utilities.b.nextLong();
+        }
+        bsbVar.d = System.currentTimeMillis();
+        bsbVar.c = true;
+        boolean z = bsbVar.M;
+        File file = bsbVar.L;
+        if (z) {
+            bsbVar.L = f(file);
+        } else if (file != null) {
+            File w = bsb.w(this.a, bsbVar.K ? "mp4" : "jpg");
+            try {
+                cn.E(bsbVar.L, w);
+                bsbVar.L = f(w);
+                bsbVar.M = true;
+            } catch (IOException e) {
+                tk4.g(e, true);
+            }
+        }
+        bsbVar.Z0 = f(bsbVar.Z0);
+        bsbVar.P0 = f(bsbVar.P0);
+        bsbVar.O0 = f(bsbVar.O0);
+    }
+
+    public final File f(File file) {
+        if (file == null) {
             return null;
         }
-        int paddingLeft = i - getPaddingLeft();
-        int paddingTop = i2 - getPaddingTop();
-        int lineForVertical = layout.getLineForVertical(paddingTop);
-        float f = paddingLeft;
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-        float lineLeft = getLayout().getLineLeft(lineForVertical);
-        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !bm.E1()) {
-                return clickableSpanArr[0];
+        if (this.g == null) {
+            File file2 = new File(ok4.B(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
             }
         }
-        return null;
-    }
-
-    @Override // j1b, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        if (!this.a0) {
-            canvas.translate(this.b0 ? 0.0f : getPaddingLeft(), this.c0 ? 0.0f : getPaddingTop());
-        }
-        if (this.V.g(canvas)) {
-            invalidate();
-        }
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        rd6 rd6Var = this.V;
-        if (rd6Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (a != null && motionEvent.getAction() == 0) {
-                vd6 vd6Var = new vd6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
-                this.W = vd6Var;
-                rd6Var.a(vd6Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.W.i);
-                int spanEnd = spannableString.getSpanEnd(this.W.i);
-                kd6 b = this.W.b();
-                b.d(layout, spanStart, getPaddingTop());
-                layout.getSelectionPath(spanStart, spanEnd, b);
-                bm.h3(new fp3(this, vd6Var, a, (byte) 2), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                rd6Var.e(true);
-                vd6 vd6Var2 = this.W;
-                if (vd6Var2 != null && (characterStyle = vd6Var2.i) == a) {
-                    if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
-                    }
-                    this.W = null;
-                    return true;
-                }
-                this.W = null;
-            }
-            if (motionEvent.getAction() == 3) {
-                rd6Var.e(true);
-                this.W = null;
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
             }
         }
-        return this.W != null || super.onTouchEvent(motionEvent);
-    }
-
-    @Override // j1b
-    public void setDisablePaddingsOffset(boolean z) {
-        this.a0 = z;
-    }
-
-    @Override // j1b
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.b0 = z;
-    }
-
-    @Override // j1b
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.c0 = z;
-    }
-
-    @Override // j1b, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+        return file;
     }
 }

@@ -1,126 +1,42 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Paint;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class xqc {
+    public final /* synthetic */ grc a;
+    public final /* synthetic */ jrc b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class xqc extends arc {
-    public kq d;
-    public float e;
-    public kq f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
-
-    @Override // zqc
-    public final boolean a() {
-        return this.f.o() || this.d.o();
+    public xqc(jrc jrcVar, grc grcVar) {
+        this.b = jrcVar;
+        this.a = grcVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
-    @Override // zqc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(int[] iArr) {
-        boolean z;
-        kq kqVar;
-        kq kqVar2 = this.f;
-        boolean z2 = true;
-        if (kqVar2.o()) {
-            ColorStateList colorStateList = (ColorStateList) kqVar2.d;
-            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
-            if (colorForState != kqVar2.b) {
-                kqVar2.b = colorForState;
-                z = true;
-                kqVar = this.d;
-                if (kqVar.o()) {
-                    ColorStateList colorStateList2 = (ColorStateList) kqVar.d;
-                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
-                    if (colorForState2 != kqVar.b) {
-                        kqVar.b = colorForState2;
-                        return z | z2;
-                    }
-                }
-                z2 = false;
-                return z | z2;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        jrc jrcVar = this.b;
+        zqc zqcVar = jrcVar.n;
+        if (z) {
+            zo9 adapter = zqcVar.getAdapter();
+            pob pobVar = jrcVar.w;
+            if (adapter == pobVar) {
+                return;
+            } else {
+                zqcVar.setAdapter(pobVar);
+            }
+        } else {
+            zo9 adapter2 = zqcVar.getAdapter();
+            irc ircVar = jrcVar.s;
+            if (adapter2 == ircVar) {
+                return;
+            } else {
+                zqcVar.setAdapter(ircVar);
             }
         }
-        z = false;
-        kqVar = this.d;
-        if (kqVar.o()) {
+        if (zqcVar.getAdapter().b() > 0) {
+            jrcVar.r.h1(0, cn.M(58.0f) + (-zqcVar.getPaddingTop()) + jrcVar.I, false);
         }
-        z2 = false;
-        return z | z2;
-    }
-
-    public float getFillAlpha() {
-        return this.h;
-    }
-
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
     }
 }

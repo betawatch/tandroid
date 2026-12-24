@@ -1,121 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class b6e {
-    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
-        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.SSAVar.use(jadx.core.dex.instructions.args.RegisterArg)" because "ssaVar" is null
-        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:493)
-        	at jadx.core.dex.instructions.mods.TernaryInsn.rebindArgs(TernaryInsn.java:92)
-        	at jadx.core.dex.visitors.regions.TernaryMod.replaceWithTernary(TernaryMod.java:340)
-        	at jadx.core.dex.visitors.regions.TernaryMod.processOneBranchTernary(TernaryMod.java:272)
-        	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:77)
-        	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:62)
-        	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:45)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:67)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:19)
-        	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:35)
-        	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:34)
-        	at jadx.core.dex.visitors.regions.LoopRegionVisitor.visit(LoopRegionVisitor.java:57)
-        */
-    public static boolean a(java.lang.String r6, java.lang.String r7) {
-        /*
-            int r0 = r6.length()
-            if (r6 == r7) goto L2e
-            int r1 = r7.length()
-            r2 = 0
-            if (r0 != r1) goto L2d
-            r1 = r2
-        Le:
-            if (r1 >= r0) goto L2e
-            char r3 = r6.charAt(r1)
-            char r4 = r7.charAt(r1)
-            if (r3 == r4) goto L2a
-            r3 = r3 | 32
-            int r3 = r3 + (-97)
-            char r3 = (char) r3
-            r5 = 26
-            if (r3 >= r5) goto L2d
-            r4 = r4 | 32
-            int r4 = r4 + (-97)
-            char r4 = (char) r4
-            if (r3 != r4) goto L2d
-        L2a:
-            int r1 = r1 + 1
-            goto Le
-        L2d:
-            return r2
-        L2e:
-            r6 = 1
-            return r6
-        */
-        throw new UnsupportedOperationException("Method not decompiled: b6e.a(java.lang.String, java.lang.String):boolean");
+public final /* synthetic */ class b6e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p6e b;
+
+    public /* synthetic */ b6e(p6e p6eVar, byte b) {
+        this.a = b;
+        this.b = p6eVar;
     }
 
-    public static boolean b(char c) {
-        return c >= 'A' && c <= 'Z';
-    }
-
-    public static String c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            if (b(str.charAt(i))) {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (b(c)) {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p6e p6eVar = this.b;
+        switch (b) {
+            case 0:
+                sr6 sr6Var = p6e.i;
+                Log.i(sr6Var.a, sr6Var.d("transfer with type = %d has timed out", Integer.valueOf(p6eVar.e)));
+                p6eVar.b(101);
+                break;
+            default:
+                tld tldVar = new tld((Object) p6eVar, (byte) 6);
+                xsa xsaVar = p6eVar.f;
+                zkf.h(xsaVar);
+                xsaVar.a(tldVar);
+                break;
         }
-        return str;
-    }
-
-    public static String d(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
     }
 }

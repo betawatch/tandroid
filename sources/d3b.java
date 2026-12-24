@@ -1,76 +1,24 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getTmpPassword;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d3b implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ o6b b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ TLRPC.TL_error f;
-
-    public /* synthetic */ d3b(o6b o6bVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
-        this.b = o6bVar;
-        this.c = tLObject;
-        this.d = twoStepVerificationActivity;
-        this.e = z;
-        this.f = tL_error;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class d3b {
+    public Object a(List list) {
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.f;
-        boolean z = this.e;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        TLObject tLObject = this.c;
-        o6b o6bVar = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null && twoStepVerificationActivity != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    twoStepVerificationActivity.E = password;
-                    TwoStepVerificationActivity.f0(password);
-                    TLRPC.TL_inputCheckPasswordSRP e0 = twoStepVerificationActivity.e0();
-                    TLMethod_account_getTmpPassword tLMethod_account_getTmpPassword = new TLMethod_account_getTmpPassword();
-                    tLMethod_account_getTmpPassword.password = e0;
-                    tLMethod_account_getTmpPassword.period = 600;
-                    ConnectionsManager.getInstance(o6bVar.a).sendRequest(tLMethod_account_getTmpPassword, new w2b(o6bVar, twoStepVerificationActivity, z, (byte) 1));
-                    break;
-                } else {
-                    if (twoStepVerificationActivity != null) {
-                        twoStepVerificationActivity.u0();
-                    }
-                    j41.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
-                    break;
-                }
-            default:
-                if (!(tLObject instanceof TL_account.tmpPassword)) {
-                    o6bVar.P1(tL_error, twoStepVerificationActivity, z);
-                    break;
-                } else {
-                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
-                    znc.h(o6bVar.a).y = tmppassword;
-                    znc.h(o6bVar.a).u(false);
-                    o6bVar.C1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
-                    break;
-                }
-        }
+    public List b() {
+        return new ArrayList();
     }
 
-    public /* synthetic */ d3b(o6b o6bVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
-        this.b = o6bVar;
-        this.f = tL_error;
-        this.d = twoStepVerificationActivity;
-        this.c = tLObject;
-        this.e = z;
+    public Object c() {
+        return null;
+    }
+
+    public Object d(List list) {
+        return null;
     }
 }

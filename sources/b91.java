@@ -1,75 +1,9 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.ViewGroup;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class b91 extends s81 {
-    public gt2 n;
-    public final ArrayList r;
-    public jp2 s;
-    public final /* synthetic */ g91 w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b91(g91 g91Var) {
-        super(g91Var, 1);
-        this.w = g91Var;
-        this.r = new ArrayList();
-    }
-
-    @Override // s81, r81
-    public final void F() {
-        super.F();
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i >= arrayList2.size()) {
-                return;
-            }
-            arrayList.add(new xv6(0, ((z81) arrayList2.get(i)).d.a.getPath(), 0, ((z81) arrayList2.get(i)).d.d == 1, 0, 0));
-            i++;
-        }
-    }
-
-    @Override // gi9
-    public final void t(cj9 cj9Var, int i) {
-        if (this.s == null) {
-            jp2 jp2Var = new jp2(new ColorDrawable(p0c.v0(null, p0c.R9, false)), p0c.L4);
-            this.s = jp2Var;
-            jp2Var.x = true;
-        }
-        nua nuaVar = (nua) cj9Var.a;
-        l81 l81Var = ((z81) this.e.get(i)).d;
-        Object tag = nuaVar.getTag();
-        ImageReceiver imageReceiver = nuaVar.c;
-        boolean z = l81Var == tag;
-        nuaVar.setTag(l81Var);
-        int max = (int) Math.max(100.0f, bm.f1().x / bm.p);
-        byte b = l81Var.d;
-        File file = l81Var.a;
-        if (b == 1) {
-            imageReceiver.b0(gu5.g("vthumb://0:" + file.getAbsolutePath()), ho4.m(max, max, "_"), this.s, null, null, 0);
-            nuaVar.m(bm.j0(l81Var.c, false, false), true);
-        } else {
-            imageReceiver.b0(gu5.g("thumb://0:" + file.getAbsolutePath()), ho4.m(max, max, "_"), this.s, null, null, 0);
-            nuaVar.m(bm.j0(l81Var.c, false, false), false);
-        }
-        nuaVar.j(this.w.h.j.contains(l81Var), z);
-    }
-
-    @Override // gi9
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        if (this.n == null) {
-            this.n = new gt2(viewGroup.getContext(), (k0c) null);
-        }
-        a91 a91Var = new a91(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
-        a91Var.setStyle(1);
-        return new lh9(a91Var);
-    }
+public class b91 {
+    public int a;
+    public boolean b;
+    public long c;
 }

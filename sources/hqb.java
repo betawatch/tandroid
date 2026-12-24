@@ -1,90 +1,215 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class hqb extends mqb {
-    public final mqb c;
-    public final double d;
-    public final double[] e;
-    public final mqb[] f;
+public class hqb {
+    public int A;
+    public boolean D;
+    public final boolean E;
+    public float G;
+    public v71 H;
+    public h8c J;
+    public float K;
+    public boolean L;
+    public float M;
+    public boolean N;
+    public float O;
+    public float P;
+    public rpb Q;
+    public View R;
+    public int c;
+    public TL_stories.StoryItem d;
+    public boolean l;
+    public boolean m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public long s;
+    public float t;
+    public boolean v;
+    public boolean w;
+    public long x;
+    public int y;
+    public int z;
+    public boolean a = true;
+    public boolean b = true;
+    public float e = 1.0f;
+    public float f = 0.0f;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public float i = 0.0f;
+    public float j = 0.0f;
+    public boolean k = true;
+    public float u = 1.0f;
+    public float B = 1.0f;
+    public boolean C = false;
+    public final RectF F = new RectF();
+    public boolean I = false;
 
-    public hqb(mqb mqbVar, double d, double[] dArr, mqb[] mqbVarArr) {
-        this.c = mqbVar;
-        this.d = d;
-        this.e = dArr;
-        this.f = mqbVarArr;
+    public hqb(h8c h8cVar, boolean z) {
+        this.E = z;
+        this.J = h8cVar;
     }
 
-    @Override // mqb
-    public final Object c(r15 r15Var) {
-        double[] dArr = this.e;
-        gqb gqbVar = null;
-        if (dArr.length == 0) {
-            return null;
-        }
-        double f = mqb.f(this.c.c(r15Var), 0.0f);
-        double d = dArr[0];
-        mqb[] mqbVarArr = this.f;
-        if (f <= d) {
-            return mqbVarArr[0].c(r15Var);
-        }
-        int length = dArr.length - 1;
-        if (f >= dArr[length]) {
-            return mqbVarArr[length].c(r15Var);
-        }
-        int i = 0;
-        while (i < length) {
-            int i2 = i + 1;
-            if (f < dArr[i2]) {
-                break;
-            }
-            i = i2;
-        }
-        int i3 = i + 1;
-        double d2 = dArr[i3];
-        double d3 = dArr[i];
-        double d4 = d2 - d3;
-        double d5 = f - d3;
-        double d6 = 0.0d;
-        if (d4 != 0.0d) {
-            double d7 = this.d;
-            if (d7 != 1.0d) {
-                d5 = Math.pow(d7, d5) - 1.0d;
-                d4 = Math.pow(d7, d4) - 1.0d;
-            }
-            d6 = d5 / d4;
-        }
-        Object c = mqbVarArr[i].c(r15Var);
-        Object c2 = mqbVarArr[i3].c(r15Var);
-        if ((c instanceof Double) && (c2 instanceof Double)) {
-            Double d8 = (Double) c;
-            return Double.valueOf(((((Double) c2).doubleValue() - d8.doubleValue()) * d6) + d8.doubleValue());
-        }
-        gqb d9 = c instanceof gqb ? (gqb) c : c instanceof String ? mqb.d((String) c) : null;
-        if (c2 instanceof gqb) {
-            gqbVar = (gqb) c2;
-        } else if (c2 instanceof String) {
-            gqbVar = mqb.d((String) c2);
-        }
-        if (d9 != null && gqbVar != null) {
-            int i4 = d9.a;
-            int i5 = gqbVar.a;
-            float f2 = (float) d6;
-            return new gqb((Math.round((((i5 >>> 24) - r4) * f2) + (i4 >>> 24)) << 24) | (Math.round(((((i5 >> 16) & xw7.d4) - r5) * f2) + ((i4 >> 16) & xw7.d4)) << 16) | (Math.round(((((i5 >> 8) & xw7.d4) - r6) * f2) + ((i4 >> 8) & xw7.d4)) << 8) | Math.round((((i5 & xw7.d4) - r1) * f2) + (i4 & xw7.d4)));
-        }
-        if ((c instanceof List) && (c2 instanceof List)) {
-            List list = (List) c;
-            if (list.size() == ((List) c2).size()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i6 = 0; i6 < list.size(); i6++) {
-                    arrayList.add(Double.valueOf(((mqb.f(r6.get(i6), 0.0f) - r1) * d6) + mqb.f(list.get(i6), 0.0f)));
+    public final boolean a(View view, MotionEvent motionEvent) {
+        TLRPC.TL_recentStory tL_recentStory;
+        TLRPC.TL_recentStory tL_recentStory2;
+        TLRPC.User user;
+        TLRPC.TL_recentStory tL_recentStory3;
+        boolean z;
+        TLRPC.TL_recentStory tL_recentStory4;
+        this.R = view;
+        upb R1 = pq7.v1(hwc.w0).R1();
+        boolean z2 = false;
+        if (motionEvent.getAction() == 0) {
+            if (this.F.contains(motionEvent.getX(), motionEvent.getY())) {
+                long j = this.x;
+                int i = hwc.w0;
+                TLRPC.Chat chat = null;
+                if (j > 0) {
+                    user = pq7.v1(i).a2(Long.valueOf(this.x));
+                } else {
+                    chat = pq7.v1(i).N0(Long.valueOf(-this.x));
+                    user = null;
                 }
-                return arrayList;
+                if (c(chat, user)) {
+                    z = true;
+                } else if (this.r) {
+                    z = !R1.h.isEmpty();
+                } else {
+                    long j2 = this.x;
+                    int i2 = hwc.w0;
+                    if (j2 <= 0 ? pq7.v1(i2).R1().J(this.x) || (chat != null && !chat.stories_unavailable && (tL_recentStory3 = chat.stories_max_id) != null && tL_recentStory3.max_id > 0) : pq7.v1(i2).R1().J(this.x) || (user != null && !user.stories_unavailable && (tL_recentStory4 = user.stories_max_id) != null && tL_recentStory4.max_id > 0)) {
+                        z2 = true;
+                    }
+                    z = z2;
+                }
+                if (this.x != hwc.h(hwc.w0).n && z) {
+                    v71 v71Var = this.H;
+                    if (v71Var == null) {
+                        this.H = new v71(view, 1.5f, 5.0f);
+                    } else {
+                        v71Var.a = view;
+                    }
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    this.H.c(true);
+                    this.N = true;
+                    this.O = motionEvent.getX();
+                    this.P = motionEvent.getY();
+                    if (this.I) {
+                        rpb rpbVar = this.Q;
+                        if (rpbVar != null) {
+                            cn.r(rpbVar);
+                        }
+                        rpb rpbVar2 = new rpb(this, view, (byte) 11);
+                        this.Q = rpbVar2;
+                        cn.h3(rpbVar2, ViewConfiguration.getLongPressTimeout());
+                    }
+                }
+                return this.N;
             }
         }
-        return d6 < 0.5d ? c : c2;
+        if (motionEvent.getAction() == 2 && this.N) {
+            if (Math.abs(this.O - motionEvent.getX()) > cn.e || Math.abs(this.P - motionEvent.getY()) > cn.e) {
+                v71 v71Var2 = this.H;
+                if (v71Var2 != null) {
+                    v71Var2.a = view;
+                    v71Var2.c(false);
+                }
+                rpb rpbVar3 = this.Q;
+                if (rpbVar3 != null) {
+                    cn.r(rpbVar3);
+                }
+                view.getParent().requestDisallowInterceptTouchEvent(false);
+                this.N = false;
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            v71 v71Var3 = this.H;
+            if (v71Var3 != null) {
+                v71Var3.a = view;
+                v71Var3.c(false);
+            }
+            if (this.N && motionEvent.getAction() == 1 && !d(this.x)) {
+                pq7 v1 = pq7.v1(hwc.w0);
+                upb R12 = v1.R1();
+                if (this.r) {
+                    f(0L);
+                } else if (this.x != hwc.h(hwc.w0).e()) {
+                    boolean J = R12.J(this.x);
+                    long j3 = this.x;
+                    if (J) {
+                        f(j3);
+                    } else if (j3 > 0) {
+                        TLRPC.User a2 = v1.a2(Long.valueOf(j3));
+                        if (a2 != null && !a2.stories_unavailable && (tL_recentStory2 = a2.stories_max_id) != null && tL_recentStory2.max_id > 0) {
+                            new jqb().a(this.x, view, this);
+                        }
+                    } else {
+                        TLRPC.Chat N0 = v1.N0(Long.valueOf(-j3));
+                        if (N0 != null && !N0.stories_unavailable && (tL_recentStory = N0.stories_max_id) != null && tL_recentStory.max_id > 0) {
+                            new jqb().a(this.x, view, this);
+                        }
+                    }
+                }
+            }
+            ViewParent parent = view.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
+            }
+            this.N = false;
+            rpb rpbVar4 = this.Q;
+            if (rpbVar4 != null) {
+                cn.r(rpbVar4);
+            }
+        }
+        return this.N;
+    }
+
+    public final float b() {
+        v71 v71Var = this.H;
+        if (v71Var == null) {
+            return 1.0f;
+        }
+        return v71Var.a(0.08f);
+    }
+
+    public boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        return false;
+    }
+
+    public boolean d(long j) {
+        return false;
+    }
+
+    public void f(long j) {
+        e R = LaunchActivity.R();
+        if (R == null || this.R == null) {
+            return;
+        }
+        R.getOrCreateStoryViewer().getClass();
+        ViewParent parent = this.R.getParent();
+        R.getOrCreateStoryViewer().H(R.getContext(), j, parent instanceof RecyclerView ? cqb.a((uo9) parent) : null);
+    }
+
+    public final void g() {
+        this.H = null;
+        this.N = false;
+    }
+
+    public void e() {
     }
 }

@@ -1,127 +1,54 @@
 // default package
 
 import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gac implements ja7 {
-    public p97 a;
-    public t97 b;
-    public final /* synthetic */ Toolbar c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gac extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final RectF b;
+    public final ora c;
+    public final /* synthetic */ hbc d;
 
-    public gac(Toolbar toolbar) {
-        this.c = toolbar;
-    }
-
-    @Override // ja7
-    public final boolean b(nqb nqbVar) {
-        return false;
-    }
-
-    @Override // ja7
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // ja7
-    public final boolean d(t97 t97Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof wn2) {
-            ((wn2) callback).onActionViewCollapsed();
-        }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.V;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        t97Var.C = false;
-        t97Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override // ja7
-    public final boolean i(t97 t97Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = t97Var.getActionView();
-        toolbar.r = actionView;
-        this.b = t97Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            hac h = Toolbar.h();
-            h.a = (toolbar.E & xw7.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((hac) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.V.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        t97Var.C = true;
-        t97Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof wn2) {
-            ((wn2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override // ja7
-    public final void j() {
-        if (this.b != null) {
-            p97 p97Var = this.a;
-            if (p97Var != null) {
-                int size = p97Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
-                }
-            }
-            d(this.b);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gac(hbc hbcVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = hbcVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new ora(hbcVar.a);
+                break;
+            default:
+                this.d = hbcVar;
+                this.b = new RectF();
+                this.c = new ora(hbcVar.a);
+                break;
         }
     }
 
-    @Override // ja7
-    public final void k(Context context, p97 p97Var) {
-        t97 t97Var;
-        p97 p97Var2 = this.a;
-        if (p97Var2 != null && (t97Var = this.b) != null) {
-            p97Var2.d(t97Var);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        ora oraVar = this.c;
+        hbc hbcVar = this.d;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                l8c.H1(hbcVar.I0, hbcVar.C0, oraVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oraVar.b(1.0f, 1));
+                break;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                l8c.H1(hbcVar.J0, hbcVar.C0, oraVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oraVar.b(1.0f, 1));
+                break;
         }
-        this.a = p97Var;
-    }
-
-    @Override // ja7
-    public final void g(p97 p97Var, boolean z) {
     }
 }

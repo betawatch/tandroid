@@ -1,46 +1,39 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class f02 extends HashMap {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class f02 extends ImageView {
+    public float a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ f02(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                byte b = ((i02) this.b).w;
-                cd9 cd9Var = (cd9) super.get(obj);
-                if (cd9Var != null) {
-                    return cd9Var;
-                }
-                h02 h02Var = (h02) obj;
-                cd9 cd9Var2 = new cd9(h02Var.c, bm.M(b), bm.M(b));
-                put(h02Var, cd9Var2);
-                return cd9Var2;
-            default:
-                return super.get(obj);
-        }
+    @Override // android.view.View
+    public final float getTranslationX() {
+        return this.a;
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        switch (this.a) {
-            case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                ((es7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
-                return (String) super.put(str, str2);
-            default:
-                return super.put(obj, obj2);
-        }
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        this.a = f;
+        float M = cn.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f2 = M + chatActivityEnterView.H + chatActivityEnterView.y;
+        xz1 xz1Var = chatActivityEnterView.C2;
+        float M2 = cn.M((xz1Var == null || xz1Var.getVisibility() != 0) ? 0.0f : -44.0f);
+        xz1 xz1Var2 = chatActivityEnterView.C2;
+        float alpha = (M2 * (xz1Var2 == null ? 0.0f : xz1Var2.getAlpha())) + f2;
+        xz1 xz1Var3 = chatActivityEnterView.p2;
+        float M3 = cn.M((xz1Var3 == null || xz1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
+        xz1 xz1Var4 = chatActivityEnterView.p2;
+        super.setTranslationX((M3 * (xz1Var4 != null ? xz1Var4.getAlpha() : 0.0f)) + alpha);
     }
 }

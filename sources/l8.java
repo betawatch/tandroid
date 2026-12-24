@@ -6,17 +6,17 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class l8 extends FrameLayout {
     public final Drawable a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l8(int i, k0c k0cVar, Context context) {
+    public l8(int i, h8c h8cVar, Context context) {
         super(context);
-        int u0 = p0c.u0(i, k0cVar);
-        int u02 = p0c.u0(p0c.V6, k0cVar);
-        this.a = p0c.W0(getContext(), R.drawable.greydivider, u02);
+        int u0 = l8c.u0(i, h8cVar);
+        int u02 = l8c.u0(l8c.V6, h8cVar);
+        this.a = l8c.X0(getContext(), R.drawable.greydivider, u02);
         setBackgroundColor(u0);
     }
 
@@ -34,7 +34,7 @@ public final class l8 extends FrameLayout {
         setBackgroundColor(i);
     }
 
-    public l8(Context context, k0c k0cVar) {
-        this(p0c.B8, k0cVar, context);
+    public l8(Context context, h8c h8cVar) {
+        this(l8c.B8, h8cVar, context);
     }
 }

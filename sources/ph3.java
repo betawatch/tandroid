@@ -1,35 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class ph3 {
-    public static final ph3 c = new ph3(new mo7(18));
-    public static final String d;
-    public static final String e;
-    public final int a = 0;
-    public final int b = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-    static {
-        String str = spc.a;
-        d = "1";
-        e = "2";
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ph3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vp9 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ViewPropertyAnimator f;
+    public final /* synthetic */ n5b h;
+
+    public /* synthetic */ ph3(n5b n5bVar, vp9 vp9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+        this.a = b;
+        this.h = n5bVar;
+        this.b = vp9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
-    public ph3(mo7 mo7Var) {
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (!(view2 instanceof cm3)) {
+                    if (view2 instanceof qq3) {
+                        ((qq3) view2).a = false;
+                        break;
+                    }
+                } else {
+                    ((cm3) view2).setMoving(false);
+                    break;
+                }
+                break;
         }
-        if (!(obj instanceof ph3)) {
-            return false;
-        }
-        ph3 ph3Var = (ph3) obj;
-        return this.a == ph3Var.a && this.b == ph3Var.b;
     }
 
-    public final int hashCode() {
-        return (((16337 + this.a) * 31) + this.b) * 31;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vp9 vp9Var = this.b;
+        n5b n5bVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                th3 th3Var = (th3) n5bVar;
+                th3Var.P(vp9Var);
+                th3Var.v(vp9Var);
+                th3Var.z.remove(vp9Var);
+                th3Var.G();
+                th3Var.z(vp9Var);
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                fo3 fo3Var = (fo3) n5bVar;
+                fo3Var.v(vp9Var);
+                fo3Var.w.remove(vp9Var);
+                fo3Var.A();
+                View view = vp9Var.a;
+                if (view instanceof cm3) {
+                    ((cm3) view).setMoving(false);
+                } else if (view instanceof qq3) {
+                    ((qq3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

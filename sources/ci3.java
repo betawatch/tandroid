@@ -1,34 +1,108 @@
 // default package
 
-import android.view.animation.Interpolator;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ci3 implements Interpolator {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ci3 implements tf4 {
     public final /* synthetic */ byte a;
+    public final Object b;
 
-    public /* synthetic */ ci3(byte b) {
-        this.a = b;
+    public ci3() {
+        this.a = (byte) 1;
+        this.b = new rv7(yyb.E, 16);
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
+    @Override // tf4
+    public final tf4 a() {
         switch (this.a) {
             case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? nu9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
+                return this;
             default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+                return (rv7) this.b;
         }
+    }
+
+    @Override // tf4
+    public final int b(uf4 uf4Var, w41 w41Var) {
+        switch (this.a) {
+            case 0:
+                return ((xg3) uf4Var).g(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
+            default:
+                return ((rv7) this.b).b(uf4Var, w41Var);
+        }
+    }
+
+    @Override // tf4
+    public final boolean c(uf4 uf4Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return ((rv7) this.b).c(uf4Var);
+        }
+    }
+
+    @Override // tf4
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                ((rv7) this.b).d(j, j2);
+                break;
+        }
+    }
+
+    @Override // tf4
+    public final List e() {
+        switch (this.a) {
+            case 0:
+                bw4 bw4Var = b16.b;
+                return zq9.e;
+            default:
+                return ((rv7) this.b).m;
+        }
+    }
+
+    @Override // tf4
+    public final void f(vf4 vf4Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                vmc n1 = vf4Var.n1(0, 3);
+                vf4Var.A1(new kf0(-9223372036854775807L));
+                vf4Var.a0();
+                ix4 ix4Var = (ix4) obj;
+                hx4 a = ix4Var.a();
+                a.s = zt7.n("text/x-unknown");
+                a.k = ix4Var.t;
+                xyb.t(a, n1);
+                break;
+            default:
+                ((rv7) obj).f(new eg9(vf4Var, (byte) 9));
+                break;
+        }
+    }
+
+    @Override // tf4
+    public final void release() {
+        byte b = this.a;
+    }
+
+    public ci3(ix4 ix4Var) {
+        this.a = (byte) 0;
+        this.b = ix4Var;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i(long j, long j2) {
     }
 }

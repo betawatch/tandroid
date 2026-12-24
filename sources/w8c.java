@@ -1,43 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum w8c extends t9c {
-    public w8c() {
-        super("CommentEndBang", 49);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ThemeActivity;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class w8c extends FrameLayout implements e8c {
+    public final dha a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w8c(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(cn.M(16.0f));
+        dha dhaVar = new dha(context);
+        this.a = dhaVar;
+        dhaVar.setReportChanges(true);
+        dhaVar.setSeparatorsCount(18);
+        dhaVar.setDelegate(new zp8(this, (byte) 25));
+        dhaVar.setImportantForAccessibility(2);
+        addView(dhaVar, mgf.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        t6c t6cVar = d7cVar.n;
-        char d = rl1Var.d();
-        s8c s8cVar = t9c.k0;
-        if (d == 0) {
-            d7cVar.m(this);
-            StringBuilder sb = t6cVar.e;
-            sb.append("--!");
-            sb.append((char) 65533);
-            d7cVar.c = s8cVar;
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.Ej));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = l8c.v0(null, l8c.C6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(v0);
+        canvas.drawText(String.valueOf(yxa.U0), getMeasuredWidth() - cn.M(39.0f), cn.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(yxa.U0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        dha dhaVar = this.a;
+        if (dhaVar == null) {
             return;
         }
-        if (d == '-') {
-            t6cVar.e.append("--!");
-            d7cVar.c = t9c.l0;
-            return;
-        }
-        o7c o7cVar = t9c.a;
-        if (d == '>') {
-            d7cVar.i();
-            d7cVar.c = o7cVar;
-        } else if (d == 65535) {
-            d7cVar.l(this);
-            d7cVar.i();
-            d7cVar.c = o7cVar;
-        } else {
-            StringBuilder sb2 = t6cVar.e;
-            sb2.append("--!");
-            sb2.append(d);
-            d7cVar.c = s8cVar;
+        try {
+            int v0 = l8c.v0(null, l8c.Ej, false);
+            if (v0 != this.d) {
+                this.d = v0;
+                dhaVar.setOuterColor(v0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
     }
 }

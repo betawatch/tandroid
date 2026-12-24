@@ -1,52 +1,27 @@
 // default package
 
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.EditText;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rd7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fe7 b;
-    public final /* synthetic */ EditText c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class rd7 implements kd7 {
+    public final mz6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
 
-    public /* synthetic */ rd7(fe7 fe7Var, EditText editText, byte b) {
-        this.a = b;
-        this.b = fe7Var;
-        this.c = editText;
+    public rd7(nj0 nj0Var, boolean z) {
+        this.a = new mz6(nj0Var, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        EditText editText = this.c;
-        fe7 fe7Var = this.b;
-        switch (b) {
-            case 0:
-                byte b2 = 1;
-                if (!fe7Var.t0) {
-                    try {
-                        Window window = fe7Var.getWindow();
-                        WindowManager.LayoutParams attributes = window.getAttributes();
-                        attributes.flags &= -131073;
-                        window.setAttributes(attributes);
-                        fe7Var.t0 = true;
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                    }
-                }
-                bm.h3(new rd7(fe7Var, editText, b2), 100L);
-                break;
-            default:
-                bm.I3(editText);
-                if (fe7Var.W != null) {
-                    fe7Var.b(fe7Var.r0);
-                    fe7Var.X.setScaleX(fe7Var.W.getScaleX());
-                    fe7Var.X.setScaleY(fe7Var.W.getScaleY());
-                    break;
-                }
-                break;
-        }
+    @Override // kd7
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override // kd7
+    public final wcc b() {
+        return this.a.o;
     }
 }

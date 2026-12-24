@@ -1,45 +1,51 @@
 // default package
 
-import java.util.HashMap;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class op6 extends whd {
-    public final HashMap l;
-    public final HashMap m;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class op6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eq6 b;
+    public final /* synthetic */ iw5 c;
 
-    public op6(bi0 bi0Var) {
-        super(new kt6(bi0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
+    public /* synthetic */ op6(eq6 eq6Var, iw5 iw5Var, byte b) {
+        this.a = b;
+        this.b = eq6Var;
+        this.c = iw5Var;
     }
 
-    @Override // bi0
-    public final h17 c(f77 f77Var, ue3 ue3Var, long j) {
-        return this.k.c(f77Var, ue3Var, j);
-    }
-
-    @Override // whd, bi0
-    public final y4c h() {
-        return new np6(((kt6) this.k).o, (byte) 0);
-    }
-
-    @Override // whd, bi0
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // bi0
-    public final void o(h17 h17Var) {
-        this.k.o(h17Var);
-        f77 f77Var = (f77) this.m.remove(h17Var);
-        if (f77Var != null) {
-            this.l.remove(f77Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                eq6 eq6Var = this.b;
+                iw5 iw5Var = this.c;
+                if (eq6Var.K != null && eq6Var.getParentActivity() != null) {
+                    try {
+                        ((rq2) iw5Var).x();
+                        ((sye) a.j()).initializeMaps(a.b);
+                        ((rq2) eq6Var.K).m(new gy(eq6Var, (byte) 9));
+                        eq6Var.A0 = true;
+                        if (eq6Var.B0) {
+                            ((rq2) eq6Var.K).B();
+                            break;
+                        }
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                eq6 eq6Var2 = this.b;
+                iw5 iw5Var2 = this.c;
+                try {
+                    ((rq2) iw5Var2).x();
+                } catch (Exception unused) {
+                }
+                cn.g3(new op6(eq6Var2, iw5Var2, (byte) 0));
+                break;
         }
-    }
-
-    @Override // whd
-    public final f77 z(f77 f77Var) {
-        return f77Var;
     }
 }

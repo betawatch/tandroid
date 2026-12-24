@@ -1,169 +1,189 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.logging.Logger;
+import javax.security.auth.x500.X500Principal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cw3 extends bh0 {
-    public static final Logger p = Logger.getLogger(cw3.class.getName());
+public final class cw3 {
+    public final String a;
+    public final int b;
+    public int c;
     public int d;
     public int e;
     public int f;
-    public int g;
-    public int h;
-    public int i;
-    public String j;
-    public int k;
-    public int l;
-    public ec3 m;
-    public s2a n;
-    public ArrayList o;
+    public char[] g;
 
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = q4f.f(byteBuffer);
-        int a = q4f.a(byteBuffer.get());
-        int i = a >>> 7;
-        this.e = i;
-        this.f = (a >>> 6) & 1;
-        this.g = (a >>> 5) & 1;
-        this.h = a & 31;
-        if (i == 1) {
-            this.k = q4f.f(byteBuffer);
-        }
-        if (this.f == 1) {
-            int a2 = q4f.a(byteBuffer.get());
-            this.i = a2;
-            byte[] bArr = new byte[a2];
-            byteBuffer.get(bArr);
-            try {
-                this.j = new String(bArr, "UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        if (this.g == 1) {
-            this.l = q4f.f(byteBuffer);
-        }
-        int i2 = this.c + 4 + (this.e == 1 ? 2 : 0) + (this.f == 1 ? this.i + 1 : 0) + (this.g == 1 ? 2 : 0);
-        int position = byteBuffer.position();
-        int a3 = a();
-        int i3 = i2 + 2;
-        Logger logger = p;
-        if (a3 > i3) {
-            bh0 a4 = l08.a(-1, byteBuffer);
-            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
-            int a5 = a4.a();
-            byteBuffer.position(position + a5);
-            i2 += a5;
-            if (a4 instanceof ec3) {
-                this.m = (ec3) a4;
-            }
-        }
-        int position2 = byteBuffer.position();
-        if (a() > i2 + 2) {
-            bh0 a6 = l08.a(-1, byteBuffer);
-            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
-            int a7 = a6.a();
-            byteBuffer.position(position2 + a7);
-            i2 += a7;
-            if (a6 instanceof s2a) {
-                this.n = (s2a) a6;
-            }
-        } else {
-            logger.warning("SLConfigDescriptor is missing!");
-        }
-        while (a() - i2 > 2) {
-            int position3 = byteBuffer.position();
-            bh0 a8 = l08.a(-1, byteBuffer);
-            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
-            int a9 = a8.a();
-            byteBuffer.position(position3 + a9);
-            i2 += a9;
-            this.o.add(a8);
-        }
+    public cw3(X500Principal x500Principal) {
+        String name = x500Principal.getName("RFC2253");
+        this.a = name;
+        this.b = name.length();
     }
 
-    public final int c() {
-        int i = this.e > 0 ? 7 : 5;
-        if (this.f > 0) {
-            i += this.i + 1;
+    public final int a(int i) {
+        int i2;
+        int i3;
+        int i4 = i + 1;
+        int i5 = this.b;
+        String str = this.a;
+        if (i4 >= i5) {
+            w5c.h(y50.i("Malformed DN: ", str));
+            return 0;
         }
-        if (this.g > 0) {
-            i += 2;
-        }
-        h50 h50Var = this.m.j;
-        int i2 = 0;
-        if (h50Var != null) {
-            if (h50Var.e != 2) {
-                xhc.g("can't serialize that yet");
+        char[] cArr = this.g;
+        char c = cArr[i];
+        if (c >= '0' && c <= '9') {
+            i2 = c - '0';
+        } else if (c >= 'a' && c <= 'f') {
+            i2 = c - 'W';
+        } else {
+            if (c < 'A' || c > 'F') {
+                w5c.h(y50.i("Malformed DN: ", str));
                 return 0;
             }
-            i2 = 4;
+            i2 = c - '7';
         }
-        this.n.getClass();
-        return i2 + 15 + i + 3;
+        char c2 = cArr[i4];
+        if (c2 >= '0' && c2 <= '9') {
+            i3 = c2 - '0';
+        } else if (c2 >= 'a' && c2 <= 'f') {
+            i3 = c2 - 'W';
+        } else {
+            if (c2 < 'A' || c2 > 'F') {
+                w5c.h(y50.i("Malformed DN: ", str));
+                return 0;
+            }
+            i3 = c2 - '7';
+        }
+        return (i2 << 4) + i3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0057, code lost:
-    
-        if (r2 == null) goto L34;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final char b() {
+        int i;
+        int i2 = this.c + 1;
+        this.c = i2;
+        int i3 = this.b;
+        if (i2 == i3) {
+            ff5.p(this.a, "Unexpected end of DN: ");
+            return (char) 0;
         }
-        if (obj != null && cw3.class == obj.getClass()) {
-            cw3 cw3Var = (cw3) obj;
-            if (this.f == cw3Var.f && this.i == cw3Var.i && this.k == cw3Var.k && this.d == cw3Var.d && this.l == cw3Var.l && this.g == cw3Var.g && this.e == cw3Var.e && this.h == cw3Var.h) {
-                String str = this.j;
-                String str2 = cw3Var.j;
-                if (str == null ? str2 == null : str.equals(str2)) {
-                    ec3 ec3Var = this.m;
-                    ec3 ec3Var2 = cw3Var.m;
-                    if (ec3Var != null) {
-                        if (ec3Var != ec3Var2) {
-                            return false;
-                        }
-                    }
-                    ArrayList arrayList = this.o;
-                    ArrayList arrayList2 = cw3Var.o;
-                    if (arrayList == null ? arrayList2 == null : arrayList.equals(arrayList2)) {
-                        s2a s2aVar = this.n;
-                        s2a s2aVar2 = cw3Var.n;
-                        if (s2aVar != null) {
-                            if (s2aVar.equals(s2aVar2)) {
-                                return true;
+        char c = this.g[i2];
+        if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
+            switch (c) {
+                default:
+                    switch (c) {
+                        case j38.v0 /* 59 */:
+                        case j38.w0 /* 60 */:
+                        case j38.x0 /* 61 */:
+                        case j38.y0 /* 62 */:
+                            break;
+                        default:
+                            int a = a(i2);
+                            this.c++;
+                            if (a >= 128) {
+                                if (a < 192 || a > 247) {
+                                    return '?';
+                                }
+                                if (a <= 223) {
+                                    a &= 31;
+                                    i = 1;
+                                } else if (a <= 239) {
+                                    a &= 15;
+                                    i = 2;
+                                } else {
+                                    a &= 7;
+                                    i = 3;
+                                }
+                                for (int i4 = 0; i4 < i; i4++) {
+                                    int i5 = this.c;
+                                    int i6 = i5 + 1;
+                                    this.c = i6;
+                                    if (i6 == i3 || this.g[i6] != '\\') {
+                                        return '?';
+                                    }
+                                    int i7 = i5 + 2;
+                                    this.c = i7;
+                                    int a2 = a(i7);
+                                    this.c++;
+                                    if ((a2 & j38.V2) != 128) {
+                                        return '?';
+                                    }
+                                    a = (a << 6) + (a2 & 63);
+                                }
                             }
-                        } else if (s2aVar2 == null) {
-                            return true;
-                        }
+                            return (char) a;
                     }
-                }
+                case '*':
+                case '+':
+                case ',':
+                    return c;
             }
         }
-        return false;
+        return c;
     }
 
-    public final int hashCode() {
-        int i = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
-        String str = this.j;
-        int hashCode = (((((i + (str != null ? str.hashCode() : 0)) * 961) + this.k) * 31) + this.l) * 31;
-        ec3 ec3Var = this.m;
-        int hashCode2 = (hashCode + (ec3Var != null ? ec3Var.hashCode() : 0)) * 31;
-        s2a s2aVar = this.n;
-        int i2 = (hashCode2 + (s2aVar != null ? s2aVar.d : 0)) * 31;
-        ArrayList arrayList = this.o;
-        return i2 + (arrayList != null ? arrayList.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        char c;
+        char c2;
+        char c3;
+        while (true) {
+            i = this.c;
+            i2 = this.b;
+            if (i >= i2 || this.g[i] != ' ') {
+                break;
+            }
+            this.c = i + 1;
+        }
+        if (i == i2) {
+            return null;
+        }
+        this.d = i;
+        this.c = i + 1;
+        while (true) {
+            i3 = this.c;
+            if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
+                break;
+            }
+            this.c = i3 + 1;
+        }
+        String str = this.a;
+        if (i3 >= i2) {
+            w5c.h(y50.i("Unexpected end of DN: ", str));
+            return null;
+        }
+        this.e = i3;
+        if (this.g[i3] == ' ') {
+            while (true) {
+                i3 = this.c;
+                if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
+                    break;
+                }
+                this.c = i3 + 1;
+            }
+            if (this.g[i3] != '=' || i3 == i2) {
+                w5c.h(y50.i("Unexpected end of DN: ", str));
+                return null;
+            }
+        }
+        this.c = i3 + 1;
+        while (true) {
+            int i4 = this.c;
+            if (i4 >= i2 || this.g[i4] != ' ') {
+                break;
+            }
+            this.c = i4 + 1;
+        }
+        int i5 = this.e;
+        int i6 = this.d;
+        if (i5 - i6 > 4) {
+            char[] cArr = this.g;
+            if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
+                i6 += 4;
+                this.d = i6;
+            }
+        }
+        return new String(this.g, i6, i5 - i6);
     }
 }

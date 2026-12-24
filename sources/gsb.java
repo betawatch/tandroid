@@ -2,422 +2,351 @@
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Xml;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class gsb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gsb extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gsb(Activity activity) {
+        super(activity);
+        this.a = (byte) 5;
+        this.b = new v71(this);
     }
 
-    public gsb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
-    }
-
-    public static Object a(Object obj) {
-        return obj instanceof Activity ? obj : obj instanceof ContextWrapper ? a(((ContextWrapper) obj).getBaseContext()) : obj;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x003c, code lost:
-    
-        r15 = r2.a;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0043, code lost:
-    
-        if (r3 == r4) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0045, code lost:
-    
-        if (r3 != 3) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0047, code lost:
-    
-        r3 = r17.getName();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x004b, code lost:
-    
-        if (r10 == false) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0051, code lost:
-    
-        if (r3.equals(r11) == false) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0053, code lost:
-    
-        r8 = r17;
-        r10 = false;
-        r11 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x025b, code lost:
-    
-        r3 = r8.next();
-        r4 = 2;
-        r9 = r9;
-        r10 = r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005d, code lost:
-    
-        if (r3.equals("group") == false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005f, code lost:
-    
-        r2.b = 0;
-        r2.c = 0;
-        r2.d = 0;
-        r2.e = 0;
-        r2.f = true;
-        r2.g = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0073, code lost:
-    
-        if (r3.equals("item") == false) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0077, code lost:
-    
-        if (r2.h != false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0079, code lost:
-    
-        r3 = r2.z;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x007b, code lost:
-    
-        if (r3 == null) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0083, code lost:
-    
-        if (r3.a.hasSubMenu() == false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0085, code lost:
-    
-        r2.h = true;
-        r2.b(r15.addSubMenu(r2.b, r2.i, r2.j, r2.k).getItem());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x009b, code lost:
-    
-        r2.h = true;
-        r2.b(r15.add(r2.b, r2.i, r2.j, r2.k));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00b1, code lost:
-    
-        if (r3.equals("menu") == false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00b3, code lost:
-    
-        r8 = r17;
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x006b, code lost:
-    
-        r8 = r17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00b8, code lost:
-    
-        if (r10 == false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00bb, code lost:
-    
-        r3 = r17.getName();
-        r14 = r3.equals("group");
-        r8 = r16.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x00c6, code lost:
-    
-        if (r14 == false) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00c8, code lost:
-    
-        r3 = r8.obtainStyledAttributes(r18, wc9.p);
-        r2.b = r3.getResourceId(1, 0);
-        r2.c = r3.getInt(3, 0);
-        r2.d = r3.getInt(4, 0);
-        r2.e = r3.getInt(5, 0);
-        r2.f = r3.getBoolean(2, true);
-        r2.g = r3.getBoolean(0, true);
-        r3.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00fe, code lost:
-    
-        if (r3.equals("item") == false) goto L88;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0100, code lost:
-    
-        r3 = r8.obtainStyledAttributes(r18, wc9.q);
-        r2.i = r3.getResourceId(2, 0);
-        r2.j = (r3.getInt(5, r2.c) & (-65536)) | (r3.getInt(6, r2.d) & 65535);
-        r2.k = r3.getText(7);
-        r2.l = r3.getText(8);
-        r2.m = r3.getResourceId(0, 0);
-        r13 = r3.getString(9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013f, code lost:
-    
-        if (r13 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0141, code lost:
-    
-        r13 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0147, code lost:
-    
-        r2.n = r13;
-        r2.o = r3.getInt(16, org.telegram.tgnet.TLObject.FLAG_12);
-        r13 = r3.getString(10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0159, code lost:
-    
-        if (r13 != null) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x015b, code lost:
-    
-        r13 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0161, code lost:
-    
-        r2.p = r13;
-        r2.q = r3.getInt(20, org.telegram.tgnet.TLObject.FLAG_12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0171, code lost:
-    
-        if (r3.hasValue(11) == false) goto L58;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0173, code lost:
-    
-        r2.r = r3.getBoolean(11, false) ? 1 : 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x017e, code lost:
-    
-        r2.s = r3.getBoolean(3, false);
-        r2.t = r3.getBoolean(4, r2.f);
-        r2.u = r3.getBoolean(1, r2.g);
-        r2.v = r3.getInt(21, -1);
-        r2.y = r3.getString(12);
-        r2.w = r3.getResourceId(13, 0);
-        r2.x = r3.getString(15);
-        r4 = r3.getString(14);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x01bb, code lost:
-    
-        if (r4 == null) goto L62;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x01bd, code lost:
-    
-        r13 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x01c0, code lost:
-    
-        if (r13 == false) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x01c4, code lost:
-    
-        if (r2.w != 0) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x01c8, code lost:
-    
-        if (r2.x != null) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x01ca, code lost:
-    
-        r2.z = (u97) r2.a(r4, gsb.f, r16.b);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x01e3, code lost:
-    
-        r2.A = r3.getText(17);
-        r2.B = r3.getText(22);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x01f9, code lost:
-    
-        if (r3.hasValue(19) == false) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x01fb, code lost:
-    
-        r2.D = fu3.b(r3.getInt(19, -1), r2.D);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x0211, code lost:
-    
-        if (r3.hasValue(18) == false) goto L86;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x0217, code lost:
-    
-        if (r3.hasValue(18) == false) goto L84;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0219, code lost:
-    
-        r12 = r3.getResourceId(18, 0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x021d, code lost:
-    
-        if (r12 == 0) goto L84;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x021f, code lost:
-    
-        r8 = td.e(r8, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x0223, code lost:
-    
-        if (r8 != null) goto L85;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x0229, code lost:
-    
-        r2.C = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x022f, code lost:
-    
-        r3.recycle();
-        r2.h = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0225, code lost:
-    
-        r8 = r3.getColorStateList(18);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x022c, code lost:
-    
-        r2.C = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x0208, code lost:
-    
-        r2.D = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x01d7, code lost:
-    
-        if (r13 == false) goto L71;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0034, code lost:
-    
-        r9 = false;
-        r10 = false;
-        r11 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x01d9, code lost:
-    
-        android.util.Log.w("SupportMenuInflater", "Ignoring attribute 'actionProviderClass'. Action view already specified.");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:81:0x01e0, code lost:
-    
-        r2.z = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x01bf, code lost:
-    
-        r13 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x017a, code lost:
-    
-        r2.r = r2.e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x015d, code lost:
-    
-        r13 = r13.charAt(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x0143, code lost:
-    
-        r13 = r13.charAt(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:87:0x023a, code lost:
-    
-        if (r3.equals("menu") == false) goto L91;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x023c, code lost:
-    
-        r2.h = true;
-        r3 = r15.addSubMenu(r2.b, r2.i, r2.j, r2.k);
-        r2.b(r3.getItem());
-        r8 = r17;
-        b(r8, r18, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0038, code lost:
-    
-        if (r9 != false) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x0257, code lost:
-    
-        r8 = r17;
-        r11 = r3;
-        r10 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x0262, code lost:
-    
-        nm4.j("Unexpected end of document");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x0267, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:?, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x003a, code lost:
-    
-        if (r3 == 1) goto L99;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Menu menu) {
-        fsb fsbVar = new fsb(this, menu);
-        int eventType = xmlResourceParser.getEventType();
-        while (true) {
-            int i = 2;
-            if (eventType == 2) {
-                String name = xmlResourceParser.getName();
-                if (!name.equals("menu")) {
-                    nm4.j("Expecting menu, got ".concat(name));
-                    return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ksb ksbVar = (ksb) obj;
+                if (ksbVar.H <= 0.0f || ksbVar.s == null) {
+                    canvas2 = canvas;
+                } else {
+                    ksbVar.w.reset();
+                    float width = getWidth() / ksbVar.n.getWidth();
+                    ksbVar.w.postScale(width, width);
+                    ksbVar.r.setLocalMatrix(ksbVar.w);
+                    ksbVar.s.setAlpha((int) (ksbVar.H * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), ksbVar.s);
                 }
-                eventType = xmlResourceParser.next();
-            } else {
-                eventType = xmlResourceParser.next();
-                if (eventType == 1) {
+                super.dispatchDraw(canvas2);
+                break;
+            case 1:
+            default:
+                super.dispatchDraw(canvas);
+                break;
+            case 2:
+                izb izbVar = (izb) obj;
+                izbVar.c(canvas);
+                super.dispatchDraw(canvas);
+                float f = izbVar.j0.c;
+                float f2 = izbVar.i0.c;
+                float f3 = f / 2.0f;
+                float translationX = izbVar.e.getTranslationX() + (f2 - f3) + izbVar.e.getPaddingLeft();
+                float paddingTop = izbVar.e.getPaddingTop() + izbVar.e.getTop();
+                float min = Math.min(izbVar.e.getTranslationX() + f2 + f3 + izbVar.e.getPaddingLeft(), izbVar.getWidth() - izbVar.d.getPaddingRight());
+                float bottom = izbVar.e.getBottom();
+                float f4 = izbVar.a0.f(false, izbVar.e.canScrollHorizontally(-1) ? 1.0f : 0.0f);
+                if (f4 > 0.0f) {
+                    int i = (int) translationX;
+                    l8c.z4.setBounds(i, (int) paddingTop, cn.M(32.0f) + i, (int) bottom);
+                    l8c.z4.setAlpha((int) (f4 * 255.0f));
+                    l8c.z4.draw(canvas);
+                }
+                float f5 = izbVar.b0.f(false, izbVar.e.canScrollHorizontally(1) ? 1.0f : 0.0f);
+                if (f5 > 0.0f) {
+                    int i2 = (int) min;
+                    l8c.y4.setBounds(i2 - cn.M(32.0f), (int) paddingTop, i2, (int) bottom);
+                    l8c.y4.setAlpha((int) (f5 * 255.0f));
+                    l8c.y4.draw(canvas);
+                }
+                canvas.restore();
+                if (izbVar.V.c < 1.0f) {
+                    canvas.restore();
+                    canvas.restore();
                     break;
                 }
-            }
+                break;
         }
     }
 
-    @Override // android.view.MenuInflater
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof p97)) {
-            super.inflate(i, menu);
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
+                    return super.dispatchKeyEventPreIme(keyEvent);
+                }
+                ((ksb) this.b).onBackPressed();
+                return true;
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
         }
-        XmlResourceParser xmlResourceParser = null;
-        try {
-            try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
-            }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 5:
+                float a = ((v71) this.b).a(0.03f);
+                canvas.save();
+                canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+                super.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.draw(canvas);
+                break;
         }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        hx5 hx5Var;
+        hx5 hx5Var2;
+        a aVar2;
+        a aVar3;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 3:
+                boolean drawChild = super.drawChild(canvas, view, j);
+                hbc hbcVar = (hbc) obj;
+                aVar = ((e) hbcVar).actionBar;
+                if (view == aVar) {
+                    hx5Var = ((e) hbcVar).parentLayout;
+                    if (hx5Var != null) {
+                        hx5Var2 = ((e) hbcVar).parentLayout;
+                        aVar2 = ((e) hbcVar).actionBar;
+                        if (aVar2.getVisibility() == 0) {
+                            aVar3 = ((e) hbcVar).actionBar;
+                            i = aVar3.getMeasuredHeight();
+                        }
+                        ((ActionBarLayout) hx5Var2).o(canvas, j38.d4, i);
+                    }
+                }
+                return drawChild;
+            case 4:
+                qkc qkcVar = (qkc) obj;
+                if (view == qkcVar.e1 && qkcVar.isInPreviewMode()) {
+                    ((ActionBarLayout) qkcVar.getParentLayout()).o(canvas, (int) (qkcVar.a0 * 255.0f), (int) (qkcVar.e1.getY() + qkcVar.e1.getMeasuredHeight()));
+                }
+                return super.drawChild(canvas, view, j);
+            case 8:
+                if (!((oed) obj).a || view.getTag() == oed.r0) {
+                    return super.drawChild(canvas, view, j);
+                }
+                return false;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 7:
+                tvc tvcVar = (tvc) this.b;
+                int translationY = (int) ((tvcVar.p1 - tvcVar.u0) - getTranslationY());
+                Drawable drawable = tvcVar.k1;
+                drawable.setBounds(0, translationY, getMeasuredWidth(), getMeasuredHeight());
+                drawable.draw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 7:
+                tvc tvcVar = (tvc) obj;
+                if (motionEvent.getAction() != 0 || tvcVar.p1 == 0 || motionEvent.getY() >= tvcVar.p1) {
+                    return super.onInterceptTouchEvent(motionEvent);
+                }
+                tvcVar.dismiss();
+                return true;
+            case 8:
+                return ((oed) obj).a || super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        b36 b36Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                izb izbVar = (izb) obj;
+                setPadding(izbVar.n, izbVar.h == 0 ? cn.M(8.0f) : cn.M(6.66f), izbVar.n, izbVar.h == 0 ? cn.M(6.66f) : cn.M(8.0f));
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                hbc hbcVar = (hbc) obj;
+                aVar = ((e) hbcVar).actionBar;
+                measureChildWithMargins(aVar, i, 0, i2, 0);
+                aVar2 = ((e) hbcVar).actionBar;
+                int measuredHeight = aVar2.getMeasuredHeight();
+                aVar3 = ((e) hbcVar).actionBar;
+                if (aVar3.getVisibility() == 0) {
+                    size2 -= measuredHeight;
+                }
+                ((FrameLayout.LayoutParams) hbcVar.s0.getLayoutParams()).topMargin = measuredHeight;
+                hbcVar.s0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                measureChildWithMargins(hbcVar.u0, i, 0, i2, 0);
+                break;
+            case 4:
+            case 5:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 6:
+                usc uscVar = (usc) obj;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) uscVar.b.getLayoutParams();
+                int M = cn.M(16.0f);
+                b36Var = ((e) uscVar).mSystemInsets;
+                marginLayoutParams.bottomMargin = M + b36Var.d;
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 7:
+                return !((tvc) this.b).L && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onWindowFocusChanged(boolean z) {
+        switch (this.a) {
+            case 9:
+                super.onWindowFocusChanged(z);
+                if (z) {
+                    ((cid) this.b).r0(true);
+                    break;
+                }
+                break;
+            default:
+                super.onWindowFocusChanged(z);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        switch (this.a) {
+            case 5:
+                super.setPressed(z);
+                ((v71) this.b).c(z);
+                break;
+            default:
+                super.setPressed(z);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                svb svbVar = (svb) obj;
+                if (getTranslationY() != f && svbVar.g1 != null) {
+                    super.setTranslationY(f);
+                    svbVar.g1.y();
+                    break;
+                }
+                break;
+            case 7:
+                super.setTranslationY(f);
+                ((tvc) obj).A0();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                izb izbVar = (izb) this.b;
+                boolean z = getVisibility() == i;
+                super.setVisibility(i);
+                if (!z) {
+                    boolean z2 = i == 0;
+                    if (izbVar.e != null) {
+                        for (int i2 = 0; i2 < izbVar.e.getChildCount(); i2++) {
+                            fzb fzbVar = izbVar.e;
+                            if (z2) {
+                                hzb hzbVar = (hzb) fzbVar.getChildAt(i2);
+                                Drawable drawable = hzbVar.b;
+                                if (drawable instanceof rn) {
+                                    ((rn) drawable).b(hzbVar);
+                                }
+                                hzbVar.c = true;
+                            } else {
+                                hzb hzbVar2 = (hzb) fzbVar.getChildAt(i2);
+                                Drawable drawable2 = hzbVar2.b;
+                                if (drawable2 instanceof rn) {
+                                    ((rn) drawable2).o(hzbVar2);
+                                }
+                                hzbVar2.c = false;
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gsb(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,25 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vfa extends FrameLayout {
-    public final /* synthetic */ float a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vfa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bga b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vfa(Context context, float f) {
-        super(context);
-        this.a = f;
+    public /* synthetic */ vfa(bga bgaVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = bgaVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        bga bgaVar = this.b;
+        switch (b) {
+            case 0:
+                bgaVar.getMessagesController().k4(tL_encryptedChatDiscarded, false);
+                bgaVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
+            default:
+                bgaVar.getMessagesController().k4(tL_encryptedChatDiscarded, false);
+                bgaVar.getMessagesStorage().a2(tL_encryptedChatDiscarded);
+                bgaVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
+        }
     }
 }

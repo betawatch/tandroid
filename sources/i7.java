@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class i7 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -26,15 +26,15 @@ public final class i7 extends AnimatorListenerAdapter {
         ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                t7Var.G.setAlpha(0.0f);
+                t7Var.J.setAlpha(0.0f);
                 while (i < arrayList.size()) {
                     ((View) arrayList.get(i)).setAlpha(1.0f);
                     i++;
                 }
-                t7Var.G.setVisibility(8);
+                t7Var.J.setVisibility(8);
                 break;
             default:
-                t7Var.G.setAlpha(1.0f);
+                t7Var.J.setAlpha(1.0f);
                 while (i < arrayList.size()) {
                     ((View) arrayList.get(i)).setAlpha(0.0f);
                     i++;

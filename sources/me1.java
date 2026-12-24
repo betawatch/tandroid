@@ -1,31 +1,68 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class me1 extends c4 {
-    public static final Parcelable.Creator<me1> CREATOR = new uhe((byte) 10);
-    public ArrayList a;
-    public boolean b;
-    public boolean c;
-    public int d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class me1 extends bo0 {
+    public final /* synthetic */ byte s;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.h(parcel, 1, this.a);
-        boolean z = this.b;
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.c;
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        int i2 = this.d;
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        vcf.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ me1(int i, h8c h8cVar) {
+        super(i, h8cVar);
+        this.s = (byte) 2;
+    }
+
+    @Override // bo0, ao0
+    public final int B1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.B1();
+        }
+    }
+
+    @Override // bo0, ao0
+    public final int F0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.F0();
+        }
+    }
+
+    @Override // bo0
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override // bo0, ao0
+    public final int k0() {
+        switch (this.s) {
+            case 2:
+                return c() ? 117440511 : 285212672;
+            default:
+                return super.k0();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ me1(h8c h8cVar, int i, float f, byte b) {
+        super(f, i, h8cVar);
+        this.s = b;
     }
 }

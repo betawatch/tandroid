@@ -1,33 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class czf implements fzf {
-    public final fzf[] a;
-
-    public czf(fzf... fzfVarArr) {
-        this.a = fzfVarArr;
+public abstract class czf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = fzf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    wo6.j(dg9.m(i2, "negative size: "));
+                    return;
+                }
+                a = fzf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // fzf
-    public final uzf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            fzf fzfVar = this.a[i];
-            if (fzfVar.zzc(cls)) {
-                return fzfVar.zzb(cls);
-            }
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : fzf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        xhc.g("No factory is available for message type: ".concat(cls.getName()));
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return fzf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return fzf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        wo6.j(dg9.m(i2, "negative size: "));
         return null;
-    }
-
-    @Override // fzf
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
     }
 }

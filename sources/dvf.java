@@ -1,6 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class dvf {
+public final class dvf extends h7g {
+    private static final l7g zzb = new kwd((byte) 4);
+    private static final dvf zzd;
+    private int zze;
+    private wvf zzf;
+    private r0g zzg;
+    private p7g zzh = d9g.d;
+    private k7g zzi = i7g.d;
+
+    static {
+        dvf dvfVar = new dvf();
+        zzd = dvfVar;
+        h7g.e(dvf.class, dvfVar);
+    }
+
+    public static bvf l() {
+        return (bvf) zzd.j();
+    }
+
+    public static /* synthetic */ void m(dvf dvfVar, wvf wvfVar) {
+        dvfVar.zzf = wvfVar;
+        dvfVar.zze |= 1;
+    }
+
+    public static void n(dvf dvfVar, ArrayList arrayList) {
+        p7g p7gVar = dvfVar.zzi;
+        if (!((x5g) p7gVar).a) {
+            int size = p7gVar.size();
+            int i = size == 0 ? 10 : size << 1;
+            i7g i7gVar = (i7g) p7gVar;
+            if (i < i7gVar.c) {
+                qf8.d();
+                return;
+            }
+            dvfVar.zzi = new i7g(Arrays.copyOf(i7gVar.b, i), i7gVar.c, true);
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((i7g) dvfVar.zzi).zzh(((xtf) obj).a);
+        }
+    }
+
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new e9g(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", l0g.class, "zzi", cyf.H});
+        }
+        if (i2 == 3) {
+            return new dvf();
+        }
+        if (i2 == 4) {
+            return new bvf(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
+    }
 }

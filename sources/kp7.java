@@ -1,51 +1,148 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kp7 implements nn7 {
-    public final float a;
-    public final jp7 b;
-    public final jp7 c;
+public final /* synthetic */ class kp7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ e c;
 
-    public kp7(float f, jp7 jp7Var, jp7 jp7Var2) {
-        this.a = f;
-        this.b = jp7Var;
-        this.c = jp7Var2;
+    public /* synthetic */ kp7(int i, e eVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = eVar;
     }
 
-    @Override // nn7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // nn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kp7)) {
-            return false;
+    /* JADX WARN: Removed duplicated region for block: B:35:0x006d  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x00d0  */
+    /* JADX WARN: Type inference failed for: r7v1, types: [int] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        TLRPC.help_AppConfig help_appconfig;
+        NativeByteBuffer byteBufferValue;
+        SQLiteCursor sQLiteCursor2;
+        TLRPC.messages_AvailableEffects messages_availableeffects;
+        NativeByteBuffer byteBufferValue2;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor3 = null;
+        e eVar = this.c;
+        ?? r7 = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = et7.a0(r7).b;
+                        if (sQLiteDatabase != null) {
+                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data FROM app_config", new Object[0]);
+                            try {
+                                if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
+                                    help_appconfig = null;
+                                } else {
+                                    help_appconfig = TLRPC.help_AppConfig.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true);
+                                    byteBufferValue.reuse();
+                                }
+                                if (help_appconfig instanceof TLRPC.TL_help_appConfig) {
+                                    eVar.a(Long.valueOf(r2.hash), (TLRPC.TL_help_appConfig) help_appconfig);
+                                } else {
+                                    eVar.a(0L, null);
+                                }
+                                sQLiteCursor3 = sQLiteCursor;
+                            } catch (Exception e) {
+                                e = e;
+                                tk4.g(e, true);
+                                eVar.a(0L, null);
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor3 = r7;
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (sQLiteCursor3 != null) {
+                    }
+                    throw th;
+                }
+                break;
+            default:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase2 = et7.a0(r7).b;
+                        if (sQLiteDatabase2 != null) {
+                            sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data FROM effects", new Object[0]);
+                            try {
+                                if (!sQLiteCursor2.next() || (byteBufferValue2 = sQLiteCursor2.byteBufferValue(0)) == null) {
+                                    messages_availableeffects = null;
+                                } else {
+                                    messages_availableeffects = TLRPC.messages_AvailableEffects.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
+                                    byteBufferValue2.reuse();
+                                }
+                                if (messages_availableeffects instanceof TLRPC.TL_messages_availableEffects) {
+                                    eVar.a(Long.valueOf(r2.hash), (TLRPC.TL_messages_availableEffects) messages_availableeffects);
+                                } else {
+                                    eVar.a(0L, null);
+                                }
+                                sQLiteCursor3 = sQLiteCursor2;
+                            } catch (Exception e3) {
+                                e = e3;
+                                tk4.g(e, true);
+                                eVar.a(0L, null);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        sQLiteCursor3 = r7;
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e4) {
+                    e = e4;
+                    sQLiteCursor2 = null;
+                } catch (Throwable th4) {
+                    th = th4;
+                    if (sQLiteCursor3 != null) {
+                    }
+                    throw th;
+                }
+                break;
         }
-        kp7 kp7Var = (kp7) obj;
-        return Float.compare(this.a, kp7Var.a) == 0 && Objects.equals(this.b, kp7Var.b) && Objects.equals(this.c, kp7Var.c);
-    }
-
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        jp7 jp7Var = this.b;
-        int hashCode = (floatToIntBits + (jp7Var != null ? jp7Var.hashCode() : 0)) * 31;
-        jp7 jp7Var2 = this.c;
-        return hashCode + (jp7Var2 != null ? jp7Var2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override // nn7
-    public final void b(v07 v07Var) {
     }
 }

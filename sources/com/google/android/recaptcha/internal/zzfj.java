@@ -2,12 +2,12 @@ package com.google.android.recaptcha.internal;
 
 import android.app.Application;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zzfj implements yv4 {
+public final class zzfj implements a15 {
     public static final zzfj zza = new zzfj();
 
-    @Override // yv4
+    @Override // a15
     public final Object invoke() {
         int i = zzby.zza;
         Object zzb = zzbx.zza().zzb(735120228);

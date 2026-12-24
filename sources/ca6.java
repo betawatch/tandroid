@@ -1,61 +1,237 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.util.Base64;
+import android.util.JsonWriter;
+import java.io.Writer;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ca6 {
-    private static final /* synthetic */ ca6[] $VALUES;
-    public static final aa6 Companion;
-    public static final ca6 ON_ANY;
-    public static final ca6 ON_CREATE;
-    public static final ca6 ON_DESTROY;
-    public static final ca6 ON_PAUSE;
-    public static final ca6 ON_RESUME;
-    public static final ca6 ON_START;
-    public static final ca6 ON_STOP;
+public final class ca6 implements z68, uyc {
+    public final boolean a = true;
+    public final JsonWriter b;
+    public final HashMap c;
+    public final HashMap d;
+    public final t96 e;
+    public final boolean f;
 
-    static {
-        ca6 ca6Var = new ca6("ON_CREATE", 0);
-        ON_CREATE = ca6Var;
-        ca6 ca6Var2 = new ca6("ON_START", 1);
-        ON_START = ca6Var2;
-        ca6 ca6Var3 = new ca6("ON_RESUME", 2);
-        ON_RESUME = ca6Var3;
-        ca6 ca6Var4 = new ca6("ON_PAUSE", 3);
-        ON_PAUSE = ca6Var4;
-        ca6 ca6Var5 = new ca6("ON_STOP", 4);
-        ON_STOP = ca6Var5;
-        ca6 ca6Var6 = new ca6("ON_DESTROY", 5);
-        ON_DESTROY = ca6Var6;
-        ca6 ca6Var7 = new ca6("ON_ANY", 6);
-        ON_ANY = ca6Var7;
-        $VALUES = new ca6[]{ca6Var, ca6Var2, ca6Var3, ca6Var4, ca6Var5, ca6Var6, ca6Var7};
-        Companion = new aa6();
+    public ca6(Writer writer, HashMap hashMap, HashMap hashMap2, t96 t96Var, boolean z) {
+        this.b = new JsonWriter(writer);
+        this.c = hashMap;
+        this.d = hashMap2;
+        this.e = t96Var;
+        this.f = z;
     }
 
-    public static ca6 valueOf(String str) {
-        return (ca6) Enum.valueOf(ca6.class, str);
+    @Override // z68
+    public final z68 a(jj4 jj4Var, Object obj) {
+        i(obj, jj4Var.a);
+        return this;
     }
 
-    public static ca6[] values() {
-        return (ca6[]) $VALUES.clone();
+    @Override // uyc
+    public final uyc b(String str) {
+        j();
+        this.b.value(str);
+        return this;
     }
 
-    public final da6 a() {
-        switch (ba6.a[ordinal()]) {
-            case 1:
-            case 2:
-                return da6.c;
-            case 3:
-            case 4:
-                return da6.d;
-            case 5:
-                return da6.e;
-            case 6:
-                return da6.a;
-            default:
-                throw new IllegalArgumentException(this + " has no target state");
+    @Override // uyc
+    public final uyc c(boolean z) {
+        j();
+        this.b.value(z);
+        return this;
+    }
+
+    @Override // z68
+    public final z68 d(jj4 jj4Var, boolean z) {
+        String str = jj4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(z);
+        return this;
+    }
+
+    @Override // z68
+    public final z68 e(jj4 jj4Var, int i) {
+        String str = jj4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(i);
+        return this;
+    }
+
+    @Override // z68
+    public final z68 f(jj4 jj4Var, double d) {
+        String str = jj4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(d);
+        return this;
+    }
+
+    @Override // z68
+    public final z68 g(jj4 jj4Var, long j) {
+        String str = jj4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(j);
+        return this;
+    }
+
+    public final ca6 h(Object obj) {
+        JsonWriter jsonWriter = this.b;
+        if (obj == null) {
+            jsonWriter.nullValue();
+            return this;
         }
+        if (obj instanceof Number) {
+            jsonWriter.value((Number) obj);
+            return this;
+        }
+        int i = 0;
+        if (!obj.getClass().isArray()) {
+            if (obj instanceof Collection) {
+                jsonWriter.beginArray();
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    h(it.next());
+                }
+                jsonWriter.endArray();
+                return this;
+            }
+            if (obj instanceof Map) {
+                jsonWriter.beginObject();
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    Object key = entry.getKey();
+                    try {
+                        i(entry.getValue(), (String) key);
+                    } catch (ClassCastException e) {
+                        throw new sa4(String.format("Only String keys are currently supported in maps, got %s of type %s instead.", key, key.getClass()), e);
+                    }
+                }
+                jsonWriter.endObject();
+                return this;
+            }
+            y68 y68Var = (y68) this.c.get(obj.getClass());
+            if (y68Var != null) {
+                jsonWriter.beginObject();
+                y68Var.a(obj, this);
+                jsonWriter.endObject();
+                return this;
+            }
+            tyc tycVar = (tyc) this.d.get(obj.getClass());
+            if (tycVar != null) {
+                tycVar.a(obj, this);
+                return this;
+            }
+            if (!(obj instanceof Enum)) {
+                jsonWriter.beginObject();
+                this.e.a(obj, this);
+                throw null;
+            }
+            if (obj instanceof j68) {
+                int a = ((j68) obj).a();
+                j();
+                jsonWriter.value(a);
+                return this;
+            }
+            String name = ((Enum) obj).name();
+            j();
+            jsonWriter.value(name);
+            return this;
+        }
+        if (obj instanceof byte[]) {
+            j();
+            jsonWriter.value(Base64.encodeToString((byte[]) obj, 2));
+            return this;
+        }
+        jsonWriter.beginArray();
+        if (obj instanceof int[]) {
+            int length = ((int[]) obj).length;
+            while (i < length) {
+                jsonWriter.value(r7[i]);
+                i++;
+            }
+        } else if (obj instanceof long[]) {
+            long[] jArr = (long[]) obj;
+            int length2 = jArr.length;
+            while (i < length2) {
+                long j = jArr[i];
+                j();
+                jsonWriter.value(j);
+                i++;
+            }
+        } else if (obj instanceof double[]) {
+            double[] dArr = (double[]) obj;
+            int length3 = dArr.length;
+            while (i < length3) {
+                jsonWriter.value(dArr[i]);
+                i++;
+            }
+        } else if (obj instanceof boolean[]) {
+            boolean[] zArr = (boolean[]) obj;
+            int length4 = zArr.length;
+            while (i < length4) {
+                jsonWriter.value(zArr[i]);
+                i++;
+            }
+        } else if (obj instanceof Number[]) {
+            Number[] numberArr = (Number[]) obj;
+            int length5 = numberArr.length;
+            while (i < length5) {
+                h(numberArr[i]);
+                i++;
+            }
+        } else {
+            Object[] objArr = (Object[]) obj;
+            int length6 = objArr.length;
+            while (i < length6) {
+                h(objArr[i]);
+                i++;
+            }
+        }
+        jsonWriter.endArray();
+        return this;
+    }
+
+    public final ca6 i(Object obj, String str) {
+        boolean z = this.f;
+        JsonWriter jsonWriter = this.b;
+        if (z) {
+            if (obj == null) {
+                return this;
+            }
+            j();
+            jsonWriter.name(str);
+            h(obj);
+            return this;
+        }
+        j();
+        jsonWriter.name(str);
+        if (obj == null) {
+            jsonWriter.nullValue();
+            return this;
+        }
+        h(obj);
+        return this;
+    }
+
+    public final void j() {
+        if (this.a) {
+            return;
+        }
+        w5c.h("Parent context used since this context was created. Cannot use this context anymore.");
     }
 }

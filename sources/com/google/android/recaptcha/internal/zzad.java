@@ -1,14 +1,14 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzad implements zzar {
-    private final l96 zza;
+    private final mf6 zza;
     private boolean zzb;
 
     public zzad() {
         int i = zzby.zza;
-        this.zza = r6f.b(zzac.zza);
+        this.zza = ngf.b(zzac.zza);
         this.zzb = true;
     }
 
@@ -22,30 +22,30 @@ public final class zzad implements zzar {
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzc(String str, nz2 nz2Var) {
-        return zzam.zza(this, str, nz2Var);
+    public final /* synthetic */ Object zzc(String str, x13 x13Var) {
+        return zzam.zza(this, str, x13Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzd(zzxp zzxpVar, nz2 nz2Var) {
+    public final /* synthetic */ Object zzd(zzxp zzxpVar, x13 x13Var) {
         Object zzd;
-        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), nz2Var);
+        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), x13Var);
         return zzd;
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zze(String str, nz2 nz2Var) {
+    public final Object zze(String str, x13 x13Var) {
         return new zzhg(new zzaa(this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zzf(zzxp zzxpVar, nz2 nz2Var) {
+    public final Object zzf(zzxp zzxpVar, x13 x13Var) {
         return new zzhg(new zzab(zzxpVar, this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzg(Exception exc, nz2 nz2Var) {
-        return zzam.zzd(this, exc, nz2Var);
+    public final /* synthetic */ Object zzg(Exception exc, x13 x13Var) {
+        return zzam.zzd(this, exc, x13Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar

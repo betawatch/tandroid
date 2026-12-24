@@ -1,57 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v24 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h54 b;
+public final class v24 implements Runnable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ y24 c;
 
-    public /* synthetic */ v24(h54 h54Var, byte b) {
-        this.a = b;
-        this.b = h54Var;
+    public v24(y24 y24Var, int i, int i2) {
+        this.c = y24Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        h54 h54Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                a34 a34Var = h54Var.x.R.H0;
-                if (!a34Var.G) {
-                    a34Var.d(true);
-                    Utilities.B(new v24(h54Var, (byte) 1), new g54(h54Var, b2));
+        eg2 eg2Var;
+        yx1 yx1Var;
+        y24 y24Var = this.c;
+        vt1 vt1Var = y24Var.L;
+        if (y24Var.n) {
+            int i = 0;
+            while (true) {
+                if (i >= vt1Var.getChildCount()) {
+                    eg2Var = null;
                     break;
                 }
-                break;
-            default:
-                ArrayList arrayList = h54Var.r;
-                ArrayList arrayList2 = h54Var.h;
-                i54 i54Var = h54Var.x;
-                n54 n54Var = i54Var.R;
-                if (i54Var.N == h54Var.b) {
-                    arrayList2.remove(arrayList);
-                    i54Var.F = h54Var.c;
-                    i54Var.G = h54Var.d;
-                    i54Var.H = h54Var.e;
-                    i54Var.I = h54Var.f;
-                    i54Var.J = arrayList2;
-                    i54Var.K = h54Var.n;
-                    i54Var.L = new ArrayList(arrayList);
-                    n54Var.H0.d(false);
-                    gi9 adapter = n54Var.E0.getAdapter();
-                    i54 i54Var2 = n54Var.A0;
-                    if (adapter != i54Var2) {
-                        n54Var.E0.setAdapter(i54Var2);
+                View childAt = vt1Var.getChildAt(i);
+                if (childAt instanceof eg2) {
+                    eg2Var = (eg2) childAt;
+                    String c2 = eg2Var.getMessageObject().c2();
+                    if (c2 == null) {
+                        c2 = eg2Var.getMessageObject().k.message;
                     }
-                    i54Var.f();
-                    break;
+                    if (eg2Var.getPhotoImage().D() && c2 != null && eg2Var.getMessageObject().i1() == this.a) {
+                        break;
+                    }
                 }
-                break;
+                i++;
+            }
+            if (eg2Var == null || (yx1Var = y24Var.a) == null) {
+                return;
+            }
+            yx1Var.pb(eg2Var);
+            String c22 = eg2Var.getMessageObject().c2();
+            if (!n44.a(c22) && !"🍑".equals(c22) && !"⚰".equals(c22) && !eg2Var.getMessageObject().h4() && !eg2Var.getMessageObject().P2()) {
+                try {
+                    eg2Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            y24Var.n(eg2Var, this.b, false, true);
         }
     }
 }

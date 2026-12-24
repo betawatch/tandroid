@@ -1,45 +1,101 @@
 // default package
 
-import android.view.View;
-import android.widget.RelativeLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PopupNotificationActivity;
+import android.media.MediaExtractor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.camera.Size;
+import org.telegram.ui.Components.AnimatedFileNative;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class nt8 extends RelativeLayout {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final class nt8 implements Runnable {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ PhotoViewer d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nt8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
-        super(popupNotificationActivity2);
-        this.a = popupNotificationActivity;
+    public nt8(PhotoViewer photoViewer, String str, long j, int i) {
+        this.d = photoViewer;
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTag() instanceof String) {
-                int left = childAt.getLeft();
-                PopupNotificationActivity popupNotificationActivity = this.a;
-                childAt.layout(left, bm.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.d.H8 == this) {
+            int B = MediaController.B(this.a);
+            int[] iArr = new int[11];
+            AnimatedFileNative.d(this.a, iArr, this.b);
+            boolean z = false;
+            this.d.u8 = (iArr[0] == 0 || ((iArr[10] != 0) && iArr[9] == 0)) ? false : true;
+            PhotoViewer photoViewer = this.d;
+            if (B == -1) {
+                B = iArr[3];
             }
-        }
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
-        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getTag() instanceof String) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - bm.M(3.0f), TLObject.FLAG_30));
+            photoViewer.q8 = B;
+            photoViewer.r8 = B;
+            if (this.d.u8) {
+                PhotoViewer photoViewer2 = this.d;
+                int i = iArr[1];
+                photoViewer2.m8 = i;
+                photoViewer2.o8 = i;
+                PhotoViewer photoViewer3 = this.d;
+                int i2 = iArr[2];
+                photoViewer3.n8 = i2;
+                photoViewer3.p8 = i2;
+                PhotoViewer photoViewer4 = this.d;
+                int max = Math.max(photoViewer4.m8, this.d.n8);
+                if (max > 1280) {
+                    photoViewer4.j8 = 4;
+                } else if (max > 854) {
+                    photoViewer4.j8 = 3;
+                } else if (max > 640) {
+                    photoViewer4.j8 = 2;
+                } else {
+                    photoViewer4.j8 = 1;
+                }
+                PhotoViewer photoViewer5 = this.d;
+                int i3 = this.c;
+                if (i3 == -1) {
+                    i3 = photoViewer5.F1();
+                }
+                photoViewer5.i8 = i3;
+                PhotoViewer photoViewer6 = this.d;
+                if (photoViewer6.q8 != 0 && photoViewer6.g2 != 1) {
+                    Size i4 = photoViewer6.i();
+                    if (i4.getWidth() == photoViewer6.m8 && i4.getHeight() == photoViewer6.n8) {
+                        MediaController.q(i4.getWidth(), i4.getHeight(), photoViewer6.r8, false);
+                    } else {
+                        MediaController.q(i4.getWidth(), i4.getHeight(), MediaController.O(photoViewer6.n8, photoViewer6.m8, photoViewer6.r8, i4.getHeight(), i4.getWidth()), false);
+                    }
+                }
+                PhotoViewer photoViewer7 = this.d;
+                String str = this.a;
+                MediaExtractor mediaExtractor = new MediaExtractor();
+                try {
+                    try {
+                        mediaExtractor.setDataSource(str);
+                        int r = MediaController.r(mediaExtractor, false);
+                        if (r >= 0) {
+                            if (mediaExtractor.getTrackFormat(r).getString("mime").equals("video/avc")) {
+                                z = true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                    }
+                    mediaExtractor.release();
+                    photoViewer7.v8 = z;
+                } catch (Throwable th) {
+                    mediaExtractor.release();
+                    throw th;
+                }
             }
+            if (this.d.H8 != this) {
+                return;
+            }
+            cn.g3(new r98(this, this, iArr, (byte) 17));
         }
     }
 }

@@ -1,76 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
-import android.os.CancellationSignal;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class xl4 {
-    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, wl4 wl4Var) {
-        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, wl4Var, null);
+public final class xl4 extends y13 {
+    public yl4 a;
+    public Object b;
+    public Object c;
+    public jm4 d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ yl4 f;
+    public int h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xl4(yl4 yl4Var, y13 y13Var) {
+        super(y13Var);
+        this.f = yl4Var;
     }
 
-    public static FingerprintManager.CryptoObject b(Object obj) {
-        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
-    }
-
-    public static FingerprintManager c(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i == 23) {
-            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
-        }
-        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
-            return null;
-        }
-        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
-    }
-
-    public static boolean d(Object obj) {
-        return ((FingerprintManager) obj).hasEnrolledFingerprints();
-    }
-
-    public static boolean e(Object obj) {
-        return ((FingerprintManager) obj).isHardwareDetected();
-    }
-
-    public static ue3 f(Object obj) {
-        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
-        if (cryptoObject == null) {
-            return null;
-        }
-        if (cryptoObject.getCipher() != null) {
-            return new ue3(cryptoObject.getCipher());
-        }
-        if (cryptoObject.getSignature() != null) {
-            return new ue3(cryptoObject.getSignature());
-        }
-        if (cryptoObject.getMac() != null) {
-            return new ue3(cryptoObject.getMac());
-        }
-        return null;
-    }
-
-    public static FingerprintManager.CryptoObject g(ue3 ue3Var) {
-        if (ue3Var == null) {
-            return null;
-        }
-        Mac mac = (Mac) ue3Var.d;
-        Signature signature = (Signature) ue3Var.b;
-        Cipher cipher = (Cipher) ue3Var.c;
-        if (cipher != null) {
-            return new FingerprintManager.CryptoObject(cipher);
-        }
-        if (signature != null) {
-            return new FingerprintManager.CryptoObject(signature);
-        }
-        if (mac != null) {
-            return new FingerprintManager.CryptoObject(mac);
-        }
-        return null;
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.b(null, this);
     }
 }

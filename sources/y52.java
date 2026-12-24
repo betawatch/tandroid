@@ -1,66 +1,111 @@
 // default package
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class y52 extends si9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c62 b;
+public final class y52 extends o42 {
+    public ew M;
+    public int N;
+    public w52 O;
+    public i11 P;
+    public byte Q;
+    public oy2 R;
 
-    public /* synthetic */ y52(c62 c62Var, byte b) {
-        this.a = b;
-        this.b = c62Var;
-    }
-
-    @Override // si9
-    public final void a(RecyclerView recyclerView, int i) {
-        lh9 lh9Var;
-        byte b = this.a;
-        c62 c62Var = this.b;
-        switch (b) {
-            case 0:
-                cv cvVar = c62Var.g0;
-                u22 u22Var = c62Var.d;
-                boolean z = i != 0;
-                c62Var.c0 = z;
-                if (!z && c62Var.a0 != null) {
-                    c62Var.a0 = null;
-                }
-                if (i == 0) {
-                    int q0 = u22Var.q0();
-                    int i2 = u22Var.s;
-                    if (((u22Var.f3.b[0] - i2) - q0) + i2 < u22Var.N0() && (lh9Var = (lh9) cvVar.N(0)) != null) {
-                        View view = lh9Var.a;
-                        if (view.getTop() > 0) {
-                            cvVar.C0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (i == 1 && c62Var.u0 && c62Var.v0) {
-                    u22 u22Var2 = c62Var.d;
-                    u22Var2.j(u22Var2.getCurrentFocus());
-                    break;
-                }
-                break;
+    @Override // o42
+    public final void M(int i, int i2) {
+        ew ewVar = this.M;
+        i11 i11Var = this.P;
+        a52 a52Var = this.d;
+        if (a52Var.m()) {
+            this.Q = (byte) 4;
+        } else if (a52Var.o()) {
+            this.Q = (byte) 4;
+        } else {
+            this.Q = (byte) 3;
+        }
+        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = a52Var.N0();
+        int M = ((i - cn.M(12.0f)) - cn.M(10.0f)) / this.Q;
+        if (this.N != M) {
+            this.N = M;
+            i11Var.f();
+        }
+        this.O.x1(Math.max(1, ((this.Q - 1) * cn.M(5.0f)) + (M * this.Q)));
+        ((ArrayList) i11Var.e).size();
+        a52Var.N0();
+        int M2 = (a52Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - cn.M(52.0f);
+        if (M2 < 0) {
+            M2 = 0;
+        }
+        if (ewVar.getPaddingTop() != M2) {
+            ewVar.setPadding(cn.M(6.0f), M2, cn.M(6.0f), cn.M(48.0f));
         }
     }
 
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                c62 c62Var = this.b;
-                c62Var.x0();
-                if (c62Var.a0 != null) {
-                    c62Var.b0 += i2;
-                }
-                c62Var.d.q1(c62Var, i2);
-                break;
+    @Override // o42
+    public final void T(o42 o42Var) {
+        try {
+            this.d.k2.getTitleTextView().setBuildFullLayout(true);
+        } catch (Exception unused) {
         }
+        setHeaderTitle(xo6.M0(2131745216, null));
+        this.O.g1(0, 0);
+    }
+
+    @Override // o42
+    public final void V() {
+        this.M.E0(0);
+    }
+
+    @Override // o42
+    public int getCurrentItemTop() {
+        ew ewVar = this.M;
+        if (ewVar.getChildCount() <= 0) {
+            ewVar.setTopGlowOffset(ewVar.getPaddingTop());
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = ewVar.getChildAt(0);
+        eo9 eo9Var = (eo9) ewVar.J(childAt);
+        int top = childAt.getTop();
+        int M = cn.M(7.0f);
+        if (top < cn.M(7.0f) || eo9Var == null || eo9Var.b() != 0) {
+            top = M;
+        }
+        ewVar.setTopGlowOffset(top);
+        return top;
+    }
+
+    @Override // o42
+    public int getFirstOffset() {
+        return cn.M(56.0f) + getListTopPadding();
+    }
+
+    @Override // o42
+    public int getListTopPadding() {
+        return this.M.getPaddingTop();
+    }
+
+    @Override // o42
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.M);
+    }
+
+    @Override // o42
+    public final int r() {
+        return 1;
+    }
+
+    public void setDelegate(oy2 oy2Var) {
+        this.R = oy2Var;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
+        invalidate();
     }
 }

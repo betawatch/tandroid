@@ -1,45 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ra0 extends k23 {
-    public final sa0 a;
-    public final String b;
-    public final String c;
-    public final long d;
+public final class ra0 {
+    public final int a;
+    public final long b;
 
-    public ra0(sa0 sa0Var, String str, String str2, long j) {
-        this.a = sa0Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+    public ra0(int i, long j) {
+        if (i == 0) {
+            uod.j("Null status");
+            throw null;
+        }
+        this.a = i;
+        this.b = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof k23)) {
+        if (!(obj instanceof ra0)) {
             return false;
         }
-        ra0 ra0Var = (ra0) ((k23) obj);
-        return this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b) && this.c.equals(ra0Var.c) && this.d == ra0Var.d;
+        ra0 ra0Var = (ra0) obj;
+        return j19.c(this.a, ra0Var.a) && this.b == ra0Var.b;
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        int F = (j19.F(this.a) ^ 1000003) * 1000003;
+        long j = this.b;
+        return F ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
-        sb.append(this.a);
-        sb.append(", parameterKey=");
-        sb.append(this.b);
-        sb.append(", parameterValue=");
-        sb.append(this.c);
-        sb.append(", templateVersion=");
-        return j47.p(sb, this.d, "}");
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
+        sb.append(", nextRequestWaitMillis=");
+        return yz6.p(sb, this.b, "}");
     }
 }

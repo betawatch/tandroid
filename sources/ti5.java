@@ -1,79 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ti5 extends RadialProgressView {
-    public final /* synthetic */ byte O = 2;
-    public final Paint P;
-    public final /* synthetic */ Object Q;
+public final /* synthetic */ class ti5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ti5(xi5 xi5Var, Context context) {
-        super(context, null);
-        this.Q = xi5Var;
-        Paint paint = new Paint(1);
-        this.P = paint;
-        paint.setColor(1426063360);
+    public /* synthetic */ ti5(xo6 xo6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = xo6Var;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.O;
-        Object obj = this.Q;
-        Paint paint = this.P;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                xi5 xi5Var = (xi5) obj;
-                mf0 mf0Var = xi5Var.b;
-                if (mf0Var.getImageReceiver().D() && mf0Var.getAlpha() > 0.0f) {
-                    paint.setAlpha((int) (mf0Var.getAlpha() * mf0Var.getImageReceiver().i1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                xi5Var.y.setProgressColor(fp2.p(-1, (int) (mf0Var.getAlpha() * mf0Var.getImageReceiver().i1 * 255.0f)));
-                super.onDraw(canvas);
+                cn.g3(new mv1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
                 break;
             case 1:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                z09 z09Var = profileActivity.f0;
-                if (z09Var != null && z09Var.getImageReceiver().D()) {
-                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                xo6 xo6Var = (xo6) obj;
+                if (tLObject instanceof Vector) {
+                    cn.g3(new mv1((Object) xo6Var, tLObject, this.b, this.c, (byte) 7));
+                    break;
                 }
-                super.onDraw(canvas);
                 break;
             default:
-                bna bnaVar = (bna) obj;
-                mf0 mf0Var2 = bnaVar.H;
-                if (mf0Var2 != null && mf0Var2.getImageReceiver().D()) {
-                    paint.setAlpha((int) (bnaVar.H.getImageReceiver().i1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ti5(bna bnaVar, Context context) {
-        super(context, null);
-        this.Q = bnaVar;
-        Paint paint = new Paint(1);
-        this.P = paint;
-        paint.setColor(1426063360);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ti5(ProfileActivity profileActivity, Context context) {
-        super(context, null);
-        this.Q = profileActivity;
-        Paint paint = new Paint(1);
-        this.P = paint;
-        paint.setColor(1426063360);
+    public /* synthetic */ ti5(f38 f38Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = f38Var;
+        this.c = i;
+        this.b = z;
     }
 }

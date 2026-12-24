@@ -1,38 +1,28 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class qla {
-    public static final String b;
-    public static final String c;
-    public final rla a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class qla extends gtc {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        q07.a("media3.session");
-        String str = spc.a;
-        b = "0";
-        c = "1";
+        gtc.h(new qla());
     }
 
-    public qla(int i, String str, c77 c77Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new rla(i, str, c77Var, bundle, token);
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        rla rlaVar = (rla) view;
+        rlaVar.setUser((TLRPC.User) htcVar.H);
+        rlaVar.c(htcVar.e, false);
+        rlaVar.setDivider(z);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qla) {
-            return this.a.equals(((qla) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new rla(context, true, false, h8cVar, false);
     }
 }

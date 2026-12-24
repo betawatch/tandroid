@@ -1,26 +1,19 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class to {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final ro b = new ro("alpha", (byte) 0);
-    public static final pn c;
-    public static final ro d;
-    public static final ro e;
-    public static final pn f;
-    public static final pn g;
-    public static final pn h;
+public final class to extends Paint {
+    public final h8c a;
+    public final gn b;
 
-    static {
-        new ro("color", (byte) 1);
-        c = new pn("currentAlpha", (byte) 1);
-        d = new ro("alpha", (byte) 2);
-        e = new ro("alpha", (byte) 3);
-        f = new pn("animationProgress", (byte) 2);
-        g = new pn("animationValue", (byte) 3);
-        h = new pn("clipProgress", (byte) 4);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public to(View view, h8c h8cVar) {
+        super(3);
+        m93 m93Var = m93.h;
+        this.a = h8cVar;
+        this.b = new gn(view, 320L, m93Var);
     }
 }

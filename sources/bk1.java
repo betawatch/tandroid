@@ -1,86 +1,35 @@
 // default package
 
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_toggleUsername;
-import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_premium_getBoostsStatus;
+import org.telegram.tlgen.TLMethod_premium_getMyBoosts;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bk1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class bk1 {
+    public final pq7 a;
+    public final ConnectionsManager b;
 
-    public /* synthetic */ bk1(hz3 hz3Var, boolean z, TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = hz3Var;
-        this.b = z;
-        this.d = tLMethod_messages_getInlineBotResults;
-        this.e = str;
+    public bk1(int i) {
+        this.a = pq7.v1(i);
+        this.b = ConnectionsManager.getInstance(i);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                bm.g3(new kha((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
-                break;
-            case 1:
-                bm.g3(new oi7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
-                break;
-            case 2:
-                bm.g3(new kha((qb2) obj3, (TLMethod_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
-                break;
-            case 3:
-                bm.g3(new kha((y33) obj3, tLObject, (l61) obj, this.b, (HashSet) obj2, tL_error));
-                break;
-            case 4:
-                bm.g3(new oi7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
-                break;
-            case 5:
-                bm.g3(new oi7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
-                break;
-            case 6:
-                bm.g3(new oi7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
-                break;
-            default:
-                bm.g3(new kha((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 14));
-                break;
-        }
+    public final void a(long j, kyc kycVar) {
+        TLMethod_premium_getBoostsStatus tLMethod_premium_getBoostsStatus = new TLMethod_premium_getBoostsStatus();
+        tLMethod_premium_getBoostsStatus.peer = this.a.m1(j);
+        this.b.sendRequest(tLMethod_premium_getBoostsStatus, new yj1(kycVar, (byte) 0));
     }
 
-    public /* synthetic */ bk1(o6b o6bVar, hb5 hb5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = o6bVar;
-        this.e = hb5Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-    }
-
-    public /* synthetic */ bk1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
-    }
-
-    public /* synthetic */ bk1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    public final void b(long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, kyc kycVar) {
+        ak1 ak1Var = new ak1();
+        pq7 pq7Var = this.a;
+        pq7Var.B1(j);
+        ak1Var.j = j;
+        ak1Var.k = pq7Var.N0(Long.valueOf(-j));
+        se seVar = new se(ak1Var, tL_premium_boostsStatus, kycVar, (byte) 7);
+        x0 x0Var = new x0(ak1Var, kycVar, (byte) 15);
+        ConnectionsManager.getInstance(hwc.w0).sendRequest(new TLMethod_premium_getMyBoosts(), new eq0((kyc) x0Var, pq7.v1(hwc.w0), (kyc) seVar, (byte) 1));
     }
 }

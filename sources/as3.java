@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class as3 implements Runnable {
-    public final boolean a;
-    public final ut5 b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public as3(int i, ut5 ut5Var) {
-        this.a = i;
-        this.b = ut5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
-    }
+public final class as3 {
+    public TLObject a;
+    public int b;
+    public CharSequence c;
 }

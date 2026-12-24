@@ -1,27 +1,6 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class stc extends jp2 {
-    public final /* synthetic */ ttc E;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public stc(ttc ttcVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.E = ttcVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        ttc ttcVar = this.E;
-        boolean z = ttcVar.n;
-        float f = ttcVar.R;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
-        } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public @interface stc {
 }

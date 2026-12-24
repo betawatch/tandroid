@@ -1,42 +1,21 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class jqf implements Iterator {
-    public Map.Entry a;
-    public final /* synthetic */ Iterator b;
+public final class jqf implements y68 {
+    public static final jqf a = new jqf();
+    public static final jj4 b = new jj4("width", y50.o(xyb.p(xae.class, new s8e(1))));
+    public static final jj4 c = new jj4("height", y50.o(xyb.p(xae.class, new s8e(2))));
+    public static final jj4 d = new jj4("startX", y50.o(xyb.p(xae.class, new s8e(3))));
+    public static final jj4 e = new jj4("startY", y50.o(xyb.p(xae.class, new s8e(4))));
 
-    public jqf(ajf ajfVar, Iterator it) {
-        this.b = it;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Map.Entry entry = this.a;
-        if (!(entry != null)) {
-            cub.b("no calls to next() since the last call to remove()");
-            return;
-        }
-        Collection collection = (Collection) entry.getValue();
-        this.b.remove();
-        collection.size();
-        collection.clear();
-        this.a = null;
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        x4g x4gVar = (x4g) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, x4gVar.a);
+        z68Var.a(c, x4gVar.b);
+        z68Var.a(d, x4gVar.c);
+        z68Var.a(e, x4gVar.d);
     }
 }

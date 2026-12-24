@@ -1,125 +1,277 @@
 // default package
 
-import j$.util.Objects;
-import java.io.EOFException;
-import java.util.Arrays;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class qo5 implements wec {
-    public static final is4 f;
-    public static final is4 g;
-    public final wec a;
-    public final is4 b;
-    public is4 c;
-    public byte[] d;
-    public int e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class qo5 extends al1 {
+    public tk1 D0;
+    public float E0;
+    public boolean F0;
 
-    static {
-        hs4 hs4Var = new hs4();
-        hs4Var.s = yn7.n("application/id3");
-        f = new is4(hs4Var);
-        hs4 hs4Var2 = new hs4();
-        hs4Var2.s = yn7.n("application/x-emsg");
-        g = new is4(hs4Var2);
+    public qo5(long j) {
+        super(j);
+        this.d = true;
     }
 
-    public qo5(wec wecVar, int i) {
-        this.a = wecVar;
-        if (i == 1) {
-            this.b = f;
+    @Override // al1
+    public final void H0() {
+        G0();
+        uo9 uo9Var = this.Q;
+        if (uo9Var != null) {
+            uo9Var.setBackgroundColor(getThemedColor(l8c.U6));
+        }
+        FrameLayout frameLayout = this.S;
+        if (frameLayout == null || !(frameLayout.getBackground() instanceof sr2)) {
+            return;
+        }
+        Drawable drawable = ((sr2) this.S.getBackground()).a;
+        if (drawable instanceof ColorDrawable) {
+            ((ColorDrawable) drawable).setColor(l8c.u0(l8c.X5, this.resourceProvider));
+            this.S.invalidate();
+        }
+    }
+
+    @Override // al1
+    public final void J0() {
+        ew ewVar = new ew(this, getParentActivity(), this.resourceProvider, (byte) 24);
+        this.Q = ewVar;
+        ewVar.setOnScrollListener(new bt2(this, (byte) 19));
+        this.Q.setSections(true);
+    }
+
+    @Override // al1
+    public final int L0() {
+        return getMessagesController().r4.n2.f();
+    }
+
+    @Override // al1
+    public final int M0() {
+        return 2131749080;
+    }
+
+    @Override // al1
+    public final int N0() {
+        return 2131749082;
+    }
+
+    @Override // al1
+    public final int Q0() {
+        return 2131749078;
+    }
+
+    @Override // al1
+    public final int R0() {
+        return getMessagesController().r4.r2.f();
+    }
+
+    @Override // al1
+    public final int S0() {
+        return 2131749079;
+    }
+
+    @Override // al1
+    public final int T0() {
+        return getMessagesController().r4.s2.f();
+    }
+
+    @Override // al1
+    public final int U0() {
+        return 4;
+    }
+
+    @Override // al1
+    public final int V0() {
+        return getMessagesController().r4.t2.f();
+    }
+
+    @Override // al1
+    public final int W0() {
+        return 2131749043;
+    }
+
+    @Override // al1
+    public final int X0() {
+        return 2131749037;
+    }
+
+    @Override // al1
+    public final int Y0() {
+        return 2131749038;
+    }
+
+    @Override // al1
+    public final int Z0() {
+        return 2131749023;
+    }
+
+    @Override // al1
+    public final int a1() {
+        return getMessagesController().r4.q2.f();
+    }
+
+    @Override // al1
+    public final int b1() {
+        return 2131749024;
+    }
+
+    @Override // al1, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        View createView = super.createView(context);
+        o1(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setTitle("");
+        ((ViewGroup) createView).addView(this.actionBar);
+        createView.getViewTreeObserver().addOnGlobalLayoutListener(new oo5(this, (FrameLayout) createView));
+        return createView;
+    }
+
+    @Override // al1
+    public final boolean d1() {
+        return hh2.c0(getMessagesController().N0(Long.valueOf(-this.a)));
+    }
+
+    @Override // al1, f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        super.didReceivedNotification(i, i2, objArr);
+        if (i == j38.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
+            q1();
+        }
+    }
+
+    @Override // al1
+    public final void i1(final int i) {
+        if (this.c == null || this.F0) {
+            return;
+        }
+        this.F0 = true;
+        pq7.v1(this.currentAccount).H0().b(this.a, this.c, new kyc() { // from class: no5
+            @Override // kyc
+            public final void a(Object obj) {
+                qo5.this.w1(i, (ak1) obj);
+            }
+        });
+    }
+
+    @Override // al1
+    public final void m1(boolean z) {
+        super.m1(z);
+        tk1 tk1Var = this.D0;
+        if (tk1Var != null) {
+            TextView textView = tk1Var.d;
+            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.c;
+            textView.setText(cn.W2(xo6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
+        }
+    }
+
+    @Override // al1
+    public final void o1(boolean z) {
+        super.o1(z);
+        this.actionBar.setBackgroundColor(0);
+        sr2 sr2Var = new sr2(new ColorDrawable(l8c.u0(l8c.X5, this.resourceProvider)), l8c.Y0(getParentActivity(), R.drawable.greydivider_bottom, l8c.V6), 0, 0);
+        sr2Var.x = true;
+        this.S.setBackground(sr2Var);
+        this.Q.setBackgroundColor(getThemedColor(l8c.U6));
+        tk1 tk1Var = this.D0;
+        if (tk1Var == null || z) {
+            return;
+        }
+        tk1Var.a.b(this.currentAccount, this.s, false);
+        this.D0.b.b(this.s, false);
+        this.D0.updateColors();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        tk1 tk1Var = this.D0;
+        if (tk1Var != null) {
+            tk1Var.a();
+        }
+    }
+
+    @Override // al1, org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        j38.f(this.currentAccount).b(this, j38.V);
+        return super.onFragmentCreate();
+    }
+
+    @Override // al1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        j38.f(this.currentAccount).n(this, j38.V);
+    }
+
+    @Override // al1
+    public final void r1() {
+        nk1 nk1Var;
+        nk1 nk1Var2;
+        this.d0 = 0;
+        this.e0 = true;
+        this.f0 = 2;
+        this.V = 4;
+        this.g0 = 3;
+        if (this.x != 0 || this.s >= 0) {
+            boolean z = this.i0 >= 0;
+            this.V = 5;
+            this.i0 = 4;
+            if (!z && (nk1Var = this.R) != null) {
+                nk1Var.i(4);
+                this.R.g(this.g0);
+                this.Q.B0(0);
+            }
         } else {
-            if (i != 3) {
-                vi6.i(nu9.k(i, "Unknown metadataType: "));
-                throw null;
+            int i = this.i0;
+            this.i0 = -1;
+            if (i >= 0 && (nk1Var2 = this.R) != null) {
+                nk1Var2.s(i);
+                this.R.g(this.g0);
             }
-            this.b = g;
         }
-        this.d = new byte[0];
-        this.e = 0;
-    }
-
-    @Override // wec
-    public final void a(long j, int i, int i2, int i3, vec vecVar) {
-        this.c.getClass();
-        int i4 = this.e - i3;
-        m88 m88Var = new m88(Arrays.copyOfRange(this.d, i4 - i2, i4));
-        byte[] bArr = this.d;
-        System.arraycopy(bArr, i4, bArr, 0, i3);
-        this.e = i3;
-        String str = this.c.t;
-        is4 is4Var = this.b;
-        String str2 = is4Var.t;
-        String str3 = is4Var.t;
-        if (!Objects.equals(str, str2)) {
-            if (!"application/x-emsg".equals(this.c.t)) {
-                rtd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
-                return;
-            }
-            b84 c = qs.c(m88Var);
-            is4 a = c.a();
-            if (a == null || !Objects.equals(str3, a.t)) {
-                rtd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + c.a());
-                return;
-            }
-            byte[] c2 = c.c();
-            c2.getClass();
-            m88Var = new m88(c2);
+        int i2 = this.V;
+        this.h0 = i2;
+        this.l0 = i2 + 1;
+        this.m0 = i2 + 2;
+        this.j0 = i2 + 3;
+        this.V = i2 + 5;
+        this.k0 = i2 + 4;
+        TLRPC.ChatFull O0 = getMessagesController().O0(-this.a);
+        if (O0 == null || !O0.can_set_stickers) {
+            this.n0 = -1;
+            this.o0 = -1;
+        } else {
+            int i3 = this.V;
+            this.n0 = i3;
+            this.V = i3 + 2;
+            this.o0 = i3 + 1;
         }
-        int a2 = m88Var.a();
-        wec wecVar = this.a;
-        wecVar.e(a2, m88Var);
-        wecVar.a(j, i, a2, 0, vecVar);
+        int i4 = this.V;
+        this.W = i4;
+        this.a0 = i4 + 1;
+        this.b0 = i4 + 2;
+        this.V = i4 + 4;
+        this.c0 = i4 + 3;
     }
 
-    @Override // wec
-    public final void b(m88 m88Var, int i, int i2) {
-        int i3 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i3) {
-            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
-            this.d = bArr;
+    public final void w1(int i, ak1 ak1Var) {
+        if (ak1Var == null || getParentActivity() == null) {
+            this.F0 = false;
+            return;
         }
-        m88Var.k(this.e, i, bArr);
-        this.e += i;
-    }
-
-    @Override // wec
-    public final int c(p93 p93Var, int i, boolean z) {
-        int i2 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i2) {
-            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
-            this.d = bArr;
-        }
-        int read = p93Var.read(bArr, this.e, i);
-        if (read != -1) {
-            this.e += read;
-            return read;
-        }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // wec
-    public final /* synthetic */ void e(int i, m88 m88Var) {
-        m0c.b(this, m88Var, i);
-    }
-
-    @Override // wec
-    public final int f(p93 p93Var, int i, boolean z) {
-        return c(p93Var, i, z);
-    }
-
-    @Override // wec
-    public final void g(is4 is4Var) {
-        this.c = is4Var;
-        this.a.g(this.b);
-    }
-
-    @Override // wec
-    public final void d(long j) {
+        po5 po5Var = new po5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
+        po5Var.n1(ak1Var);
+        po5Var.m1(this.c, true);
+        po5Var.o1(this.a);
+        po5Var.show();
     }
 }

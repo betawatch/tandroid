@@ -1,104 +1,56 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.TextPaint;
-import android.view.MotionEvent;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class j63 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-    public String f;
-    public final TextPaint h;
-    public float n;
-    public final RectF r;
-    public float s;
-    public i63 w;
+public final class j63 extends k11 {
+    public final FrameLayout R1;
+    public final f81 S1;
+    public final f81 T1;
+    public final ArrayList U1;
+    public final HashSet V1;
+    public boolean W1;
+    public suc X1;
 
-    public j63(Context context) {
-        super(context);
-        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint.Style style = Paint.Style.FILL;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint.setAlpha(xw7.d4);
-        final byte b = 1;
-        paint.setAntiAlias(true);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setStyle(style);
-        paint2.setColor(-11420173);
-        paint2.setAlpha(xw7.d4);
-        paint2.setAntiAlias(true);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.msg_photo_flip);
-        imageView.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        final byte b2 = 0;
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: h63
-            public final /* synthetic */ j63 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                j63 j63Var = this.b;
-                switch (b3) {
-                    case 0:
-                        i63 i63Var = j63Var.w;
-                        if (i63Var != null) {
-                            j63Var.setMirrored(i63Var.a());
-                            break;
-                        }
-                        break;
-                    case 1:
-                        i63 i63Var2 = j63Var.w;
-                        if (i63Var2 != null) {
-                            i63Var2.b();
-                            break;
-                        }
-                        break;
-                    default:
-                        i63 i63Var3 = j63Var.w;
-                        if (i63Var3 != null) {
-                            j63Var.setRotated(i63Var3.d());
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        imageView.setOnLongClickListener(new yt(this, (byte) 3));
-        imageView.setContentDescription(wi6.M0(2131754835, null));
-        addView(imageView, o6f.e(70, 64, 19));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(R.drawable.msg_photo_cropfix);
-        imageView2.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
-        imageView2.setScaleType(scaleType);
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: h63
+    public j63(Activity activity, HashSet hashSet) {
+        super((Context) activity, (e) null, false, false, (h8c) new cb3());
+        ArrayList arrayList = new ArrayList();
+        this.U1 = arrayList;
+        HashSet hashSet2 = new HashSet();
+        this.V1 = hashSet2;
+        arrayList.addAll(hashSet);
+        hashSet2.addAll(hashSet);
+        H(l8c.b5);
+        final byte b = 0;
+        this.r = false;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.R1 = frameLayout;
+        final byte b2 = 1;
+        LinearLayout m = rl4.m(activity, 1);
+        frameLayout.addView(m, mgf.e(-1, -1, j38.D1));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageResource(R.drawable.ic_close_white);
+        imageView.setColorFilter(new PorterDuffColorFilter(-8090220, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, mgf.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
+        anf.a(imageView);
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: i63
             public final /* synthetic */ j63 b;
 
             {
@@ -111,39 +63,96 @@ public final class j63 extends FrameLayout {
                 j63 j63Var = this.b;
                 switch (b3) {
                     case 0:
-                        i63 i63Var = j63Var.w;
-                        if (i63Var != null) {
-                            j63Var.setMirrored(i63Var.a());
-                            break;
-                        }
+                        j63Var.dismiss();
                         break;
                     case 1:
-                        i63 i63Var2 = j63Var.w;
-                        if (i63Var2 != null) {
-                            i63Var2.b();
-                            break;
-                        }
+                        j63Var.U0(false);
                         break;
                     default:
-                        i63 i63Var3 = j63Var.w;
-                        if (i63Var3 != null) {
-                            j63Var.setRotated(i63Var3.d());
-                            break;
-                        }
+                        j63Var.U0(true);
                         break;
                 }
             }
         });
-        imageView2.setVisibility(8);
-        imageView2.setContentDescription(wi6.M0(2131754918, null));
-        addView(imageView2, o6f.e(70, 64, 19));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(R.drawable.msg_photo_rotate);
-        imageView3.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
-        imageView3.setScaleType(scaleType);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        int M = cn.M(80.0f);
+        int i = l8c.xi;
+        ShapeDrawable I = l8c.I(M, l8c.u0(i, this.K0));
+        j9c M2 = n9c.M(i);
+        h8c h8cVar = this.K0;
+        frameLayout2.setBackground(I);
+        n9c.j(frameLayout2, I, M2, null, h8cVar);
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.filled_calls_users);
+        frameLayout2.addView(imageView2, mgf.e(56, 56, 17));
+        m.addView(frameLayout2, mgf.t(80, 80, 1, 2, 21, 2, 13));
+        int i2 = l8c.A6;
+        vj6 a = lpf.a(activity, 20.0f, i2, true, this.K0);
+        a.setText(xo6.M0(2131749122, null));
+        a.setGravity(17);
+        m.addView(a, mgf.t(-1, -2, 1, 2, 0, 2, 4));
+        vj6 a2 = lpf.a(activity, 14.0f, i2, false, this.K0);
+        a2.setText(cn.W2(xo6.M0(2131749123, null)));
+        a2.setGravity(17);
+        a2.setMaxWidth(ws5.a(a2.getText(), a2.getPaint()));
+        m.addView(a2, mgf.t(-1, -2, 1, 2, 0, 2, 23));
+        suc sucVar = this.X1;
+        if (sucVar != null) {
+            sucVar.O(false);
+        }
+        th3 th3Var = new th3();
+        th3Var.m = false;
+        th3Var.C = false;
+        th3Var.o(m93.h);
+        th3Var.n(350L);
+        this.m1.setItemAnimator(th3Var);
+        this.m1.setOnItemClickListener(new wq2(this, (byte) 7));
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        LinearLayout m2 = rl4.m(activity, 0);
+        m2.setPadding(cn.M(14.0f) + this.v0, cn.M(14.0f), cn.M(14.0f) + this.v0, cn.M(14.0f));
+        frameLayout3.addView(m2, mgf.e(-1, -2, 87));
+        f81 f81Var = new f81(this.K0, activity, true);
+        this.S1 = f81Var;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "x  ");
+        spannableStringBuilder.setSpan(new pr2(R.drawable.profile_phone, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) xo6.M0(2131749120, null));
+        f81Var.i(spannableStringBuilder, false, true);
+        m2.addView(f81Var, mgf.q(-1, 48, 1.0f, j38.D1, 0, 0, 6, 0));
+        f81Var.setOnClickListener(new View.OnClickListener(this) { // from class: i63
+            public final /* synthetic */ j63 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                j63 j63Var = this.b;
+                switch (b3) {
+                    case 0:
+                        j63Var.dismiss();
+                        break;
+                    case 1:
+                        j63Var.U0(false);
+                        break;
+                    default:
+                        j63Var.U0(true);
+                        break;
+                }
+            }
+        });
+        f81 f81Var2 = new f81(this.K0, activity, true);
+        this.T1 = f81Var2;
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "x  ");
+        spannableStringBuilder2.setSpan(new pr2(R.drawable.profile_video, 0), 0, 1, 33);
+        spannableStringBuilder2.append((CharSequence) xo6.M0(2131749121, null));
+        f81Var2.i(spannableStringBuilder2, false, true);
+        m2.addView(f81Var2, mgf.q(-1, 48, 1.0f, j38.D1, 6, 0, 0, 0));
         final byte b3 = 2;
-        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: h63
+        f81Var2.setOnClickListener(new View.OnClickListener(this) { // from class: i63
             public final /* synthetic */ j63 b;
 
             {
@@ -156,186 +165,46 @@ public final class j63 extends FrameLayout {
                 j63 j63Var = this.b;
                 switch (b32) {
                     case 0:
-                        i63 i63Var = j63Var.w;
-                        if (i63Var != null) {
-                            j63Var.setMirrored(i63Var.a());
-                            break;
-                        }
+                        j63Var.dismiss();
                         break;
                     case 1:
-                        i63 i63Var2 = j63Var.w;
-                        if (i63Var2 != null) {
-                            i63Var2.b();
-                            break;
-                        }
+                        j63Var.U0(false);
                         break;
                     default:
-                        i63 i63Var3 = j63Var.w;
-                        if (i63Var3 != null) {
-                            j63Var.setRotated(i63Var3.d());
-                            break;
-                        }
+                        j63Var.U0(true);
                         break;
                 }
             }
         });
-        imageView3.setContentDescription(wi6.M0(2131754778, null));
-        addView(imageView3, o6f.e(70, 64, 21));
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(bm.M(14.0f));
-        setWillNotDraw(false);
-        b(0.0f);
+        this.b.addView(frameLayout3, mgf.e(-1, -2, 87));
+        uo9 uo9Var = this.m1;
+        int i3 = this.v0;
+        uo9Var.setPadding(i3, 0, i3, cn.M(76.0f));
     }
 
-    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
-        int M;
-        int i4;
-        int M2 = (int) ((i2 / 2.0f) - bm.M(70.0f));
-        int cos = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
-        float abs = Math.abs(r8) / M2;
-        int min = Math.min(xw7.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
-        if (z) {
-            paint = this.b;
+    @Override // k11
+    public final to9 C0(uo9 uo9Var) {
+        suc sucVar = new suc(uo9Var, getContext(), this.a, 0, true, new pc2(this, (byte) 14), this.K0);
+        this.X1 = sucVar;
+        return sucVar;
+    }
+
+    @Override // k11
+    public final CharSequence F0() {
+        return xo6.M0(2131749122, null);
+    }
+
+    public final void U0(boolean z) {
+        if (this.W1) {
+            return;
         }
-        Paint paint2 = paint;
-        paint2.setAlpha(min);
-        if (z) {
-            M = bm.M(16.0f);
-            i4 = 4;
-        } else {
-            M = bm.M(12.0f);
-            i4 = 2;
-        }
-        int i5 = i4 / 2;
-        canvas.drawRect(cos - i5, (i3 - M) / 2, cos + i5, (i3 + M) / 2, paint2);
-    }
-
-    public final void b(float f) {
-        this.n = f;
-        if (Math.abs(f) < 0.099d) {
-            f = Math.abs(f);
-        }
-        this.f = String.format("%.1fº", Float.valueOf(f));
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public float getRotation() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        float f = ((-this.n) * 2.0f) % 5.0f;
-        int floor = (int) Math.floor(r0 / 5.0f);
-        int i = 0;
-        while (true) {
-            Paint paint = this.b;
-            if (i >= 16) {
-                j63 j63Var = this;
-                Canvas canvas2 = canvas;
-                paint.setAlpha(xw7.d4);
-                float M = (width - bm.M(2.5f)) / 2;
-                RectF rectF = j63Var.r;
-                rectF.left = M;
-                rectF.top = vu8.E(22.0f, height, 2);
-                rectF.right = (bm.M(2.5f) + width) / 2;
-                rectF.bottom = (bm.M(22.0f) + height) / 2;
-                canvas2.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), paint);
-                String str = j63Var.f;
-                TextPaint textPaint = j63Var.h;
-                canvas2.drawText(j63Var.f, (width - textPaint.measureText(str)) / 2.0f, bm.M(14.0f), textPaint);
-                return;
-            }
-            Paint paint2 = this.a;
-            j63 j63Var2 = this;
-            Canvas canvas3 = canvas;
-            j63Var2.a(canvas3, i, f, width, height, i == floor || (i == 0 && floor == -1), (i < floor || (i == 0 && f < 0.0f)) ? paint : paint2);
-            int i2 = i;
-            if (i2 != 0) {
-                int i3 = -i2;
-                j63Var2.a(canvas3, i3, f, width, height, i3 == floor + 1, i3 > floor ? paint : paint2);
-            }
-            i = i2 + 1;
-            this = j63Var2;
-            canvas = canvas3;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), bm.M(400.0f)), TLObject.FLAG_30), i2);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        if (actionMasked == 0) {
-            this.s = x;
-            i63 i63Var = this.w;
-            if (i63Var != null) {
-                i63Var.e();
-                return true;
-            }
-        } else {
-            if (actionMasked == 1 || actionMasked == 3) {
-                i63 i63Var2 = this.w;
-                if (i63Var2 != null) {
-                    i63Var2.c();
-                }
-                bm.k2(String.format("%.1f°", Float.valueOf(this.n)));
-                return true;
-            }
-            if (actionMasked == 2) {
-                float f = m0c.f(this.n, (float) ((((this.s - x) / bm.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
-                if (Build.VERSION.SDK_INT >= 27) {
-                    try {
-                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
-                            performHapticFeedback(3, 1);
-                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
-                            bm.b4(this);
-                        }
-                    } catch (Exception unused) {
-                    }
-                }
-                if (Math.abs(f - this.n) > 0.001d) {
-                    if (Math.abs(f) < 0.05d) {
-                        f = 0.0f;
-                    }
-                    b(f);
-                    i63 i63Var3 = this.w;
-                    if (i63Var3 != null) {
-                        i63Var3.f(this.n);
-                    }
-                    this.s = x;
-                }
-            }
-        }
-        return true;
-    }
-
-    public void setAspectLock(boolean z) {
-        this.c.setColorFilter(z ? new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY) : null);
-    }
-
-    public void setListener(i63 i63Var) {
-        this.w = i63Var;
-    }
-
-    public void setMirrored(boolean z) {
-        this.e.setColorFilter(z ? new PorterDuffColorFilter(p0c.v0(null, p0c.ig, false), PorterDuff.Mode.MULTIPLY) : null);
-    }
-
-    public void setRotated(boolean z) {
-        this.d.setColorFilter(z ? new PorterDuffColorFilter(p0c.v0(null, p0c.ig, false), PorterDuff.Mode.MULTIPLY) : null);
-    }
-
-    public void setFreeform(boolean z) {
+        this.W1 = true;
+        f81 f81Var = z ? this.T1 : this.S1;
+        f81Var.setLoading(true);
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(this.V1);
+        TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
+        tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_phone_createConferenceCall, new zl1((Object) this, (Object) f81Var, z, (Object) hashSet, (byte) 3));
     }
 }

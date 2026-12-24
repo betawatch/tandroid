@@ -1,52 +1,25 @@
 // default package
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class f2 extends h2 {
-    public static final Logger f;
-    public static final /* synthetic */ gm3 h;
-    public ByteBuffer e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class f2 extends y13 {
+    public gaa a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ r39 c;
+    public int d;
 
-    static {
-        pb4 pb4Var = new pb4(f2.class, "AbstractDescriptorBox.java");
-        pb4Var.e(pb4Var.d("getData", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "java.nio.ByteBuffer"));
-        pb4Var.e(pb4Var.d("getDescriptor", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.BaseDescriptor"));
-        pb4Var.e(pb4Var.d("getDescriptorAsString", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "java.lang.String"));
-        pb4Var.e(pb4Var.d("setDescriptor", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.BaseDescriptor", "descriptor", "void"));
-        h = pb4Var.e(pb4Var.d("setData", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "java.nio.ByteBuffer", "data", "void"));
-        f = Logger.getLogger(f2.class.getName());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f2(r39 r39Var, x13 x13Var) {
+        super(x13Var);
+        this.c = r39Var;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        Logger logger = f;
-        f(byteBuffer);
-        this.e = byteBuffer.slice();
-        byteBuffer.position(byteBuffer.remaining() + byteBuffer.position());
-        try {
-            this.e.rewind();
-            l08.a(-1, this.e);
-        } catch (IOException e) {
-            logger.log(Level.WARNING, "Error parsing ObjectDescriptor", (Throwable) e);
-        } catch (IndexOutOfBoundsException e2) {
-            logger.log(Level.WARNING, "Error parsing ObjectDescriptor", (Throwable) e2);
-        }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        this.e.rewind();
-        byteBuffer.put(this.e);
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return this.e.limit() + 4;
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.e(null, this);
     }
 }

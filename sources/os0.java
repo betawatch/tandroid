@@ -1,44 +1,54 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class os0 extends sz0 {
-    public final int O1;
-    public final String P1;
-    public jmc Q1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class os0 implements dyc {
+    public final /* synthetic */ byte a;
 
-    public os0(e eVar, String str, ah2 ah2Var) {
-        super(eVar, true, false, eVar.getResourceProvider());
-        new FrameLayout(getContext());
-        new ImageView(getContext());
-        this.O1 = eVar.getCurrentAccount();
-        this.P1 = str;
-        S0();
-        this.q1 = 0.6f;
-        this.t1 = true;
-        this.u1 = true;
-        F();
-        P0();
-        bi9 bi9Var = this.j1;
-        int i = this.s0;
-        bi9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new l0(this, ah2Var, (byte) 3));
+    public /* synthetic */ os0(byte b) {
+        this.a = b;
     }
 
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(bi9Var, getContext(), this.O1, 0, false, new wq0(this, (byte) 1), this.H0);
-        this.Q1 = jmcVar;
-        jmcVar.r = false;
-        return jmcVar;
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList n = hqc.n();
+                int size = n.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj3 = n.get(i);
+                    i++;
+                    int i2 = eu0.b;
+                    htc M = htc.M(eu0.class);
+                    M.H = (zpc) obj3;
+                    arrayList.add(M);
+                }
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                Boolean bool = (Boolean) obj;
+                HashSet<Long> hashSet = (HashSet) obj2;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // sz0
-    public final CharSequence F0() {
-        return this.P1;
+    public /* synthetic */ os0(Object obj, byte b) {
+        this.a = b;
     }
 }

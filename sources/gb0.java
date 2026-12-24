@@ -1,57 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.List;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class gb0 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public ib0 g;
+    public hc0 h;
+    public gc0 i;
+    public lb0 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public gb0(String str, String str2, String str3) {
-        if (str == null) {
-            hed.e("Null crashlyticsInstallId");
-            throw null;
+    public final hb0 a() {
+        String str;
+        String str2;
+        ib0 ib0Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (ib0Var = this.g) != null) {
+            return new hb0(str, str2, this.c, this.d, this.e, this.f, ib0Var, this.h, this.i, this.j, this.k, this.l);
         }
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        if (obj instanceof gb0) {
-            gb0 gb0Var = (gb0) obj;
-            if (this.a.equals(gb0Var.a)) {
-                String str = gb0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = gb0Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
-                }
-            }
+        if (this.b == null) {
+            sb.append(" identifier");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        String str2 = this.c;
-        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
-        sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
-        sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return o40.l(sb, this.c, "}");
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 }

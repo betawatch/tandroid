@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface agf {
-    boolean a(Object obj);
+public final class agf implements y68 {
+    public static final agf a = new agf();
 
-    void b(Object obj);
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
-
-    void d(q6f q6fVar, q6f q6fVar2);
-
-    boolean e(q6f q6fVar, q6f q6fVar2);
-
-    int f(q6f q6fVar);
-
-    void g(Object obj, dgd dgdVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

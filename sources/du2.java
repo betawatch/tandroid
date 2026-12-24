@@ -1,43 +1,72 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class du2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
+public final class du2 extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ eu2 d;
 
-    public /* synthetic */ du2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public du2(eu2 eu2Var, int i) {
+        super((byte) 0, false);
+        this.d = eu2Var;
+        Object obj = eu2.w;
+        this.b = eu2Var.g(i);
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                break;
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        eu2 eu2Var = this.d;
+        if (i == -1 || i >= eu2Var.size() || !pjf.a(obj, eu2Var.g(this.c))) {
+            Object obj2 = eu2.w;
+            this.c = eu2Var.f(obj);
         }
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        eu2 eu2Var = this.d;
+        Map d = eu2Var.d();
+        if (d != null) {
+            return d.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        return eu2Var.l(i);
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        eu2 eu2Var = this.d;
+        Map d = eu2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            eu2Var.put(obj2, obj);
+            return null;
+        }
+        Object l = eu2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = eu2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
     }
 }

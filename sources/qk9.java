@@ -1,44 +1,79 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qk9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+public final class qk9 implements Parcelable {
+    public static final Parcelable.Creator<qk9> CREATOR = new wa7((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public qk9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public qk9(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    public static RemoteInput[] a(qk9[] qk9VarArr) {
-        if (qk9VarArr == null) {
-            return null;
+    public static qk9 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new qk9(6, f);
         }
-        RemoteInput[] remoteInputArr = new RemoteInput[qk9VarArr.length];
-        for (int i = 0; i < qk9VarArr.length; i++) {
-            qk9 qk9Var = qk9VarArr[i];
-            qk9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(qk9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(qk9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = qk9Var.c.iterator();
-                while (it.hasNext()) {
-                    q10.j(addExtras, (String) it.next());
-                }
+        j3e.d("Rating", "Invalid percentage-based rating value");
+        return null;
+    }
+
+    public static qk9 d(float f, int i) {
+        float f2;
+        if (i == 3) {
+            f2 = 3.0f;
+        } else if (i == 4) {
+            f2 = 4.0f;
+        } else {
+            if (i != 5) {
+                j3e.d("Rating", "Invalid rating style (" + i + ") for a star rating");
+                return null;
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                td.t(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
+            f2 = 5.0f;
         }
-        return remoteInputArr;
+        if (f >= 0.0f && f <= f2) {
+            return new qk9(i, f);
+        }
+        j3e.d("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        return this.b >= 0.0f;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

@@ -1,47 +1,41 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d62 implements dw2 {
-    public final /* synthetic */ byte a;
+public final class d62 {
+    public final int a;
+    public final long b;
 
-    public /* synthetic */ d62(byte b) {
-        this.a = b;
+    public d62(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // dw2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                boolean z = ChatAttachAlertPhotoLayout.Q1;
-                if (view instanceof li8) {
-                    li8 li8Var = (li8) view;
-                    li8Var.g(li8Var.getPhotoEntry() != null && li8Var.getPhotoEntry().M, Float.valueOf(250.0f));
-                    li8Var.setHighQuality(li8Var.getPhotoEntry() != null && li8Var.getPhotoEntry().c());
-                    li8Var.j(li8Var.getPhotoEntry() != null ? li8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.S1.size() > 1);
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof j7a) {
-                    ((j7a) view2).a(false, true);
-                    break;
-                }
-                break;
-            default:
-                View view3 = (View) obj;
-                if (view3 instanceof j7a) {
-                    ((j7a) view3).a(false, true);
-                    break;
-                }
-                break;
+    public static d62 a(Object obj) {
+        if (obj instanceof g03) {
+            return new d62(2, ((g03) obj).a);
         }
+        if (obj instanceof TLRPC.User) {
+            return new d62(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || d62.class != obj.getClass()) {
+            return false;
+        }
+        d62 d62Var = (d62) obj;
+        return this.b == d62Var.b && this.a == d62Var.a;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(j19.b(this.a), Long.valueOf(this.b));
     }
 }

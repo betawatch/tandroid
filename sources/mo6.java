@@ -1,32 +1,38 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mo6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xo6 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mo6 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ po6 b;
-
-    public /* synthetic */ mo6(po6 po6Var) {
-        this.b = po6Var;
+    public /* synthetic */ mo6(xo6 xo6Var, int i, byte b) {
+        this.a = b;
+        this.b = xo6Var;
+        this.c = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        po6 po6Var = this.b;
+        int i = this.c;
+        xo6 xo6Var = this.b;
         switch (b) {
             case 0:
-                po6Var.a();
+                xo6Var.P = false;
+                xo6Var.j(i);
+                break;
+            case 1:
+                xo6Var.P = false;
+                xo6Var.j(i);
+                break;
+            case 2:
+                xo6Var.Z0(i, null, true, null);
                 break;
             default:
-                po6Var.a();
+                xo6Var.Z0(i, null, true, null);
                 break;
         }
-    }
-
-    public /* synthetic */ mo6(po6 po6Var, en4 en4Var) {
-        this.b = po6Var;
     }
 }

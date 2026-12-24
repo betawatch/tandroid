@@ -1,20 +1,57 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class g1e {
-    public static final g1e a;
-    public static final /* synthetic */ g1e[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        g1e g1eVar = new g1e("DEFAULT", 0);
-        a = g1eVar;
-        b = new g1e[]{g1eVar, new g1e("SIGNED", 1), new g1e("FIXED", 2)};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class g1e extends m0e {
+    public final transient a0e r;
+    public final transient Object[] s;
+    public final transient int w;
+
+    public g1e(a0e a0eVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = a0eVar;
+        this.s = objArr;
+        this.w = i;
     }
 
-    public static g1e[] values() {
-        return (g1e[]) b.clone();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        mzd mzdVar = this.n;
+        if (mzdVar == null) {
+            mzdVar = new c1e(this);
+            this.n = mzdVar;
+        }
+        return mzdVar.listIterator(0);
+    }
+
+    @Override // esd
+    public final int p(Object[] objArr) {
+        mzd mzdVar = this.n;
+        if (mzdVar == null) {
+            mzdVar = new c1e(this);
+            this.n = mzdVar;
+        }
+        return mzdVar.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.w;
     }
 }

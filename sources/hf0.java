@@ -1,306 +1,231 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.ViewGroup;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class hf0 extends GradientDrawable {
-    public final int[] a;
-    public final pt b;
-    public final pt c;
-    public final pt d;
-    public final ArrayList e;
-    public final Paint f;
-    public boolean g;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class hf0 extends y1 {
+    public static final /* synthetic */ up4 H;
+    public static final /* synthetic */ up4 b;
+    public static final /* synthetic */ up4 c;
+    public static final /* synthetic */ up4 d;
+    public static final /* synthetic */ up4 e;
+    public static final /* synthetic */ up4 f;
+    public static final /* synthetic */ up4 h;
+    public static final /* synthetic */ up4 n;
+    public static final /* synthetic */ up4 r;
+    public static final /* synthetic */ up4 s;
+    public static final /* synthetic */ up4 w;
+    public static final /* synthetic */ up4 x;
+    public static final /* synthetic */ up4 y;
+    public if0 a;
 
-    public hf0(GradientDrawable.Orientation orientation, int[] iArr) {
-        super(orientation, iArr);
-        this.b = new pt(0);
-        this.c = new pt(0);
-        this.d = new pt(0);
-        this.e = new ArrayList();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.g = false;
-        setDither(true);
-        this.a = iArr;
-        paint.setDither(true);
+    static {
+        jg4 jg4Var = new jg4(hf0.class, "AvcConfigurationBox.java");
+        jg4Var.e(jg4Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        jg4Var.e(jg4Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        e = jg4Var.e(jg4Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
+        f = jg4Var.e(jg4Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
+        h = jg4Var.e(jg4Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
+        n = jg4Var.e(jg4Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
+        jg4Var.e(jg4Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        r = jg4Var.e(jg4Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
+        jg4Var.e(jg4Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        s = jg4Var.e(jg4Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
+        jg4Var.e(jg4Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        w = jg4Var.e(jg4Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
+        jg4Var.e(jg4Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        jg4Var.e(jg4Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
+        jg4Var.e(jg4Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
+        jg4Var.e(jg4Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
+        jg4Var.e(jg4Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
+        x = jg4Var.e(jg4Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
+        y = jg4Var.e(jg4Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
+        jg4Var.e(jg4Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
+        jg4Var.e(jg4Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
+        jg4Var.e(jg4Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
+        H = jg4Var.e(jg4Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
+        jg4Var.e(jg4Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        jg4Var.e(jg4Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        jg4Var.e(jg4Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
+        jg4Var.e(jg4Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
+        b = jg4Var.e(jg4Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
+        c = jg4Var.e(jg4Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
+        d = jg4Var.e(jg4Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
     }
 
-    public static GradientDrawable.Orientation c(int i) {
-        return i != 0 ? i != 90 ? i != 135 ? i != 180 ? i != 225 ? i != 270 ? i != 315 ? GradientDrawable.Orientation.BL_TR : GradientDrawable.Orientation.BR_TL : GradientDrawable.Orientation.RIGHT_LEFT : GradientDrawable.Orientation.TR_BL : GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.TL_BR : GradientDrawable.Orientation.LEFT_RIGHT : GradientDrawable.Orientation.BOTTOM_TOP;
-    }
-
-    public static Rect d(GradientDrawable.Orientation orientation, int i, int i2) {
-        Rect rect = new Rect();
-        switch (ff0.a[orientation.ordinal()]) {
-            case 1:
-                int i3 = i / 2;
-                rect.left = i3;
-                rect.top = 0;
-                rect.right = i3;
-                rect.bottom = i2;
-                break;
-            case 2:
-                rect.left = i;
-                rect.top = 0;
-                rect.right = 0;
-                rect.bottom = i2;
-                break;
-            case 3:
-                rect.left = i;
-                int i4 = i2 / 2;
-                rect.top = i4;
-                rect.right = 0;
-                rect.bottom = i4;
-                break;
-            case 4:
-                rect.left = i;
-                rect.top = i2;
-                rect.right = 0;
-                rect.bottom = 0;
-                break;
-            case 5:
-                int i5 = i / 2;
-                rect.left = i5;
-                rect.top = i2;
-                rect.right = i5;
-                rect.bottom = 0;
-                break;
-            case 6:
-                rect.left = 0;
-                rect.top = i2;
-                rect.right = i;
-                rect.bottom = 0;
-                break;
-            case 7:
-                rect.left = 0;
-                int i6 = i2 / 2;
-                rect.top = i6;
-                rect.right = i;
-                rect.bottom = i6;
-                break;
-            default:
-                rect.left = 0;
-                rect.top = 0;
-                rect.right = i;
-                rect.bottom = i2;
-                break;
+    @Override // y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        int i;
+        if0 if0Var = new if0();
+        if0Var.f = new ArrayList();
+        if0Var.g = new ArrayList();
+        if0Var.h = true;
+        if0Var.i = 1;
+        if0Var.j = 0;
+        if0Var.k = 0;
+        if0Var.l = new ArrayList();
+        if0Var.m = 63;
+        if0Var.n = 7;
+        if0Var.o = 31;
+        if0Var.p = 31;
+        if0Var.q = 31;
+        if0Var.a = qef.i(byteBuffer);
+        if0Var.b = qef.a(byteBuffer.get());
+        if0Var.c = qef.a(byteBuffer.get());
+        if0Var.d = qef.a(byteBuffer.get());
+        s78 s78Var = new s78(byteBuffer, (byte) 1);
+        if0Var.m = s78Var.a(6);
+        if0Var.e = s78Var.a(2);
+        if0Var.n = s78Var.a(3);
+        int a = s78Var.a(5);
+        for (int i2 = 0; i2 < a; i2++) {
+            byte[] bArr = new byte[qef.f(byteBuffer)];
+            byteBuffer.get(bArr);
+            if0Var.f.add(bArr);
         }
-        return rect;
-    }
-
-    public final void a() {
-        if (this.g) {
-            return;
+        long a2 = qef.a(byteBuffer.get());
+        for (int i3 = 0; i3 < a2; i3++) {
+            byte[] bArr2 = new byte[qef.f(byteBuffer)];
+            byteBuffer.get(bArr2);
+            if0Var.g.add(bArr2);
         }
-        for (int size = this.e.size() - 1; size >= 0; size--) {
-            wr3 wr3Var = Utilities.e;
-            Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
-            wr3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                wr3Var.a(runnable);
+        if (byteBuffer.remaining() < 4) {
+            if0Var.h = false;
+        }
+        if (if0Var.h && ((i = if0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
+            s78 s78Var2 = new s78(byteBuffer, (byte) 1);
+            if0Var.o = s78Var2.a(6);
+            if0Var.i = s78Var2.a(2);
+            if0Var.p = s78Var2.a(5);
+            if0Var.j = s78Var2.a(3);
+            if0Var.q = s78Var2.a(5);
+            if0Var.k = s78Var2.a(3);
+            long a3 = qef.a(byteBuffer.get());
+            for (int i4 = 0; i4 < a3; i4++) {
+                byte[] bArr3 = new byte[qef.f(byteBuffer)];
+                byteBuffer.get(bArr3);
+                if0Var.l.add(bArr3);
             }
-        }
-        for (int i = this.b.c - 1; i >= 0; i--) {
-            Bitmap bitmap = (Bitmap) this.b.g(i);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
-        this.c.clear();
-        this.d.clear();
-        this.g = true;
-    }
-
-    public final gf0 b(Canvas canvas, final ViewGroup viewGroup) {
-        if (this.g) {
-            super.draw(canvas);
-            return null;
-        }
-        Rect bounds = getBounds();
-        int width = (int) (bounds.width() * 0.5f);
-        int height = (int) (bounds.height() * 0.5f);
-        pt ptVar = this.b;
-        int i = ptVar.c;
-        int i2 = 0;
-        while (true) {
-            pt ptVar2 = this.d;
-            if (i2 >= i) {
-                gf0 gf0Var = (gf0) ptVar2.remove(viewGroup);
-                if (gf0Var != null) {
-                    gf0Var.dispose();
-                }
-                iy5 iy5Var = new iy5(width, height);
-                ptVar.put(iy5Var, null);
-                this.c.put(iy5Var, Boolean.TRUE);
-                final df0 g = g(new iy5[]{iy5Var}, new ef0(this, viewGroup), 0L);
-                gf0 gf0Var2 = (gf0) ptVar2.put(viewGroup, new gf0() { // from class: bf0
-                    @Override // gf0
-                    public final void dispose() {
-                        hf0.this.d.remove(viewGroup);
-                        g.dispose();
-                    }
-                });
-                super.draw(canvas);
-                return gf0Var2;
-            }
-            iy5 iy5Var2 = (iy5) ptVar.f(i2);
-            if (iy5Var2.a == width && iy5Var2.b == height) {
-                Bitmap bitmap = (Bitmap) ptVar.i(i2);
-                if (bitmap != null) {
-                    canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
-                } else {
-                    super.draw(canvas);
-                }
-                return (gf0) ptVar2.get(viewGroup);
-            }
-            i2++;
-        }
-    }
-
-    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap;
-        Boolean bool;
-        if (this.g) {
-            super.draw(canvas);
-            return;
-        }
-        Rect bounds = getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        pt ptVar = this.b;
-        int i = ptVar.c;
-        float f = Float.MAX_VALUE;
-        Bitmap bitmap2 = null;
-        for (int i2 = 0; i2 < i; i2++) {
-            iy5 iy5Var = (iy5) ptVar.f(i2);
-            float f2 = f;
-            float sqrt = (float) Math.sqrt(Math.pow(height - iy5Var.b, 2.0d) + Math.pow(width - iy5Var.a, 2.0d));
-            if (sqrt >= f2 || (bitmap = (Bitmap) ptVar.i(i2)) == null || ((bool = (Boolean) this.c.get(iy5Var)) != null && bool.booleanValue())) {
-                f = f2;
-            } else {
-                bitmap2 = bitmap;
-                f = sqrt;
-            }
-        }
-        if (bitmap2 != null) {
-            canvas.drawBitmap(bitmap2, (Rect) null, bounds, this.f);
         } else {
-            super.draw(canvas);
+            if0Var.i = -1;
+            if0Var.j = -1;
+            if0Var.k = -1;
         }
+        this.a = if0Var;
     }
 
-    public final /* synthetic */ void e(Runnable[] runnableArr, Bitmap bitmap, iy5 iy5Var, int i, z6e[] z6eVarArr) {
-        ArrayList arrayList = this.e;
-        if (!arrayList.contains(runnableArr)) {
-            if (bitmap != null) {
-                bitmap.recycle();
-                return;
-            }
-            return;
-        }
-        pt ptVar = this.b;
-        if (bitmap != null) {
-            ptVar.put(iy5Var, bitmap);
-        } else {
-            ptVar.remove(iy5Var);
-            this.c.remove(iy5Var);
-        }
-        runnableArr[i] = null;
-        boolean z = true;
-        if (runnableArr.length > 1) {
-            for (Runnable runnable : runnableArr) {
-                if (runnable != null) {
-                    break;
-                }
-            }
-        }
-        z = false;
-        if (!z) {
-            arrayList.remove(runnableArr);
-        }
-        z6e z6eVar = z6eVarArr[0];
-        if (z6eVar != null) {
-            z6eVar.b(iy5Var.a, iy5Var.b);
-            if (z) {
-                return;
-            }
-            z6eVarArr[0].a();
-            z6eVarArr[0] = null;
-        }
+    public final void d(int i) {
+        ds1.q(jg4.c(e, this, this, new Integer(i)));
+        this.a.d = i;
     }
 
-    public final df0 f(mnd mndVar, z6e z6eVar, long j) {
-        iy5[] iy5VarArr = (iy5[]) mndVar.b;
-        if (!this.g) {
-            ArrayList arrayList = new ArrayList(iy5VarArr.length);
-            for (iy5 iy5Var : iy5VarArr) {
-                pt ptVar = this.b;
-                if (!ptVar.containsKey(iy5Var)) {
-                    ptVar.put(iy5Var, null);
-                    arrayList.add(iy5Var);
-                }
-            }
-            if (!arrayList.isEmpty()) {
-                return g((iy5[]) arrayList.toArray(new iy5[0]), z6eVar, j);
-            }
-        }
-        return null;
+    public final void e(int i) {
+        ds1.q(jg4.c(c, this, this, new Integer(i)));
+        this.a.b = i;
     }
 
-    public final void finalize() {
-        try {
-            a();
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final df0 g(iy5[] iy5VarArr, z6e z6eVar, long j) {
-        hf0 hf0Var;
-        if (iy5VarArr.length == 0) {
-            return null;
-        }
-        z6e[] z6eVarArr = {z6eVar};
-        Runnable[] runnableArr = new Runnable[iy5VarArr.length];
-        this.e.add(runnableArr);
+    @Override // y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        ds1.q(jg4.c(y, this, this, byteBuffer));
+        if0 if0Var = this.a;
+        uef.f(if0Var.a, byteBuffer);
+        byteBuffer.put((byte) (if0Var.b & j38.d4));
+        byteBuffer.put((byte) (if0Var.c & j38.d4));
+        byteBuffer.put((byte) (if0Var.d & j38.d4));
+        s78 s78Var = new s78(byteBuffer, (byte) 2);
+        s78Var.c(if0Var.m, 6);
+        s78Var.c(if0Var.e, 2);
+        s78Var.c(if0Var.n, 3);
+        s78Var.c(if0Var.g.size(), 5);
+        ArrayList arrayList = if0Var.f;
+        int size = arrayList.size();
         int i = 0;
-        while (i < iy5VarArr.length) {
-            iy5 iy5Var = iy5VarArr[i];
-            if (iy5Var.a == 0 || iy5Var.b == 0) {
-                hf0Var = this;
-            } else {
-                wr3 wr3Var = Utilities.e;
-                hf0Var = this;
-                cf0 cf0Var = new cf0(hf0Var, iy5Var, runnableArr, i, z6eVarArr);
-                runnableArr[i] = cf0Var;
-                wr3Var.c(cf0Var, j);
-            }
-            i++;
-            this = hf0Var;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            byte[] bArr = (byte[]) obj;
+            uef.d(bArr.length, byteBuffer);
+            byteBuffer.put(bArr);
         }
-        return new df0(this, z6eVarArr, runnableArr, iy5VarArr);
+        byteBuffer.put((byte) (if0Var.g.size() & j38.d4));
+        ArrayList arrayList2 = if0Var.g;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            byte[] bArr2 = (byte[]) obj2;
+            uef.d(bArr2.length, byteBuffer);
+            byteBuffer.put(bArr2);
+        }
+        if (if0Var.h) {
+            int i4 = if0Var.b;
+            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
+                s78 s78Var2 = new s78(byteBuffer, (byte) 2);
+                s78Var2.c(if0Var.o, 6);
+                s78Var2.c(if0Var.i, 2);
+                s78Var2.c(if0Var.p, 5);
+                s78Var2.c(if0Var.j, 3);
+                s78Var2.c(if0Var.q, 5);
+                s78Var2.c(if0Var.k, 3);
+                ArrayList arrayList3 = if0Var.l;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    Object obj3 = arrayList3.get(i);
+                    i++;
+                    byte[] bArr3 = (byte[]) obj3;
+                    uef.d(bArr3.length, byteBuffer);
+                    byteBuffer.put(bArr3);
+                }
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        this.f.setAlpha(i);
+    @Override // y1
+    public final long getContentSize() {
+        int i;
+        ds1.q(jg4.b(x, this, this));
+        if0 if0Var = this.a;
+        ArrayList arrayList = if0Var.f;
+        int size = arrayList.size();
+        long j = 6;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            j = j + 2 + ((byte[]) obj).length;
+        }
+        long j2 = j + 1;
+        ArrayList arrayList2 = if0Var.g;
+        int size2 = arrayList2.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList2.get(i4);
+            i4++;
+            j2 = j2 + 2 + ((byte[]) obj2).length;
+        }
+        if (!if0Var.h || ((i = if0Var.b) != 100 && i != 110 && i != 122 && i != 144)) {
+            return j2;
+        }
+        long j3 = j2 + 4;
+        ArrayList arrayList3 = if0Var.l;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            j3 = j3 + 2 + ((byte[]) obj3).length;
+        }
+        return j3;
     }
 
-    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        super.setColorFilter(colorFilter);
-        this.f.setColorFilter(colorFilter);
+    public final String toString() {
+        qra b2 = jg4.b(H, this, this);
+        st9.a().getClass();
+        st9.b(b2);
+        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
     }
 }

@@ -1,104 +1,20 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xe implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+public final class xe extends FrameLayout {
+    public int a;
+    public float b;
 
-    public /* synthetic */ xe(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                boolean z = !zArr[0];
-                zArr[0] = z;
-                ((dj2) view).c(z, true);
-                break;
-            case 1:
-                boolean z2 = !zArr[0];
-                zArr[0] = z2;
-                ((dj2) view).c(z2, true);
-                break;
-            case 2:
-                boolean z3 = !zArr[0];
-                zArr[0] = z3;
-                ((dj2) view).c(z3, true);
-                break;
-            case 3:
-                boolean z4 = !zArr[0];
-                zArr[0] = z4;
-                ((dj2) view).c(z4, true);
-                break;
-            case 4:
-                boolean z5 = !zArr[0];
-                zArr[0] = z5;
-                ((dj2) view).c(z5, true);
-                break;
-            case 5:
-                boolean z6 = !zArr[0];
-                zArr[0] = z6;
-                ((dj2) view).c(z6, true);
-                break;
-            case 6:
-                boolean z7 = !zArr[0];
-                zArr[0] = z7;
-                ((dj2) view).c(z7, true);
-                break;
-            case 7:
-                boolean z8 = !zArr[1];
-                zArr[1] = z8;
-                ((dj2) view).c(z8, true);
-                break;
-            case 8:
-                boolean z9 = !zArr[0];
-                zArr[0] = z9;
-                ((dj2) view).c(z9, true);
-                break;
-            case 9:
-                boolean z10 = !zArr[0];
-                zArr[0] = z10;
-                ((dj2) view).c(z10, true);
-                break;
-            case 10:
-                boolean z11 = !zArr[0];
-                zArr[0] = z11;
-                ((dj2) view).c(z11, true);
-                break;
-            case 11:
-                if (view.isEnabled()) {
-                    boolean z12 = !zArr[0];
-                    zArr[0] = z12;
-                    ((dj2) view).c(z12, true);
-                    break;
-                }
-                break;
-            case 12:
-                boolean z13 = !zArr[0];
-                zArr[0] = z13;
-                ((dj2) view).c(z13, true);
-                break;
-            case 13:
-                if (view.isEnabled()) {
-                    boolean z14 = !zArr[0];
-                    zArr[0] = z14;
-                    ((dj2) view).c(z14, true);
-                    break;
-                }
-                break;
-            default:
-                boolean z15 = !zArr[0];
-                zArr[0] = z15;
-                ((dj2) view).c(z15, true);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.b > 0.0f && Color.alpha(this.a) > 0) {
+            canvas.drawColor(l8c.q1(this.b, this.a));
         }
+        super.dispatchDraw(canvas);
     }
 }

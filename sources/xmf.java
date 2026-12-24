@@ -1,112 +1,158 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xmf implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public abstract class xmf {
+    public static mba a;
+    public static mba b;
+    public static mba c;
 
-    public /* synthetic */ xmf(uxf uxfVar, lbe lbeVar, long j) {
-        sof sofVar = sof.b;
-        this.c = uxfVar;
-        this.d = lbeVar;
-        this.b = j;
+    public static mba a(int i) {
+        if (i == 1) {
+            return a;
+        }
+        if (i == 2) {
+            return b;
+        }
+        if (i == 4) {
+            return c;
+        }
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                dnf dnfVar = (dnf) obj2;
-                f8e f8eVar = (f8e) obj;
-                HashMap hashMap = dnfVar.j;
-                hcf hcfVar = hcf.f;
-                if (!hashMap.containsKey(hcfVar)) {
-                    ur2 ur2Var = new ur2((byte) 2);
-                    oqd oqdVar = new oqd();
-                    if (!ur2Var.isEmpty()) {
-                        ze8.h();
-                        throw null;
-                    }
-                    oqdVar.c = ur2Var;
-                    hashMap.put(hcfVar, oqdVar);
+    public static void b(SharedPreferences sharedPreferences) {
+        int i = (sharedPreferences.getBoolean("save_gallery", false) && g41.b) ? 7 : sharedPreferences.getInt("save_gallery_flags", -1);
+        if (i != -1) {
+            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
+            mba mbaVar = new mba();
+            a = mbaVar;
+            boolean z = (i & 1) != 0;
+            mbaVar.b = z;
+            mbaVar.a = z;
+            mbaVar.c = 104857600L;
+            mbaVar.e("user", sharedPreferences);
+            mba mbaVar2 = new mba();
+            b = mbaVar2;
+            mba mbaVar3 = a;
+            boolean z2 = (i & 2) != 0;
+            mbaVar3.b = z2;
+            mbaVar2.a = z2;
+            mbaVar2.c = 104857600L;
+            mbaVar2.e("groups", sharedPreferences);
+            mba mbaVar4 = new mba();
+            c = mbaVar4;
+            boolean z3 = (i & 4) != 0;
+            mbaVar4.b = z3;
+            mbaVar4.a = z3;
+            mbaVar4.c = 104857600L;
+            mbaVar4.e("channels", sharedPreferences);
+        } else {
+            a = mba.d("user", sharedPreferences);
+            b = mba.d("groups", sharedPreferences);
+            c = mba.d("channels", sharedPreferences);
+        }
+        a.d = (byte) 1;
+        b.d = (byte) 2;
+        c.d = (byte) 4;
+    }
+
+    public static LongSparseArray c(SharedPreferences sharedPreferences) {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        int i = sharedPreferences.getInt("count", 0);
+        for (int i2 = 0; i2 < i; i2++) {
+            kba kbaVar = new kba();
+            kbaVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
+            kbaVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
+            kbaVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
+            kbaVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
+            long j = kbaVar.d;
+            if (j != 0) {
+                longSparseArray.put(j, kbaVar);
+            }
+        }
+        return longSparseArray;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x003b, code lost:
+    
+        if (fi7.X4(r9.k) == false) goto L19;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x004c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(int i, al4 al4Var, fi7 fi7Var, int i2) {
+        mba mbaVar;
+        boolean z;
+        if (i == 1) {
+            mbaVar = a;
+        } else {
+            if (i != 4) {
+                if (i == 2) {
+                    mbaVar = b;
                 }
-                oqd oqdVar2 = (oqd) hashMap.get(hcfVar);
-                Long valueOf = Long.valueOf(j);
-                ur2 ur2Var2 = oqdVar2.c;
-                Collection collection = (Collection) ur2Var2.get(f8eVar);
-                if (collection == null) {
-                    ArrayList arrayList = new ArrayList(3);
-                    if (!arrayList.add(valueOf)) {
-                        o67.b("New Collection violated the Collection spec");
-                        return;
-                    } else {
-                        oqdVar2.d++;
-                        ur2Var2.put(f8eVar, arrayList);
-                    }
-                } else if (collection.add(valueOf)) {
-                    oqdVar2.d++;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (dnfVar.c(hcfVar, elapsedRealtime)) {
-                    dnfVar.i.put(hcfVar, Long.valueOf(elapsedRealtime));
-                    m0c.c(1, new uvd(dnfVar, (byte) 5));
-                    return;
-                }
-                return;
-            default:
-                uxf uxfVar = (uxf) obj2;
-                sof sofVar = sof.O1;
-                lbe lbeVar = (lbe) obj;
-                HashMap hashMap2 = uxfVar.j;
-                if (!hashMap2.containsKey(sofVar)) {
-                    ur2 ur2Var3 = new ur2((byte) 1);
-                    x0g x0gVar = new x0g();
-                    if (!ur2Var3.isEmpty()) {
-                        ze8.h();
-                        throw null;
-                    }
-                    x0gVar.c = ur2Var3;
-                    hashMap2.put(sofVar, x0gVar);
-                }
-                x0g x0gVar2 = (x0g) hashMap2.get(sofVar);
-                Long valueOf2 = Long.valueOf(j);
-                ur2 ur2Var4 = x0gVar2.c;
-                Collection collection2 = (Collection) ur2Var4.get(lbeVar);
-                if (collection2 == null) {
-                    ArrayList arrayList2 = new ArrayList(3);
-                    if (!arrayList2.add(valueOf2)) {
-                        o67.b("New Collection violated the Collection spec");
-                        return;
-                    }
-                    ur2Var4.put(lbeVar, arrayList2);
-                } else {
-                    collection2.add(valueOf2);
-                }
-                long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                if (uxfVar.d(sofVar, elapsedRealtime2)) {
-                    uxfVar.i.put(sofVar, Long.valueOf(elapsedRealtime2));
-                    m0c.c(1, new uvd(uxfVar));
-                    return;
-                }
-                return;
+            }
+            mbaVar = c;
+        }
+        mbaVar.getClass();
+        kba kbaVar = (kba) hwc.h(i2).l(mbaVar.d).get(al4Var.a);
+        if (fi7Var != null) {
+            if (!fi7Var.a4() && !fi7Var.w4()) {
+            }
+        }
+        if (al4Var.c != 3) {
+            z = false;
+            long Z1 = fi7Var == null ? fi7Var.Z1() : al4Var.d;
+            boolean z2 = mbaVar.b;
+            boolean z3 = mbaVar.a;
+            long j = mbaVar.c;
+            if (kbaVar != null) {
+                z2 = kbaVar.b;
+                z3 = kbaVar.a;
+                j = kbaVar.c;
+            }
+            return z ? z3 : !(!z2 || (j != -1 && Z1 >= j));
+        }
+        z = true;
+        if (fi7Var == null) {
+        }
+        boolean z22 = mbaVar.b;
+        boolean z32 = mbaVar.a;
+        long j2 = mbaVar.c;
+        if (kbaVar != null) {
+        }
+        if (z) {
         }
     }
 
-    public /* synthetic */ xmf(dnf dnfVar, f8e f8eVar, long j) {
-        this.c = dnfVar;
-        this.d = f8eVar;
-        this.b = j;
+    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
+        sharedPreferences.edit().clear().apply();
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putInt("count", longSparseArray.size());
+        for (int i = 0; i < longSparseArray.size(); i++) {
+            kba kbaVar = (kba) longSparseArray.valueAt(i);
+            edit.putLong(ds1.o(i, "_dialog_id"), kbaVar.d);
+            edit.putBoolean(i + "_photo", kbaVar.a);
+            edit.putBoolean(i + "_video", kbaVar.b);
+            edit.putLong(i + "_limitVideo", kbaVar.c);
+        }
+        edit.apply();
+    }
+
+    public static void f(int i) {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        if (i == 1) {
+            a.e("user", sharedPreferences);
+        } else if (i == 2) {
+            b.e("groups", sharedPreferences);
+        } else if (i == 4) {
+            c.e("channels", sharedPreferences);
+        }
     }
 }

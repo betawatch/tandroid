@@ -1,46 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bi3 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bi3 implements vzb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ii3 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ bi3(ii3 ii3Var, byte b) {
+    public /* synthetic */ bi3(Object obj, byte b) {
         this.a = b;
-        this.b = ii3Var;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // vzb
+    public final Object get() {
         byte b = this.a;
-        ii3 ii3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ii3Var.V3 = 1.0f;
-                ii3Var.Y3 = null;
-                ii3Var.Z3 = null;
-                ii3Var.a4 = null;
-                ii3Var.invalidate();
-                break;
-            case 1:
-                ii3Var.W3 = 1.0f;
-                ii3Var.invalidate();
-                break;
-            default:
-                int i = (ii3Var.S2 ? 1 : 0) + (ii3Var.Q2 ? 2 : 0) + (ii3Var.R2 ? 4 : 0);
-                int i2 = ii3Var.v4;
-                if (i2 != i) {
-                    ii3Var.F(i2, i);
-                } else {
-                    ii3Var.z4 = false;
-                    ii3Var.x4 = i2;
+                try {
+                    return (ed7) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    vga.q(e);
+                    return null;
                 }
-                ii3Var.invalidate();
-                break;
+            case 1:
+                return (yh3) obj;
+            case 2:
+                return (di3) obj;
+            case 3:
+                return (kj3) obj;
+            case 4:
+                return (ki3) obj;
+            default:
+                return (is9) obj;
         }
     }
 }

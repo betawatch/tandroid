@@ -1,25 +1,13 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final class oy9 {
-    public static final AtomicLong c = new AtomicLong(1);
-    public final long a = c.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
+    public final ny9[] a;
+    public final my9 b;
 
-    public final void a(String str, Throwable th) {
-        zf4.d(c() + str + ": " + th);
-        zf4.g(th, true);
-    }
-
-    public final void b(String str) {
-        zf4.b(c().concat(str));
-    }
-
-    public final String c() {
-        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
+    public oy9(ny9[] ny9VarArr, my9 my9Var) {
+        this.a = ny9VarArr;
+        this.b = my9Var;
     }
 }

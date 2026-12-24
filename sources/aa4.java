@@ -1,53 +1,30 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface aa4 {
-    boolean a(int i, long j);
+public final class aa4 implements cba {
+    @Override // cba
+    public final int a() {
+        return 0;
+    }
 
-    void b(long j, long j2, long j3, List list, du6[] du6VarArr);
+    @Override // cba
+    public final boolean j() {
+        return true;
+    }
 
-    sec c();
+    @Override // cba
+    public final int o(long j) {
+        return 0;
+    }
 
-    int d();
+    @Override // cba
+    public final int r(aj4 aj4Var, bf3 bf3Var, int i) {
+        bf3Var.setFlags(4);
+        return -4;
+    }
 
-    int e(is4 is4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, bk2 bk2Var, List list);
-
-    void h(boolean z);
-
-    is4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    is4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override // cba
+    public final void g() {
+    }
 }

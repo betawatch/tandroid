@@ -1,113 +1,111 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class mlf {
-    public static void a(String str, Object obj, StringBuffer stringBuffer, StringBuffer stringBuffer2) {
-        if (obj != null) {
-            if (!(obj instanceof pne)) {
-                String b = b(str);
-                stringBuffer2.append(stringBuffer);
-                stringBuffer2.append(b);
-                stringBuffer2.append(": ");
-                if (obj instanceof String) {
-                    String str2 = (String) obj;
-                    if (!str2.startsWith("http") && str2.length() > 200) {
-                        str2 = str2.substring(0, xw7.d3).concat("[...]");
-                    }
-                    int length = str2.length();
-                    StringBuilder sb = new StringBuilder(length);
-                    for (int i = 0; i < length; i++) {
-                        char charAt = str2.charAt(i);
-                        if (charAt < ' ' || charAt > '~' || charAt == '\"' || charAt == '\'') {
-                            sb.append(String.format("\\u%04x", Integer.valueOf(charAt)));
-                        } else {
-                            sb.append(charAt);
-                        }
-                    }
-                    String sb2 = sb.toString();
-                    stringBuffer2.append("\"");
-                    stringBuffer2.append(sb2);
-                    stringBuffer2.append("\"");
-                } else if (obj instanceof byte[]) {
-                    stringBuffer2.append('\"');
-                    for (byte b2 : (byte[]) obj) {
-                        int i2 = b2 & 255;
-                        if (i2 == 92 || i2 == 34) {
-                            stringBuffer2.append('\\');
-                        } else if (i2 < 32 || i2 >= 127) {
-                            stringBuffer2.append(String.format("\\%03o", Integer.valueOf(i2)));
-                        }
-                        stringBuffer2.append((char) i2);
-                    }
-                    stringBuffer2.append('\"');
-                } else {
-                    stringBuffer2.append(obj);
-                }
-                stringBuffer2.append("\n");
-                return;
-            }
-            int length2 = stringBuffer.length();
-            if (str != null) {
-                stringBuffer2.append(stringBuffer);
-                stringBuffer2.append(b(str));
-                stringBuffer2.append(" <\n");
-                stringBuffer.append("  ");
-            }
-            Class<?> cls = obj.getClass();
-            for (Field field : cls.getFields()) {
-                int modifiers = field.getModifiers();
-                String name = field.getName();
-                if (!"cachedSize".equals(name) && (modifiers & 1) == 1 && (modifiers & 8) != 8 && !name.startsWith("_") && !name.endsWith("_")) {
-                    Class<?> type = field.getType();
-                    Object obj2 = field.get(obj);
-                    if (!type.isArray() || type.getComponentType() == Byte.TYPE) {
-                        a(name, obj2, stringBuffer, stringBuffer2);
-                    } else {
-                        int length3 = obj2 == null ? 0 : Array.getLength(obj2);
-                        for (int i3 = 0; i3 < length3; i3++) {
-                            a(name, Array.get(obj2, i3), stringBuffer, stringBuffer2);
-                        }
-                    }
-                }
-            }
-            for (Method method : cls.getMethods()) {
-                String name2 = method.getName();
-                if (name2.startsWith("set")) {
-                    String substring = name2.substring(3);
-                    try {
-                        if (((Boolean) cls.getMethod(substring.length() != 0 ? "has".concat(substring) : new String("has"), null).invoke(obj, null)).booleanValue()) {
-                            a(substring, cls.getMethod(substring.length() != 0 ? "get".concat(substring) : new String("get"), null).invoke(obj, null), stringBuffer, stringBuffer2);
-                        }
-                    } catch (NoSuchMethodException unused) {
-                    }
-                }
-            }
-            if (str != null) {
-                stringBuffer.setLength(length2);
-                stringBuffer2.append(stringBuffer);
-                stringBuffer2.append(">\n");
-            }
-        }
+public enum mlf implements pce {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(j38.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(j38.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(j38.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(j38.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(j38.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(j38.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    mlf(int i) {
+        this.a = i;
     }
 
-    public static String b(String str) {
-        StringBuffer stringBuffer = new StringBuffer();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (i != 0) {
-                if (Character.isUpperCase(charAt)) {
-                    stringBuffer.append('_');
-                }
-                stringBuffer.append(charAt);
-            }
-            charAt = Character.toLowerCase(charAt);
-            stringBuffer.append(charAt);
-        }
-        return stringBuffer.toString();
+    @Override // pce
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,37 +1,24 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class yg7 extends co {
+    public final /* synthetic */ bh7 a;
 
-    public /* synthetic */ yg7(pk7 pk7Var, TLRPC.TL_error tL_error, long j, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = tL_error;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yg7(bh7 bh7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = bh7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                pk7Var.D(j, tL_error.text);
-                xw7.f(pk7Var.currentAccount).k(xw7.M5, Long.valueOf(j));
-                break;
-            default:
-                pk7Var.D(j, tL_error.text);
-                pk7Var.n1.remove(Long.valueOf(j));
-                break;
-        }
+    @Override // co, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = i5 + i3;
+        int i7 = this.measuredSize;
+        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
     }
 }

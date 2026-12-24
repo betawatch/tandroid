@@ -1,65 +1,42 @@
 // default package
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class i3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final Runnable b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class i3a extends ViewGroup {
+    public final int a;
+    public final /* synthetic */ j3a b;
 
-    public /* synthetic */ i3a(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i3a(j3a j3aVar, Context context) {
+        super(context);
+        this.b = j3aVar;
+        this.a = cn.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    break;
-                } catch (Exception e) {
-                    g7f.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                break;
-            case 3:
-                Deque deque = (Deque) go7.b.get();
-                saf.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                }
-                break;
-            default:
-                go7.b.set(new ArrayDeque());
-                runnable.run();
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        l3a l3aVar = this.b.w;
+        int measuredWidth = l3aVar.getMeasuredWidth();
+        int measuredHeight = l3aVar.getMeasuredHeight();
+        int i5 = this.a;
+        l3aVar.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        l3a l3aVar = this.b.w;
+        l3aVar.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = l3aVar.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), l3aVar.getMeasuredHeight());
     }
 }

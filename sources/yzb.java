@@ -1,45 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yzb implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ String c;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.View;
 
-    public /* synthetic */ yzb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class yzb extends ActionMode {
+    public final Context a;
+    public final i9 b;
+
+    public yzb(Context context, i9 i9Var) {
+        this.a = context;
+        this.b = i9Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        boolean z = this.b;
-        i9d i9dVar = (i9d) obj;
-        switch (b) {
-            case 0:
-                if (i9dVar != null && z && p0c.vm.add(str)) {
-                    o0c o0cVar = p0c.I;
-                    n0c i = o0cVar != null ? o0cVar.i(false) : null;
-                    if (i != null && str.equals(i.o)) {
-                        p0c.s1(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (i9dVar != null && z && p0c.vm.add(str)) {
-                    o0c o0cVar2 = p0c.I;
-                    j0c j0cVar = o0cVar2 != null ? o0cVar2.j0 : null;
-                    if (j0cVar != null && str.equals(j0cVar.c)) {
-                        p0c.s1(true);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // android.view.ActionMode
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override // android.view.ActionMode
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override // android.view.ActionMode
+    public final Menu getMenu() {
+        return new og7(this.a, this.b.d());
+    }
+
+    @Override // android.view.ActionMode
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override // android.view.ActionMode
+    public final CharSequence getSubtitle() {
+        return this.b.f();
+    }
+
+    @Override // android.view.ActionMode
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override // android.view.ActionMode
+    public final CharSequence getTitle() {
+        return this.b.g();
+    }
+
+    @Override // android.view.ActionMode
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override // android.view.ActionMode
+    public final void invalidate() {
+        this.b.h();
+    }
+
+    @Override // android.view.ActionMode
+    public final boolean isTitleOptional() {
+        return this.b.i();
+    }
+
+    @Override // android.view.ActionMode
+    public final void setCustomView(View view) {
+        this.b.l(view);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.o(charSequence);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(CharSequence charSequence) {
+        this.b.q(charSequence);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.r(z);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(int i) {
+        this.b.n(i);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(int i) {
+        this.b.p(i);
     }
 }

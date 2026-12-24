@@ -1,80 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class rgd {
-    public final bhd a;
-    public hx5[] b;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-    public rgd() {
-        this(new bhd());
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rgd implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wgd b;
+    public final /* synthetic */ l31 c;
+    public final /* synthetic */ c d;
+
+    public /* synthetic */ rgd(wgd wgdVar, l31 l31Var, c cVar, byte b) {
+        this.a = b;
+        this.b = wgdVar;
+        this.c = l31Var;
+        this.d = cVar;
     }
 
-    public final void a() {
-        hx5[] hx5VarArr = this.b;
-        if (hx5VarArr != null) {
-            hx5 hx5Var = hx5VarArr[0];
-            hx5 hx5Var2 = hx5VarArr[1];
-            bhd bhdVar = this.a;
-            if (hx5Var2 == null) {
-                hx5Var2 = bhdVar.a.f(2);
-            }
-            if (hx5Var == null) {
-                hx5Var = bhdVar.a.f(1);
-            }
-            h(hx5.a(hx5Var, hx5Var2));
-            hx5 hx5Var3 = this.b[uhf.a(16)];
-            if (hx5Var3 != null) {
-                g(hx5Var3);
-            }
-            hx5 hx5Var4 = this.b[uhf.a(32)];
-            if (hx5Var4 != null) {
-                e(hx5Var4);
-            }
-            hx5 hx5Var5 = this.b[uhf.a(64)];
-            if (hx5Var5 != null) {
-                i(hx5Var5);
-            }
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        c cVar = this.d;
+        l31 l31Var = this.c;
+        wgd wgdVar = this.b;
+        switch (b) {
+            case 0:
+                ye5 ye5Var = (ye5) obj;
+                String str = (String) obj2;
+                l31Var.c(false);
+                if (ye5Var != null) {
+                    ehd ehdVar = new ehd();
+                    ehdVar.h = true;
+                    ArrayList arrayList = ehdVar.a;
+                    arrayList.clear();
+                    if (!ye5Var.e()) {
+                        arrayList.addAll(ye5Var.i());
+                    }
+                    ehdVar.h0();
+                    ehdVar.f = new a9d(wgdVar, cVar, (byte) 23);
+                    wgdVar.presentFragment(ehdVar);
+                    break;
+                } else {
+                    d61.b0(wgdVar).f0(str != null ? str : "NULL_ERROR", false);
+                    break;
+                }
+            default:
+                ve5 ve5Var = (ve5) obj;
+                String str2 = (String) obj2;
+                l31Var.c(false);
+                if (ve5Var != null) {
+                    if (!wgdVar.f) {
+                        wgdVar.e.add(ve5Var);
+                        ehd ehdVar2 = new ehd();
+                        ye5 ye5Var2 = ve5Var.b;
+                        ArrayList arrayList2 = ehdVar2.a;
+                        arrayList2.clear();
+                        if (!ye5Var2.e()) {
+                            arrayList2.addAll(ye5Var2.i());
+                        }
+                        ehdVar2.h0();
+                        ehdVar2.f = new d0d(wgdVar, cVar, ve5Var, (byte) 22);
+                        wgdVar.presentFragment(ehdVar2);
+                        break;
+                    } else {
+                        ve5Var.close();
+                        break;
+                    }
+                } else {
+                    d61.b0(wgdVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
+                    break;
+                }
         }
-    }
-
-    public abstract bhd b();
-
-    public void c(int i, hx5 hx5Var) {
-        if (this.b == null) {
-            this.b = new hx5[10];
-        }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            if ((i & i2) != 0) {
-                this.b[uhf.a(i2)] = hx5Var;
-            }
-        }
-    }
-
-    public void d(int i, hx5 hx5Var) {
-        if (i != 8) {
-            return;
-        }
-        vi6.i("Ignoring visibility inset not available for IME");
-    }
-
-    public abstract void f(hx5 hx5Var);
-
-    public abstract void h(hx5 hx5Var);
-
-    public rgd(bhd bhdVar) {
-        this.a = bhdVar;
-    }
-
-    public void e(hx5 hx5Var) {
-    }
-
-    public void g(hx5 hx5Var) {
-    }
-
-    public void i(hx5 hx5Var) {
-    }
-
-    public void j(int i, boolean z) {
     }
 }

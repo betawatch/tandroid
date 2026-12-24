@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class lfe implements m08 {
-    public static final lfe a = new lfe();
+public abstract class lfe {
+    public static final nge a = new nge();
+    public static final oge b = new oge();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) kse.l(j, obj);
+        if (list instanceof gfe) {
+            unmodifiableList = ((gfe) list).j();
+        } else if (nge.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        kse.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(mbe mbeVar, mbe mbeVar2, long j);
 }

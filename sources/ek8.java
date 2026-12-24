@@ -1,105 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ek8 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ek8 implements dyc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ f38 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ek8(PhotoViewer photoViewer, byte b) {
+    public /* synthetic */ ek8(f38 f38Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = photoViewer;
+        this.d = f38Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        PhotoViewer photoViewer = this.b;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        f38 f38Var = this.d;
         switch (b) {
             case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float V1 = bm.V1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float V12 = bm.V1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float V13 = bm.V1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = V1;
-                cropAreaView.q0 = V12;
-                cropAreaView.r0 = V13;
-                cropAreaView.invalidate();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.M1.q0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.E2();
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                sm8 sm8Var = photoViewer.M1;
-                if (sm8Var != null) {
-                    sm8Var.E0.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.f9;
-                photoViewer.M1.q0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.f9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.f9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                sm8 sm8Var2 = photoViewer.M1;
-                if (sm8Var2 != null && Math.abs(floatValue - sm8Var2.z1) > 0.1f) {
-                    sm8Var2.z1 = floatValue;
-                    sm8Var2.s0(sm8Var2.j0, sm8Var2.k0, sm8Var2.l0, sm8Var2.o0, sm8Var2.p0);
-                }
-                photoViewer.f0.invalidate();
-                break;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.I0();
-                break;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.f9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
+                ((dl8) f38Var).P0((boolean[]) obj4, this.b, this.c, (bk8) obj3, (pdb) obj, (l31) obj2);
                 break;
             default:
-                Drawable[] drawableArr15 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                meb mebVar = (meb) f38Var;
+                m75 m75Var = (m75) obj3;
+                ((l31) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    wcb wcbVar = mebVar.O2;
+                    if (wcbVar != null) {
+                        wcbVar.a(this.b, this.c, m75Var != null);
+                    }
+                    if (m75Var != null) {
+                        cn.g3(new e75(m75Var, (byte) 3));
+                        mebVar.P0 = true;
+                    }
+                    mebVar.dismiss();
+                    break;
+                }
                 break;
         }
     }

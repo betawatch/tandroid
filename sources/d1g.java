@@ -1,47 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class d1g extends c4 {
-    public static final Parcelable.Creator<d1g> CREATOR = new ynd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class d1g extends h7g {
+    private static final d1g zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private int zzi;
+    private int zzj;
+    private boolean zzk;
 
-    public d1g(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        d1g d1gVar = new d1g();
+        zzb = d1gVar;
+        h7g.e(d1g.class, d1gVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof d1g)) {
-            return false;
+        if (i2 == 2) {
+            cyf cyfVar = cyf.w;
+            return new e9g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", cyfVar, "zzj", cyfVar, "zzk"});
         }
-        d1g d1gVar = (d1g) obj;
-        return this.a == d1gVar.a && this.b == d1gVar.b && this.c == d1gVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        vcf.s(parcel, r);
+        if (i2 == 3) {
+            return new d1g();
+        }
+        if (i2 == 4) {
+            return new j1f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

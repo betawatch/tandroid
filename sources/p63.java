@@ -1,80 +1,35 @@
 // default package
 
-import android.graphics.Matrix;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p63 extends c25 implements q15 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class p63 {
-    public float a;
-    public float b;
-    public float f;
-    public float h;
-    public boolean j;
-    public final /* synthetic */ r63 l;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public float e = 1.0f;
-    public final float g = 0.0f;
-    public float i = 0.0f;
-    public final Matrix k = new Matrix();
-
-    public p63(r63 r63Var, int i, int i2) {
-        this.l = r63Var;
-        this.a = i;
-        this.b = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p63(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
-    public final float a() {
-        return (this.h + this.g) % 180.0f != 0.0f ? this.a : this.b;
-    }
-
-    public final float b() {
-        return (this.h + this.g) % 180.0f != 0.0f ? this.b : this.a;
-    }
-
-    public final boolean c() {
-        return Math.abs(this.c) > 1.0E-5f || Math.abs(this.d) > 1.0E-5f || Math.abs(this.e - this.f) > 1.0E-5f || Math.abs(this.i) > 1.0E-5f || Math.abs(this.h) > 1.0E-5f;
-    }
-
-    public final void d(float f) {
-        Matrix matrix = this.k;
-        matrix.reset();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.i = 0.0f;
-        this.h = f;
-        h();
-        float f2 = this.f;
-        this.e = f2;
-        matrix.postScale(f2, f2);
-    }
-
-    public final void e(float f) {
-        this.i += f;
-        this.k.postRotate(f, 0.0f, 0.0f);
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.e *= f;
-        this.k.postScale(f, f, f2, f3);
-    }
-
-    public final void g(float f, float f2) {
-        this.c += f;
-        this.d += f2;
-        this.k.postTranslate(f, f2);
-    }
-
-    public final void h() {
-        float f = this.h;
-        float f2 = this.g;
-        float f3 = (f + f2) % 180.0f != 0.0f ? this.b : this.a;
-        float f4 = (f + f2) % 180.0f != 0.0f ? this.a : this.b;
-        r63 r63Var = this.l;
-        if (r63Var.y) {
-            this.f = r63Var.a.getCropWidth() / f3;
-        } else {
-            this.f = Math.max(r63Var.a.getCropWidth() / f3, r63Var.a.getCropHeight() / f4);
+    @Override // q15
+    public final Object invoke(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((n73) this.receiver).getClass();
+                break;
+            case 1:
+                ((n73) this.receiver).getClass();
+                break;
+            case 2:
+                ((n73) this.receiver).getClass();
+                break;
+            case 3:
+                ((n73) this.receiver).getClass();
+                break;
+            default:
+                ((n73) this.receiver).getClass();
+                break;
         }
+        return n73.b((String) obj, (String) obj2);
     }
 }

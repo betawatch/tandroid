@@ -1,21 +1,6 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wp2 implements aqc, cn7 {
-    public final /* synthetic */ zp2 a;
-
-    @Override // cn7
-    public final void a(String str) {
-        zp2 zp2Var = this.a;
-        zp2Var.getMessagesController().M0(Long.valueOf(-zp2Var.b));
-        zp2Var.showDialog(new tp2(zp2Var.getParentActivity(), null, zp2Var.b, new nx1(zp2Var, str, (byte) 10)));
-    }
-
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((ykc) obj);
-    }
+public final class wp2 extends nec {
 }

@@ -1,132 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.ImageSpan;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class zab extends LinearLayout {
-    public static HashMap F;
-    public boolean E;
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final mf0 d;
-    public int e;
-    public final TextView f;
-    public final LinearLayout.LayoutParams h;
-    public final ud6 n;
-    public final TextView r;
-    public final TextView s;
-    public final SpannableString w;
-    public final SpannableString x;
-    public boolean y;
+public final /* synthetic */ class zab implements fyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ meb b;
 
-    public zab(int i, k0c k0cVar, Context context) {
-        super(context);
-        this.e = 1;
-        this.a = i;
-        setOrientation(0);
-        m91 m91Var = new m91(this, context, k0cVar);
-        addView(m91Var, o6f.p(72, -1, 0.0f, xw7.z1));
-        mf0 mf0Var = new mf0(context);
-        this.d = mf0Var;
-        mf0Var.setRoundRadius(bm.M(46.0f));
-        m91Var.addView(mf0Var, o6f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        this.b = new ad0((k0c) null);
-        mf0 mf0Var2 = new mf0(context);
-        this.c = mf0Var2;
-        mf0Var2.setRoundRadius(bm.M(46.0f));
-        m91Var.addView(mf0Var2, o6f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(19);
-        addView(linearLayout, o6f.p(-2, -1, 1.0f, xw7.D1));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTypeface(bm.o());
-        int i2 = p0c.A6;
-        r1c.X(textView, i2, k0cVar);
-        textView.setTextSize(1, 16.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        LinearLayout.LayoutParams k = o6f.k(0.0f, 0.0f, 0.0f, 4.33f, -1, -2);
-        this.h = k;
-        linearLayout.addView(textView, k);
-        ud6 ud6Var = new ud6(context, null);
-        this.n = ud6Var;
-        r1c.X(ud6Var, i2, k0cVar);
-        ud6Var.setTextSize(1, 13.0f);
-        ud6Var.setEllipsize(truncateAt);
-        ud6Var.setSingleLine(true);
-        linearLayout.addView(ud6Var, o6f.k(0.0f, 0.0f, 0.0f, 0.33f, -1, -2));
-        TextView textView2 = new TextView(context);
-        this.r = textView2;
-        r1c.X(textView2, p0c.t6, k0cVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        linearLayout.addView(textView2, o6f.o(-1, -2));
-        TextView textView3 = new TextView(context);
-        this.s = textView3;
-        textView3.setTypeface(bm.o());
-        textView3.setTextSize(1, 15.3f);
-        textView3.setGravity(5);
-        addView(textView3, o6f.q(-2, -2, 0.0f, 21, 8, 0, 20, 0));
-        SpannableString spannableString = new SpannableString("⭐️");
-        this.w = spannableString;
-        Drawable e = o40.e(context, R.drawable.star_small_inner);
-        e.setBounds(0, 0, bm.M(21.0f), bm.M(21.0f));
-        spannableString.setSpan(new ImageSpan(e), 0, spannableString.length(), 33);
-        SpannableString spannableString2 = new SpannableString("TON");
-        this.x = spannableString2;
-        gp2 gp2Var = new gp2(0, o40.e(context, R.drawable.mini_gram_72));
-        gp2Var.d = false;
-        gp2Var.c(bm.M(18.0f));
-        gp2Var.s = bm.M(0.5f);
-        spannableString2.setSpan(gp2Var, 0, spannableString2.length(), 33);
+    public /* synthetic */ zab(meb mebVar, byte b) {
+        this.a = b;
+        this.b = mebVar;
     }
 
-    public static jp2 a(int i, String str) {
-        if (i != 44) {
-            return kka.a(i, str);
+    @Override // fyc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
+                break;
+            default:
+                ArrayList arrayList = (ArrayList) obj;
+                meb mebVar = this.b;
+                gx0 gx0Var = new gx0((Object) mebVar, obj3, (Object) arrayList, obj2, (byte) 23);
+                ArrayList arrayList2 = new ArrayList();
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj4 = arrayList.get(i);
+                    i++;
+                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
+                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !mebVar.V2.contains(starGift.slug) && (mebVar.W2.contains(starGift.slug) || mebVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(mebVar.a).D().c(starGift.gift_address)))) {
+                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
+                    }
+                }
+                if (!arrayList2.isEmpty()) {
+                    mebVar.g2(arrayList2, 0, new n18((Object) new boolean[]{false}, (Object) gx0Var, (Object) new int[]{arrayList2.size()}, (byte) 10));
+                    break;
+                } else {
+                    gx0Var.a(Boolean.TRUE);
+                    break;
+                }
+                break;
         }
-        HashMap hashMap = F;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            F = hashMap;
-        }
-        jp2 jp2Var = (jp2) hashMap.get(str);
-        if (jp2Var != null) {
-            return jp2Var;
-        }
-        HashMap hashMap2 = F;
-        jp2 a = kka.a(44, str);
-        hashMap2.put(str, a);
-        return a;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.E) {
-            canvas.drawRect(wi6.a0 ? 0.0f : bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(72.0f) : 0), getMeasuredHeight(), p0c.h0);
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.y ? 71.0f : 58.0f), TLObject.FLAG_30));
     }
 }

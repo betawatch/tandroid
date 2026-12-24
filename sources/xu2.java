@@ -1,209 +1,69 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
 import java.util.Collections;
-import org.telegram.SQLite.SQLiteDatabase;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract /* synthetic */ class xu2 {
-    public static float A(float f, float f2, float f3, float f4) {
-        return f4 - ((f + f2) / f3);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class xu2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public mv2 f;
+    public final HashSet g;
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
-    }
-
-    public static void C(ku3 ku3Var, ku3 ku3Var2) {
-        if (ku3Var != ku3Var2) {
-            if (ku3Var2 != null) {
-                ku3Var2.d(null);
-            }
-            if (ku3Var != null) {
-                ku3Var.c(null);
-            }
+    public xu2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(ei9.a(cls));
+        for (Class cls2 : clsArr) {
+            clf.a(cls2, "Null interface");
+            this.b.add(ei9.a(cls2));
         }
     }
 
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
-            case 1:
-                if (((i2 + i3) & 1) != 0) {
-                }
-                break;
-            case 2:
-                if ((i2 & 1) != 0) {
-                }
-                break;
-            case 3:
-                if (i3 % 3 == 0) {
-                }
-                break;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                }
-                break;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) != 0) {
-                }
-                break;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                }
-                break;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
-                }
-                break;
-            default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) != 0) {
-                }
-                break;
+    public final void a(fl3 fl3Var) {
+        if (this.b.contains(fl3Var.a)) {
+            wo6.j("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(fl3Var);
         }
-        return true;
     }
 
-    public static uu2 b() {
-        return new uu2();
-    }
-
-    public static bv2 c() {
-        return new bv2();
-    }
-
-    public static uu2 d() {
-        uu2 uu2Var = new uu2();
-        uu2Var.d = Collections.EMPTY_SET;
-        return uu2Var;
-    }
-
-    public static /* synthetic */ byte e(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
-                    }
-                    throw null;
-                }
-            }
+    public final yu2 b() {
+        if (!(this.f != null)) {
+            w5c.h("Missing required property: factory.");
+            return null;
         }
-        return b;
+        return new yu2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
     }
 
-    public static float f(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static float g(float f, float f2, float f3, float f4, float f5) {
-        return Math.max(f5, Math.min(f4, (f - f2) / f3));
-    }
-
-    public static int h(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int i(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle j(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static LinearLayout k(Activity activity, int i) {
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String l(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String m(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder n(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static /* synthetic */ void o() {
-    }
-
-    public static void p(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(wi6.M0(i2, str));
-    }
-
-    public static void q(ym3 ym3Var, int i, ArrayList arrayList) {
-        arrayList.add(new wm3(ym3Var, i));
-    }
-
-    public static void r(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(bm.o());
-    }
-
-    public static void s(TextView textView, int i, k0c k0cVar, int i2, float f) {
-        r1c.X(textView, i, k0cVar);
-        textView.setTextSize(i2, f);
-        textView.setTypeface(bm.o());
-    }
-
-    public static /* synthetic */ void t(Object obj) {
-        if (obj == null) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            w5c.h("Instantiation type has already been set.");
         }
-        xhc.e();
     }
 
-    public static void u(String str, int i, j41 j41Var, int i2, int i3) {
-        j41Var.Q(i2, i3, wi6.M0(i, str)).j();
-    }
-
-    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void w(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void x(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+    public xu2(ei9 ei9Var, ei9... ei9VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(ei9Var);
+        for (ei9 ei9Var2 : ei9VarArr) {
+            clf.a(ei9Var2, "Null interface");
+        }
+        Collections.addAll(this.b, ei9VarArr);
     }
 }

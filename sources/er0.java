@@ -1,105 +1,45 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class er0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final gn f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class er0 extends View {
+    public final /* synthetic */ byte a = 0;
+    public final tm2 b;
 
-    public er0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new gn(new vz(this, (byte) 25), 420L, a73.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = o40.e(context, R.drawable.ic_ab_other);
-        paint.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
-        path.rewind();
-        path.moveTo(-bm.O(1.33f), bm.O(0.16f));
-        path.lineTo(-bm.O(1.33f), -bm.O(3.5f));
-        path.lineTo(bm.O(1.33f), -bm.O(3.5f));
-        path.lineTo(bm.O(1.33f), bm.O(0.16f));
-        path.lineTo(bm.O(3.5f), bm.O(0.16f));
-        path.lineTo(0.0f, bm.O(3.5f));
-        path.lineTo(-bm.O(3.5f), bm.O(0.16f));
-        path.close();
+    public er0(Activity activity) {
+        super(activity);
+        this.b = new tm2(cn.M(30.0f), cn.M(3.0f), l8c.v0(null, l8c.g5, false));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float e = this.f.e(this.e);
-        if (e > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-bm.O(8.166f), bm.O(5.0f));
-            float f = (e * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int p1 = p0c.p1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(p1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((System.currentTimeMillis() - this.a) % 450) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-bm.M(5.0f), bm.V1(-bm.O(3.5f), bm.O(3.5f), currentTimeMillis), bm.M(5.0f), bm.V1(-bm.O(3.5f), bm.O(3.5f), f2));
-            paint.setColor(p0c.p1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-bm.M(5.0f), bm.V1(-bm.O(3.5f), bm.O(3.5f), 0.0f), bm.M(5.0f), bm.V1(-bm.O(3.5f), bm.O(3.5f), f2 - 1.0f));
-                paint.setColor(p0c.p1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
-            }
-            canvas.restore();
-            invalidateSelf();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        tm2 tm2Var = this.b;
+        switch (b) {
+            case 0:
+                tm2Var.setBounds(0, 0, getWidth(), getHeight());
+                tm2Var.b(l8c.v0(null, l8c.g5, false));
+                tm2Var.setAlpha(j38.d4);
+                tm2Var.draw(canvas);
+                invalidate();
+                super.onDraw(canvas);
+                break;
+            default:
+                int M = cn.M(1.0f);
+                tm2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                tm2Var.draw(canvas);
+                invalidate();
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public er0(Context context) {
+        super(context);
+        this.b = new tm2(cn.M(36.0f), cn.M(2.0f), -13522392);
     }
 }

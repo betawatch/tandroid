@@ -1,49 +1,71 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yi6 {
-    public static final yi6 b = a(new Locale[0]);
-    public final aj6 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class yi6 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cj6 b;
 
-    public yi6(aj6 aj6Var) {
-        this.a = aj6Var;
+    public /* synthetic */ yi6(cj6 cj6Var, byte b) {
+        this.a = b;
+        this.b = cj6Var;
     }
 
-    public static yi6 a(Locale... localeArr) {
-        return Build.VERSION.SDK_INT >= 24 ? new yi6(new bj6(ui0.e(localeArr))) : new yi6(new zi6(localeArr));
-    }
-
-    public static yi6 b(String str) {
-        if (str == null || str.isEmpty()) {
-            return b;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        cj6 cj6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!cj6Var.R) {
+                    if (editable.toString().equals("0")) {
+                        cj6Var.J.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                cj6Var.i0(parseInt);
+                                break;
+                            } else {
+                                cj6Var.j0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            cj6Var.j0();
+                            return;
+                        }
+                    }
+                }
+                break;
+            default:
+                u24.l(editable, cj6Var.O.getPaint().getFontMetricsInt(), false);
+                break;
         }
-        String[] split = str.split(",", -1);
-        int length = split.length;
-        Locale[] localeArr = new Locale[length];
-        for (int i = 0; i < length; i++) {
-            String str2 = split[i];
-            int i2 = xi6.a;
-            localeArr[i] = Locale.forLanguageTag(str2);
-        }
-        return a(localeArr);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof yi6) {
-            return this.a.equals(((yi6) obj).a);
-        }
-        return false;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final String toString() {
-        return this.a.toString();
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,50 +1,63 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_uploadRingtone;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ly9 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class sx9 implements tw7 {
-    public final int a;
-    public final String b;
-    public boolean c;
-
-    public sx9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        xw7.f(i).a(this, xw7.W1);
-        xw7.f(i).a(this, xw7.X1);
-        uf4.I(i).k0(false, ConnectionsManager.FileTypeAudio, str, true);
+    public /* synthetic */ sx9(ly9 ly9Var, byte b) {
+        this.a = b;
+        this.b = ly9Var;
     }
 
-    public final void a() {
-        int i = this.a;
-        xw7.f(i).n(this, xw7.W1);
-        xw7.f(i).n(this, xw7.X1);
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.W1) {
-            String str = (String) objArr[0];
-            if (this.c || !str.equals(this.b)) {
-                return;
-            }
-            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-            TLMethod_account_uploadRingtone tLMethod_account_uploadRingtone = new TLMethod_account_uploadRingtone();
-            tLMethod_account_uploadRingtone.file = inputFile;
-            tLMethod_account_uploadRingtone.file_name = inputFile.name;
-            String F = uf4.F(new File(inputFile.name));
-            tLMethod_account_uploadRingtone.mime_type = F;
-            if ("ogg".equals(F)) {
-                tLMethod_account_uploadRingtone.mime_type = "audio/ogg";
-            } else {
-                tLMethod_account_uploadRingtone.mime_type = "audio/mpeg";
-            }
-            ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_uploadRingtone, new ef5(this, (byte) 28));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ly9 ly9Var = this.b;
+        switch (b) {
+            case 0:
+                ly9Var.O0();
+                break;
+            case 1:
+                if (ly9Var.O0 != 0) {
+                    ly9Var.e0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (ly9Var.O0 != 1) {
+                    ly9Var.l0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 3:
+                if (ly9Var.O0 != 2) {
+                    ly9Var.z0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 4:
+                ly9Var.u0();
+                break;
+            case 5:
+                ly9Var.E0(2147483646, 0, true);
+                fk7 fk7Var = ly9Var.S0;
+                if (fk7Var != null) {
+                    fk7Var.f(false);
+                    ly9Var.S0 = null;
+                    break;
+                }
+                break;
+            default:
+                ly9Var.E0(0, 0, false);
+                fk7 fk7Var2 = ly9Var.S0;
+                if (fk7Var2 != null) {
+                    fk7Var2.f(true);
+                    ly9Var.S0 = null;
+                    break;
+                }
+                break;
         }
     }
 }

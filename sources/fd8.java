@@ -1,67 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.p;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fd8 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public l1b c;
-    public final /* synthetic */ p d;
+public final /* synthetic */ class fd8 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xd8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fd8(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
+    public /* synthetic */ fd8(xd8 xd8Var, byte b) {
+        this.a = b;
+        this.b = xd8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        l1b l1bVar = this.c;
-        if (l1bVar != null) {
-            l1bVar.d();
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        xd8 xd8Var = this.b;
+        switch (b) {
+            case 0:
+                xd8Var.s0(false);
+                break;
+            default:
+                xd8Var.s0(false);
+                break;
         }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.V;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
-            }
-            invalidate();
-            return;
-        }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
-        }
-        l1b l1bVar2 = new l1b(new to4(f2 * 100.0f));
-        m1b m1bVar = new m1b(f * 100.0f);
-        m1bVar.b(z ? 500.0f : 650.0f);
-        m1bVar.a(1.0f);
-        l1bVar2.m = m1bVar;
-        this.c = l1bVar2;
-        l1bVar2.b(new p20(this, (byte) 10));
-        this.c.a(new mx0(this, (byte) 7));
-        this.c.h();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = p0c.I6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(p0c.Ni);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(wi6.a0 ? getWidth() - bm.M(28.0f) : bm.M(28.0f), -bm.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

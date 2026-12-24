@@ -1,98 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class f93 {
-    public final SharedPreferences a;
-    public final dm4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class f93 implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g93 b;
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public f93(dm4 dm4Var) {
-        Boolean bool;
-        Boolean bool2;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        Object obj = new Object();
-        this.c = obj;
-        this.d = new TaskCompletionSource();
-        this.e = false;
-        this.f = false;
-        this.h = new TaskCompletionSource();
-        dm4Var.a();
-        Context context = dm4Var.a;
-        this.b = dm4Var;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        this.a = sharedPreferences;
-        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
-            this.f = false;
-            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
-        } else {
-            bool = null;
-        }
-        if (bool == null) {
-            try {
-                packageManager = context.getPackageManager();
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
-            }
-            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
-                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
-                if (bool2 != null) {
-                    this.f = false;
-                    bool = null;
-                } else {
-                    this.f = true;
-                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
+    public /* synthetic */ f93(g93 g93Var, byte b) {
+        this.a = b;
+        this.b = g93Var;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        g93 g93Var = this.b;
+        switch (b) {
+            case 0:
+                if (g93Var.c < 1.0f) {
+                    g93Var.invalidateSelf();
+                    break;
                 }
-            }
-            bool2 = null;
-            if (bool2 != null) {
-            }
-        }
-        this.g = bool;
-        synchronized (obj) {
-            if (a()) {
-                this.d.trySetResult(null);
-                this.e = true;
-            }
+                break;
+            default:
+                if (g93Var.c > 0.0f) {
+                    g93Var.invalidateSelf();
+                    break;
+                }
+                break;
         }
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        g93 g93Var = this.b;
+        switch (b) {
+            case 0:
+                if (g93Var.c < 1.0f) {
+                    g93Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+            default:
+                if (g93Var.c > 0.0f) {
+                    g93Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
         }
-        String k = o40.k("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", k, null);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        g93 g93Var = this.b;
+        switch (b) {
+            case 0:
+                if (g93Var.c < 1.0f) {
+                    g93Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+            default:
+                if (g93Var.c > 0.0f) {
+                    g93Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
         }
-        return z;
     }
 }

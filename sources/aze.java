@@ -1,23 +1,19 @@
 // default package
 
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class aze {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = s16.a;
-            if (num == null || num.intValue() >= 19) {
-                th.addSuppressed(th2);
-                return;
-            }
-            Method method = sp8.a;
-            if (method != null) {
-                method.invoke(th, th2);
-            }
+public final class aze implements y68 {
+    public static final aze a = new aze();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

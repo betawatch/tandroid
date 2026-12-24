@@ -1,30 +1,70 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bi6 extends FrameLayout {
-    public final int a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bi6 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public bi6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, o6f.e(-2, -2, 17));
+    public final void a(View view) {
+        int a;
+        int size = this.k.size();
+        View view2 = null;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((vp9) this.k.get(i2)).a;
+            hp9 hp9Var = (hp9) view3.getLayoutParams();
+            if (view3 != view && !hp9Var.a.j() && (a = (hp9Var.a() - this.d) * this.e) >= 0 && a < i) {
+                view2 = view3;
+                if (a == 0) {
+                    break;
+                } else {
+                    i = a;
+                }
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((hp9) view2.getLayoutParams()).a();
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public final boolean b(sp9 sp9Var) {
+        int i = this.d;
+        return i >= 0 && i < sp9Var.b();
     }
 
-    public bi6(Context context) {
-        this(context, bm.M(40.0f), bm.M(54.0f));
+    public final View c(em2 em2Var) {
+        List list = this.k;
+        if (list == null) {
+            View view = em2Var.k(this.d, Long.MAX_VALUE).a;
+            this.d += this.e;
+            return view;
+        }
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            View view2 = ((vp9) this.k.get(i)).a;
+            hp9 hp9Var = (hp9) view2.getLayoutParams();
+            if (!hp9Var.a.j() && this.d == hp9Var.a()) {
+                a(view2);
+                return view2;
+            }
+        }
+        return null;
     }
 }

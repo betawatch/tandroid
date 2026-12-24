@@ -1,434 +1,176 @@
 // default package
 
-import android.content.ContentValues;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class uh8 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ zh8 a;
+public final class uh8 extends FrameLayout implements gx3 {
+    public final TextView a;
+    public final TextView b;
+    public final yg0 c;
+    public final ak9 d;
+    public int e;
+    public tga f;
+    public final int h;
+    public final /* synthetic */ wh8 n;
 
-    public uh8(zh8 zh8Var) {
-        this.a = zh8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uh8(wh8 wh8Var, Activity activity) {
+        super(activity);
+        int i;
+        this.n = wh8Var;
+        i = ((e) wh8Var).currentAccount;
+        this.h = ix3.q(i).k();
+        this.d = new ak9(this);
+        yg0 yg0Var = new yg0(activity);
+        this.c = yg0Var;
+        addView(yg0Var, mgf.d(48, 48.0f, (xo6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        n9c.X(textView, l8c.A6, null);
+        j19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((xo6.a0 ? 5 : 3) | 16);
+        boolean z = xo6.a0;
+        addView(textView, mgf.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        n9c.X(textView2, l8c.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(xo6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        boolean z2 = xo6.a0;
+        addView(textView2, mgf.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
+        setWillNotDraw(false);
     }
 
-    public static void a(String str, ContentValues contentValues) {
-        if (str.startsWith("X-")) {
-            contentValues.put("data2", (Integer) 0);
-            contentValues.put("data3", str.substring(2));
+    @Override // gx3
+    public final void G(boolean z) {
+        a(false);
+    }
+
+    @Override // gx3
+    public final void S(String str) {
+        this.d.e(true, 1.0f);
+        a(true);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String t = ok4.t(null, this.f);
+        ok4.I(hwc.w0);
+        boolean exists = ok4.L(this.f).exists();
+        boolean isEmpty = TextUtils.isEmpty(t);
+        ak9 ak9Var = this.d;
+        if (isEmpty) {
+            ak9Var.d(null, false, false);
             return;
         }
-        if ("PREF".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 12);
+        tga tgaVar = this.f;
+        String str = tgaVar.c;
+        wh8 wh8Var = this.n;
+        if (str != null) {
+            if (tgaVar.d != null) {
+                i4 = ((e) wh8Var).currentAccount;
+                ix3.q(i4).v(this);
+                ak9Var.d(null, false, z);
+                this.e = -1;
+                return;
+            }
+            i3 = ((e) wh8Var).currentAccount;
+            ix3.q(i3).a(this.f.c, null, this);
+            this.e = 1;
+            Float s = wz5.z().s(this.f.c);
+            ak9Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+            ak9Var.e(false, s != null ? s.floatValue() : 0.0f);
+            invalidate();
             return;
         }
-        if ("HOME".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 1);
+        if (exists) {
+            i2 = ((e) wh8Var).currentAccount;
+            ix3.q(i2).v(this);
+            this.e = -1;
+            ak9Var.d(null, false, z);
+            invalidate();
             return;
         }
-        if ("MOBILE".equalsIgnoreCase(str) || "CELL".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 2);
-            return;
+        i = ((e) wh8Var).currentAccount;
+        ix3.q(i).a(t, null, this);
+        this.e = 1;
+        Float s2 = wz5.z().s(t);
+        ak9Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+        ak9Var.e(z, s2 != null ? s2.floatValue() : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view == this.c) {
+            this.d.a(canvas);
         }
-        if ("OTHER".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 7);
-            return;
-        }
-        if ("WORK".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 3);
-            return;
-        }
-        if ("RADIO".equalsIgnoreCase(str) || "VOICE".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 14);
-            return;
-        }
-        if ("PAGER".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 6);
-            return;
-        }
-        if ("CALLBACK".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 8);
-            return;
-        }
-        if ("CAR".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 9);
-            return;
-        }
-        if ("ASSISTANT".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 19);
-            return;
-        }
-        if ("MMS".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 20);
-        } else if (str.startsWith("FAX")) {
-            contentValues.put("data2", (Integer) 4);
-        } else {
-            contentValues.put("data2", (Integer) 0);
-            contentValues.put("data3", str);
+        return drawChild;
+    }
+
+    @Override // gx3
+    public int getObserverTag() {
+        return this.h;
+    }
+
+    @Override // gx3
+    public final void i(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+        if (this.e != 1) {
+            a(false);
         }
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        Intent intent;
-        String str;
-        zh8 zh8Var;
-        String str2;
-        Intent intent2;
-        Integer num;
-        ArrayList<? extends Parcelable> arrayList;
-        Integer num2;
-        Integer num3;
-        Integer num4;
-        Integer num5;
-        String str3;
-        String str4;
-        ArrayList arrayList2;
-        boolean z;
-        Integer num6;
-        String str5;
-        Integer num7;
-        Integer num8;
-        Integer num9 = 7;
-        Integer num10 = 5;
-        Integer num11 = 4;
-        Integer num12 = 6;
-        zh8 zh8Var2 = this.a;
-        ArrayList arrayList3 = zh8Var2.C1;
-        ArrayList arrayList4 = zh8Var2.B1;
-        Integer num13 = 0;
-        if (i == 0) {
-            intent = new Intent("android.intent.action.INSERT");
-            intent.setType("vnd.android.cursor.dir/raw_contact");
-        } else if (i == 1) {
-            intent = new Intent("android.intent.action.INSERT_OR_EDIT");
-            intent.setType("vnd.android.cursor.item/contact");
-        } else {
-            intent = null;
-        }
-        TLRPC.TL_userContact_old2 tL_userContact_old2 = zh8Var2.D1;
-        intent.putExtra("name", yx2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
-        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        int i2 = 0;
-        while (true) {
-            str = "data1";
-            zh8Var = zh8Var2;
-            str2 = "mimetype";
-            if (i2 >= arrayList3.size()) {
-                break;
-            }
-            am amVar = (am) arrayList3.get(i2);
-            int i3 = i2;
-            ContentValues contentValues = new ContentValues();
-            contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
-            contentValues.put("data1", amVar.c(false));
-            a(amVar.a(false), contentValues);
-            arrayList5.add(contentValues);
-            i2 = i3 + 1;
-            zh8Var2 = zh8Var;
-            arrayList3 = arrayList3;
-        }
-        boolean z2 = false;
-        int i4 = 0;
-        while (i4 < arrayList4.size()) {
-            am amVar2 = (am) arrayList4.get(i4);
-            boolean z3 = z2;
-            int i5 = amVar2.c;
-            int i6 = i4;
-            if (i5 == 1) {
-                ContentValues contentValues2 = new ContentValues();
-                contentValues2.put(str2, "vnd.android.cursor.item/email_v2");
-                intent2 = intent;
-                contentValues2.put(str, amVar2.c(false));
-                a(amVar2.a(false), contentValues2);
-                arrayList5.add(contentValues2);
-                num = num9;
-                num3 = num10;
-                num4 = num11;
-                num5 = num13;
-                num2 = num12;
-                str3 = str2;
-                arrayList2 = arrayList4;
-                str4 = str;
-                arrayList = arrayList5;
-            } else {
-                intent2 = intent;
-                ArrayList arrayList6 = arrayList4;
-                ArrayList<? extends Parcelable> arrayList7 = arrayList5;
-                num = num9;
-                if (i5 == 3) {
-                    ContentValues contentValues3 = new ContentValues();
-                    contentValues3.put(str2, "vnd.android.cursor.item/website");
-                    String str6 = str2;
-                    contentValues3.put(str, amVar2.c(false));
-                    String a = amVar2.a(false);
-                    if (a.startsWith("X-")) {
-                        contentValues3.put("data2", num13);
-                        contentValues3.put("data3", a.substring(2));
-                    } else if ("HOMEPAGE".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", (Integer) 1);
-                    } else if ("BLOG".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", (Integer) 2);
-                    } else if ("PROFILE".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", (Integer) 3);
-                    } else if ("HOME".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", num11);
-                    } else if ("WORK".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", num10);
-                    } else if ("FTP".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", num12);
-                    } else {
-                        if ("OTHER".equalsIgnoreCase(a)) {
-                            num8 = num;
-                            contentValues3.put("data2", num8);
-                        } else {
-                            num8 = num;
-                            contentValues3.put("data2", num13);
-                            contentValues3.put("data3", a);
-                        }
-                        arrayList = arrayList7;
-                        arrayList.add(contentValues3);
-                        num = num8;
-                        num4 = num11;
-                        num5 = num13;
-                        num2 = num12;
-                        str4 = str;
-                        arrayList2 = arrayList6;
-                        str3 = str6;
-                        num3 = num10;
-                    }
-                    arrayList = arrayList7;
-                    num8 = num;
-                    arrayList.add(contentValues3);
-                    num = num8;
-                    num4 = num11;
-                    num5 = num13;
-                    num2 = num12;
-                    str4 = str;
-                    arrayList2 = arrayList6;
-                    str3 = str6;
-                    num3 = num10;
-                } else {
-                    String str7 = str2;
-                    arrayList = arrayList7;
-                    if (i5 == 4) {
-                        ContentValues contentValues4 = new ContentValues();
-                        contentValues4.put(str7, "vnd.android.cursor.item/note");
-                        contentValues4.put(str, amVar2.c(false));
-                        arrayList.add(contentValues4);
-                        str3 = str7;
-                        num3 = num10;
-                        num4 = num11;
-                        num5 = num13;
-                        num2 = num12;
-                        arrayList2 = arrayList6;
-                        str4 = str;
-                    } else {
-                        num2 = num12;
-                        if (i5 == 5) {
-                            ContentValues contentValues5 = new ContentValues();
-                            contentValues5.put(str7, "vnd.android.cursor.item/contact_event");
-                            contentValues5.put(str, amVar2.c(false));
-                            contentValues5.put("data2", (Integer) 3);
-                            arrayList.add(contentValues5);
-                            num3 = num10;
-                            num4 = num11;
-                            num5 = num13;
-                            str3 = str7;
-                            str4 = str;
-                        } else {
-                            num3 = num10;
-                            num4 = num11;
-                            num5 = num13;
-                            if (i5 == 2) {
-                                ContentValues contentValues6 = new ContentValues();
-                                contentValues6.put(str7, "vnd.android.cursor.item/postal-address_v2");
-                                String[] b = amVar2.b();
-                                str5 = str;
-                                if (b.length > 0) {
-                                    contentValues6.put("data5", b[0]);
-                                }
-                                if (b.length > 1) {
-                                    contentValues6.put("data6", b[1]);
-                                }
-                                if (b.length > 2) {
-                                    contentValues6.put("data4", b[2]);
-                                }
-                                if (b.length > 3) {
-                                    contentValues6.put("data7", b[3]);
-                                }
-                                if (b.length > 4) {
-                                    contentValues6.put("data8", b[4]);
-                                }
-                                if (b.length > 5) {
-                                    contentValues6.put("data9", b[5]);
-                                }
-                                if (b.length > 6) {
-                                    contentValues6.put("data10", b[6]);
-                                }
-                                String a2 = amVar2.a(false);
-                                if ("HOME".equalsIgnoreCase(a2)) {
-                                    contentValues6.put("data2", (Integer) 1);
-                                } else if ("WORK".equalsIgnoreCase(a2)) {
-                                    contentValues6.put("data2", (Integer) 2);
-                                } else if ("OTHER".equalsIgnoreCase(a2)) {
-                                    contentValues6.put("data2", (Integer) 3);
-                                }
-                                arrayList.add(contentValues6);
-                                str3 = str7;
-                            } else {
-                                String str8 = str;
-                                if (i5 == 20) {
-                                    ContentValues contentValues7 = new ContentValues();
-                                    contentValues7.put(str7, "vnd.android.cursor.item/im");
-                                    String a3 = amVar2.a(true);
-                                    String a4 = amVar2.a(false);
-                                    str3 = str7;
-                                    contentValues7.put(str8, amVar2.c(false));
-                                    if ("AIM".equalsIgnoreCase(a3)) {
-                                        num7 = num5;
-                                        contentValues7.put("data5", num7);
-                                        str5 = str8;
-                                    } else {
-                                        str5 = str8;
-                                        num7 = num5;
-                                        if ("MSN".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 1);
-                                        } else if ("YAHOO".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 2);
-                                        } else if ("SKYPE".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 3);
-                                        } else if ("QQ".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num4);
-                                        } else if ("GOOGLE-TALK".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num3);
-                                        } else if ("ICQ".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num2);
-                                        } else if ("JABBER".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num);
-                                        } else if ("NETMEETING".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 8);
-                                        } else {
-                                            contentValues7.put("data5", (Integer) (-1));
-                                            contentValues7.put("data6", amVar2.a(true));
-                                        }
-                                    }
-                                    if ("HOME".equalsIgnoreCase(a4)) {
-                                        contentValues7.put("data2", (Integer) 1);
-                                    } else if ("WORK".equalsIgnoreCase(a4)) {
-                                        contentValues7.put("data2", (Integer) 2);
-                                    } else if ("OTHER".equalsIgnoreCase(a4)) {
-                                        contentValues7.put("data2", (Integer) 3);
-                                    }
-                                    arrayList.add(contentValues7);
-                                    num5 = num7;
-                                } else {
-                                    str3 = str7;
-                                    Integer num14 = num5;
-                                    str4 = str8;
-                                    if (i5 != 6 || z3) {
-                                        num5 = num14;
-                                    } else {
-                                        ContentValues contentValues8 = new ContentValues();
-                                        String str9 = str3;
-                                        contentValues8.put(str9, "vnd.android.cursor.item/organization");
-                                        int i7 = i6;
-                                        while (i7 < arrayList6.size()) {
-                                            ArrayList arrayList8 = arrayList6;
-                                            am amVar3 = (am) arrayList8.get(i7);
-                                            int i8 = i7;
-                                            String str10 = str9;
-                                            if (amVar3.c == 6) {
-                                                String a5 = amVar3.a(true);
-                                                if ("ORG".equalsIgnoreCase(a5)) {
-                                                    String[] b2 = amVar3.b();
-                                                    if (b2.length != 0) {
-                                                        num6 = num14;
-                                                        if (b2.length >= 1) {
-                                                            contentValues8.put(str4, b2[0]);
-                                                        }
-                                                        if (b2.length >= 2) {
-                                                            contentValues8.put("data5", b2[1]);
-                                                        }
-                                                    }
-                                                } else {
-                                                    num6 = num14;
-                                                    if ("TITLE".equalsIgnoreCase(a5)) {
-                                                        contentValues8.put("data4", amVar3.c(false));
-                                                    } else if ("ROLE".equalsIgnoreCase(a5)) {
-                                                        contentValues8.put("data4", amVar3.c(false));
-                                                    }
-                                                }
-                                                String a6 = amVar3.a(true);
-                                                if ("WORK".equalsIgnoreCase(a6)) {
-                                                    contentValues8.put("data2", (Integer) 1);
-                                                } else if ("OTHER".equalsIgnoreCase(a6)) {
-                                                    contentValues8.put("data2", (Integer) 2);
-                                                }
-                                                i7 = i8 + 1;
-                                                arrayList6 = arrayList8;
-                                                num14 = num6;
-                                                str9 = str10;
-                                            }
-                                            num6 = num14;
-                                            i7 = i8 + 1;
-                                            arrayList6 = arrayList8;
-                                            num14 = num6;
-                                            str9 = str10;
-                                        }
-                                        str3 = str9;
-                                        num5 = num14;
-                                        arrayList2 = arrayList6;
-                                        arrayList.add(contentValues8);
-                                        z = true;
-                                        i4 = i6 + 1;
-                                        z2 = z;
-                                        str = str4;
-                                        arrayList5 = arrayList;
-                                        arrayList4 = arrayList2;
-                                        intent = intent2;
-                                        num12 = num2;
-                                        num9 = num;
-                                        num10 = num3;
-                                        num11 = num4;
-                                        num13 = num5;
-                                        str2 = str3;
-                                    }
-                                }
-                            }
-                            arrayList2 = arrayList6;
-                            str4 = str5;
-                        }
-                        arrayList2 = arrayList6;
-                    }
-                }
-            }
-            z = z3;
-            i4 = i6 + 1;
-            z2 = z;
-            str = str4;
-            arrayList5 = arrayList;
-            arrayList4 = arrayList2;
-            intent = intent2;
-            num12 = num2;
-            num9 = num;
-            num10 = num3;
-            num11 = num4;
-            num13 = num5;
-            str2 = str3;
-        }
-        Intent intent3 = intent;
-        intent3.putExtra("finishActivityOnSaveCompleted", true);
-        intent3.putParcelableArrayListExtra("data", arrayList5);
-        try {
-            zh8Var.o1.getParentActivity().startActivity(intent3);
-            zh8Var.dismiss();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // gx3
+    public final void n(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(xo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, l8c.h0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        yg0 yg0Var = this.c;
+        int measuredWidth = ((yg0Var.getMeasuredWidth() - cn.M(24.0f)) / 2) + yg0Var.getLeft();
+        int measuredHeight = ((yg0Var.getMeasuredHeight() - cn.M(24.0f)) / 2) + yg0Var.getTop();
+        this.d.f(measuredWidth, measuredHeight, cn.M(24.0f) + measuredWidth, cn.M(24.0f) + measuredHeight);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(64.0f) + 1, TLObject.FLAG_30));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

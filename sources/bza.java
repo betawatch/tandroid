@@ -1,42 +1,71 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bza implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Document b;
+    public final /* synthetic */ ef[] b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ fc7 d;
-    public final /* synthetic */ yd2 e;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ bza(TLRPC.Document document, int i, fc7 fc7Var, yd2 yd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+    public /* synthetic */ bza(ef[] efVarArr, int i, int i2, byte b) {
         this.a = b;
-        this.b = document;
+        this.b = efVarArr;
         this.c = i;
-        this.d = fc7Var;
-        this.e = yd2Var;
-        this.f = tL_messages_stickerSet;
+        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        yd2 yd2Var = this.e;
-        fc7 fc7Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
+        final int i = this.d;
+        final int i2 = this.c;
+        ef[] efVarArr = this.b;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                ot3.q(i).a(uf4.t(null, document), fc7Var, yd2Var);
-                uf4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
+                ef efVar = efVarArr[0];
+                if (efVar != null) {
+                    final byte b3 = 1;
+                    efVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: fya
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    efVarArr[0].show();
+                    break;
+                }
                 break;
             default:
-                ot3.q(i).a(uf4.t(null, document), fc7Var, yd2Var);
-                uf4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
+                ef efVar2 = efVarArr[0];
+                if (efVar2 != null) {
+                    efVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: fya
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    efVarArr[0].show();
+                    break;
+                }
                 break;
         }
     }

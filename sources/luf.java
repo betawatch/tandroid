@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class luf {
-    public final enf a;
-    public final tmf b;
-    public final qvf c;
-    public final zwd d;
-    public final zwd e;
+public abstract class luf {
+    public void a(lsf lsfVar, lsf lsfVar2) {
+        lsfVar.b = lsfVar2;
+    }
 
-    public /* synthetic */ luf(ko2 ko2Var) {
-        this.a = (enf) ko2Var.b;
-        this.b = (tmf) ko2Var.c;
-        this.c = (qvf) ko2Var.d;
-        this.d = (zwd) ko2Var.e;
-        this.e = (zwd) ko2Var.f;
+    public void b(lsf lsfVar, Thread thread) {
+        lsfVar.a = thread;
+    }
+
+    public boolean c(mxf mxfVar, u4f u4fVar, u4f u4fVar2) {
+        synchronized (mxfVar) {
+            if (mxfVar.b != u4fVar) {
+                return false;
+            }
+            mxfVar.b = u4fVar2;
+            return true;
+        }
+    }
+
+    public boolean d(mxf mxfVar, Object obj, Object obj2) {
+        synchronized (mxfVar) {
+            if (mxfVar.a != obj) {
+                return false;
+            }
+            mxfVar.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean e(mxf mxfVar, lsf lsfVar, lsf lsfVar2) {
+        synchronized (mxfVar) {
+            if (mxfVar.c != lsfVar) {
+                return false;
+            }
+            mxfVar.c = lsfVar2;
+            return true;
+        }
     }
 }

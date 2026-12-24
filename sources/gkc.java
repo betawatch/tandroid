@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gkc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lkc b;
-    public final /* synthetic */ byte[] c;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ gkc(lkc lkcVar, byte[] bArr, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gkc extends lp9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qkc b;
+
+    public /* synthetic */ gkc(qkc qkcVar, byte b) {
         this.a = b;
-        this.b = lkcVar;
-        this.c = bArr;
+        this.b = qkcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        qx3 qx3Var;
         byte b = this.a;
-        byte[] bArr = this.c;
-        lkc lkcVar = this.b;
+        qkc qkcVar = this.b;
         switch (b) {
             case 0:
-                lkcVar.m0(bArr);
+                qkcVar.H0();
                 break;
             default:
-                lkcVar.x0();
-                lkcVar.V = bArr;
-                lkcVar.getMessagesController().y4(0L, "VALIDATE_PASSWORD");
-                lkc lkcVar2 = new lkc(9, lkcVar.U);
-                lkcVar2.K = lkcVar.K;
-                lkcVar2.J = lkcVar.J;
-                lkcVar.presentFragment(lkcVar2, true);
+                if (Build.VERSION.SDK_INT >= 31 && (qx3Var = qkcVar.l1) != null) {
+                    qx3Var.f(i, i2);
+                    qkcVar.G0();
+                    break;
+                }
                 break;
         }
     }

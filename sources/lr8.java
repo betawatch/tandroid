@@ -1,97 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class lr8 extends View {
-    public final Drawable a;
-    public final mn0 b;
-    public final byte c;
-    public mr8 d;
+public final /* synthetic */ class lr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lr8(Context context, int i) {
-        super(context);
-        this.b = new mn0(380L, this, a73.h);
-        this.c = i;
-        Drawable e = o40.e(context, R.drawable.outline_poll_attach_24);
-        this.a = e;
-        r1c.x(this, e, p0c.i7, null, PorterDuff.Mode.SRC_IN);
+    public /* synthetic */ lr8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    public final void a(mr8 mr8Var, boolean z) {
-        mr8 mr8Var2;
-        mr8 mr8Var3;
-        this.b.a(mr8Var != null, z);
-        if (isAttachedToWindow() && (mr8Var3 = this.d) != null) {
-            mr8Var3.b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, true, false, false);
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.j2();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, false, false, false);
+                break;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.C(false, false);
+                a52 a52Var = photoViewer.e2;
+                if (a52Var != null) {
+                    a52Var.V(true);
+                }
+                e eVar = photoViewer.o4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.w7 = null;
+                break;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.C(true, false);
+                break;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.G2();
+                break;
         }
-        this.d = mr8Var;
-        if (!isAttachedToWindow() || (mr8Var2 = this.d) == null) {
-            return;
-        }
-        mr8Var2.a(this);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        mr8 mr8Var = this.d;
-        if (mr8Var != null) {
-            mr8Var.a(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        mr8 mr8Var = this.d;
-        if (mr8Var != null) {
-            mr8Var.b();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int M = bm.M(f3);
-            int width2 = (getWidth() - M) / 2;
-            int height2 = (getHeight() - M) / 2;
-            canvas.save();
-            canvas.translate(width2, height2);
-            canvas.scale(f, f, bm.M(f3) / 2.0f, bm.M(f3) / 2.0f);
-            mr8 mr8Var = this.d;
-            if (mr8Var != null) {
-                mr8Var.c(canvas, bm.M(f3), bm.M(f3));
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = bm.M(24.0f);
-        int i5 = (i - M) / 2;
-        int i6 = (i2 - M) / 2;
-        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

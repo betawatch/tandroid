@@ -1,37 +1,52 @@
 // default package
 
-import android.view.KeyEvent;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u06 implements m8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g16 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class u06 extends v06 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public /* synthetic */ u06(g16 g16Var, byte b) {
-        this.a = b;
-        this.b = g16Var;
+    public u06(int i) {
+        ime.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    @Override // m8
-    public final void m(KeyEvent keyEvent) {
-        z06 z06Var;
-        z06 z06Var2;
-        byte b = this.a;
-        g16 g16Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var = g16Var.m) != null && z06Var.isShowing()) {
-                    g16Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var2 = g16Var.m) != null && z06Var2.isShowing()) {
-                    g16Var.v();
-                    break;
-                }
-                break;
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof w06) {
+                this.b = ((w06) collection).g(this.b, this.a);
+                return;
+            }
+        }
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            a(it.next());
+        }
+    }
+
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = v06.b(objArr.length, this.b + i);
+        if (b > objArr.length || this.c) {
+            this.a = Arrays.copyOf(this.a, b);
+            this.c = false;
         }
     }
 }

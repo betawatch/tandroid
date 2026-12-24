@@ -1,14 +1,9 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class o5c extends CancellationException {
-    public final transient p5c a;
-
-    public o5c(String str, p5c p5cVar) {
-        super(str);
-        this.a = p5cVar;
-    }
+public abstract class o5c {
+    public static final n61 a = new n61((nu7) null, false);
+    public static final n61 b = new n61((nu7) null, true);
+    public static final n61 c = new n61(nu7.c, false);
 }

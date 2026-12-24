@@ -1,48 +1,12 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.text.util.Linkify;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class dm extends FrameLayout {
-    public boolean a;
-    public int b;
-    public jo c;
-    public jo d;
-
-    public jo getSubtitleTextView() {
-        return this.d;
-    }
-
-    public jo getTitle() {
-        return this.c;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        jo joVar = this.d;
-        jo joVar2 = this.c;
-        int E = vu8.E(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? bm.m : 0);
-        int i5 = this.b;
-        if (joVar.getVisibility() != 8) {
-            joVar2.layout(i5, (bm.M(1.0f) + E) - joVar2.getPaddingTop(), joVar2.getMeasuredWidth() + i5, joVar2.getPaddingBottom() + ((bm.M(1.3f) + (joVar2.getTextHeight() + E)) - joVar2.getPaddingTop()));
-        } else {
-            joVar2.layout(i5, (bm.M(11.0f) + E) - joVar2.getPaddingTop(), joVar2.getMeasuredWidth() + i5, joVar2.getPaddingBottom() + ((bm.M(11.0f) + (joVar2.getTextHeight() + E)) - joVar2.getPaddingTop()));
-        }
-        joVar.layout(i5, bm.M(20.0f) + E, joVar.getMeasuredWidth() + i5, bm.M(24.0f) + joVar.getTextHeight() + E);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        jo joVar = this.c;
-        int paddingRight = joVar.getPaddingRight() + size;
-        int M = paddingRight - bm.M(16.0f);
-        joVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(joVar.getPaddingRight() + bm.M(32.0f), TLObject.FLAG_31));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_31));
-        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
+public final /* synthetic */ class dm implements Linkify.MatchFilter {
+    @Override // android.text.util.Linkify.MatchFilter
+    public final boolean acceptMatch(CharSequence charSequence, int i, int i2) {
+        return i == 0 || charSequence.charAt(i - 1) != '@';
     }
 }

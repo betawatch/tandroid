@@ -1,106 +1,165 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.tgnet.TLObject;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class fl2 extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ jl2 a0;
+public class fl2 extends View {
+    public final CheckBoxBase a;
+    public Drawable b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fl2(jl2 jl2Var, Activity activity) {
-        super(activity);
-        this.a0 = jl2Var;
+    public fl2(int i, h8c h8cVar, Context context) {
+        super(context);
+        this.a = new CheckBoxBase(i, h8cVar, this);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a.f(-1, z, z2);
+    }
+
+    public final void b(int i, int i2, int i3) {
+        this.a.h(i, i2, i3);
+    }
+
+    public CheckBoxBase getCheckBoxBase() {
+        return this.a;
+    }
+
+    public boolean getDrawUnchecked() {
+        return this.a.z;
+    }
+
+    public float getProgress() {
+        return this.a.getProgress();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.l = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.l = false;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        jl2 jl2Var = this.a0;
-        int scrollY = (int) ((getScrollY() + (jl2Var.m1 - jl2Var.r0)) - getTranslationY());
-        Drawable drawable = jl2Var.h1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), bm.M(19.0f) + jl2Var.j1.getMeasuredHeight() + scrollY + jl2Var.r0);
-        drawable.draw(canvas);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            jl2 jl2Var = this.a0;
-            if (jl2Var.m1 != 0 && motionEvent.getY() < jl2Var.m1) {
-                jl2Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0049  */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        jl2 jl2Var = this.a0;
-        measureChildWithMargins(jl2Var.j1, i, 0, i2, 0);
-        int measuredHeight = jl2Var.j1.getMeasuredHeight();
-        int i3 = (size / 5) * 3;
-        int i4 = size - i3;
-        if (!jl2Var.l1 && measuredHeight - i4 >= bm.M(90.0f)) {
-            if (measuredHeight >= bm.M(90.0f) + (size / 2)) {
-                int M = bm.M(108.0f) + (measuredHeight / 2);
-                if (i4 < M) {
-                    i3 = size - M;
-                }
-                if (getPaddingTop() != i3) {
-                    this.W = true;
-                    setPadding(0, i3, 0, 0);
-                    this.W = false;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-            }
-        }
-        i3 = size - measuredHeight;
-        if (getPaddingTop() != i3) {
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.a0.I && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
+        if (this.b == null) {
+            this.a.a(canvas);
             return;
         }
-        super.requestLayout();
+        int measuredWidth = getMeasuredWidth() >> 1;
+        int measuredHeight = getMeasuredHeight() >> 1;
+        Drawable drawable = this.b;
+        drawable.setBounds(ds1.z(2, measuredWidth, drawable), ds1.y(2, measuredHeight, this.b), ds1.w(2, measuredWidth, this.b), ds1.j(2, measuredHeight, this.b));
+        this.b.draw(canvas);
+        Paint paint = new Paint();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cn.M(1.2f));
+        paint.setColor(l8c.v0(null, l8c.O6, false));
+        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - cn.M(1.5f), paint);
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.a0.z0();
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.a.q);
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.e(0, 0, i3 - i, i4 - i2);
+    }
+
+    public void setCirclePaintProvider(l45 l45Var) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.I == l45Var) {
+            return;
+        }
+        checkBoxBase.I = l45Var;
+        checkBoxBase.b();
+    }
+
+    public void setDrawBackgroundAsArc(int i) {
+        this.a.d(i);
+    }
+
+    public void setDrawUnchecked(boolean z) {
+        this.a.k(z);
+    }
+
+    public void setDuration(long j) {
+        this.a.J = j;
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.k != z) {
+            checkBoxBase.k = z;
+            checkBoxBase.b();
+        }
+        super.setEnabled(z);
+    }
+
+    public void setForbidden(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.n == z) {
+            return;
+        }
+        checkBoxBase.n = z;
+        checkBoxBase.b();
+    }
+
+    public void setIcon(int i) {
+        if (i != this.c) {
+            this.c = i;
+            if (i == 0) {
+                this.b = null;
+                return;
+            }
+            Drawable mutate = getContext().getDrawable(i).mutate();
+            this.b = mutate;
+            n9c.x(this, mutate, l8c.O6, null, PorterDuff.Mode.MULTIPLY);
+        }
+    }
+
+    public void setNum(int i) {
+        String str;
+        CheckBoxBase checkBoxBase = this.a;
+        if (i >= 0) {
+            checkBoxBase.getClass();
+            str = String.valueOf(i + 1);
+        } else {
+            str = checkBoxBase.p != null ? checkBoxBase.E : null;
+        }
+        String str2 = checkBoxBase.E;
+        if (str2 == null) {
+            if (str == null) {
+                return;
+            }
+        } else if (str2.equals(str)) {
+            return;
+        }
+        checkBoxBase.E = str;
+        checkBoxBase.b();
+    }
+
+    public void setProgressDelegate(gl2 gl2Var) {
+        this.a.F = gl2Var;
     }
 }

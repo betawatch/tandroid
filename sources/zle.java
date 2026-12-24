@@ -1,19 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class zle implements m08 {
-    public static final zle a = new zle();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class zle extends yrd {
+    public final b4e Z() {
+        b4e b4eVar;
+        Parcel Q = Q(R(), 4);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            b4eVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
+            b4eVar = queryLocalInterface instanceof b4e ? (b4e) queryLocalInterface : new b4e(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
+        }
+        Q.recycle();
+        return b4eVar;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final xof a0(a78 a78Var) {
+        xof xofVar;
+        Parcel R = R();
+        j9e.c(R, a78Var);
+        R.writeInt(0);
+        Parcel Q = Q(R, 3);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            xofVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
+            xofVar = queryLocalInterface instanceof xof ? (xof) queryLocalInterface : new xof(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
         }
-        throw null;
+        Q.recycle();
+        return xofVar;
+    }
+
+    public final daf b0() {
+        daf nyeVar;
+        Parcel Q = Q(R(), 5);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        int i = q4f.b;
+        if (readStrongBinder == null) {
+            nyeVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
+            nyeVar = queryLocalInterface instanceof daf ? (daf) queryLocalInterface : new nye(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
+        }
+        Q.recycle();
+        return nyeVar;
     }
 }

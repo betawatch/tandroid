@@ -1,26 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gl8 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pl8 b;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-    public /* synthetic */ gl8(pl8 pl8Var, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gl8 implements NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ gl8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = pl8Var;
+        this.b = peerConnection;
+        this.c = z;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        pl8 pl8Var = this.b;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                new j41(pl8Var.b.f0, null).m(i41.r, 1, -115203550, -1, null).j();
+                peerConnection.lambda$setAudioRecording$11(z);
                 break;
             default:
-                new j41(pl8Var.b.f0, null).m(i41.r, 1, -115203550, -1, null).j();
+                peerConnection.lambda$setAudioPlayout$10(z);
                 break;
         }
     }

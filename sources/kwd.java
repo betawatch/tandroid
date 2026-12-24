@@ -1,17 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class kwd {
-    public static final Object a = new Object();
+import j$.util.Objects;
 
-    public static final Object a(b0b b0bVar, int i) {
-        Object obj;
-        b0bVar.getClass();
-        int a2 = st3.a(b0bVar.c, i, b0bVar.a);
-        if (a2 < 0 || (obj = b0bVar.b[a2]) == a) {
-            return null;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kwd implements mv2, l7g {
+    public final /* synthetic */ byte a;
+
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    @Override // mv2
+    public final Object w(rq2 rq2Var) {
+        switch (this.a) {
+            case 0:
+                return new rwd();
+            default:
+                return new ho2((byte) 0);
         }
-        return obj;
     }
 }

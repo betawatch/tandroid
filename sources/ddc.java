@@ -1,42 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public interface ddc {
+    void A0(long j);
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ddc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ldc b;
+    void G();
 
-    public /* synthetic */ ddc(ldc ldcVar, byte b) {
-        this.a = b;
-        this.b = ldcVar;
-    }
+    void H(boolean z, float f);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ldc ldcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ldcVar.b0 == animator) {
-                    ldcVar.b0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (ldcVar.k0 == animator) {
-                    ldcVar.k0 = null;
-                }
-                ldcVar.b(1.0f);
-                break;
-            default:
-                if (ldcVar.K == animator) {
-                    ldcVar.K = null;
-                    break;
-                }
-                break;
-        }
-    }
+    void J(float f);
+
+    void O(boolean z);
+
+    void P(float f, int i);
+
+    void S(float f);
+
+    void Z(long j);
+
+    void a0(boolean z);
+
+    void c0(float f, int i);
+
+    void e0(float f);
+
+    void i0(float f);
+
+    void m(int i);
+
+    void p(float f);
+
+    void p0(float f, int i);
+
+    void q0(float f);
+
+    void r0();
+
+    void t0(float f);
+
+    void v(float f);
+
+    void x0(int i, long j);
+
+    void y(long j, boolean z);
 }

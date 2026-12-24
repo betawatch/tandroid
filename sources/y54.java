@@ -1,30 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class y54 implements t3a {
-    @Override // t3a
-    public final int a() {
-        return 0;
+import android.content.Context;
+import android.view.MotionEvent;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class y54 extends x54 {
+    public final /* synthetic */ z54 S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y54(z54 z54Var, Context context, int i) {
+        super(z54Var.s, context, i);
+        this.S = z54Var;
     }
 
-    @Override // t3a
-    public final boolean j() {
-        return true;
-    }
-
-    @Override // t3a
-    public final int o(long j) {
-        return 0;
-    }
-
-    @Override // t3a
-    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
-        ic3Var.setFlags(4);
-        return -4;
-    }
-
-    @Override // t3a
-    public final void f() {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.S.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

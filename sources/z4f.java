@@ -1,19 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class z4f implements m08 {
-    public static final z4f a = new z4f();
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class z4f extends c4 {
+    public static final Parcelable.Creator<z4f> CREATOR = new faf((byte) 4);
+    public final boolean a;
+    public final e3f b;
+
+    public z4f(boolean z, e3f e3fVar) {
+        this.a = z;
+        this.b = e3fVar;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final JSONObject b() {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
+            }
+            e3f e3fVar = this.b;
+            byte[] p = e3fVar == null ? null : e3fVar.p();
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+                }
+                jSONObject.put("results", jSONObject2);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            w5c.i("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof z4f)) {
+            return false;
+        }
+        z4f z4fVar = (z4f) obj;
+        return this.a == z4fVar.a && tjf.a(this.b, z4fVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return yz6.m("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        e3f e3fVar = this.b;
+        umf.c(parcel, 2, e3fVar == null ? null : e3fVar.p());
+        umf.s(parcel, r);
     }
 }

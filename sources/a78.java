@@ -1,113 +1,58 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import org.telegram.messenger.beta.R;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class a78 extends b04 {
-    public final /* synthetic */ l78 A1;
-    public final /* synthetic */ int z1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class a78 extends xrd implements lx5 {
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a78(l78 l78Var, Context context, rr5 rr5Var, int i) {
-        super(rr5Var, context, false, false);
-        this.A1 = l78Var;
-        this.z1 = i;
+    public a78(Object obj) {
+        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
-    @Override // b04
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean A0(Integer num) {
-        qd1 qd1Var;
-        l78 l78Var = this.A1;
-        h78 h78Var = l78Var.s0;
-        boolean z = false;
-        if (l78Var.A1) {
-            return num.intValue() == 2;
+    public static lx5 T(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (num.intValue() == 5) {
-            int i = 0;
-            while (true) {
-                if (i >= h78Var.getChildCount()) {
-                    break;
-                }
-                if (h78Var.getChildAt(i) instanceof ibd) {
-                    z = true;
-                    break;
-                }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
+        return queryLocalInterface instanceof lx5 ? (lx5) queryLocalInterface : new j4e(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
+    }
+
+    public static Object U(lx5 lx5Var) {
+        if (lx5Var instanceof a78) {
+            return ((a78) lx5Var).b;
+        }
+        IBinder asBinder = lx5Var.asBinder();
+        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
+        Field field = null;
+        int i = 0;
+        for (Field field2 : declaredFields) {
+            if (!field2.isSynthetic()) {
                 i++;
-            }
-            return !z;
-        }
-        if (num.intValue() != 6 || ((qd1Var = l78Var.N1) != null && qd1Var.c())) {
-        }
-    }
-
-    @Override // b04
-    public final boolean B0(Runnable runnable) {
-        xnb xnbVar = ((bnb) this.A1).h2;
-        Activity activity = xnbVar.b;
-        if (activity == null) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
-                return true;
-            }
-            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, xw7.z1);
-            xnbVar.z2 = (d33) runnable;
-            return false;
-        }
-        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
-            return true;
-        }
-        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, xw7.z1);
-        xnbVar.z2 = (d33) runnable;
-        return false;
-    }
-
-    @Override // ry0
-    public final void g0() {
-        this.A1.L0(this.z1);
-    }
-
-    @Override // b04
-    public final boolean z0(Integer num) {
-        h78 h78Var = this.A1.s0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < h78Var.getChildCount(); i2++) {
-                if (h78Var.getChildAt(i2) instanceof te9) {
-                    i++;
-                }
-            }
-            int f = pk7.u1(this.a).n4.M1.f();
-            iy0 iy0Var = this.c;
-            if (i >= f && !znc.h(this.a).p()) {
-                String G = wi6.G(pk7.u1(this.a).n4.N1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    iy0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new j41(iy0Var, this.H0).I(R.raw.star_premium_2, wi6.M0(2131748871, null), bm.R2(G, p0c.Rc, 0, new uf3(this, (byte) 28), this.H0)).k(true);
-                return false;
-            }
-            if (i >= pk7.u1(this.a).n4.N1.f()) {
-                try {
-                    iy0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new j41(iy0Var, this.H0).I(R.raw.chats_infotip, wi6.M0(2131748647, "LimitReached"), wi6.G(pk7.u1(this.a).n4.N1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
+                field = field2;
             }
         }
-        return true;
+        if (i != 1) {
+            int length = declaredFields.length;
+            uod.d(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+            return null;
+        }
+        zkf.h(field);
+        if (field.isAccessible()) {
+            wo6.j("IObjectWrapper declared field not private!");
+            return null;
+        }
+        field.setAccessible(true);
+        try {
+            return field.get(asBinder);
+        } catch (IllegalAccessException e) {
+            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
+        } catch (NullPointerException e2) {
+            throw new IllegalArgumentException("Binder object is null.", e2);
+        }
     }
 }

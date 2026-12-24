@@ -1,12 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class nta extends fc7 {
-    @Override // fc7
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+public final /* synthetic */ class nta implements we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+
+    public /* synthetic */ nta(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.q0();
+                break;
+        }
     }
 }

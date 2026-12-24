@@ -1,35 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class mq9 extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class mq9 extends c4 {
+    public static final Parcelable.Creator<mq9> CREATOR = new wa7((byte) 15);
 
-    static {
-        xkc.h(new mq9());
-    }
-
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        nq9 nq9Var = (nq9) view;
-        vl0 vl0Var = (vl0) ykcVar.H;
-        hs9 hs9Var = (hs9) ykcVar.I;
-        nq9Var.a = vl0Var;
-        nq9Var.w = hs9Var;
-        nq9Var.x = wi6.a0;
-        nq9Var.c(vl0Var);
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new nq9(context, k0cVar);
-    }
-
-    @Override // xkc
-    public final boolean f() {
-        return false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        umf.s(parcel, umf.r(parcel, 20293));
     }
 }

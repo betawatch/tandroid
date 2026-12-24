@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class IdentityCredentialApiHiddenActivity extends Activity {
     public ResultReceiver a;
@@ -17,10 +17,10 @@ public class IdentityCredentialApiHiddenActivity extends Activity {
         super.onActivityResult(i, i2, intent);
         ResultReceiver resultReceiver = this.a;
         if (resultReceiver != null) {
-            b53 b53Var = g53.a;
-            Bundle j = ho4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
-            j.putParcelable("RESULT_DATA", intent);
-            resultReceiver.send(i2, j);
+            n73 n73Var = s73.a;
+            Bundle k = rl4.k(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
+            k.putParcelable("RESULT_DATA", intent);
+            resultReceiver.send(i2, k);
         }
         this.b = false;
         finish();
@@ -49,13 +49,13 @@ public class IdentityCredentialApiHiddenActivity extends Activity {
         PendingIntent pendingIntent = (PendingIntent) getIntent().getParcelableExtra("EXTRA_FLOW_PENDING_INTENT");
         if (pendingIntent != null) {
             this.b = true;
-            startIntentSenderForResult(pendingIntent.getIntentSender(), g53.c ? 1 : 0, null, 0, 0, 0, null);
+            startIntentSenderForResult(pendingIntent.getIntentSender(), s73.c ? 1 : 0, null, 0, 0, 0, null);
             return;
         }
         ResultReceiver resultReceiver2 = this.a;
         if (resultReceiver2 != null) {
-            b53 b53Var = g53.a;
-            b53.c(resultReceiver2, stringExtra, "Internal error");
+            n73 n73Var = s73.a;
+            n73.c(resultReceiver2, stringExtra, "Internal error");
         }
         finish();
     }

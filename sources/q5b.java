@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class q5b {
-    public final byte a;
-    public final byte b;
-    public float c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class q5b extends xec {
+    public final short c;
+    public final short d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q5b(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public q5b(xec xecVar, int i, int i2) {
+        super(xecVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
-            }
-            return this.c;
-        }
-        if (b2 == i) {
-            return 1.0f - this.c;
-        }
-        return 0.0f;
+    @Override // xec
+    public final void a(lm0 lm0Var, byte[] bArr) {
+        lm0Var.b(this.c, this.d);
     }
 
-    public final boolean b(int i) {
-        return this.a == i || this.b == i;
-    }
-
-    public final boolean c(int i) {
-        return this.b == i;
-    }
-
-    public final boolean d(int i) {
-        return this.b == i;
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

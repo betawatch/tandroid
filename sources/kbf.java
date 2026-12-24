@@ -1,47 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class kbf {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(acc accVar, cd3 cd3Var, Throwable th, x13 x13Var) {
+        lv4 lv4Var;
+        int i;
+        try {
+            if (x13Var instanceof lv4) {
+                lv4Var = (lv4) x13Var;
+                int i2 = lv4Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    lv4Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = lv4Var.b;
+                    i = lv4Var.c;
+                    if (i != 0) {
+                        jmf.b(obj);
+                        lv4Var.a = th;
+                        lv4Var.c = 1;
+                        Object a = cd3Var.a(accVar, th, lv4Var);
+                        Object obj2 = t23.a;
+                        if (a == obj2) {
+                            return obj2;
+                        }
+                    } else {
+                        if (i != 1) {
+                            w5c.h("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        th = lv4Var.a;
+                        jmf.b(obj);
+                    }
+                    return nuc.a;
                 }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
             }
-        } else {
-            if (i3 >= 0) {
-                vi6.i("Step is zero.");
-                return 0;
+            if (i != 0) {
             }
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
+            return nuc.a;
+        } catch (Throwable th2) {
+            if (th != null && th != th2) {
+                i9f.a(th2, th);
             }
+            throw th2;
         }
-        return i2;
+        lv4Var = new lv4(x13Var);
+        Object obj3 = lv4Var.b;
+        i = lv4Var.c;
     }
 }

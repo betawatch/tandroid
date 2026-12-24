@@ -1,75 +1,15 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class zs0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public final /* synthetic */ bt0 d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class zs0 {
+    public final long a;
+    public final TLRPC.JoinChatBotResult b;
 
-    public zs0(bt0 bt0Var) {
-        this.d = bt0Var;
-    }
-
-    public final void a() {
-        if (this.b == null || this.c == null) {
-            return;
-        }
-        bt0 bt0Var = this.d;
-        if (bt0Var.k != null) {
-            this.a = System.currentTimeMillis();
-            float[] fArr = new float[9];
-            if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
-                SensorManager.getOrientation(fArr, new float[3]);
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("absolute", true);
-                    jSONObject.put("alpha", -r7[0]);
-                    jSONObject.put("beta", -r7[1]);
-                    jSONObject.put("gamma", r7[2]);
-                    bt0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                } catch (Exception unused) {
-                }
-            }
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        bt0 bt0Var = this.d;
-        ys0 ys0Var = bt0Var.q;
-        if (ys0Var != null) {
-            bm.r(ys0Var);
-            bt0Var.q = null;
-        }
-        if (bt0Var.l || bt0Var.k == null) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis() - this.a;
-        if (sensorEvent.sensor.getType() == 1) {
-            this.b = sensorEvent.values;
-        }
-        if (sensorEvent.sensor.getType() == 2) {
-            this.c = sensorEvent.values;
-        }
-        long j = bt0Var.h;
-        if (currentTimeMillis >= j) {
-            a();
-            return;
-        }
-        ys0 ys0Var2 = new ys0(this, (byte) 0);
-        bt0Var.q = ys0Var2;
-        bm.h3(ys0Var2, j - currentTimeMillis);
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public zs0(long j, TLRPC.JoinChatBotResult joinChatBotResult) {
+        this.a = j;
+        this.b = joinChatBotResult;
     }
 }

@@ -1,594 +1,536 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.DrawFilter;
-import android.graphics.Matrix;
-import android.graphics.NinePatch;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Picture;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.RenderNode;
-import android.graphics.fonts.Font;
-import android.graphics.text.MeasuredText;
-import android.os.Build;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class aw7 extends Canvas {
-    public Canvas a;
-
-    @Override // android.graphics.Canvas
-    public final boolean clipOutPath(Path path) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutPath(path);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipOutRect(float f, float f2, float f3, float f4) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(f, f2, f3, f4);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipPath(Path path) {
-        return this.a.clipPath(path);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(float f, float f2, float f3, float f4) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final void concat(Matrix matrix) {
-        this.a.concat(matrix);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void disableZ() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.disableZ();
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawARGB(int i, int i2, int i3, int i4) {
-        this.a.drawARGB(i, i2, i3, i4);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawArc(RectF rectF, float f, float f2, boolean z, Paint paint) {
-        this.a.drawArc(rectF, f, f2, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmap(Bitmap bitmap, Matrix matrix, Paint paint) {
-        this.a.drawBitmap(bitmap, matrix, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmapMesh(Bitmap bitmap, int i, int i2, float[] fArr, int i3, int[] iArr, int i4, Paint paint) {
-        this.a.drawBitmapMesh(bitmap, i, i2, fArr, i3, iArr, i4, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawCircle(float f, float f2, float f3, Paint paint) {
-        this.a.drawCircle(f, f2, f3, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawColor(long j, BlendMode blendMode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(j, blendMode);
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawDoubleRoundRect(RectF rectF, float[] fArr, RectF rectF2, float[] fArr2, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawDoubleRoundRect(rectF, fArr, rectF2, fArr2, paint);
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawGlyphs(int[] iArr, int i, float[] fArr, int i2, int i3, Font font, Paint paint) {
-        this.a.drawGlyphs(iArr, i, fArr, i2, i3, font, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawLine(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawLine(f, f2, f3, f4, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawLines(float[] fArr, int i, int i2, Paint paint) {
-        this.a.drawLines(fArr, i, i2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawOval(RectF rectF, Paint paint) {
-        this.a.drawOval(rectF, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPaint(Paint paint) {
-        this.a.drawPaint(paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPatch(NinePatch ninePatch, RectF rectF, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            this.a.drawPatch(ninePatch, rectF, paint);
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPath(Path path, Paint paint) {
-        this.a.drawPath(path, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPicture(Picture picture, RectF rectF) {
-        this.a.drawPicture(picture, rectF);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPoint(float f, float f2, Paint paint) {
-        this.a.drawPoint(f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPoints(float[] fArr, int i, int i2, Paint paint) {
-        this.a.drawPoints(fArr, i, i2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPosText(String str, float[] fArr, Paint paint) {
-        this.a.drawPosText(str, fArr, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRGB(int i, int i2, int i3) {
-        this.a.drawRGB(i, i2, i3);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRect(Rect rect, Paint paint) {
-        this.a.drawRect(rect, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRenderNode(RenderNode renderNode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawRenderNode(renderNode);
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRoundRect(RectF rectF, float f, float f2, Paint paint) {
-        this.a.drawRoundRect(rectF, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawText(String str, float f, float f2, Paint paint) {
-        this.a.drawText(str, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawTextOnPath(char[] cArr, int i, int i2, Path path, float f, float f2, Paint paint) {
-        this.a.drawTextOnPath(cArr, i, i2, path, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawTextRun(char[] cArr, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(cArr, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawVertices(Canvas.VertexMode vertexMode, int i, float[] fArr, int i2, float[] fArr2, int i3, int[] iArr, int i4, short[] sArr, int i5, int i6, Paint paint) {
-        this.a.drawVertices(vertexMode, i, fArr, i2, fArr2, i3, iArr, i4, sArr, i5, i6, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void enableZ() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.enableZ();
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean getClipBounds(Rect rect) {
-        return this.a.getClipBounds(rect);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int getDensity() {
-        return this.a.getDensity();
-    }
-
-    @Override // android.graphics.Canvas
-    public final DrawFilter getDrawFilter() {
-        return this.a.getDrawFilter();
-    }
-
-    @Override // android.graphics.Canvas
-    public final int getHeight() {
-        return this.a.getHeight();
-    }
-
-    @Override // android.graphics.Canvas
-    public final void getMatrix(Matrix matrix) {
-        this.a.getMatrix(matrix);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int getMaximumBitmapHeight() {
-        return this.a.getMaximumBitmapHeight();
-    }
-
-    @Override // android.graphics.Canvas
-    public final int getMaximumBitmapWidth() {
-        return this.a.getMaximumBitmapWidth();
-    }
-
-    @Override // android.graphics.Canvas
-    public final int getSaveCount() {
-        return this.a.getSaveCount();
-    }
-
-    @Override // android.graphics.Canvas
-    public final int getWidth() {
-        return this.a.getWidth();
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean isOpaque() {
-        return this.a.isOpaque();
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean quickReject(float f, float f2, float f3, float f4) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(f, f2, f3, f4);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final void restore() {
-        this.a.restore();
-    }
-
-    @Override // android.graphics.Canvas
-    public final void restoreToCount(int i) {
-        this.a.restoreToCount(i);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void rotate(float f) {
-        this.a.rotate(f);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int save() {
-        return this.a.save();
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint) {
-        return this.a.saveLayer(f, f2, f3, f4, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayerAlpha(RectF rectF, int i, int i2) {
-        return this.a.saveLayerAlpha(rectF, i, i2);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void scale(float f, float f2) {
-        this.a.scale(f, f2);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void setBitmap(Bitmap bitmap) {
-        this.a.setBitmap(bitmap);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void setDensity(int i) {
-        this.a.setDensity(i);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void setDrawFilter(DrawFilter drawFilter) {
-        this.a.setDrawFilter(drawFilter);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void setMatrix(Matrix matrix) {
-        this.a.setMatrix(matrix);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void skew(float f, float f2) {
-        this.a.skew(f, f2);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void translate(float f, float f2) {
-        this.a.translate(f, f2);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(RectF rectF) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(Rect rect) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(int i, int i2, int i3, int i4) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(Rect rect, Region.Op op) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(RectF rectF, Region.Op op) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawArc(float f, float f2, float f3, float f4, float f5, float f6, boolean z, Paint paint) {
-        this.a.drawArc(f, f2, f3, f4, f5, f6, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmap(Bitmap bitmap, Rect rect, Rect rect2, Paint paint) {
-        this.a.drawBitmap(bitmap, rect, rect2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawLines(float[] fArr, Paint paint) {
-        this.a.drawLines(fArr, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawOval(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawOval(f, f2, f3, f4, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPicture(Picture picture) {
-        this.a.drawPicture(picture);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPoints(float[] fArr, Paint paint) {
-        this.a.drawPoints(fArr, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPosText(char[] cArr, int i, int i2, float[] fArr, Paint paint) {
-        this.a.drawPosText(cArr, i, i2, fArr, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRect(RectF rectF, Paint paint) {
-        this.a.drawRect(rectF, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRoundRect(float f, float f2, float f3, float f4, float f5, float f6, Paint paint) {
-        this.a.drawRoundRect(f, f2, f3, f4, f5, f6, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawText(String str, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(str, i, i2, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawTextOnPath(String str, Path path, float f, float f2, Paint paint) {
-        this.a.drawTextOnPath(str, path, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawTextRun(MeasuredText measuredText, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(measuredText, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipPath(Path path, Region.Op op) {
-        return this.a.clipPath(path, op);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipRect(float f, float f2, float f3, float f4, Region.Op op) {
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmap(int[] iArr, int i, int i2, float f, float f2, int i3, int i4, boolean z, Paint paint) {
-        this.a.drawBitmap(iArr, i, i2, f, f2, i3, i4, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawPicture(Picture picture, Rect rect) {
-        this.a.drawPicture(picture, rect);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawRect(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawRect(f, f2, f3, f4, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawText(char[] cArr, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(cArr, i, i2, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawTextRun(CharSequence charSequence, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(charSequence, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayer(RectF rectF, Paint paint) {
-        return this.a.saveLayer(rectF, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i) {
-        return this.a.saveLayerAlpha(f, f2, f3, f4, i);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmap(int[] iArr, int i, int i2, int i3, int i4, int i5, int i6, boolean z, Paint paint) {
-        this.a.drawBitmap(iArr, i, i2, i3, i4, i5, i6, z, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawText(CharSequence charSequence, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(charSequence, i, i2, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint, int i) {
-        return this.a.saveLayer(f, f2, f3, f4, paint, i);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayerAlpha(RectF rectF, int i) {
-        return this.a.saveLayerAlpha(rectF, i);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmap(Bitmap bitmap, Rect rect, RectF rectF, Paint paint) {
-        this.a.drawBitmap(bitmap, rect, rectF, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayer(RectF rectF, Paint paint, int i) {
-        return this.a.saveLayer(rectF, paint, i);
-    }
-
-    @Override // android.graphics.Canvas
-    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i, int i2) {
-        return this.a.saveLayerAlpha(f, f2, f3, f4, i, i2);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawBitmap(Bitmap bitmap, float f, float f2, Paint paint) {
-        this.a.drawBitmap(bitmap, f, f2, paint);
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawColor(int i, BlendMode blendMode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(i, blendMode);
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class aw7 implements e24 {
+    public String e;
+    public vmc f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final ye8 a = new ye8(2, new byte[15]);
+    public final dh1 b = new dh1();
+    public final ye8 c = new ye8();
+    public final p21 p = new p21();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
+
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0402  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x045e A[SYNTHETIC] */
+    @Override // e24
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(ye8 ye8Var) {
+        int i;
+        byte b;
+        int i2;
+        int i3;
+        int i4;
+        char c;
+        byte[] bArr;
+        double d;
+        int i5;
+        long j;
+        this.f.getClass();
+        while (ye8Var.a() > 0) {
+            byte b2 = this.d;
+            int i6 = 8;
+            int i7 = 3;
+            int i8 = 1;
+            if (b2 != 0) {
+                ye8 ye8Var2 = this.c;
+                p21 p21Var = this.p;
+                if (b2 == 1) {
+                    int a = ye8Var.a();
+                    ye8 ye8Var3 = this.a;
+                    int min = Math.min(a, ye8Var3.a());
+                    ye8Var.k(ye8Var3.b, min, ye8Var3.a);
+                    ye8Var3.O(min);
+                    if (ye8Var3.a() == 0) {
+                        int i9 = ye8Var3.c;
+                        byte[] bArr2 = ye8Var3.a;
+                        dh1 dh1Var = this.b;
+                        dh1Var.j(i9, bArr2);
+                        dh1Var.d();
+                        int a2 = tif.a(dh1Var, 3, 8, 8);
+                        p21Var.b = a2;
+                        if (a2 != -1) {
+                            fhf.a(fhf.a(3L, 255L), 4294967296L);
+                            if (dh1Var.b() >= 2) {
+                                long h = dh1Var.h(2);
+                                if (h == 3) {
+                                    if (dh1Var.b() >= 8) {
+                                        long h2 = dh1Var.h(8);
+                                        h += h2;
+                                        if (h2 == 255) {
+                                            if (dh1Var.b() >= 32) {
+                                                h = dh1Var.h(32) + h;
+                                            }
+                                        }
+                                    }
+                                }
+                                j = h;
+                                p21Var.c = j;
+                                if (j != -1) {
+                                    if (j > 16) {
+                                        throw bf8.d("Contains sub-stream with an invalid packet label " + p21Var.c);
+                                    }
+                                    if (j == 0) {
+                                        int i10 = p21Var.b;
+                                        if (i10 == 1) {
+                                            throw bf8.a("Mpegh3daConfig packet with invalid packet label 0", null);
+                                        }
+                                        if (i10 == 2) {
+                                            throw bf8.a("Mpegh3daFrame packet with invalid packet label 0", null);
+                                        }
+                                        if (i10 == 17) {
+                                            throw bf8.a("AudioTruncation packet with invalid packet label 0", null);
+                                        }
+                                    }
+                                    int a3 = tif.a(dh1Var, 11, 24, 24);
+                                    p21Var.d = a3;
+                                    if (a3 != -1) {
+                                        this.n = 0;
+                                        this.o = a3 + i9 + this.o;
+                                        ye8Var3.N(0);
+                                        this.f.e(ye8Var3.c, ye8Var3);
+                                        ye8Var3.K(2);
+                                        ye8Var2.K(p21Var.d);
+                                        this.m = true;
+                                        this.d = (byte) 2;
+                                    }
+                                }
+                            }
+                            j = -1;
+                            p21Var.c = j;
+                            if (j != -1) {
+                            }
+                        }
+                        int i11 = ye8Var3.c;
+                        if (i11 < 15) {
+                            ye8Var3.M(i11 + 1);
+                            this.m = false;
+                        }
+                    } else {
+                        this.m = false;
+                    }
+                } else {
+                    if (b2 != 2) {
+                        w5c.e();
+                        return;
+                    }
+                    int i12 = p21Var.b;
+                    if (i12 == 1 || i12 == 17) {
+                        int i13 = ye8Var.b;
+                        int min2 = Math.min(ye8Var.a(), ye8Var2.a());
+                        ye8Var.k(ye8Var2.b, min2, ye8Var2.a);
+                        ye8Var2.O(min2);
+                        ye8Var.N(i13);
+                    }
+                    int min3 = Math.min(ye8Var.a(), p21Var.d - this.n);
+                    this.f.e(min3, ye8Var);
+                    int i14 = this.n + min3;
+                    this.n = i14;
+                    if (i14 != p21Var.d) {
+                        continue;
+                    } else {
+                        int i15 = p21Var.b;
+                        if (i15 == 1) {
+                            byte[] bArr3 = ye8Var2.a;
+                            dh1 dh1Var2 = new dh1(bArr3.length, bArr3);
+                            int f = dh1Var2.f(8);
+                            int f2 = dh1Var2.f(5);
+                            if (f2 != 31) {
+                                switch (f2) {
+                                    case 0:
+                                        i3 = 96000;
+                                        break;
+                                    case 1:
+                                        i3 = 88200;
+                                        break;
+                                    case 2:
+                                        i3 = 64000;
+                                        break;
+                                    case 3:
+                                        i3 = 48000;
+                                        break;
+                                    case 4:
+                                        i3 = 44100;
+                                        break;
+                                    case 5:
+                                        i3 = 32000;
+                                        break;
+                                    case 6:
+                                        i3 = 24000;
+                                        break;
+                                    case 7:
+                                        i3 = 22050;
+                                        break;
+                                    case 8:
+                                        i3 = tf1.AUDIO_CONTENT_SAMPLING_RATE;
+                                        break;
+                                    case 9:
+                                        i3 = 12000;
+                                        break;
+                                    case 10:
+                                        i3 = 11025;
+                                        break;
+                                    case 11:
+                                        i3 = 8000;
+                                        break;
+                                    case 12:
+                                        i3 = 7350;
+                                        break;
+                                    case 13:
+                                    case 14:
+                                    default:
+                                        throw bf8.d("Unsupported sampling rate index " + f2);
+                                    case 15:
+                                        i3 = 57600;
+                                        break;
+                                    case 16:
+                                        i3 = 51200;
+                                        break;
+                                    case 17:
+                                        i3 = 40000;
+                                        break;
+                                    case 18:
+                                        i3 = 38400;
+                                        break;
+                                    case 19:
+                                        i3 = 34150;
+                                        break;
+                                    case 20:
+                                        i3 = 28800;
+                                        break;
+                                    case 21:
+                                        i3 = 25600;
+                                        break;
+                                    case 22:
+                                        i3 = 20000;
+                                        break;
+                                    case 23:
+                                        i3 = 19200;
+                                        break;
+                                    case 24:
+                                        i3 = 17075;
+                                        break;
+                                    case 25:
+                                        i3 = 14400;
+                                        break;
+                                    case 26:
+                                        i3 = 12800;
+                                        break;
+                                    case 27:
+                                        i3 = 9600;
+                                        break;
+                                }
+                            } else {
+                                i3 = dh1Var2.f(24);
+                            }
+                            int f3 = dh1Var2.f(3);
+                            if (f3 == 0) {
+                                i4 = 768;
+                            } else if (f3 == 1) {
+                                i4 = 1024;
+                            } else if (f3 == 2 || f3 == 3) {
+                                i4 = 2048;
+                            } else {
+                                if (f3 != 4) {
+                                    throw bf8.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                }
+                                i4 = TLObject.FLAG_12;
+                            }
+                            int i16 = i4;
+                            if (f3 == 0 || f3 == 1) {
+                                c = 0;
+                            } else if (f3 == 2) {
+                                c = 2;
+                            } else if (f3 == 3) {
+                                c = 3;
+                            } else {
+                                if (f3 != 4) {
+                                    throw bf8.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                }
+                                c = 1;
+                            }
+                            dh1Var2.n(2);
+                            tif.c(dh1Var2);
+                            int f4 = dh1Var2.f(5);
+                            int i17 = 0;
+                            int i18 = 0;
+                            while (true) {
+                                int i19 = i8;
+                                int i20 = 16;
+                                if (i17 < f4 + 1) {
+                                    int f5 = dh1Var2.f(3);
+                                    i18 = tif.a(dh1Var2, 5, 8, 16) + 1 + i18;
+                                    if ((f5 == 0 || f5 == 2) && dh1Var2.e()) {
+                                        tif.c(dh1Var2);
+                                    }
+                                    i17++;
+                                    i8 = i19;
+                                } else {
+                                    int a4 = tif.a(dh1Var2, 4, 8, 16) + 1;
+                                    dh1Var2.m();
+                                    int i21 = 0;
+                                    while (i21 < a4) {
+                                        int f6 = dh1Var2.f(2);
+                                        if (f6 == 0) {
+                                            dh1Var2.n(i7);
+                                            if (dh1Var2.e()) {
+                                                dh1Var2.n(13);
+                                            }
+                                            if (c > 0) {
+                                                tif.b(dh1Var2);
+                                            }
+                                        } else if (f6 == i19) {
+                                            dh1Var2.n(i7);
+                                            if (dh1Var2.e()) {
+                                                dh1Var2.n(13);
+                                                dh1Var2.m();
+                                            }
+                                            if (c > 0) {
+                                                tif.b(dh1Var2);
+                                                i5 = dh1Var2.f(2);
+                                            } else {
+                                                i5 = 0;
+                                            }
+                                            if (i5 > 0) {
+                                                dh1Var2.n(6);
+                                                int f7 = dh1Var2.f(2);
+                                                dh1Var2.n(4);
+                                                if (dh1Var2.e()) {
+                                                    dh1Var2.n(5);
+                                                }
+                                                if (i5 == 2 || i5 == i7) {
+                                                    dh1Var2.n(6);
+                                                }
+                                                if (f7 == 2) {
+                                                    dh1Var2.m();
+                                                }
+                                            }
+                                            int floor = ((int) Math.floor(Math.log(i18 - 1) / 0.6931471805599453d)) + 1;
+                                            int f8 = dh1Var2.f(2);
+                                            if (f8 > 0 && dh1Var2.e()) {
+                                                dh1Var2.n(floor);
+                                            }
+                                            if (dh1Var2.e()) {
+                                                dh1Var2.n(floor);
+                                            }
+                                            if (c == 0 && f8 == 0) {
+                                                dh1Var2.m();
+                                            }
+                                        } else if (f6 == i7) {
+                                            tif.a(dh1Var2, 4, i6, i20);
+                                            int a5 = tif.a(dh1Var2, 4, i6, i20);
+                                            if (dh1Var2.e()) {
+                                                tif.a(dh1Var2, i6, i20, 0);
+                                            }
+                                            dh1Var2.m();
+                                            if (a5 > 0) {
+                                                dh1Var2.n(a5 << 3);
+                                            }
+                                        }
+                                        i21++;
+                                        i6 = 8;
+                                        i7 = 3;
+                                        i20 = 16;
+                                        i19 = 1;
+                                    }
+                                    if (dh1Var2.e()) {
+                                        int i22 = 8;
+                                        int a6 = tif.a(dh1Var2, 2, 4, 8) + 1;
+                                        int i23 = 0;
+                                        bArr = null;
+                                        while (i23 < a6) {
+                                            int a7 = tif.a(dh1Var2, 4, i22, 16);
+                                            int a8 = tif.a(dh1Var2, 4, i22, 16);
+                                            if (a7 == 7) {
+                                                int f9 = dh1Var2.f(4) + 1;
+                                                dh1Var2.n(4);
+                                                byte[] bArr4 = new byte[f9];
+                                                int i24 = 0;
+                                                while (i24 < f9) {
+                                                    bArr4[i24] = (byte) dh1Var2.f(i22);
+                                                    i24++;
+                                                    i22 = 8;
+                                                }
+                                                bArr = bArr4;
+                                            } else {
+                                                dh1Var2.n(a8 << 3);
+                                            }
+                                            i23++;
+                                            i22 = 8;
+                                        }
+                                    } else {
+                                        bArr = null;
+                                    }
+                                    switch (i3) {
+                                        case 14700:
+                                        case tf1.AUDIO_CONTENT_SAMPLING_RATE /* 16000 */:
+                                            d = 3.0d;
+                                            break;
+                                        case 22050:
+                                        case 24000:
+                                            d = 2.0d;
+                                            break;
+                                        case 29400:
+                                        case 32000:
+                                        case 58800:
+                                        case 64000:
+                                            d = 1.5d;
+                                            break;
+                                        case 44100:
+                                        case 48000:
+                                        case 88200:
+                                        case 96000:
+                                            d = 1.0d;
+                                            break;
+                                        default:
+                                            throw bf8.d("Unsupported sampling rate " + i3);
+                                    }
+                                    this.q = (int) (i3 * d);
+                                    this.r = (int) (i16 * d);
+                                    long j2 = this.t;
+                                    long j3 = p21Var.c;
+                                    if (j2 != j3) {
+                                        this.t = j3;
+                                        String concat = f != -1 ? "mhm1".concat(String.format(".%02X", Integer.valueOf(f))) : "mhm1";
+                                        zq9 v = (bArr == null || bArr.length <= 0) ? null : b16.v(ayc.b, bArr);
+                                        hx4 hx4Var = new hx4();
+                                        hx4Var.a = this.e;
+                                        hx4Var.r = zt7.n("video/mp2t");
+                                        hx4Var.s = zt7.n("audio/mhm1");
+                                        hx4Var.O = this.q;
+                                        hx4Var.k = concat;
+                                        hx4Var.v = v;
+                                        this.f.g(new ix4(hx4Var));
+                                    }
+                                    b = 1;
+                                    this.u = true;
+                                }
+                            }
+                        } else {
+                            if (i15 == 17) {
+                                byte[] bArr5 = ye8Var2.a;
+                                dh1 dh1Var3 = new dh1(bArr5.length, bArr5);
+                                if (dh1Var3.e()) {
+                                    dh1Var3.n(2);
+                                    i2 = dh1Var3.f(13);
+                                } else {
+                                    i2 = 0;
+                                }
+                                this.s = i2;
+                            } else if (i15 == 2) {
+                                if (this.u) {
+                                    this.j = false;
+                                    i = 1;
+                                } else {
+                                    i = 0;
+                                }
+                                double d2 = ((this.r - this.s) * 1000000.0d) / this.q;
+                                long round = Math.round(this.g);
+                                if (this.i) {
+                                    this.i = false;
+                                    this.g = this.h;
+                                } else {
+                                    this.g += d2;
+                                }
+                                this.f.a(round, i, this.o, 0, null);
+                                this.u = false;
+                                this.s = 0;
+                                this.o = 0;
+                            }
+                            b = 1;
+                        }
+                        this.d = b;
+                    }
+                }
+            } else {
+                int i25 = this.k;
+                if ((i25 & 2) == 0) {
+                    ye8Var.N(ye8Var.c);
+                } else {
+                    if ((i25 & 4) == 0) {
+                        while (ye8Var.a() > 0) {
+                            int i26 = this.l << 8;
+                            this.l = i26;
+                            int A = i26 | ye8Var.A();
+                            this.l = A;
+                            if ((A & 16777215) == 12583333) {
+                                ye8Var.N(ye8Var.b - 3);
+                                this.l = 0;
+                            }
+                        }
+                    }
+                    this.d = (byte) 1;
+                }
+            }
         }
     }
 
-    @Override // android.graphics.Canvas
-    public final void drawDoubleRoundRect(RectF rectF, float f, float f2, RectF rectF2, float f3, float f4, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawDoubleRoundRect(rectF, f, f2, rectF2, f3, f4, paint);
+    @Override // e24
+    public final void c() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override // e24
+    public final void f(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
+            }
         }
     }
 
-    @Override // android.graphics.Canvas
-    public final void drawPatch(NinePatch ninePatch, Rect rect, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            this.a.drawPatch(ninePatch, rect, paint);
-        }
+    @Override // e24
+    public final void g(vf4 vf4Var, rrc rrcVar) {
+        rrcVar.a();
+        rrcVar.b();
+        this.e = rrcVar.e;
+        rrcVar.b();
+        this.f = vf4Var.n1(rrcVar.d, 1);
     }
 
-    @Override // android.graphics.Canvas
-    public final void drawColor(int i) {
-        this.a.drawColor(i);
+    @Override // e24
+    public final void d() {
     }
 
-    @Override // android.graphics.Canvas
-    public final boolean clipOutRect(int i, int i2, int i3, int i4) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(i, i2, i3, i4);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawColor(int i, PorterDuff.Mode mode) {
-        this.a.drawColor(i, mode);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean quickReject(RectF rectF) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(rectF);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final void drawColor(long j) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(j);
-        }
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipOutRect(RectF rectF) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(rectF);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean quickReject(Path path) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(path);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean clipOutRect(Rect rect) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(rect);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean quickReject(RectF rectF, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(rectF, edgeType);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean quickReject(Path path, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(path, edgeType);
-    }
-
-    @Override // android.graphics.Canvas
-    public final boolean quickReject(float f, float f2, float f3, float f4, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(f, f2, f3, f4, edgeType);
+    @Override // e24
+    public final void e() {
     }
 }

@@ -1,108 +1,157 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.WindowManager;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class oja implements nja, h91 {
-    public final nja a;
-    public final String b;
-    public final Set c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class oja extends PopupWindow {
+    public static final Field c;
+    public static final g8 d = new g8();
+    public final ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
 
-    public oja(nja njaVar) {
-        Set set;
-        njaVar.getClass();
-        this.a = njaVar;
-        this.b = njaVar.a() + '?';
-        if (njaVar instanceof h91) {
-            set = ((h91) njaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(njaVar.f());
-            int f = njaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(njaVar.g(i));
+    static {
+        Field field = null;
+        try {
+            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
+            field.setAccessible(true);
+        } catch (NoSuchFieldException unused) {
+        }
+        c = field;
+    }
+
+    public oja(xja xjaVar) {
+        super(xjaVar, -2, -2);
+        setFocusable(true);
+        setAnimationStyle(0);
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(0);
+        setSoftInputMode(4);
+        Field field = c;
+        if (field != null) {
+            try {
+                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
+                field.set(this, d);
+            } catch (Exception unused) {
+                this.a = null;
             }
-            set = hashSet;
         }
-        this.c = set;
     }
 
-    @Override // nja
-    public final String a() {
-        return this.b;
+    public final void a() {
+        View rootView = getContentView().getRootView();
+        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        layoutParams.flags |= 2;
+        layoutParams.dimAmount = 0.2f;
+        windowManager.updateViewLayout(rootView, layoutParams);
     }
 
-    @Override // h91
-    public final Set b() {
-        return this.c;
+    public final /* synthetic */ void b() {
+        super.dismiss();
     }
 
-    @Override // nja
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // nja
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // nja
-    public final hdf e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void c(View view) {
+        if (getContentView() instanceof xja) {
+            ((xja) getContentView()).q(new nja(this, (byte) 0));
         }
-        if (obj instanceof oja) {
-            return ry5.a(this.a, ((oja) obj).a);
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
+                }
+            }
         }
-        return false;
     }
 
-    @Override // nja
-    public final int f() {
-        return this.a.f();
+    @Override // android.widget.PopupWindow
+    public void dismiss() {
+        if (!(getContentView() instanceof xja)) {
+            super.dismiss();
+            return;
+        }
+        xja xjaVar = (xja) getContentView();
+        byte b = 1;
+        nja njaVar = new nja(this, (byte) 1);
+        Integer num = xjaVar.d2;
+        if (num != null) {
+            xja.h2.put(num, xjaVar.v0.d0());
+        }
+        ValueAnimator valueAnimator = xjaVar.a2;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            xjaVar.a2 = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        xjaVar.a2 = ofFloat;
+        ofFloat.addUpdateListener(new zha(xjaVar, b));
+        xjaVar.a2.addListener(new fh8(xjaVar, njaVar, (byte) 16));
+        xjaVar.a2.setDuration(200L);
+        xjaVar.a2.setInterpolator(m93.h);
+        xjaVar.a2.start();
+        pia piaVar = xjaVar.j0;
+        if (piaVar != null) {
+            cn.x1(piaVar.h);
+        }
+        View rootView = getContentView().getRootView();
+        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
+            return;
+        }
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        try {
+            int i = layoutParams.flags;
+            if ((i & 2) != 0) {
+                layoutParams.flags = i & (-3);
+                layoutParams.dimAmount = 0.0f;
+                windowManager.updateViewLayout(rootView, layoutParams);
+            }
+        } catch (Exception unused) {
+        }
     }
 
-    @Override // nja
-    public final String g(int i) {
-        return this.a.g(i);
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view) {
+        super.showAsDropDown(view);
+        c(view);
     }
 
-    @Override // nja
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(onScrollChangedListener);
+        }
+        this.b = null;
     }
 
-    @Override // nja
-    public final List h(int i) {
-        return this.a.h(i);
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        super.showAsDropDown(view, i, i2);
+        c(view);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // nja
-    public final nja i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // nja
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2, int i3) {
+        super.showAsDropDown(view, i, i2, i3);
+        c(view);
     }
 }

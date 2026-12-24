@@ -1,52 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class c69 extends gxb {
-    public final qbb b0;
-    public final int c0;
-    public final zm8 d0;
+public final class c69 {
+    public byte a;
+    public final v71 b;
+    public final io e;
+    public Drawable i;
+    public Drawable j;
+    public vj9 k;
+    public z4c l;
+    public do6 r;
+    public boolean s;
+    public boolean t;
+    public int u;
+    public long w;
+    public short x;
+    public final /* synthetic */ f69 y;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public final Rect h = new Rect();
+    public float m = 1.0f;
+    public boolean n = false;
+    public boolean o = false;
+    public boolean p = false;
+    public final float q = 1.0f;
+    public short v = 0;
 
-    public c69(int i, k0c k0cVar, Context context) {
-        super(context, k0cVar);
-        this.b0 = new qbb(1, 15);
-        this.d0 = new zm8(this, (byte) 27);
-        this.c0 = i == 1 ? p0c.Ok : p0c.vk;
+    public c69(f69 f69Var, d69 d69Var) {
+        this.y = f69Var;
+        this.b = new v71(f69Var);
+        this.e = new io(f69Var, 0L, 250L, m93.f);
+        d(0, d69Var.b, d69Var.c);
+        c(xo6.M0(d69Var.a, null));
     }
 
-    @Override // gxb, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean e = nf6.e(131072);
-        zm8 zm8Var = this.d0;
-        if (e) {
-            qbb qbbVar = this.b0;
-            qbbVar.d();
-            qbbVar.a(canvas, p0c.v0(null, this.c0, false));
-            tj2.e().a(15, zm8Var);
-        } else {
-            tj2.e().h(zm8Var);
+    public final void a() {
+        float f = this.e.f(false, 1.0f);
+        if (f == 1.0f) {
+            this.n = false;
+            if (this.o) {
+                this.p = true;
+                return;
+            }
+            return;
         }
-        super.dispatchDraw(canvas);
+        RectF rectF = this.g;
+        float f2 = rectF.left;
+        RectF rectF2 = this.f;
+        float V1 = cn.V1(f2, rectF2.left, f);
+        RectF rectF3 = this.d;
+        rectF3.left = V1;
+        rectF3.right = cn.V1(rectF.right, rectF2.right, f);
     }
 
-    @Override // gxb, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        tj2.e().h(this.d0);
+    public final float b() {
+        boolean z = this.o;
+        io ioVar = this.e;
+        if (z) {
+            return 1.0f - ioVar.f(false, 1.0f);
+        }
+        if (this.n) {
+            return ioVar.f(false, 1.0f);
+        }
+        return 1.0f;
     }
 
-    @Override // gxb, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        fd9 fd9Var = this.e;
-        float width = (fd9Var.getWidth() / 2.0f) + fd9Var.getX();
-        float height = ((fd9Var.getHeight() / 2.0f) + (fd9Var.getY() + fd9Var.getPaddingTop())) - bm.M(3.0f);
-        RectF rectF = bm.P;
-        rectF.set(width - bm.M(16.0f), height - bm.M(16.0f), width + bm.M(16.0f), height + bm.M(16.0f));
-        this.b0.g(rectF);
+    public final void c(String str) {
+        z4c z4cVar = new z4c(str, 11.0f, cn.o());
+        z4cVar.l(3);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        z4cVar.a();
+        this.l = z4cVar;
+    }
+
+    public final void d(int i, int i2, int i3) {
+        f69 f69Var = this.y;
+        if (i != 0) {
+            vj9 vj9Var = new vj9(i, cn.M(56.0f), cn.M(56.0f), false, null);
+            vj9Var.N(f69Var);
+            vj9Var.start();
+            this.k = vj9Var;
+        } else {
+            this.k = null;
+        }
+        this.i = i2 != 0 ? f69Var.getResources().getDrawable(i2).mutate() : null;
+        this.j = i3 != 0 ? f69Var.getResources().getDrawable(i3).mutate() : null;
+        vj9 vj9Var2 = this.k;
+        Rect rect = this.h;
+        if (vj9Var2 != null) {
+            vj9Var2.setBounds(rect);
+        }
+        Drawable drawable = this.i;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        }
+        Drawable drawable2 = this.j;
+        if (drawable2 != null) {
+            drawable2.setBounds(rect);
+        }
+    }
+
+    public c69(f69 f69Var) {
+        this.y = f69Var;
+        this.b = new v71(f69Var);
+        this.e = new io(f69Var, 0L, 250L, m93.f);
     }
 }

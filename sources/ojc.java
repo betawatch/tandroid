@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ojc {
-    public final float a;
-    public final int b;
-    public final int c;
-
-    public ojc(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-    }
+    public int a;
+    public int b;
+    public long c;
 }

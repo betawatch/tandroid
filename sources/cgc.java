@@ -1,44 +1,58 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class cgc extends si9 {
-    public final /* synthetic */ qgc a;
-
-    public cgc(qgc qgcVar) {
-        this.a = qgcVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum cgc extends rhc {
+    public cgc() {
+        super("BeforeAttributeName", 33);
     }
 
-    @Override // si9
-    public final void a(RecyclerView recyclerView, int i) {
-        qgc qgcVar = this.a;
-        bgc bgcVar = qgcVar.C1;
-        if (i == 0) {
-            qgcVar.B1 = false;
-        } else if (i != 2) {
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        dgc dgcVar = rhc.b0;
+        if (d == 0) {
+            bfcVar.m(this);
+            bfcVar.i.A();
+            on1Var.q();
+            bfcVar.c = dgcVar;
             return;
         }
-        if (qgcVar.C0(false) <= 0.0f || qgcVar.C0(false) >= bm.M(96.0f) || !bgcVar.canScrollVertically(1) || !qgcVar.F0()) {
-            return;
-        }
-        qgcVar.B1 = true;
-        bgcVar.C0(0, (int) qgcVar.C0(false), null);
-    }
-
-    @Override // si9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        qgc qgcVar = this.a;
-        qgcVar.b.invalidate();
-        boolean canScrollVertically = qgcVar.C1.canScrollVertically(1);
-        View view = qgcVar.G1;
-        Boolean bool = qgcVar.M1;
-        if (bool == null || bool.booleanValue() != canScrollVertically) {
-            qgcVar.M1 = Boolean.valueOf(canScrollVertically);
-            view.animate().cancel();
-            vu8.u(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), a73.h, 320L);
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    bfcVar.c = rhc.i0;
+                    return;
+                }
+                mfc mfcVar = rhc.a;
+                if (d == 65535) {
+                    bfcVar.l(this);
+                    bfcVar.c = mfcVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case j38.w0 /* 60 */:
+                    case j38.x0 /* 61 */:
+                        break;
+                    case j38.y0 /* 62 */:
+                        bfcVar.k();
+                        bfcVar.c = mfcVar;
+                        break;
+                    default:
+                        bfcVar.i.A();
+                        on1Var.q();
+                        bfcVar.c = dgcVar;
+                        break;
+                }
+                return;
+            }
+            bfcVar.m(this);
+            bfcVar.i.A();
+            bfcVar.i.u(d);
+            bfcVar.c = dgcVar;
         }
     }
 }

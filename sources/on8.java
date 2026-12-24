@@ -1,173 +1,151 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class on8 extends View {
-    public final Paint a;
-    public final io b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public float f;
-    public final io h;
-    public String n;
-    public boolean r;
-    public final gn s;
-    public boolean w;
-    public int x;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class on8 extends vmd {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public re d;
 
-    public on8(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.r = false;
-        a73 a73Var = a73.h;
-        this.s = new gn(this, 0L, 350L, a73Var);
-        paint.setColor(2130706432);
-        io ioVar = new io(false, true, true);
-        this.b = ioVar;
-        ioVar.n(0.3f, 320L, a73Var);
-        ioVar.u(-1);
-        ioVar.w(bm.M(14.0f));
-        ioVar.x(bm.o());
-        ioVar.setCallback(this);
-        ioVar.t("0", true, true);
-        Point point = bm.q;
-        ioVar.N = point.x;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setTypeface(bm.o());
-        c();
-        io ioVar2 = new io(false, true, true);
-        this.h = ioVar2;
-        ioVar2.n(0.3f, 320L, a73Var);
-        ioVar2.u(-1);
-        ioVar2.w(bm.M(14.0f));
-        ioVar2.x(bm.o());
-        ioVar2.setCallback(this);
-        ioVar2.t("0", true, true);
-        ioVar2.N = point.x;
-    }
-
-    public final void a(int i, int i2) {
-        b(i, i2, true);
-    }
-
-    public final void b(int i, int i2, boolean z) {
-        boolean z2 = false;
-        int max = Math.max(0, i);
-        int max2 = Math.max(max, i2);
-        if (wi6.D0().B != null && !TextUtils.equals(this.n, wi6.D0().B.c)) {
-            c();
-        }
-        this.b.t(String.format("%d", Integer.valueOf(wi6.a0 ? max2 : max)), (!z || this.w || wi6.a0) ? false : true, true);
-        if (!wi6.a0) {
-            max = max2;
-        }
-        String format = String.format("%d", Integer.valueOf(max));
-        if (z && !this.w && !wi6.a0) {
-            z2 = true;
-        }
-        this.h.t(format, z2, true);
-        this.w = !z;
-    }
-
-    public final void c() {
-        this.n = wi6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(wi6.M0(2131747422, null).replace("%1$d", "").replace("%2$d", ""), this.c, bm.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() >= 1) {
-            this.e = this.d.getLineWidth(0);
-            this.f = this.d.getLineDescent(0);
-        } else {
-            this.e = 0.0f;
-            this.f = 0.0f;
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        if (this.r != z) {
-            this.r = z;
-            if (!z) {
-                this.w = true;
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] a(byte[] bArr) {
+        boolean o0;
+        boolean z;
+        int i;
+        int i2;
+        re reVar = new re(bArr.length + 1, (byte) 3);
+        reVar.t0(bArr);
+        int[] iArr = new int[1];
+        boolean[] zArr = new boolean[1];
+        do {
+            o0 = reVar.o0(iArr[0]);
+            int i3 = iArr[0];
+            iArr[0] = i3 + 1;
+            if (o0) {
+                int i4 = i3 / 8;
+                ((ByteBuffer) reVar.c).put(i4, (byte) (reVar.l0(i4) & (~(1 << (i3 % 8)))));
             }
-            if (!z2) {
-                this.s.f(true, z ? 1.0f : 0.0f);
+            int u0 = reVar.u0(iArr, 2);
+            if (u0 == 0) {
+                int i5 = ((iArr[0] + 7) & (-8)) / 8;
+                int l0 = (reVar.l0(i5) & 255) + ((reVar.l0(i5 + 1) & 255) << 8);
+                iArr[0] = ((i5 + 4) + l0) << 3;
+                if (l0 == 0) {
+                    z = true;
+                    i = reVar.b;
+                    i2 = iArr[0];
+                    if (i <= i2 / 8) {
+                        o0 = true;
+                    }
+                    if (o0 && z) {
+                        zArr[0] = true;
+                    }
+                }
+            } else if (u0 == 1) {
+                xs4 xs4Var = xs4.e;
+                ss4 ss4Var = ss4.e;
+                while (true) {
+                    int q = xs4Var.q(reVar, iArr);
+                    if (q == 256) {
+                        break;
+                    }
+                    if (q < 0 || q > 255) {
+                        jk3.e(reVar, iArr, q);
+                        jk3.c(reVar, iArr, ss4Var);
+                    }
+                }
+            } else {
+                if (u0 != 2) {
+                    throw new p60(String.format("[%s] Bad compression type '11' at the bit index '%d'.", on8.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                js[] jsVarArr = new js[2];
+                jk3.d(reVar, iArr, jsVarArr);
+                js jsVar = jsVarArr[0];
+                js jsVar2 = jsVarArr[1];
+                while (true) {
+                    int q2 = jsVar.q(reVar, iArr);
+                    if (q2 == 256) {
+                        break;
+                    }
+                    if (q2 < 0 || q2 > 255) {
+                        jk3.e(reVar, iArr, q2);
+                        jk3.c(reVar, iArr, jsVar2);
+                    }
+                }
             }
-            invalidate();
+            z = false;
+            i = reVar.b;
+            i2 = iArr[0];
+            if (i <= i2 / 8) {
+            }
+            if (o0) {
+                zArr[0] = true;
+            }
+        } while (!o0);
+        if (zArr[0]) {
+            return reVar.y0(0, j19.h(i2, 1, 8, -3));
+        }
+        int i6 = i2 % 8;
+        if (i6 == 0 || i6 == 6 || i6 == 7) {
+            reVar.s0(0);
+        }
+        int i7 = iArr[0];
+        iArr[0] = i7 + 3;
+        return reVar.y0(0, ((i7 + 2) / 8) + 1);
+    }
+
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i != 32768 && bArr.length >= i) {
+            return bArr;
+        }
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            Deflater deflater = new Deflater(-1, true);
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr, 0, bArr.length);
+            deflaterOutputStream.close();
+            deflater.end();
+            return a(byteArrayOutputStream.toByteArray());
+        } catch (Exception e2) {
+            throw new umd(42, y50.i("Failed to compress the message: ", e2.getMessage()), e2);
         }
     }
 
-    @Override // android.view.View
-    public final boolean isShown() {
-        return this.r;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float f = this.s.f(false, this.r ? 1.0f : 0.0f);
-        if (f <= 0.0f) {
-            return;
+    public final byte[] c(byte[] bArr) {
+        re reVar = new re(bArr.length + 4, (byte) 3);
+        reVar.t0(bArr);
+        reVar.t0(e);
+        re reVar2 = this.d;
+        if (reVar2 == null) {
+            reVar2 = new re(0, (byte) 3);
+            this.d = reVar2;
         }
-        io ioVar = this.b;
-        float c = ioVar.c() + this.e;
-        io ioVar2 = this.h;
-        float c2 = ioVar2.c() + c + bm.M(18.0f);
-        float f2 = ((1.0f - f) * (-bm.M(8.0f))) + this.x;
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - c2) / 2.0f, bm.O(10.0f) + f2, (getWidth() + c2) / 2.0f, bm.O(33.0f) + f2);
-        Paint paint = this.a;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, bm.O(12.0f), bm.O(12.0f), paint);
-        paint.setAlpha(alpha);
-        canvas.save();
-        canvas.translate(((getWidth() - c2) / 2.0f) + bm.M(9.0f), f2 + bm.M(9.5f));
-        ioVar.setBounds(0, 0, (int) ioVar.c(), bm.M(23.0f));
-        int i = (int) (f * 255.0f);
-        ioVar.C = i;
-        ioVar.draw(canvas);
-        canvas.translate(ioVar.c(), 0.0f);
-        canvas.save();
-        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (bm.M(23.0f) - this.d.getHeight())) / 2.0f);
-        this.c.setAlpha(i);
-        this.d.draw(canvas);
-        canvas.restore();
-        canvas.translate(this.e, 0.0f);
-        ioVar2.setBounds(0, 0, (int) ioVar2.c(), bm.M(23.0f));
-        ioVar2.C = i;
-        ioVar2.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.x = a.getCurrentActionBarHeight() + bm.m;
-        this.b.N = size;
-        this.h.N = size;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(43.0f) + this.x, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.h == drawable || super.verifyDrawable(drawable);
+        int i = reVar2.b;
+        try {
+            ik3.a(reVar, reVar2);
+            re reVar3 = this.d;
+            byte[] y0 = reVar3.y0(i, reVar3.b);
+            re reVar4 = this.d;
+            if (((ByteBuffer) reVar4.c).capacity() > 0) {
+                int i2 = reVar4.b;
+                byte[] y02 = reVar4.y0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(y02);
+                reVar4.c = wrap;
+                wrap.position(y02.length);
+                reVar4.b = y02.length;
+            }
+            return y0;
+        } catch (Exception e2) {
+            throw new umd(43, y50.i("Failed to decompress the message: ", e2.getMessage()), e2);
+        }
     }
 }

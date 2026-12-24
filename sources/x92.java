@@ -1,24 +1,30 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class x92 extends o8 {
-    public final /* synthetic */ z92 p;
+public final /* synthetic */ class x92 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ va2 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x92(z92 z92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = z92Var;
+    public /* synthetic */ x92(va2 va2Var, int i, byte b) {
+        this.a = b;
+        this.b = va2Var;
+        this.c = i;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        zv1 zv1Var = this.p.H;
-        if (zv1Var != null) {
-            zv1Var.x6(false, true, 0.0f);
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        va2 va2Var = this.b;
+        switch (b) {
+            case 0:
+                va2Var.w0(i, (ay8) obj);
+                break;
+            default:
+                va2Var.w0(i, new fy8((String) obj));
+                break;
         }
     }
 }

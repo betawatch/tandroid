@@ -1,22 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gy3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iy3 b;
+    public final /* synthetic */ jy3 c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gy3 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ ly3 a;
-
-    public gy3(ly3 ly3Var) {
-        this.a = ly3Var;
+    public /* synthetic */ gy3(iy3 iy3Var, jy3 jy3Var, byte b) {
+        this.a = b;
+        this.b = iy3Var;
+        this.c = jy3Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        ly3 ly3Var = this.a;
-        tcd tcdVar = ly3Var.i1;
-        if (ly3Var.D0() && tcdVar.f()) {
-            tcdVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 2));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jy3 jy3Var = this.c;
+        iy3 iy3Var = this.b;
+        switch (b) {
+            case 0:
+                jy3Var.J(iy3Var.a, iy3Var.b);
+                break;
+            default:
+                jy3Var.z(iy3Var.a, iy3Var.b);
+                break;
         }
     }
 }

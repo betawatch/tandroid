@@ -1,61 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.os.Bundle;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class rd4 extends TextView implements h0c {
-    public final boolean a;
-    public final /* synthetic */ sd4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rd4 implements hl6, l45, ny2, NativeLifecycleLock.NativePointerCallable, z15 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rd4(sd4 sd4Var, Context context, boolean z) {
-        super(context);
-        this.b = sd4Var;
-        this.a = z;
-        setTextSize(14.0f);
-        setTypeface(bm.o());
-        setIncludeFontPadding(false);
-        setGravity(17);
-        setSingleLine();
-        setEllipsize(TextUtils.TruncateAt.END);
-        setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        setMinWidth(bm.M(72.0f));
-        cdf.b(this, 0.04f, 1.2f);
-        updateColors();
+    public /* synthetic */ rd4(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        updateColors();
+    @Override // z15
+    public final w51 a(d61 d61Var) {
+        return d61Var.k(this.b);
     }
 
-    @Override // h0c
-    public final void updateColors() {
-        float f;
-        k0c k0cVar = this.b.a;
-        boolean z = this.a;
-        int u0 = p0c.u0(z ? p0c.xi : p0c.h6, k0cVar);
-        int u02 = p0c.u0(z ? p0c.Bi : p0c.h6, k0cVar);
-        setTextColor(isEnabled() ? u02 : p0c.p1(0.6f, u02));
-        setBackground(p0c.Z(bm.M(15.0f), z ? u0 : p0c.p1(0.1f, u0)));
-        int M = bm.M(15.0f);
-        if (z) {
-            f = 0.18f;
-            u0 = u02;
-        } else {
-            f = 0.25f;
+    @Override // ny2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        boolean z = this.b;
+        px8 px8Var = (px8) obj;
+        switch (b) {
+            case 3:
+                px8Var.V(z);
+                break;
+            case 4:
+                px8Var.o0(z);
+                break;
+            default:
+                px8Var.v(z);
+                break;
         }
-        int p1 = p0c.p1(f, u0);
-        setForeground(p0c.h0(M, M, M, M, 0, p1, p1));
-        invalidate();
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$setEnabled$3;
+        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
+        return lambda$setEnabled$3;
+    }
+
+    @Override // hl6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        boolean z = this.b;
+        cx8 cx8Var = (cx8) obj;
+        switch (b) {
+            case 0:
+                cx8Var.w(z);
+                break;
+            default:
+                cx8Var.j(z);
+                break;
+        }
+    }
+
+    @Override // l45
+    public final Object l(Object obj) {
+        Bundle m = ax2.m("afterSignup", this.b);
+        sw6 sw6Var = new sw6();
+        sw6Var.B0(m);
+        return sw6Var;
     }
 }

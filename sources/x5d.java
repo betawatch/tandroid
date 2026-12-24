@@ -1,21 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class x5d extends so3 {
-    public final /* synthetic */ y5d M;
+public interface x5d {
+    void I();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x5d(y5d y5dVar, Context context) {
-        super(context);
-        this.M = y5dVar;
-    }
+    void a(float f);
 
-    @Override // so3, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.M.y && super.onTouchEvent(motionEvent);
-    }
+    boolean b();
+
+    void d(int i, boolean z);
+
+    void e();
+
+    boolean j(int i);
+
+    void x(ArrayList arrayList);
 }

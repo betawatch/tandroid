@@ -1,63 +1,61 @@
 // default package
 
-import android.app.Activity;
+import android.content.DialogInterface;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_payments_getStarsRevenueAdsAccountUrl;
-import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
+import android.view.ViewGroup;
+import android.widget.DatePicker;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class di implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class di implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ di(int i, l61 l61Var, ry0 ry0Var, long j) {
-        this.b = i;
-        this.d = l61Var;
-        this.e = ry0Var;
-        this.c = j;
+    public /* synthetic */ di(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
+        View view = this.b;
         switch (b) {
             case 0:
-                TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
-                tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
-                int i = this.b;
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_createConferenceCall, new ah(i, (l61) frameLayout, (ry0) obj, this.c));
+                ik ikVar = (ik) view;
+                ikVar.requestFocus();
+                cn.I3(ikVar);
                 break;
-            default:
-                sk1 sk1Var = (sk1) frameLayout;
-                Activity activity = (Activity) obj;
-                if (view.isEnabled()) {
-                    l61 l61Var = sk1Var.J0;
-                    if (!l61Var.R) {
-                        l61Var.setLoading(true);
-                        TLMethod_payments_getStarsRevenueAdsAccountUrl tLMethod_payments_getStarsRevenueAdsAccountUrl = new TLMethod_payments_getStarsRevenueAdsAccountUrl();
-                        int i2 = this.b;
-                        tLMethod_payments_getStarsRevenueAdsAccountUrl.peer = pk7.u1(i2).l1(this.c);
-                        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_getStarsRevenueAdsAccountUrl, new km(sk1Var, activity, (byte) 12));
-                        break;
-                    }
+            case 1:
+                g10 g10Var = (g10) view;
+                g10Var.requestFocus();
+                cn.I3(g10Var);
+                break;
+            case 2:
+                k71 k71Var = (k71) view;
+                k71Var.requestFocus();
+                cn.I3(k71Var);
+                break;
+            case 3:
+                r72 r72Var = (r72) view;
+                r72Var.requestFocus();
+                cn.I3(r72Var);
+                break;
+            case 4:
+                DatePicker datePicker = (DatePicker) view;
+                int childCount = datePicker.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    View childAt = datePicker.getChildAt(i);
+                    ViewGroup.LayoutParams layoutParams = childAt.getLayoutParams();
+                    layoutParams.width = -1;
+                    childAt.setLayoutParams(layoutParams);
                 }
                 break;
+            default:
+                r72 r72Var2 = (r72) view;
+                r72Var2.requestFocus();
+                cn.I3(r72Var2);
+                break;
         }
-    }
-
-    public /* synthetic */ di(sk1 sk1Var, int i, long j, Activity activity) {
-        this.d = sk1Var;
-        this.b = i;
-        this.c = j;
-        this.e = activity;
     }
 }

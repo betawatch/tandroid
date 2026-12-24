@@ -1,147 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ei9 {
+    public final Class a;
+    public final Class b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public class ei9 extends owc {
-    public final bwa W;
-    public boolean a0;
-    public View b0;
-    public View c0;
-
-    public ei9(Context context, k0c k0cVar, bwa bwaVar) {
-        super(context, k0cVar);
-        this.W = bwaVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public ei9(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    @Override // owc
-    public final void A(int i) {
-        bwa bwaVar = this.W;
-        bwaVar.g("PAGER_TAB_END");
-        bwaVar.s();
+    public static ei9 a(Class cls) {
+        return new ei9(di9.class, cls);
     }
 
-    @Override // owc
-    public final boolean B(MotionEvent motionEvent) {
-        boolean z = this.I;
-        boolean B = super.B(motionEvent);
-        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.b0 = view;
-                this.c0 = view2;
-                bwa bwaVar = this.W;
-                bwaVar.g("PAGER_DRAG_ABORTED");
-                bwaVar.s();
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return B;
-    }
-
-    @Override // owc
-    public final void F(View view, float f) {
-        if (view.getTranslationX() == f) {
-            return;
+        if (obj == null || ei9.class != obj.getClass()) {
+            return false;
         }
-        super.F(view, f);
-        invalidate();
-    }
-
-    public final void L(View view) {
-        this.b0 = null;
-        this.c0 = null;
-        bwa bwaVar = this.W;
-        bwaVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (bwaVar.P == null) {
-            return;
+        ei9 ei9Var = (ei9) obj;
+        if (this.b.equals(ei9Var.b)) {
+            return this.a.equals(ei9Var.a);
         }
-        if (bwaVar.e0) {
-            bwaVar.i("page_bound");
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
+    }
+
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == di9.class) {
+            return cls.getName();
         }
-        RecyclerView h = bwaVar.P.h(view);
-        bwaVar.b(h);
-        bwaVar.P.r(h);
-        bwaVar.s();
-    }
-
-    public final void M(MotionEvent motionEvent) {
-        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
-            return;
-        }
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        bwa bwaVar = this.W;
-        boolean o = bwaVar.o(x, y);
-        this.a0 = o;
-        bwaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        bwa bwaVar = this.W;
-        canvas.clipRect(x, -bwaVar.getTopBleed(), view.getX() + view.getWidth(), bwaVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override // owc
-    public final boolean g(MotionEvent motionEvent) {
-        return !this.a0 && this.W.c();
-    }
-
-    @Override // owc
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override // owc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        M(motionEvent);
-        return !this.a0 && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // owc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        bwa bwaVar = this.W;
-        if (motionEvent == null) {
-            bwaVar.g("PAGER_CANCEL_NULL");
-            this.a0 = false;
-            return B(null);
-        }
-        M(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            bwaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
-        }
-        return !this.a0 && B(motionEvent);
-    }
-
-    @Override // owc
-    public final void u() {
-        bwa bwaVar = this.W;
-        bwaVar.g("PAGER_SCROLL_END");
-        bwaVar.s();
-    }
-
-    @Override // owc
-    public final void v() {
-        this.b0 = null;
-        this.c0 = null;
-    }
-
-    @Override // owc
-    public final void w(boolean z) {
-        this.W.s();
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

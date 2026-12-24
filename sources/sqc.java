@@ -1,32 +1,75 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sqc implements dqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ InputSerializedData b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class sqc extends lp9 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ sqc(InputSerializedData inputSerializedData, byte b) {
-        this.a = b;
-        this.b = inputSerializedData;
+    public sqc(aq0 aq0Var, int i) {
+        this.c = aq0Var;
+        this.b = i;
     }
 
-    @Override // dqc
-    public final Object a(Object obj) {
+    @Override // lp9
+    public final void a(RecyclerView recyclerView, int i) {
+        chd chdVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    break;
+                }
+                break;
+            default:
+                if (i == 1 && (chdVar = ((ied) ((aq0) this.c).c).r0) != null) {
+                    chdVar.a();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
+        Object obj = this.c;
         switch (b) {
             case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
-            case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
-            case 2:
-                return inputSerializedData.readString(booleanValue);
+                vqc vqcVar = (vqc) obj;
+                jrc jrcVar = vqcVar.m1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > cn.M(96.0f)) {
+                    View findFocus = jrcVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = jrcVar;
+                    }
+                    cn.x1(findFocus);
+                }
+                if (i2 != 0 && jrcVar.c()) {
+                    vqcVar.n1 = jrcVar.getContentTopOffset();
+                    vqcVar.b.invalidate();
+                    break;
+                }
+                break;
             default:
-                return inputSerializedData.readByteArray(booleanValue);
+                int i3 = this.b;
+                ied iedVar = (ied) ((aq0) obj).c;
+                if (i3 != 0) {
+                    recyclerView.post(new pcd(iedVar, (byte) 9));
+                    break;
+                } else {
+                    iedVar.Q0();
+                    break;
+                }
         }
+    }
+
+    public sqc(vqc vqcVar) {
+        this.c = vqcVar;
     }
 }

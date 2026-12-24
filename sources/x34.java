@@ -1,48 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x34 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-    public /* synthetic */ x34(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class x34 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final v71 g;
+    public final io h;
+
+    public x34(b44 b44Var) {
+        this.g = new v71(b44Var);
+        this.h = new io(350L, b44Var, m93.h);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                n54 n54Var = ((y34) obj).G;
-                try {
-                    ec6 ec6Var = new ec6(n54Var.Q.getContext(), 0, f);
-                    ec6Var.a = i;
-                    n54Var.R.v0(ec6Var);
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-            default:
-                jca jcaVar = (jca) obj;
-                try {
-                    ec6 ec6Var2 = new ec6(jcaVar.i0.getContext(), 0, f);
-                    ec6Var2.a = i;
-                    jcaVar.s0.v0(ec6Var2);
-                    break;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                }
-        }
+    public abstract void a(Canvas canvas, float f, float f2);
+
+    public void b(boolean z) {
     }
 }

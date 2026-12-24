@@ -1,7 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class z74 extends z3c {
-    public long c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z74 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ z74(Object obj, float f, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        float f = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                p94 p94Var = ((a84) obj).J;
+                try {
+                    fi6 fi6Var = new fi6(p94Var.T.getContext(), 0, f);
+                    fi6Var.a = i;
+                    p94Var.U.v0(fi6Var);
+                    break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            default:
+                xja xjaVar = (xja) obj;
+                try {
+                    fi6 fi6Var2 = new fi6(xjaVar.l0.getContext(), 0, f);
+                    fi6Var2.a = i;
+                    xjaVar.v0.v0(fi6Var2);
+                    break;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                }
+        }
+    }
 }

@@ -1,27 +1,47 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class m40 {
-    public static final m40 a;
-    public static final m40 b;
-    public static final /* synthetic */ m40[] c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    static {
-        m40 m40Var = new m40("DISABLED", 0);
-        a = m40Var;
-        m40 m40Var2 = new m40("RNNOISE", 1);
-        b = m40Var2;
-        c = new m40[]{m40Var, m40Var2};
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class m40 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a50 b;
+
+    public /* synthetic */ m40(a50 a50Var, byte b) {
+        this.a = b;
+        this.b = a50Var;
     }
 
-    public static m40 valueOf(String str) {
-        return (m40) Enum.valueOf(m40.class, str);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b.u2 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
     }
 
-    public static m40[] values() {
-        return (m40[]) c.clone();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a50 a50Var = this.b;
+        switch (b) {
+            case 0:
+                a50Var.e2 = false;
+                break;
+            case 1:
+                a50Var.a2.setVisibility(4);
+                a50Var.b2.setImageBitmap(null);
+                a50Var.e2 = false;
+                break;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

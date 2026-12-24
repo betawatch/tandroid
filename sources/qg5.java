@@ -1,62 +1,62 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Point;
+import android.os.SystemClock;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class qg5 extends FrameLayout {
-    public int a;
-    public qi5 b;
-    public jh5 c;
-    public af2 d;
-    public boolean e;
-    public final boolean f;
+public final /* synthetic */ class qg5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public qg5(Context context, boolean z) {
-        super(context);
-        this.f = z;
+    public /* synthetic */ qg5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public float getItemHeight() {
-        return this.b != null ? r0.F() : getMeasuredHeight();
-    }
-
-    public af2 getParticipant() {
-        return this.d;
-    }
-
-    public jh5 getRenderer() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
-        } else {
-            float f = jg5.q5 ? 3.0f : 2.0f;
-            float M = (bm.q.x - (bm.M(14.0f) << 1)) + (jg5.q5 ? -bm.M(90.0f) : 0);
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((jg5.r5 ? M / 2.0f : M / f) + bm.M(4.0f)), TLObject.FLAG_30));
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qn4) obj).run();
+                break;
+            case 1:
+                ((sa6) obj).d();
+                break;
+            case 2:
+                String str = LaunchActivity.J1;
+                int measuredHeight = ((View) obj).getMeasuredHeight();
+                StringBuilder k = xyb.k(measuredHeight, "height = ", " displayHeight = ");
+                Point point = cn.q;
+                y50.q(point.y, k);
+                int i = (measuredHeight - cn.n) - cn.m;
+                if (i > cn.M(100.0f) && i < point.y && cn.M(100.0f) + i > point.y) {
+                    point.y = i;
+                    if (g41.a) {
+                        y50.q(point.y, new StringBuilder("fix display size y to "));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                hbc hbcVar = (hbc) obj;
+                hbcVar.U = SystemClock.elapsedRealtime() + 1500;
+                hbcVar.p0.invalidate();
+                break;
+            default:
+                wid widVar = (wid) obj;
+                PopupWindow popupWindow = widVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    widVar.c();
+                    break;
+                }
+                break;
         }
-    }
-
-    public void setRenderer(jh5 jh5Var) {
-        this.c = jh5Var;
     }
 }

@@ -1,65 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mx2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yx2 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ HashMap e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class mx2 extends uw2 {
+    public int d;
+    public gt e;
+    public TimeUnit f;
 
-    public /* synthetic */ mx2(yx2 yx2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = yx2Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        yx2 yx2Var = this.b;
-        switch (b) {
-            case 0:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                yx2Var.N();
-                yx2Var.getNotificationCenter().k(25, new Object[0]);
-                yx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 1:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                yx2Var.N();
-                yx2Var.getNotificationCenter().k(25, new Object[0]);
-                yx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 2:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                break;
-            case 3:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                yx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            default:
-                yx2Var.d0 = arrayList;
-                yx2Var.e0 = hashMap2;
-                yx2Var.c0 = hashMap;
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [lx2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [mx2, uw2] */
+    public final nx2 u(ix2 ix2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
         }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        gt gtVar = this.e;
+        if (gtVar == null) {
+            final long j2 = this.d;
+            gtVar = new LongSupplier(j2) { // from class: lx2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        nx2 nx2Var = new nx2(s, gtVar, this.f, this.a);
+        q(ix2Var, nx2Var);
+        return nx2Var;
     }
 
-    public /* synthetic */ mx2(yx2 yx2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = yx2Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

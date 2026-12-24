@@ -1,9 +1,12 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface zr5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+public final class zr5 extends in0 {
+    public int g;
+
+    @Override // lw6
+    public final void a(lee leeVar) {
+        leeVar.g(this);
+    }
 }

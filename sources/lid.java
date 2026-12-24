@@ -1,136 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class lid {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final ujd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final ckd i;
-    public vja m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final yjd k = new IBinder.DeathRecipient() { // from class: yjd
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            lid lidVar = lid.this;
-            int i = 0;
-            lidVar.b.b("reportBinderDeath", new Object[0]);
-            if (lidVar.j.get() != null) {
-                xhc.e();
-                return;
-            }
-            lidVar.b.b("%s : Binder has died.", lidVar.c);
-            ArrayList arrayList = lidVar.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((wjd) obj).a(new RemoteException(String.valueOf(lidVar.c).concat(" : Binder has died.")));
-            }
-            lidVar.d.clear();
-            synchronized (lidVar.f) {
-                lidVar.e();
-            }
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lid extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [yjd] */
-    public lid(Context context, ujd ujdVar, String str, Intent intent, ckd ckdVar) {
-        this.a = context;
-        this.b = ujdVar;
-        this.c = str;
-        this.h = intent;
-        this.i = ckdVar;
+    public lid(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
-    public static void b(lid lidVar, wjd wjdVar) {
-        IInterface iInterface = lidVar.n;
-        ujd ujdVar = lidVar.b;
-        ArrayList arrayList = lidVar.d;
-        int i = 0;
-        if (iInterface != null || lidVar.g) {
-            if (!lidVar.g) {
-                wjdVar.run();
-                return;
-            } else {
-                ujdVar.b("Waiting to bind to the service.", new Object[0]);
-                arrayList.add(wjdVar);
-                return;
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
         }
-        ujdVar.b("Initiate binding to the service.", new Object[0]);
-        arrayList.add(wjdVar);
-        vja vjaVar = new vja(lidVar, (byte) 1);
-        lidVar.m = vjaVar;
-        lidVar.g = true;
-        if (lidVar.a.bindService(lidVar.h, vjaVar, 1)) {
-            return;
-        }
-        ujdVar.b("Failed to bind to the service.", new Object[0]);
-        lidVar.g = false;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((wjd) obj).a(new mid("Failed to bind to the service."));
-        }
-        arrayList.clear();
     }
 
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
-            }
-            handler = (Handler) hashMap.get(this.c);
-        }
-        return handler;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(18.0f);
     }
 
-    public final void c(wjd wjdVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new akd(this, wjdVar.c(), taskCompletionSource, wjdVar));
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(18.0f);
     }
 
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
-        }
-        a().post(new kid(this, (byte) 1));
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

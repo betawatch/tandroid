@@ -1,45 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ev extends kc5 {
-    public final /* synthetic */ jv S;
+public final /* synthetic */ class ev implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ f38 c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ev(jv jvVar) {
-        super(true);
-        this.S = jvVar;
+    public /* synthetic */ ev(f38 f38Var, Object obj, float f, byte b) {
+        this.a = b;
+        this.c = f38Var;
+        this.d = obj;
+        this.b = f;
     }
 
-    @Override // jc5, cc6, ni9
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override // kc5
-    public final boolean z1(int i) {
-        byte b;
-        jv jvVar = this.S;
-        ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
-        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        iv ivVar = jvVar.w;
-        xb7 xb7Var = (xb7) ivVar.b.get(pageBlock);
-        if (xb7Var.a != xb7Var.b && (b = xb7Var.c) == xb7Var.d && b != 0) {
-            int size = ivVar.a.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                xb7 xb7Var2 = (xb7) ivVar.a.get(i2);
-                if (xb7Var2 != xb7Var) {
-                    byte b2 = xb7Var2.c;
-                    byte b3 = xb7Var.c;
-                    if (b2 <= b3 && xb7Var2.d >= b3) {
-                        return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.d;
+        f38 f38Var = this.c;
+        switch (b) {
+            case 0:
+                o oVar = (o) f38Var;
+                g76 g76Var = (g76) obj;
+                oVar.l0.Q.c(true, 0.0f);
+                g76Var.p = new iv(oVar, f, (byte) 0);
+                g76Var.c0();
+                break;
+            default:
+                MediaController mediaController = (MediaController) f38Var;
+                fi7 fi7Var = (fi7) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
+                    if (mediaController.K(fi7Var)) {
+                        mediaController.f0(mediaController.y0, f);
                     }
+                    mediaController.m0.g0();
+                    break;
                 }
-            }
+                break;
         }
-        return false;
     }
 }

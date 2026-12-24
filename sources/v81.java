@@ -1,13 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface v81 {
-    void clear();
-
-    void d(c81 c81Var, l81 l81Var, boolean z);
-
-    void dismiss();
-
-    void s();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class v81 extends Exception {
 }

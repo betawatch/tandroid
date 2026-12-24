@@ -1,71 +1,86 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tlgen.TLMethod_stats_getPollStats;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class zs8 extends sz0 {
-    public jmc O1;
-    public final bdb P1;
-    public boolean Q1;
-    public int R1;
+public final /* synthetic */ class zs8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n61 b;
 
-    public zs8(Activity activity, k0c k0cVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
-        super(activity, null, true, false, 2, k0cVar);
-        p0(p0c.u0(p0c.U6, k0cVar));
-        this.w = true;
-        this.h = false;
-        this.B1 = false;
-        this.A1 = bm.M(12.0f);
-        this.P1 = pdb.g0(tL_statsPollStats.votes_graph, wi6.M0(2131746711, null), 2, false);
-        bi9 bi9Var = this.j1;
-        int i = this.s0;
-        bi9Var.setPadding(i, 0, i, bm.n);
-        this.j1.setClipToPadding(false);
-        this.j1.setSections(true);
-        s6 w = this.k1.w();
-        w.a(-1, R.drawable.ic_close_white);
-        w.setTranslationX(-bm.M(5.0f));
-        this.O1.O(false);
+    public /* synthetic */ zs8(n61 n61Var, byte b) {
+        this.a = b;
+        this.b = n61Var;
     }
 
-    public static int U0(int i, long j, int i2, y0 y0Var) {
-        TLMethod_stats_getPollStats tLMethod_stats_getPollStats = new TLMethod_stats_getPollStats();
-        tLMethod_stats_getPollStats.peer = pk7.u1(i).l1(j);
-        tLMethod_stats_getPollStats.msg_id = i2;
-        return ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_stats_getPollStats, new tc((byte) 0), new ys8(y0Var, (byte) 1));
-    }
-
-    @Override // sz0
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(bi9Var, getContext(), this.a, 0, true, new ys8(this, (byte) 0), this.H0);
-        this.O1 = jmcVar;
-        jmcVar.r = false;
-        return jmcVar;
-    }
-
-    @Override // sz0
-    public final CharSequence F0() {
-        return wi6.M0(2131746712, null);
-    }
-
-    @Override // ry0
-    public final void l0() {
-        super.l0();
-        try {
-            int u0 = p0c.u0(p0c.U6, this.H0);
-            if (this.Q1 && u0 == this.R1) {
-                return;
-            }
-            this.Q1 = true;
-            this.R1 = u0;
-            p0(u0);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        tq2 tq2Var;
+        byte b = this.a;
+        n61 n61Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) n61Var.c;
+                xt8 xt8Var = photoViewer.I2;
+                if (xt8Var != null) {
+                    m2d m2dVar = photoViewer.J2;
+                    if (xt8Var.e != m2dVar) {
+                        xt8Var.c = false;
+                        xt8Var.d = false;
+                        if (xt8Var.b) {
+                            xt8Var.a++;
+                            xt8Var.b = false;
+                        }
+                        xt8Var.setImageResource(R.color.transparent);
+                    }
+                    if (m2dVar != null) {
+                        ae4 ae4Var = m2dVar.d;
+                        if (ae4Var != null) {
+                            try {
+                                ae4Var.B1();
+                                ix4 ix4Var = ae4Var.S;
+                                if (ix4Var != null && (tq2Var = ix4Var.L) != null) {
+                                    int i = tq2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = m2dVar.U() - m2dVar.S();
+                        if (!xt8Var.c && !xt8Var.d && !xt8Var.b && U < 5250.0f) {
+                            Uri uri = m2dVar.J;
+                            int i2 = xt8Var.a + 1;
+                            xt8Var.a = i2;
+                            Utilities.e.b(new xf5((Object) xt8Var, (Object) uri, i2, (byte) 26));
+                            xt8Var.b = true;
+                        }
+                    }
+                    xt8Var.e = m2dVar;
+                    break;
+                }
+                break;
+            case 1:
+                xt8 xt8Var2 = ((PhotoViewer) n61Var.c).I2;
+                int i3 = xt8.r;
+                xt8Var2.a();
+                break;
+            default:
+                xt8 xt8Var3 = ((PhotoViewer) n61Var.c).I2;
+                int i4 = xt8.r;
+                xt8Var3.a();
+                break;
         }
     }
 }

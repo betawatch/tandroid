@@ -1,98 +1,78 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class z16 extends lsb implements ow4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ b26 c;
-    public final /* synthetic */ mu8 d;
-    public final /* synthetic */ Long e;
+public final class z16 implements iha {
+    public final re a;
+    public final re b;
+    public long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z16(b26 b26Var, mu8 mu8Var, Long l, nz2 nz2Var, byte b) {
-        super(2, nz2Var);
-        this.a = b;
-        this.c = b26Var;
-        this.d = mu8Var;
-        this.e = l;
+    public z16(long j, long[] jArr, long[] jArr2) {
+        re reVar;
+        re reVar2;
+        alf.f(jArr.length == jArr2.length);
+        int length = jArr2.length;
+        if (length <= 0 || jArr2[0] <= 0) {
+            reVar = new re(length, (byte) 7);
+            this.a = reVar;
+            reVar2 = new re(length, (byte) 7);
+            this.b = reVar2;
+        } else {
+            int i = length + 1;
+            reVar = new re(i, (byte) 7);
+            this.a = reVar;
+            reVar2 = new re(i, (byte) 7);
+            this.b = reVar2;
+            reVar.c0(0L);
+            reVar2.c0(0L);
+        }
+        reVar.d0(jArr);
+        reVar2.d0(jArr2);
+        this.c = j;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        switch (this.a) {
-            case 0:
-                return new z16(this.c, this.d, this.e, nz2Var, (byte) 0);
-            default:
-                return new z16(this.c, this.d, this.e, nz2Var, (byte) 1);
-        }
+    @Override // iha
+    public final boolean c() {
+        return this.b.b > 0;
     }
 
-    @Override // ow4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        emc emcVar = emc.a;
-        i03 i03Var = (i03) obj;
-        nz2 nz2Var = (nz2) obj2;
-        switch (b) {
-        }
-        return ((z16) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+    @Override // iha
+    public final boolean e() {
+        return false;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Long l = this.e;
-        mu8 mu8Var = this.d;
-        b26 b26Var = this.c;
-        j03 j03Var = j03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    jcf.b(obj);
-                    jq4 data = b26Var.c.a.getData();
-                    this.b = true;
-                    obj = k1f.b(data, this);
-                    if (obj == j03Var) {
-                        return j03Var;
-                    }
-                } else {
-                    if (!z) {
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    jcf.b(obj);
-                }
-                ir7 ir7Var = (ir7) obj;
-                if (ir7Var == null) {
-                    return l;
-                }
-                mu8Var.getClass();
-                Object obj2 = ir7Var.a.get(mu8Var);
-                if (obj2 instanceof byte[]) {
-                    byte[] bArr = (byte[]) obj2;
-                    obj2 = Arrays.copyOf(bArr, bArr.length);
-                }
-                return obj2 != null ? obj2 : l;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        jcf.b(obj);
-                        return obj;
-                    }
-                    cub.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                jcf.b(obj);
-                ku8 ku8Var = b26Var.c;
-                a26 a26Var = new a26(mu8Var, l, null);
-                this.b = true;
-                Object a = ku8Var.a(new ju8(a26Var, null, (byte) 1), this);
-                return a == j03Var ? j03Var : a;
+    @Override // iha
+    public final hha f(long j) {
+        re reVar = this.b;
+        if (reVar.b == 0) {
+            kha khaVar = kha.c;
+            return new hha(khaVar, khaVar);
         }
+        int c = ayc.c(reVar, j);
+        long n0 = reVar.n0(c);
+        re reVar2 = this.a;
+        kha khaVar2 = new kha(n0, reVar2.n0(c));
+        if (n0 == j || c == reVar.b - 1) {
+            return new hha(khaVar2, khaVar2);
+        }
+        int i = c + 1;
+        return new hha(khaVar2, new kha(reVar.n0(i), reVar2.n0(i)));
+    }
+
+    @Override // iha
+    public final long h() {
+        return this.c;
+    }
+
+    public final void i(long j, long j2) {
+        re reVar = this.b;
+        int i = reVar.b;
+        re reVar2 = this.a;
+        if (i == 0 && j > 0) {
+            reVar2.c0(0L);
+            reVar.c0(0L);
+        }
+        reVar2.c0(j2);
+        reVar.c0(j);
     }
 }

@@ -1,38 +1,25 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class bud extends dsd implements Set {
-    public transient gtd f;
+public final class bud extends ttd {
+    public final WeakReference c;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public bud(dud dudVar) {
+        super((byte) 1);
+        this.c = new WeakReference(dudVar);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    @Override // ttd
+    public final void U(wvd wvdVar) {
+        dud dudVar = (dud) this.c.get();
+        if (dudVar == null) {
+            return;
         }
-        return i;
+        ztd ztdVar = new ztd(this, dudVar, dudVar, wvdVar);
+        eud eudVar = dudVar.a.e;
+        eudVar.sendMessage(eudVar.obtainMessage(1, ztdVar));
     }
 }

@@ -1,27 +1,11 @@
 // default package
 
-import android.content.Context;
-import java.io.File;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class tz9 {
-    public final Context a;
-    public final rx5 b;
-    public File c;
-    public vz9 d;
-    public a0a e;
-    public wz9 f;
-    public xz9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public pr4 k;
-    public vwb l;
-    public c45 m;
+public final class tz9 implements qw9 {
+    public final /* synthetic */ b0a a;
 
-    public tz9(Context context, rx5 rx5Var) {
-        this.a = context;
-        this.b = rx5Var;
+    public tz9(b0a b0aVar) {
+        this.a = b0aVar;
     }
 }

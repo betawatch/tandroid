@@ -1,32 +1,73 @@
 // default package
 
-import android.content.Context;
+import java.util.Collection;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class r14 extends mf0 {
-    public final /* synthetic */ u14 H;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class r14 {
+    public static final n16 e = n16.p(2, 1, 2);
+    public final zq9 a;
+    public final n16 b;
+    public final boolean c;
+    public final boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r14(u14 u14Var, Context context) {
-        super(context);
-        this.H = u14Var;
+    public r14(bm2 bm2Var) {
+        zq9 g = ((z06) bm2Var.b).g();
+        this.a = g;
+        boolean z = true;
+        alf.e("The sequence must contain at least one EditedMediaItem.", !g.isEmpty());
+        n16 n16Var = (n16) bm2Var.c;
+        if (n16Var.contains(-2)) {
+            if (q14.d(((q14) g.get(0)).a) && !n16Var.contains(1) && !n16Var.contains(2)) {
+                z = false;
+            }
+            alf.e("If the first item in the sequence is a Gap, then forceAudioTrack or forceVideoTrack flag must be set", z);
+        }
+        this.b = n16Var;
+        this.c = n16Var.contains(1);
+        this.d = n16Var.contains(2);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (op5.b(this)) {
-            return;
+    public final boolean a() {
+        int i = 0;
+        while (true) {
+            zq9 zq9Var = this.a;
+            if (i >= zq9Var.d) {
+                return false;
+            }
+            if (q14.d(((q14) zq9Var.get(i)).a)) {
+                return true;
+            }
+            i++;
         }
-        super.invalidate();
-        this.H.f();
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (op5.b(this)) {
-            return;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            JSONArray jSONArray = new JSONArray();
+            int i = 0;
+            while (true) {
+                zq9 zq9Var = this.a;
+                if (i >= zq9Var.d) {
+                    jSONObject.put("mediaItems", jSONArray);
+                    jSONObject.put("trackTypes", new JSONArray((Collection) this.b));
+                    jSONObject.put("isLooping", false);
+                    return jSONObject;
+                }
+                jSONArray.put(((q14) zq9Var.get(i)).f());
+                i++;
+            }
+        } catch (JSONException e2) {
+            j3e.h("EditedSequence", "JSON conversion failed.", e2);
+            return new JSONObject();
         }
-        super.invalidate(i, i2, i3, i4);
+    }
+
+    public final String toString() {
+        return b().toString();
     }
 }

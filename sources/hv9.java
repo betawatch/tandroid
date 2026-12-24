@@ -1,222 +1,394 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.OverScroller;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.util.Xml;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class hv9 extends wu9 {
-    public final TL_iv.pageBlockMath Z;
-    public final Bitmap a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public final int e0;
-    public final int f0;
-    public int g0;
-    public float h0;
-    public int i0;
-    public boolean j0;
-    public int k0;
-    public final Paint l0;
-    public int m0;
-    public int n0;
-    public VelocityTracker o0;
-    public OverScroller p0;
-    public final ke7 q0;
+public final class hv9 {
+    public static hv9 i;
+    public WeakHashMap a;
+    public f5b b;
+    public v7b c;
+    public final WeakHashMap d = new WeakHashMap(0);
+    public TypedValue e;
+    public boolean f;
+    public fr g;
+    public static final PorterDuff.Mode h = PorterDuff.Mode.SRC_IN;
+    public static final fv9 j = new fv9(6);
 
-    public hv9(aw9 aw9Var, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
-        super(aw9Var, rect, i);
-        this.l0 = new Paint(3);
-        this.q0 = new ke7(this, (byte) 19);
-        this.Z = pageblockmath;
-        int i2 = this.c;
-        this.d0 = i2;
-        s66 a = !TextUtils.isEmpty(pageblockmath.source) ? s66.a(pageblockmath.source, bm.M(aw9Var.M + 4), false) : null;
-        if (a != null) {
-            this.a0 = a.a;
-            this.b0 = a.b;
-            this.c0 = a.c;
+    public static synchronized hv9 d() {
+        hv9 hv9Var;
+        synchronized (hv9.class) {
+            if (i == null) {
+                hv9 hv9Var2 = new hv9();
+                i = hv9Var2;
+                j(hv9Var2);
+            }
+            hv9Var = i;
         }
-        int M = this.b0 + (bm.M(0.0f) << 1);
-        this.e0 = M;
-        this.f0 = Math.max(0, M - i2);
+        return hv9Var;
     }
 
-    @Override // wu9
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.c0 + (bm.M(8.0f) << 1) + rect.bottom;
-    }
-
-    @Override // wu9
-    public final int K() {
-        return L();
-    }
-
-    @Override // wu9
-    public final int L() {
-        Rect rect = this.b;
-        return Math.min(this.d0, this.e0) + rect.left + rect.right;
-    }
-
-    @Override // wu9
-    public final boolean R() {
-        if (this.j0) {
-            return true;
+    public static synchronized PorterDuffColorFilter h(int i2, PorterDuff.Mode mode) {
+        PorterDuffColorFilter porterDuffColorFilter;
+        synchronized (hv9.class) {
+            fv9 fv9Var = j;
+            fv9Var.getClass();
+            int i3 = (31 + i2) * 31;
+            porterDuffColorFilter = (PorterDuffColorFilter) fv9Var.a(Integer.valueOf(mode.hashCode() + i3));
+            if (porterDuffColorFilter == null) {
+                porterDuffColorFilter = new PorterDuffColorFilter(i2, mode);
+            }
         }
-        OverScroller overScroller = this.p0;
-        return (overScroller == null || overScroller.isFinished()) ? false : true;
+        return porterDuffColorFilter;
     }
 
-    @Override // wu9
-    public final void X(Canvas canvas) {
-        float f;
-        Canvas canvas2;
-        Bitmap bitmap = this.a0;
-        if (bitmap == null) {
+    public static void j(hv9 hv9Var) {
+        if (Build.VERSION.SDK_INT < 24) {
+            hv9Var.a("vector", new gv9((byte) 3));
+            hv9Var.a("animated-vector", new gv9((byte) 2));
+            hv9Var.a("animated-selector", new gv9((byte) 1));
+            hv9Var.a("drawable", new gv9((byte) 0));
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0052  */
+    /* JADX WARN: Removed duplicated region for block: B:25:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void n(Drawable drawable, da4 da4Var, int[] iArr) {
+        ColorStateList colorStateList;
+        int[] state = drawable.getState();
+        int[] iArr2 = zx3.a;
+        if (drawable.mutate() != drawable) {
+            Log.d("ResourceManagerInternal", "Mutated drawable is not the same instance as the input.");
             return;
         }
-        aw9 aw9Var = this.a;
-        boolean D = aw9Var.D();
-        ue3 ue3Var = aw9Var.z;
-        int u0 = p0c.u0(D ? p0c.Qc : p0c.Pc, aw9Var.D);
-        Paint paint = this.l0;
-        paint.setColor(u0);
-        int M = this.c0 + (bm.M(8.0f) << 1);
-        int i = this.f0;
-        Rect rect = this.b;
-        if (i > 0) {
-            f = 0.0f;
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(-aw9Var.S, 0.0f, ((aw9Var.C + aw9Var.T) - rect.left) - rect.right, M, xw7.d4, 31);
-            canvas2.save();
-            canvas2.translate(bm.M(0.0f) - this.g0, bm.M(8.0f));
+        if ((drawable instanceof LayerDrawable) && drawable.isStateful()) {
+            drawable.setState(new int[0]);
+            drawable.setState(state);
+        }
+        PorterDuffColorFilter porterDuffColorFilter = null;
+        if (da4Var.c) {
+            colorStateList = (ColorStateList) da4Var.d;
         } else {
-            f = 0.0f;
-            canvas2 = canvas;
-            canvas2.save();
-            canvas2.translate(((aw9Var.C / 2.0f) - rect.left) - (this.b0 / 2.0f), bm.M(8.0f));
+            if (!da4Var.b) {
+                drawable.clearColorFilter();
+                if (Build.VERSION.SDK_INT > 23) {
+                    drawable.invalidateSelf();
+                    return;
+                }
+                return;
+            }
+            colorStateList = null;
         }
-        float f2 = f;
-        canvas2.drawBitmap(bitmap, f2, f2, paint);
-        if (i > 0) {
-            canvas2.restore();
-            RectF rectF = bm.P;
-            float f3 = M;
-            rectF.set(-aw9Var.S, f2, bm.M(12.0f) + r3, f3);
-            ue3Var.q(canvas2, rectF, 0, 1.0f);
-            rectF.set(r3 - bm.M(12.0f), f2, ((aw9Var.C + aw9Var.T) - rect.left) - rect.right, f3);
-            ue3Var.q(canvas2, rectF, 2, 1.0f);
+        PorterDuff.Mode mode = da4Var.b ? (PorterDuff.Mode) da4Var.e : h;
+        if (colorStateList != null && mode != null) {
+            porterDuffColorFilter = h(colorStateList.getColorForState(iArr, 0), mode);
         }
-        canvas2.restore();
+        drawable.setColorFilter(porterDuffColorFilter);
+        if (Build.VERSION.SDK_INT > 23) {
+        }
     }
 
-    @Override // wu9
-    public final boolean Z(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View view;
-        int i = this.f0;
-        if (i > 0) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                if (this.k0 == 0 && (view = this.Y) != null) {
-                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
-                    this.k0 = viewConfiguration.getScaledTouchSlop();
-                    this.m0 = viewConfiguration.getScaledMinimumFlingVelocity();
-                    this.n0 = viewConfiguration.getScaledMaximumFlingVelocity();
+    public final void a(String str, gv9 gv9Var) {
+        f5b f5bVar = this.b;
+        if (f5bVar == null) {
+            f5bVar = new f5b(0);
+            this.b = f5bVar;
+        }
+        f5bVar.put(str, gv9Var);
+    }
+
+    public final synchronized void b(Context context, long j2, Drawable drawable) {
+        Drawable.ConstantState constantState = drawable.getConstantState();
+        if (constantState != null) {
+            mv6 mv6Var = (mv6) this.d.get(context);
+            if (mv6Var == null) {
+                mv6Var = new mv6();
+                this.d.put(context, mv6Var);
+            }
+            mv6Var.k(j2, new WeakReference(constantState));
+        }
+    }
+
+    public final Drawable c(Context context, int i2) {
+        TypedValue typedValue = this.e;
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            this.e = typedValue;
+        }
+        context.getResources().getValue(i2, typedValue, true);
+        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
+        Drawable e = e(context, j2);
+        if (e != null) {
+            return e;
+        }
+        LayerDrawable layerDrawable = null;
+        if (this.g != null) {
+            if (i2 == R.drawable.abc_cab_background_top_material) {
+                layerDrawable = new LayerDrawable(new Drawable[]{g(context, R.drawable.abc_cab_background_internal_bg), g(context, R.drawable.abc_cab_background_top_mtrl_alpha)});
+            } else if (i2 == R.drawable.abc_ratingbar_material) {
+                layerDrawable = fr.g(this, context, R.dimen.abc_star_big);
+            } else if (i2 == R.drawable.abc_ratingbar_indicator_material) {
+                layerDrawable = fr.g(this, context, R.dimen.abc_star_medium);
+            } else if (i2 == R.drawable.abc_ratingbar_small_material) {
+                layerDrawable = fr.g(this, context, R.dimen.abc_star_small);
+            }
+        }
+        if (layerDrawable != null) {
+            layerDrawable.setChangingConfigurations(typedValue.changingConfigurations);
+            b(context, j2, layerDrawable);
+        }
+        return layerDrawable;
+    }
+
+    public final synchronized Drawable e(Context context, long j2) {
+        mv6 mv6Var = (mv6) this.d.get(context);
+        if (mv6Var == null) {
+            return null;
+        }
+        WeakReference weakReference = (WeakReference) mv6Var.f(j2);
+        if (weakReference != null) {
+            Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
+            if (constantState != null) {
+                return constantState.newDrawable(context.getResources());
+            }
+            mv6Var.l(j2);
+        }
+        return null;
+    }
+
+    public final synchronized Drawable f(int i2, Context context, boolean z) {
+        Drawable k;
+        if (!this.f) {
+            this.f = true;
+            Drawable g = g(context, R.drawable.abc_vector_test);
+            if (g == null || (!(g instanceof mzc) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
+                this.f = false;
+                throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
+            }
+        }
+        k = k(context, i2);
+        if (k == null) {
+            k = c(context, i2);
+        }
+        if (k == null) {
+            k = context.getDrawable(i2);
+        }
+        if (k != null) {
+            k = m(context, i2, z, k);
+        }
+        if (k != null) {
+            zx3.a(k);
+        }
+        return k;
+    }
+
+    public final synchronized Drawable g(Context context, int i2) {
+        return f(i2, context, false);
+    }
+
+    public final synchronized ColorStateList i(Context context, int i2) {
+        ColorStateList colorStateList;
+        v7b v7bVar;
+        WeakHashMap weakHashMap = this.a;
+        colorStateList = (weakHashMap == null || (v7bVar = (v7b) weakHashMap.get(context)) == null) ? null : (ColorStateList) c6e.a(v7bVar, i2);
+        if (colorStateList == null) {
+            fr frVar = this.g;
+            ColorStateList h2 = frVar != null ? frVar.h(context, i2) : null;
+            if (h2 != null) {
+                WeakHashMap weakHashMap2 = this.a;
+                if (weakHashMap2 == null) {
+                    weakHashMap2 = new WeakHashMap();
+                    this.a = weakHashMap2;
                 }
-                OverScroller overScroller = this.p0;
-                if (overScroller == null && this.Y != null) {
-                    overScroller = new OverScroller(this.Y.getContext());
-                    this.p0 = overScroller;
+                v7b v7bVar2 = (v7b) weakHashMap2.get(context);
+                if (v7bVar2 == null) {
+                    v7bVar2 = new v7b();
+                    this.a.put(context, v7bVar2);
                 }
-                if (overScroller != null && !overScroller.isFinished()) {
-                    this.p0.forceFinished(true);
-                }
-                this.h0 = motionEvent.getX();
-                this.i0 = this.g0;
-                this.j0 = false;
-                VelocityTracker velocityTracker2 = this.o0;
-                if (velocityTracker2 == null) {
-                    this.o0 = VelocityTracker.obtain();
+                v7bVar2.a(i2, h2);
+            }
+            colorStateList = h2;
+        }
+        return colorStateList;
+    }
+
+    public final Drawable k(Context context, int i2) {
+        int next;
+        f5b f5bVar = this.b;
+        if (f5bVar == null || f5bVar.isEmpty()) {
+            return null;
+        }
+        v7b v7bVar = this.c;
+        if (v7bVar != null) {
+            String str = (String) c6e.a(v7bVar, i2);
+            if ("appcompat_skip_skip".equals(str)) {
+                return null;
+            }
+            if (str != null && this.b.get(str) == null) {
+                return null;
+            }
+        } else {
+            this.c = new v7b();
+        }
+        TypedValue typedValue = this.e;
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            this.e = typedValue;
+        }
+        Resources resources = context.getResources();
+        resources.getValue(i2, typedValue, true);
+        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
+        Drawable e = e(context, j2);
+        if (e != null) {
+            return e;
+        }
+        CharSequence charSequence = typedValue.string;
+        if (charSequence != null && charSequence.toString().endsWith(".xml")) {
+            try {
+                XmlResourceParser xml = resources.getXml(i2);
+                AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
+                do {
+                    next = xml.next();
+                    if (next == 2) {
+                        String name = xml.getName();
+                        this.c.a(i2, name);
+                        gv9 gv9Var = (gv9) this.b.get(name);
+                        if (gv9Var != null) {
+                            e = gv9Var.a(context, xml, asAttributeSet, context.getTheme());
+                        }
+                        if (e != null) {
+                            e.setChangingConfigurations(typedValue.changingConfigurations);
+                            b(context, j2, e);
+                        }
+                    }
+                } while (next != 1);
+                throw new XmlPullParserException("No start tag found");
+            } catch (Exception e2) {
+                Log.e("ResourceManagerInternal", "Exception while inflating drawable", e2);
+            }
+        }
+        if (e == null) {
+            this.c.a(i2, "appcompat_skip_skip");
+        }
+        return e;
+    }
+
+    public final synchronized void l(fr frVar) {
+        this.g = frVar;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00dd  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Drawable m(Context context, int i2, boolean z, Drawable drawable) {
+        boolean z2;
+        int i3;
+        PorterDuffColorFilter h2;
+        ColorStateList i4 = i(context, i2);
+        PorterDuff.Mode mode = null;
+        if (i4 != null) {
+            int[] iArr = zx3.a;
+            Drawable mutate = drawable.mutate();
+            mutate.setTintList(i4);
+            if (this.g != null && i2 == R.drawable.abc_switch_thumb_material) {
+                mode = PorterDuff.Mode.MULTIPLY;
+            }
+            if (mode != null) {
+                mutate.setTintMode(mode);
+            }
+            return mutate;
+        }
+        fr frVar = this.g;
+        int i5 = R.attr.colorControlNormal;
+        if (frVar != null) {
+            if (i2 == R.drawable.abc_seekbar_track_material) {
+                LayerDrawable layerDrawable = (LayerDrawable) drawable;
+                Drawable findDrawableByLayerId = layerDrawable.findDrawableByLayerId(android.R.id.background);
+                int c = ubc.c(context, R.attr.colorControlNormal);
+                PorterDuff.Mode mode2 = gr.b;
+                fr.m(findDrawableByLayerId, c, mode2);
+                fr.m(layerDrawable.findDrawableByLayerId(android.R.id.secondaryProgress), ubc.c(context, R.attr.colorControlNormal), mode2);
+                fr.m(layerDrawable.findDrawableByLayerId(android.R.id.progress), ubc.c(context, R.attr.colorControlActivated), mode2);
+                return drawable;
+            }
+            if (i2 == R.drawable.abc_ratingbar_material || i2 == R.drawable.abc_ratingbar_indicator_material || i2 == R.drawable.abc_ratingbar_small_material) {
+                LayerDrawable layerDrawable2 = (LayerDrawable) drawable;
+                Drawable findDrawableByLayerId2 = layerDrawable2.findDrawableByLayerId(android.R.id.background);
+                int b = ubc.b(context, R.attr.colorControlNormal);
+                PorterDuff.Mode mode3 = gr.b;
+                fr.m(findDrawableByLayerId2, b, mode3);
+                fr.m(layerDrawable2.findDrawableByLayerId(android.R.id.secondaryProgress), ubc.c(context, R.attr.colorControlActivated), mode3);
+                fr.m(layerDrawable2.findDrawableByLayerId(android.R.id.progress), ubc.c(context, R.attr.colorControlActivated), mode3);
+                return drawable;
+            }
+        }
+        fr frVar2 = this.g;
+        boolean z3 = false;
+        if (frVar2 != null) {
+            PorterDuff.Mode mode4 = gr.b;
+            if (!fr.b((int[]) frVar2.a, i2)) {
+                if (fr.b((int[]) frVar2.c, i2)) {
+                    i5 = R.attr.colorControlActivated;
                 } else {
-                    velocityTracker2.clear();
-                }
-                this.o0.addMovement(motionEvent);
-                return true;
-            }
-            if (actionMasked == 2) {
-                VelocityTracker velocityTracker3 = this.o0;
-                if (velocityTracker3 != null) {
-                    velocityTracker3.addMovement(motionEvent);
-                }
-                float x = motionEvent.getX() - this.h0;
-                if (!this.j0 && Math.abs(x) > this.k0) {
-                    this.j0 = true;
-                    b0(true);
-                }
-                if (this.j0) {
-                    int i2 = (int) (this.i0 - x);
-                    int i3 = i2 >= 0 ? i2 : 0;
-                    if (i3 <= i) {
-                        i = i3;
-                    }
-                    if (i != this.g0) {
-                        this.g0 = i;
-                        View view2 = this.Y;
-                        if (view2 != null) {
-                            view2.invalidate();
-                            return true;
+                    boolean b2 = fr.b((int[]) frVar2.d, i2);
+                    i5 = android.R.attr.colorBackground;
+                    if (b2) {
+                        mode4 = PorterDuff.Mode.MULTIPLY;
+                    } else if (i2 == R.drawable.abc_list_divider_mtrl_alpha) {
+                        i5 = android.R.attr.colorForeground;
+                        i3 = 41;
+                        z2 = true;
+                        if (z2) {
+                            int[] iArr2 = zx3.a;
+                            Drawable mutate2 = drawable.mutate();
+                            int c2 = ubc.c(context, i5);
+                            synchronized (gr.class) {
+                                h2 = h(c2, mode4);
+                            }
+                            mutate2.setColorFilter(h2);
+                            if (i3 != -1) {
+                                mutate2.setAlpha(i3);
+                            }
+                            z3 = true;
                         }
-                    }
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                boolean z = this.j0;
-                this.j0 = false;
-                if (z) {
-                    b0(false);
-                    if (actionMasked == 1 && (velocityTracker = this.o0) != null && this.p0 != null && this.Y != null) {
-                        velocityTracker.addMovement(motionEvent);
-                        this.o0.computeCurrentVelocity(1000, this.n0);
-                        float f = -this.o0.getXVelocity();
-                        if (Math.abs(f) > this.m0) {
-                            this.p0.fling(this.g0, 0, (int) f, 0, 0, this.f0, 0, 0);
-                            this.Y.postOnAnimation(this.q0);
+                    } else if (i2 != R.drawable.abc_dialog_material_background) {
+                        z2 = false;
+                        i5 = 0;
+                        i3 = -1;
+                        if (z2) {
                         }
                     }
                 }
-                VelocityTracker velocityTracker4 = this.o0;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.o0 = null;
-                }
-                if (z || actionMasked == 1) {
-                    return true;
-                }
+            }
+            z2 = true;
+            i3 = -1;
+            if (z2) {
             }
         }
-        return false;
-    }
-
-    @Override // wu9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        TL_iv.pageBlockMath pageblockmath = this.Z;
-        if (pageblockmath == null || TextUtils.isEmpty(pageblockmath.source)) {
-            return;
+        if (z3 || !z) {
+            return drawable;
         }
-        spannableStringBuilder.append((CharSequence) pageblockmath.source);
+        return null;
     }
 }

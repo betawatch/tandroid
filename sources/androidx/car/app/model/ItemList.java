@@ -4,36 +4,36 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class ItemList {
-    private final List<q06> mItems;
+    private final List<q66> mItems;
     private final CarText mNoItemsMessage;
-    private final b28 mOnItemVisibilityChangedDelegate;
-    private final f28 mOnSelectedDelegate;
+    private final n88 mOnItemVisibilityChangedDelegate;
+    private final s88 mOnSelectedDelegate;
     private final int mSelectedIndex;
 
-    public ItemList(r06 r06Var) {
-        this.mSelectedIndex = r06Var.b;
-        this.mItems = zae.a(r06Var.a);
-        this.mNoItemsMessage = r06Var.e;
-        this.mOnSelectedDelegate = r06Var.c;
-        this.mOnItemVisibilityChangedDelegate = r06Var.d;
+    public ItemList(r66 r66Var) {
+        this.mSelectedIndex = r66Var.b;
+        this.mItems = ome.a(r66Var.a);
+        this.mNoItemsMessage = r66Var.e;
+        this.mOnSelectedDelegate = r66Var.c;
+        this.mOnItemVisibilityChangedDelegate = r66Var.d;
     }
 
-    public static w18 getOnClickDelegate(q06 q06Var) {
-        if (q06Var instanceof Row) {
-            return ((Row) q06Var).getOnClickDelegate();
+    public static i88 getOnClickDelegate(q66 q66Var) {
+        if (q66Var instanceof Row) {
+            return ((Row) q66Var).getOnClickDelegate();
         }
-        if (q06Var instanceof GridItem) {
-            return ((GridItem) q06Var).getOnClickDelegate();
+        if (q66Var instanceof GridItem) {
+            return ((GridItem) q66Var).getOnClickDelegate();
         }
         return null;
     }
 
-    public static Toggle getToggle(q06 q06Var) {
-        if (q06Var instanceof Row) {
-            return ((Row) q06Var).getToggle();
+    public static Toggle getToggle(q66 q66Var) {
+        if (q66Var instanceof Row) {
+            return ((Row) q66Var).getToggle();
         }
         return null;
     }
@@ -56,8 +56,8 @@ public final class ItemList {
         return false;
     }
 
-    public List<q06> getItems() {
-        List<q06> list = this.mItems;
+    public List<q66> getItems() {
+        List<q66> list = this.mItems;
         return list != null ? list : Collections.EMPTY_LIST;
     }
 
@@ -65,11 +65,11 @@ public final class ItemList {
         return this.mNoItemsMessage;
     }
 
-    public b28 getOnItemVisibilityChangedDelegate() {
+    public n88 getOnItemVisibilityChangedDelegate() {
         return this.mOnItemVisibilityChangedDelegate;
     }
 
-    public f28 getOnSelectedDelegate() {
+    public s88 getOnSelectedDelegate() {
         return this.mOnSelectedDelegate;
     }
 
@@ -81,16 +81,16 @@ public final class ItemList {
         return Objects.hash(Integer.valueOf(this.mSelectedIndex), this.mItems, Boolean.valueOf(this.mOnSelectedDelegate == null), Boolean.valueOf(this.mOnItemVisibilityChangedDelegate == null), this.mNoItemsMessage);
     }
 
-    public r06 toBuilder() {
-        return new r06(this);
+    public r66 toBuilder() {
+        return new r66(this);
     }
 
     public String toString() {
         StringBuilder sb = new StringBuilder("[ items: ");
-        List<q06> list = this.mItems;
+        List<q66> list = this.mItems;
         sb.append(list != null ? list.toString() : null);
         sb.append(", selected: ");
-        return nu9.l(sb, this.mSelectedIndex, "]");
+        return xyb.i(sb, this.mSelectedIndex, "]");
     }
 
     private ItemList() {

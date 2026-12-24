@@ -1,54 +1,62 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class is7 extends h48 implements Serializable {
-    public static final is7 b = new is7(0);
-    public static final is7 c = new is7(1);
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class is7 implements Runnable {
+    public final /* synthetic */ int H;
+    public final /* synthetic */ boolean I;
+    public final /* synthetic */ int J;
+    public final /* synthetic */ long K;
+    public final /* synthetic */ int L;
+    public final /* synthetic */ boolean M;
+    public final /* synthetic */ int N;
+    public final /* synthetic */ boolean O;
+    public final /* synthetic */ boolean P;
+    public final /* synthetic */ qdc Q;
+    public final /* synthetic */ et7 a;
+    public final /* synthetic */ TLRPC.TL_messages_messages b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ int w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ int y;
 
-    public /* synthetic */ is7(byte b2) {
-        this.a = b2;
+    public /* synthetic */ is7(et7 et7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, qdc qdcVar) {
+        this.a = et7Var;
+        this.b = tL_messages_messages;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.H = i10;
+        this.I = z;
+        this.J = i11;
+        this.K = j3;
+        this.L = i12;
+        this.M = z2;
+        this.N = i13;
+        this.O = z3;
+        this.P = z4;
+        this.Q = qdcVar;
     }
 
-    @Override // h48
-    public final h48 a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.a.getMessagesController().Z3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.H, this.I, this.J, this.K, this.L, this.M, this.N, this.O, this.P, this.Q);
     }
 }

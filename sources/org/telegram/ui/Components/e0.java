@@ -1,10 +1,110 @@
 package org.telegram.ui.Components;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ThemeEditorView;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class e0 extends cm2 {
-    @Override // cm2
-    public final int a() {
-        return -6182737;
+public final class e0 extends to9 {
+    public final Context c;
+    public int d;
+    public ArrayList e = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public s89 h;
+    public String n;
+    public final /* synthetic */ ThemeEditorView.EditorAlert r;
+
+    public e0(ThemeEditorView.EditorAlert editorAlert, Context context) {
+        this.r = editorAlert;
+        this.c = context;
+    }
+
+    public static CharSequence E(String str, String str2) {
+        if (TextUtils.isEmpty(str)) {
+            return "";
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        String trim = str.trim();
+        String lowerCase = trim.toLowerCase();
+        int i = 0;
+        while (true) {
+            int indexOf = lowerCase.indexOf(str2, i);
+            if (indexOf == -1) {
+                break;
+            }
+            int length = str2.length() + indexOf;
+            if (i != 0) {
+                if (i != indexOf + 1) {
+                    spannableStringBuilder.append((CharSequence) trim.substring(i, indexOf));
+                }
+            } else if (indexOf != 0) {
+                spannableStringBuilder.append((CharSequence) trim.substring(0, indexOf));
+            }
+            String substring = trim.substring(indexOf, Math.min(trim.length(), length));
+            if (substring.startsWith(" ")) {
+                spannableStringBuilder.append((CharSequence) " ");
+            }
+            String trim2 = substring.trim();
+            int length2 = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) trim2);
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(-11697229), length2, trim2.length() + length2, 33);
+            i = length;
+        }
+        if (i != -1 && i < trim.length()) {
+            spannableStringBuilder.append((CharSequence) trim.substring(i));
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // to9
+    public final boolean D(vp9 vp9Var) {
+        return true;
+    }
+
+    @Override // zo9
+    public final int b() {
+        if (this.e.isEmpty()) {
+            return 0;
+        }
+        return this.e.size() + 1;
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        return i == 0 ? 1 : 0;
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        if (vp9Var.f == 0) {
+            int i2 = i - 1;
+            p9c p9cVar = (p9c) ((ArrayList) this.e.get(i2)).get(0);
+            int c = p9cVar.e == l8c.ye ? 0 : p9cVar.c();
+            j5c j5cVar = (j5c) vp9Var.a;
+            j5cVar.a.setText((CharSequence) this.f.get(i2));
+            j5cVar.b = c;
+            j5cVar.setWillNotDraw(c == 0);
+            j5cVar.invalidate();
+        }
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View j5cVar;
+        Context context = this.c;
+        if (i != 0) {
+            j5cVar = new View(context);
+            j5cVar.setLayoutParams(new hp9(-1, cn.M(56.0f)));
+        } else {
+            j5cVar = new j5c(context);
+            j5cVar.setLayoutParams(new hp9(-1, -2));
+        }
+        return new eo9(j5cVar);
     }
 }

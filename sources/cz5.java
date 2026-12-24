@@ -1,88 +1,104 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cz5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w03 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class cz5 extends js {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ wz5 f;
 
-    public /* synthetic */ cz5(w03 w03Var, String str, byte b) {
-        this.a = b;
-        this.b = w03Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cz5(wz5 wz5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = wz5Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v2 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
+    @Override // js
+    public final void i(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        wz5 wz5Var = this.f;
+        switch (b) {
             case 0:
-                Utilities.g.b(new cz5(this.b, this.c, b));
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                String str2 = wz5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) wz5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            cn.B2(arrayList);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
+                String str3 = wz5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) wz5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            cn.B2(arrayList2);
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                w03 w03Var = this.b;
-                String str = this.c;
-                dz5 dz5Var = (dz5) w03Var.c;
-                String lowerCase = str.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    ?? r5 = 0;
-                    String S0 = wi6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                Integer num3 = (Integer) wz5Var.a.get(str);
+                boolean z = bitmapDrawable3 instanceof ho;
+                if (z) {
+                    wz5Var.f.remove((ho) bitmapDrawable3);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((ho) bitmapDrawable3).u();
                     }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
+                    if (bitmapDrawable3 instanceof vj9) {
+                        ((vj9) bitmapDrawable3).y(false);
+                        break;
                     }
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < dz5Var.n.w.size()) {
-                        vx2 vx2Var = (vx2) dz5Var.n.w.get(i2);
-                        String lowerCase2 = yx2.m(r5, vx2Var.i, vx2Var.j).toLowerCase();
-                        String S02 = wi6.D0().S0(lowerCase2, true, r5);
-                        if (lowerCase2.equals(S02)) {
-                            S02 = null;
-                        }
-                        int i3 = r5;
-                        int i4 = i3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str2 = strArr[i3];
-                                if (lowerCase2.startsWith(str2) || nu9.t(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || nu9.t(" ", str2, S02)))) {
-                                    i4 = 1;
-                                }
-                                if (i4 != 0) {
-                                    arrayList2.add(bm.s0(vx2Var.i, vx2Var.j, str2));
-                                    arrayList.add(vx2Var);
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r5 = 0;
-                    }
-                    bm.g3(new ui4(dz5Var, arrayList, arrayList2, (byte) 28));
-                    break;
-                } else {
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    dz5Var.getClass();
-                    bm.g3(new ui4(dz5Var, arrayList3, arrayList4, (byte) 28));
-                    break;
                 }
                 break;
         }
+    }
+
+    @Override // js
+    public final Object p(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof ho) {
+                    this.f.f.add((ho) bitmapDrawable);
+                }
+                return (BitmapDrawable) super.p(str, bitmapDrawable);
+            default:
+                return super.p(str, obj);
+        }
+    }
+
+    @Override // js
+    public final int v(Object obj) {
+        switch (this.e) {
+        }
+        return wz5.a0((BitmapDrawable) obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cz5(wz5 wz5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = wz5Var;
     }
 }

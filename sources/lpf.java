@@ -1,27 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class lpf extends c4 {
-    public static final Parcelable.Creator<lpf> CREATOR = new fjf(11);
-    public final float a;
-    public final int b;
-
-    public lpf(float f, int i) {
-        this.a = f;
-        this.b = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class lpf {
+    public static vj6 a(Context context, float f, int i, boolean z, h8c h8cVar) {
+        int i2 = l8c.Rc;
+        vj6 vj6Var = new vj6(context, null);
+        vj6Var.setTextSize(1, f);
+        n9c.X(vj6Var, i, h8cVar);
+        n9c.G(vj6Var, i2, h8cVar);
+        if (z) {
+            vj6Var.setTypeface(cn.o());
+        }
+        return vj6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeFloat(this.a);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        vcf.s(parcel, r);
+    public static TextView b(Context context, float f, int i, boolean z, h8c h8cVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        n9c.X(textView, i, h8cVar);
+        if (z) {
+            textView.setTypeface(cn.o());
+        }
+        return textView;
     }
 }

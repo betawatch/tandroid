@@ -1,130 +1,61 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgress2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ed0 extends m4a {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final long f;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ed0 extends FrameLayout {
-    public final mf0 a;
-    public final RadialProgress2 b;
-    public boolean c;
-    public ValueAnimator d;
-    public ValueAnimator e;
-    public final int f;
-
-    public ed0(Context context, k0c k0cVar) {
-        super(context);
-        this.f = bm.M(64.0f);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setAspectFit(true);
-        mf0Var.setRoundRadius(bm.M(12.0f));
-        addView(mf0Var, o6f.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, k0cVar);
-        this.b = radialProgress2;
-        radialProgress2.E = 0.0f;
-        radialProgress2.setIcon(10, false, false);
-        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.c) {
-            Drawable s = this.a.getImageReceiver().s();
-            boolean z = s instanceof fn;
-            final byte b = 1;
-            RadialProgress2 radialProgress2 = this.b;
-            if (z && ((fn) s).d[4] > 0) {
-                ValueAnimator valueAnimator = this.e;
-                final byte b2 = 0;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    if ((radialProgress2.c ? radialProgress2.j : radialProgress2.i).w < 1.0f) {
-                        radialProgress2.n(true, 1.0f);
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) this.e.getAnimatedValue()).floatValue(), 0.0f);
-                    this.d = ofFloat;
-                    ofFloat.addListener(new h0(this, (byte) 19));
-                    this.d.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: dd0
-                        public final /* synthetic */ ed0 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b3 = b2;
-                            ed0 ed0Var = this.b;
-                            switch (b3) {
-                                case 0:
-                                    ed0Var.invalidate();
-                                    break;
-                                default:
-                                    ed0Var.invalidate();
-                                    break;
-                            }
-                        }
-                    });
-                    this.d.setDuration(250L);
-                    this.d.start();
-                } else {
-                    this.c = false;
-                }
-            } else if (this.e == null) {
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.e = ofFloat2;
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: dd0
-                    public final /* synthetic */ ed0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                        byte b3 = b;
-                        ed0 ed0Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                ed0Var.invalidate();
-                                break;
-                            default:
-                                ed0Var.invalidate();
-                                break;
-                        }
-                    }
-                });
-                this.e.setStartDelay(250L);
-                this.e.setDuration(250L);
-                this.e.start();
-            }
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                radialProgress2.draw(canvas);
-                return;
-            }
-            ValueAnimator valueAnimator3 = this.e;
-            if (valueAnimator3 != null) {
-                radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                radialProgress2.draw(canvas);
-            }
+    public ed0(String str, String str2, String str3, String str4, long j) {
+        if (str == null) {
+            uod.j("Null rolloutId");
+            throw null;
         }
+        this.b = str;
+        if (str2 == null) {
+            uod.j("Null parameterKey");
+            throw null;
+        }
+        this.c = str2;
+        this.d = str3;
+        if (str4 == null) {
+            uod.j("Null variantId");
+            throw null;
+        }
+        this.e = str4;
+        this.f = j;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth() / 2;
-        int height = getHeight() / 2;
-        int i5 = this.f;
-        this.b.o(width - i5, height - i5, width + i5, height + i5);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof m4a)) {
+            return false;
+        }
+        ed0 ed0Var = (ed0) ((m4a) obj);
+        return this.b.equals(ed0Var.b) && this.c.equals(ed0Var.c) && this.d.equals(ed0Var.d) && this.e.equals(ed0Var.e) && this.f == ed0Var.f;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003;
+        long j = this.f;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return yz6.p(sb, this.f, "}");
     }
 }

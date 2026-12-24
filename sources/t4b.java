@@ -1,27 +1,27 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t4b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p5b b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class t4b extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ o6b b;
-
-    public t4b(o6b o6bVar, long j) {
-        this.b = o6bVar;
-        this.a = j;
+    public /* synthetic */ t4b(p5b p5bVar, byte b) {
+        this.a = b;
+        this.b = p5bVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p5b p5bVar = this.b;
+        switch (b) {
+            case 0:
+                p5bVar.setVisibility(8);
+                break;
+            default:
+                p5bVar.setVisibility(8);
+                break;
+        }
     }
 }

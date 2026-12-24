@@ -1,41 +1,58 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.util.AttributeSet;
 import android.view.View;
-import java.lang.reflect.Constructor;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cs {
-    public static final Class[] b = {Context.class, AttributeSet.class};
-    public static final int[] c = {R.attr.onClick};
-    public static final int[] d = {R.attr.accessibilityHeading};
-    public static final int[] e = {R.attr.accessibilityPaneTitle};
-    public static final int[] f = {R.attr.screenReaderFocusable};
-    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final nxa h = new nxa(0);
-    public final Object[] a = new Object[2];
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class cs implements PopupWindow.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public final View a(Context context, String str, String str2) {
-        String concat;
-        nxa nxaVar = h;
-        Constructor constructor = (Constructor) nxaVar.get(str);
-        if (constructor == null) {
-            if (str2 != null) {
-                try {
-                    concat = str2.concat(str);
-                } catch (Exception unused) {
-                    return null;
+    public /* synthetic */ cs(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        View view;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ViewTreeObserver viewTreeObserver = ((ds) obj2).a0.getViewTreeObserver();
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.removeGlobalOnLayoutListener((vr) obj);
+                    break;
                 }
-            } else {
-                concat = str;
-            }
-            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            nxaVar.put(str, constructor);
+                break;
+            default:
+                g76 g76Var = (g76) obj2;
+                g76Var.m = null;
+                g76Var.w((ViewGroup) obj);
+                View view2 = g76Var.I0;
+                if (view2 != null) {
+                    view2.setPressed(false);
+                    g76Var.I0 = null;
+                }
+                if (g76Var.H0 != null && (view = g76Var.f) != null) {
+                    view.setOnTouchListener(null);
+                }
+                g76Var.H0 = null;
+                g76Var.Q();
+                Runnable runnable = g76Var.p;
+                if (runnable != null) {
+                    runnable.run();
+                    g76Var.p = null;
+                    break;
+                }
+                break;
         }
-        constructor.setAccessible(true);
-        return (View) constructor.newInstance(this.a);
     }
 }

@@ -1,40 +1,56 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class su5 extends kn8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ vu5 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class su5 extends uu5 {
+    public final su5 e;
+    public ArrayList f;
 
-    public su5(vu5 vu5Var, ArrayList arrayList) {
-        this.b = vu5Var;
-        this.a = arrayList;
+    public su5(String str, int i, Map map, su5 su5Var) {
+        super(i, str, map);
+        this.e = su5Var;
     }
 
-    @Override // kn8, qn8
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((xv6) this.a.get(0));
+    @Override // uu5
+    public final Map a() {
+        return this.c;
     }
 
-    @Override // kn8, qn8
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        uu5 uu5Var = this.b.b;
-        if (uu5Var == null) {
-            return null;
+    public final void b(int i) {
+        if (this.d > -1) {
+            return;
         }
-        return uu5Var.getCloseIntoObject();
+        this.d = i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((su5) obj).b(i);
+            }
+        }
     }
 
-    @Override // kn8, qn8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // kn8, qn8
-    public final boolean y() {
-        return false;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BlockImpl{name='");
+        sb.append(this.a);
+        sb.append("', start=");
+        sb.append(this.b);
+        sb.append(", end=");
+        sb.append(this.d);
+        sb.append(", attributes=");
+        sb.append(this.c);
+        sb.append(", parent=");
+        su5 su5Var = this.e;
+        sb.append(su5Var != null ? su5Var.a : null);
+        sb.append(", children=");
+        sb.append(this.f);
+        sb.append('}');
+        return sb.toString();
     }
 }

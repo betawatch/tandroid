@@ -9,7 +9,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final class ta extends ReplacementSpan {
     public final TextPaint a;
@@ -18,20 +18,20 @@ public final class ta extends ReplacementSpan {
     public float d;
     public float e;
     public int f;
-    public final k0c h;
+    public final h8c h;
 
-    public ta(k0c k0cVar) {
+    public ta(h8c h8cVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new RectF();
-        this.h = k0cVar;
-        textPaint.setTextSize(bm.M(15.0f));
-        textPaint.setColor(p0c.u0(p0c.w6, k0cVar));
+        this.h = h8cVar;
+        textPaint.setTextSize(cn.M(15.0f));
+        textPaint.setColor(l8c.u0(l8c.w6, h8cVar));
     }
 
     public final void a() {
         if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(wi6.M0(2131746000, null), this.a, bm.q.x, wi6.a0 ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout = new StaticLayout(xo6.M0(2131745969, null), this.a, cn.q.x, xo6.a0 ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.c = staticLayout;
             this.d = staticLayout.getLineWidth(0);
             this.e = this.c.getHeight();
@@ -41,12 +41,12 @@ public final class ta extends ReplacementSpan {
     @Override // android.text.style.ReplacementSpan
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         a();
-        this.a.setColor(p0c.u0(p0c.w6, this.h));
+        this.a.setColor(l8c.u0(l8c.w6, this.h));
         Rect clipBounds = canvas.getClipBounds();
         RectF rectF = this.b;
         rectF.set(clipBounds);
         canvas.saveLayerAlpha(rectF, this.f, 31);
-        canvas.translate(f + bm.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
+        canvas.translate(f + cn.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
         this.c.draw(canvas);
         canvas.restore();
     }
@@ -54,6 +54,6 @@ public final class ta extends ReplacementSpan {
     @Override // android.text.style.ReplacementSpan
     public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         a();
-        return (int) (bm.M(8.0f) + this.d);
+        return (int) (cn.M(8.0f) + this.d);
     }
 }

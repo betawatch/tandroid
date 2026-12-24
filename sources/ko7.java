@@ -1,30 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum ko7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public final int[] a;
-    public final byte b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ko7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ TLRPC.User d;
+    public final /* synthetic */ f38 e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    ko7(int[] iArr, int i) {
-        this.a = iArr;
+    public /* synthetic */ ko7(pq7 pq7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
+        this.e = pq7Var;
         this.b = i;
+        this.f = chat;
+        this.d = user;
+        this.c = z;
     }
 
-    public final int a(nrc nrcVar) {
-        byte b = nrcVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        f38 f38Var = this.e;
+        switch (b) {
+            case 0:
+                pq7 pq7Var = (pq7) f38Var;
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                pq7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    pq7Var.getMessagesStorage().i2(chat != null ? -chat.id : this.d.id, arrayList, !this.c, -1, 0, false, null);
+                    pq7Var.d4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                cn.g3(new me5((gq8) f38Var, (String) obj, this.b, tLObject, this.c, this.d));
+                break;
+        }
+    }
+
+    public /* synthetic */ ko7(gq8 gq8Var, String str, int i, boolean z, TLRPC.User user) {
+        this.e = gq8Var;
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = user;
     }
 }

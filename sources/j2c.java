@@ -1,54 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class j2c extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final RectF b;
-    public final wja c;
-    public final /* synthetic */ k3c d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class j2c {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j2c(k3c k3cVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = k3cVar;
-                super(context);
-                this.b = new RectF();
-                this.c = new wja(k3cVar.a);
-                break;
-            default:
-                this.d = k3cVar;
-                this.b = new RectF();
-                this.c = new wja(k3cVar.a);
-                break;
+    public j2c() {
+        if (wuf.J == null) {
+            wuf.J = new wuf((byte) 29);
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        wja wjaVar = this.c;
-        k3c k3cVar = this.d;
-        RectF rectF = this.b;
-        switch (b) {
-            case 0:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                p0c.G1(k3cVar.F0, k3cVar.z0, wjaVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, wjaVar.b(1.0f, 1));
-                break;
-            default:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                p0c.G1(k3cVar.G0, k3cVar.z0, wjaVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, wjaVar.b(1.0f, 1));
-                break;
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
         }
+        return 0;
     }
 }

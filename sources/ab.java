@@ -8,48 +8,48 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class ab extends xkc {
+public final class ab extends gtc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        xkc.h(new ab());
+        gtc.h(new ab());
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
         bb bbVar = (bb) view;
-        if (ykcVar.H == null) {
-            bbVar.setAsShowMore((ib) ykcVar.I);
+        if (htcVar.H == null) {
+            bbVar.setAsShowMore((ib) htcVar.I);
             return;
         }
-        int i = ykcVar.A;
-        String charSequence = ykcVar.m.toString();
-        View.OnClickListener onClickListener = ykcVar.E;
-        ib ibVar = (ib) ykcVar.I;
+        int i = htcVar.A;
+        String charSequence = htcVar.m.toString();
+        View.OnClickListener onClickListener = htcVar.E;
+        ib ibVar = (ib) htcVar.I;
         ImageView imageView = bbVar.a;
         imageView.setVisibility(0);
-        int i2 = ibVar.G;
-        int i3 = ibVar.I;
+        int i2 = ibVar.J;
+        int i3 = ibVar.L;
         TextView textView = bbVar.b;
         textView.setTextColor(i3);
-        int p1 = p0c.p1(0.6f, i3);
+        int q1 = l8c.q1(0.6f, i3);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
+        imageView.setColorFilter(new PorterDuffColorFilter(q1, mode));
         ImageView imageView2 = bbVar.c;
-        imageView2.setColorFilter(new PorterDuffColorFilter(p0c.p1(0.6f, i3), mode));
-        imageView2.setBackground(p0c.X(0, p0c.p1(0.15f, i3), bm.M(4.0f), bm.M(4.0f)));
+        imageView2.setColorFilter(new PorterDuffColorFilter(l8c.q1(0.6f, i3), mode));
+        imageView2.setBackground(l8c.X(0, l8c.q1(0.15f, i3), cn.M(4.0f), cn.M(4.0f)));
         imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
         textView.setText(charSequence);
         imageView2.setOnClickListener(onClickListener);
-        bbVar.d.setColor(p0c.p1(0.1f, ibVar.I));
+        bbVar.d.setColor(l8c.q1(0.1f, ibVar.L));
         bbVar.e = z;
         bbVar.setWillNotDraw(!z);
     }
 
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
         return new bb(context);
     }
 }

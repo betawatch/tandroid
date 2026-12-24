@@ -1,163 +1,135 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import java.util.ArrayList;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class xb8 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+public abstract class xb8 extends uo9 {
+    public static final Paint n3;
+    public static final Paint o3;
+    private static Path p3;
+    public static final Paint q3;
+    public final Paint i3;
+    public final Paint j3;
+    public int k3;
+    public vn8 l3;
+    public oy2 m3;
 
-    public final void a(String str, float f) {
-        try {
-            ub8 ub8Var = new ub8();
-            ub8Var.a = new ArrayList();
-            ub8Var.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt == 'C') {
-                    tb8 tb8Var = new tb8();
-                    tb8Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    tb8Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    tb8Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    tb8Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    tb8Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    tb8Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    ub8Var.a.add(tb8Var);
-                } else if (charAt == 'L') {
-                    vb8 vb8Var = new vb8();
-                    vb8Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    vb8Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    ub8Var.a.add(vb8Var);
-                } else if (charAt == 'M') {
-                    wb8 wb8Var = new wb8();
-                    wb8Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    wb8Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    ub8Var.a.add(wb8Var);
-                }
-                i++;
+    static {
+        Paint paint = new Paint(1);
+        n3 = paint;
+        Paint paint2 = new Paint(1);
+        o3 = paint2;
+        paint.setColor(-2013265920);
+        paint2.setColor(-1996488705);
+        p3 = new Path();
+        q3 = new Paint(1);
+    }
+
+    public xb8(Context context) {
+        super(context, null);
+        this.i3 = new Paint(1);
+        Paint paint = new Paint(1);
+        this.j3 = paint;
+        this.k3 = -1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cn.M(2.0f));
+        setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+        setLayoutManager(new ai5(7));
+        setAdapter(new vb8(this, context));
+        setOverScrollMode(2);
+        setOnItemClickListener(new ep4(this, (byte) 16));
+    }
+
+    public static void H1(Canvas canvas, RectF rectF, int i) {
+        float f = rectF.left;
+        while (f <= rectF.right) {
+            float f2 = rectF.top;
+            while (f2 <= rectF.bottom) {
+                float f3 = i;
+                float f4 = f + f3;
+                float f5 = f2 + f3;
+                Paint paint = n3;
+                Canvas canvas2 = canvas;
+                canvas2.drawRect(f, f2, f4, f5, paint);
+                float f6 = i << 1;
+                float f7 = f + f6;
+                Paint paint2 = o3;
+                float f8 = f2;
+                canvas2.drawRect(f4, f8, f7, f5, paint2);
+                float f9 = f8 + f6;
+                canvas2.drawRect(f4, f5, f7, f9, paint);
+                canvas2.drawRect(f, f5, f4, f9, paint2);
+                canvas = canvas2;
+                f2 = f9;
             }
-            this.c.add(ub8Var);
-        } catch (Exception e) {
-            zf4.g(e, true);
+            f += i << 1;
+            canvas = canvas;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r10 < r11) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas, Paint paint, float f) {
-        float f2;
-        float f3;
-        if (this.b != f) {
-            this.b = f;
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            ub8 ub8Var = null;
-            ub8 ub8Var2 = null;
-            for (int i = 0; i < size; i++) {
-                ub8 ub8Var3 = (ub8) arrayList.get(i);
-                if (ub8Var2 != null) {
-                    float f4 = ub8Var2.b;
-                    f3 = ub8Var3.b;
-                }
-                f3 = ub8Var3.b;
-                if (f3 <= f) {
-                    ub8Var2 = ub8Var3;
-                }
-                if ((ub8Var == null || ub8Var.b > f3) && f3 >= f) {
-                    ub8Var = ub8Var3;
-                }
-            }
-            if (ub8Var == ub8Var2) {
-                ub8Var2 = null;
-            }
-            if (ub8Var2 != null && ub8Var == null) {
-                ub8Var = ub8Var2;
-                ub8Var2 = null;
-            }
-            if (ub8Var == null) {
-                return;
-            }
-            ArrayList arrayList2 = ub8Var.a;
-            if (ub8Var2 != null && ub8Var2.a.size() != arrayList2.size()) {
-                return;
-            }
-            this.a.reset();
-            int size2 = arrayList2.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                Object obj = ub8Var2 != null ? ub8Var2.a.get(i2) : null;
-                Object obj2 = arrayList2.get(i2);
-                if (obj != null && obj.getClass() != obj2.getClass()) {
-                    return;
-                }
-                if (ub8Var2 != null) {
-                    float f5 = ub8Var2.b;
-                    f2 = (f - f5) / (ub8Var.b - f5);
-                } else {
-                    f2 = 1.0f;
-                }
-                if (obj2 instanceof wb8) {
-                    wb8 wb8Var = (wb8) obj2;
-                    wb8 wb8Var2 = (wb8) obj;
-                    Path path = this.a;
-                    if (wb8Var2 != null) {
-                        float f6 = wb8Var2.a;
-                        float O = bm.O(((wb8Var.a - f6) * f2) + f6);
-                        float f7 = wb8Var2.b;
-                        path.moveTo(O, bm.O(((wb8Var.b - f7) * f2) + f7));
-                    } else {
-                        path.moveTo(bm.O(wb8Var.a), bm.O(wb8Var.b));
-                    }
-                } else if (obj2 instanceof vb8) {
-                    vb8 vb8Var = (vb8) obj2;
-                    vb8 vb8Var2 = (vb8) obj;
-                    Path path2 = this.a;
-                    if (vb8Var2 != null) {
-                        float f8 = vb8Var2.a;
-                        float O2 = bm.O(((vb8Var.a - f8) * f2) + f8);
-                        float f9 = vb8Var2.b;
-                        path2.lineTo(O2, bm.O(((vb8Var.b - f9) * f2) + f9));
-                    } else {
-                        path2.lineTo(bm.O(vb8Var.a), bm.O(vb8Var.b));
-                    }
-                } else if (obj2 instanceof tb8) {
-                    tb8 tb8Var = (tb8) obj2;
-                    tb8 tb8Var2 = (tb8) obj;
-                    Path path3 = this.a;
-                    if (tb8Var2 != null) {
-                        float f10 = tb8Var2.c;
-                        float O3 = bm.O(((tb8Var.c - f10) * f2) + f10);
-                        float f11 = tb8Var2.d;
-                        float O4 = bm.O(((tb8Var.d - f11) * f2) + f11);
-                        float f12 = tb8Var2.e;
-                        float O5 = bm.O(((tb8Var.e - f12) * f2) + f12);
-                        float f13 = tb8Var2.f;
-                        float O6 = bm.O(((tb8Var.f - f13) * f2) + f13);
-                        float f14 = tb8Var2.a;
-                        float O7 = bm.O(((tb8Var.a - f14) * f2) + f14);
-                        float f15 = tb8Var2.b;
-                        path3.cubicTo(O3, O4, O5, O6, O7, bm.O(((tb8Var.b - f15) * f2) + f15));
-                    } else {
-                        path3.cubicTo(bm.O(tb8Var.c), bm.O(tb8Var.d), bm.O(tb8Var.e), bm.O(tb8Var.f), bm.O(tb8Var.a), bm.O(tb8Var.b));
-                    }
-                }
-            }
-            this.a.close();
+    public static void I1(float f, float f2, float f3, int i, Canvas canvas) {
+        Paint paint = q3;
+        paint.setColor(i);
+        if (paint.getAlpha() == 255) {
+            canvas.drawCircle(f, f2, f3, paint);
+            return;
         }
-        canvas.drawPath(this.a, paint);
+        RectF rectF = cn.P;
+        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+        paint.setAlpha(j38.d4);
+        canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
+        p3.rewind();
+        p3.moveTo(rectF.centerX(), rectF.centerY());
+        p3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+        p3.moveTo(rectF.centerX(), rectF.centerY());
+        p3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+        p3.addArc(rectF, -45.0f, 180.0f);
+        canvas.save();
+        canvas.clipPath(p3);
+        H1(canvas, rectF, cn.M(4.0f));
+        canvas.restore();
+        paint.setColor(i);
+        canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
+    }
+
+    public final void J1(boolean z, float f) {
+        float interpolation = z ? m93.g.getInterpolation(f) : m93.i.getInterpolation(f);
+        float childCount = 1.0f / (getChildCount() - 1);
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (i == 0) {
+                childAt.setAlpha(interpolation == 1.0f ? 1.0f : 0.0f);
+            } else {
+                float f2 = i * childCount;
+                float min = Math.min(interpolation, f2) / f2;
+                childAt.setScaleX(min);
+                childAt.setScaleY(min);
+            }
+        }
+        invalidate();
+    }
+
+    public int getSelectedColorIndex() {
+        return this.k3;
+    }
+
+    public void setColorListener(oy2 oy2Var) {
+        this.m3 = oy2Var;
+    }
+
+    public void setColorPalette(vn8 vn8Var) {
+        this.l3 = vn8Var;
+        getAdapter().f();
+    }
+
+    public void setSelectedColorIndex(int i) {
+        this.k3 = i;
+        getAdapter().f();
     }
 }

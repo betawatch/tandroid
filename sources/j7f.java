@@ -1,46 +1,41 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
 public abstract class j7f {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
-
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw i8f.b();
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.Z()) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList h = au3.h(context);
+            int size = h.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = h.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
             }
-            if (length > Integer.MAX_VALUE) {
-                throw i8f.a();
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
             }
-        } catch (i8f e) {
-            throw new IllegalArgumentException(e);
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.j0((String) obj2) != null) {
+                    return true;
+                }
+            }
         }
-    }
-
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static q6f b(Object obj, Object obj2) {
-        q6f q6fVar = (q6f) ((swe) obj);
-        m6f m6fVar = (m6f) q6fVar.d(5);
-        m6fVar.a(q6fVar);
-        swe sweVar = (swe) obj2;
-        if (m6fVar.a.getClass().isInstance(sweVar)) {
-            m6fVar.a((q6f) sweVar);
-            return m6fVar.e();
-        }
-        vi6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        return false;
     }
 }

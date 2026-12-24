@@ -1,47 +1,26 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wg2 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class wg2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    Path a0;
 
-    public /* synthetic */ wg2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((wr3) obj).b(runnable);
-                break;
-            case 1:
-                ((ktb) obj).e(runnable);
-                break;
-            case 2:
-                ((e65) obj).post(runnable);
-                break;
-            case 3:
-                spc.X(((i57) obj).l, runnable);
-                break;
-            case 4:
-                ((z57) obj).m0(runnable);
-                break;
-            case 5:
-                ((c77) obj).R(runnable);
-                break;
-            case 6:
-                ((k2a) obj).b.post(runnable);
-                break;
-            default:
-                ((xr3) obj).postRunnable(runnable);
-                break;
-        }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        canvas.save();
+        this.a0.rewind();
+        RectF rectF = cn.P;
+        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+        this.a0.addRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), Path.Direction.CW);
+        canvas.clipPath(this.a0);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

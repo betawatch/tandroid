@@ -1,33 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j49 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x49 b;
-    public final /* synthetic */ int c;
+import org.telegram.ui.PrivacyControlActivity;
 
-    public /* synthetic */ j49(x49 x49Var, int i, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j49 implements we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacyControlActivity b;
+
+    public /* synthetic */ j49(PrivacyControlActivity privacyControlActivity, byte b) {
         this.a = b;
-        this.b = x49Var;
-        this.c = i;
+        this.b = privacyControlActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // we
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        int i = this.c;
-        x49 x49Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                x49Var.f.scrollBy(0, i);
+                privacyControlActivity.R0();
+                break;
+            case 1:
+                privacyControlActivity.finishFragment();
                 break;
             default:
-                za zaVar = x49Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    break;
-                }
+                privacyControlActivity.finishFragment();
                 break;
         }
     }

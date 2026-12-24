@@ -1,29 +1,35 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ik4 extends po4 {
-    public final /* synthetic */ byte V;
-    public final /* synthetic */ Object W;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ik4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ok4 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ik4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.V = b;
-        this.W = obj;
+    public /* synthetic */ ik4(ok4 ok4Var, TLRPC.Document document, boolean z, byte b) {
+        this.a = b;
+        this.b = ok4Var;
+        this.c = document;
+        this.d = z;
     }
 
-    @Override // po4
-    public final int getColumnsCount() {
-        byte b = this.V;
-        Object obj = this.W;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Document document = this.c;
+        ok4 ok4Var = this.b;
         switch (b) {
             case 0:
-                return ((vk4) obj).s;
+                ok4Var.g0(document, z);
+                break;
             default:
-                return ((tk4) obj).d.s;
+                ok4Var.d0(document, z);
+                break;
         }
     }
 }

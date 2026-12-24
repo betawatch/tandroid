@@ -1,53 +1,61 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nz1 implements bk, vd {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class nz1 implements hyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ nz1(qz1 qz1Var, View view, Object obj, String str, Object obj2, xv6 xv6Var, boolean z) {
-        this.c = qz1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = xv6Var;
-        this.b = z;
+    public /* synthetic */ nz1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
-    @Override // bk
-    public final void F(int i, int i2, boolean z) {
-        ((qz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (xv6) this.h, this.b);
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        ji2 ji2Var = (ji2) this.c;
-        TLRPC.User user = (TLRPC.User) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        ji2Var.getClass();
-        ji2Var.y0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, ji2Var.e1 == 1 ? 0 : 1, false);
-    }
-
-    public /* synthetic */ nz1(ji2 ji2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = ji2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
+    @Override // hyc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        long j = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                float f = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.I1((TL_iv.RichMessage) obj);
+                if (!chatActivityEnterView.d() || num.intValue() != 0) {
+                    chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
+                    break;
+                } else {
+                    el.I(chatActivityEnterView.G3, j, new l02(chatActivityEnterView), chatActivityEnterView.N4);
+                    break;
+                }
+                break;
+            default:
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                float f2 = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.I0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.R2 == null) {
+                    if (!chatActivityEnterView2.d() || num3.intValue() != 0) {
+                        chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
+                        break;
+                    } else {
+                        el.I(chatActivityEnterView2.G3, j, new i02(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
+                        break;
+                    }
+                } else {
+                    chatActivityEnterView2.x0();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -6,30 +6,30 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzfp {
     private final String zza;
-    private final l96 zzb;
-    private final l96 zzc;
-    private final l96 zzd;
-    private final l96 zze;
-    private final l96 zzf;
-    private final l96 zzg;
-    private final l96 zzh;
-    private final l96 zzi;
+    private final mf6 zzb;
+    private final mf6 zzc;
+    private final mf6 zzd;
+    private final mf6 zze;
+    private final mf6 zzf;
+    private final mf6 zzg;
+    private final mf6 zzh;
+    private final mf6 zzi;
 
     public zzfp(String str) {
         this.zza = str;
         int i = zzby.zza;
-        this.zzb = r6f.b(zzff.zza);
-        this.zzc = r6f.b(zzfg.zza);
-        this.zzd = r6f.b(zzfh.zza);
-        this.zze = r6f.b(zzfi.zza);
-        this.zzf = r6f.b(zzfj.zza);
-        this.zzg = r6f.b(zzfk.zza);
-        this.zzh = r6f.b(zzfl.zza);
-        this.zzi = r6f.b(zzfm.zza);
+        this.zzb = ngf.b(zzff.zza);
+        this.zzc = ngf.b(zzfg.zza);
+        this.zzd = ngf.b(zzfh.zza);
+        this.zze = ngf.b(zzfi.zza);
+        this.zzf = ngf.b(zzfj.zza);
+        this.zzg = ngf.b(zzfk.zza);
+        this.zzh = ngf.b(zzfl.zza);
+        this.zzi = ngf.b(zzfm.zza);
     }
 
     public static final /* synthetic */ zzq zzb(zzfp zzfpVar) {
@@ -37,7 +37,7 @@ public final class zzfp {
     }
 
     public static final /* synthetic */ zzcg zzd(zzfp zzfpVar, Exception exc) {
-        return exc instanceof o5c ? zzfpVar.zzt(exc, new zzcg(zzce.zzc, zzcd.zzb, exc.getMessage(), null, 8, null)) : exc instanceof zzcg ? zzfpVar.zzt(exc, (zzcg) exc) : zzfpVar.zzt(exc, new zzcg(zzce.zzc, zzcd.zzZ, exc.getMessage(), null, 8, null));
+        return exc instanceof mdc ? zzfpVar.zzt(exc, new zzcg(zzce.zzc, zzcd.zzb, exc.getMessage(), null, 8, null)) : exc instanceof zzcg ? zzfpVar.zzt(exc, (zzcg) exc) : zzfpVar.zzt(exc, new zzcg(zzce.zzc, zzcd.zzZ, exc.getMessage(), null, 8, null));
     }
 
     public static final /* synthetic */ zzci zze(zzfp zzfpVar) {
@@ -96,7 +96,7 @@ public final class zzfp {
         try {
             zzxg zzj = zzxg.zzj(zzdb.zza(str));
             int i = zzby.zza;
-            ((zziq) r6f.b(zzeu.zza).getValue()).zza(zzj);
+            ((zziq) ngf.b(zzeu.zza).getValue()).zza(zzj);
         } catch (Exception e) {
             throw new zzcg(zzce.zzl, zzcd.zzan, e.getMessage(), null, 8, null);
         }
@@ -112,23 +112,23 @@ public final class zzfp {
         return (zzye) zzf.zzk();
     }
 
-    public final Object zzl(String str, long j, nz2 nz2Var) {
+    public final Object zzl(String str, long j, x13 x13Var) {
         return new zzhf(27, new zzet(this, str, j, null), null);
     }
 
-    public final Object zzm(zzye zzyeVar, long j, nz2 nz2Var) {
+    public final Object zzm(zzye zzyeVar, long j, x13 x13Var) {
         return new zzhf(28, new zzex(this, j, zzyeVar, null), null);
     }
 
-    public final Object zzn(zzxn zzxnVar, long j, nz2 nz2Var) {
+    public final Object zzn(zzxn zzxnVar, long j, x13 x13Var) {
         return new zzhg(new zzfd(j, this, zzxnVar, null));
     }
 
-    public final Object zzo(zzyg zzygVar, nz2 nz2Var) {
+    public final Object zzo(zzyg zzygVar, x13 x13Var) {
         return new zzhf(29, new zzfe(zzygVar, this, null), null);
     }
 
-    public final Object zzp(long j, nz2 nz2Var) {
+    public final Object zzp(long j, x13 x13Var) {
         return new zzhf(22, new zzfo(j, this, null), null);
     }
 }

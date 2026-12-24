@@ -1,764 +1,660 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.app.ActivityManager;
 import android.content.Context;
-import android.content.pm.ConfigurationInfo;
-import android.os.PowerManager;
-import android.view.Choreographer;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextPaint;
+import android.util.SparseIntArray;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class y5d extends FrameLayout {
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public ValueAnimator J;
-    public l1b K;
-    public float L;
-    public float M;
-    public float N;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class y5d extends FrameLayout implements e8c {
+    public static final /* synthetic */ int x0 = 0;
+    public x5d H;
+    public final int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public boolean N;
     public float O;
-    public l1b P;
-    public float Q;
-    public float R;
-    public long S;
-    public boolean T;
-    public float U;
-    public float V;
-    public long W;
-    public final int a;
-    public boolean a0;
-    public final short b;
-    public final u5d b0;
-    public View c;
-    public float c0;
-    public x5d d;
-    public Runnable d0;
-    public w5d e;
-    public float e0;
-    public ex4 f;
-    public double f0;
-    public long g0;
-    public fd9 h;
-    public float h0;
-    public float i0;
+    public int P;
+    public int Q;
+    public int R;
+    public final GradientDrawable S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public float a;
+    public int a0;
+    public eyc b;
+    public int b0;
+    public final TextPaint c;
+    public boolean c0;
+    public final TextPaint d;
+    public float d0;
+    public final TextPaint e;
+    public final m93 e0;
+    public final Paint f;
+    public final SparseIntArray f0;
+    public final SparseIntArray g0;
+    public final ArrayList h;
+    public final SparseIntArray h0;
+    public final SparseIntArray i0;
     public float j0;
-    public final u5d k0;
+    public int k0;
     public int l0;
-    public final v5d m0;
+    public final l3b m0;
     public boolean n;
-    public boolean r;
+    public final h8c n0;
+    public ValueAnimator o0;
+    public eyc p0;
+    public boolean q0;
+    public int r;
+    public m76 r0;
     public boolean s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+    public u5d s0;
+    public float t0;
+    public final Paint u0;
+    public boolean v0;
+    public final bea w;
+    public io0 w0;
+    public final dk2 x;
+    public final ta2 y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0084  */
-    /* JADX WARN: Type inference failed for: r0v1, types: [u5d] */
-    /* JADX WARN: Type inference failed for: r0v3, types: [u5d] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public y5d(int i, Context context, boolean z) {
+    public y5d(int i, h8c h8cVar, Context context, boolean z) {
         super(context);
-        ex4 ex4Var;
-        this.E = -1;
-        final byte b = 0;
-        this.b0 = new Choreographer.FrameCallback(this) { // from class: u5d
-            public final /* synthetic */ y5d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.Choreographer.FrameCallback
-            public final void doFrame(long j) {
-                byte b2 = b;
-                y5d y5dVar = this.b;
-                switch (b2) {
-                    case 0:
-                        if (y5dVar.n) {
-                            float min = y5dVar.W == 0 ? 0.016666668f : Math.min(0.05f, (j - r8) / 1.0E9f);
-                            y5dVar.W = j;
-                            float exp = (float) Math.exp((-min) / 0.55f);
-                            float f = y5dVar.U;
-                            float f2 = y5dVar.V;
-                            y5dVar.U = (((1.0f - exp) * (0.55f * f2)) + f) % 360.0f;
-                            y5dVar.V = f2 * exp;
-                            y5dVar.k();
-                            if (Math.abs(y5dVar.V) <= 0.5f) {
-                                y5dVar.V = 0.0f;
-                                y5dVar.a0 = false;
-                                y5dVar.W = 0L;
-                                break;
-                            } else {
-                                Choreographer.getInstance().postFrameCallback(y5dVar.b0);
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        if (y5dVar.r && y5dVar.y && y5dVar.f != null) {
-                            float min2 = y5dVar.g0 == 0 ? 0.0f : Math.min(0.05f, (j - r8) / 1.0E9f);
-                            y5dVar.g0 = j;
-                            if (y5dVar.E == -1) {
-                                float exp2 = (float) Math.exp((-min2) / 0.75f);
-                                float f3 = y5dVar.H;
-                                float f4 = y5dVar.c0;
-                                if (f4 == 0.0f) {
-                                    f4 = -18.0f;
-                                }
-                                float f5 = (f4 * min2) + f3;
-                                float f6 = y5dVar.e0;
-                                y5dVar.H = (((1.0f - exp2) * (0.75f * f6)) + f5) % 360.0f;
-                                y5dVar.e0 = f6 * exp2;
-                                double d = ((((min2 * 3.141592653589793d) * 2.0d) / 8.0d) + y5dVar.f0) % 6.283185307179586d;
-                                y5dVar.f0 = d;
-                                y5dVar.I = ((float) Math.sin(d)) * 9.0f;
-                                y5dVar.b();
-                            }
-                            Choreographer.getInstance().postFrameCallback(y5dVar.k0);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        this.j0 = 1.0f;
-        final byte b2 = 1;
-        this.k0 = new Choreographer.FrameCallback(this) { // from class: u5d
-            public final /* synthetic */ y5d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.Choreographer.FrameCallback
-            public final void doFrame(long j) {
-                byte b22 = b2;
-                y5d y5dVar = this.b;
-                switch (b22) {
-                    case 0:
-                        if (y5dVar.n) {
-                            float min = y5dVar.W == 0 ? 0.016666668f : Math.min(0.05f, (j - r8) / 1.0E9f);
-                            y5dVar.W = j;
-                            float exp = (float) Math.exp((-min) / 0.55f);
-                            float f = y5dVar.U;
-                            float f2 = y5dVar.V;
-                            y5dVar.U = (((1.0f - exp) * (0.55f * f2)) + f) % 360.0f;
-                            y5dVar.V = f2 * exp;
-                            y5dVar.k();
-                            if (Math.abs(y5dVar.V) <= 0.5f) {
-                                y5dVar.V = 0.0f;
-                                y5dVar.a0 = false;
-                                y5dVar.W = 0L;
-                                break;
-                            } else {
-                                Choreographer.getInstance().postFrameCallback(y5dVar.b0);
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        if (y5dVar.r && y5dVar.y && y5dVar.f != null) {
-                            float min2 = y5dVar.g0 == 0 ? 0.0f : Math.min(0.05f, (j - r8) / 1.0E9f);
-                            y5dVar.g0 = j;
-                            if (y5dVar.E == -1) {
-                                float exp2 = (float) Math.exp((-min2) / 0.75f);
-                                float f3 = y5dVar.H;
-                                float f4 = y5dVar.c0;
-                                if (f4 == 0.0f) {
-                                    f4 = -18.0f;
-                                }
-                                float f5 = (f4 * min2) + f3;
-                                float f6 = y5dVar.e0;
-                                y5dVar.H = (((1.0f - exp2) * (0.75f * f6)) + f5) % 360.0f;
-                                y5dVar.e0 = f6 * exp2;
-                                double d = ((((min2 * 3.141592653589793d) * 2.0d) / 8.0d) + y5dVar.f0) % 6.283185307179586d;
-                                y5dVar.f0 = d;
-                                y5dVar.I = ((float) Math.sin(d)) * 9.0f;
-                                y5dVar.b();
-                            }
-                            Choreographer.getInstance().postFrameCallback(y5dVar.k0);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        this.m0 = new v5d(this, (byte) 0);
-        int M = bm.M(i);
-        this.a = M;
-        this.b = i;
-        PowerManager powerManager = (PowerManager) context.getSystemService("power");
-        if ((powerManager == null || !powerManager.isPowerSaveMode()) && hqa.o() != 0) {
-            ActivityManager activityManager = (ActivityManager) context.getSystemService("activity");
-            ConfigurationInfo deviceConfigurationInfo = activityManager == null ? null : activityManager.getDeviceConfigurationInfo();
-            if (deviceConfigurationInfo != null && deviceConfigurationInfo.reqGlEsVersion >= 196608) {
-                if (z) {
-                    w5d w5dVar = new w5d(this, context);
-                    this.e = w5dVar;
-                    ex4 ex4Var2 = w5dVar.b;
-                    this.f = ex4Var2;
-                    ex4Var2.h = 0.2857143f;
-                    this.c = this.e;
-                } else {
-                    x5d x5dVar = new x5d(this, context);
-                    this.d = x5dVar;
-                    this.f = x5dVar.a;
-                    this.c = x5dVar;
-                }
-                ex4Var = this.f;
-                if (ex4Var != null) {
-                    ex4Var.z = p0c.Ok;
-                    ex4Var.A = p0c.Pk;
-                    ex4Var.b();
-                    setIdleAnimationEnabled(false);
-                }
-                addView(this.c, new FrameLayout.LayoutParams(M, M, 17));
+        boolean z2;
+        int i2;
+        int i3;
+        int i4;
+        this.a = 1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.d = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        this.e = textPaint3;
+        this.f = new Paint(1);
+        this.h = new ArrayList();
+        this.r = 16;
+        this.K = -1;
+        this.P = -1;
+        this.Q = -1;
+        this.R = -1;
+        this.T = l8c.pi;
+        this.U = l8c.oi;
+        this.V = l8c.ni;
+        this.W = l8c.qi;
+        this.a0 = l8c.m8;
+        this.e0 = m93.h;
+        this.f0 = new SparseIntArray(5);
+        this.g0 = new SparseIntArray(5);
+        this.h0 = new SparseIntArray(5);
+        this.i0 = new SparseIntArray(5);
+        this.m0 = new l3b((Object) this, (byte) 15);
+        this.u0 = new Paint(1);
+        this.n0 = h8cVar;
+        this.I = i;
+        dg9.p(textPaint2, cn.M(13.0f));
+        byte b = 9;
+        dg9.p(textPaint, cn.M((i == 9 || i == 10 || i == -2) ? 14.0f : 15.0f));
+        textPaint3.setStyle(Paint.Style.STROKE);
+        textPaint3.setStrokeCap(Paint.Cap.ROUND);
+        textPaint3.setStrokeWidth(cn.M(1.5f));
+        GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
+        this.S = gradientDrawable;
+        gradientDrawable.setColor(l8c.u0(this.T, h8cVar));
+        byte b2 = 8;
+        if (i == -2) {
+            float O = cn.O(13.0f);
+            z2 = true;
+            gradientDrawable.setCornerRadii(new float[]{O, O, O, O, O, O, O, O});
+            i2 = 3;
+        } else {
+            z2 = true;
+            float O2 = cn.O(3.0f);
+            i2 = 3;
+            gradientDrawable.setCornerRadii(new float[]{O2, O2, O2, O2, 0.0f, 0.0f, 0.0f, 0.0f});
+        }
+        setHorizontalScrollBarEnabled(false);
+        bea beaVar = new bea(b2, context, this);
+        this.w = beaVar;
+        beaVar.setOverScrollMode(2);
+        if (z) {
+            beaVar.setItemAnimator(null);
+        } else {
+            ((th3) beaVar.getItemAnimator()).C = false;
+        }
+        if (i == -2) {
+            beaVar.setSelectorType(9);
+            beaVar.setSelectorRadius(6);
+        } else {
+            beaVar.setSelectorType(i == 10 ? 9 : i);
+            if (i == i2) {
+                beaVar.setSelectorRadius(0);
+            } else {
+                beaVar.setSelectorRadius(6);
             }
         }
-        d();
-        ex4Var = this.f;
-        if (ex4Var != null) {
+        n9c.l(beaVar, 20, this.W, h8cVar);
+        dk2 dk2Var = new dk2((ViewGroup) this, b);
+        this.x = dk2Var;
+        beaVar.setLayoutManager(dk2Var);
+        beaVar.setPadding(cn.M(7.0f), 0, cn.M(7.0f), 0);
+        beaVar.setClipToPadding(false);
+        beaVar.setDrawSelectorBehind(z2);
+        ta2 ta2Var = new ta2(this, context, (byte) 17);
+        this.y = ta2Var;
+        ta2Var.C(z);
+        beaVar.setAdapter(ta2Var);
+        beaVar.setOnItemClickListener(new s5d(this));
+        beaVar.setOnItemLongClickListener(new s5d(this));
+        beaVar.setOnScrollListener(new ucb(this, (byte) 15));
+        if (i == 9) {
+            i3 = -1;
+            i4 = 1;
+        } else if (i != 10) {
+            addView(beaVar, mgf.c(-1.0f, -1));
+            return;
+        } else {
+            i4 = 1;
+            i3 = -1;
         }
-        addView(this.c, new FrameLayout.LayoutParams(M, M, 17));
+        addView(beaVar, mgf.e(-2, i3, i4));
     }
 
-    private void setIdleAnimationEnabled(boolean z) {
-        x5d x5dVar = this.d;
-        if (x5dVar != null) {
-            x5dVar.setIdleAnimationEnabled(z);
+    public final void a(int i, CharSequence charSequence) {
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        if (size == 0 && this.K == -1) {
+            this.K = i;
         }
-        w5d w5dVar = this.e;
-        if (w5dVar != null) {
-            w5dVar.setIdleAnimationEnabled(z);
+        this.f0.put(size, i);
+        this.g0.put(i, size);
+        int i2 = this.K;
+        if (i2 != -1 && i2 == i) {
+            this.J = size;
         }
-    }
-
-    private void setRenderScale(float f) {
-        x5d x5dVar = this.d;
-        if (x5dVar != null) {
-            x5dVar.setRenderScale(f);
-        }
-        if (this.e != null) {
-            this.f.h = f / 3.5f;
-        }
-    }
-
-    private void setRendererPaused(boolean z) {
-        x5d x5dVar = this.d;
-        if (x5dVar != null) {
-            x5dVar.setPaused(z);
-        }
-        w5d w5dVar = this.e;
-        if (w5dVar != null) {
-            w5dVar.setPaused(z);
-        }
-    }
-
-    public final void a(float f) {
-        if (f > 1.0f && this.f != null) {
-            setRenderScale(3.5f);
-        }
-        if (this.K == null) {
-            l1b l1bVar = new l1b(new to4(this.c.getScaleX()));
-            this.K = l1bVar;
-            m1b m1bVar = new m1b(f);
-            m1bVar.a(0.55f);
-            m1bVar.b(280.0f);
-            l1bVar.m = m1bVar;
-            this.K.f(0.001f);
-            this.K.b(new t5d(this, (byte) 0));
-            this.K.a(new mx0(this, (byte) 14));
-        }
-        this.K.c(f);
+        v5d v5dVar = new v5d();
+        v5dVar.a = i;
+        v5dVar.b = charSequence;
+        this.L = dg9.w(this.r << 1, v5dVar.a(this.c), this.L);
+        arrayList.add(v5dVar);
     }
 
     public final void b() {
-        ex4 ex4Var = this.f;
-        if (ex4Var == null) {
-            return;
+        this.y.f();
+        if (this.v0) {
+            requestLayout();
         }
-        float f = this.H;
-        float f2 = this.h0;
-        float f3 = this.j0;
-        ex4Var.d = ho4.z(1.0f, f3, f2, f);
-        ex4Var.i = ho4.z(1.0f, f3, this.i0, this.I);
     }
 
-    public final void c(y5d y5dVar) {
-        ex4 ex4Var;
-        if (y5dVar == null || (ex4Var = y5dVar.f) == null || this.f == null) {
-            return;
+    public final void c(boolean z, boolean z2) {
+        this.c0 = z;
+        int i = 0;
+        bea beaVar = this.w;
+        if (z2) {
+            while (i < beaVar.getChildCount()) {
+                beaVar.getChildAt(i).animate().alpha(z ? 0.0f : 1.0f).scaleX(z ? 0.0f : 1.0f).scaleY(z ? 0.0f : 1.0f).setInterpolator(m93.f).setDuration(220L).start();
+                i++;
+            }
+        } else {
+            while (i < beaVar.getChildCount()) {
+                View childAt = beaVar.getChildAt(i);
+                childAt.setScaleX(z ? 0.0f : 1.0f);
+                childAt.setScaleY(z ? 0.0f : 1.0f);
+                childAt.setAlpha(z ? 0.0f : 1.0f);
+                i++;
+            }
+            this.d0 = z ? 1.0f : 0.0f;
         }
-        this.H = ex4Var.d;
-        this.I = ex4Var.i;
-        b();
+        invalidate();
     }
 
     public final void d() {
-        fd9 fd9Var = new fd9(getContext());
-        this.h = fd9Var;
-        fd9Var.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        fd9 fd9Var2 = this.h;
-        short s = this.b;
-        fd9Var2.f(R.raw.wallet_diamond_blue, s, s, null);
-        this.h.getAnimatedDrawable().G(0);
-        this.c = this.h;
-        setOnClickListener(new umc(this, (byte) 3));
-        setClickable(!this.y);
-    }
-
-    public final void e(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.E != -1) {
-            this.E = -1;
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            if (this.f != null) {
-                if (z) {
-                    this.h0 = (float) Math.IEEEremainder(r0.d - this.H, 360.0d);
-                    this.i0 = (float) Math.IEEEremainder(this.f.i - this.I, 360.0d);
-                    this.j0 = 0.0f;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    this.J = ofFloat;
-                    ofFloat.setDuration(350L);
-                    this.J.setInterpolator(a73.h);
-                    this.J.addUpdateListener(new wlb(this, (byte) 26));
-                    this.J.addListener(new l0d(this, (byte) 7));
-                    this.J.start();
-                } else {
-                    this.j0 = 1.0f;
-                    this.i0 = 0.0f;
-                    this.h0 = 0.0f;
-                    b();
-                }
-            }
-        }
-        if (!z && (valueAnimator = this.J) != null) {
-            valueAnimator.removeAllListeners();
-            this.J.cancel();
-            this.J = null;
-            this.j0 = 1.0f;
-            this.i0 = 0.0f;
-            this.h0 = 0.0f;
-            b();
-        }
-        if (this.c != null) {
-            if (z) {
-                a(1.0f);
-                return;
-            }
-            l1b l1bVar = this.K;
-            if (l1bVar != null) {
-                l1bVar.d();
-                this.K = null;
-            }
-            this.c.setScaleX(1.0f);
-            this.c.setScaleY(1.0f);
-            if (this.f != null) {
-                setRenderScale(1.0f);
-            }
-        }
-    }
-
-    public final /* synthetic */ void f(boolean z, float f) {
-        if (z || f > 1.001f || this.f == null) {
-            return;
-        }
-        setRenderScale(1.0f);
-    }
-
-    public final void g() {
-        this.y = true;
-        setClipChildren(false);
-        setClipToPadding(false);
-        removeCallbacks(this.m0);
-        setClickable(false);
-        if (this.f != null) {
-            x5d x5dVar = this.d;
-            if (x5dVar != null) {
-                x5dVar.K = 3.5f;
-                x5dVar.a.h = x5dVar.J / 3.5f;
-                x5dVar.f();
-            }
-            setIdleAnimationEnabled(false);
-            ex4 ex4Var = this.f;
-            this.H = ex4Var.d;
-            this.I = ex4Var.i;
-            if (this.r) {
-                Choreographer choreographer = Choreographer.getInstance();
-                u5d u5dVar = this.k0;
-                choreographer.removeFrameCallback(u5dVar);
-                this.g0 = 0L;
-                Choreographer.getInstance().postFrameCallback(u5dVar);
-            }
-        }
-    }
-
-    public float getConversionWobble() {
-        return this.L;
-    }
-
-    public float getFlightPitch() {
-        if (this.f == null) {
-            return 0.0f;
-        }
-        return (float) Math.toRadians(r2.i + r2.j);
-    }
-
-    public float getFlightYaw() {
-        if (this.f == null) {
-            return 0.0f;
-        }
-        return (float) Math.toRadians(r2.d + r2.f);
-    }
-
-    public final void h() {
-        if (this.f != null) {
-            e(false);
-            this.l0++;
-            removeCallbacks(this.m0);
-            Choreographer.getInstance().removeFrameCallback(this.k0);
-            this.g0 = 0L;
-            this.e0 = 0.0f;
-            m(null);
-            setIdleAnimationEnabled(false);
-            setRendererPaused(true);
-            x5d x5dVar = this.d;
-            if (x5dVar != null) {
-                x5dVar.setPaused(true);
-                x5dVar.onPause();
-            }
-            w5d w5dVar = this.e;
-            if (w5dVar != null) {
-                w5dVar.o();
-            }
-            removeView(this.c);
-            this.d = null;
-            this.e = null;
-            this.f = null;
-            d();
-            View view = this.c;
-            int i = this.a;
-            addView(view, new FrameLayout.LayoutParams(i, i, 17));
-            this.r = false;
-            if (this.c0 != 0.0f) {
-                this.h.getAnimatedDrawable().G(1);
-            }
-            j();
-            Runnable runnable = this.d0;
-            this.d0 = null;
-            if (runnable != null) {
-                runnable.run();
-            }
-        }
-    }
-
-    public final void i() {
-        if (this.f == null || !this.r || this.y) {
-            return;
-        }
-        setIdleAnimationEnabled(true);
-    }
-
-    public final void j() {
-        boolean z = !this.s && this.n && isShown() && getWindowVisibility() == 0 && hasWindowFocus();
-        if (this.r != z) {
-            this.r = z;
-            if (!z) {
-                e(false);
-            }
-            int i = this.l0 + 1;
-            this.l0 = i;
-            if (this.f == null) {
-                fd9 fd9Var = this.h;
-                if (fd9Var != null) {
-                    if (!z) {
-                        this.x = fd9Var.b();
-                        this.h.i();
-                        return;
-                    } else {
-                        if (!this.w || this.x) {
-                            fd9Var.d();
-                        }
-                        this.w = true;
-                        return;
-                    }
-                }
-                return;
-            }
-            removeCallbacks(this.m0);
-            setIdleAnimationEnabled(false);
-            if (this.y) {
-                u5d u5dVar = this.k0;
-                if (z) {
-                    Choreographer.getInstance().removeFrameCallback(u5dVar);
-                    this.g0 = 0L;
-                    Choreographer.getInstance().postFrameCallback(u5dVar);
-                } else {
-                    Choreographer.getInstance().removeFrameCallback(u5dVar);
-                    this.g0 = 0L;
-                    this.e0 = 0.0f;
-                }
-            } else if (z) {
-                ex4 ex4Var = this.f;
-                ex4Var.d = 0.0f;
-                ex4Var.i = 0.0f;
-                m(new tpc(this, i, (byte) 5));
-            }
-            setRendererPaused(!z);
-        }
-    }
-
-    public final void k() {
-        ex4 ex4Var = this.f;
-        if (ex4Var != null) {
-            ex4Var.f = this.U + this.M;
-            return;
-        }
-        fd9 fd9Var = this.h;
-        if (fd9Var != null) {
-            fd9Var.setRotationY(this.U + this.M);
-        }
-    }
-
-    public final void l(Runnable runnable) {
-        this.d0 = runnable;
-        if (this.f != null) {
-            m(new v5d(this, (byte) 1));
-        } else if (runnable != null) {
-            post(new v5d(this, (byte) 1));
-        }
-    }
-
-    public final void m(Runnable runnable) {
-        x5d x5dVar = this.d;
-        if (x5dVar != null) {
-            x5dVar.w = runnable;
-            if (x5dVar.s && runnable != null) {
-                x5dVar.w = null;
-                runnable.run();
-            }
-        }
-        w5d w5dVar = this.e;
-        if (w5dVar != null) {
-            w5dVar.b0 = runnable;
-            if (!w5dVar.a0 || runnable == null) {
-                return;
-            }
-            w5dVar.b0 = null;
-            runnable.run();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.n = true;
-        j();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        this.n = false;
-        Choreographer.getInstance().removeFrameCallback(this.b0);
-        l1b l1bVar = this.P;
-        if (l1bVar != null) {
-            l1bVar.d();
-            this.P = null;
-            setTranslationX(0.0f);
-        }
-        this.Q = 0.0f;
-        this.R = 0.0f;
-        this.S = 0L;
-        this.a0 = false;
-        this.T = false;
-        this.W = 0L;
-        this.V = 0.0f;
-        this.U = 0.0f;
-        k();
-        j();
-        super.onDetachedFromWindow();
+        this.h.clear();
+        this.f0.clear();
+        this.g0.clear();
+        this.h0.clear();
+        this.i0.clear();
+        this.L = 0;
     }
 
     @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return (isEnabled() && this.y && this.f != null && this.r) || super.onInterceptTouchEvent(motionEvent);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        vp9 N;
+        int i;
+        int i2;
+        int M;
+        int i3;
+        int i4;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        bea beaVar = this.w;
+        if (view == beaVar) {
+            int measuredHeight = getMeasuredHeight();
+            boolean z = this.c0;
+            float f = this.d0;
+            if (z) {
+                if (f != 1.0f) {
+                    float f2 = f + 0.1f;
+                    this.d0 = f2;
+                    if (f2 > 1.0f) {
+                        this.d0 = 1.0f;
+                    }
+                    invalidate();
+                }
+            } else if (f != 0.0f) {
+                float f3 = f - 0.12f;
+                this.d0 = f3;
+                if (f3 < 0.0f) {
+                    this.d0 = 0.0f;
+                }
+                invalidate();
+            }
+            int alpha = (int) (beaVar.getAlpha() * 255.0f);
+            GradientDrawable gradientDrawable = this.S;
+            gradientDrawable.setAlpha(alpha);
+            int i5 = 0;
+            if (this.N || this.P != -1) {
+                int K0 = this.x.K0();
+                if (K0 != -1 && (N = beaVar.N(K0)) != null) {
+                    if (this.N) {
+                        i = this.k0;
+                        i2 = this.J;
+                    } else {
+                        i = this.J;
+                        i2 = this.P;
+                    }
+                    SparseIntArray sparseIntArray = this.i0;
+                    int i6 = sparseIntArray.get(i);
+                    int i7 = sparseIntArray.get(i2);
+                    SparseIntArray sparseIntArray2 = this.h0;
+                    int i8 = sparseIntArray2.get(i);
+                    int i9 = sparseIntArray2.get(i2);
+                    if (this.M != 0) {
+                        M = cn.M(this.r) + ((int) (((i7 - i6) * this.O) + i6));
+                    } else {
+                        M = cn.M(this.r) + (((int) (((i7 - i6) * this.O) + i6)) - (sparseIntArray.get(K0) - N.a.getLeft()));
+                    }
+                    i3 = (int) (((i9 - i8) * this.O) + i8);
+                    int i10 = i3;
+                    i5 = M;
+                    i4 = i10;
+                }
+                i4 = 0;
+            } else {
+                vp9 N2 = beaVar.N(this.J);
+                if (N2 != null) {
+                    w5d w5dVar = (w5d) N2.a;
+                    i3 = w5dVar.b;
+                    M = (int) (w5dVar.getX() + ((w5dVar.getMeasuredWidth() - i3) / 2));
+                    int i102 = i3;
+                    i5 = M;
+                    i4 = i102;
+                }
+                i4 = 0;
+            }
+            int x = (int) (beaVar.getX() + i5);
+            if (i4 != 0) {
+                int i11 = this.I;
+                if (i11 != 9 && i11 != 10) {
+                    float f4 = x;
+                    float f5 = i4;
+                    this.t0 = f5;
+                    float f6 = this.a;
+                    if (f6 != 1.0f) {
+                        x = (int) cn.V1(f4, f4, f6);
+                        i4 = (int) cn.V1(this.t0, f5, this.a);
+                    }
+                    if (i11 != -2) {
+                        gradientDrawable.setBounds(x, (int) ((this.d0 * Math.round(cn.p * 4.0f)) + (measuredHeight - Math.round(cn.p * 4.0f))), i4 + x, (int) ((this.d0 * Math.round(cn.p * 4.0f)) + measuredHeight));
+                        gradientDrawable.draw(canvas);
+                        return drawChild;
+                    }
+                    float f7 = this.M / 2.0f;
+                    int M2 = (measuredHeight / 2) - cn.M(14.0f);
+                    gradientDrawable.setBounds((int) ((x - cn.M(12.5f)) - f7), M2, (int) (cn.M(12.5f) + x + i4 + f7), cn.M(28.0f) + M2);
+                    gradientDrawable.setAlpha(31);
+                    gradientDrawable.draw(canvas);
+                    return drawChild;
+                }
+                int q1 = l8c.q1(0.15f, this.c.getColor());
+                Paint paint = this.u0;
+                paint.setColor(q1);
+                float f8 = measuredHeight / 2.0f;
+                float M3 = cn.M(26.0f);
+                RectF rectF = cn.P;
+                float f9 = M3 / 2.0f;
+                rectF.set(x - cn.M(12.0f), f8 - f9, cn.M(12.0f) + x + i4, f8 + f9);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+            }
+        }
+        return drawChild;
+    }
+
+    public final void e(int i) {
+        ArrayList arrayList = this.h;
+        if (arrayList.isEmpty() || this.R == i || i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        this.R = i;
+        bea beaVar = this.w;
+        if (beaVar.getVisibility() == 8 || beaVar.getMeasuredWidth() == 0) {
+            cn.h3(new byc(this, i, (byte) 1), 100L);
+        } else {
+            beaVar.E0(i);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        int i3 = this.J;
+        boolean z = i3 < i2;
+        this.R = -1;
+        this.k0 = i3;
+        this.l0 = this.K;
+        x5d x5dVar = this.H;
+        if (x5dVar != null) {
+            x5dVar.I();
+        }
+        this.J = i2;
+        this.K = i;
+        ValueAnimator valueAnimator = this.o0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.N) {
+            this.N = false;
+        }
+        this.j0 = 0.0f;
+        this.O = 0.0f;
+        this.N = true;
+        setEnabled(false);
+        x5d x5dVar2 = this.H;
+        if (x5dVar2 != null) {
+            x5dVar2.d(i2, z);
+        }
+        e(this.J);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.o0 = ofFloat;
+        ofFloat.addUpdateListener(new usb(this, (byte) 21));
+        this.o0.setDuration(250L);
+        this.o0.setInterpolator(m93.f);
+        this.o0.addListener(new qib(this, (byte) 27));
+        this.o0.start();
+    }
+
+    public void g(float f, int i, int i2) {
+        if (f < 0.0f) {
+            f = 0.0f;
+        } else if (f > 1.0f) {
+            f = 1.0f;
+        }
+        this.J = i;
+        SparseIntArray sparseIntArray = this.f0;
+        this.K = sparseIntArray.get(i);
+        if (f > 0.0f) {
+            x5d x5dVar = this.H;
+            if (x5dVar != null) {
+                x5dVar.I();
+            }
+            this.P = i2;
+            this.Q = sparseIntArray.get(i2);
+        } else {
+            this.P = -1;
+            this.Q = -1;
+        }
+        this.O = f;
+        this.w.n1();
+        invalidate();
+        e(i);
+        if (f >= 1.0f) {
+            this.P = -1;
+            this.Q = -1;
+            this.J = i2;
+            this.K = sparseIntArray.get(i2);
+        }
+        x5d x5dVar2 = this.H;
+        if (x5dVar2 != null) {
+            x5dVar2.e();
+        }
+    }
+
+    public float getAnimatingIndicatorProgress() {
+        return this.O;
+    }
+
+    public int getCurrentPosition() {
+        return this.J;
+    }
+
+    public int getCurrentTabId() {
+        return this.K;
+    }
+
+    public int getFirstTabId() {
+        return this.f0.get(0, 0);
+    }
+
+    public int getPreviousPosition() {
+        return this.k0;
+    }
+
+    public Drawable getSelectorDrawable() {
+        return this.S;
+    }
+
+    public uo9 getTabsContainer() {
+        return this.w;
+    }
+
+    public final void h(float f, int i) {
+        int i2 = this.g0.get(i, -1);
+        if (i2 >= 0) {
+            if (f < 0.0f) {
+                f = 0.0f;
+            } else if (f > 1.0f) {
+                f = 1.0f;
+            }
+            if (f > 0.0f) {
+                this.P = i2;
+                this.Q = i;
+            } else {
+                this.P = -1;
+                this.Q = -1;
+            }
+            this.O = f;
+            this.w.n1();
+            invalidate();
+            e(i2);
+            if (f >= 1.0f) {
+                this.P = -1;
+                this.Q = -1;
+                this.J = i2;
+                this.K = i;
+            }
+        }
+    }
+
+    public final void i(int i, int i2, int i3, int i4, int i5) {
+        this.T = i;
+        this.U = i2;
+        this.V = i3;
+        this.W = i4;
+        this.a0 = i5;
+        this.S.setColor(l8c.u0(i, this.n0));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        if (this.b0 != i5) {
+            this.b0 = i5;
+            this.R = -1;
+            if (this.N) {
+                cn.r(this.m0);
+                this.N = false;
+                setEnabled(true);
+                x5d x5dVar = this.H;
+                if (x5dVar != null) {
+                    x5dVar.a(1.0f);
+                }
+            }
+        }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int paddingLeft = getPaddingLeft();
-        int i3 = this.a;
-        int resolveSize = View.resolveSize(getPaddingRight() + paddingLeft + i3, i);
-        int resolveSize2 = View.resolveSize(getPaddingBottom() + getPaddingTop() + i3, i2);
-        setMeasuredDimension(resolveSize, resolveSize2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, Math.min((resolveSize - getPaddingLeft()) - getPaddingRight(), (resolveSize2 - getPaddingTop()) - getPaddingBottom())), TLObject.FLAG_30);
-        this.c.measure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled() || !this.y || this.f == null || !this.r) {
-            return super.onTouchEvent(motionEvent);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            ValueAnimator valueAnimator = this.J;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.J.cancel();
-                this.J = null;
-            }
-            this.e0 = 0.0f;
-            this.E = motionEvent.getPointerId(0);
-            this.F = motionEvent.getX();
-            this.G = motionEvent.getY();
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-            a(3.0f);
-            return true;
-        }
-        if (actionMasked != 1) {
-            if (actionMasked == 2) {
-                int findPointerIndex = motionEvent.findPointerIndex(this.E);
-                if (findPointerIndex < 0) {
-                    e(true);
-                    return true;
-                }
-                float f = 0.8f / bm.p;
-                ex4 ex4Var = this.f;
-                ex4Var.d = ho4.z(motionEvent.getX(findPointerIndex), this.F, f, ex4Var.d);
-                ex4 ex4Var2 = this.f;
-                ex4Var2.i = ho4.z(motionEvent.getY(findPointerIndex), this.G, f, ex4Var2.i);
-                this.F = motionEvent.getX(findPointerIndex);
-                this.G = motionEvent.getY(findPointerIndex);
-                return true;
-            }
-            if (actionMasked != 3) {
-                if (actionMasked != 6) {
-                    if (this.E == -1) {
-                        return false;
-                    }
-                } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.E) {
-                    int i = motionEvent.getActionIndex() == 0 ? 1 : 0;
-                    this.E = motionEvent.getPointerId(i);
-                    this.F = motionEvent.getX(i);
-                    this.G = motionEvent.getY(i);
-                }
-                return true;
-            }
-        }
-        e(true);
-        return true;
-    }
-
-    @Override // android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        j();
-    }
-
-    @Override // android.view.View
-    public final void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
-        j();
-    }
-
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        j();
-    }
-
-    public void setContinuousRotation(float f) {
-        this.c0 = f;
-        g();
-        setEnabled(false);
-        fd9 fd9Var = this.h;
-        if (fd9Var != null) {
-            fd9Var.getAnimatedDrawable().G(1);
-        }
-    }
-
-    public void setConversionWobble(float f) {
-        this.L = f;
-        ex4 ex4Var = this.f;
-        if (ex4Var != null) {
-            ex4Var.g = f + this.N;
-            return;
-        }
-        fd9 fd9Var = this.h;
-        if (fd9Var != null) {
-            fd9Var.setRotation(f + this.N);
-        }
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
+        int i3;
+        int i4;
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        boolean z = this.v0;
+        ArrayList arrayList = this.h;
         if (z) {
+            int w = arrayList.isEmpty() ? 0 : dg9.w(7.0f, cn.M(7.0f) + this.L, paddingRight);
+            if (View.MeasureSpec.getMode(i) != 0) {
+                w = Math.min(w, View.MeasureSpec.getSize(i));
+            }
+            i = View.MeasureSpec.makeMeasureSpec(w, TLObject.FLAG_30);
+        }
+        if (!arrayList.isEmpty()) {
+            int size = ((View.MeasureSpec.getSize(i) - paddingRight) - cn.M(7.0f)) - cn.M(7.0f);
+            int i5 = this.M;
+            if (arrayList.size() == 1 || (i4 = this.I) == 9 || i4 == 10) {
+                this.M = 0;
+                i3 = 0;
+            } else {
+                int i6 = this.L;
+                i3 = i6 < size ? (size - i6) / arrayList.size() : 0;
+                this.M = i3;
+            }
+            if (i5 != i3) {
+                this.s = true;
+                this.y.f();
+                this.s = false;
+            }
+            SparseIntArray sparseIntArray = this.i0;
+            sparseIntArray.clear();
+            SparseIntArray sparseIntArray2 = this.h0;
+            sparseIntArray2.clear();
+            int M = cn.M(7.0f);
+            int size2 = arrayList.size();
+            for (int i7 = 0; i7 < size2; i7++) {
+                int a = ((v5d) arrayList.get(i7)).a(this.c);
+                sparseIntArray2.put(i7, a);
+                sparseIntArray.put(i7, (this.M / 2) + M);
+                M += cn.M(this.r << 1) + a + this.M;
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.s) {
             return;
         }
-        e(false);
+        super.requestLayout();
     }
 
-    public void setHeaderTilt(float f) {
-        ex4 ex4Var = this.f;
-        if (ex4Var != null) {
-            ex4Var.j = f;
-        }
-    }
-
-    public void setIntroProgress(float f) {
-        float f2 = 1.0f - f;
-        float f3 = (2.0f * f2) + 1.0f;
-        this.c.setScaleX(f3);
-        this.c.setScaleY(f3);
-        if (this.f != null) {
-            setRenderScale(f3 > 1.0f ? 3.5f : 1.0f);
-        }
-        this.M = f2 * (-720.0f);
-        this.N = ((float) Math.sin(f * 3.141592653589793d)) * 35.0f;
-        k();
-        ex4 ex4Var = this.f;
-        if (ex4Var != null) {
-            ex4Var.g = this.L + this.N;
-            return;
-        }
-        fd9 fd9Var = this.h;
-        if (fd9Var != null) {
-            fd9Var.setRotation(this.L + this.N);
-        }
-    }
-
-    public void setPaused(boolean z) {
-        this.s = z;
-        j();
-    }
-
-    public void setStarParticlesView(v6b v6bVar) {
-        x5d x5dVar = this.d;
+    public void setAnimationIdicatorProgress(float f) {
+        this.O = f;
+        this.w.n1();
+        invalidate();
+        x5d x5dVar = this.H;
         if (x5dVar != null) {
-            x5dVar.setStarParticlesView(v6bVar);
+            x5dVar.a(f);
         }
-        w5d w5dVar = this.e;
-        if (w5dVar != null) {
-            w5dVar.setStarParticlesView(v6bVar);
+    }
+
+    public void setBlurredBackground(io0 io0Var) {
+        this.w0 = io0Var;
+        setBackground(io0Var);
+    }
+
+    public void setDelegate(x5d x5dVar) {
+        this.H = x5dVar;
+    }
+
+    public void setIsEditing(boolean z) {
+        this.n = z;
+        this.w.n1();
+        invalidate();
+    }
+
+    public void setOnTabLongClick(eyc eycVar) {
+        this.b = eycVar;
+    }
+
+    public void setPreTabClick(eyc eycVar) {
+        this.p0 = eycVar;
+    }
+
+    public void setReordering(boolean z) {
+        if (this.q0 == z) {
+            return;
         }
+        this.q0 = z;
+        byte b = 9;
+        if (z && this.r0 == null) {
+            this.r0 = new m76(new k40(this, b));
+        }
+        if (this.q0 && this.s0 == null) {
+            u5d u5dVar = new u5d(this);
+            this.s0 = u5dVar;
+            u5dVar.m = false;
+            u5dVar.C = false;
+            u5dVar.o(m93.h);
+            this.s0.n(350L);
+        }
+        m76 m76Var = this.r0;
+        bea beaVar = this.w;
+        if (m76Var != null) {
+            m76Var.h(z ? beaVar : null);
+        }
+        beaVar.setItemAnimator(z ? this.s0 : null);
+        cn.e0(beaVar, new va(b, this, z));
+    }
+
+    public void setWrapContent(boolean z) {
+        if (this.v0 == z) {
+            return;
+        }
+        this.v0 = z;
+        requestLayout();
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        io0 io0Var = this.w0;
+        if (io0Var != null) {
+            io0Var.updateColors();
+        }
+        GradientDrawable gradientDrawable = this.S;
+        if (gradientDrawable != null) {
+            gradientDrawable.setColor(l8c.u0(this.T, this.n0));
+        }
+        bea beaVar = this.w;
+        if (beaVar != null) {
+            beaVar.n1();
+            beaVar.invalidate();
+        }
+        invalidate();
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,32 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class q24 extends FrameLayout {
-    public final /* synthetic */ n54 a;
+public abstract class q24 extends Drawable {
+    public boolean a = false;
+    public int b = TLObject.FLAG_28;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q24(n54 n54Var, Context context) {
-        super(context);
-        this.a = n54Var;
-    }
+    public abstract boolean a();
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        n54 n54Var = this.a;
-        t24 t24Var = n54Var.p0;
-        if (view != n54Var.i0) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0.0f, t24Var.getY() + t24Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
+    public abstract void b();
 }

@@ -1,102 +1,67 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class if7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pk7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class if7 extends wt8 {
+    public final /* synthetic */ mf7 a;
 
-    public /* synthetic */ if7(pk7 pk7Var, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.d = j;
-        this.c = arrayList;
+    public if7(mf7 mf7Var) {
+        this.a = mf7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        ArrayList arrayList = this.c;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                en7 messagesStorage = pk7Var.getMessagesStorage();
-                long j2 = this.d;
-                ArrayList arrayList2 = this.c;
-                pk7Var.getMessagesStorage().W1(j2, -j2, arrayList2, messagesStorage.S0(j2, arrayList2, false, true, 0, 0));
-                break;
-            case 1:
-                pk7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j), Boolean.FALSE);
-                if (j == 0) {
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        fc7 fc7Var = (fc7) pk7Var.X.get(((Integer) arrayList.get(i)).intValue());
-                        if (fc7Var != null) {
-                            fc7Var.Z = true;
-                        }
-                    }
-                    break;
-                } else {
-                    ArrayList arrayList3 = (ArrayList) pk7Var.U.f(-j);
-                    if (arrayList3 != null) {
-                        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                            fc7 fc7Var2 = (fc7) arrayList3.get(i2);
-                            int size2 = arrayList.size();
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= size2) {
-                                    break;
-                                } else if (fc7Var2.i1() == ((Integer) arrayList.get(i3)).intValue()) {
-                                    fc7Var2.Z = true;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                if (arrayList != null) {
-                    pk7Var.getClass();
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i4);
-                        pk7 messagesController = pk7Var.getMessagesController();
-                        int i5 = tL_forumTopic.top_message;
-                        TLRPC.Message message = tL_forumTopic.topMessage;
-                        int i6 = message != null ? message.date : 0;
-                        long j3 = this.d;
-                        messagesController.t3(j3, i5, 0, i6, false, pk7Var.C2(j3) ? qi3.n(tL_forumTopic.from_id) : tL_forumTopic.id, 0, true, 0);
-                        pk7Var.getMessagesStorage().j2(tL_forumTopic.top_message, 0, -j3, pk7Var.C2(j3) ? qi3.n(tL_forumTopic.from_id) : tL_forumTopic.id);
-                    }
-                }
-                pk7Var.getMessagesStorage().a.b(new ai7(pk7Var, (byte) 4));
-                break;
-            case 3:
-                pk7Var.C5(0, -j, arrayList);
-                pk7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
-            case 4:
-                bm.g3(new if7(this.b, this.d, this.c, (byte) 5));
-                break;
-            default:
-                pk7Var.C5(0, j, arrayList);
-                pk7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
+    @Override // wt8, cu8
+    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            mf7 mf7Var = this.a;
+            if (i < mf7Var.U.size()) {
+                mf7Var.y.t((TLRPC.BotInlineResult) mf7Var.U.get(i), z, i2);
+            }
         }
     }
 
-    public /* synthetic */ if7(pk7 pk7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = arrayList;
-        this.d = j;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
+    @Override // wt8, cu8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            mf7 mf7Var = this.a;
+            if (i < mf7Var.U.size()) {
+                int childCount = mf7Var.getListView().getChildCount();
+                Object obj = mf7Var.U.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = mf7Var.getListView().getChildAt(i2);
+                    if (childAt instanceof t13) {
+                        t13 t13Var = (t13) childAt;
+                        if (t13Var.getResult() == obj) {
+                            imageReceiver = t13Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                du8 du8Var = new du8();
+                                du8Var.b = iArr[0];
+                                du8Var.c = iArr[1];
+                                du8Var.d = mf7Var.getListView();
+                                du8Var.a = imageReceiver;
+                                du8Var.e = imageReceiver.o();
+                                du8Var.h = imageReceiver.y();
+                                return du8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

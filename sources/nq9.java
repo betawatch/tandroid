@@ -1,96 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class nq9 extends sp9 implements h0c, pyb {
-    public final k0c n;
-    public final Paint r;
-    public final Paint s;
-    public hs9 w;
-    public boolean x;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nq9 extends c4 {
+    public static final Parcelable.Creator<nq9> CREATOR = new j8g((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    public nq9(Context context, k0c k0cVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = k0cVar;
-        setWillNotDraw(false);
-        updateColors();
+    public nq9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.el));
-        hashSet.add(Integer.valueOf(p0c.fg));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.l(parcel, 2, this.b);
+        umf.l(parcel, 3, this.c);
+        umf.l(parcel, 4, this.d);
+        umf.l(parcel, 5, this.e);
+        int i2 = this.f;
+        umf.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        umf.l(parcel, 7, this.h);
+        umf.s(parcel, r);
     }
 
-    @Override // sp9
-    public final void e(int i) {
-        invalidate();
-    }
-
-    public final int g() {
-        return getMeasuredWidth() - (this.x ? this.c : 0);
-    }
-
-    public vl0 getRow() {
-        return this.a;
-    }
-
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        arrayList.add(ncf.a((i + g) - bm.M(12.0f), 0, bm.M(12.0f) + (g() - g), bm.M(12.0f)));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        qyb textSelectionHelper;
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        int i2 = i + g;
-        int g2 = g() - g;
-        hs9 hs9Var = this.w;
-        if (hs9Var != null && (textSelectionHelper = hs9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int U = RecyclerView.U(this);
-            if (U >= 0 && U >= textSelectionHelper.p0 && U <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - bm.M(12.0f), 0.0f, bm.M(12.0f) + g2, bm.M(12.0f), bm.M(6.0f), bm.M(6.0f), this.s);
-                float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-                RectF rectF = bm.P;
-                rectF.set(i2, M, g2, bm.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), this.r);
-            }
-        }
-        canvas2 = canvas;
-        float M2 = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-        RectF rectF2 = bm.P;
-        rectF2.set(i2, M2, g2, bm.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, bm.M(0.5f), bm.M(0.5f), this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        int i = p0c.el;
-        k0c k0cVar = this.n;
-        this.r.setColor(p0c.u0(i, k0cVar));
-        this.s.setColor(p0c.u0(p0c.fg, k0cVar));
+    public nq9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

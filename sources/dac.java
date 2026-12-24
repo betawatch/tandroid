@@ -1,14 +1,16 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class dac extends FrameLayout {
-    public TextView a;
+public final class dac extends th3 {
+    public final /* synthetic */ hbc F;
 
-    public void setMessageText(String str) {
-        this.a.setText(str);
+    public dac(hbc hbcVar) {
+        this.F = hbcVar;
+    }
+
+    @Override // th3
+    public final void P(vp9 vp9Var) {
+        this.F.z0.n1();
     }
 }

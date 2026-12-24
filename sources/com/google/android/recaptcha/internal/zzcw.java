@@ -1,39 +1,39 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzcw extends lsb implements ow4 {
+final class zzcw extends i0c implements q15 {
     int zza;
-    final /* synthetic */ aw4 zzb;
+    final /* synthetic */ c15 zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzcw(int i, long j, long j2, double d, aw4 aw4Var, nz2 nz2Var) {
-        super(2, nz2Var);
-        this.zzb = aw4Var;
+    public zzcw(int i, long j, long j2, double d, c15 c15Var, x13 x13Var) {
+        super(2, x13Var);
+        this.zzb = c15Var;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        return new zzcw(20, 100L, 1000L, 2.0d, this.zzb, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        return new zzcw(20, 100L, 1000L, 2.0d, this.zzb, x13Var);
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzcw) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzcw) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
-    @Override // yg0
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        jcf.b(obj);
+        jmf.b(obj);
         if (i != 0) {
             return obj;
         }
-        aw4 aw4Var = this.zzb;
+        c15 c15Var = this.zzb;
         zzcx zzcxVar = zzcx.zza;
         this.zza = 1;
-        Object zza = zzcxVar.zza(20, 100L, 1000L, 2.0d, aw4Var, this);
-        j03 j03Var = j03.a;
-        return zza == j03Var ? j03Var : zza;
+        Object zza = zzcxVar.zza(20, 100L, 1000L, 2.0d, c15Var, this);
+        t23 t23Var = t23.a;
+        return zza == t23Var ? t23Var : zza;
     }
 }

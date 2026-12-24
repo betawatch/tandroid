@@ -1,13 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wu2 implements mv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wu2 {
-    public final HashMap a = new HashMap();
-    public final HashSet b = new HashSet();
-    public final ArrayList c = new ArrayList();
+    public /* synthetic */ wu2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // mv2
+    public final Object w(rq2 rq2Var) {
+        byte b = this.a;
+        return this.b;
+    }
 }

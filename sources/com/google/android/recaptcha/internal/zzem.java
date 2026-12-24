@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-final class zzem extends lsb implements ow4 {
+final class zzem extends i0c implements q15 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,29 +12,29 @@ final class zzem extends lsb implements ow4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzem(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, nz2 nz2Var) {
-        super(2, nz2Var);
+    public zzem(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, x13 x13Var) {
+        super(2, x13Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
-    @Override // yg0
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        zzem zzemVar = new zzem(this.zzb, this.zzc, this.zzd, nz2Var);
+    @Override // ki0
+    public final x13 create(Object obj, x13 x13Var) {
+        zzem zzemVar = new zzem(this.zzb, this.zzc, this.zzd, x13Var);
         zzemVar.zze = obj;
         return zzemVar;
     }
 
-    @Override // ow4
+    @Override // q15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzem) create((zzhh) obj, (nz2) obj2)).invokeSuspend(emc.a);
+        return ((zzem) create((zzhh) obj, (x13) obj2)).invokeSuspend(nuc.a);
     }
 
-    @Override // yg0
+    @Override // ki0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        jcf.b(obj);
+        jmf.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -42,7 +42,7 @@ final class zzem extends lsb implements ow4 {
         zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, null);
         this.zza = 1;
         Object zza = zzhj.zza(zzhhVar, zzelVar, this);
-        j03 j03Var = j03.a;
-        return zza == j03Var ? j03Var : zza;
+        t23 t23Var = t23.a;
+        return zza == t23Var ? t23Var : zza;
     }
 }

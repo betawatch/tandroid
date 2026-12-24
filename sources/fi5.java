@@ -1,49 +1,35 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class fi5 extends ry0 {
-    public yvc h1;
-    public di5 i1;
-    public LinearLayout j1;
-    public TextView[] k1;
-    public float l1;
-    public int m1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public interface fi5 {
+    void E();
 
-    public final void z0() {
-        TextView[] textViewArr = this.k1;
-        int i = this.m1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.l1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.m1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.l1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
-                }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
-        }
-        this.j1.setTranslationX(measuredWidth2);
-        this.i1.invalidate();
-    }
+    void F();
+
+    int I(Object obj);
+
+    void K(ii5 ii5Var);
+
+    float M();
+
+    int S();
+
+    void T(int i, boolean z);
+
+    int c(View view);
+
+    boolean g();
+
+    Object o(int i);
+
+    void r();
+
+    void t();
+
+    void v(float f, float f2, int i, int i2);
+
+    boolean x(float f);
 }

@@ -1,36 +1,21 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class qvf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public /* synthetic */ qvf(ko2 ko2Var) {
-        this.a = (Boolean) ko2Var.b;
-        this.b = (Boolean) ko2Var.c;
-        this.c = (Boolean) ko2Var.d;
-        this.d = (Boolean) ko2Var.e;
-        this.e = (Boolean) ko2Var.f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof qvf)) {
-            return false;
-        }
-        qvf qvfVar = (qvf) obj;
-        return p9f.a(this.a, qvfVar.a) && p9f.a(this.b, qvfVar.b) && p9f.a(this.c, qvfVar.c) && p9f.a(this.d, qvfVar.d) && p9f.a(this.e, qvfVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    public /* synthetic */ qvf(vhf vhfVar) {
+        this.a = vhfVar.a;
+        this.b = vhfVar.b;
+        this.c = vhfVar.c;
+        this.d = vhfVar.d;
+        this.e = vhfVar.e;
+        this.f = vhfVar.f;
     }
 }

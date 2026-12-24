@@ -1,139 +1,184 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
 
-/* loaded from: classes.dex */
-public abstract class lpd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final on9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile uod e = null;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class lpd extends Layout {
+    public final kpd a;
 
-    public lpd(on9 on9Var, String str, Object obj) {
-        if (((Uri) on9Var.b) == null) {
-            vi6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
-            throw null;
-        }
-        this.a = on9Var;
-        String valueOf = String.valueOf((String) on9Var.c);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) on9Var.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
+    public lpd(kpd kpdVar) {
+        super(kpdVar.a, mpd.b, Math.max(1, kpdVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = kpdVar;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
+    @Override // android.text.Layout
+    public final int getBottomPadding() {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final int getEllipsisCount(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final int getEllipsisStart(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            kpd kpdVar = this.a;
+            if (i2 >= kpdVar.g.length) {
+                return r2.length - 1;
+            }
+            int i3 = i2 + 1;
+            if (i < kpdVar.e[i3]) {
+                return i2;
+            }
+            i2 = i3;
+        }
+    }
+
+    @Override // android.text.Layout
+    public final float getLineLeft(int i) {
+        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
+    }
+
+    @Override // android.text.Layout
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override // android.text.Layout
+    public final float getLineRight(int i) {
+        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
+    }
+
+    @Override // android.text.Layout
+    public final int getLineStart(int i) {
+        kpd kpdVar = this.a;
+        return kpdVar.e[Math.max(0, Math.min(i, kpdVar.g.length))];
+    }
+
+    @Override // android.text.Layout
+    public final int getLineTop(int i) {
+        kpd kpdVar = this.a;
+        return kpdVar.f[Math.max(0, Math.min(i, kpdVar.g.length))];
+    }
+
+    @Override // android.text.Layout
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override // android.text.Layout
+    public final int getOffsetForHorizontal(int i, float f) {
+        kpd kpdVar = this.a;
+        int max = Math.max(0, Math.min(i, kpdVar.g.length - 1));
+        float[] fArr = kpdVar.g[max];
+        int[] iArr = kpdVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
+                    i3 = i5;
                 }
-                if (g != context) {
-                    h = null;
+            }
+        }
+        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(kpdVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
+        }
+        return iArr[max] + i3;
+    }
+
+    @Override // android.text.Layout
+    public final int getParagraphDirection(int i) {
+        return 1;
+    }
+
+    @Override // android.text.Layout
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        kpd kpdVar = this.a;
+        return kpdVar.g[lineForOffset][Math.max(0, Math.min(i - kpdVar.e[lineForOffset], r1.length - 1))];
+    }
+
+    @Override // android.text.Layout
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override // android.text.Layout
+    public final void getSelectionPath(int i, int i2, Path path) {
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
+                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
+                if (primaryHorizontal2 > primaryHorizontal) {
+                    path2 = path;
+                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
                 }
-                g = context;
+                i3++;
+                path = path2;
             }
         }
     }
 
-    public static Object c(lrd lrdVar) {
-        try {
-            return lrdVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return lrdVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
+    @Override // android.text.Layout
+    public final int getTopPadding() {
+        return 0;
     }
 
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
-            if (context == null) {
-                return false;
-            }
-            h = Boolean.valueOf(eaf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
+    @Override // android.text.Layout
+    public final boolean isRtlCharAt(int i) {
+        return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0092 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0093  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            cub.b("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        if (e() ? ((Boolean) c(new kf3("gms:phenotype:phenotype_flag:debug_bypass_phenotype", (byte) 3))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.b) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.b;
-                ConcurrentHashMap concurrentHashMap = uod.h;
-                uod uodVar = (uod) concurrentHashMap.get(uri);
-                if (uodVar == null) {
-                    uodVar = new uod(contentResolver, uri);
-                    uod uodVar2 = (uod) concurrentHashMap.putIfAbsent(uri, uodVar);
-                    if (uodVar2 == null) {
-                        uodVar.a.registerContentObserver(uodVar.b, false, uodVar.c);
-                    } else {
-                        uodVar = uodVar2;
-                    }
-                }
-                this.e = uodVar;
-            }
-            String str2 = (String) c(new awb(this, this.e, false, (byte) 10));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
-                }
-                String str3 = this.c;
-                if (e()) {
-                    try {
-                        b = s0g.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = s0g.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
-                        }
-                    }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
-                }
-                return obj2 != null ? obj2 : this.d;
-            }
-        }
-        obj = null;
-        if (obj == null) {
-        }
+    @Override // android.text.Layout
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
     }
 
-    public abstract Object d(String str);
+    @Override // android.text.Layout
+    public final void draw(Canvas canvas) {
+    }
 }

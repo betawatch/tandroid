@@ -1,43 +1,28 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yhd {
-    public static final yhd c;
-    public static final yhd d;
-    public static final yhd e;
-    public static final yhd f;
-    public static final /* synthetic */ yhd[] h;
-    public static final /* synthetic */ g74 n;
-    public final char a;
-    public final char b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yhd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cid b;
 
-    static {
-        yhd yhdVar = new yhd("OBJ", 0, '{', '}');
-        c = yhdVar;
-        yhd yhdVar2 = new yhd("LIST", 1, '[', ']');
-        d = yhdVar2;
-        yhd yhdVar3 = new yhd("MAP", 2, '{', '}');
-        e = yhdVar3;
-        yhd yhdVar4 = new yhd("POLY_OBJ", 3, '[', ']');
-        f = yhdVar4;
-        yhd[] yhdVarArr = {yhdVar, yhdVar2, yhdVar3, yhdVar4};
-        h = yhdVarArr;
-        n = new g74(yhdVarArr);
+    public /* synthetic */ yhd(cid cidVar, byte b) {
+        this.a = b;
+        this.b = cidVar;
     }
 
-    public yhd(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
-    }
-
-    public static yhd valueOf(String str) {
-        return (yhd) Enum.valueOf(yhd.class, str);
-    }
-
-    public static yhd[] values() {
-        return (yhd[]) h.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cid cidVar = this.b;
+        switch (b) {
+            case 0:
+                cidVar.h0 = null;
+                break;
+            default:
+                cidVar.getClass();
+                d61.b0(cidVar).N(xo6.M0(2131745420, null), xo6.M0(2131751028, null)).j();
+                break;
+        }
     }
 }

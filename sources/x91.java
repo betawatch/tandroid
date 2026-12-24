@@ -1,27 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x91 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ta1 b;
-
-    public /* synthetic */ x91(ta1 ta1Var, byte b) {
-        this.a = b;
-        this.b = ta1Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ta1 ta1Var = this.b;
-        switch (b) {
-            case 0:
-                ta1Var.l0(false);
-                break;
-            default:
-                ta1Var.c0();
-                break;
-        }
-    }
+public final class x91 {
+    public long a;
+    public final ArrayList b = new ArrayList();
 }

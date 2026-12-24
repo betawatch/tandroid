@@ -1,34 +1,39 @@
 // default package
 
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.View;
-import android.widget.ImageButton;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class a37 extends y27 {
-    public final int A;
-    public final /* synthetic */ e37 B;
-    public final TextView z;
+public final /* synthetic */ class a37 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x57 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int[] e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public a37(e37 e37Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
-        this.B = e37Var;
-        g37 g37Var = e37Var.x;
-        this.z = (TextView) view.findViewById(R.id.mr_group_volume_route_name);
-        Resources resources = g37Var.E.getResources();
-        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-        TypedValue typedValue = new TypedValue();
-        resources.getValue(R.dimen.mr_dynamic_volume_group_list_item_height, typedValue, true);
-        this.A = (int) typedValue.getDimension(displayMetrics);
+    public /* synthetic */ a37(x57 x57Var, long j, long j2, int[] iArr, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = j;
+        this.d = j2;
+        this.e = iArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                x57Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+            case 1:
+                x57Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+            default:
+                x57Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+        }
     }
 }

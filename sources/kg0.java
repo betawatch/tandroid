@@ -1,41 +1,103 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.app.Activity;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kg0 {
-    public static final kg0 a;
-    public static final kg0 b;
-    public static final kg0 c;
-    public static final kg0 d;
-    public static final /* synthetic */ kg0[] e;
+public final class kg0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
+    public static final kg0 e = new kg0();
+    public final AtomicBoolean a = new AtomicBoolean();
+    public final AtomicBoolean b = new AtomicBoolean();
+    public final ArrayList c = new ArrayList();
+    public boolean d = false;
 
-    static {
-        kg0 kg0Var = new kg0("AZTEC", 0);
-        a = kg0Var;
-        kg0 kg0Var2 = new kg0("CODABAR", 1);
-        kg0 kg0Var3 = new kg0("CODE_39", 2);
-        kg0 kg0Var4 = new kg0("CODE_93", 3);
-        kg0 kg0Var5 = new kg0("CODE_128", 4);
-        b = kg0Var5;
-        kg0 kg0Var6 = new kg0("DATA_MATRIX", 5);
-        kg0 kg0Var7 = new kg0("EAN_8", 6);
-        kg0 kg0Var8 = new kg0("EAN_13", 7);
-        kg0 kg0Var9 = new kg0("ITF", 8);
-        kg0 kg0Var10 = new kg0("MAXICODE", 9);
-        kg0 kg0Var11 = new kg0("PDF_417", 10);
-        c = kg0Var11;
-        kg0 kg0Var12 = new kg0("QR_CODE", 11);
-        d = kg0Var12;
-        e = new kg0[]{kg0Var, kg0Var2, kg0Var3, kg0Var4, kg0Var5, kg0Var6, kg0Var7, kg0Var8, kg0Var9, kg0Var10, kg0Var11, kg0Var12, new kg0("RSS_14", 12), new kg0("RSS_EXPANDED", 13), new kg0("UPC_A", 14), new kg0("UPC_E", 15), new kg0("UPC_EAN_EXTENSION", 16)};
+    public static void b(Application application) {
+        kg0 kg0Var = e;
+        synchronized (kg0Var) {
+            if (!kg0Var.d) {
+                application.registerActivityLifecycleCallbacks(kg0Var);
+                application.registerComponentCallbacks(kg0Var);
+                kg0Var.d = true;
+            }
+        }
     }
 
-    public static kg0 valueOf(String str) {
-        return (kg0) Enum.valueOf(kg0.class, str);
+    public final void a(jg0 jg0Var) {
+        synchronized (e) {
+            this.c.add(jg0Var);
+        }
     }
 
-    public static kg0[] values() {
-        return (kg0[]) e.clone();
+    public final void c(boolean z) {
+        synchronized (e) {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((jg0) obj).a(z);
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks2
+    public final void onTrimMemory(int i) {
+        if (i == 20 && this.a.compareAndSet(false, true)) {
+            this.b.set(true);
+            c(true);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onLowMemory() {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

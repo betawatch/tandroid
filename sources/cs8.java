@@ -1,34 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class cs8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ js8 b;
+public final class cs8 extends iob {
+    public final /* synthetic */ ds8 p2;
 
-    public /* synthetic */ cs8(js8 js8Var, byte b) {
-        this.a = b;
-        this.b = js8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cs8(ds8 ds8Var, Context context, Object obj, TLObject tLObject, h8c h8cVar) {
+        super(context, obj, tLObject, h8cVar);
+        this.p2 = ds8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        js8 js8Var = this.b;
-        switch (b) {
-            case 0:
-                js8Var.S.setTranslationY(0.0f);
-                break;
-            case 1:
-                js8Var.S.setTranslationY(0.0f);
-                break;
-            default:
-                js8Var.S.setTranslationY(0.0f);
-                js8Var.n0();
-                break;
+    @Override // iob, i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.p2.b;
+        if (photoViewer.X3 == this) {
+            photoViewer.X3 = null;
         }
     }
 }

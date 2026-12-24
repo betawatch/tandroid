@@ -1,57 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.SparseIntArray;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ny0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ py0 b;
+public final class ny0 {
+    public final SparseIntArray a = new SparseIntArray();
+    public final SparseIntArray b = new SparseIntArray();
+    public final int[] c = {l8c.A6, l8c.o8, l8c.A8, l8c.y8, l8c.z8, l8c.C5, l8c.rj};
+    public float d;
 
-    public /* synthetic */ ny0(py0 py0Var, byte b) {
-        this.a = b;
-        this.b = py0Var;
+    public final int a(int i) {
+        return or2.f(this.d, this.a.get(i), this.b.get(i));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        py0 py0Var = this.b;
-        switch (b) {
-            case 0:
-                ry0 ry0Var = py0Var.H;
-                ry0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                ry0Var.b0();
-                ry0Var.j0(ry0Var.b.getTranslationY());
-                py0Var.invalidate();
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                py0Var.E = floatValue;
-                ry0 ry0Var2 = py0Var.H;
-                ry0Var2.b.setTranslationX(floatValue);
-                ry0Var2.c.invalidate();
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                py0Var.E = floatValue2;
-                ry0 ry0Var3 = py0Var.H;
-                ry0Var3.b.setTranslationX(floatValue2);
-                ry0Var3.c.invalidate();
-                break;
-            case 3:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ry0 ry0Var4 = py0Var.H;
-                ry0Var4.Y.setAlpha(ry0Var4.n0 ? (int) (ry0Var4.o0 * floatValue3) : 0);
-                break;
-            default:
-                ry0 ry0Var5 = py0Var.H;
-                iy0 iy0Var = ry0Var5.c;
-                if (iy0Var != null) {
-                    iy0Var.invalidate();
-                }
-                ry0Var5.b0();
-                break;
+    public final void b(a aVar, float f) {
+        this.d = f;
+        int i = l8c.A6;
+        aVar.setTitleColor(a(i));
+        aVar.setSubtitleColor(l8c.q1(0.45f, a(i)));
+        aVar.L(a(i), false);
+        ImageView imageView = aVar.e;
+        if (imageView != null) {
+            imageView.setColorFilter(new PorterDuffColorFilter(a(i), PorterDuff.Mode.SRC_IN));
+        }
+        aVar.K(a(l8c.o8), false);
+    }
+
+    public final void c(SparseIntArray sparseIntArray, int i, h8c h8cVar) {
+        int i2;
+        int[] iArr = this.c;
+        int i3 = 0;
+        if (i == 0) {
+            while (i3 < iArr.length) {
+                int i4 = iArr[i3];
+                sparseIntArray.put(i4, l8c.u0(i4, h8cVar));
+                i3++;
+            }
+            return;
+        }
+        int i5 = or2.h(i) < 0.5d ? -1 : -16777216;
+        int p = or2.p(i5, 60);
+        while (i3 < iArr.length) {
+            int i6 = iArr[i3];
+            if (i6 == l8c.A8 || i6 == l8c.y8 || i6 == l8c.z8 || i6 == (i2 = l8c.C5)) {
+                sparseIntArray.put(i6, l8c.u0(i6, h8cVar));
+            } else if (i6 == l8c.rj) {
+                sparseIntArray.put(i6, or2.f(0.5f, i, i5));
+            } else if (i6 == l8c.o8 || i6 == i2) {
+                sparseIntArray.put(i6, p);
+            } else {
+                sparseIntArray.put(i6, i5);
+            }
+            i3++;
         }
     }
 }

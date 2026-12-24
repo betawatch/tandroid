@@ -1,19 +1,27 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class iva extends c4 {
-    public static final Parcelable.Creator<iva> CREATOR = new ynd((byte) 22);
-    public ArrayList a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class iva extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return cn.X(LaunchActivity.O1);
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.n(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        Activity X = cn.X(a.b);
+        return X == null ? LaunchActivity.O1 : X;
     }
 }

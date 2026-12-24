@@ -1,24 +1,10 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class h30 extends q9a {
-    public final /* synthetic */ p30 n0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h30(p30 p30Var, Activity activity, k0c k0cVar) {
-        super(k0cVar, activity, false);
-        this.n0 = p30Var;
-    }
-
-    @Override // q9a
-    public final boolean d(MotionEvent motionEvent) {
-        if (this.n0.w2 != 0) {
-            return false;
-        }
-        return super.d(motionEvent);
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class h30 {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public byte d;
 }

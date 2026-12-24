@@ -2,163 +2,163 @@ package com.google.android.recaptcha.internal;
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zzde implements kg3 {
-    private final /* synthetic */ ds2 zza;
+public final class zzde implements gk3 {
+    private final /* synthetic */ nu2 zza;
 
-    public zzde(ds2 ds2Var) {
-        this.zza = ds2Var;
+    public zzde(nu2 nu2Var) {
+        this.zza = nu2Var;
     }
 
-    @Override // f26
-    public final hj2 attachChild(kj2 kj2Var) {
-        return ((t26) this.zza).attachChild(kj2Var);
+    @Override // h86
+    public final nl2 attachChild(ql2 ql2Var) {
+        return ((v86) this.zza).attachChild(ql2Var);
     }
 
-    @Override // kg3
-    public final Object await(nz2 nz2Var) {
-        return ((es2) this.zza).h(nz2Var);
+    @Override // gk3
+    public final Object await(x13 x13Var) {
+        return ((ou2) this.zza).h(x13Var);
     }
 
     public final /* synthetic */ boolean cancel(Throwable th) {
-        CancellationException g26Var;
-        t26 t26Var = (t26) this.zza;
+        CancellationException i86Var;
+        v86 v86Var = (v86) this.zza;
         if (th != null) {
-            t26Var.getClass();
-            g26Var = t26.M(t26Var, th);
+            v86Var.getClass();
+            i86Var = v86.M(v86Var, th);
         } else {
-            g26Var = new g26(t26Var.l(), null, t26Var);
+            i86Var = new i86(v86Var.l(), null, v86Var);
         }
-        t26Var.j(g26Var);
+        v86Var.j(i86Var);
         return true;
     }
 
-    @Override // a03
-    public final Object fold(Object obj, ow4 ow4Var) {
-        t26 t26Var = (t26) this.zza;
-        t26Var.getClass();
-        ow4Var.getClass();
-        return ow4Var.invoke(obj, t26Var);
+    @Override // k23
+    public final Object fold(Object obj, q15 q15Var) {
+        v86 v86Var = (v86) this.zza;
+        v86Var.getClass();
+        q15Var.getClass();
+        return q15Var.invoke(obj, v86Var);
     }
 
-    @Override // a03
-    public final yz2 get(zz2 zz2Var) {
-        t26 t26Var = (t26) this.zza;
-        t26Var.getClass();
-        return yre.a(t26Var, zz2Var);
+    @Override // k23
+    public final i23 get(j23 j23Var) {
+        v86 v86Var = (v86) this.zza;
+        v86Var.getClass();
+        return t2f.a(v86Var, j23Var);
     }
 
-    @Override // f26
+    @Override // h86
     public final CancellationException getCancellationException() {
-        return ((t26) this.zza).getCancellationException();
+        return ((v86) this.zza).getCancellationException();
     }
 
-    @Override // f26
-    public final eja getChildren() {
-        return ((t26) this.zza).getChildren();
+    @Override // h86
+    public final tqa getChildren() {
+        return ((v86) this.zza).getChildren();
     }
 
-    @Override // kg3
+    @Override // gk3
     public final Object getCompleted() {
-        return ((es2) this.zza).q();
+        return ((ou2) this.zza).q();
     }
 
-    @Override // kg3
+    @Override // gk3
     public final Throwable getCompletionExceptionOrNull() {
-        return ((t26) this.zza).getCompletionExceptionOrNull();
+        return ((v86) this.zza).getCompletionExceptionOrNull();
     }
 
-    @Override // yz2
-    public final zz2 getKey() {
+    @Override // i23
+    public final j23 getKey() {
         this.zza.getClass();
-        return nm5.c;
+        return nu7.b;
     }
 
-    public final ada getOnAwait() {
-        es2 es2Var = (es2) this.zza;
-        es2Var.getClass();
-        nkc.a(3, q26.a);
-        nkc.a(3, r26.a);
-        return new v9(es2Var);
+    public final qka getOnAwait() {
+        ou2 ou2Var = (ou2) this.zza;
+        ou2Var.getClass();
+        wsc.a(3, s86.a);
+        wsc.a(3, t86.a);
+        return new zp8(ou2Var, (byte) 17);
     }
 
-    public final zca getOnJoin() {
-        t26 t26Var = (t26) this.zza;
-        t26Var.getClass();
-        nkc.a(3, s26.a);
-        return new lx5(t26Var);
+    public final oka getOnJoin() {
+        v86 v86Var = (v86) this.zza;
+        v86Var.getClass();
+        wsc.a(3, u86.a);
+        return new pka(v86Var);
     }
 
-    public final f26 getParent() {
-        t26 t26Var = (t26) this.zza;
-        t26Var.getClass();
-        hj2 hj2Var = (hj2) cy.a.getObjectVolatile(t26Var, t26.a);
-        if (hj2Var != null) {
-            return hj2Var.getParent();
+    public final h86 getParent() {
+        v86 v86Var = (v86) this.zza;
+        v86Var.getClass();
+        nl2 nl2Var = (nl2) ez.a.getObjectVolatile(v86Var, v86.a);
+        if (nl2Var != null) {
+            return nl2Var.getParent();
         }
         return null;
     }
 
-    @Override // f26
-    public final hs3 invokeOnCompletion(aw4 aw4Var) {
-        return ((t26) this.zza).invokeOnCompletion(aw4Var);
+    @Override // h86
+    public final aw3 invokeOnCompletion(c15 c15Var) {
+        return ((v86) this.zza).invokeOnCompletion(c15Var);
     }
 
-    @Override // f26
+    @Override // h86
     public final boolean isActive() {
-        return ((t26) this.zza).isActive();
+        return ((v86) this.zza).isActive();
     }
 
-    @Override // f26
+    @Override // h86
     public final boolean isCancelled() {
-        return ((t26) this.zza).isCancelled();
+        return ((v86) this.zza).isCancelled();
     }
 
     public final boolean isCompleted() {
-        return !(((t26) this.zza).v() instanceof dw5);
+        return !(((v86) this.zza).v() instanceof v16);
     }
 
-    @Override // f26
-    public final Object join(nz2 nz2Var) {
-        return ((t26) this.zza).join(nz2Var);
+    @Override // h86
+    public final Object join(x13 x13Var) {
+        return ((v86) this.zza).join(x13Var);
     }
 
-    @Override // a03
-    public final a03 minusKey(zz2 zz2Var) {
-        t26 t26Var = (t26) this.zza;
-        t26Var.getClass();
-        return yre.b(t26Var, zz2Var);
+    @Override // k23
+    public final k23 minusKey(j23 j23Var) {
+        v86 v86Var = (v86) this.zza;
+        v86Var.getClass();
+        return t2f.b(v86Var, j23Var);
     }
 
-    @Override // a03
-    public final a03 plus(a03 a03Var) {
-        t26 t26Var = (t26) this.zza;
-        t26Var.getClass();
-        return yre.c(t26Var, a03Var);
+    @Override // k23
+    public final k23 plus(k23 k23Var) {
+        v86 v86Var = (v86) this.zza;
+        v86Var.getClass();
+        return t2f.c(v86Var, k23Var);
     }
 
-    @Override // f26
+    @Override // h86
     public final boolean start() {
-        return ((t26) this.zza).start();
+        return ((v86) this.zza).start();
     }
 
-    @Override // f26
-    public final hs3 invokeOnCompletion(boolean z, boolean z2, aw4 aw4Var) {
-        return ((t26) this.zza).invokeOnCompletion(z, z2, aw4Var);
+    @Override // h86
+    public final aw3 invokeOnCompletion(boolean z, boolean z2, c15 c15Var) {
+        return ((v86) this.zza).invokeOnCompletion(z, z2, c15Var);
     }
 
-    public final f26 plus(f26 f26Var) {
-        ((t26) this.zza).getClass();
-        return f26Var;
+    public final h86 plus(h86 h86Var) {
+        ((v86) this.zza).getClass();
+        return h86Var;
     }
 
-    @Override // f26
+    @Override // h86
     public final void cancel(CancellationException cancellationException) {
-        ((t26) this.zza).cancel(cancellationException);
+        ((v86) this.zza).cancel(cancellationException);
     }
 
     public final /* synthetic */ void cancel() {
-        ((t26) this.zza).cancel(null);
+        ((v86) this.zza).cancel(null);
     }
 }

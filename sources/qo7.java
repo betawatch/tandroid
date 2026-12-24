@@ -1,23 +1,35 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qo7 extends c4 {
-    public static final Parcelable.Creator<qo7> CREATOR = new fkd((byte) 1);
-    public final PendingIntent a;
+public final /* synthetic */ class qo7 implements xs7 {
+    public final /* synthetic */ pq7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ TLRPC.InputPeer e;
+    public final /* synthetic */ long f;
 
-    public qo7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public /* synthetic */ qo7(pq7 pq7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = pq7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.s(parcel, r);
+    @Override // xs7
+    public final void a(int i) {
+        pq7 pq7Var = this.a;
+        long e = pq7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            pq7Var.I1().b();
+        }
+        pq7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        pq7Var.H(1);
     }
 }

@@ -1,23 +1,116 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class jf3 {
-    public static final Logger f = Logger.getLogger(iic.class.getName());
-    public final ue3 a;
-    public final Executor b;
-    public final qn7 c;
-    public final w2a d;
-    public final w2a e;
+public final /* synthetic */ class jf3 implements hl6 {
+    public final /* synthetic */ byte a;
 
-    public jf3(Executor executor, qn7 qn7Var, ue3 ue3Var, w2a w2aVar, w2a w2aVar2) {
-        this.b = executor;
-        this.c = qn7Var;
-        this.a = ue3Var;
-        this.d = w2aVar;
-        this.e = w2aVar2;
+    public /* synthetic */ jf3(pl plVar) {
+        this.a = (byte) 13;
+    }
+
+    @Override // hl6
+    public final void invoke(Object obj) {
+        ql qlVar = (ql) obj;
+        switch (this.a) {
+            case 0:
+                qlVar.getClass();
+                break;
+            case 1:
+                qlVar.getClass();
+                break;
+            case 2:
+                qlVar.getClass();
+                break;
+            case 3:
+                qlVar.getClass();
+                break;
+            case 4:
+                qlVar.getClass();
+                break;
+            case 5:
+                qlVar.getClass();
+                break;
+            case 6:
+                qlVar.getClass();
+                break;
+            case 7:
+                qlVar.getClass();
+                break;
+            case 8:
+                qlVar.getClass();
+                break;
+            case 9:
+                qlVar.getClass();
+                break;
+            case 10:
+                qlVar.getClass();
+                break;
+            case 11:
+                qlVar.getClass();
+                break;
+            case 12:
+                qlVar.getClass();
+                break;
+            case 13:
+                qlVar.getClass();
+                break;
+            case 14:
+                qlVar.getClass();
+                break;
+            case 15:
+                qlVar.getClass();
+                break;
+            case 16:
+                qlVar.getClass();
+                break;
+            case 17:
+                qlVar.getClass();
+                break;
+            case 18:
+                qlVar.getClass();
+                break;
+            case 19:
+                qlVar.getClass();
+                break;
+            case 20:
+                qlVar.getClass();
+                break;
+            case 21:
+                qlVar.getClass();
+                break;
+            case 22:
+                qlVar.getClass();
+                break;
+            case 23:
+                qlVar.getClass();
+                break;
+            case 24:
+                qlVar.getClass();
+                break;
+            case 25:
+                qlVar.getClass();
+                break;
+            case 26:
+                qlVar.getClass();
+                break;
+            case 27:
+                qlVar.getClass();
+                break;
+            case 28:
+                qlVar.getClass();
+                break;
+            default:
+                qlVar.getClass();
+                break;
+        }
+    }
+
+    public /* synthetic */ jf3(pl plVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ jf3(pl plVar, String str, long j, long j2) {
+        this.a = (byte) 10;
     }
 }

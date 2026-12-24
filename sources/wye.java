@@ -1,34 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import org.telegram.messenger.beta.R;
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class wye {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i == 1) {
-            return context.getString(R.string.fingerprint_error_hw_not_available);
-        }
-        if (i != 7) {
-            switch (i) {
-                case 9:
-                    break;
-                case 10:
-                    return context.getString(R.string.fingerprint_error_user_canceled);
-                case 11:
-                    return context.getString(R.string.fingerprint_error_no_fingerprints);
-                case 12:
-                    return context.getString(R.string.fingerprint_error_hw_not_present);
-                default:
-                    Log.e("BiometricUtils", "Unknown error code: " + i);
-                    return context.getString(R.string.default_error_msg);
+public final class wye extends pvf implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+
+    public wye() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
             }
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            ft7.h(e);
+            throw null;
         }
-        return context.getString(R.string.fingerprint_error_lockout);
+    }
+
+    public final String toString() {
+        return this.d;
     }
 }

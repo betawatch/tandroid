@@ -1,16 +1,20 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface ka6 {
-    void a(String str, ga6 ga6Var);
+public final class ka6 {
+    public static final /* synthetic */ ka6[] a = {new ka6("PUBLIC", 0), new ka6("PROTECTED", 1), new ka6("INTERNAL", 2), new ka6("PRIVATE", 3)};
 
-    ga6 b(Class cls, String str);
+    /* JADX INFO: Fake field, exist only in values array */
+    ka6 EF5;
 
-    Activity e();
+    public static ka6 valueOf(String str) {
+        return (ka6) Enum.valueOf(ka6.class, str);
+    }
 
-    void startActivityForResult(Intent intent, int i);
+    public static ka6[] values() {
+        return (ka6[]) a.clone();
+    }
 }

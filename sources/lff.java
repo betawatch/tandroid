@@ -1,8 +1,27 @@
 // default package
 
-import android.os.IInterface;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface lff extends IInterface {
+public final class lff extends c4 {
+    public static final Parcelable.Creator<lff> CREATOR = new faf((byte) 17);
+    public Bundle a;
+    public pg4[] b;
+    public int c;
+    public xx2 d;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.b(parcel, 1, this.a);
+        umf.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        umf.k(parcel, 4, this.d, i);
+        umf.s(parcel, r);
+    }
 }

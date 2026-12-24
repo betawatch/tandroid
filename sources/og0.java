@@ -1,54 +1,44 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class og0 extends xxa {
-    public final /* synthetic */ byte O0;
+public final /* synthetic */ class og0 implements rg0 {
+    public final /* synthetic */ sg0 a;
+    public final /* synthetic */ dhe[] b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ h46[] d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ og0(Context context, byte b) {
-        super(context);
-        this.O0 = b;
+    public /* synthetic */ og0(sg0 sg0Var, dhe[] dheVarArr, Runnable[] runnableArr, h46[] h46VarArr) {
+        this.a = sg0Var;
+        this.b = dheVarArr;
+        this.c = runnableArr;
+        this.d = h46VarArr;
     }
 
-    @Override // xxa
-    public final boolean k(CharSequence charSequence) {
-        switch (this.O0) {
-            case 0:
-                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
+    @Override // rg0
+    public final void dispose() {
+        sg0 sg0Var = this.a;
+        dhe[] dheVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        h46[] h46VarArr = this.d;
+        dheVarArr[0] = null;
+        if (sg0Var.e.contains(runnableArr)) {
+            pv3 pv3Var = Utilities.e;
+            pv3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                pv3Var.a(runnable);
+            }
+            sg0Var.e.remove(runnableArr);
         }
-    }
-
-    @Override // xxa
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.O0) {
-            case 1:
-                return super.l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            case 2:
-                return super.l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override // xxa, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.O0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        for (h46 h46Var : h46VarArr) {
+            Bitmap bitmap = (Bitmap) sg0Var.b.remove(h46Var);
+            sg0Var.c.remove(h46Var);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
         }
     }
 }

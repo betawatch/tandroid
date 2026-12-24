@@ -1,73 +1,43 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sh4 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hi4 b;
+public final class sh4 {
+    public final View a;
+    public final Bitmap b;
+    public boolean c;
+    public final Paint d = new Paint(2);
+    public float e;
 
-    public /* synthetic */ sh4(hi4 hi4Var, byte b) {
-        this.a = b;
-        this.b = hi4Var;
+    public sh4(View view, Bitmap bitmap) {
+        this.a = view;
+        this.b = bitmap;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final hi4 hi4Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                bm.g3(new Runnable() { // from class: th4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        hi4 hi4Var2 = hi4Var;
-                        switch (b3) {
-                            case 0:
-                                hi4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    xu2.u(null, 2131750698, j41.b0(hi4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                hi4Var2.g0(tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                hi4Var.getClass();
-                final byte b3 = 1;
-                bm.g3(new Runnable() { // from class: th4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        hi4 hi4Var2 = hi4Var;
-                        switch (b32) {
-                            case 0:
-                                hi4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    xu2.u(null, 2131750698, j41.b0(hi4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                hi4Var2.g0(tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public static sh4 a(View view) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return null;
+        }
+        int width = view.getWidth();
+        int height = view.getHeight();
+        if (width <= 0 || height <= 0 || width * height > 4000000) {
+            return null;
+        }
+        try {
+            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            float alpha = view.getAlpha();
+            view.setAlpha(1.0f);
+            view.draw(canvas);
+            view.setAlpha(alpha);
+            return new sh4(view, createBitmap);
+        } catch (Throwable unused) {
+            return null;
         }
     }
 }

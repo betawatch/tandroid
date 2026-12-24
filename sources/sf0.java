@@ -1,16 +1,16 @@
 // default package
 
-import android.os.Handler;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class sf0 {
-    public final Handler a;
-    public final uc3 b;
-    public boolean c;
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(sf0.class, "notCompletedCount$volatile");
+    public final gk3[] a;
+    private volatile /* synthetic */ int notCompletedCount$volatile;
 
-    public sf0(Handler handler, uc3 uc3Var) {
-        this.a = handler;
-        this.b = uc3Var;
+    public sf0(gk3[] gk3VarArr) {
+        this.a = gk3VarArr;
+        this.notCompletedCount$volatile = gk3VarArr.length;
     }
 }

@@ -1,59 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class oq6 extends ReplacementSpan {
-    public final String a;
-    public final boolean b;
-    public final TextPaint c;
-    public final Paint d;
-    public final float e;
-    public final /* synthetic */ qq6 f;
+public final /* synthetic */ class oq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sq6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public oq6(qq6 qq6Var, int i, boolean z) {
-        this.f = qq6Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.d = new Paint(1);
-        String valueOf = String.valueOf(i);
-        this.a = valueOf;
-        this.b = z;
-        textPaint.setTextSize(bm.O(11.0f));
-        textPaint.setTypeface(bm.o());
-        this.e = Math.max(bm.M(7.333f), textPaint.measureText(valueOf)) + bm.M(10.0f);
+    public /* synthetic */ oq6(sq6 sq6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = sq6Var;
+        this.c = arrayList;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + bm.M(5.0f);
-        float M2 = ((i3 + i5) / 2.0f) + bm.M(1.0f);
-        float M3 = bm.M(17.333f) / 2.0f;
-        int i6 = this.b ? p0c.xi : p0c.O9;
-        qq6 qq6Var = this.f;
-        int themedColor = qq6Var.getThemedColor(i6);
-        Paint paint2 = this.d;
-        paint2.setColor(themedColor);
-        int themedColor2 = qq6Var.getThemedColor(p0c.m8);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(themedColor2);
-        RectF rectF = bm.P;
-        float f2 = this.e;
-        rectF.set(M, M2 - M3, M + f2, M2 + M3);
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float A = xu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
-        String str = this.a;
-        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, A, textPaint);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) Math.ceil(bm.M(5.0f) + this.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        sq6 sq6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList2 = sq6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    rq6 rq6Var = (rq6) arrayList2.get(i);
+                    sq6Var.a.k(rq6Var.a, rq6Var);
+                }
+                cn.g3(new oq6(sq6Var, arrayList, (byte) 1));
+                break;
+            default:
+                sq6Var.M.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    rq6 rq6Var2 = (rq6) arrayList.get(i2);
+                    sq6Var.N.k(rq6Var2.a, rq6Var2);
+                }
+                sq6.q();
+                j38.e().k(j38.M4, new Object[0]);
+                break;
+        }
     }
 }

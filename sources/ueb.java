@@ -1,95 +1,62 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ueb extends mf0 implements tw7 {
-    public final int H;
-    public int I;
-    public String J;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class ueb extends ok9 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public ueb(Context context, int i) {
-        super(context);
-        this.J = "tg_placeholders_android";
-        this.H = i;
+    static {
+        String str = ayc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.A0) {
-            if (this.J.equals((String) objArr[0])) {
-                v();
-            }
+    public ueb(int i, float f) {
+        boolean z = false;
+        alf.e("maxStars must be a positive integer", i > 0);
+        if (f >= 0.0f && f <= i) {
+            z = true;
         }
+        alf.e("starRating is out of range [0, maxStars]", z);
+        this.b = i;
+        this.c = f;
     }
 
-    @Override // mf0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v();
-        xw7.f(this.H).b(this, xw7.A0);
+    @Override // ok9
+    public final boolean b() {
+        return this.c != -1.0f;
     }
 
-    @Override // mf0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        xw7.f(this.H).n(this, xw7.A0);
+    @Override // ok9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ok9.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
     }
 
-    public void setStickerNum(int i) {
-        if (this.I != i) {
-            this.I = i;
-            v();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ueb)) {
+            return false;
         }
+        ueb uebVar = (ueb) obj;
+        return this.b == uebVar.b && this.c == uebVar.c;
     }
 
-    public void setStickerPackName(String str) {
-        this.J = str;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void v() {
-        TLRPC.Document document;
-        tsb d;
-        int i = this.H;
-        TLRPC.TL_messages_stickerSet r0 = uz6.e0(i).r0(this.J);
-        if (r0 == null) {
-            r0 = uz6.e0(i).p0(this.J);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
-        if (tL_messages_stickerSet != null) {
-            int size = tL_messages_stickerSet.documents.size();
-            int i2 = this.I;
-            if (size > i2) {
-                document = tL_messages_stickerSet.documents.get(i2);
-                d = document != null ? os3.d(document.thumbs, p0c.W6, 0.2f, false) : null;
-                if (d != null) {
-                    d.d = 512;
-                    d.e = 512;
-                }
-                if (document == null) {
-                    o(gu5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
-                    return;
-                } else {
-                    this.a.f();
-                    uz6.e0(i).f1(this.J, false, tL_messages_stickerSet == null);
-                    return;
-                }
-            }
-        }
-        document = null;
-        d = document != null ? os3.d(document.thumbs, p0c.W6, 0.2f, false) : null;
-        if (d != null) {
-        }
-        if (document == null) {
-        }
+    public ueb(int i) {
+        alf.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

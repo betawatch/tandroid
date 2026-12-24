@@ -1,105 +1,68 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.SurfaceHolder;
-import android.view.TextureView;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
 import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class j94 implements qtc, x40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
-    public final /* synthetic */ o94 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class j94 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final /* synthetic */ k94 x;
 
-    public j94(o94 o94Var) {
-        this.a = o94Var;
+    public j94(k94 k94Var) {
+        this.x = k94Var;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        o94 o94Var = this.a;
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new cr1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
-            return;
-        }
-        Surface surface = new Surface(surfaceTexture);
-        o94Var.q1(surface);
-        o94Var.U = surface;
-        o94Var.f1(i, i2);
+    public final void a(Runnable runnable, boolean z) {
+        String[] H0 = cn.H0();
+        x57.e0(this.x.U.g1).d2(false, H0.length == 0 ? "" : H0[0], this.a, new t82((Object) this, z, (Object) runnable, (byte) 1), z);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        o94 o94Var = this.a;
-        ArrayList arrayList = o94Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((ctc) ((usc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
-                return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        k94 k94Var = this.x;
+        p94 p94Var = k94Var.U;
+        if (TextUtils.isEmpty(k94Var.R)) {
+            zo9 adapter = p94Var.H0.getAdapter();
+            h94 h94Var = p94Var.C0;
+            if (adapter != h94Var) {
+                p94Var.H0.setAdapter(h94Var);
             }
-        }
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new nz3(this, surfaceTexture));
-            return true;
-        }
-        o94Var.q1(null);
-        o94Var.f1(0, 0);
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        o94 o94Var = this.a;
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new au(this, surfaceTexture, i, i2));
-        } else {
-            o94Var.f1(i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        o94 o94Var = this.a;
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new z24(this, surfaceTexture, (byte) 8));
+            k94Var.f();
             return;
         }
-        ArrayList arrayList = o94Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((ctc) ((usc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+        byte b = 1;
+        int i = k94Var.Q + 1;
+        k94Var.Q = i;
+        this.b = i;
+        this.a = k94Var.R;
+        k94Var.H = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        p94Var.K0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.B(new y64(this, b), new i94(this, b));
+        } else {
+            Utilities.B(new y64(this, b), new i94(this, (byte) 2), new i94(this, (byte) 3), new i94(this, (byte) 4), new i94(this, (byte) 5), new i94(this, (byte) 6), new i94(this, (byte) 7));
         }
-    }
-
-    @Override // android.view.SurfaceHolder.Callback
-    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        this.a.f1(i2, i3);
-    }
-
-    @Override // android.view.SurfaceHolder.Callback
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        o94 o94Var = this.a;
-        if (o94Var.W) {
-            o94Var.q1(surfaceHolder.getSurface());
-        }
-    }
-
-    @Override // android.view.SurfaceHolder.Callback
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        o94 o94Var = this.a;
-        if (o94Var.W) {
-            o94Var.q1(null);
-        }
-        o94Var.f1(0, 0);
     }
 }

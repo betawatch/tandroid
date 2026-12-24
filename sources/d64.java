@@ -1,82 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import java.io.Serializable;
+import android.widget.EditText;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d64 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d64 extends h44 {
+    public final WeakReference a;
 
-    public /* synthetic */ d64(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    public d64(EditText editText) {
+        this.a = new WeakReference(editText);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.d;
-        int i2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                f64 f64Var = (f64) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < 3) {
-                    f64Var.f[i] = bm.V1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
-                    i++;
-                }
-                f64Var.a();
-                break;
-            case 1:
-                i15 i15Var = (i15) obj2;
-                int[] iArr = (int[]) obj;
-                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
-                int i3 = iArr[0];
-                if (round != i3) {
-                    i15Var.q1.scrollBy(0, round - i3);
-                    iArr[0] = round;
-                    break;
-                }
-                break;
-            case 2:
-                y56 y56Var = (y56) obj2;
-                y56Var.m1.a = fp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                u56 u56Var = y56Var.D0;
-                if (u56Var != null) {
-                    u56Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                l78 l78Var = (l78) obj2;
-                l78Var.d1.a = fp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                t68 t68Var = l78Var.u0;
-                if (t68Var != null) {
-                    t68Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((lsa) obj2).e.C1.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ((tra) obj).invalidate();
-                break;
-        }
-    }
-
-    public /* synthetic */ d64(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override // h44
+    public final void a() {
+        e64.a((EditText) this.a.get(), 1);
     }
 }

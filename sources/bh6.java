@@ -1,52 +1,63 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bh6 implements RequestDelegate {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bh6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eh6 b;
+    public final /* synthetic */ rh6 b;
 
-    public /* synthetic */ bh6(eh6 eh6Var, byte b) {
+    public /* synthetic */ bh6(rh6 rh6Var, byte b) {
         this.a = b;
-        this.b = eh6Var;
+        this.b = rh6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        eh6 eh6Var = this.b;
+        rh6 rh6Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    pk7.u1(eh6Var.e).b4((TLRPC.Updates) tLObject, false);
+                if (LaunchActivity.R() != null) {
+                    wi0 wi0Var = new wi0();
+                    wi0Var.a = true;
+                    rh6Var.E2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), wi0Var);
                     break;
                 }
                 break;
             case 1:
-                bm.g3(new sz5(this.b, tLObject, tL_error, false, (byte) 18));
+                rh6Var.r2.h(rh6Var.V1, false);
+                rh6Var.g1();
                 break;
             case 2:
-                int i = eh6Var.e;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                        bm.g3(new ch6(eh6Var, (byte) 7));
-                        break;
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    pk7.u1(i).m4(updates.users, false);
-                    pk7.u1(i).f4(updates.chats, false);
-                    pk7.u1(i).b4(updates, false);
+                HashSet hashSet = rh6Var.s2;
+                d61 Y = d61.Y();
+                if (Y != null) {
+                    y50.w(hashSet.size() == 1 ? xo6.a0(null, null, 2131748782, j03.p((TLRPC.User) hashSet.iterator().next())) : xo6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size())), Y, R.raw.voip_invite, 36);
                     break;
                 }
                 break;
+            case 3:
+                f81 f81Var = rh6Var.M2;
+                TLRPC.ChatFull O0 = pq7.v1(rh6Var.a).O0(-rh6Var.U1);
+                f81Var.c(Math.max(O0.boosts_unrestrict - O0.boosts_applied, 0), false);
+                break;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    pk7.u1(eh6Var.e).b4((TLRPC.Updates) tLObject, false);
+                if (hh2.N(rh6Var.a1())) {
+                    if (rh6Var.y2.getParent() != null) {
+                        ((ViewGroup) rh6Var.y2.getParent()).removeView(rh6Var.y2);
+                    }
+                    wb wbVar = rh6Var.F2;
+                    if (wbVar != null && wbVar.getParent() != null) {
+                        ((ViewGroup) rh6Var.F2.getParent()).removeView(rh6Var.F2);
+                    }
+                    rh6Var.m1.setPadding(0, 0, 0, 0);
                     break;
                 }
                 break;

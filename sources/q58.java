@@ -1,62 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class q58 extends TextView {
-    public boolean a;
-    public Drawable b;
+public final class q58 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public v58 g;
+    public int h;
+    public boolean i;
 
-    public q58(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+    public static q58 b(int i, String str, boolean z) {
+        q58 q58Var = new q58(1, true);
+        q58Var.c = i;
+        q58Var.e = str;
+        q58Var.i = z;
+        return q58Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int E = vu8.E(16.0f, getHeight(), 2);
-            boolean z = wi6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(bm.M(7.0f), E, bm.M(23.0f), bm.M(16.0f) + E);
-            } else {
-                drawable.setBounds(getWidth() - bm.M(23.0f), E, getWidth() - bm.M(7.0f), bm.M(16.0f) + E);
+    public static q58 c(int i, String str, String str2) {
+        q58 q58Var = new q58(5, true);
+        q58Var.c = i;
+        q58Var.e = str;
+        q58Var.f = str2;
+        return q58Var;
+    }
+
+    public static q58 d(int i, String str) {
+        q58 q58Var = new q58(4, true);
+        q58Var.c = i;
+        q58Var.e = str;
+        return q58Var;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this == naVar) {
+            return true;
+        }
+        if (q58.class != naVar.getClass()) {
+            return false;
+        }
+        q58 q58Var = (q58) naVar;
+        return this.c == q58Var.c && this.d == q58Var.d && this.h == q58Var.h && this.i == q58Var.i && Objects.equals(this.e, q58Var.e) && Objects.equals(this.f, q58Var.f) && this.g == q58Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || q58.class != obj.getClass()) {
+            return false;
+        }
+        q58 q58Var = (q58) obj;
+        if (this.c != q58Var.c || this.h != q58Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != q58Var.d || !Objects.equals(this.e, q58Var.e)) {
+                return false;
             }
-            this.b.draw(canvas);
+            if (this.a != 6 && !Objects.equals(this.f, q58Var.f)) {
+                return false;
+            }
         }
-    }
-
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(bm.M(wi6.a0 ? 27.0f : 12.0f), bm.M(6.0f), bm.M(wi6.a0 ? 12.0f : 27.0f), bm.M(6.0f));
-            setBackground(g0c.d(0, g0c.b(1090519039), bm.M(32.0f)));
-        } else {
-            setPadding(bm.M(24.0f), bm.M(14.0f), bm.M(24.0f), bm.M(14.0f));
-            setBackground(g0c.d(0, g0c.b(-14145495), 0.0f));
-        }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
+        return this.g == q58Var.g;
     }
 }

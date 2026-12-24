@@ -1,57 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ga4 extends LinearLayout {
-    public final ImageView a;
-    public final ud6 b;
-    public final ud6 c;
+public final class ga4 extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public ga4(int i, k0c k0cVar, Context context) {
-        super(context);
-        setOrientation(0);
-        setPadding(bm.M(i == 1 ? 11.0f : 32.0f), 0, bm.M(i == 1 ? 11.0f : 32.0f), bm.M(i == 1 ? 8.0f : 12.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = p0c.A6;
-        r1c.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, o6f.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        ud6 ud6Var = new ud6(context, null);
-        this.b = ud6Var;
-        ud6Var.setTypeface(bm.o());
-        ud6Var.setTextSize(1, 14.0f);
-        r1c.X(ud6Var, i2, k0cVar);
-        int i3 = p0c.Rc;
-        r1c.G(ud6Var, i3, k0cVar);
-        linearLayout.addView(ud6Var, o6f.t(-1, -2, 7, 0, 0, 0, 3));
-        ud6 ud6Var2 = new ud6(context, null);
-        this.c = ud6Var2;
-        ud6Var2.setTextSize(1, 14.0f);
-        r1c.X(ud6Var2, p0c.t6, k0cVar);
-        r1c.G(ud6Var2, i3, k0cVar);
-        linearLayout.addView(ud6Var2, o6f.r(-1, -2, 7));
-        addView(linearLayout, o6f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+    static {
+        gtc.h(new ga4());
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        ha4 ha4Var = (ha4) view;
+        ha4Var.n = (kyc) htcVar.H;
+        ha4Var.r = htcVar;
+        ha4Var.b(htcVar.A, false);
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new ha4(context, h8cVar);
     }
 }

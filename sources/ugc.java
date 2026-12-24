@@ -1,63 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ugc extends xkc {
-    static {
-        xkc.h(new ugc());
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public enum ugc extends rhc {
+    public ugc() {
+        super("CommentEndBang", 49);
     }
 
-    public static ykc i(int i, String str, String str2, String str3, sgc sgcVar) {
-        return j(i, str, str2, str3, sgcVar, false, null, null);
-    }
-
-    public static ykc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
-        ykc M = ykc.M(ugc.class);
-        M.d = i;
-        M.m = str;
-        M.n = str2;
-        M.o = str3;
-        M.E = onClickListener;
-        M.e = z;
-        M.F = onClickListener2;
-        M.H = b0Var;
-        return M;
-    }
-
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        vgc vgcVar = (vgc) view;
-        CharSequence charSequence = ykcVar.m;
-        CharSequence charSequence2 = ykcVar.n;
-        CharSequence charSequence3 = ykcVar.o;
-        View.OnClickListener onClickListener = ykcVar.E;
-        boolean z2 = ykcVar.e;
-        View.OnClickListener onClickListener2 = ykcVar.F;
-        Object obj = ykcVar.H;
-        vgcVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
-    }
-
-    @Override // xkc
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        return TextUtils.equals(ykcVar.m, ykcVar2.m) && TextUtils.equals(ykcVar.n, ykcVar2.n) && TextUtils.equals(ykcVar.o, ykcVar2.o) && ykcVar.F == ykcVar2.F;
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new vgc(context, k0cVar);
-    }
-
-    @Override // xkc
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.d == ykcVar2.d;
-    }
-
-    @Override // xkc
-    public final boolean f() {
-        return false;
+    @Override // rhc
+    public final void c(bfc bfcVar, on1 on1Var) {
+        rec recVar = bfcVar.n;
+        char d = on1Var.d();
+        qgc qgcVar = rhc.n0;
+        if (d == 0) {
+            bfcVar.m(this);
+            StringBuilder sb = recVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            bfcVar.c = qgcVar;
+            return;
+        }
+        if (d == '-') {
+            recVar.e.append("--!");
+            bfcVar.c = rhc.o0;
+            return;
+        }
+        mfc mfcVar = rhc.a;
+        if (d == '>') {
+            bfcVar.i();
+            bfcVar.c = mfcVar;
+        } else if (d == 65535) {
+            bfcVar.l(this);
+            bfcVar.i();
+            bfcVar.c = mfcVar;
+        } else {
+            StringBuilder sb2 = recVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            bfcVar.c = qgcVar;
+        }
     }
 }

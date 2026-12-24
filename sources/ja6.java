@@ -1,7 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface ja6 extends la6 {
-    void b(ma6 ma6Var, ca6 ca6Var);
+public interface ja6 extends da6 {
 }

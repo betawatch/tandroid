@@ -1,305 +1,491 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class kp2 {
-    public int a;
-    public final int b;
-    public final boolean c;
-    public Object d;
-    public final Cloneable e;
-    public Serializable f;
-    public Object g;
+public final class kp2 extends mp2 {
+    public final byte[] c;
+    public int d;
+    public int e;
+    public int f;
+    public final int g;
+    public int h;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kp2(hxe hxeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
-        int i;
-        int i2;
-        this.d = arrayList;
-        this.e = iArr;
-        this.f = iArr2;
-        Arrays.fill(iArr, 0);
-        Arrays.fill(iArr2, 0);
-        this.g = hxeVar;
-        int d = hxeVar.d();
-        this.a = d;
-        int c = hxeVar.c();
-        this.b = c;
-        this.c = z;
-        or3 or3Var = arrayList.isEmpty() ? null : (or3) arrayList.get(0);
-        if (or3Var == null || or3Var.a != 0 || or3Var.b != 0) {
-            or3 or3Var2 = new or3();
-            or3Var2.a = 0;
-            or3Var2.b = 0;
-            or3Var2.d = false;
-            or3Var2.c = 0;
-            or3Var2.e = false;
-            arrayList.add(0, or3Var2);
-        }
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            or3 or3Var3 = (or3) arrayList.get(size);
-            int i3 = or3Var3.a;
-            int i4 = or3Var3.c;
-            int i5 = i3 + i4;
-            int i6 = or3Var3.b + i4;
-            if (this.c) {
-                while (d > i5) {
-                    if (iArr[d - 1] == 0) {
-                        d(d, c, size, false);
-                    }
-                    d--;
-                }
-                while (c > i6) {
-                    if (iArr2[c - 1] == 0) {
-                        d(d, c, size, true);
-                    }
-                    c--;
-                }
-            }
-            int i7 = 0;
-            while (true) {
-                int i8 = or3Var3.c;
-                i = or3Var3.a;
-                i2 = or3Var3.b;
-                if (i7 < i8) {
-                    int i9 = i + i7;
-                    int i10 = i2 + i7;
-                    int i11 = ((hxe) this.g).a(i9, i10) ? 1 : 2;
-                    iArr[i9] = (i10 << 5) | i11;
-                    iArr2[i10] = (i9 << 5) | i11;
-                    i7++;
-                }
-            }
-            size--;
-            d = i;
-            c = i2;
-        }
+    public kp2(byte[] bArr, int i, int i2, boolean z) {
+        this.c = bArr;
+        this.d = i2 + i;
+        this.f = i;
+        this.g = i;
     }
 
-    public static mr3 e(int i, ArrayList arrayList, boolean z) {
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            mr3 mr3Var = (mr3) arrayList.get(size);
-            if (mr3Var.a == i && mr3Var.c == z) {
-                arrayList.remove(size);
-                while (size < arrayList.size()) {
-                    ((mr3) arrayList.get(size)).b += z ? 1 : -1;
-                    size++;
-                }
-                return mr3Var;
-            }
-            size--;
+    public final long A() {
+        int i = this.f;
+        if (this.d - i < 8) {
+            throw z46.e();
         }
-        return null;
+        this.f = i + 8;
+        byte[] bArr = this.c;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 
-    public final lp2 a() {
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0066, code lost:
+    
+        if (r3[r2] < 0) goto L32;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int B() {
         int i;
-        vaf.o("Exactly one of sessionCommand and playerCommand should be set", (((lka) this.d) == null) != (this.a == -1));
-        if (((hv5) this.f) == null) {
-            int i2 = this.a;
-            if (i2 != 1) {
-                if (i2 != 11 && i2 != 7) {
-                    i = 6;
-                    if (i2 != 6) {
-                        if (i2 == 12 || i2 == 9 || i2 == 8) {
-                            i = 3;
-                        }
-                    }
-                }
-                i = 2;
-            } else {
-                i = 1;
+        int i2 = this.f;
+        int i3 = this.d;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.c;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.f = i4;
+                return b;
             }
-            this.f = new hv5(new int[]{i}, 1);
-        }
-        return new lp2((lka) this.d, this.a, this.b, (Bundle) this.e, this.c, (hv5) this.f, this.g);
-    }
-
-    public final void b(af6 af6Var) {
-        int i;
-        int[] iArr = (int[]) this.e;
-        ArrayList arrayList = (ArrayList) this.d;
-        hxe hxeVar = (hxe) this.g;
-        li0 li0Var = af6Var instanceof li0 ? (li0) af6Var : new li0(af6Var);
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = this.a;
-        int size = arrayList.size() - 1;
-        int i3 = this.b;
-        while (size >= 0) {
-            or3 or3Var = (or3) arrayList.get(size);
-            int i4 = or3Var.c;
-            int i5 = or3Var.a + i4;
-            int i6 = or3Var.b + i4;
-            boolean z = this.c;
-            int[] iArr2 = iArr;
-            if (i5 < i2) {
-                int i7 = i2 - i5;
-                if (z) {
-                    int i8 = i7 - 1;
-                    while (i8 >= 0) {
-                        int i9 = i5 + i8;
-                        int i10 = iArr2[i9];
-                        ArrayList arrayList3 = arrayList;
-                        int i11 = i10 & 31;
-                        hxe hxeVar2 = hxeVar;
-                        if (i11 == 0) {
-                            i = i8;
-                            boolean z2 = true;
-                            li0Var.y0(i9, 1);
-                            int size2 = arrayList2.size();
-                            int i12 = 0;
-                            while (i12 < size2) {
-                                Object obj = arrayList2.get(i12);
-                                i12++;
-                                mr3 mr3Var = (mr3) obj;
-                                mr3Var.b--;
-                                z2 = true;
-                            }
-                        } else if (i11 == 4 || i11 == 8) {
-                            int i13 = i10 >> 5;
-                            i = i8;
-                            mr3 e = e(i13, arrayList2, false);
-                            li0Var.u(i9, e.b - 1);
-                            if (i11 == 4) {
-                                int i14 = e.b - 1;
-                                hxeVar2.getClass();
-                                li0Var.K0(i14, 1);
-                            }
-                        } else if (i11 != 16) {
-                            xhc.i(nu9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
-                            return;
-                        } else {
-                            arrayList2.add(new mr3(i9, i9, true));
-                            i = i8;
-                        }
-                        i8 = i - 1;
-                        arrayList = arrayList3;
-                        hxeVar = hxeVar2;
-                    }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 < 0) {
+                    i = i6 ^ (-128);
                 } else {
-                    li0Var.y0(i5, i7);
-                }
-            }
-            ArrayList arrayList4 = arrayList;
-            hxe hxeVar3 = hxeVar;
-            if (i6 < i3) {
-                int i15 = i3 - i6;
-                if (z) {
-                    for (int i16 = i15 - 1; i16 >= 0; i16--) {
-                        int i17 = i6 + i16;
-                        int i18 = ((int[]) this.f)[i17];
-                        int i19 = i18 & 31;
-                        if (i19 == 0) {
-                            boolean z3 = true;
-                            li0Var.K(i5, 1);
-                            int size3 = arrayList2.size();
-                            int i20 = 0;
-                            while (i20 < size3) {
-                                Object obj2 = arrayList2.get(i20);
-                                i20++;
-                                ((mr3) obj2).b++;
-                                z3 = true;
-                            }
-                        } else if (i19 == 4 || i19 == 8) {
-                            li0Var.u(e(i18 >> 5, arrayList2, true).b, i5);
-                            if (i19 == 4) {
-                                hxeVar3.getClass();
-                                li0Var.K0(i5, 1);
-                            }
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 >= 0) {
+                        i = i8 ^ 16256;
+                    } else {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
                         } else {
-                            if (i19 != 16) {
-                                xhc.i(nu9.m(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
-                                return;
+                            i7 = i2 + 5;
+                            byte b2 = bArr[i5];
+                            i = (i9 ^ (b2 << 28)) ^ 266354560;
+                            if (b2 < 0) {
+                                i5 = i2 + 6;
+                                if (bArr[i7] < 0) {
+                                    i7 = i2 + 7;
+                                    if (bArr[i5] < 0) {
+                                        i5 = i2 + 8;
+                                        if (bArr[i7] < 0) {
+                                            i7 = i2 + 9;
+                                            if (bArr[i5] < 0) {
+                                                i5 = i2 + 10;
+                                            }
+                                        }
+                                    }
+                                }
                             }
-                            arrayList2.add(new mr3(i17, i5, false));
                         }
                     }
-                } else {
-                    li0Var.K(i5, i15);
+                    i5 = i7;
                 }
+                this.f = i5;
+                return i;
             }
-            while (true) {
-                i4--;
-                i2 = or3Var.a;
-                if (i4 >= 0) {
-                    int i21 = i2 + i4;
-                    if ((iArr2[i21] & 31) == 2) {
-                        hxeVar3.getClass();
-                        li0Var.K0(i21, 1);
-                    }
-                }
-            }
-            i3 = or3Var.b;
-            size--;
-            iArr = iArr2;
-            arrayList = arrayList4;
-            hxeVar = hxeVar3;
         }
-        li0Var.a();
+        return (int) D();
     }
 
-    public final void c(gi9 gi9Var) {
-        b(new mnd((Object) gi9Var, (byte) 4));
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x00ad, code lost:
+    
+        if (r3[r2] < 0) goto L39;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long C() {
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        int i;
+        int i2 = this.f;
+        int i3 = this.d;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.c;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.f = i4;
+                return b;
+            }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 >= 0) {
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 >= 0) {
+                        j4 = i8 ^ 16256;
+                    } else {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
+                        } else {
+                            i7 = i2 + 5;
+                            long j5 = i9 ^ (bArr[i5] << 28);
+                            if (j5 < 0) {
+                                i5 = i2 + 6;
+                                long j6 = j5 ^ (bArr[i7] << 35);
+                                if (j6 < 0) {
+                                    j2 = -34093383808L;
+                                } else {
+                                    i7 = i2 + 7;
+                                    j5 = j6 ^ (bArr[i5] << 42);
+                                    if (j5 >= 0) {
+                                        j3 = 4363953127296L;
+                                    } else {
+                                        i5 = i2 + 8;
+                                        j6 = j5 ^ (bArr[i7] << 49);
+                                        if (j6 >= 0) {
+                                            long j7 = (j6 ^ (bArr[i5] << 56)) ^ 71499008037633920L;
+                                            i5 = j7 < 0 ? i2 + 10 : i2 + 9;
+                                            j = j7;
+                                            this.f = i5;
+                                            return j;
+                                        }
+                                        j2 = -558586000294016L;
+                                    }
+                                }
+                                j = j2 ^ j6;
+                                this.f = i5;
+                                return j;
+                            }
+                            j3 = 266354560;
+                            j4 = j3 ^ j5;
+                        }
+                    }
+                    i5 = i7;
+                    j = j4;
+                    this.f = i5;
+                    return j;
+                }
+                i = i6 ^ (-128);
+                j = i;
+                this.f = i5;
+                return j;
+            }
+        }
+        return D();
     }
 
-    public final void d(int i, int i2, int i3, boolean z) {
-        int i4;
-        int i5;
-        int i6;
-        int[] iArr = (int[]) this.e;
-        int[] iArr2 = (int[]) this.f;
-        hxe hxeVar = (hxe) this.g;
-        if (z) {
-            i2--;
-            i5 = i;
-            i4 = i2;
+    public final long D() {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            int i2 = this.f;
+            if (i2 == this.d) {
+                throw z46.e();
+            }
+            this.f = i2 + 1;
+            j |= (r3 & Byte.MAX_VALUE) << i;
+            if ((this.c[i2] & 128) == 0) {
+                return j;
+            }
+        }
+        throw z46.c();
+    }
+
+    public final void E() {
+        int i = this.d + this.e;
+        this.d = i;
+        int i2 = i - this.g;
+        int i3 = this.i;
+        if (i2 <= i3) {
+            this.e = 0;
+            return;
+        }
+        int i4 = i2 - i3;
+        this.e = i4;
+        this.d = i - i4;
+    }
+
+    public final void F(int i) {
+        if (i < 0) {
+            throw z46.d();
+        }
+        int i2 = this.d;
+        int i3 = this.f;
+        if (i > i2 - i3) {
+            throw z46.e();
+        }
+        this.f = i3 + i;
+    }
+
+    @Override // mp2
+    public final void a(int i) {
+        if (this.h != i) {
+            throw new z46("Protocol message end-group tag did not match expected tag.");
+        }
+    }
+
+    @Override // mp2
+    public final int b() {
+        return this.f - this.g;
+    }
+
+    @Override // mp2
+    public final boolean c() {
+        return this.f == this.d;
+    }
+
+    @Override // mp2
+    public final void d(int i) {
+        this.i = i;
+        E();
+    }
+
+    @Override // mp2
+    public final int e(int i) {
+        if (i < 0) {
+            throw z46.d();
+        }
+        int b = b() + i;
+        if (b < 0) {
+            throw new z46("Failed to parse the message.");
+        }
+        int i2 = this.i;
+        if (b > i2) {
+            throw z46.e();
+        }
+        this.i = b;
+        E();
+        return i2;
+    }
+
+    @Override // mp2
+    public final boolean f() {
+        return C() != 0;
+    }
+
+    @Override // mp2
+    public final q81 g() {
+        byte[] bArr;
+        int B = B();
+        byte[] bArr2 = this.c;
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                q81 h = q81.h(i2, B, bArr2);
+                this.f += B;
+                return h;
+            }
+        }
+        if (B == 0) {
+            return q81.c;
+        }
+        if (B > 0) {
+            int i3 = this.d;
+            int i4 = this.f;
+            if (B > i3 - i4) {
+                throw z46.e();
+            }
+            int i5 = B + i4;
+            this.f = i5;
+            bArr = Arrays.copyOfRange(bArr2, i4, i5);
         } else {
-            i4 = i - 1;
-            i5 = i4;
-        }
-        while (i3 >= 0) {
-            or3 or3Var = (or3) ((ArrayList) this.d).get(i3);
-            int i7 = or3Var.a;
-            int i8 = or3Var.c;
-            int i9 = i7 + i8;
-            int i10 = or3Var.b + i8;
-            if (z) {
-                for (int i11 = i5 - 1; i11 >= i9; i11--) {
-                    if (hxeVar.b(i11, i4)) {
-                        i6 = hxeVar.a(i11, i4) ? 8 : 4;
-                        iArr2[i4] = (i11 << 5) | 16;
-                        iArr[i11] = (i4 << 5) | i6;
-                        return;
-                    }
-                }
-            } else {
-                for (int i12 = i2 - 1; i12 >= i10; i12--) {
-                    if (hxeVar.b(i4, i12)) {
-                        i6 = hxeVar.a(i4, i12) ? 8 : 4;
-                        int i13 = i - 1;
-                        iArr[i13] = (i12 << 5) | 16;
-                        iArr2[i12] = (i13 << 5) | i6;
-                        return;
-                    }
-                }
+            if (B != 0) {
+                throw z46.d();
             }
-            i5 = or3Var.a;
-            i2 = or3Var.b;
-            i3--;
+            bArr = l46.b;
         }
+        q81 q81Var = q81.c;
+        return new q81(bArr);
     }
 
-    public kp2() {
-        this.b = 0;
-        this.e = Bundle.EMPTY;
-        this.a = -1;
-        this.c = true;
+    @Override // mp2
+    public final double h() {
+        return Double.longBitsToDouble(A());
+    }
+
+    @Override // mp2
+    public final int i() {
+        return B();
+    }
+
+    @Override // mp2
+    public final int j() {
+        return z();
+    }
+
+    @Override // mp2
+    public final long k() {
+        return A();
+    }
+
+    @Override // mp2
+    public final float l() {
+        return Float.intBitsToFloat(z());
+    }
+
+    @Override // mp2
+    public final int m() {
+        return B();
+    }
+
+    @Override // mp2
+    public final long n() {
+        return C();
+    }
+
+    @Override // mp2
+    public final int o() {
+        return z();
+    }
+
+    @Override // mp2
+    public final long p() {
+        return A();
+    }
+
+    @Override // mp2
+    public final int q() {
+        int B = B();
+        return (B >>> 1) ^ (-(B & 1));
+    }
+
+    @Override // mp2
+    public final long r() {
+        long C = C();
+        return (C >>> 1) ^ (-(C & 1));
+    }
+
+    @Override // mp2
+    public final String s() {
+        int B = B();
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                String str = new String(this.c, i2, B, l46.a);
+                this.f += B;
+                return str;
+            }
+        }
+        if (B == 0) {
+            return "";
+        }
+        if (B < 0) {
+            throw z46.d();
+        }
+        throw z46.e();
+    }
+
+    @Override // mp2
+    public final String t() {
+        int B = B();
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                String a = zxc.a.a(i2, B, this.c);
+                this.f += B;
+                return a;
+            }
+        }
+        if (B == 0) {
+            return "";
+        }
+        if (B <= 0) {
+            throw z46.d();
+        }
+        throw z46.e();
+    }
+
+    @Override // mp2
+    public final int u() {
+        if (c()) {
+            this.h = 0;
+            return 0;
+        }
+        int B = B();
+        this.h = B;
+        if ((B >>> 3) != 0) {
+            return B;
+        }
+        throw new z46("Protocol message contained an invalid tag (zero).");
+    }
+
+    @Override // mp2
+    public final int v() {
+        return B();
+    }
+
+    @Override // mp2
+    public final long w() {
+        return C();
+    }
+
+    @Override // mp2
+    public final boolean x(int i) {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                F(8);
+                return true;
+            }
+            if (i2 == 2) {
+                F(B());
+                return true;
+            }
+            if (i2 == 3) {
+                y();
+                a(((i >>> 3) << 3) | 4);
+                return true;
+            }
+            if (i2 == 4) {
+                return false;
+            }
+            if (i2 != 5) {
+                throw z46.b();
+            }
+            F(4);
+            return true;
+        }
+        int i4 = this.d - this.f;
+        byte[] bArr = this.c;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.f;
+                this.f = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw z46.c();
+        }
+        while (i3 < 10) {
+            int i6 = this.f;
+            if (i6 == this.d) {
+                throw z46.e();
+            }
+            this.f = i6 + 1;
+            if (bArr[i6] < 0) {
+                i3++;
+            }
+        }
+        throw z46.c();
+        return true;
+    }
+
+    public final int z() {
+        int i = this.f;
+        if (this.d - i < 4) {
+            throw z46.e();
+        }
+        this.f = i + 4;
+        byte[] bArr = this.c;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
     }
 }

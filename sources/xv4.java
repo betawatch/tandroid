@@ -1,62 +1,27 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xv4 extends LinkedHashMap {
-    public static final /* synthetic */ int b = 0;
+public final class xv4 implements jv4 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ fq9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xv4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
+    public /* synthetic */ xv4(fq9 fq9Var, byte b) {
+        this.a = b;
+        this.b = fq9Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher != null) {
-            matcher.reset(str);
-            return matcher;
-        }
-        Matcher matcher2 = pattern.matcher(str);
-        put(pattern, matcher2);
-        return matcher2;
-    }
-
-    @Override // java.util.LinkedHashMap
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
+    @Override // jv4
+    public final Object c(Object obj, x13 x13Var) {
+        byte b = this.a;
+        fq9 fq9Var = this.b;
+        switch (b) {
             case 0:
-                if (size() > 4) {
-                }
-                break;
-            case 1:
-                if (size() > 32) {
-                }
-                break;
-            case 2:
-                if (size() > 600) {
-                }
-                break;
-            case 3:
-                if (size() > 512) {
-                }
-                break;
-            case 4:
-                if (size() > 100) {
-                }
-                break;
+                fq9Var.a = obj;
+                throw new i1(this);
             default:
-                if (size() > 8192) {
-                }
-                break;
+                fq9Var.a = obj;
+                throw new i1(this);
         }
-        return false;
     }
 }

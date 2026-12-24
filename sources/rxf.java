@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class rxf {
-    public static final qxf a = new qxf();
-    public static final qxf b;
+public final /* synthetic */ class rxf implements oa8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pg4[] b;
 
-    static {
-        qxf qxfVar = null;
-        try {
-            qxfVar = (qxf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public /* synthetic */ rxf(pg4[] pg4VarArr, byte b) {
+        this.a = b;
+        this.b = pg4VarArr;
+    }
+
+    @Override // oa8
+    public final pg4[] a() {
+        byte b = this.a;
+        pg4[] pg4VarArr = this.b;
+        switch (b) {
+            case 0:
+                pg4[] pg4VarArr2 = pa8.a;
+                break;
+            default:
+                pg4[] pg4VarArr3 = pa8.a;
+                break;
         }
-        b = qxfVar;
+        return pg4VarArr;
     }
 }

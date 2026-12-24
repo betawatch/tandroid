@@ -1,185 +1,339 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
+import android.media.session.MediaSession;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.ResultReceiver;
+import android.support.v4.media.session.PlaybackStateCompat;
 import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
+import android.view.ViewConfiguration;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class na7 extends yp implements Menu {
-    public final p97 c;
+public abstract class na7 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public boolean c;
+    public WeakReference d;
+    public final MediaSession.Callback e;
+    public Handler f;
 
-    public na7(Context context, p97 p97Var) {
-        super(context);
-        if (p97Var != null) {
-            this.c = p97Var;
-        } else {
-            vi6.i("Wrapped Object can not be null.");
-            throw null;
+    public na7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Object();
+                this.e = new ma7(this, (byte) 1);
+                this.d = new WeakReference(null);
+                break;
+            default:
+                this.b = new Object();
+                this.e = new ma7(this, (byte) 0);
+                this.d = new WeakReference(null);
+                break;
         }
     }
 
-    @Override // android.view.Menu
-    public final MenuItem add(CharSequence charSequence) {
-        return f(this.c.a(0, 0, 0, charSequence));
-    }
-
-    @Override // android.view.Menu
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        MenuItem[] menuItemArr2 = menuItemArr != null ? new MenuItem[menuItemArr.length] : null;
-        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr2);
-        if (menuItemArr2 != null) {
-            int length = menuItemArr2.length;
-            for (int i5 = 0; i5 < length; i5++) {
-                menuItemArr[i5] = f(menuItemArr2[i5]);
+    private boolean j(Intent intent) {
+        qa7 qa7Var;
+        c1 c1Var;
+        KeyEvent keyEvent;
+        if (Build.VERSION.SDK_INT < 27) {
+            synchronized (this.b) {
+                qa7Var = (qa7) this.d.get();
+                c1Var = (c1) this.f;
+            }
+            if (qa7Var != null && c1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
+                bc7 c = qa7Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    b(qa7Var, c1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() != 0) {
+                    b(qa7Var, c1Var);
+                    return true;
+                }
+                if (!this.c) {
+                    this.c = true;
+                    c1Var.sendMessageDelayed(c1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                    return true;
+                }
+                c1Var.removeMessages(1);
+                this.c = false;
+                sw8 sw8Var = qa7Var.g;
+                if (((sw8Var == null ? 0L : sw8Var.e) & 32) != 0) {
+                    S();
+                }
+                return true;
             }
         }
-        return addIntentOptions;
+        return false;
     }
 
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return this.c.addSubMenu(0, 0, 0, charSequence);
+    public void A(String str, Bundle bundle) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final void clear() {
-        nxa nxaVar = (nxa) this.b;
-        if (nxaVar != null) {
-            nxaVar.clear();
-        }
-        this.c.clear();
+    public void G(long j) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final void close() {
-        this.c.close();
+    public void M(int i) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final MenuItem findItem(int i) {
-        return f(this.c.findItem(i));
+    public void P(int i) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final MenuItem getItem(int i) {
-        return f(this.c.getItem(i));
+    public void S() {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final boolean hasVisibleItems() {
-        return this.c.hasVisibleItems();
+    public void V() {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return this.c.isShortcutKey(i, keyEvent);
+    public void Y(long j) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final boolean performIdentifierAction(int i, int i2) {
-        return this.c.performIdentifierAction(i, i2);
-    }
-
-    @Override // android.view.Menu
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return this.c.performShortcut(i, keyEvent, i2);
-    }
-
-    @Override // android.view.Menu
-    public final void removeGroup(int i) {
-        if (((nxa) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                nxa nxaVar = (nxa) this.b;
-                if (i2 >= nxaVar.c) {
-                    break;
+    public final void a(oa7 oa7Var, Handler handler) {
+        if (this.c) {
+            this.c = false;
+            handler.removeMessages(1);
+            PlaybackStateCompat playbackStateCompat = oa7Var.f;
+            long j = playbackStateCompat == null ? 0L : playbackStateCompat.e;
+            boolean z = playbackStateCompat != null && playbackStateCompat.a == 3;
+            boolean z2 = (516 & j) != 0;
+            boolean z3 = (j & 514) != 0;
+            if (z) {
+                if (z3) {
+                    k();
                 }
-                if (((hsb) nxaVar.f(i2)).getGroupId() == i) {
-                    ((nxa) this.b).g(i2);
-                    i2--;
-                }
-                i2++;
+            } else if (z2) {
+                n();
             }
         }
-        this.c.removeGroup(i);
     }
 
-    @Override // android.view.Menu
-    public final void removeItem(int i) {
-        if (((nxa) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                nxa nxaVar = (nxa) this.b;
-                if (i2 >= nxaVar.c) {
-                    break;
+    public final void b(qa7 qa7Var, Handler handler) {
+        if (this.c) {
+            this.c = false;
+            handler.removeMessages(1);
+            sw8 sw8Var = qa7Var.g;
+            long j = sw8Var == null ? 0L : sw8Var.e;
+            boolean z = sw8Var != null && sw8Var.a == 3;
+            boolean z2 = (516 & j) != 0;
+            boolean z3 = (j & 514) != 0;
+            if (z) {
+                if (z3) {
+                    k();
                 }
-                if (((hsb) nxaVar.f(i2)).getItemId() == i) {
-                    ((nxa) this.b).g(i2);
-                    break;
-                }
-                i2++;
+            } else if (z2) {
+                n();
             }
         }
-        this.c.removeItem(i);
     }
 
-    @Override // android.view.Menu
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-        this.c.setGroupCheckable(i, z, z2);
+    public final void c0(oa7 oa7Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(oa7Var);
+            c1 c1Var = (c1) this.f;
+            if (c1Var != null) {
+                c1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = handler != null ? new c1((Object) this, handler.getLooper(), (byte) 12) : null;
+        }
     }
 
-    @Override // android.view.Menu
-    public final void setGroupEnabled(int i, boolean z) {
-        this.c.setGroupEnabled(i, z);
+    public final void d0(qa7 qa7Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(qa7Var);
+            c1 c1Var = (c1) this.f;
+            if (c1Var != null) {
+                c1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = new c1((Object) this, handler.getLooper(), (byte) 11);
+        }
     }
 
-    @Override // android.view.Menu
-    public final void setGroupVisible(int i, boolean z) {
-        this.c.setGroupVisible(i, z);
+    public boolean i(Intent intent) {
+        oa7 oa7Var;
+        c1 c1Var;
+        KeyEvent keyEvent;
+        switch (this.a) {
+            case 0:
+                return j(intent);
+            default:
+                if (Build.VERSION.SDK_INT >= 27) {
+                    return false;
+                }
+                synchronized (this.b) {
+                    oa7Var = (oa7) this.d.get();
+                    c1Var = (c1) this.f;
+                }
+                if (oa7Var == null || c1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
+                    return false;
+                }
+                cc7 c = oa7Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    a(oa7Var, c1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() != 0) {
+                    a(oa7Var, c1Var);
+                } else if (this.c) {
+                    c1Var.removeMessages(1);
+                    this.c = false;
+                    PlaybackStateCompat playbackStateCompat = oa7Var.f;
+                    if (((playbackStateCompat == null ? 0L : playbackStateCompat.e) & 32) != 0) {
+                        S();
+                    }
+                } else {
+                    this.c = true;
+                    c1Var.sendMessageDelayed(c1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                }
+                return true;
+        }
     }
 
-    @Override // android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.c.setQwertyMode(z);
+    public void k() {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final int size() {
-        return this.c.f.size();
+    public void n() {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i) {
-        return this.c.addSubMenu(i);
+    public void q(String str, Bundle bundle) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return this.c.addSubMenu(i, i2, i3, charSequence);
+    public void x(String str, Bundle bundle) {
+        byte b = this.a;
     }
 
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return this.c.addSubMenu(i, i2, i3, i4);
+    private void T() {
     }
 
-    @Override // android.view.Menu
-    public final MenuItem add(int i) {
-        return f(this.c.add(i));
+    private void U() {
     }
 
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        return f(this.c.a(i, i2, i3, charSequence));
+    private void W() {
     }
 
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        return f(this.c.add(i, i2, i3, i4));
+    private void X() {
+    }
+
+    private void l() {
+    }
+
+    private void m() {
+    }
+
+    private void o() {
+    }
+
+    private void p() {
+    }
+
+    public void F() {
+    }
+
+    public void b0() {
+    }
+
+    public void h() {
+    }
+
+    public void w() {
+    }
+
+    private void H(long j) {
+    }
+
+    private void I(long j) {
+    }
+
+    private void N(int i) {
+    }
+
+    private void O(int i) {
+    }
+
+    private void Q(int i) {
+    }
+
+    private void R(int i) {
+    }
+
+    private void Z(long j) {
+    }
+
+    private void a0(long j) {
+    }
+
+    public void E(a67 a67Var) {
+    }
+
+    public void J(float f) {
+    }
+
+    public void K(qk9 qk9Var) {
+    }
+
+    public void L(qk9 qk9Var) {
+    }
+
+    public void c(a67 a67Var) {
+    }
+
+    public void f(String str) {
+    }
+
+    public void t(String str) {
+    }
+
+    private void B(String str, Bundle bundle) {
+    }
+
+    private void C(String str, Bundle bundle) {
+    }
+
+    private void r(String str, Bundle bundle) {
+    }
+
+    private void s(String str, Bundle bundle) {
+    }
+
+    private void y(String str, Bundle bundle) {
+    }
+
+    private void z(String str, Bundle bundle) {
+    }
+
+    public void D(Uri uri, Bundle bundle) {
+    }
+
+    public void d(a67 a67Var, int i) {
+    }
+
+    public void g(String str, Bundle bundle) {
+    }
+
+    public void u(String str, Bundle bundle) {
+    }
+
+    public void v(Uri uri, Bundle bundle) {
+    }
+
+    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
     }
 }

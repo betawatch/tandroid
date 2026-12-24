@@ -1,28 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class pr6 implements rb7 {
-    public rb7[] a;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-    @Override // rb7
-    public final wd9 a(Class cls) {
-        for (rb7 rb7Var : this.a) {
-            if (rb7Var.b(cls)) {
-                return rb7Var.a(cls);
-            }
-        }
-        xhc.g("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class pr6 {
+    public static final /* synthetic */ int c = 0;
+    public final String a;
+    public final List b;
+
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    @Override // rb7
-    public final boolean b(Class cls) {
-        for (rb7 rb7Var : this.a) {
-            if (rb7Var.b(cls)) {
-                return true;
-            }
-        }
-        return false;
+    public pr6(String str, List list) {
+        this.a = str;
+        this.b = list;
     }
 }

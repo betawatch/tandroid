@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class v4 {
     public static int c;
@@ -280,7 +280,7 @@ public final class v4 {
         sb.append("; boundsInScreen: " + rect);
         int i = Build.VERSION.SDK_INT;
         if (i >= 34) {
-            u4.g(accessibilityNodeInfo, rect);
+            u4.h(accessibilityNodeInfo, rect);
         } else {
             Rect rect2 = (Rect) accessibilityNodeInfo.getExtras().getParcelable("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOUNDS_IN_WINDOW_KEY");
             if (rect2 != null) {
@@ -299,7 +299,7 @@ public final class v4 {
         sb.append("; maxTextLength: ");
         sb.append(accessibilityNodeInfo.getMaxTextLength());
         sb.append("; stateDescription: ");
-        sb.append(i >= 30 ? qva.m(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY"));
+        sb.append(i >= 30 ? g3b.m(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY"));
         sb.append("; contentDescription: ");
         sb.append(accessibilityNodeInfo.getContentDescription());
         sb.append("; tooltipText: ");
@@ -332,7 +332,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.isPassword());
         sb.append("; scrollable: " + accessibilityNodeInfo.isScrollable());
         sb.append("; containerTitle: ");
-        sb.append(i >= 34 ? u4.h(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.CONTAINER_TITLE_KEY"));
+        sb.append(i >= 34 ? u4.i(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.CONTAINER_TITLE_KEY"));
         sb.append("; granularScrollingSupported: ");
         sb.append(f(67108864));
         sb.append("; importantForAccessibility: ");
@@ -342,7 +342,7 @@ public final class v4 {
         sb.append("; isTextSelectable: ");
         sb.append(i >= 33 ? t4.i(accessibilityNodeInfo) : f(TLObject.FLAG_23));
         sb.append("; accessibilityDataSensitive: ");
-        sb.append(i >= 34 ? u4.k(accessibilityNodeInfo) : f(64));
+        sb.append(i >= 34 ? u4.l(accessibilityNodeInfo) : f(64));
         sb.append("; [");
         ArrayList d = d();
         for (int i2 = 0; i2 < d.size(); i2++) {

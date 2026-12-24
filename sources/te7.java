@@ -1,37 +1,30 @@
 // default package
 
+import android.location.Location;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class te7 {
-    public final ik a;
-    public final long b;
+public final class te7 implements aqa {
+    public final /* synthetic */ cf7 a;
 
-    public te7(ik ikVar, long j) {
-        this.a = ikVar;
-        this.b = j;
+    public te7(cf7 cf7Var) {
+        this.a = cf7Var;
     }
 
-    public static te7 a() {
-        return new te7(ik.h(0L, jk.a), 0L);
-    }
-
-    public static te7 b(TLRPC.SuggestedPost suggestedPost) {
-        return suggestedPost == null ? a() : new te7(ik.m(suggestedPost.price), suggestedPost.schedule_date);
-    }
-
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        ik ikVar = this.a;
-        if (ikVar != null && !ikVar.l()) {
-            suggestedPost.price = ikVar.q();
+    @Override // aqa
+    public final void D1(Location location) {
+        cf7 cf7Var = this.a;
+        TLRPC.User user = cf7Var.A0;
+        if (user == null || !user.bot_inline_geo) {
+            return;
         }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
-        }
-        return suggestedPost;
+        cf7Var.D0 = location;
+        cf7Var.T(true, user, cf7Var.v0, "");
+    }
+
+    @Override // aqa
+    public final void n1() {
+        this.a.Q();
     }
 }

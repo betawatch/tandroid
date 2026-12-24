@@ -1,7 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class byd {
-    public static final vb4[] a = {new vb4("app_client", 4), new vb4("carrier_auth", 1), new vb4("wear3_oem_companion", 1), new vb4("wear_consent", 2), new vb4("wear_consent_recordoptin", 1), new vb4("wear_consent_supervised", 1), new vb4("wear_fast_pair_account_key_sync", 1), new vb4("wear_get_related_configs", 1), new vb4("wear_get_node_id", 1), new vb4("wear_retry_connection", 1), new vb4("wear_set_cloud_sync_setting_by_node", 1), new vb4("wear_update_config", 1), new vb4("wear_update_connection_retry_strategy", 1), new vb4("wearable_services", 1)};
+public final class byd extends cua {
+    public final eu2 b;
+    public final /* synthetic */ e0e c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public byd(e0e e0eVar, eu2 eu2Var) {
+        super((byte) 3);
+        this.c = e0eVar;
+        eu2Var.getClass();
+        this.b = eu2Var;
+    }
+
+    @Override // cua, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
+            }
+            d3Var.next();
+            d3Var.remove();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // cua, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
+    }
 }

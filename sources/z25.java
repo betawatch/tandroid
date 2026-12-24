@@ -1,30 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class z25 extends xkc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class z25 extends lp9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i35 b;
 
-    static {
-        xkc.h(new z25());
+    public /* synthetic */ z25(i35 i35Var, byte b) {
+        this.a = b;
+        this.b = i35Var;
     }
 
-    @Override // xkc
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        aea aeaVar = (aea) view;
-        aeaVar.setUser((TLRPC.User) ykcVar.H);
-        aeaVar.c(ykcVar.e, false);
-        aeaVar.setDivider(z);
-    }
-
-    @Override // xkc
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        aea aeaVar = new aea(context, false, true, k0cVar, false);
-        aeaVar.setCellBackgroundVisible(false);
-        return aeaVar;
+    @Override // lp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        i35 i35Var = this.b;
+        switch (b) {
+            case 0:
+                i35Var.invalidate();
+                break;
+            default:
+                t7 t7Var = i35Var.K;
+                if (i35Var.n.M1 && t7Var != null && t7Var.getSearchField() != null) {
+                    cn.x1(t7Var.getSearchContainer());
+                    break;
+                }
+                break;
+        }
     }
 }

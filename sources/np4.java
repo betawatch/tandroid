@@ -1,30 +1,65 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class np4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tp4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class np4 extends View implements e8c {
+    public final jp a;
+    public io0 b;
+    public String c;
 
-    public /* synthetic */ np4(tp4 tp4Var, byte b) {
-        this.a = b;
-        this.b = tp4Var;
+    public np4(Activity activity) {
+        super(activity);
+        jp jpVar = new jp(true, false, false);
+        this.a = jpVar;
+        jpVar.u(-1);
+        jpVar.b = 17;
+        jpVar.x(cn.o());
+        jpVar.w(cn.M(14.0f));
+        jpVar.setCallback(this);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tp4 tp4Var = this.b;
-        switch (b) {
-            case 0:
-                tp4Var.a.c(false, true);
-                break;
-            default:
-                tp4Var.y = null;
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        jp jpVar = this.a;
+        int O = (int) (cn.O(30.0f) + jpVar.c());
+        int width = (getWidth() - O) / 2;
+        int i = O + width;
+        io0 io0Var = this.b;
+        if (io0Var != null) {
+            io0Var.setBounds(width, 0, i, getHeight());
+            this.b.draw(canvas);
         }
+        jpVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setBounds(0, 0, i, i2);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        io0 io0Var = this.b;
+        if (io0Var != null) {
+            io0Var.updateColors();
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a;
+    }
+
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,16 +1,59 @@
 // default package
 
-import android.media.MediaRouter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class vp8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public o27 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class vp8 extends uo9 {
+    public final Paint i3;
+    public final Paint j3;
+    public boolean k3;
+    public boolean l3;
+    public final io m3;
+    public final io n3;
 
-    public vp8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+    public vp8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        Paint paint2 = new Paint(1);
+        this.j3 = paint2;
+        this.m3 = new io(this);
+        this.n3 = new io(this);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+    }
+
+    @Override // uo9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int f = (int) (this.m3.f(false, this.k3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint = this.i3;
+        paint.setAlpha(f);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), cn.M(8.0f), paint);
+        int f2 = (int) (this.n3.f(false, this.l3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint2 = this.j3;
+        paint2.setAlpha(f2);
+        canvas.save();
+        canvas.translate(0.0f, getHeight() - cn.M(8.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), cn.M(8.0f), paint2);
+        canvas.restore();
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        boolean canScrollVertically = canScrollVertically(-1);
+        boolean canScrollVertically2 = canScrollVertically(1);
+        if (canScrollVertically == this.k3 && canScrollVertically2 == this.l3) {
+            return;
+        }
+        this.k3 = canScrollVertically;
+        this.l3 = canScrollVertically2;
+        invalidate();
     }
 }

@@ -1,7 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface o97 {
-    boolean a(t97 t97Var);
+public abstract class o97 {
+    public abstract void e(t97 t97Var);
+
+    public void h(v97 v97Var, t97 t97Var, int i) {
+        g(t97Var);
+    }
+
+    public void j(v97 v97Var, t97 t97Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(t97 t97Var) {
+    }
+
+    public void f(t97 t97Var) {
+    }
+
+    public void g(t97 t97Var) {
+    }
+
+    public void k(t97 t97Var) {
+    }
+
+    public void l(x97 x97Var) {
+    }
 }

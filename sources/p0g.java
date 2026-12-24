@@ -1,57 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class p0g extends c4 {
-    public static final Parcelable.Creator<p0g> CREATOR = new zyf((byte) 14);
-    public final x0f a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final zoe e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
-
-    public p0g(x0f x0fVar, long j, int i, String str, zoe zoeVar, boolean z, int i2, int i3, String str2) {
-        this.a = x0fVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = zoeVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        vcf.l(parcel, 4, this.d);
-        vcf.k(parcel, 5, this.e, i);
-        vcf.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        vcf.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        vcf.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        vcf.l(parcel, 9, this.r);
-        vcf.s(parcel, r);
-    }
+public abstract class p0g {
 }

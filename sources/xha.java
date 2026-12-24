@@ -1,40 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xha implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pia b;
-    public final /* synthetic */ TLRPC.Updates c;
-    public final /* synthetic */ TLRPC.Message d;
-    public final /* synthetic */ boolean e;
+public abstract class xha {
+    public final ik9 a;
+    public final long b;
+    public final long c;
 
-    public /* synthetic */ xha(pia piaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = piaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public xha(ik9 ik9Var, long j, long j2) {
+        this.a = ik9Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        pia piaVar = this.b;
-        switch (b) {
-            case 0:
-                piaVar.getMessagesController().b4(updates, false);
-                bm.g3(new sga(piaVar, message, z, (byte) 1));
-                break;
-            default:
-                piaVar.getMessagesController().b4(updates, false);
-                bm.g3(new sga(piaVar, message, z, (byte) 0));
-                break;
-        }
+    public abstract xha a();
+
+    public ik9 b(nt9 nt9Var) {
+        return this.a;
     }
 }

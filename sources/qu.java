@@ -1,50 +1,108 @@
 // default package
 
-import org.telegram.ui.o;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class qu extends z7e {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class qu implements Iterator, Map.Entry {
+    public int a;
+    public int b = -1;
+    public boolean c;
+    public final /* synthetic */ ru d;
 
-    public /* synthetic */ qu(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qu(ru ruVar) {
+        this.d = ruVar;
+        this.a = ruVar.c - 1;
     }
 
-    @Override // z7e, my0
-    public final void a() {
-        switch (this.a) {
-            case 3:
-                ((tpa) this.b).P1 = true;
-                break;
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (!this.c) {
+            w5c.h("This container does not support retaining Map.Entry objects");
+            return false;
         }
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            int i = this.b;
+            ru ruVar = this.d;
+            if (q46.a(key, ruVar.f(i)) && q46.a(entry.getValue(), ruVar.i(this.b))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // z7e, my0
-    public final boolean b() {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                o oVar = (o) obj;
-                qyb qybVar = oVar.R0;
-                if (qybVar == null || !qybVar.w()) {
-                    return true;
-                }
-                oVar.R0.e(false);
-                return false;
-            case 1:
-                z = ((lb5) obj).m;
-                break;
-            case 2:
-                z = ((cc5) obj).d;
-                break;
-            default:
-                return super.b();
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
         }
-        return !z;
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        if (!this.c) {
+            w5c.h("This container does not support retaining Map.Entry objects");
+            return 0;
+        }
+        int i = this.b;
+        ru ruVar = this.d;
+        Object f = ruVar.f(i);
+        Object i2 = ruVar.i(this.b);
+        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            ff5.o();
+            return null;
+        }
+        this.b++;
+        this.c = true;
+        return this;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            w5c.e();
+            return;
+        }
+        this.d.g(this.b);
+        this.b--;
+        this.a--;
+        this.c = false;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

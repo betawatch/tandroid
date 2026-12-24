@@ -1,45 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uc7 implements zc7, ny2 {
+    public final /* synthetic */ ur2 a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class uc7 extends c8 {
-    public final /* synthetic */ byte b0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uc7(Context context, int i, boolean z, boolean z2, k0c k0cVar, byte b) {
-        super(i, k0cVar, context, z, z2);
-        this.b0 = b;
+    public /* synthetic */ uc7(ur2 ur2Var) {
+        this.a = ur2Var;
     }
 
-    @Override // c8
-    public final void m() {
-        switch (this.b0) {
-            case 0:
-                setBackground(null);
-                break;
-            default:
-                setBackground(null);
-                break;
-        }
+    @Override // ny2
+    public final void accept(Object obj) {
+        this.a.e((px8) obj);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.b0) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // zc7
+    public final Object n(ib7 ib7Var, ha7 ha7Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        q6g q6gVar = ib7Var.e;
+        ib7Var.q(ha7Var);
+        q6gVar.getClass();
+        return ybf.c(new cta(-6));
     }
 }

@@ -1,55 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mlb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vlb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
 
-    public /* synthetic */ mlb(vlb vlbVar, byte b) {
-        this.a = b;
-        this.b = vlbVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class mlb extends yg0 {
+    public final /* synthetic */ h8c K;
+    public final /* synthetic */ olb L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mlb(olb olbVar, Context context, h8c h8cVar) {
+        super(context);
+        this.L = olbVar;
+        this.K = h8cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vlb vlbVar = this.b;
-        switch (b) {
-            case 0:
-                vlbVar.V = false;
-                break;
-            case 1:
-                bmb bmbVar = vlbVar.a0;
-                b41.h(bmbVar.c);
-                super/*ry0*/.dismiss();
-                break;
-            case 2:
-                vlbVar.w.setLoading(false);
-                bmb bmbVar2 = vlbVar.a0;
-                bmbVar2.B0();
-                bmbVar2.h1.E(0);
-                break;
-            case 3:
-                bmb bmbVar3 = vlbVar.a0;
-                bmbVar3.C1 = 6;
-                bmbVar3.h1.E(1);
-                break;
-            case 4:
-                vlbVar.n.g(2);
-                vlbVar.f.forceLayout();
-                vlbVar.k();
-                break;
-            default:
-                int i = vlbVar.a;
-                bmb bmbVar4 = vlbVar.a0;
-                if (i != 0) {
-                    bmbVar4.onBackPressed();
-                    break;
-                } else {
-                    bmbVar4.dismiss();
-                    break;
-                }
+    @Override // yg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        olb olbVar = this.L;
+        hqb hqbVar = olbVar.r;
+        jlb jlbVar = olbVar.w;
+        if (jlbVar == null || !(jlbVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            super.onDraw(canvas);
+            return;
         }
+        float M = cn.M(1.0f);
+        hqbVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
+        hqbVar.a = false;
+        hqbVar.b = false;
+        hqbVar.v = true;
+        hqbVar.o = false;
+        hqbVar.z = 1;
+        hqbVar.J = this.K;
+        kqb.h(0L, canvas, this.a, hqbVar);
     }
 }

@@ -1,43 +1,21 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.widget.Scroller;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u19 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v19 b;
+public final class u19 extends Scroller {
+    public final /* synthetic */ v19 a;
 
-    public /* synthetic */ u19(v19 v19Var, byte b) {
-        this.a = b;
-        this.b = v19Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u19(v19 v19Var, Context context) {
+        super(context);
+        this.a = v19Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        v19 v19Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = v19Var.e0;
-                i19 i19Var = profileActivity.X5;
-                if (i19Var != null) {
-                    i19Var.dismiss();
-                    profileActivity.X5 = null;
-                    break;
-                }
-                break;
-            default:
-                try {
-                    bi9 currentListView = v19Var.V.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-        }
+    @Override // android.widget.Scroller
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        super.startScroll(i, i2, i3, i4, i5 * (this.a.B0 ? 3 : 1));
     }
 }

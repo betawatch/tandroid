@@ -1,41 +1,28 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class uye implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class uye extends lxd {
+    public final /* synthetic */ dj0 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uye(dj0 dj0Var, int i, Bundle bundle) {
+        super(dj0Var, i, bundle);
+        this.g = dj0Var;
     }
 
-    public static uye d(byte... bArr) {
-        bArr.getClass();
-        jze jzeVar = new jze(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return vlf.a(jzeVar);
-        } finally {
-            try {
-                jzeVar.close();
-            } catch (IOException unused) {
-            }
-        }
+    @Override // lxd
+    public final boolean a() {
+        this.g.o.a(vx2.f);
+        return true;
     }
 
-    public int a() {
-        return 0;
-    }
-
-    public final uye b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (uye) cls.cast(this);
-        }
-        throw new kye(ho4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    @Override // lxd
+    public final void b(vx2 vx2Var) {
+        dj0 dj0Var = this.g;
+        dj0Var.o.a(vx2Var);
+        dj0Var.s(vx2Var);
     }
 }

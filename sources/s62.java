@@ -1,155 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_changeAuthorizationSettings;
+import org.telegram.tlgen.TLMethod_account_confirmBotConnection;
+import org.telegram.tlgen.TLMethod_account_resetAuthorization;
+import org.telegram.tlgen.TLMethod_account_updateConnectedBot;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class s62 extends bi9 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout g3;
+public final /* synthetic */ class s62 implements kyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, k0c k0cVar, byte b) {
-        super(context, k0cVar);
-        this.f3 = b;
-        this.g3 = chatAttachAlertPhotoLayout;
+    public /* synthetic */ s62(hpb hpbVar, boolean z, int i, List list) {
+        this.a = (byte) 2;
+        this.d = hpbVar;
+        this.b = z;
+        this.c = i;
+        this.e = list;
     }
 
-    @Override // bi9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        switch (this.f3) {
-            case 1:
-                boolean z = ChatAttachAlertPhotoLayout.Q1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.g3;
-                if (chatAttachAlertPhotoLayout.C0()) {
-                    int itemDecorationCount = getItemDecorationCount();
-                    for (int i = 0; i < itemDecorationCount; i++) {
-                        Object b0 = b0(i);
-                        if (b0 instanceof vp5) {
-                            ((vp5) b0).e(canvas, rectF);
-                        }
-                    }
-                    chatAttachAlertPhotoLayout.b1.a(canvas, rectF, j);
-                    break;
-                } else {
-                    super.Q0(canvas, rectF, j);
-                    break;
-                }
-            default:
-                super.Q0(canvas, rectF, j);
-                break;
-        }
-    }
-
-    @Override // bi9, vp5
-    public final void a(erb erbVar, RectF rectF) {
-        switch (this.f3) {
-            case 1:
-                boolean z = ChatAttachAlertPhotoLayout.Q1;
-                if (!this.g3.C0()) {
-                    super.a(erbVar, rectF);
-                    break;
-                } else {
-                    erbVar.b = true;
-                    break;
-                }
-            default:
-                super.a(erbVar, rectF);
-                break;
-        }
-    }
-
-    @Override // bi9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.f3) {
-            case 1:
-                super.dispatchDraw(canvas);
-                tc5 tc5Var = this.g3.b1;
-                if (tc5Var != null) {
-                    tc5Var.a(canvas, null, getDrawingTime());
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.f3) {
-            case 1:
-                tc5 tc5Var = this.g3.b1;
-                if (tc5Var == null || tc5Var.d || !tc5Var.b.g() || !(view.getLayoutParams() instanceof oi9)) {
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.d.f3.b[0] - bm.M(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.f3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.g3;
-                pc5 pc5Var = chatAttachAlertPhotoLayout.a1;
-                if (pc5Var != null) {
-                    pc5Var.i();
-                }
-                chatAttachAlertPhotoLayout.W0();
-                PhotoViewer.s0().s();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.d.f3.b[0] - bm.M(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.f3) {
+    @Override // kyc
+    public final void a(Object obj) {
+        k5 accountInstance;
+        byte b = this.a;
+        boolean z = this.b;
+        int i = this.c;
+        final byte b2 = 0;
+        char c = 1;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
             case 0:
-                if (!this.g3.V0) {
-                    super.requestLayout();
+                ((g72) obj3).i0.o((ArrayList) obj2, this.b, this.c, ((Long) obj).longValue());
+                break;
+            case 1:
+                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
+                Long l = (Long) obj;
+                jn8 jn8Var = ((gm8) obj3).a;
+                TLRPC.User user = jn8Var.H2.getAdapter().A0;
+                long j = user != null ? user.id : 0L;
+                HashMap hashMap = new HashMap();
+                hashMap.put("id", botInlineResult.id);
+                hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
+                hashMap.put("bot", String.valueOf(j));
+                TLRPC.User user2 = jn8Var.H2.getAdapter().A0;
+                hashMap.put("bot_name", user2 != null ? user2.username : "");
+                e eVar = jn8Var.n0.f;
+                accountInstance = jn8Var.getAccountInstance();
+                long j2 = j;
+                eqa.R(this.c, jn8Var.f1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, jn8Var.s1.a, eVar, this.b);
+                jn8Var.F1.setFieldText("");
+                jn8Var.U(l.longValue() <= 0);
+                x57.e0(jn8Var.g2).x0(j2, false);
+                break;
+            case 2:
+                hpb hpbVar = (hpb) obj3;
+                List list = (List) obj2;
+                jpb jpbVar = hpbVar.q;
+                TLObject f2 = pq7.v1(hpbVar.c).f2(hpbVar.D);
+                hpbVar.G = false;
+                if (f2 == null) {
+                    hpbVar.J = 0;
+                    hpbVar.H = "";
+                    cn.r(jpbVar);
+                    cn.g3(jpbVar);
+                    break;
+                } else {
+                    hpbVar.q(i, list, z);
                     break;
                 }
-                break;
             default:
-                super.requestLayout();
-                break;
+                final ztc ztcVar = (ztc) obj2;
+                final l91 l91Var = new l91(obj3, i, obj, (byte) 8);
+                if (!z) {
+                    auc aucVar = ztcVar.i;
+                    if (!ztcVar.a) {
+                        TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
+                        tLMethod_account_resetAuthorization.hash = ztcVar.b;
+                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aucVar.a);
+                        final char c2 = c == true ? 1 : 0;
+                        connectionsManager.sendRequest(tLMethod_account_resetAuthorization, new RequestDelegate() { // from class: xtc
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                switch (c2) {
+                                    case 0:
+                                        ztc ztcVar2 = ztcVar;
+                                        ztcVar2.getClass();
+                                        cn.g3(new ytc(ztcVar2, tLObject, l91Var, tL_error));
+                                        break;
+                                    case 1:
+                                        ztc ztcVar3 = ztcVar;
+                                        ztcVar3.getClass();
+                                        cn.g3(new ytc(ztcVar3, l91Var, tLObject, tL_error, (byte) 2));
+                                        break;
+                                    default:
+                                        ztc ztcVar4 = ztcVar;
+                                        ztcVar4.getClass();
+                                        cn.g3(new ytc(ztcVar4, l91Var, tLObject, tL_error, (byte) 0));
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        TLMethod_account_updateConnectedBot tLMethod_account_updateConnectedBot = new TLMethod_account_updateConnectedBot();
+                        tLMethod_account_updateConnectedBot.deleted = true;
+                        tLMethod_account_updateConnectedBot.bot = pq7.v1(aucVar.a).r1(ztcVar.c);
+                        tLMethod_account_updateConnectedBot.recipients = new TL_account.TL_inputBusinessBotRecipients();
+                        ConnectionsManager.getInstance(aucVar.a).sendRequest(tLMethod_account_updateConnectedBot, new RequestDelegate() { // from class: xtc
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                switch (b2) {
+                                    case 0:
+                                        ztc ztcVar2 = ztcVar;
+                                        ztcVar2.getClass();
+                                        cn.g3(new ytc(ztcVar2, tLObject, l91Var, tL_error));
+                                        break;
+                                    case 1:
+                                        ztc ztcVar3 = ztcVar;
+                                        ztcVar3.getClass();
+                                        cn.g3(new ytc(ztcVar3, l91Var, tLObject, tL_error, (byte) 2));
+                                        break;
+                                    default:
+                                        ztc ztcVar4 = ztcVar;
+                                        ztcVar4.getClass();
+                                        cn.g3(new ytc(ztcVar4, l91Var, tLObject, tL_error, (byte) 0));
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    }
+                } else {
+                    auc aucVar2 = ztcVar.i;
+                    if (!ztcVar.a) {
+                        TLMethod_account_changeAuthorizationSettings tLMethod_account_changeAuthorizationSettings = new TLMethod_account_changeAuthorizationSettings();
+                        tLMethod_account_changeAuthorizationSettings.hash = ztcVar.b;
+                        tLMethod_account_changeAuthorizationSettings.confirmed = true;
+                        final byte b3 = 2;
+                        ConnectionsManager.getInstance(aucVar2.a).sendRequest(tLMethod_account_changeAuthorizationSettings, new RequestDelegate() { // from class: xtc
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                switch (b3) {
+                                    case 0:
+                                        ztc ztcVar2 = ztcVar;
+                                        ztcVar2.getClass();
+                                        cn.g3(new ytc(ztcVar2, tLObject, l91Var, tL_error));
+                                        break;
+                                    case 1:
+                                        ztc ztcVar3 = ztcVar;
+                                        ztcVar3.getClass();
+                                        cn.g3(new ytc(ztcVar3, l91Var, tLObject, tL_error, (byte) 2));
+                                        break;
+                                    default:
+                                        ztc ztcVar4 = ztcVar;
+                                        ztcVar4.getClass();
+                                        cn.g3(new ytc(ztcVar4, l91Var, tLObject, tL_error, (byte) 0));
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        TLMethod_account_confirmBotConnection tLMethod_account_confirmBotConnection = new TLMethod_account_confirmBotConnection();
+                        tLMethod_account_confirmBotConnection.bot_id = pq7.v1(aucVar2.a).r1(ztcVar.c);
+                        ConnectionsManager.getInstance(aucVar2.a).sendRequestTyped(tLMethod_account_confirmBotConnection, new nn7(ztcVar, l91Var, (byte) 19));
+                        break;
+                    }
+                }
         }
+    }
+
+    public /* synthetic */ s62(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
+    }
+
+    public /* synthetic */ s62(boolean[] zArr, int i, boolean z, ztc ztcVar) {
+        this.a = (byte) 3;
+        this.d = zArr;
+        this.c = i;
+        this.b = z;
+        this.e = ztcVar;
     }
 }

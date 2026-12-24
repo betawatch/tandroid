@@ -1,32 +1,132 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.Arrays;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lc0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc0 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class lc0 {
+    public final String a;
+    public final Integer b;
+    public final ka4 c;
+    public final long d;
+    public final long e;
+    public final HashMap f;
+    public final Integer g;
+    public final String h;
+    public final byte[] i;
+    public final byte[] j;
 
-    public /* synthetic */ lc0(xc0 xc0Var, byte b) {
-        this.a = b;
-        this.b = xc0Var;
+    public lc0(String str, Integer num, ka4 ka4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+        this.a = str;
+        this.b = num;
+        this.c = ka4Var;
+        this.d = j;
+        this.e = j2;
+        this.f = hashMap;
+        this.g = num2;
+        this.h = str2;
+        this.i = bArr;
+        this.j = bArr2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xc0 xc0Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                xc0Var.f = false;
-                break;
-            default:
-                xc0Var.q0(false, xc0Var.G ? 1.0f : 0.0f);
-                xc0Var.G = false;
-                break;
+    public final String a(String str) {
+        String str2 = (String) this.f.get(str);
+        return str2 == null ? "" : str2;
+    }
+
+    public final int b(String str) {
+        String str2 = (String) this.f.get(str);
+        if (str2 == null) {
+            return 0;
         }
+        return Integer.valueOf(str2).intValue();
+    }
+
+    public final kc0 c() {
+        kc0 kc0Var = new kc0();
+        String str = this.a;
+        if (str == null) {
+            uod.j("Null transportName");
+            return null;
+        }
+        kc0Var.a = str;
+        kc0Var.c = this.b;
+        kc0Var.d = this.g;
+        kc0Var.b = this.h;
+        kc0Var.i = this.i;
+        kc0Var.j = this.j;
+        ka4 ka4Var = this.c;
+        if (ka4Var == null) {
+            uod.j("Null encodedPayload");
+            return null;
+        }
+        kc0Var.e = ka4Var;
+        kc0Var.f = Long.valueOf(this.d);
+        kc0Var.g = Long.valueOf(this.e);
+        kc0Var.h = new HashMap(this.f);
+        return kc0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof lc0)) {
+            return false;
+        }
+        lc0 lc0Var = (lc0) obj;
+        if (!this.a.equals(lc0Var.a)) {
+            return false;
+        }
+        Integer num = lc0Var.b;
+        Integer num2 = this.b;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        if (!this.c.equals(lc0Var.c) || this.d != lc0Var.d || this.e != lc0Var.e || !this.f.equals(lc0Var.f)) {
+            return false;
+        }
+        Integer num3 = lc0Var.g;
+        Integer num4 = this.g;
+        if (num4 == null) {
+            if (num3 != null) {
+                return false;
+            }
+        } else if (!num4.equals(num3)) {
+            return false;
+        }
+        String str = lc0Var.h;
+        String str2 = this.h;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        return Arrays.equals(this.i, lc0Var.i) && Arrays.equals(this.j, lc0Var.j);
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        Integer num = this.b;
+        int hashCode2 = (((hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
+        long j = this.d;
+        int i = (hashCode2 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.e;
+        int hashCode3 = (((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.f.hashCode()) * 1000003;
+        Integer num2 = this.g;
+        int hashCode4 = (hashCode3 ^ (num2 == null ? 0 : num2.hashCode())) * 1000003;
+        String str = this.h;
+        return ((((hashCode4 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ Arrays.hashCode(this.i)) * 1000003) ^ Arrays.hashCode(this.j);
+    }
+
+    public final String toString() {
+        return "EventInternal{transportName=" + this.a + ", code=" + this.b + ", encodedPayload=" + this.c + ", eventMillis=" + this.d + ", uptimeMillis=" + this.e + ", autoMetadata=" + this.f + ", productId=" + this.g + ", pseudonymousId=" + this.h + ", experimentIdsClear=" + Arrays.toString(this.i) + ", experimentIdsEncrypted=" + Arrays.toString(this.j) + "}";
     }
 }

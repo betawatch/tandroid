@@ -1,14 +1,49 @@
 // default package
 
-import android.os.Build;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class ks5 {
-    public static final xv5 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class ks5 {
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
-    static {
-        Integer valueOf = Integer.valueOf(xw7.a4);
-        a = Build.VERSION.SDK_INT < 32 ? xv5.p(4, 12, valueOf, 6396, 4) : xv5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    public ks5() {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / cn.r;
+        textPaint.setTypeface(cn.o());
+        textPaint.setColor(-1);
+        int o = yxa.o();
+        if (o == 0) {
+            f = 0.25f;
+            this.b = 0.25f;
+        } else if (o != 1) {
+            f = 0.75f;
+            this.b = 0.75f;
+        } else {
+            f = 0.5f;
+            this.b = 0.5f;
+        }
+        textPaint.setTextSize(cn.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

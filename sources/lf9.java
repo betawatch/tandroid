@@ -1,80 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lf9 extends FrameLayout {
-    public final om a;
-    public final /* synthetic */ mf9 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class lf9 extends c4 {
+    public static final Parcelable.Creator<lf9> CREATOR = new sxd(24);
+    public final String a;
+    public final String b;
+    public final e3f c;
+    public final v70 d;
+    public final u70 e;
+    public final w70 f;
+    public final s70 h;
+    public final String n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lf9(mf9 mf9Var, Context context) {
-        super(context);
-        this.b = mf9Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        r1c.X(textView, p0c.A6, mf9Var.getResourceProvider());
-        textView.setText(wi6.M0(2131751306, null));
-        addView(textView, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new om(bm.M(24.0f), this);
-    }
-
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        mf9 mf9Var = this.b;
-        i = ((e) mf9Var).currentAccount;
-        String T = uz6.e0(i).T();
-        om omVar = this.a;
-        if (T != null && T.startsWith("animated_")) {
-            try {
-                omVar.j(Long.parseLong(T.substring(9)), z);
-                return;
-            } catch (Exception unused) {
-            }
+    public lf9(String str, String str2, byte[] bArr, v70 v70Var, u70 u70Var, w70 w70Var, s70 s70Var, String str3) {
+        e3f o = bArr == null ? null : e3f.o(bArr.length, bArr);
+        boolean z = false;
+        zkf.a("Must provide a response object.", (v70Var != null && u70Var == null && w70Var == null) || (v70Var == null && u70Var != null && w70Var == null) || (v70Var == null && u70Var == null && w70Var != null));
+        if (w70Var != null || (str != null && o != null)) {
+            z = true;
         }
-        i2 = ((e) mf9Var).currentAccount;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) uz6.e0(i2).r.get(T);
-        if (tL_availableReaction != null) {
-            omVar.i(tL_availableReaction.static_icon, z);
+        zkf.a("Must provide id and rawId if not an error response.", z);
+        this.a = str;
+        this.b = str2;
+        this.c = o;
+        this.d = v70Var;
+        this.e = u70Var;
+        this.f = w70Var;
+        this.h = s70Var;
+        this.n = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lf9)) {
+            return false;
         }
+        lf9 lf9Var = (lf9) obj;
+        return tjf.a(this.a, lf9Var.a) && tjf.a(this.b, lf9Var.b) && tjf.a(this.c, lf9Var.c) && tjf.a(this.d, lf9Var.d) && tjf.a(this.e, lf9Var.e) && tjf.a(this.f, lf9Var.f) && tjf.a(this.h, lf9Var.h) && tjf.a(this.n, lf9Var.n);
     }
 
-    public final void b() {
-        int width = getWidth();
-        om omVar = this.a;
-        omVar.setBounds((width - omVar.s) - bm.M(21.0f), (getHeight() - omVar.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + omVar.s) / 2);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
+    public final String toString() {
+        e3f e3fVar = this.c;
+        String b = ehe.b(e3fVar == null ? null : e3fVar.p());
+        String valueOf = String.valueOf(this.d);
+        String valueOf2 = String.valueOf(this.e);
+        String valueOf3 = String.valueOf(this.f);
+        String valueOf4 = String.valueOf(this.h);
+        StringBuilder l = xyb.l("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
+        yz6.v(l, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
+        yz6.v(l, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
+        l.append(valueOf4);
+        l.append(", \n authenticatorAttachment='");
+        l.append(this.n);
+        l.append("'}");
+        return l.toString();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        bbf.a.a();
+        throw null;
     }
 }

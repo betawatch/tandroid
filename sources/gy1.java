@@ -1,44 +1,24 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class gy1 implements ug9, bk {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class gy1 extends yx1 {
+    public final /* synthetic */ hy1 ie;
 
-    public /* synthetic */ gy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gy1(hy1 hy1Var, Bundle bundle) {
+        super(bundle);
+        this.ie = hy1Var;
     }
 
-    @Override // bk
-    public final void F(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F1(z, i, i2, 0L, true);
-        fe7 fe7Var = chatActivityEnterView.M0;
-        if (fe7Var != null) {
-            fe7Var.g();
-            chatActivityEnterView.M0 = null;
-        }
+    @Override // yx1
+    public final void ra(boolean z) {
+        this.ie.b(z);
     }
 
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        vc vcVar = chatActivityEnterView.W1;
-        l lVar = chatActivityEnterView.D2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (z) {
-            return;
-        }
-        z1d z1dVar = chatActivityEnterView.S1;
-        if (z1dVar != null) {
-            vg9 vg9Var = chatActivityEnterView.i1;
-            z1dVar.c(Math.round(Math.max(1.0f, (vg9Var.w - vg9Var.s) * vg9Var.r)));
-        }
-        bm.r(vcVar);
-        bm.h3(vcVar, 300L);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setNavigationBarColor(int i) {
     }
 }

@@ -1,161 +1,89 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oz8 implements fo4, vd, l18, mz8, rh9, nb4, z6b, jj5, vm7, d59 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-
-    public /* synthetic */ oz8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-    }
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        RectF rectF = ProfileActivity.g7;
-        int i = bhdVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.W6 = i;
-        FrameLayout frameLayout = profileActivity.z5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.W6 + profileActivity.V6;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.z5.setLayoutParams(marginLayoutParams);
-            }
-        }
-        if (profileActivity.O != null) {
-            profileActivity.E1();
-            mra mraVar = profileActivity.O.L;
-            if (mraVar != null) {
-                mraVar.setButtonOffset(profileActivity.W6 + profileActivity.V6);
-            }
-        }
-        return bhd.b;
-    }
-
-    @Override // rh9
-    public final boolean e(int i, View view) {
-        RectF rectF = ProfileActivity.g7;
-        ProfileActivity profileActivity = this.b;
-        y29 y29Var = profileActivity.e;
-        if (y29Var.x || y29Var.w.isEmpty()) {
-            return false;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-        String M0 = wi6.M0(2131752012, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = wi6.M0(2131752017, null);
-        alertDialog$Builder.j(wi6.M0(2131752055, null), new oz8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-        profileActivity.showDialog(deVar);
-        TextView textView = (TextView) deVar.d(-1);
-        if (textView != null) {
-            r1c.X(textView, p0c.k7, null);
-        }
-        return true;
-    }
-
-    @Override // jj5
-    public final void h(int i, ArrayList arrayList) {
-        TLRPC.ChatParticipants chatParticipants;
-        RectF rectF = ProfileActivity.g7;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
-            }
-        }
-        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new dx(arrayList2, (byte) 13), new dx(profileActivity, (byte) 14), new w38((Object) profileActivity, (Object) arrayList2, (Object) hashSet, (byte) 21));
-    }
-
-    @Override // vm7
-    public final void p(boolean z) {
-        RectF rectF = ProfileActivity.g7;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.J1 = (byte) 0;
-        xw7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = xw7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(xw7.L2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
-    }
-
-    @Override // fo4
-    public final boolean run() {
-        RectF rectF = ProfileActivity.g7;
-        ProfileActivity profileActivity = this.b;
-        return profileActivity.E2 != null || profileActivity.B2();
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.g7;
-                y29 y29Var = profileActivity.e;
-                y29Var.w.clear();
-                pk7.e1().edit().remove("settingsSearchRecent2").commit();
-                y29Var.f();
-                break;
-            case 2:
-                RectF rectF2 = ProfileActivity.g7;
-                profileActivity.getClass();
-                hqa.k = null;
-                hqa.l = null;
-                hqa.z();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                break;
-            case 6:
-                RectF rectF3 = ProfileActivity.g7;
-                o09 o09Var = profileActivity.O;
-                if (o09Var != null) {
-                    o09Var.J();
-                    break;
+public abstract class oz8 {
+    public static int a(fi7 fi7Var) {
+        if (fi7Var.D == 17) {
+            TLRPC.Message message = fi7Var.k;
+            int i = fi7Var.K1;
+            TLRPC.MessageMedia r1 = fi7.r1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(r1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(r1) : null);
+            if (tL_messageMediaPoll != null) {
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                int i2 = poll.closed ? 8 : 0;
+                if (poll.subscribers_only) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    TLRPC.Chat N0 = pq7.v1(i).N0(Long.valueOf(-(messageFwdHeader != null ? km3.n(messageFwdHeader.from_id) : fi7.E0(fi7Var.k))));
+                    if (N0 != null) {
+                        if (N0.left || N0.kicked) {
+                            i2 |= 1;
+                        }
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
+                        if ((messageFwdHeader2 != null ? messageFwdHeader2.date : message.date) - N0.date < 86400) {
+                            i2 |= 2;
+                        }
+                    }
                 }
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.g7;
-                profileActivity.getMessagesController().u(profileActivity.e1);
-                if (j41.a(profileActivity)) {
-                    j41.d(profileActivity, true).j();
-                    break;
+                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    return i2;
                 }
-                break;
+                return !tL_messageMediaPoll.poll.countries_iso2.contains(pq7.v1(i).r4.g0.f) ? i2 | 4 : i2;
+            }
         }
+        return 0;
     }
 
-    @Override // nb4
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        RectF rectF = ProfileActivity.g7;
-        this.b.W3();
-    }
-
-    @Override // jj5
-    public final void g(TLRPC.User user) {
-    }
-
-    @Override // nb4
-    public final void o0(float f, int i) {
+    public static SpannableStringBuilder b(int i, fi7 fi7Var) {
+        if (fi7Var.D == 17) {
+            TLRPC.Message message = fi7Var.k;
+            int i2 = fi7Var.K1;
+            TLRPC.MessageMedia r1 = fi7.r1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(r1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(r1) : null);
+            if (tL_messageMediaPoll != null) {
+                if (the.a(i, 4)) {
+                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
+                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        String str = arrayList2.get(i3);
+                        i3++;
+                        String str2 = str;
+                        String i0 = xo6.i0(2131750439, str2);
+                        if (!TextUtils.isEmpty(i0)) {
+                            str2 = i0;
+                        }
+                        arrayList.add(str2);
+                    }
+                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
+                    if (arrayList.size() == 1) {
+                        return cn.W2(xo6.a0(null, null, z ? 2131746678 : 2131746675, arrayList.get(0)));
+                    }
+                    StringBuffer stringBuffer = new StringBuffer();
+                    for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
+                        if (stringBuffer.length() > 0) {
+                            stringBuffer.append(", ");
+                        }
+                        stringBuffer.append((String) arrayList.get(i4));
+                    }
+                    return cn.W2(xo6.a0(null, null, z ? 2131746677 : 2131746674, stringBuffer, y50.g(1, arrayList)));
+                }
+                if (the.a(i, 1)) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    return cn.W2(xo6.a0(null, null, 2131746679, km3.t(pq7.v1(i2).N0(Long.valueOf(-(messageFwdHeader != null ? km3.n(messageFwdHeader.from_id) : fi7.E0(fi7Var.k)))))));
+                }
+                if (the.a(i, 2)) {
+                    return cn.W2(xo6.M0(2131746676, null));
+                }
+            }
+        }
+        return null;
     }
 }

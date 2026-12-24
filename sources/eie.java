@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class eie implements m08 {
-    public static final eie a = new eie();
+public final class eie {
+    public final she a;
+    public final Integer b;
+    public final hif c;
 
-    static {
-        m0c.y(m0c.n(lqd.class, new ipd(1)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ eie(g5e g5eVar) {
+        this.a = (she) g5eVar.b;
+        this.b = (Integer) g5eVar.c;
+        this.c = (hif) g5eVar.d;
     }
 }

@@ -1,109 +1,222 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bid implements aaa {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-    public bid(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = u8f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class bid implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ bid(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // aaa
-    public final long a(long j) {
-        long j2 = j - this.a;
-        if (!d() || j2 <= this.b) {
-            return 0L;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        String str = null;
+        final byte b2 = 1;
+        Object obj = this.b;
+        final byte b3 = 0;
+        switch (b) {
+            case 0:
+                final cid cidVar = (cid) obj;
+                ArrayList arrayList = cidVar.w;
+                arrayList.clear();
+                final String trim = editable.toString().trim();
+                Runnable runnable = cidVar.O;
+                if (runnable != null) {
+                    cn.r(runnable);
+                    cidVar.O = null;
+                }
+                if (cidVar.I != 0) {
+                    cidVar.getConnectionsManager().cancelRequest(cidVar.I, true);
+                    cidVar.I = 0;
+                }
+                String str2 = WalletEngine2.isValidRecipientAddress(trim) ? trim : null;
+                cidVar.y = str2;
+                if (str2 == null && trim != null && trim.length() <= 126) {
+                    String lowerCase = trim.toLowerCase(Locale.ROOT);
+                    if (lowerCase.matches("[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*\\.ton")) {
+                        str = lowerCase;
+                    }
+                }
+                cidVar.H = str;
+                final int i = cidVar.N + 1;
+                cidVar.N = i;
+                cidVar.P = !TextUtils.isEmpty(trim) && cidVar.y == null;
+                cidVar.x.g(null, true, false, false, false, 0L, false, 0, i);
+                f81 f81Var = cidVar.d0;
+                if (f81Var != null) {
+                    f81Var.setEnabled(cidVar.y != null);
+                }
+                if (!TextUtils.isEmpty(trim) && cidVar.y == null && cidVar.H == null) {
+                    cidVar.q0(trim);
+                    Runnable runnable2 = new Runnable() { // from class: aid
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            cid cidVar2 = cidVar;
+                            switch (b4) {
+                                case 0:
+                                    cidVar2.n0(i, trim);
+                                    break;
+                                default:
+                                    cidVar2.O = null;
+                                    wda wdaVar = cidVar2.x;
+                                    int i2 = i;
+                                    wdaVar.h(trim, true, false, false, false, false, 0L, false, 0, i2, 0L, new byc(cidVar2, i2, (byte) 7));
+                                    break;
+                            }
+                        }
+                    };
+                    cidVar.O = runnable2;
+                    cn.h3(runnable2, 300L);
+                } else {
+                    arrayList.clear();
+                    cidVar.a.j3.O(true);
+                    final String str3 = cidVar.H;
+                    if (str3 != null) {
+                        Runnable runnable3 = new Runnable() { // from class: aid
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b4 = b3;
+                                cid cidVar2 = cidVar;
+                                switch (b4) {
+                                    case 0:
+                                        cidVar2.n0(i, str3);
+                                        break;
+                                    default:
+                                        cidVar2.O = null;
+                                        wda wdaVar = cidVar2.x;
+                                        int i2 = i;
+                                        wdaVar.h(str3, true, false, false, false, false, 0L, false, 0, i2, 0L, new byc(cidVar2, i2, (byte) 7));
+                                        break;
+                                }
+                            }
+                        };
+                        cidVar.O = runnable3;
+                        cn.h3(runnable3, 300L);
+                    }
+                }
+                cidVar.x0(true);
+                break;
+            case 1:
+                jid jidVar = (jid) obj;
+                if (jidVar.N && !TextUtils.equals(editable, jidVar.O)) {
+                    jidVar.N = false;
+                }
+                jidVar.z0();
+                break;
+            case 2:
+                wid widVar = (wid) obj;
+                if (widVar.w && !editable.toString().trim().toLowerCase().matches(".*\\s+.*") && widVar.b()) {
+                    widVar.setError(false);
+                }
+                widVar.e();
+                widVar.d();
+                if (widVar.a.hasFocus()) {
+                    widVar.f(editable.toString().trim().toLowerCase());
+                }
+                Runnable runnable4 = widVar.f;
+                if (runnable4 != null) {
+                    runnable4.run();
+                    break;
+                }
+                break;
+            default:
+                vv vvVar = (vv) obj;
+                cn.T3(vvVar.N, editable.length() > 0 && vvVar.a0, true);
+                String obj2 = editable.toString();
+                o oVar = vvVar.F0;
+                String lowerCase2 = obj2.toLowerCase();
+                us7 us7Var = oVar.a1;
+                if (us7Var != null) {
+                    cn.r(us7Var);
+                    oVar.a1 = null;
+                }
+                byte b4 = 7;
+                if (!TextUtils.isEmpty(lowerCase2)) {
+                    int i2 = oVar.b1 + 1;
+                    oVar.b1 = i2;
+                    if (!oVar.y0[0].e()) {
+                        us7 us7Var2 = new us7((Object) oVar, (Object) lowerCase2, i2, (byte) 3);
+                        oVar.a1 = us7Var2;
+                        cn.h3(us7Var2, 400L);
+                        break;
+                    } else {
+                        oVar.b0(true);
+                        if (oVar.y0[0].getWebView() != null) {
+                            hy0 webView = oVar.y0[0].getWebView();
+                            webView.M = new zu(oVar, b4);
+                            webView.findAllAsync(lowerCase2);
+                            oVar.f0();
+                            break;
+                        }
+                    }
+                } else {
+                    oVar.I.clear();
+                    oVar.J = lowerCase2;
+                    oVar.y0[0].c.H.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.y0[0].e();
+                    m[] mVarArr = oVar.y0;
+                    if (!e) {
+                        mVarArr[0].b.n1();
+                        oVar.U(0);
+                    } else if (mVarArr[0].getWebView() != null) {
+                        hy0 webView2 = oVar.y0[0].getWebView();
+                        webView2.M = new zu(oVar, b4);
+                        webView2.findAllAsync("");
+                        oVar.f0();
+                    }
+                    oVar.b1 = -1;
+                    break;
+                }
+                break;
         }
-        long[] jArr = this.g;
-        jArr.getClass();
-        double d = (j2 * 256.0d) / this.e;
-        int f = spc.f(jArr, (long) d, true);
-        long j3 = this.c;
-        long j4 = (f * j3) / 100;
-        long j5 = jArr[f];
-        int i = f + 1;
-        long j6 = (j3 * i) / 100;
-        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
     }
 
-    @Override // aaa
-    public final long b() {
-        return this.f;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // aaa
-    public final long c() {
-        return this.a + this.b;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // v9a
-    public final boolean d() {
-        return this.g != null;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // v9a
-    public final boolean e() {
-        return false;
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // v9a
-    public final u9a f(long j) {
-        double d;
-        double d2;
-        boolean d3 = d();
-        int i = this.b;
-        long j2 = this.a;
-        if (!d3) {
-            x9a x9aVar = new x9a(0L, j2 + i);
-            return new u9a(x9aVar, x9aVar);
-        }
-        long j3 = spc.j(j, 0L, this.c);
-        double d4 = (j3 * 100.0d) / this.c;
-        double d5 = 0.0d;
-        if (d4 <= 0.0d) {
-            d = 256.0d;
-        } else if (d4 >= 100.0d) {
-            d = 256.0d;
-            d5 = 256.0d;
-        } else {
-            int i2 = (int) d4;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d6 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d5 = ((d2 - d6) * (d4 - i2)) + d6;
-        }
-        long j4 = this.e;
-        x9a x9aVar2 = new x9a(j3, j2 + spc.j(Math.round((d5 / d) * j4), i, j4 - 1));
-        return new u9a(x9aVar2, x9aVar2);
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // aaa
-    public final int g() {
-        return this.d;
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // v9a
-    public final long h() {
-        return this.c;
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

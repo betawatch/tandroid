@@ -1,27 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class vce extends c4 {
-    public static final Parcelable.Creator<vce> CREATOR = new u8e((byte) 12);
-    public final int a;
-    public final boolean b;
+public final class vce {
+    public static final vce a;
+    public static final /* synthetic */ vce[] b;
 
-    public vce(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        vce vceVar = new vce("DEFAULT", 0);
+        a = vceVar;
+        b = new vce[]{vceVar, new vce("SIGNED", 1), new vce("FIXED", 2)};
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.s(parcel, r);
+    public static vce[] values() {
+        return (vce[]) b.clone();
     }
 }

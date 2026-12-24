@@ -1,64 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.TextView;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class g30 extends j30 {
-    public final /* synthetic */ byte E;
-    public final /* synthetic */ Context F;
-    public final /* synthetic */ KeyEvent.Callback G;
+public final class g30 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ g30(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = callback;
-        this.F = context2;
-    }
-
-    @Override // j30
-    public final TextView a() {
-        byte b = this.E;
-        KeyEvent.Callback callback = this.G;
-        Context context = this.F;
-        switch (b) {
-            case 0:
-                et6 et6Var = new et6((Activity) context);
-                r1c.X(et6Var, p0c.xj, ((p30) callback).H0);
-                et6Var.setTextSize(1, 17.0f);
-                et6Var.setTypeface(bm.o());
-                et6Var.setEllipsize(TextUtils.TruncateAt.END);
-                et6Var.setSingleLine(true);
-                return et6Var;
-            case 1:
-                et6 et6Var2 = new et6((Activity) context);
-                p30 p30Var = (p30) callback;
-                r1c.X(et6Var2, p0c.Bj, p30Var.H0);
-                et6Var2.setTextSize(1, 13.0f);
-                et6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                et6Var2.setSingleLine(true);
-                et6Var2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), bm.M(1.0f));
-                int i = p0c.c6;
-                tx9 W = p0c.W(p0c.u0(i, p30Var.H0), bm.M(4.0f), bm.M(4.0f));
-                n1c M = r1c.M(i);
-                k0c k0cVar = p30Var.H0;
-                et6Var2.setBackground(W);
-                r1c.j(et6Var2, W, null, M, k0cVar);
-                et6Var2.setOnClickListener(new t(this, et6Var2, (byte) 21));
-                return et6Var2;
-            default:
-                et6 et6Var3 = new et6(context);
-                r1c.X(et6Var3, p0c.Bj, ((q9a) callback).O);
-                et6Var3.setTextSize(1, 12.0f);
-                et6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                et6Var3.setSingleLine(true);
-                et6Var3.setPadding(bm.M(0.0f), 0, bm.M(0.0f), bm.M(0.0f));
-                return et6Var3;
+    public final void a(TextureView textureView) {
+        TextureView textureView2 = (TextureView) this.a;
+        if (textureView2 != textureView) {
+            if (textureView2 != null) {
+                ViewParent parent = textureView2.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).removeView((TextureView) this.a);
+                }
+                this.a = null;
+            }
+            this.d = false;
+            this.a = textureView;
+            lq3 lq3Var = (lq3) this.b;
+            if (lq3Var != null) {
+                lq3Var.a(textureView);
+            }
         }
     }
 }

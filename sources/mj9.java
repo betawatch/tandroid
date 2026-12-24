@@ -1,13 +1,10 @@
 // default package
 
-import java.io.Serializable;
+import android.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class mj9 implements Serializable {
-    public Object a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+public abstract class mj9 {
+    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
+    public static final int[] b = {R.attr.id, R.attr.drawable};
+    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
 }

@@ -1,34 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.graphics.Typeface;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class ps implements nn7 {
-    public final int a;
-    public final String b;
-
-    public ps(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override // nn7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // nn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Ait(controlCode=");
-        sb.append(this.a);
-        sb.append(",url=");
-        return o40.l(sb, this.b, ")");
-    }
-
-    @Override // nn7
-    public final void b(v07 v07Var) {
+public abstract class ps {
+    public static Typeface a(Typeface typeface, int i, boolean z) {
+        return Typeface.create(typeface, i, z);
     }
 }

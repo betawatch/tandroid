@@ -1,25 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r0a implements l11, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ x0a a;
-    public final /* synthetic */ NativeInstance b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class r0a extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ r0a(x0a x0aVar, NativeInstance nativeInstance) {
-        this.a = x0aVar;
-        this.b = nativeInstance;
+    static {
+        gtc.h(new r0a());
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        bm.g3(new mb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        ((s0a) view).h((nn0) htcVar.H, (q0a) htcVar.I);
     }
 
-    @Override // l11
-    public final void onRejoinRequested() {
-        bm.g3(new ay9(this.a, this.b, (byte) 5));
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new s0a(i, h8cVar, context);
+    }
+
+    @Override // gtc
+    public final boolean f() {
+        return false;
     }
 }

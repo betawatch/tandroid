@@ -1,16 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public enum vn9 {
-    b(2131745728, "BY_PRICE"),
-    c(2131749630, "BY_PRICE_DESC"),
-    d(2131745732, "BY_DATE"),
-    e(2131745730, "BY_NUMBER");
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vn9 {
+    public final /* synthetic */ r97 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public final int a;
-
-    vn9(int i, String str) {
-        this.a = r2;
+    public /* synthetic */ vn9(r97 r97Var, int i, int i2, boolean z) {
+        this.a = r97Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 }

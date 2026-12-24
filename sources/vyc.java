@@ -1,36 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class vyc {
+    public float a;
+    public float b;
+    public float c;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class vyc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yyc b;
-
-    public /* synthetic */ vyc(yyc yycVar, byte b) {
-        this.a = b;
-        this.b = yycVar;
+    public vyc(float f) {
+        d(f);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yyc yycVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = yycVar.d;
-                layoutParams.x = (int) floatValue;
-                bm.R3(yycVar.c, yycVar.a, layoutParams);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = yycVar.d;
-                layoutParams2.y = (int) floatValue2;
-                bm.R3(yycVar.c, yycVar.a, layoutParams2);
-                break;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = rl4.z(this.c, f2, f, f2);
+        if (this.a == z) {
+            return false;
         }
+        this.a = z;
+        return true;
+    }
+
+    public final boolean b(float f) {
+        return this.c != f;
+    }
+
+    public final void c(boolean z) {
+        if (!z) {
+            this.b = this.a;
+            return;
+        }
+        float f = this.c;
+        this.a = f;
+        this.b = f;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

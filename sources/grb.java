@@ -1,162 +1,304 @@
 // default package
 
-import java.io.EOFException;
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import android.view.Surface;
+import java.io.Closeable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.ShortBuffer;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class grb implements wec {
-    public final wec a;
-    public final drb b;
-    public frb g;
-    public is4 h;
-    public boolean i;
-    public int d = 0;
-    public int e = 0;
-    public byte[] f = spc.b;
-    public final m88 c = new m88();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class grb implements ct3 {
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public float[] K;
+    public int L;
+    public int M;
+    public final MediaExtractor a;
+    public final MediaCodec b;
+    public final Closeable c;
+    public final qrb d;
+    public final AtomicBoolean e;
+    public final long f;
+    public final long h;
+    public final MediaCodec.BufferInfo n;
+    public int r;
+    public int s;
+    public long w;
+    public final long x;
+    public double y;
 
-    public grb(wec wecVar, drb drbVar) {
-        this.a = wecVar;
-        this.b = drbVar;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    @Override // wec
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00d1 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(long j, int i, int i2, int i3, vec vecVar) {
-        grb grbVar;
+    public grb(orb orbVar, long j, long j2, qrb qrbVar, AtomicBoolean atomicBoolean) {
+        Closeable closeable;
+        MediaFormat mediaFormat;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.a = mediaExtractor;
+        this.n = new MediaCodec.BufferInfo();
+        this.w = -1L;
+        this.K = new float[0];
+        this.d = qrbVar;
+        this.e = atomicBoolean;
+        long max = Math.max(0L, j);
+        this.x = max;
+        this.f = max * 1000;
+        this.h = j2 > j ? j2 * 1000 : Long.MAX_VALUE;
+        MediaCodec mediaCodec = null;
+        try {
+            closeable = orbVar.p(mediaExtractor);
+            if (qrbVar != null && closeable != null) {
+                try {
+                    qrbVar.a.add(closeable);
+                    if (qrbVar.i) {
+                        ((prb) closeable).close();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    if (mediaCodec != null) {
+                        try {
+                            mediaCodec.stop();
+                            mediaCodec.release();
+                        } catch (Throwable unused) {
+                        }
+                    }
+                    this.a.release();
+                    if (closeable != null) {
+                        throw th;
+                    }
+                    if (qrbVar != null) {
+                        qrbVar.a.remove(closeable);
+                    }
+                    try {
+                        ((prb) closeable).close();
+                        throw th;
+                    } catch (Throwable unused2) {
+                        throw th;
+                    }
+                }
+            }
+            int i = 0;
+            while (true) {
+                if (i >= this.a.getTrackCount()) {
+                    mediaFormat = null;
+                    break;
+                }
+                mediaFormat = this.a.getTrackFormat(i);
+                String string = mediaFormat.getString("mime");
+                if (string != null && string.startsWith("audio/")) {
+                    this.a.selectTrack(i);
+                    break;
+                }
+                i++;
+            }
+            if (mediaFormat != null) {
+                long j3 = this.f;
+                if (j3 > 0) {
+                    this.a.seekTo(j3, 0);
+                }
+                MediaCodec createDecoderByType = MediaCodec.createDecoderByType(mediaFormat.getString("mime"));
+                try {
+                    createDecoderByType.configure(mediaFormat, (Surface) null, (MediaCrypto) null, 0);
+                    createDecoderByType.start();
+                    this.r = mediaFormat.containsKey("sample-rate") ? mediaFormat.getInteger("sample-rate") : 48000;
+                    this.s = mediaFormat.containsKey("channel-count") ? mediaFormat.getInteger("channel-count") : 1;
+                    mediaCodec = createDecoderByType;
+                } catch (Throwable th2) {
+                    th = th2;
+                    mediaCodec = createDecoderByType;
+                    if (mediaCodec != null) {
+                    }
+                    this.a.release();
+                    if (closeable != null) {
+                    }
+                }
+            }
+            this.c = closeable;
+            this.b = mediaCodec;
+            if (mediaCodec == null) {
+                this.I = true;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            closeable = null;
+        }
+    }
+
+    @Override // ct3
+    public final int c(int i, int i2, float[] fArr) {
+        MediaCodec mediaCodec;
+        int i3;
         int i4;
         int i5;
         int i6;
-        frb frbVar;
-        byte[] bArr;
-        erb erbVar;
-        fg fgVar;
-        if (this.g == null) {
-            this.a.a(j, i, i2, i3, vecVar);
-            return;
+        double d;
+        double d2;
+        int dequeueInputBuffer;
+        int i7 = 0;
+        if (this.J || (mediaCodec = this.b) == null || i2 <= 0) {
+            return 0;
         }
-        vaf.e("DRM on subtitles is not supported", vecVar == null);
-        int i7 = (this.e - i3) - i2;
-        try {
-            frbVar = this.g;
-            bArr = this.f;
-            erbVar = erb.c;
-            fgVar = new fg((Object) this, j, i, (byte) 7);
-            grbVar = this;
-            i4 = i2;
-            i5 = i7;
-        } catch (RuntimeException e) {
-            e = e;
-            grbVar = this;
-            i4 = i2;
-            i5 = i7;
-        }
-        try {
-            frbVar.n(bArr, i5, i4, erbVar, fgVar);
-        } catch (RuntimeException e2) {
-            e = e2;
-            RuntimeException runtimeException = e;
-            if (!grbVar.i) {
-                throw runtimeException;
+        int i8 = this.L;
+        int i9 = this.M;
+        if (i8 < i9) {
+            i3 = Math.min(i2, i9 - i8);
+            System.arraycopy(this.K, this.L, fArr, i, i3);
+            int i10 = this.L + i3;
+            this.L = i10;
+            if (i10 >= this.M) {
+                this.M = 0;
+                this.L = 0;
             }
-            rtd.g("SubtitleTranscodingTO", "Parsing subtitles failed, ignoring sample.", runtimeException);
-            i6 = i5 + i4;
-            grbVar.d = i6;
-            if (i6 != grbVar.e) {
+        } else {
+            i3 = 0;
+        }
+        while (i3 < i2 && !this.I) {
+            AtomicBoolean atomicBoolean = this.e;
+            if (atomicBoolean != null && atomicBoolean.get()) {
+                break;
+            }
+            boolean z = true;
+            if (this.H || (dequeueInputBuffer = mediaCodec.dequeueInputBuffer(5000L)) < 0) {
+                i4 = i3;
+            } else {
+                ByteBuffer inputBuffer = mediaCodec.getInputBuffer(dequeueInputBuffer);
+                MediaExtractor mediaExtractor = this.a;
+                int readSampleData = mediaExtractor.readSampleData(inputBuffer, i7);
+                if (readSampleData >= 0) {
+                    i4 = i3;
+                    long j = this.h;
+                    if (j == Long.MAX_VALUE || mediaExtractor.getSampleTime() <= j) {
+                        this.b.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, mediaExtractor.getSampleTime(), 0);
+                        mediaExtractor.advance();
+                    }
+                } else {
+                    i4 = i3;
+                }
+                this.b.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
+                this.H = true;
+            }
+            MediaCodec.BufferInfo bufferInfo = this.n;
+            int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 5000L);
+            if (dequeueOutputBuffer == -2) {
+                MediaFormat outputFormat = mediaCodec.getOutputFormat();
+                if (outputFormat.containsKey("sample-rate")) {
+                    this.r = outputFormat.getInteger("sample-rate");
+                }
+                if (outputFormat.containsKey("channel-count")) {
+                    this.s = outputFormat.getInteger("channel-count");
+                }
+            } else if (dequeueOutputBuffer >= 0) {
+                if ((bufferInfo.flags & 4) != 0) {
+                    this.I = true;
+                }
+                if (bufferInfo.size > 0) {
+                    long j2 = bufferInfo.presentationTimeUs;
+                    if (100000 + j2 >= this.f) {
+                        if (this.w < 0) {
+                            this.w = j2;
+                        }
+                        ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(dequeueOutputBuffer);
+                        outputBuffer.position(bufferInfo.offset);
+                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                        ShortBuffer asShortBuffer = outputBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
+                        int max = Math.max(1, this.s);
+                        int remaining = asShortBuffer.remaining() / max;
+                        double d3 = this.r / 16000.0d;
+                        i5 = i4;
+                        while (true) {
+                            d = this.y;
+                            boolean z2 = z;
+                            double d4 = d3;
+                            d2 = remaining;
+                            if (d >= d2) {
+                                break;
+                            }
+                            int i11 = (int) d;
+                            int max2 = Math.max(i11 + 1, Math.min(remaining, (int) (d + d4)));
+                            int i12 = 0;
+                            for (int i13 = i11; i13 < max2; i13++) {
+                                for (int i14 = 0; i14 < max; i14++) {
+                                    i12 += asShortBuffer.get((i13 * max) + i14);
+                                }
+                            }
+                            float f = (i12 / ((max2 - i11) * max)) / 32768.0f;
+                            if (i5 < i2) {
+                                fArr[i + i5] = f;
+                                i5++;
+                            } else {
+                                int i15 = this.M;
+                                float[] fArr2 = this.K;
+                                if (i15 == fArr2.length) {
+                                    fArr2 = Arrays.copyOf(fArr2, Math.max(2048, fArr2.length << 1));
+                                    this.K = fArr2;
+                                }
+                                int i16 = this.M;
+                                this.M = i16 + 1;
+                                fArr2[i16] = f;
+                            }
+                            this.y += d4;
+                            z = z2;
+                            d3 = d4;
+                        }
+                        this.y = d - d2;
+                        i6 = 0;
+                        mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
+                        i3 = i5;
+                        i7 = i6;
+                    }
+                }
+                i5 = i4;
+                i6 = 0;
+                mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
+                i3 = i5;
+                i7 = i6;
+            }
+            i6 = 0;
+            i3 = i4;
+            i7 = i6;
+        }
+        return i3;
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final synchronized void close() {
+        if (this.J) {
+            return;
+        }
+        this.J = true;
+        try {
+            MediaCodec mediaCodec = this.b;
+            if (mediaCodec != null) {
+                mediaCodec.stop();
+                this.b.release();
+            }
+        } catch (Throwable unused) {
+        }
+        try {
+            this.a.release();
+        } catch (Throwable unused2) {
+        }
+        Closeable closeable = this.c;
+        if (closeable != null) {
+            qrb qrbVar = this.d;
+            if (qrbVar != null) {
+                qrbVar.a.remove(closeable);
+            }
+            try {
+                this.c.close();
+            } catch (Throwable unused3) {
             }
         }
-        i6 = i5 + i4;
-        grbVar.d = i6;
-        if (i6 != grbVar.e) {
-            grbVar.d = 0;
-            grbVar.e = 0;
-        }
-    }
-
-    @Override // wec
-    public final void b(m88 m88Var, int i, int i2) {
-        if (this.g == null) {
-            this.a.b(m88Var, i, i2);
-            return;
-        }
-        h(i);
-        m88Var.k(this.e, i, this.f);
-        this.e += i;
-    }
-
-    @Override // wec
-    public final int c(p93 p93Var, int i, boolean z) {
-        if (this.g == null) {
-            return this.a.c(p93Var, i, z);
-        }
-        h(i);
-        int read = p93Var.read(this.f, this.e, i);
-        if (read != -1) {
-            this.e += read;
-            return read;
-        }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // wec
-    public final /* synthetic */ void e(int i, m88 m88Var) {
-        m0c.b(this, m88Var, i);
-    }
-
-    @Override // wec
-    public final int f(p93 p93Var, int i, boolean z) {
-        return c(p93Var, i, z);
-    }
-
-    @Override // wec
-    public final void g(is4 is4Var) {
-        is4Var.t.getClass();
-        String str = is4Var.t;
-        vaf.f(yn7.h(str) == 3);
-        boolean equals = is4Var.equals(this.h);
-        drb drbVar = this.b;
-        if (!equals) {
-            this.h = is4Var;
-            this.g = drbVar.g(is4Var) ? drbVar.n(is4Var) : null;
-        }
-        frb frbVar = this.g;
-        wec wecVar = this.a;
-        if (frbVar == null) {
-            wecVar.g(is4Var);
-            return;
-        }
-        hs4 a = is4Var.a();
-        a.s = yn7.n("application/x-media3-cues");
-        a.k = str;
-        a.x = Long.MAX_VALUE;
-        a.T = drbVar.y(is4Var);
-        m0c.v(a, wecVar);
-    }
-
-    public final void h(int i) {
-        int length = this.f.length;
-        int i2 = this.e;
-        if (length - i2 >= i) {
-            return;
-        }
-        int i3 = i2 - this.d;
-        int max = Math.max(i3 << 1, i + i3);
-        byte[] bArr = this.f;
-        byte[] bArr2 = max <= bArr.length ? bArr : new byte[max];
-        System.arraycopy(bArr, this.d, bArr2, 0, i3);
-        this.d = 0;
-        this.e = i3;
-        this.f = bArr2;
-    }
-
-    @Override // wec
-    public final void d(long j) {
     }
 }

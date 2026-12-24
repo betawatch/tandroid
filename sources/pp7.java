@@ -1,27 +1,38 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getWebBrowserSettings;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pp7 {
-    public final oec a;
-    public final xec b;
-    public final wec c;
-    public final gjc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public is4 h;
+public final class pp7 extends fa1 {
+    public final /* synthetic */ pq7 e;
 
-    public pp7(oec oecVar, xec xecVar, wec wecVar) {
-        this.a = oecVar;
-        this.b = xecVar;
-        this.c = wecVar;
-        int i = oecVar.b;
-        is4 is4Var = oecVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(is4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(is4Var.t) ? new gjc() : null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pp7(pq7 pq7Var) {
+        super(3600000);
+        this.e = pq7Var;
+    }
+
+    @Override // fa1
+    public final void e(int i, Object obj, dyc dycVar) {
+        et7.a0(i).a.b(new n53(i, dycVar, (byte) 28));
+    }
+
+    @Override // fa1
+    public final void f(int i, Object obj, long j, ea1 ea1Var) {
+        TLMethod_account_getWebBrowserSettings tLMethod_account_getWebBrowserSettings = new TLMethod_account_getWebBrowserSettings();
+        tLMethod_account_getWebBrowserSettings.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(tLMethod_account_getWebBrowserSettings, new oc((byte) 0), new o35((Object) ea1Var, (byte) 21));
+    }
+
+    @Override // fa1
+    public final void g(int i, Object obj, Object obj2) {
+        et7.a0(i).a.b(new n53(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
+    }
+
+    @Override // fa1
+    public final boolean j(Object obj) {
+        return false;
     }
 }

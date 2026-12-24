@@ -1,34 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import java.math.BigInteger;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class gi3 extends ReplacementSpan {
-    public final int a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class gi3 implements iha {
+    public final /* synthetic */ hi3 a;
 
-    public gi3(int i) {
-        this.a = i;
+    public gi3(hi3 hi3Var) {
+        this.a = hi3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
-        }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
+    @Override // iha
+    public final boolean c() {
+        return true;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // iha
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // iha
+    public final hha f(long j) {
+        hi3 hi3Var = this.a;
+        long j2 = hi3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((hi3Var.d.i * j) / 1000000);
+        long j3 = hi3Var.c;
+        kha khaVar = new kha(j, ayc.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(hi3Var.f)).longValue() + j2) - 30000, hi3Var.b, j3 - 1));
+        return new hha(khaVar, khaVar);
+    }
+
+    @Override // iha
+    public final long h() {
+        return (this.a.f * 1000000) / r5.d.i;
     }
 }

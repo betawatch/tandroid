@@ -1,72 +1,90 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import java.lang.ref.WeakReference;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class lm0 extends r7e {
-    public final Paint a;
-    public final Paint b;
-    public final Matrix c;
-    public WeakReference d;
-    public BitmapShader e;
-    public final /* synthetic */ qm0 f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class lm0 implements Cloneable {
+    public static final int[] c = new int[0];
+    public int b = 0;
+    public int[] a = c;
 
-    public lm0(qm0 qm0Var) {
-        this.f = qm0Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Matrix();
-        this.d = new WeakReference(null);
-        paint.setFilterBitmap(true);
+    public final void a(boolean z) {
+        c(this.b + 1);
+        if (z) {
+            int[] iArr = this.a;
+            int i = this.b;
+            int i2 = i / 32;
+            iArr[i2] = iArr[i2] | (1 << (i & 31));
+        }
+        this.b++;
     }
 
-    @Override // r7e
-    public final void b(Canvas canvas, p55 p55Var) {
-        t55 t55Var = (t55) qm0.w(p55Var);
-        qm0 qm0Var = this.f;
-        pm0 pm0Var = qm0Var.S;
-        int i = qm0Var.c;
-        Bitmap bitmap = t55Var.f;
-        Object obj = this.d.get();
-        Paint paint = this.a;
-        if (bitmap != obj) {
-            this.d = new WeakReference(bitmap);
-            if (bitmap == null || bitmap.isRecycled()) {
-                this.e = null;
-                paint.setShader(null);
-            } else {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
+    public final void b(int i, int i2) {
+        if (i2 < 0 || i2 > 32) {
+            wo6.j("Num bits must be between 0 and 32");
+            return;
+        }
+        int i3 = this.b;
+        c(i3 + i2);
+        for (int i4 = i2 - 1; i4 >= 0; i4--) {
+            if (((1 << i4) & i) != 0) {
+                int[] iArr = this.a;
+                int i5 = i3 / 32;
+                iArr[i5] = iArr[i5] | (1 << (i3 & 31));
             }
+            i3++;
         }
-        if (Color.alpha(qm0Var.x) > 0) {
-            qm0Var.e0.c(canvas, 0);
+        this.b = i3;
+    }
+
+    public final void c(int i) {
+        if (i > (this.a.length << 5)) {
+            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
+            int[] iArr2 = this.a;
+            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
+            this.a = iArr;
         }
-        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix a = t55Var.a();
-            Matrix matrix = this.c;
-            matrix.set(a);
-            matrix.postTranslate(-qm0Var.d, -qm0Var.e);
-            this.e.setLocalMatrix(matrix);
-            paint.setAlpha(i);
-            pm0Var.c(canvas, paint);
+    }
+
+    public final Object clone() {
+        int[] iArr = (int[]) this.a.clone();
+        int i = this.b;
+        lm0 lm0Var = new lm0();
+        lm0Var.a = iArr;
+        lm0Var.b = i;
+        return lm0Var;
+    }
+
+    public final boolean d(int i) {
+        return (this.a[i / 32] & (1 << (i & 31))) != 0;
+    }
+
+    public final int e() {
+        return (this.b + 7) / 8;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lm0)) {
+            return false;
         }
-        int p1 = p0c.p1(i / 255.0f, qm0Var.y);
-        if (Color.alpha(p1) > 0) {
-            Paint paint2 = this.b;
-            paint2.setColor(p1);
-            pm0Var.c(canvas, paint2);
+        lm0 lm0Var = (lm0) obj;
+        return this.b == lm0Var.b && Arrays.equals(this.a, lm0Var.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a) + (this.b * 31);
+    }
+
+    public final String toString() {
+        int i = this.b;
+        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if ((i2 & 7) == 0) {
+                sb.append(' ');
+            }
+            sb.append(d(i2) ? 'X' : '.');
         }
+        return sb.toString();
     }
 }

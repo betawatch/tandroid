@@ -1,32 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class uoc extends c4 {
-    public static final Parcelable.Creator<uoc> CREATOR = new psd((byte) 20);
-    public final boolean a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class uoc extends zo9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public uoc(boolean z) {
-        this.a = z;
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
+        }
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof uoc) && this.a == ((uoc) obj).a;
+    @Override // zo9
+    public final int b() {
+        return 2;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // zo9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new eo9(new toc(this.c, (byte) 0)) : new eo9(this.d);
     }
 }

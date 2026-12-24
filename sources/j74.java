@@ -1,47 +1,63 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class j74 extends i74 {
-    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_message b = l74.b((TL_ephemeral.EphemeralMessage) obj);
-            int i4 = i;
-            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
-            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            fc7 fc7Var = new fc7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long E0 = fc7.E0(b);
-            if (i2 != 0) {
-                b.edit_date = i2;
-                b.flags |= 32768;
+public final class j74 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ f38 h;
+    public boolean d = false;
+    public long f = -1;
+
+    public j74(f38 f38Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = f38Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+    }
+
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        f38 f38Var = this.h;
+        switch (b) {
+            case 0:
+                p94 p94Var = (p94) f38Var;
+                if (p94Var.x1 == null || p94Var.getVisibility() != 0 || !p94Var.O0) {
+                    z = false;
+                    break;
+                } else {
+                    z = true;
+                    break;
+                }
+                break;
+            default:
+                z = ((cf7) f38Var).N();
+                break;
+        }
+        this.d = z;
+        if (z) {
+            return;
+        }
+        if (this.e) {
+            pq7.v1(this.a).U4(2, 0, this.b, this.c, null);
+        }
+        this.f = -1L;
+    }
+
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                pq7.v1(this.a).U4(10, 0, this.b, this.c, null);
             }
-            kp6 kp6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) kp6Var.f(E0);
-            if (tL_messages_messages == null) {
-                tL_messages_messages = new TLRPC.TL_messages_messages();
-                kp6Var.k(E0, tL_messages_messages);
-            }
-            tL_messages_messages.messages.add(b);
-            kp6 kp6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) kp6Var2.f(E0);
-            if (arrayList2 == null) {
-                arrayList2 = ho4.s(kp6Var2, E0);
-            }
-            arrayList2.add(fc7Var);
-            i = i4;
-            concurrentHashMap = concurrentHashMap3;
-            concurrentHashMap2 = concurrentHashMap4;
         }
     }
 }

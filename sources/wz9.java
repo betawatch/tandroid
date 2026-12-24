@@ -1,30 +1,11 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final class wz9 {
-    public static final wz9 a;
-    public static final wz9 b;
-    public static final wz9 c;
-    public static final /* synthetic */ wz9[] d;
+    public final /* synthetic */ b0a a;
 
-    static {
-        wz9 wz9Var = new wz9("HIGH", 0);
-        a = wz9Var;
-        wz9 wz9Var2 = new wz9("MEDIUM", 1);
-        b = wz9Var2;
-        wz9 wz9Var3 = new wz9("LOW", 2);
-        c = wz9Var3;
-        d = new wz9[]{wz9Var, wz9Var2, wz9Var3};
-    }
-
-    public static wz9 valueOf(String str) {
-        return (wz9) Enum.valueOf(wz9.class, str);
-    }
-
-    public static wz9[] values() {
-        return (wz9[]) d.clone();
+    public wz9(b0a b0aVar) {
+        this.a = b0aVar;
     }
 }

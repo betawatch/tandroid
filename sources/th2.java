@@ -1,49 +1,102 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class th2 implements uf2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ji2 d;
+public final class th2 extends FrameLayout implements e8c {
+    public final h8c a;
+    public final ImageView b;
+    public final p5b c;
+    public final p5b d;
+    public final p5b e;
+    public final sh2 f;
+    public boolean h;
+    public boolean n;
 
-    public th2(ji2 ji2Var, TLObject tLObject, long j, boolean z) {
-        this.d = ji2Var;
-        this.a = tLObject;
-        this.b = j;
-        this.c = z;
+    public th2(Context context, h8c h8cVar) {
+        super(context);
+        this.a = h8cVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, mgf.e(52, 46, 51));
+        p5b p5bVar = new p5b(context);
+        this.c = p5bVar;
+        p5bVar.setTextSize(14);
+        p5bVar.setTypeface(cn.o());
+        addView(p5bVar, mgf.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        p5b p5bVar2 = new p5b(context);
+        this.d = p5bVar2;
+        p5bVar2.setTextSize(14);
+        j38.i(p5bVar2);
+        addView(p5bVar2, mgf.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        p5b p5bVar3 = new p5b(context);
+        this.e = p5bVar3;
+        p5bVar3.setTextSize(14);
+        p5bVar3.l(xo6.M0(2131743718, null), false);
+        p5bVar3.setAlpha(0.0f);
+        addView(p5bVar3, mgf.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        sh2 sh2Var = new sh2(this, context, new y8b());
+        this.f = sh2Var;
+        sh2Var.setRoundRadius(cn.M(6.0f));
+        addView(sh2Var, mgf.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // uf2
-    public final void a(TLRPC.User user) {
-        this.d.x0(user);
+    private int getObjectTextColor() {
+        h8c h8cVar = this.a;
+        if (!l8c.h1(h8cVar) || (h8cVar == null ? !l8c.I.o() : !h8cVar.a())) {
+            return l8c.u0(l8c.Gl, h8cVar);
+        }
+        int u0 = l8c.u0(l8c.A6, h8cVar);
+        int u02 = l8c.u0(l8c.Ge, h8cVar);
+        int p = or2.p(l8c.u0(l8c.De, h8cVar), j38.d4);
+        double h = or2.h(p);
+        double h2 = or2.h(u0) - h;
+        return l8c.q1(Math.min(1.0f, Math.max(h2 > 0.01d ? (float) Math.max(0.0d, Math.min(1.0d, (or2.h(or2.l(u02, p)) - h) / h2)) : 0.4f, 0.3f) * 1.4f), u0);
     }
 
-    @Override // uf2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.ef));
+        hashSet.add(Integer.valueOf(l8c.gf));
+        hashSet.add(Integer.valueOf(l8c.Gl));
+        hashSet.add(Integer.valueOf(l8c.Rc));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.n) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        ji2 ji2Var = this.d;
-        ci2 ci2Var = ji2Var.m1;
-        if (ci2Var != null) {
-            long j = this.b;
-            if (i == 1) {
-                ci2Var.b(j);
-            } else {
-                ci2Var.c(j, tLObject);
-            }
+        return false;
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        h8c h8cVar = this.a;
+        boolean h1 = l8c.h1(h8cVar);
+        p5b p5bVar = this.c;
+        ImageView imageView = this.b;
+        if (!h1 || (h8cVar == null ? !l8c.I.o() : !h8cVar.a())) {
+            imageView.setColorFilter(new PorterDuffColorFilter(l8c.u0(l8c.ef, h8cVar), PorterDuff.Mode.MULTIPLY));
+            p5bVar.setTextColor(l8c.u0(l8c.gf, h8cVar));
+        } else {
+            int u0 = l8c.u0(l8c.Je, h8cVar) | (-16777216);
+            imageView.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            p5bVar.setTextColor(or2.f(0.28f, u0, -1));
         }
-        if (this.c) {
-            ji2Var.removeSelfFromStack();
-        }
+        int objectTextColor = getObjectTextColor();
+        p5b p5bVar2 = this.d;
+        p5bVar2.setTextColor(objectTextColor);
+        p5bVar2.setLinkTextColor(l8c.u0(l8c.Rc, h8cVar));
+        this.e.setTextColor(objectTextColor);
     }
 }

@@ -1,32 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.text.TextUtils;
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yld extends c4 implements cp9 {
-    public static final Parcelable.Creator<yld> CREATOR = new fkd((byte) 10);
-    public final ArrayList a;
-    public final String b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class yld extends TLObject {
+    public final ArrayList a = new ArrayList();
 
-    public yld(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            zld zldVar = new zld();
+            zldVar.readParams(inputSerializedData, z);
+            if (TextUtils.isEmpty(zldVar.b)) {
+                return;
+            }
+            this.a.add(zldVar);
+        }
     }
 
-    @Override // cp9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.n(parcel, 1, this.a);
-        vcf.l(parcel, 2, this.b);
-        vcf.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((zld) arrayList.get(i)).serializeToStream(outputSerializedData);
+        }
     }
 }

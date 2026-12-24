@@ -1,52 +1,65 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sl5 implements aqc, bqc {
-    public final /* synthetic */ tl5 a;
+public final class sl5 extends fm5 {
+    public final /* synthetic */ byte h = 1;
+    public final /* synthetic */ to9 n;
 
-    public /* synthetic */ sl5(tl5 tl5Var) {
-        this.a = tl5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sl5(fo5 fo5Var, Context context) {
+        super(context, true);
+        this.n = fo5Var;
     }
 
-    @Override // bqc
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        int i = ykcVar.d;
-        boolean z = false;
-        if (i != 0) {
-            tl5 tl5Var = this.a;
-            String str = (String) tl5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tl5Var.b, tl5Var.getContext());
-            String M0 = wi6.M0(2131752010, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = wi6.a0(null, null, 2131752008, str);
-            alertDialog$Builder.j(wi6.M0(2131752011, null), new t64(tl5Var, str, (byte) 9));
-            alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-            deVar.show();
-            z = true;
+    @Override // fm5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        to9 to9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onAttachedToWindow();
+                yl5 yl5Var = ((tl5) to9Var).Q;
+                if (yl5Var.I1.getVisibility() == 0 && yl5Var.E4) {
+                    yl5Var.A0(this, true);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                fo5 fo5Var = (fo5) to9Var;
+                if (fo5Var.r && getParticipant() != null) {
+                    fo5Var.E(this, true);
+                    break;
+                }
+                break;
         }
-        return Boolean.valueOf(z);
     }
 
-    @Override // aqc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        int i = ((ykc) obj).d;
-        tl5 tl5Var = this.a;
-        if (i == 0) {
-            am5 a = am5.a(tl5Var.a);
-            a.f.clear();
-            a.d();
-            tl5Var.f.O(true);
-            return;
+    @Override // fm5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        to9 to9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                yl5 yl5Var = ((tl5) to9Var).Q;
+                yl5 yl5Var2 = yl5.r5;
+                yl5Var.A0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((fo5) to9Var).E(this, false);
+                break;
         }
-        cqc cqcVar = tl5Var.h;
-        if (cqcVar != null) {
-            cqcVar.a((String) tl5Var.c.get(i - 1));
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sl5(tl5 tl5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = tl5Var;
     }
 }

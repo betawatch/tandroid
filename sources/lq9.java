@@ -1,46 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class lq9 extends View implements h0c {
-    public final k0c a;
-    public final Paint b;
-    public vl0 c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class lq9 extends c4 {
+    public static final Parcelable.Creator<lq9> CREATOR = new wa7((byte) 14);
 
-    public lq9(Context context, k0c k0cVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = k0cVar;
-        updateColors();
-    }
-
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.ol));
-    }
-
-    public vl0 getRow() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, bm.M(6.0f), getMeasuredWidth(), bm.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(6.0f) + 1);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        this.b.setColor(p0c.u0(p0c.ol, this.a));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        umf.s(parcel, umf.r(parcel, 20293));
     }
 }

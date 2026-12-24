@@ -1,63 +1,49 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class rvf extends elf implements ScheduledFuture, cf6, Future {
-    public final xuf b;
-    public final ScheduledFuture c;
+public final class rvf extends h7g {
+    private static final rvf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private p7g zzi;
+    private p7g zzj;
+    private String zzk;
 
-    public rvf(xuf xufVar, ScheduledFuture scheduledFuture) {
-        this.b = xufVar;
-        this.c = scheduledFuture;
+    static {
+        rvf rvfVar = new rvf();
+        zzb = rvfVar;
+        h7g.e(rvf.class, rvfVar);
     }
 
-    @Override // cf6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
+    public rvf() {
+        d9g d9gVar = d9g.d;
+        this.zzi = d9gVar;
+        this.zzj = d9gVar;
+        this.zzk = "";
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+    @Override // h7g
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return cancel;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof puf;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        if (i2 == 2) {
+            return new e9g(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", vrf.n, "zzf", "zzg", nu7.n, "zzh", "zzi", k1g.class, "zzj", k1g.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new rvf();
+        }
+        if (i2 == 4) {
+            return new j1f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

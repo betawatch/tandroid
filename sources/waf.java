@@ -1,12 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.app.KeyguardManager;
+import android.graphics.Typeface;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import javax.crypto.Cipher;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public abstract class waf {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
+    public static KeyStore a;
+    public static KeyPairGenerator b;
+    public static Boolean c;
+
+    public static boolean a() {
+        Boolean bool = c;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        try {
+            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
+            c = Boolean.FALSE;
+            return false;
+        } catch (KeyPermanentlyInvalidatedException unused) {
+            c = Boolean.TRUE;
+            return true;
+        } catch (Exception e) {
+            tk4.g(e, true);
+            c = Boolean.FALSE;
+            return false;
+        }
+    }
+
+    public static void b(boolean z) {
+        if (d()) {
             return;
         }
-        hed.e(str);
+        Typeface typeface = cn.a;
+        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && cr4.b(a.b) && cr4.a(a.b)) {
+            Utilities.e.b(new ps3((byte) 1, z));
+        }
+    }
+
+    public static KeyStore c() {
+        KeyStore keyStore = a;
+        if (keyStore != null) {
+            return keyStore;
+        }
+        try {
+            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
+            a = keyStore2;
+            keyStore2.load(null);
+            return a;
+        } catch (Exception e) {
+            tk4.g(e, true);
+            return null;
+        }
+    }
+
+    public static boolean d() {
+        try {
+            return c().containsAlias("tmessages_passcode");
+        } catch (KeyStoreException e) {
+            tk4.g(e, true);
+            return false;
+        }
     }
 }

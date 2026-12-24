@@ -1,148 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zg2 implements vpc {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zg2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ fh2 b;
 
-    public /* synthetic */ zg2(Object obj, Object obj2, boolean z, byte b) {
+    public /* synthetic */ zg2(fh2 fh2Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+        this.b = fh2Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:66:0x01b3  */
-    @Override // vpc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj, Object obj2) {
-        ArrayList arrayList;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fh2 fh2Var = this.b;
+        switch (b) {
             case 0:
-                hh2 hh2Var = (hh2) this.c;
-                ResultCallback resultCallback = (ResultCallback) this.d;
-                boolean z = this.b;
-                TL_account.Themes themes = (TL_account.Themes) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (themes instanceof TL_account.TL_themes) {
-                    TL_account.TL_themes tL_themes = (TL_account.TL_themes) themes;
-                    hh2Var.c = tL_themes.hash;
-                    hh2Var.d = System.currentTimeMillis();
-                    SharedPreferences.Editor edit = hh2Var.f().edit();
-                    edit.clear();
-                    edit.putLong("userId", hh2Var.getUserConfig().e());
-                    edit.putLong("hash", hh2Var.c);
-                    edit.putLong("lastReload", hh2Var.d);
-                    edit.putInt("count", tL_themes.themes.size());
-                    ArrayList arrayList2 = new ArrayList(tL_themes.themes.size());
-                    for (int i = 0; i < tL_themes.themes.size(); i++) {
-                        TLRPC.TL_theme tL_theme = tL_themes.themes.get(i);
-                        sy3.k(tL_theme.emoticon);
-                        SerializedData serializedData = new SerializedData(tL_theme.getObjectSize());
-                        tL_theme.serializeToStream(serializedData);
-                        edit.putString("theme_" + i, Utilities.f(serializedData.toByteArray()));
-                        e24 e24Var = new e24(hh2Var.currentAccount, tL_theme);
-                        e24Var.p(0, null);
-                        e24Var.p(1, null);
-                        e24Var.n(0, null);
-                        e24Var.n(1, null);
-                        arrayList2.add(e24Var);
-                    }
-                    edit.apply();
-                    arrayList = arrayList2;
-                } else if (!(themes instanceof TL_account.TL_themesNotModified)) {
-                    bm.g3(new jc2(resultCallback, tL_error, (byte) 9));
-                    arrayList = null;
-                    if (r2) {
-                        bm.g3(new fh((Object) hh2Var, (Object) arrayList, (Object) resultCallback, z, (byte) 13));
-                        break;
-                    }
-                } else {
-                    arrayList = hh2Var.b();
-                }
-                r2 = false;
-                if (r2) {
-                }
+                j38.f(fh2Var.C.a).k(j38.x2, Long.valueOf(fh2Var.c), Long.valueOf(fh2Var.b.id), Boolean.FALSE);
                 break;
             case 1:
-                ji2 ji2Var = (ji2) this.c;
-                gxb gxbVar = (gxb) this.d;
-                boolean z2 = this.b;
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (updates != null) {
-                    ji2Var.getMessagesController().b4(updates, false);
-                    break;
-                } else {
-                    ji2Var.getClass();
-                    if (tL_error2 != null) {
-                        gxbVar.setChecked(z2);
-                        j41.b0(ji2Var).g0(tL_error2, false);
-                        break;
-                    }
-                }
+                fh2Var.E = false;
+                fh2Var.d();
+                j38.f(fh2Var.C.a).k(j38.D2, new Object[0]);
                 break;
+            case 2:
             default:
-                wa9 wa9Var = (wa9) this.c;
-                int[] iArr = (int[]) this.d;
-                boolean z3 = this.b;
-                TLRPC.TL_exportedNoPaidMessagesToken tL_exportedNoPaidMessagesToken = (TLRPC.TL_exportedNoPaidMessagesToken) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                hb9 hb9Var = wa9Var.b;
-                if (wa9Var.n == iArr[0] && !wa9Var.F) {
-                    wa9Var.n = 0;
-                    if (tL_exportedNoPaidMessagesToken == null) {
-                        String str = tL_error3 != null ? tL_error3.text : null;
-                        zf4.d("QrShare: exportNoPaidMessagesToken " + str);
-                        TLRPC.TL_exportedNoPaidMessagesToken tL_exportedNoPaidMessagesToken2 = wa9Var.f;
-                        if (tL_exportedNoPaidMessagesToken2 != null) {
-                            if ((tL_exportedNoPaidMessagesToken2.expires != 0) == z3) {
-                                if (str != null) {
-                                    hb9Var.getClass();
-                                    hb9Var.d1(R.drawable.msg_warning, wi6.M0(2131751061, null), null);
-                                    break;
-                                }
-                            }
-                        }
-                        wa9Var.d = (byte) 0;
-                        wa9Var.f().edit().putBoolean("qrNoPaidPermanent", false).apply();
-                        if (hb9Var.w0) {
-                            hb9Var.U0(str != null ? wi6.M0(2131751061, null) : null);
-                            break;
-                        } else if (str != null) {
-                            hb9Var.d1(R.drawable.msg_warning, wi6.M0(2131751061, null), null);
-                            break;
-                        }
-                    } else {
-                        byte b = wa9Var.d;
-                        if (b != 0) {
-                            if (z3 == (b == 1)) {
-                                if (tL_exportedNoPaidMessagesToken.expires == 0) {
-                                    wa9Var.f().edit().putString("qrNoPaidToken", tL_exportedNoPaidMessagesToken.token).putString("qrNoPaidUrl", tL_exportedNoPaidMessagesToken.url).apply();
-                                }
-                                wa9Var.f = tL_exportedNoPaidMessagesToken;
-                                wa9Var.h = SystemClock.elapsedRealtime();
-                                hb9Var.setFreeLink(wa9Var.d(tL_exportedNoPaidMessagesToken));
-                                break;
-                            }
-                        }
-                    }
-                }
+                fh2Var.e();
                 break;
         }
     }

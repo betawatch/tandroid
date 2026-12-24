@@ -1,20 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class d90 implements m08 {
+public final class d90 implements y68 {
     public static final d90 a = new d90();
-    public static final pe4 b = pe4.c("eventType");
-    public static final pe4 c = pe4.c("sessionData");
-    public static final pe4 d = pe4.c("applicationInfo");
+    public static final jj4 b = jj4.c("processName");
+    public static final jj4 c = jj4.c("pid");
+    public static final jj4 d = jj4.c("importance");
+    public static final jj4 e = jj4.c("defaultProcess");
 
-    @Override // k64
+    @Override // na4
     public final void a(Object obj, Object obj2) {
-        yka ykaVar = (yka) obj;
-        n08 n08Var = (n08) obj2;
-        ykaVar.getClass();
-        n08Var.a(b, f84.b);
-        n08Var.a(c, ykaVar.a);
-        n08Var.a(d, ykaVar.b);
+        p43 p43Var = (p43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((xb0) p43Var).a);
+        xb0 xb0Var = (xb0) p43Var;
+        z68Var.e(c, xb0Var.b);
+        z68Var.e(d, xb0Var.c);
+        z68Var.d(e, xb0Var.d);
     }
 }

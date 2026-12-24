@@ -1,49 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class onc implements yz2 {
-    public final onc a;
-    public final eb3 b;
+import java.io.File;
 
-    public onc(onc oncVar, eb3 eb3Var) {
-        this.a = oncVar;
-        this.b = eb3Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class onc implements f38 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ j38 b;
+    public final /* synthetic */ fi7 c;
+
+    public onc(String str, j38 j38Var, fi7 fi7Var, xf2 xf2Var) {
+        this.a = str;
+        this.b = j38Var;
+        this.c = fi7Var;
     }
 
-    public final void a(eb3 eb3Var) {
-        if (this.b == eb3Var) {
-            cub.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
-            return;
+    @Override // f38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            j38 j38Var = this.b;
+            int i3 = j38.a2;
+            j38Var.n(this, i3);
+            j38Var.n(this, j38.b2);
+            fi7 fi7Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    rnc.D(fi7Var, ((File) obj).getAbsolutePath());
+                    return;
+                }
+            }
+            rnc.r(fi7Var);
         }
-        onc oncVar = this.a;
-        if (oncVar != null) {
-            oncVar.a(eb3Var);
-        }
-    }
-
-    @Override // a03
-    public final Object fold(Object obj, ow4 ow4Var) {
-        return ow4Var.invoke(obj, this);
-    }
-
-    @Override // a03
-    public final yz2 get(zz2 zz2Var) {
-        return yre.a(this, zz2Var);
-    }
-
-    @Override // yz2
-    public final zz2 getKey() {
-        return mo7.d;
-    }
-
-    @Override // a03
-    public final a03 minusKey(zz2 zz2Var) {
-        return yre.b(this, zz2Var);
-    }
-
-    @Override // a03
-    public final a03 plus(a03 a03Var) {
-        return yre.c(this, a03Var);
     }
 }

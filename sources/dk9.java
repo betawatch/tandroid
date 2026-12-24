@@ -1,21 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class dk9 {
-    public pk9 a;
-    public pk9 b;
-    public ff6 c;
-    public vb4[] d;
-    public boolean e;
-    public short f;
+import android.content.Context;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-    public final xq4 a() {
-        saf.a("Must set register function", this.a != null);
-        saf.a("Must set unregister function", this.b != null);
-        saf.a("Must set holder", this.c != null);
-        df6 df6Var = this.c.b;
-        saf.i(df6Var, "Key must not be null");
-        return new xq4((Object) new lld(this, this.c, this.d, this.e, this.f), (Object) new awb(this, df6Var, (byte) 7), (byte) 22);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class dk9 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
+
+    public dk9(Context context, h8c h8cVar) {
+        super(context);
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(cn.M(20.0f));
+        n9c.O(radioButton, l8c.x5, l8c.y5, h8cVar);
+        boolean z = xo6.a0;
+        addView(radioButton, mgf.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        n9c.X(textView, l8c.d5, h8cVar);
+        j19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((xo6.a0 ? 5 : 3) | 16);
+        boolean z2 = xo6.a0;
+        addView(textView, mgf.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        n9c.X(textView2, l8c.s6, h8cVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity((xo6.a0 ? 5 : 3) | 16);
+        textView2.setVisibility(8);
+        boolean z3 = xo6.a0;
+        addView(textView2, mgf.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
+    }
+
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - cn.M(72.0f), TLObject.FLAG_30), i2);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        int M = cn.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + cn.M(4.0f);
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
     }
 }

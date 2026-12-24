@@ -1,26 +1,7 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class az2 extends o8 {
-    public final /* synthetic */ bz2 p;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public az2(bz2 bz2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = bz2Var;
-    }
-
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        fz2 fz2Var = this.p.a;
-        fz2Var.k = null;
-        fz2Var.K = false;
-        if (fz2Var.R) {
-            fz2Var.b();
-        }
-    }
+public interface az2 {
+    void b();
 }

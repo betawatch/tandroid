@@ -1,22 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class b11 {
-    public final String a;
-    public int b;
-    public int c;
-    public r01 d;
-    public r01 e;
-    public int f;
-    public long g;
-    public boolean h;
-    public byte[] i;
-    public int j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-    public b11(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface b11 {
+    Context getContext();
+
+    RectF getRect();
+
+    void setDrawingFromOverlay(boolean z);
+
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

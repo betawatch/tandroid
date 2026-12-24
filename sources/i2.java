@@ -1,25 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class i2 {
-    public static final i2 c;
-    public static final i2 d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class i2 extends Throwable {
+    public final /* synthetic */ byte a;
 
-    static {
-        if (u2.d) {
-            d = null;
-            c = null;
-        } else {
-            d = new i2(false, null);
-            c = new i2(true, null);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i2(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
-    public i2(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    private final synchronized Throwable a() {
+        return this;
+    }
+
+    private final synchronized Throwable b() {
+        return this;
+    }
+
+    private final synchronized Throwable c() {
+        return this;
+    }
+
+    private final synchronized Throwable d() {
+        return this;
+    }
+
+    private final synchronized Throwable e() {
+        return this;
+    }
+
+    private final synchronized Throwable f() {
+        return this;
+    }
+
+    @Override // java.lang.Throwable
+    public final synchronized Throwable fillInStackTrace() {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            case 1:
+                b();
+                break;
+            case 2:
+                c();
+                break;
+            case 3:
+                d();
+                break;
+            case 4:
+                e();
+                break;
+            default:
+                f();
+                break;
+        }
+        return this;
     }
 }

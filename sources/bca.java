@@ -1,214 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
+import android.graphics.Matrix;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bca implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class bca implements rz6 {
+    public final float a;
+    public final Matrix b;
+    public Matrix c;
 
-    public /* synthetic */ bca(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bca(float f) {
+        this.a = f;
+        Matrix matrix = new Matrix();
+        this.b = matrix;
+        matrix.postScale(1.0f, 1.0f);
+        matrix.postRotate(f);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        g5b g5bVar;
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                fca fcaVar = (fca) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fcaVar.M = floatValue;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = fcaVar.w;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue);
-                d1c d1cVar = actionBarPopupWindow$ActionBarPopupWindowLayout.M;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a73.g.getInterpolation(fcaVar.M));
-                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i = 0; i < itemsCount; i++) {
-                    float s = bm.s(fcaVar.M, i, itemsCount, 4.0f);
-                    d1cVar.getChildAt(i).setTranslationY((1.0f - s) * bm.M(-12.0f));
-                    d1cVar.getChildAt(i).setAlpha(s);
-                }
-                break;
-            case 1:
-                ((xda) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                oea oeaVar = (oea) obj;
-                oeaVar.r = ((Float) oeaVar.x.getAnimatedValue()).floatValue();
-                oeaVar.invalidate();
-                break;
-            case 3:
-                dfa dfaVar = (dfa) obj;
-                dfaVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dfaVar.e.setTranslationY(((-dfaVar.d) + dfaVar.getMeasuredHeight()) - dfaVar.w);
-                break;
-            case 4:
-                bja bjaVar = (bja) obj;
-                bjaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bjaVar.invalidate();
-                break;
-            case 5:
-                ((bna) obj).l0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 6:
-                xoa xoaVar = (xoa) obj;
-                tpa tpaVar = xoaVar.b;
-                tpaVar.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tpaVar.i1.invalidate();
-                xoaVar.invalidate();
-                break;
-            case 7:
-                ((zw3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                kua kuaVar = (kua) obj;
-                kuaVar.Z0(kuaVar.getTabProgress());
-                break;
-            case 9:
-                ((gta) obj).h.invalidate();
-                break;
-            case 10:
-                nua nuaVar = (nua) obj;
-                nuaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nuaVar.invalidate();
-                break;
-            case 11:
-                oxa oxaVar = (oxa) obj;
-                oxaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oxaVar.invalidate();
-                break;
-            case 12:
-                tya tyaVar = (tya) obj;
-                ColorMatrix colorMatrix = new ColorMatrix();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tyaVar.w = floatValue2;
-                colorMatrix.setSaturation(floatValue2);
-                if (p0c.I.o()) {
-                    bm.h(colorMatrix, (1.0f - tyaVar.w) * (-0.3f));
-                }
-                tyaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                break;
-            case 13:
-                o6b o6bVar = (o6b) obj;
-                o6bVar.Z2.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o6bVar.O1();
-                break;
-            case 14:
-                ((n5b) obj).h.invalidate();
-                break;
-            case 15:
-                h5b h5bVar = (h5b) obj;
-                h5bVar.getClass();
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h5bVar.F = floatValue3;
-                if (floatValue3 >= 0.8f && (g5bVar = h5bVar.I) != null && (z = g5bVar.l) && z) {
-                    g5bVar.l = false;
-                    g5bVar.b();
-                }
-                h5bVar.invalidate();
-                break;
-            case 16:
-                ((v6b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 17:
-                d7b d7bVar = (d7b) obj;
-                d7bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d7bVar.invalidate();
-                break;
-            case 18:
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bj2 bj2Var = ((tab) obj).c;
-                bj2Var.setScaleX(floatValue4);
-                bj2Var.setScaleY(floatValue4);
-                break;
-            case 19:
-                tbb tbbVar = (tbb) obj;
-                tbbVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tbbVar.invalidate();
-                break;
-            case 20:
-                zcb zcbVar = (zcb) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zcbVar.e.setAlpha(1.0f - floatValue5);
-                xg0 xg0Var = zcbVar.b;
-                xg0Var.A0.f = floatValue5;
-                zcbVar.c.invalidate();
-                xg0Var.invalidate();
-                break;
-            case 21:
-                ((neb) obj).L1(valueAnimator);
-                break;
-            case 22:
-                teb tebVar = (teb) obj;
-                tebVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tebVar.a();
-                break;
-            case 23:
-                gfb gfbVar = (gfb) obj;
-                gfbVar.getClass();
-                gfbVar.S = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 24:
-                xgb xgbVar = (xgb) obj;
-                xgbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xgbVar.invalidate();
-                break;
-            case 25:
-                lp9 lp9Var = (lp9) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList = (ArrayList) lp9Var.d;
-                bib bibVar = (bib) arrayList.get(lp9Var.c);
-                bibVar.n = floatValue6;
-                bibVar.invalidate();
-                int i2 = lp9Var.b;
-                if (i2 != -1) {
-                    bib bibVar2 = (bib) arrayList.get(i2);
-                    bibVar2.n = 1.0f - floatValue6;
-                    bibVar2.invalidate();
-                    break;
-                }
-                break;
-            case 26:
-                ajb ajbVar = (ajb) obj;
-                ajbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ajbVar.invalidate();
-                ajbVar.requestLayout();
-                ajbVar.L.requestLayout();
-                break;
-            case 27:
-                pkb pkbVar = (pkb) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pkbVar.E = floatValue7;
-                u1 u1Var = pkbVar.c;
-                u1Var.setAlpha(floatValue7);
-                u1Var.setScaleX(bm.V1(0.9f, 1.0f, pkbVar.E));
-                u1Var.setScaleY(bm.V1(0.9f, 1.0f, pkbVar.E));
-                pkbVar.b.invalidate();
-                break;
-            case 28:
-                blb blbVar = (blb) obj;
-                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                blbVar.r = floatValue8;
-                cqc cqcVar = blbVar.y;
-                if (cqcVar != null) {
-                    cqcVar.a(Float.valueOf(Utilities.i(floatValue8, 1.0f, -1.0f)));
-                }
-                blbVar.a.invalidate();
-                break;
-            default:
-                ((vlb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // rz6
+    public final Matrix a() {
+        Matrix matrix = this.c;
+        alf.l(matrix, "configure must be called first");
+        return matrix;
+    }
+
+    @Override // rz6
+    public final /* synthetic */ float[] b(long j) {
+        return rl4.a(this, j);
+    }
+
+    @Override // rz6
+    public final int c() {
+        return 9729;
+    }
+
+    @Override // m95
+    public final boolean d(int i, int i2) {
+        d6b e = e(i, i2);
+        Matrix matrix = this.c;
+        matrix.getClass();
+        return matrix.isIdentity() && i == e.a && i2 == e.b;
+    }
+
+    @Override // rz6
+    public final d6b e(int i, int i2) {
+        alf.e("inputWidth must be positive", i > 0);
+        alf.e("inputHeight must be positive", i2 > 0);
+        Matrix matrix = this.b;
+        this.c = new Matrix(matrix);
+        if (matrix.isIdentity()) {
+            return new d6b(i, i2);
         }
+        float f = i;
+        float f2 = i2;
+        float f3 = f / f2;
+        this.c.preScale(f3, 1.0f);
+        this.c.postScale(1.0f / f3, 1.0f);
+        float[][] fArr = {new float[]{-1.0f, -1.0f, 0.0f, 1.0f}, new float[]{-1.0f, 1.0f, 0.0f, 1.0f}, new float[]{1.0f, -1.0f, 0.0f, 1.0f}, new float[]{1.0f, 1.0f, 0.0f, 1.0f}};
+        float f4 = Float.MIN_VALUE;
+        int i3 = 0;
+        float f5 = Float.MAX_VALUE;
+        float f6 = Float.MAX_VALUE;
+        float f7 = Float.MIN_VALUE;
+        while (true) {
+            Matrix matrix2 = this.c;
+            if (i3 >= 4) {
+                float f8 = (f4 - f5) / 2.0f;
+                float f9 = (f7 - f6) / 2.0f;
+                matrix2.postScale(1.0f / f8, 1.0f / f9);
+                return new d6b(Math.round(f * f8), Math.round(f2 * f9));
+            }
+            float[] fArr2 = fArr[i3];
+            matrix2.mapPoints(fArr2);
+            f5 = Math.min(f5, fArr2[0]);
+            f4 = Math.max(f4, fArr2[0]);
+            f6 = Math.min(f6, fArr2[1]);
+            f7 = Math.max(f7, fArr2[1]);
+            i3++;
+        }
+    }
+
+    @Override // m95
+    public final /* synthetic */ t95 f(Context context, boolean z) {
+        return rl4.c(this, context, z);
+    }
+
+    @Override // w14
+    public final long g(long j) {
+        return j;
     }
 }

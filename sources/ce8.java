@@ -1,52 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class ce8 extends p3c {
-    public final /* synthetic */ byte K = 1;
+public final /* synthetic */ class ce8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ he8 b;
 
-    public /* synthetic */ ce8(Context context, tr5 tr5Var, int i) {
-        super(context, tr5Var, i);
+    public /* synthetic */ ce8(he8 he8Var, byte b) {
+        this.a = b;
+        this.b = he8Var;
     }
 
-    public final /* synthetic */ void c(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.K) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+        byte b = this.a;
+        final he8 he8Var = this.b;
+        switch (b) {
             case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    svc.a(canvas, this, new qc7(this, (byte) 12));
-                    break;
-                } else {
-                    super.draw(canvas);
-                    break;
-                }
+                final byte b2 = 1;
+                he8Var.f.f(new Runnable() { // from class: be8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        he8 he8Var2 = he8Var;
+                        switch (b3) {
+                            case 0:
+                                he8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dw8 dw8Var = he8Var2.a;
+                                if (dw8Var != null) {
+                                    dw8Var.k2();
+                                    break;
+                                }
+                                break;
+                            default:
+                                he8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dw8 dw8Var2 = he8Var2.a;
+                                if (dw8Var2 != null) {
+                                    dw8Var2.k2();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
             default:
-                super.draw(canvas);
+                final byte b3 = 0;
+                he8Var.f.f(new Runnable() { // from class: be8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        he8 he8Var2 = he8Var;
+                        switch (b32) {
+                            case 0:
+                                he8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dw8 dw8Var = he8Var2.a;
+                                if (dw8Var != null) {
+                                    dw8Var.k2();
+                                    break;
+                                }
+                                break;
+                            default:
+                                he8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dw8 dw8Var2 = he8Var2.a;
+                                if (dw8Var2 != null) {
+                                    dw8Var2.k2();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
-    }
-
-    @Override // p3c, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.K) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    public /* synthetic */ ce8(Context context, tr5 tr5Var, int i, long j, k0c k0cVar) {
-        super(context, tr5Var, i, j, k0cVar);
     }
 }

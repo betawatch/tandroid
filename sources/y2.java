@@ -1,41 +1,193 @@
 // default package
 
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
-import java.util.RandomAccess;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class y2 extends z2 implements RandomAccess {
-    public final z2 a;
-    public final int b;
-    public final int c;
-
-    public y2(z2 z2Var, int i, int i2) {
-        this.a = z2Var;
-        this.b = i;
-        l4e.a(i, i2, z2Var.c());
-        this.c = i2 - i;
-    }
-
-    @Override // z2
-    public final int c() {
-        return this.c;
+public abstract class y2 implements List, Collection {
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override // java.util.List
-    public final Object get(int i) {
-        int i2 = this.c;
-        if (i < 0 || i >= i2) {
-            xu3.e(o40.i(i, i2, "index: ", ", size: "));
-            return null;
-        }
-        return this.a.get(this.b + i);
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // z2, java.util.List
-    public final List subList(int i, int i2) {
-        l4e.a(i, i2, this.c);
-        int i3 = this.b;
-        return new y2(this.a, i + i3, i3 + i2);
+    public abstract int c();
+
+    @Override // java.util.List, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public boolean contains(Object obj) {
+        if (isEmpty()) {
+            return false;
+        }
+        Iterator<E> it = iterator();
+        while (it.hasNext()) {
+            if (q46.a(it.next(), obj)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        Collection collection2 = collection;
+        if (collection2.isEmpty()) {
+            return true;
+        }
+        Iterator it = collection2.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        Collection collection = (Collection) obj;
+        if (size() == collection.size()) {
+            Iterator it = collection.iterator();
+            Iterator<E> it2 = iterator();
+            while (it2.hasNext()) {
+                if (!q46.a(it2.next(), it.next())) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final int hashCode() {
+        Iterator<E> it = iterator();
+        int i = 1;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i = (i * 31) + (next != null ? next.hashCode() : 0);
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public int indexOf(Object obj) {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (q46.a(it.next(), obj)) {
+                return i;
+            }
+            i++;
+        }
+        return -1;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean isEmpty() {
+        return c() == 0;
+    }
+
+    @Override // java.util.List, java.util.Collection, java.lang.Iterable
+    public Iterator iterator() {
+        return new v2(this);
+    }
+
+    @Override // java.util.List
+    public int lastIndexOf(Object obj) {
+        ListIterator listIterator = listIterator(size());
+        while (listIterator.hasPrevious()) {
+            if (q46.a(listIterator.previous(), obj)) {
+                return listIterator.nextIndex();
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final ListIterator listIterator() {
+        return new w2(this, 0);
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final /* bridge */ int size() {
+        return c();
+    }
+
+    @Override // java.util.List
+    public List subList(int i, int i2) {
+        return new x2(this, i, i2);
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return qe3.c(this, objArr);
+    }
+
+    public final String toString() {
+        return jq2.f(this, ", ", "[", "]", new z1((Object) this, (byte) 0), 24);
+    }
+
+    @Override // java.util.List
+    public final ListIterator listIterator(int i) {
+        return new w2(this, i);
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public Object[] toArray() {
+        return qe3.b(this);
     }
 }

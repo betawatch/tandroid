@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,25 +30,25 @@ public final /* synthetic */ class j6 implements Runnable {
                 actionBarLayout.x.requestLayout();
                 break;
             case 2:
-                Drawable drawable = ActionBarLayout.w1;
+                Drawable drawable = ActionBarLayout.z1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
-                    boolean z = l21.a;
-                    zf4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
-                    actionBarLayout.V(true, true);
+                    boolean z = g41.a;
+                    tk4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.s1)), true);
+                    actionBarLayout.W(true, true);
                     break;
                 }
                 break;
             case 3:
-                Drawable drawable2 = ActionBarLayout.w1;
-                actionBarLayout.D(false);
+                Drawable drawable2 = ActionBarLayout.z1;
+                actionBarLayout.E(false);
                 break;
             case 4:
-                Drawable drawable3 = ActionBarLayout.w1;
-                actionBarLayout.D(false);
+                Drawable drawable3 = ActionBarLayout.z1;
+                actionBarLayout.E(false);
                 break;
             default:
-                Drawable drawable4 = ActionBarLayout.w1;
-                actionBarLayout.I0.setVisibility(8);
+                Drawable drawable4 = ActionBarLayout.z1;
+                actionBarLayout.L0.setVisibility(8);
                 break;
         }
     }

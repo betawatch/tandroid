@@ -1,49 +1,77 @@
 // default package
 
-import android.os.Parcel;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class syd {
-    public byte a;
-    public Object b;
+public final class syd extends yb5 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ syd(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public syd(int i, am4 am4Var, ec5 ec5Var, fc5 fc5Var, Context context, Looper looper) {
+        super(4, am4Var, ec5Var, fc5Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
     }
 
-    public final String a(kqf kqfVar) {
-        r1e r1eVar = (r1e) this.b;
-        byte b = this.a;
-        try {
-            if (r1eVar.E == null) {
-                throw null;
-            }
-            ftd ftdVar = r1eVar.E;
-            String packageName = r1eVar.C.getPackageName();
-            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            b1e b1eVar = new b1e(kqfVar);
-            jsd jsdVar = (jsd) ftdVar;
-            Parcel X = jsdVar.X();
-            X.writeString(packageName);
-            X.writeString(str);
-            int i = hsd.a;
-            X.writeStrongBinder(b1eVar);
-            try {
-                jsdVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            } catch (Throwable th) {
-                X.recycle();
-                throw th;
-            }
-        } catch (Exception e) {
-            r1eVar.E(95, 28, w2e.p);
-            d0e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            kqfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
         }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
+    }
+
+    @Override // dj0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        return queryLocalInterface instanceof i5g ? (i5g) queryLocalInterface : new i5g(iBinder);
+    }
+
+    @Override // dj0
+    public final pg4[] f() {
+        return hde.b;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override // dj0
+    public final boolean x() {
+        return true;
     }
 }

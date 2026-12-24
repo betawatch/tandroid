@@ -1,65 +1,33 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public interface tr5 {
-    e getBackgroundFragment();
+public final class tr5 extends teb {
+    public final /* synthetic */ wr5 r;
 
-    ry0 getBottomSheet();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tr5(wr5 wr5Var, Context context) {
+        super(context);
+        this.r = wr5Var;
+    }
 
-    List getFragmentStack();
+    @Override // teb, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.r.b.setPaused(false);
+    }
 
-    e getLastFragment();
+    @Override // teb, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.r.b.setPaused(true);
+    }
 
-    eb7 getMessageDrawableOutMediaStart();
-
-    eb7 getMessageDrawableOutStart();
-
-    FrameLayout getOverlayContainerView();
-
-    Activity getParentActivity();
-
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(pr5 pr5Var);
-
-    void setDrawerLayoutContainer(gu3 gu3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    @Override // teb, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cn.M(52.0f));
+    }
 }

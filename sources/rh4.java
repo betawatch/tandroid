@@ -3,176 +3,78 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class rh4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public dxb[] f;
-    public RectF[] h;
-    public float n;
-    public md8 r;
-    public int s;
+public final class rh4 extends yg0 {
+    public boolean K;
+    public int L;
+    public fi7 M;
+    public float N;
+    public final Paint O;
+    public final a07 P;
 
     public rh4(Context context) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+        this.N = 1.0f;
+        Paint paint = new Paint(1);
+        this.O = paint;
+        a07 a07Var = new a07();
+        this.P = a07Var;
+        paint.setColor(1711276032);
+        a07Var.d(0, false);
+        a07Var.c(-1);
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        dxb[] dxbVarArr = this.f;
-        int length = dxbVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            dxb dxbVar = dxbVarArr[i3];
-            int i4 = i2;
-            dxbVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += dxbVar.j() + bm.M(24.0f);
-            i3++;
-            i2 = i4;
+    @Override // yg0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        vb2.e(this);
+    }
+
+    @Override // yg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        rh4 rh4Var;
+        Canvas canvas2;
+        fi7 fi7Var;
+        super.onDraw(canvas);
+        if (this.K || (fi7Var = this.M) == null || PhotoViewer.O0(fi7Var)) {
+            rh4Var = this;
+            canvas2 = canvas;
+            vb2.e(rh4Var);
+        } else {
+            ho l = getImageReceiver().l();
+            if (l != null) {
+                rh4Var = this;
+                canvas2 = canvas;
+                vb2.a(rh4Var, canvas2, this.L, this.M, l, getImageReceiver(), 34);
+            } else {
+                rh4Var = this;
+                canvas2 = canvas;
+                vb2.e(rh4Var);
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f == null) {
+        if (!rh4Var.K || rh4Var.N <= 0.0f) {
             return;
         }
-        int width = getWidth();
-        int height = getHeight();
-        float f = 4.0f;
-        int M = bm.M(4.0f) + nu9.y(24.0f, this.f.length, bm.M(4.0f));
-        int i = 0;
-        while (true) {
-            dxb[] dxbVarArr = this.f;
-            if (i >= dxbVarArr.length) {
-                break;
-            }
-            M = (int) (dxbVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - bm.M(36.0f)) / 2.0f;
-        float M3 = (bm.M(36.0f) + height) / 2.0f;
-        float f2 = (width - M) / 2.0f;
-        float M4 = bm.M(16.0f) + f2;
-        RectF rectF = bm.P;
-        rectF.set(f2, M2, M + f2, M3);
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), this.a);
-        float M5 = f2 + bm.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - bm.M(16.0f), M2, this.f[i2].j() + M5 + bm.M(16.0f), M3);
-            M5 += this.f[i2].j() + bm.M(24.0f);
-            i2++;
-            f = f;
-        }
-        bm.M(f);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + bm.M(r16);
-        float M7 = this.h[j2].left + bm.M(r16);
-        float f3 = this.n;
-        float V1 = bm.V1(M6, M7, (float) (f3 - Math.floor(f3)));
-        float M8 = this.h[j].right - bm.M(r16);
-        float M9 = this.h[j2].right - bm.M(r16);
-        float f4 = this.n;
-        float V12 = bm.V1(M8, M9, (float) (f4 - Math.floor(f4)));
-        RectF rectF2 = bm.P;
-        rectF2.set(V1, (height - bm.M(28.0f)) / 2.0f, V12, (bm.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, bm.M(15.0f), bm.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, bm.M(15.0f), bm.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ks1 ks1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i >= rectFArr.length) {
-                i = -1;
-                break;
-            }
-            if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
-            }
-            i++;
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            md8 md8Var = this.r;
-            if (md8Var != null && (ks1Var = md8Var.b.J) != null) {
-                ks1Var.E(i);
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() != 0 || i < 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
-    }
-
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new dxb[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new dxb(charSequenceArr[i], 14.0f, bm.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
+        int width = rh4Var.getWidth() / 2;
+        int height = rh4Var.getHeight() / 2;
+        int M = cn.M(22.0f);
+        float V1 = cn.V1(0.5f, 1.0f, rh4Var.N);
+        canvas2.save();
+        float f = width;
+        float f2 = height;
+        canvas2.scale(V1, V1, f, f2);
+        int i = (int) (rh4Var.N * 102.0f);
+        Paint paint = rh4Var.O;
+        paint.setAlpha(i);
+        canvas2.drawCircle(f, f2, M, paint);
+        float f3 = rh4Var.N;
+        a07 a07Var = rh4Var.P;
+        a07Var.o = f3;
+        a07Var.setBounds(width - M, height - M, width + M, height + M);
+        a07Var.draw(canvas2);
+        canvas2.restore();
     }
 }

@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class el3 extends cc6 {
-    public final /* synthetic */ nm3 I;
-    public final /* synthetic */ fl3 J;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public interface el3 {
+    void a(a5c a5cVar, a5c a5cVar2, int i);
 
-    public el3(fl3 fl3Var, nm3 nm3Var) {
-        this.J = fl3Var;
-        this.I = nm3Var;
-    }
+    char b();
 
-    @Override // cc6
-    public final int Q0() {
-        nm3 nm3Var = this.I;
-        return (nm3Var.s == 0 && this.J.a0.y3() && nm3Var.w == 2) ? 1 : 0;
-    }
+    int c();
+
+    int d(dl3 dl3Var, dl3 dl3Var2);
+
+    char e();
 }

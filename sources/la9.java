@@ -1,27 +1,13 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class la9 implements vd {
-    public final /* synthetic */ sa9 a;
+public interface la9 {
+    void a();
 
-    public /* synthetic */ la9(sa9 sa9Var) {
-        this.a = sa9Var;
-    }
+    void b(boolean z);
 
-    @Override // vd
-    public final void u(de deVar, int i) {
-        sa9 sa9Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            sa9Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
+    void c();
+
+    void d();
 }

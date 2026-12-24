@@ -1,92 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wc1 extends l97 {
-    public final /* synthetic */ byte W;
-    public final /* synthetic */ KeyEvent.Callback a0;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class wc1 implements ea6, Serializable {
+    public static final Object NO_RECEIVER = vc1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient ea6 reflected;
+    private final String signature;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wc1(KeyEvent.Callback callback, Context context, long j, e eVar, k0c k0cVar, byte b) {
-        super(context, j, 0L, eVar, k0cVar);
-        this.W = b;
-        this.a0 = callback;
+    public wc1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    @Override // l97
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.W) {
-            case 0:
-                ad1 ad1Var = (ad1) this.a0;
-                Paint paint = ad1Var.e;
-                RectF rectF = ad1Var.z0;
-                rectF.set(rect);
-                boolean g = ad1Var.g();
-                en0 en0Var = ad1Var.U;
-                if (!g) {
-                    Paint c = en0Var.c(1.0f);
-                    if (c != null) {
-                        canvas.drawRoundRect(rectF, f, f, c);
-                        paint.setAlpha(80);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    } else {
-                        paint.setAlpha(128);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    }
-                } else {
-                    ad1Var.h(en0Var, canvas, ad1Var.z0, f, false, -ad1Var.N.getX(), -ad1Var.N.getY(), false);
-                    break;
-                }
-            default:
-                super.f(canvas, rect, f);
-                break;
-        }
+    @Override // ea6
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
     }
 
-    @Override // l97
-    public final boolean h() {
-        switch (this.W) {
-            case 0:
-                return true;
-            default:
-                return super.h();
-        }
+    @Override // ea6
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
     }
 
-    @Override // l97
-    public final void i() {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((u22) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.l0();
-                    break;
-                }
-                break;
+    public ea6 compute() {
+        ea6 ea6Var = this.reflected;
+        if (ea6Var != null) {
+            return ea6Var;
         }
+        ea6 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
     }
 
-    @Override // l97
-    public final void n(boolean z) {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((u22) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.l0();
-                    break;
-                }
-                break;
+    public ea6 computeReflected() {
+        iq9.a.getClass();
+        return this;
+    }
+
+    @Override // da6
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public fa6 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
         }
+        if (!this.isTopLevel) {
+            return iq9.a(cls);
+        }
+        iq9.a.getClass();
+        return new hb8(cls);
+    }
+
+    @Override // ea6
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract ea6 getReflected();
+
+    @Override // ea6
+    public ja6 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // ea6
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // ea6
+    public ka6 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // ea6
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // ea6
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // ea6
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

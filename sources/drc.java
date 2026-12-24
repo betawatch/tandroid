@@ -1,46 +1,28 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class drc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class drc implements fob {
+    public final /* synthetic */ jrc a;
 
-    public drc(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public drc(jrc jrcVar) {
+        this.a = jrcVar;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    @Override // fob
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    @Override // fob
+    public final boolean d() {
+        return this.a.b.c();
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        erc ercVar = new erc();
-        ercVar.b = (VectorDrawable) this.a.newDrawable();
-        return ercVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        erc ercVar = new erc();
-        ercVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return ercVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        erc ercVar = new erc();
-        ercVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return ercVar;
+    @Override // fob
+    public final void e(TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

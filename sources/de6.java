@@ -1,52 +1,38 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class de6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final nqc c;
-    public final nqc d;
-    public final oqc e;
-    public final nqc f;
-    public boolean h = false;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class de6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public de6(int i, Object obj, boolean z) {
-        this.a = obj;
-        this.b = i;
-        this.d = new nqc(z ? 1.0f : 0.0f);
-        this.c = new nqc(i);
-        this.e = new oqc();
-        this.f = new nqc(0.0f);
-        a(false);
+    public /* synthetic */ de6(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof oqc) {
-            ((oqc) obj).c(z);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.J1;
+                if (tLObject != null) {
+                    cn.g3(new pc6(launchActivity, (TL_account.Password) tLObject, (byte) 5));
+                    break;
+                }
+                break;
+            default:
+                String str2 = LaunchActivity.J1;
+                cn.g3(new pc6(launchActivity, tLObject, (byte) 10));
+                break;
         }
-    }
-
-    public final RectF b() {
-        oqc oqcVar = this.e;
-        RectF rectF = oqcVar.e;
-        rectF.set(oqcVar.a.a, oqcVar.b.a, oqcVar.c.a, oqcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return u7f.a(this.d.a, 0.0f, 1.0f);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((de6) obj).b);
     }
 }

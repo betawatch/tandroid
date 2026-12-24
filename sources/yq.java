@@ -1,124 +1,153 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.PowerManager;
 import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class yq implements er, DialogInterface.OnClickListener {
-    public ee a;
-    public zq b;
-    public CharSequence c;
-    public final /* synthetic */ fr d;
+public final class yq extends zq {
+    public final /* synthetic */ byte c = 0;
+    public final /* synthetic */ cr d;
+    public final Object e;
 
-    public yq(fr frVar) {
-        this.d = frVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yq(cr crVar, Context context) {
+        super(crVar);
+        this.d = crVar;
+        this.e = (PowerManager) context.getApplicationContext().getSystemService("power");
     }
 
-    @Override // er
-    public final boolean a() {
-        ee eeVar = this.a;
-        if (eeVar != null) {
-            return eeVar.isShowing();
-        }
-        return false;
-    }
-
-    @Override // er
-    public final int b() {
-        return 0;
-    }
-
-    @Override // er
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final CharSequence d() {
-        return this.c;
-    }
-
-    @Override // er
-    public final void dismiss() {
-        ee eeVar = this.a;
-        if (eeVar != null) {
-            eeVar.dismiss();
-            this.a = null;
+    @Override // zq
+    public final IntentFilter d() {
+        switch (this.c) {
+            case 0:
+                IntentFilter intentFilter = new IntentFilter();
+                intentFilter.addAction("android.os.action.POWER_SAVE_MODE_CHANGED");
+                return intentFilter;
+            default:
+                IntentFilter intentFilter2 = new IntentFilter();
+                intentFilter2.addAction("android.intent.action.TIME_SET");
+                intentFilter2.addAction("android.intent.action.TIMEZONE_CHANGED");
+                intentFilter2.addAction("android.intent.action.TIME_TICK");
+                return intentFilter2;
         }
     }
 
-    @Override // er
-    public final Drawable g() {
-        return null;
-    }
-
-    @Override // er
-    public final void h(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override // er
-    public final void i(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void j(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void l(int i, int i2) {
-        if (this.b == null) {
-            return;
+    @Override // zq
+    public final int e() {
+        Location location;
+        boolean z;
+        long j;
+        Location location2;
+        byte b = this.c;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                if (!((PowerManager) obj).isPowerSaveMode()) {
+                    break;
+                }
+                break;
+            default:
+                xh8 xh8Var = (xh8) obj;
+                zyb zybVar = (zyb) xh8Var.d;
+                LocationManager locationManager = (LocationManager) xh8Var.c;
+                if (zybVar.a > System.currentTimeMillis()) {
+                    z = zybVar.b;
+                } else {
+                    Context context = (Context) xh8Var.b;
+                    Location location3 = null;
+                    if (gkf.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                        try {
+                        } catch (Exception e) {
+                            Log.d("TwilightManager", "Failed to get last known location", e);
+                        }
+                        if (locationManager.isProviderEnabled("network")) {
+                            location2 = locationManager.getLastKnownLocation("network");
+                            location = location2;
+                        }
+                        location2 = null;
+                        location = location2;
+                    } else {
+                        location = null;
+                    }
+                    if (gkf.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                        try {
+                            if (locationManager.isProviderEnabled("gps")) {
+                                location3 = locationManager.getLastKnownLocation("gps");
+                            }
+                        } catch (Exception e2) {
+                            Log.d("TwilightManager", "Failed to get last known location", e2);
+                        }
+                    }
+                    if (location3 != null && (location == null || location3.getTime() > location.getTime())) {
+                        location = location3;
+                    }
+                    if (location != null) {
+                        long currentTimeMillis = System.currentTimeMillis();
+                        yrc yrcVar = yrc.d;
+                        if (yrcVar == null) {
+                            yrcVar = new yrc();
+                            yrc.d = yrcVar;
+                        }
+                        yrc yrcVar2 = yrcVar;
+                        yrcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        yrcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        z = yrcVar2.c;
+                        long j2 = yrcVar2.b;
+                        long j3 = yrcVar2.a;
+                        yrcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = yrcVar2.b;
+                        if (j2 == -1 || j3 == -1) {
+                            j = currentTimeMillis + 43200000;
+                        } else {
+                            if (currentTimeMillis > j3) {
+                                j2 = j4;
+                            } else if (currentTimeMillis > j2) {
+                                j2 = j3;
+                            }
+                            j = j2 + 60000;
+                        }
+                        zybVar.b = z;
+                        zybVar.a = j;
+                    } else {
+                        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
+                        int i = Calendar.getInstance().get(11);
+                        if (i < 6 || i >= 22) {
+                            z = true;
+                        }
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+                break;
         }
-        fr frVar = this.d;
-        qd qdVar = new qd(frVar.getPopupContext(), (byte) 0);
-        bd bdVar = (bd) qdVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            bdVar.d = charSequence;
+        return 1;
+    }
+
+    @Override // zq
+    public final void k() {
+        byte b = this.c;
+        cr crVar = this.d;
+        switch (b) {
+            case 0:
+                crVar.d(true);
+                break;
+            default:
+                crVar.d(true);
+                break;
         }
-        zq zqVar = this.b;
-        int selectedItemPosition = frVar.getSelectedItemPosition();
-        bdVar.i = zqVar;
-        bdVar.j = this;
-        bdVar.m = selectedItemPosition;
-        bdVar.l = true;
-        ee a0 = qdVar.a0();
-        this.a = a0;
-        AlertController$RecycleListView alertController$RecycleListView = a0.f.e;
-        wq.d(alertController$RecycleListView, i);
-        wq.c(alertController$RecycleListView, i2);
-        this.a.show();
     }
 
-    @Override // er
-    public final int m() {
-        return 0;
-    }
-
-    @Override // er
-    public final void n(ListAdapter listAdapter) {
-        this.b = (zq) listAdapter;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        fr frVar = this.d;
-        frVar.setSelection(i);
-        if (frVar.getOnItemClickListener() != null) {
-            frVar.performItemClick(null, i, this.b.getItemId(i));
-        }
-        dismiss();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yq(cr crVar, xh8 xh8Var) {
+        super(crVar);
+        this.d = crVar;
+        this.e = xh8Var;
     }
 }

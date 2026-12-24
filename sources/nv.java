@@ -1,107 +1,55 @@
 // default package
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.ui.j;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class nv implements qcd {
-    public final /* synthetic */ j a;
+public final /* synthetic */ class nv implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public nv(j jVar) {
-        this.a = jVar;
+    public /* synthetic */ nv(l31 l31Var, ef[] efVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = l31Var;
+        this.e = efVarArr;
+        this.b = i;
+        this.f = uri;
+        this.g = context;
+        this.c = z;
     }
 
-    @Override // qcd
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        j jVar = this.a;
-        o oVar = jVar.y;
-        if (z) {
-            oVar.S.addView(oVar.R, o6f.c(-1.0f, -1));
-            oVar.S.setVisibility(0);
-            oVar.S.a(f, i);
-            oVar.G0 = jVar.b;
-            oVar.Q.addView(view, o6f.c(-1.0f, -1));
-            oVar.Q.setVisibility(0);
-        } else {
-            oVar.S.removeView(oVar.R);
-            oVar.G0 = null;
-            oVar.S.setVisibility(8);
-            oVar.Q.setVisibility(4);
-        }
-        return oVar.R;
-    }
-
-    @Override // qcd
-    public final void d(float f) {
-        this.a.y.S.a(f, 0);
-    }
-
-    @Override // qcd
-    public final void e() {
-        this.a.a.setVisibility(0);
-        this.a.b.setVisibility(4);
-        this.a.b.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", a.b.getPackageName());
-        j jVar = this.a;
-        jVar.a.loadUrl(jVar.w.url, hashMap);
-    }
-
-    @Override // qcd
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        return null;
-    }
-
-    @Override // qcd
-    public final void g(tcd tcdVar, boolean z) {
-        o oVar = this.a.y;
-        if (!z) {
-            if (oVar.F0 == tcdVar) {
-                oVar.F0 = null;
-            }
-            try {
-                oVar.M.getWindow().clearFlags(128);
-                return;
-            } catch (Exception e) {
-                zf4.g(e, true);
-                return;
-            }
-        }
-        tcd tcdVar2 = oVar.F0;
-        if (tcdVar2 != null && tcdVar2 != tcdVar) {
-            tcdVar2.a.f0();
-            tcdVar2.n();
-            tcdVar2.g0.d(true, true);
-        }
-        oVar.F0 = tcdVar;
-        try {
-            oVar.M.getWindow().addFlags(128);
-        } catch (Exception e2) {
-            zf4.g(e2, true);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b) {
+            case 0:
+                cn.g3(new fv((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (fi7) obj2, this.c, (String) obj));
+                break;
+            default:
+                cn.g3(new fv((l31) obj4, (ef[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                break;
         }
     }
 
-    @Override // qcd
-    public final ViewGroup h() {
-        return null;
-    }
-
-    @Override // qcd
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // qcd
-    public final void c() {
-    }
-
-    @Override // qcd
-    public final void a(boolean z, mcd mcdVar, float f, boolean z2) {
+    public /* synthetic */ nv(o oVar, int i, TLRPC.WebPage webPage, fi7 fi7Var, boolean z, String str) {
+        this.d = oVar;
+        this.b = i;
+        this.e = webPage;
+        this.f = fi7Var;
+        this.c = z;
+        this.g = str;
     }
 }

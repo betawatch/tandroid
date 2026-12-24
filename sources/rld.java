@@ -1,19 +1,14 @@
 // default package
 
-import com.google.android.gms.common.api.Scope;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class rld {
-    public static final oy5 a;
-    public static final ap b;
-
-    static {
-        yo yoVar = new yo();
-        oy5 oy5Var = new oy5((byte) 2);
-        a = oy5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new ap("SignIn.API", oy5Var, yoVar);
-    }
+public final class rld extends TLRPC.Photo {
+    public sld a;
+    public String b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public int e;
 }

@@ -1,29 +1,23 @@
 // default package
 
-import java.util.List;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nn5 extends ai0 {
-    public final List d;
-    public final long e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nn5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ on5 a;
 
-    public nn5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
+    public nn5(on5 on5Var) {
+        this.a = on5Var;
     }
 
-    @Override // du6
-    public final long a() {
-        b();
-        return this.e + ((ao5) this.d.get((int) this.c)).e;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        cn.g3(new rb5(this.a, (byte) 15));
     }
 
-    @Override // du6
-    public final long c() {
-        b();
-        ao5 ao5Var = (ao5) this.d.get((int) this.c);
-        return this.e + ao5Var.e + ao5Var.c;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        cn.g3(new rb5(this.a, (byte) 15));
     }
 }

@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import org.webrtc.RenderSynchronizer;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class yr9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ht9 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ RenderSynchronizer b;
 
-    public /* synthetic */ yr9(ht9 ht9Var, int i, byte b) {
+    public /* synthetic */ yr9(RenderSynchronizer renderSynchronizer, byte b) {
         this.a = b;
-        this.b = ht9Var;
-        this.c = i;
+        this.b = renderSynchronizer;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ht9 ht9Var = this.b;
+        RenderSynchronizer renderSynchronizer = this.b;
         switch (b) {
             case 0:
-                ht9Var.m4(i);
-                break;
-            case 1:
-                ht9Var.l4(i);
-                break;
-            case 2:
-                ht9Var.n4(i);
+                renderSynchronizer.lambda$registerListener$1();
                 break;
             default:
-                ht9Var.scrollBy(0, i);
+                renderSynchronizer.lambda$new$0();
                 break;
         }
     }

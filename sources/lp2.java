@@ -1,487 +1,726 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.List;
+import java.io.FileInputStream;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class lp2 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final lka a;
-    public final int b;
-    public final int c;
-    public final Bundle d;
-    public final hv5 e;
-    public final boolean f;
-    public final Object g;
+public final class lp2 extends mp2 {
+    public final FileInputStream c;
+    public final byte[] d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    static {
-        String str = spc.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "4";
-        l = "5";
-        m = "8";
-        n = "9";
+    public lp2(FileInputStream fileInputStream) {
+        Charset charset = l46.a;
+        this.c = fileInputStream;
+        this.d = new byte[TLObject.FLAG_12];
+        this.e = 0;
+        this.g = 0;
+        this.i = 0;
     }
 
-    public lp2(lka lkaVar, int i2, int i3, Bundle bundle, boolean z, hv5 hv5Var, Object obj) {
-        this.a = lkaVar;
-        this.b = i2;
-        this.c = i3;
-        this.d = new Bundle(bundle);
-        this.f = z;
-        this.e = hv5Var;
-        this.g = obj;
+    public final byte[] A(int i) {
+        if (i == 0) {
+            return l46.b;
+        }
+        if (i < 0) {
+            throw z46.d();
+        }
+        int i2 = this.i;
+        int i3 = this.g;
+        int i4 = i2 + i3 + i;
+        if (i4 - ConnectionsManager.DEFAULT_DATACENTER_ID > 0) {
+            throw new z46("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+        }
+        int i5 = this.j;
+        if (i4 > i5) {
+            J((i5 - i2) - i3);
+            throw z46.e();
+        }
+        int i6 = this.e - i3;
+        int i7 = i - i6;
+        FileInputStream fileInputStream = this.c;
+        if (i7 >= 4096) {
+            try {
+                if (i7 > fileInputStream.available()) {
+                    return null;
+                }
+            } catch (z46 e) {
+                e.a = true;
+                throw e;
+            }
+        }
+        byte[] bArr = new byte[i];
+        System.arraycopy(this.d, this.g, bArr, 0, i6);
+        this.i += this.e;
+        this.g = 0;
+        this.e = 0;
+        while (i6 < i) {
+            try {
+                int read = fileInputStream.read(bArr, i6, i - i6);
+                if (read == -1) {
+                    throw z46.e();
+                }
+                this.i += read;
+                i6 += read;
+            } catch (z46 e2) {
+                e2.a = true;
+                throw e2;
+            }
+        }
+        return bArr;
     }
 
-    public static boolean b(int i2, List list) {
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            if (((lp2) list.get(i3)).e.b(0) == i2) {
-                return true;
+    public final ArrayList B(int i) {
+        ArrayList arrayList = new ArrayList();
+        while (i > 0) {
+            int min = Math.min(i, TLObject.FLAG_12);
+            byte[] bArr = new byte[min];
+            int i2 = 0;
+            while (i2 < min) {
+                int read = this.c.read(bArr, i2, min - i2);
+                if (read == -1) {
+                    throw z46.e();
+                }
+                this.i += read;
+                i2 += read;
+            }
+            i -= min;
+            arrayList.add(bArr);
+        }
+        return arrayList;
+    }
+
+    public final int C() {
+        int i = this.g;
+        if (this.e - i < 4) {
+            I(4);
+            i = this.g;
+        }
+        this.g = i + 4;
+        byte[] bArr = this.d;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public final long D() {
+        int i = this.g;
+        if (this.e - i < 8) {
+            I(8);
+            i = this.g;
+        }
+        this.g = i + 8;
+        byte[] bArr = this.d;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0066, code lost:
+    
+        if (r3[r2] < 0) goto L32;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int E() {
+        int i;
+        int i2 = this.g;
+        int i3 = this.e;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.d;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.g = i4;
+                return b;
+            }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 < 0) {
+                    i = i6 ^ (-128);
+                } else {
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 >= 0) {
+                        i = i8 ^ 16256;
+                    } else {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
+                        } else {
+                            i7 = i2 + 5;
+                            byte b2 = bArr[i5];
+                            i = (i9 ^ (b2 << 28)) ^ 266354560;
+                            if (b2 < 0) {
+                                i5 = i2 + 6;
+                                if (bArr[i7] < 0) {
+                                    i7 = i2 + 7;
+                                    if (bArr[i5] < 0) {
+                                        i5 = i2 + 8;
+                                        if (bArr[i7] < 0) {
+                                            i7 = i2 + 9;
+                                            if (bArr[i5] < 0) {
+                                                i5 = i2 + 10;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    i5 = i7;
+                }
+                this.g = i5;
+                return i;
+            }
+        }
+        return (int) G();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x00ad, code lost:
+    
+        if (r3[r2] < 0) goto L39;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long F() {
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        int i;
+        int i2 = this.g;
+        int i3 = this.e;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.d;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.g = i4;
+                return b;
+            }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 >= 0) {
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 >= 0) {
+                        j4 = i8 ^ 16256;
+                    } else {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
+                        } else {
+                            i7 = i2 + 5;
+                            long j5 = i9 ^ (bArr[i5] << 28);
+                            if (j5 < 0) {
+                                i5 = i2 + 6;
+                                long j6 = j5 ^ (bArr[i7] << 35);
+                                if (j6 < 0) {
+                                    j2 = -34093383808L;
+                                } else {
+                                    i7 = i2 + 7;
+                                    j5 = j6 ^ (bArr[i5] << 42);
+                                    if (j5 >= 0) {
+                                        j3 = 4363953127296L;
+                                    } else {
+                                        i5 = i2 + 8;
+                                        j6 = j5 ^ (bArr[i7] << 49);
+                                        if (j6 >= 0) {
+                                            long j7 = (j6 ^ (bArr[i5] << 56)) ^ 71499008037633920L;
+                                            i5 = j7 < 0 ? i2 + 10 : i2 + 9;
+                                            j = j7;
+                                            this.g = i5;
+                                            return j;
+                                        }
+                                        j2 = -558586000294016L;
+                                    }
+                                }
+                                j = j2 ^ j6;
+                                this.g = i5;
+                                return j;
+                            }
+                            j3 = 266354560;
+                            j4 = j3 ^ j5;
+                        }
+                    }
+                    i5 = i7;
+                    j = j4;
+                    this.g = i5;
+                    return j;
+                }
+                i = i6 ^ (-128);
+                j = i;
+                this.g = i5;
+                return j;
+            }
+        }
+        return G();
+    }
+
+    public final long G() {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            if (this.g == this.e) {
+                I(1);
+            }
+            int i2 = this.g;
+            this.g = i2 + 1;
+            j |= (r3 & Byte.MAX_VALUE) << i;
+            if ((this.d[i2] & 128) == 0) {
+                return j;
+            }
+        }
+        throw z46.c();
+    }
+
+    public final void H() {
+        int i = this.e + this.f;
+        this.e = i;
+        int i2 = this.i + i;
+        int i3 = this.j;
+        if (i2 <= i3) {
+            this.f = 0;
+            return;
+        }
+        int i4 = i2 - i3;
+        this.f = i4;
+        this.e = i - i4;
+    }
+
+    public final void I(int i) {
+        if (K(i)) {
+            return;
+        }
+        if (i <= (ConnectionsManager.DEFAULT_DATACENTER_ID - this.i) - this.g) {
+            throw z46.e();
+        }
+        throw new z46("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+    }
+
+    public final void J(int i) {
+        int i2 = this.e;
+        int i3 = this.g;
+        int i4 = i2 - i3;
+        if (i <= i4 && i >= 0) {
+            this.g = i3 + i;
+            return;
+        }
+        FileInputStream fileInputStream = this.c;
+        if (i < 0) {
+            throw z46.d();
+        }
+        int i5 = this.i;
+        int i6 = i5 + i3;
+        int i7 = i6 + i;
+        int i8 = this.j;
+        if (i7 > i8) {
+            J((i8 - i5) - i3);
+            throw z46.e();
+        }
+        this.i = i6;
+        this.e = 0;
+        this.g = 0;
+        while (i4 < i) {
+            long j = i - i4;
+            try {
+                try {
+                    long skip = fileInputStream.skip(j);
+                    if (skip >= 0 && skip <= j) {
+                        if (skip == 0) {
+                            break;
+                        } else {
+                            i4 += (int) skip;
+                        }
+                    } else {
+                        throw new IllegalStateException(fileInputStream.getClass() + "#skip returned invalid result: " + skip + "\nThe InputStream implementation is buggy.");
+                    }
+                } catch (z46 e) {
+                    e.a = true;
+                    throw e;
+                }
+            } finally {
+                this.i += i4;
+                H();
+            }
+        }
+        if (i4 >= i) {
+            return;
+        }
+        int i9 = this.e;
+        int i10 = i9 - this.g;
+        this.g = i9;
+        I(1);
+        while (true) {
+            int i11 = i - i10;
+            int i12 = this.e;
+            if (i11 <= i12) {
+                this.g = i11;
+                return;
+            } else {
+                i10 += i12;
+                this.g = i12;
+                I(1);
+            }
+        }
+    }
+
+    public final boolean K(int i) {
+        FileInputStream fileInputStream = this.c;
+        int i2 = this.g;
+        int i3 = i2 + i;
+        int i4 = this.e;
+        if (i3 <= i4) {
+            w5c.h(rl4.p(i, "refillBuffer() called when ", " bytes were already available in buffer"));
+            return false;
+        }
+        int i5 = this.i;
+        if (i <= (ConnectionsManager.DEFAULT_DATACENTER_ID - i5) - i2 && i5 + i2 + i <= this.j) {
+            byte[] bArr = this.d;
+            if (i2 > 0) {
+                if (i4 > i2) {
+                    System.arraycopy(bArr, i2, bArr, 0, i4 - i2);
+                }
+                i5 = this.i + i2;
+                this.i = i5;
+                i4 = this.e - i2;
+                this.e = i4;
+                this.g = 0;
+            }
+            try {
+                int read = fileInputStream.read(bArr, i4, Math.min(bArr.length - i4, (ConnectionsManager.DEFAULT_DATACENTER_ID - i5) - i4));
+                if (read == 0 || read < -1 || read > bArr.length) {
+                    throw new IllegalStateException(fileInputStream.getClass() + "#read(byte[]) returned invalid result: " + read + "\nThe InputStream implementation is buggy.");
+                }
+                if (read > 0) {
+                    this.e += read;
+                    H();
+                    if (this.e >= i) {
+                        return true;
+                    }
+                    return K(i);
+                }
+            } catch (z46 e) {
+                e.a = true;
+                throw e;
             }
         }
         return false;
     }
 
-    public static lp2 c(lka lkaVar) {
-        String str = lkaVar.b;
-        Bundle bundle = lkaVar.c;
-        if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
-            int parseInt = Integer.parseInt(str.substring(39));
-            Object g = g(h(parseInt), bundle);
-            kp2 kp2Var = new kp2();
-            vaf.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((lka) kp2Var.d) == null);
-            kp2Var.a = parseInt;
-            kp2Var.g = k(h(parseInt), g);
-            return kp2Var.a();
+    @Override // mp2
+    public final void a(int i) {
+        if (this.h != i) {
+            throw new z46("Protocol message end-group tag did not match expected tag.");
         }
-        int parseInt2 = Integer.parseInt(str.substring(40));
-        Object g2 = g(parseInt2 == 40010 ? 5 : 0, bundle);
-        kp2 kp2Var2 = new kp2();
-        lka lkaVar2 = new lka(parseInt2);
-        vaf.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", kp2Var2.a == -1);
-        kp2Var2.d = lkaVar2;
-        kp2Var2.g = k(lkaVar2.a == 40010 ? 5 : 0, g2);
-        return kp2Var2.a();
     }
 
-    public static gk9 f(List list) {
-        int b;
-        if (list.isEmpty()) {
-            jv5 jv5Var = lv5.b;
-            return gk9.e;
+    @Override // mp2
+    public final int b() {
+        return this.i + this.g;
+    }
+
+    @Override // mp2
+    public final boolean c() {
+        return this.g == this.e && !K(1);
+    }
+
+    @Override // mp2
+    public final void d(int i) {
+        this.j = i;
+        H();
+    }
+
+    @Override // mp2
+    public final int e(int i) {
+        if (i < 0) {
+            throw z46.d();
         }
-        int i2 = -1;
-        int i3 = -1;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            lp2 lp2Var = (lp2) list.get(i4);
-            boolean z = lp2Var.f;
-            hv5 hv5Var = lp2Var.e;
-            if (z && lp2Var.a()) {
-                int i5 = 0;
-                while (true) {
-                    if (i5 < hv5Var.b && (b = hv5Var.b(i5)) != 6) {
-                        if (i2 == -1 && b == 2) {
-                            i2 = i4;
-                            break;
-                        }
-                        if (i3 == -1 && b == 3) {
-                            i3 = i4;
-                            break;
-                        }
-                        i5++;
-                    }
-                }
+        int i2 = this.i + this.g + i;
+        if (i2 < 0) {
+            throw new z46("Failed to parse the message.");
+        }
+        int i3 = this.j;
+        if (i2 > i3) {
+            throw z46.e();
+        }
+        this.j = i2;
+        H();
+        return i3;
+    }
+
+    @Override // mp2
+    public final boolean f() {
+        return F() != 0;
+    }
+
+    @Override // mp2
+    public final q81 g() {
+        int E = E();
+        int i = this.e;
+        int i2 = this.g;
+        int i3 = i - i2;
+        byte[] bArr = this.d;
+        if (E <= i3 && E > 0) {
+            q81 h = q81.h(i2, E, bArr);
+            this.g += E;
+            return h;
+        }
+        if (E == 0) {
+            return q81.c;
+        }
+        if (E < 0) {
+            throw z46.d();
+        }
+        byte[] A = A(E);
+        if (A != null) {
+            return q81.h(0, A.length, A);
+        }
+        int i4 = this.g;
+        int i5 = this.e;
+        int i6 = i5 - i4;
+        this.i += i5;
+        this.g = 0;
+        this.e = 0;
+        ArrayList B = B(E - i6);
+        byte[] bArr2 = new byte[E];
+        System.arraycopy(bArr, i4, bArr2, 0, i6);
+        int size = B.size();
+        int i7 = 0;
+        while (i7 < size) {
+            Object obj = B.get(i7);
+            i7++;
+            byte[] bArr3 = (byte[]) obj;
+            System.arraycopy(bArr3, 0, bArr2, i6, bArr3.length);
+            i6 += bArr3.length;
+        }
+        q81 q81Var = q81.c;
+        return new q81(bArr2);
+    }
+
+    @Override // mp2
+    public final double h() {
+        return Double.longBitsToDouble(D());
+    }
+
+    @Override // mp2
+    public final int i() {
+        return E();
+    }
+
+    @Override // mp2
+    public final int j() {
+        return C();
+    }
+
+    @Override // mp2
+    public final long k() {
+        return D();
+    }
+
+    @Override // mp2
+    public final float l() {
+        return Float.intBitsToFloat(C());
+    }
+
+    @Override // mp2
+    public final int m() {
+        return E();
+    }
+
+    @Override // mp2
+    public final long n() {
+        return F();
+    }
+
+    @Override // mp2
+    public final int o() {
+        return C();
+    }
+
+    @Override // mp2
+    public final long p() {
+        return D();
+    }
+
+    @Override // mp2
+    public final int q() {
+        int E = E();
+        return (E >>> 1) ^ (-(E & 1));
+    }
+
+    @Override // mp2
+    public final long r() {
+        long F = F();
+        return (F >>> 1) ^ (-(F & 1));
+    }
+
+    @Override // mp2
+    public final String s() {
+        int E = E();
+        byte[] bArr = this.d;
+        if (E > 0) {
+            int i = this.e;
+            int i2 = this.g;
+            if (E <= i - i2) {
+                String str = new String(bArr, i2, E, l46.a);
+                this.g += E;
+                return str;
             }
         }
-        iv5 p = lv5.p();
-        if (i2 != -1) {
-            p.c(((lp2) list.get(i2)).d(2));
+        if (E == 0) {
+            return "";
         }
-        if (i3 != -1) {
-            p.c(((lp2) list.get(i3)).d(3));
+        if (E < 0) {
+            throw z46.d();
         }
-        for (int i6 = 0; i6 < list.size(); i6++) {
-            lp2 lp2Var2 = (lp2) list.get(i6);
-            if (lp2Var2.f && lp2Var2.a() && i6 != i2 && i6 != i3 && lp2Var2.e.a(6)) {
-                p.c(lp2Var2.d(6));
-            }
+        if (E > this.e) {
+            return new String(z(E), l46.a);
         }
-        return p.f();
+        I(E);
+        String str2 = new String(bArr, this.g, E, l46.a);
+        this.g += E;
+        return str2;
     }
 
-    public static Object g(int i2, Bundle bundle) {
-        if (!bundle.containsKey("androidx.media3.session.CUSTOM_COMMAND_PARAMETER")) {
-            return null;
-        }
-        switch (i2) {
-            case 1:
-                return Long.valueOf(bundle.getLong("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 2:
-                return Integer.valueOf(bundle.getInt("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 3:
-                return Boolean.valueOf(bundle.getBoolean("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 4:
-                return Float.valueOf(bundle.getFloat("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 5:
-                Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle2.getClass();
-                return td9.a(bundle2);
-            case 6:
-                Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle3.getClass();
-                return p07.a(10, bundle3);
-            case 7:
-                Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle4.getClass();
-                return x07.b(10, bundle4);
-            case 8:
-                Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle5.getClass();
-                return bfc.b(bundle5);
-            default:
-                return null;
-        }
-    }
-
-    public static int h(int i2) {
-        if (i2 == 1) {
-            return 3;
-        }
-        if (i2 == 5) {
-            return 1;
-        }
-        if (i2 == 10) {
-            return 2;
-        }
-        if (i2 == 19) {
-            return 7;
-        }
-        if (i2 == 24) {
-            return 4;
-        }
-        if (i2 == 29) {
-            return 8;
-        }
-        if (i2 == 31) {
-            return 6;
-        }
-        switch (i2) {
-            case 13:
-                return 4;
-            case 14:
-                return 3;
-            case 15:
-                return 2;
-            default:
-                return 0;
-        }
-    }
-
-    public static boolean i(String str) {
-        return str.startsWith("androidx.media3.session.PLAYER_COMMAND_") || str.startsWith("androidx.media3.session.SESSION_COMMAND_");
-    }
-
-    public static Object k(int i2, Object obj) {
-        if (obj == null) {
-            return null;
-        }
-        switch (i2) {
-            case 1:
-                if (obj instanceof Integer) {
-                    obj = Long.valueOf(((Integer) obj).longValue());
-                }
-                vaf.e("Parameter has incorrect type.", obj instanceof Long);
-                break;
-            case 2:
-                vaf.e("Parameter has incorrect type.", obj instanceof Integer);
-                break;
-            case 3:
-                vaf.e("Parameter has incorrect type.", obj instanceof Boolean);
-                break;
-            case 4:
-                if (obj instanceof Double) {
-                    obj = Float.valueOf(((Double) obj).floatValue());
-                }
-                vaf.e("Parameter has incorrect type.", obj instanceof Float);
-                break;
-            case 5:
-                vaf.e("Parameter has incorrect type.", obj instanceof td9);
-                break;
-            case 6:
-                vaf.e("Parameter has incorrect type.", obj instanceof p07);
-                break;
-            case 7:
-                vaf.e("Parameter has incorrect type.", obj instanceof x07);
-                break;
-            case 8:
-                vaf.e("Parameter has incorrect type.", obj instanceof bfc);
-                break;
-        }
-        return obj;
-    }
-
-    public final boolean a() {
-        Object obj = this.g;
-        lka lkaVar = this.a;
-        if (lkaVar != null) {
-            int i2 = lkaVar.a;
-            if (i2 != 0) {
-                return i2 == 40010 && obj != null;
-            }
-            return true;
-        }
-        int i3 = this.b;
-        if (i3 != 19) {
-            if (i3 != 24) {
-                if (i3 != 29 && i3 != 31) {
-                    switch (i3) {
-                        case 1:
-                        case 2:
-                        case 3:
-                        case 4:
-                        case 6:
-                        case 7:
-                        case 8:
-                        case 9:
-                        case 11:
-                        case 12:
-                        case 14:
-                            break;
-                        case 5:
-                        case 10:
-                        case 13:
-                        case 15:
-                            break;
-                        default:
-                            return false;
-                    }
-                }
-            }
-            return true;
-        }
-        return obj != null;
-    }
-
-    public final lp2 d(int i2) {
-        String str;
-        Bundle bundle = this.d;
-        lka lkaVar = this.a;
-        if (lkaVar != null && lkaVar.a == 0) {
-            hv5 hv5Var = new hv5(new int[]{i2}, 1);
-            if (this.e.equals(hv5Var)) {
-                return this;
-            }
-            return new lp2(this.a, this.b, this.c, new Bundle(bundle), this.f, hv5Var, this.g);
-        }
-        Bundle bundle2 = Bundle.EMPTY;
-        if (this.g != null) {
-            bundle2 = new Bundle();
-            l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
-        }
-        if (lkaVar != null) {
-            str = "androidx.media3.session.SESSION_COMMAND_" + lkaVar.a;
+    @Override // mp2
+    public final String t() {
+        int E = E();
+        int i = this.g;
+        int i2 = this.e;
+        int i3 = i2 - i;
+        byte[] bArr = this.d;
+        if (E <= i3 && E > 0) {
+            this.g = i + E;
         } else {
-            str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
-        }
-        return new lp2(new lka(str, bundle2), -1, this.c, bundle, this.f, new hv5(new int[]{i2}, 1), null);
-    }
-
-    public final void e(qq8 qq8Var) {
-        if (this.f) {
-            Object obj = this.g;
-            int i2 = this.b;
-            if (i2 == 19) {
-                if (obj != null) {
-                    qq8Var.j0((x07) obj);
-                    return;
-                }
-                return;
+            if (E == 0) {
+                return "";
             }
-            if (i2 == 24) {
-                if (obj != null) {
-                    qq8Var.R(((Float) obj).floatValue());
-                    return;
-                } else if (qq8Var.D() == 0.0f) {
-                    qq8Var.a0();
-                    return;
-                } else {
-                    qq8Var.C0();
-                    return;
-                }
+            if (E < 0) {
+                throw z46.d();
             }
-            if (i2 == 29) {
-                if (obj != null) {
-                    qq8Var.M((bfc) obj);
-                    return;
-                }
-                return;
-            }
-            if (i2 == 31) {
-                if (obj != null) {
-                    qq8Var.q0((p07) obj);
-                    return;
-                }
-                return;
-            }
-            switch (i2) {
-                case 1:
-                    if (obj == null) {
-                        qq8Var.V(!qq8Var.s());
-                        break;
-                    } else {
-                        qq8Var.V(((Boolean) obj).booleanValue());
-                        break;
-                    }
-                case 2:
-                    qq8Var.a();
-                    break;
-                case 3:
-                    qq8Var.stop();
-                    break;
-                case 4:
-                    qq8Var.E();
-                    break;
-                case 5:
-                    if (obj != null) {
-                        qq8Var.d(((Long) obj).longValue());
-                        break;
-                    }
-                    break;
-                case 6:
-                    qq8Var.C();
-                    break;
-                case 7:
-                    qq8Var.S();
-                    break;
-                case 8:
-                    qq8Var.d0();
-                    break;
-                case 9:
-                    qq8Var.J0();
-                    break;
-                case 10:
-                    if (obj != null) {
-                        qq8Var.W(((Integer) obj).intValue());
-                        break;
-                    }
-                    break;
-                case 11:
-                    qq8Var.L0();
-                    break;
-                case 12:
-                    qq8Var.K0();
-                    break;
-                case 13:
-                    if (obj != null) {
-                        qq8Var.e(((Float) obj).floatValue());
-                        break;
-                    }
-                    break;
-                case 14:
-                    if (obj == null) {
-                        qq8Var.v(!qq8Var.F0());
-                        break;
-                    } else {
-                        qq8Var.v(((Boolean) obj).booleanValue());
-                        break;
-                    }
-                case 15:
-                    if (obj != null) {
-                        qq8Var.n0(((Integer) obj).intValue());
-                        break;
-                    }
-                    break;
+            i = 0;
+            if (E <= i2) {
+                I(E);
+                this.g = E;
+            } else {
+                bArr = z(E);
             }
         }
+        return zxc.a.a(i, E, bArr);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override // mp2
+    public final int u() {
+        if (c()) {
+            this.h = 0;
+            return 0;
+        }
+        int E = E();
+        this.h = E;
+        if ((E >>> 3) != 0) {
+            return E;
+        }
+        throw new z46("Protocol message contained an invalid tag (zero).");
+    }
+
+    @Override // mp2
+    public final int v() {
+        return E();
+    }
+
+    @Override // mp2
+    public final long w() {
+        return F();
+    }
+
+    @Override // mp2
+    public final boolean x(int i) {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                J(8);
+                return true;
+            }
+            if (i2 == 2) {
+                J(E());
+                return true;
+            }
+            if (i2 == 3) {
+                y();
+                a(((i >>> 3) << 3) | 4);
+                return true;
+            }
+            if (i2 == 4) {
+                return false;
+            }
+            if (i2 != 5) {
+                throw z46.b();
+            }
+            J(4);
             return true;
         }
-        if (!(obj instanceof lp2)) {
-            return false;
+        int i4 = this.e - this.g;
+        byte[] bArr = this.d;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.g;
+                this.g = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw z46.c();
         }
-        lp2 lp2Var = (lp2) obj;
-        return Objects.equals(this.a, lp2Var.a) && this.b == lp2Var.b && this.c == lp2Var.c && this.f == lp2Var.f && this.e.equals(lp2Var.e) && Objects.equals(this.g, lp2Var.g);
+        while (i3 < 10) {
+            if (this.g == this.e) {
+                I(1);
+            }
+            int i6 = this.g;
+            this.g = i6 + 1;
+            if (bArr[i6] < 0) {
+                i3++;
+            }
+        }
+        throw z46.c();
+        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), 0, Integer.valueOf(this.c), "", Boolean.valueOf(this.f), null, this.e, this.g);
-    }
-
-    public final Bundle j(int i2) {
-        Bundle bundle = new Bundle();
-        lka lkaVar = this.a;
-        if (lkaVar != null) {
-            bundle.putBundle(h, lkaVar.a());
+    public final byte[] z(int i) {
+        byte[] A = A(i);
+        if (A != null) {
+            return A;
         }
-        int i3 = this.b;
-        if (i3 != -1) {
-            bundle.putInt(i, i3);
+        int i2 = this.g;
+        int i3 = this.e;
+        int i4 = i3 - i2;
+        this.i += i3;
+        this.g = 0;
+        this.e = 0;
+        ArrayList B = B(i - i4);
+        byte[] bArr = new byte[i];
+        System.arraycopy(this.d, i2, bArr, 0, i4);
+        int size = B.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = B.get(i5);
+            i5++;
+            byte[] bArr2 = (byte[]) obj;
+            System.arraycopy(bArr2, 0, bArr, i4, bArr2.length);
+            i4 += bArr2.length;
         }
-        int i4 = this.c;
-        if (i4 != 0) {
-            bundle.putInt(j, i4);
-        }
-        Bundle bundle2 = this.d;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(k, bundle2);
-        }
-        boolean z = this.f;
-        if (!z) {
-            bundle.putBoolean(l, z);
-        }
-        hv5 hv5Var = this.e;
-        if (hv5Var.b != 1 || hv5Var.b(0) != 6) {
-            bundle.putIntArray(m, Arrays.copyOfRange(hv5Var.a, 0, hv5Var.b));
-        }
-        if (this.g != null) {
-            l(n, i2, bundle);
-        }
-        return bundle;
-    }
-
-    public final void l(String str, int i2, Bundle bundle) {
-        lka lkaVar = this.a;
-        int h2 = lkaVar != null ? lkaVar.a == 40010 ? 5 : 0 : h(this.b);
-        Object obj = this.g;
-        switch (h2) {
-            case 1:
-                bundle.putLong(str, ((Long) obj).longValue());
-                break;
-            case 2:
-                bundle.putInt(str, ((Integer) obj).intValue());
-                break;
-            case 3:
-                bundle.putBoolean(str, ((Boolean) obj).booleanValue());
-                break;
-            case 4:
-                bundle.putFloat(str, ((Float) obj).floatValue());
-                break;
-            case 5:
-                bundle.putBundle(str, ((td9) obj).c());
-                break;
-            case 6:
-                bundle.putBundle(str, ((p07) obj).b(i2, false));
-                break;
-            case 7:
-                bundle.putBundle(str, ((x07) obj).c(i2));
-                break;
-            case 8:
-                bundle.putBundle(str, ((bfc) obj).c());
-                break;
-        }
+        return bArr;
     }
 }

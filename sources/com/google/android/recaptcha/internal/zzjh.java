@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public final class zzjh implements zzjt {
     public static final zzjh zza = new zzjh();
@@ -11,7 +11,7 @@ public final class zzjh implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            v3f.d(4, 3, null);
+            uod.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -20,7 +20,7 @@ public final class zzjh implements zzjt {
         }
         String str = (String) zza2;
         if (str == null) {
-            v3f.d(4, 5, null);
+            uod.e(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -28,7 +28,7 @@ public final class zzjh implements zzjt {
             throw new zzdm(4, 4, null);
         }
         if (!(zza3 instanceof Integer) && !(zza3 instanceof Short) && !(zza3 instanceof Byte) && !(zza3 instanceof Long) && !(zza3 instanceof Double) && !(zza3 instanceof Float) && !(zza3 instanceof Boolean) && !(zza3 instanceof Character) && !(zza3 instanceof String)) {
-            v3f.d(4, 7, null);
+            uod.e(4, 7, null);
         } else {
             zzizVar.zzi().zzb(str, zza3.toString());
         }

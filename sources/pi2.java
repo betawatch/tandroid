@@ -1,72 +1,35 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_account;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi2 b;
+public final class pi2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final /* synthetic */ nbc b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ cj2 e;
 
-    public /* synthetic */ pi2(wi2 wi2Var, byte b) {
-        this.a = b;
-        this.b = wi2Var;
+    public pi2(cj2 cj2Var, nbc nbcVar, float f, boolean z) {
+        this.e = cj2Var;
+        this.b = nbcVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wi2 wi2Var = this.b;
-        switch (b) {
-            case 0:
-                wi2Var.K.manage_stories = !r1.manage_stories;
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                break;
-            case 1:
-                TL_account.TL_businessBotRights tL_businessBotRights = wi2Var.K;
-                tL_businessBotRights.transfer_stars = true;
-                tL_businessBotRights.transfer_and_upgrade_gifts = true;
-                tL_businessBotRights.change_gift_settings = true;
-                tL_businessBotRights.sell_gifts = true;
-                tL_businessBotRights.view_gifts = true;
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                break;
-            case 2:
-                TL_account.TL_businessBotRights tL_businessBotRights2 = wi2Var.K;
-                tL_businessBotRights2.edit_username = true;
-                tL_businessBotRights2.edit_profile_photo = true;
-                tL_businessBotRights2.edit_bio = true;
-                tL_businessBotRights2.edit_name = true;
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                break;
-            case 3:
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                break;
-            default:
-                String obj = wi2Var.f.getText().toString();
-                String str = wi2Var.E;
-                if (str == null || !TextUtils.equals(str, obj)) {
-                    wi2Var.y = false;
-                    if (!TextUtils.isEmpty(obj)) {
-                        m6a m6aVar = wi2Var.d;
-                        wi2Var.E = obj;
-                        int i = wi2Var.F;
-                        wi2Var.F = i + 1;
-                        m6aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
-                        break;
-                    } else {
-                        wi2Var.E = null;
-                        wi2Var.d.b();
-                        wi2Var.c.g3.O(true);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        cj2 cj2Var = this.e;
+        cj2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || cj2Var.K1 <= 0.5f) {
+            return;
+        }
+        this.a = true;
     }
 }

@@ -4,28 +4,28 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 public class ChromecastOptionsProvider {
-    public static final ve1 a;
+    public static final qg1 a;
 
     static {
         ArrayList arrayList = new ArrayList();
-        j96 j96Var = new j96();
+        kf6 kf6Var = new kf6();
         ArrayList arrayList2 = new ArrayList();
-        te1 te1Var = ve1.J;
-        if (te1Var != null) {
-            a = new ve1("CC1AD845", arrayList, false, j96Var, true, te1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, ve1.H, ve1.I);
+        og1 og1Var = qg1.M;
+        if (og1Var != null) {
+            a = new qg1("CC1AD845", arrayList, false, kf6Var, true, og1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, qg1.K, qg1.L);
         } else {
-            hed.e("use Optional.orNull() instead of Optional.or(null)");
+            uod.j("use Optional.orNull() instead of Optional.or(null)");
         }
     }
 
-    public List<jqd> getAdditionalSessionProviders(Context context) {
+    public List<zzd> getAdditionalSessionProviders(Context context) {
         return null;
     }
 
-    public ve1 getCastOptions(Context context) {
+    public qg1 getCastOptions(Context context) {
         return a;
     }
 }

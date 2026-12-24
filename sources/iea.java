@@ -1,219 +1,103 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class iea implements rh9 {
-    public final /* synthetic */ qob a;
-    public final /* synthetic */ wea b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public abstract class iea extends FrameLayout implements e8c {
+    public final View a;
+    public final ImageView b;
+    public final f7 c;
+    public final ad d;
+    public final h8c e;
 
-    public iea(wea weaVar, qob qobVar) {
-        this.b = weaVar;
-        this.a = qobVar;
+    public iea(Context context, float f, h8c h8cVar) {
+        super(context);
+        this.e = h8cVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(l8c.Z(cn.M(18.0f), l8c.u0(l8c.I5, h8cVar)));
+        addView(view, mgf.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.smiles_inputsearch);
+        n9c.s(imageView, l8c.K5, h8cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, mgf.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        f7 f7Var = new f7(this, (byte) 4);
+        this.c = f7Var;
+        imageView2.setImageDrawable(f7Var);
+        f7Var.f = cn.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, mgf.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new h29(this, (byte) 21));
+        ad adVar = new ad(this, context);
+        this.d = adVar;
+        adVar.setTextSize(1, 16.0f);
+        n9c.D(adVar, l8c.J5, h8cVar);
+        n9c.X(adVar, l8c.L5, h8cVar);
+        adVar.setBackgroundDrawable(null);
+        adVar.setPadding(0, 0, 0, 0);
+        adVar.setMaxLines(1);
+        adVar.setLines(1);
+        adVar.setSingleLine(true);
+        adVar.setGravity(mgf.y() | 16);
+        adVar.setImeOptions(268435459);
+        n9c.l(adVar, 30, l8c.vi, h8cVar);
+        adVar.setCursorSize(cn.M(20.0f));
+        adVar.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(adVar, mgf.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        adVar.addTextChangedListener(new os6(this, (byte) 11));
+        adVar.setOnEditorActionListener(new t6(this, (byte) 24));
     }
 
-    @Override // rh9
-    public final boolean e(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final pk7 u1;
-        final TLRPC.User Z1;
-        boolean z;
-        TLRPC.InputStickerSet c;
-        wea weaVar = this.b;
-        n83 n83Var = weaVar.s;
-        int i2 = weaVar.w;
-        if (!(view instanceof ee9)) {
-            return false;
+    public abstract void a(String str);
+
+    public io2 getProgressDrawable() {
+        return this.c;
+    }
+
+    public View getSearchBackground() {
+        return this.a;
+    }
+
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
+    }
+
+    public void setHint(String str) {
+        this.d.setHint(str);
+    }
+
+    @Override // e8c
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                l8c.B1(l8c.u0(l8c.I5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                tk4.g(e, true);
+                return;
+            }
         }
-        final ee9 ee9Var = (ee9) view;
-        qob qobVar = this.a;
-        if (qobVar.w == null || (storyView = ((pea) weaVar.x.c.get(i)).b) == null || (Z1 = (u1 = pk7.u1(i2)).Z1(Long.valueOf(storyView.user_id))) == null) {
-            return false;
-        }
-        boolean z2 = u1.z0.indexOfKey(Z1.id) >= 0;
-        boolean z3 = Z1.contact || yx2.r(i2).g0.get(Long.valueOf(Z1.id)) != null;
-        boolean b = weaVar.b(storyView);
-        boolean M = u1.Q1().M(storyView);
-        boolean D = moc.D(Z1);
-        String str = TextUtils.isEmpty(Z1.first_name) ? TextUtils.isEmpty(Z1.last_name) ? "" : Z1.last_name : Z1.first_name;
-        int indexOf = str.indexOf(" ");
-        if (indexOf > 2) {
-            str = str.substring(0, indexOf);
-        }
-        if (D) {
-            return false;
-        }
-        g16 I = g16.I(qobVar.w, n83Var, view);
-        I.i = (byte) 3;
-        I.j = true;
-        I.Z(new ColorDrawable(p0c.u0(p0c.b5, n83Var)));
-        I.s = (short) 133;
-        boolean z4 = (!b || M || z2 || D) ? false : true;
-        final byte b2 = 0;
-        final String str2 = str;
-        I.l(R.drawable.msg_stories_myhide, wi6.a0(null, null, 2131744140, str), new Runnable(this) { // from class: gea
-            public final /* synthetic */ iea b;
+        invalidate();
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                TL_stories.StoryView storyView2 = storyView;
-                ee9 ee9Var2 = ee9Var;
-                String str3 = str2;
-                TLRPC.User user = Z1;
-                pk7 pk7Var = u1;
-                iea ieaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        pk7Var.Q1().m0(user.id, true, true);
-                        wea weaVar2 = ieaVar.b;
-                        new j41(weaVar2, weaVar2.s).Q(R.raw.ic_ban, 36, wi6.a0(null, null, 2131744141, str3)).j();
-                        ee9Var2.a(true, weaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        pk7Var.Q1().m0(user.id, false, true);
-                        wea weaVar3 = ieaVar.b;
-                        new j41(weaVar3, weaVar3.s).Q(R.raw.contact_check, 36, wi6.a0(null, null, 2131743939, str3)).j();
-                        ee9Var2.a(true, weaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, z4);
-        I.H();
-        I.u();
-        final byte b3 = 1;
-        I.l(R.drawable.msg_menu_stories, wi6.a0(null, null, 2131743940, str2), new Runnable(this) { // from class: gea
-            public final /* synthetic */ iea b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b32 = b3;
-                TL_stories.StoryView storyView2 = storyView;
-                ee9 ee9Var2 = ee9Var;
-                String str3 = str2;
-                TLRPC.User user = Z1;
-                pk7 pk7Var = u1;
-                iea ieaVar = this.b;
-                switch (b32) {
-                    case 0:
-                        pk7Var.Q1().m0(user.id, true, true);
-                        wea weaVar2 = ieaVar.b;
-                        new j41(weaVar2, weaVar2.s).Q(R.raw.ic_ban, 36, wi6.a0(null, null, 2131744141, str3)).j();
-                        ee9Var2.a(true, weaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        pk7Var.Q1().m0(user.id, false, true);
-                        wea weaVar3 = ieaVar.b;
-                        new j41(weaVar3, weaVar3.s).Q(R.raw.contact_check, 36, wi6.a0(null, null, 2131743939, str3)).j();
-                        ee9Var2.a(true, weaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (!M || z2 || D) ? false : true);
-        I.H();
-        I.u();
-        final byte b4 = 0;
-        I.m(R.drawable.msg_user_remove, new Runnable(this) { // from class: hea
-            public final /* synthetic */ iea b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b5 = b4;
-                TL_stories.StoryView storyView2 = storyView;
-                ee9 ee9Var2 = ee9Var;
-                TLRPC.User user = Z1;
-                pk7 pk7Var = u1;
-                iea ieaVar = this.b;
-                switch (b5) {
-                    case 0:
-                        pk7Var.u(user.id);
-                        wea weaVar2 = ieaVar.b;
-                        new j41(weaVar2, weaVar2.s).e(true).j();
-                        ee9Var2.a(true, weaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        pk7Var.Q1().m0(user.id, false, true);
-                        pk7Var.w5(null, user.id);
-                        wea weaVar3 = ieaVar.b;
-                        new j41(weaVar3, weaVar3.s).e(false).j();
-                        ee9Var2.a(true, weaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, wi6.M0(2131753678, null), (z3 || z2 || D) ? false : true, true);
-        final byte b5 = 1;
-        I.l(R.drawable.msg_block, wi6.M0(2131743388, null), new Runnable(this) { // from class: hea
-            public final /* synthetic */ iea b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b52 = b5;
-                TL_stories.StoryView storyView2 = storyView;
-                ee9 ee9Var2 = ee9Var;
-                TLRPC.User user = Z1;
-                pk7 pk7Var = u1;
-                iea ieaVar = this.b;
-                switch (b52) {
-                    case 0:
-                        pk7Var.u(user.id);
-                        wea weaVar2 = ieaVar.b;
-                        new j41(weaVar2, weaVar2.s).e(true).j();
-                        ee9Var2.a(true, weaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        pk7Var.Q1().m0(user.id, false, true);
-                        pk7Var.w5(null, user.id);
-                        wea weaVar3 = ieaVar.b;
-                        new j41(weaVar3, weaVar3.s).e(false).j();
-                        ee9Var2.a(true, weaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (z3 || !z2 || D) ? false : true);
-        I.m(R.drawable.msg_user_remove, new ht7((Object) this, (Object) Z1, (Object) str2, (Object) ee9Var, (Object) storyView, (byte) 22), wi6.M0(2131744165, null), z3 && !D, true);
-        TLRPC.Reaction reaction = storyView.reaction;
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || (c = qm.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) == null) {
-            z = false;
-        } else {
-            I.k();
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(c);
-            ab7 ab7Var = new ab7(weaVar.w, 3, n83Var, weaVar.getContext(), arrayList);
-            ab7Var.setOnClickListener(new p25(this, arrayList, I, (byte) 21));
-            I.q(ab7Var);
-            z = true;
-        }
-        if (I.A() <= 0 && !z) {
-            return false;
-        }
-        I.c0();
-        try {
-            weaVar.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
-        }
-        return true;
+    @Override // e8c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

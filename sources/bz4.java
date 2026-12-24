@@ -1,94 +1,54 @@
 // default package
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class bz4 extends p10 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+public final class bz4 {
+    public static final f5b b = new f5b(0);
+    public final /* synthetic */ hz4 a;
 
-    public bz4(String str) {
-        this.b = new AudioDecoder(str);
+    public bz4(hz4 hz4Var) {
+        this.a = hz4Var;
     }
 
-    @Override // p10
-    public final short a() {
-        if (!this.j) {
-            nm4.j("Audio input has no remaining value.");
-            return (short) 0;
+    public static Class b(ClassLoader classLoader, String str) {
+        f5b f5bVar = b;
+        f5b f5bVar2 = (f5b) f5bVar.get(classLoader);
+        if (f5bVar2 == null) {
+            f5bVar2 = new f5b(0);
+            f5bVar.put(classLoader, f5bVar2);
         }
-        int i = this.f;
-        if (i < this.e) {
-            this.f = i + 1;
-            return (short) 0;
+        Class cls = (Class) f5bVar2.get(str);
+        if (cls != null) {
+            return cls;
         }
-        f();
-        ShortBuffer shortBuffer = this.i;
-        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
-        f();
-        ShortBuffer shortBuffer2 = this.i;
-        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-            return s;
-        }
-        this.j = false;
-        return s;
+        Class<?> cls2 = Class.forName(str, false, classLoader);
+        f5bVar2.put(str, cls2);
+        return cls2;
     }
 
-    @Override // p10
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override // p10
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override // p10
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override // p10
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
-            AudioDecoder audioDecoder = this.b;
-            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-            if (decode.index < 0) {
-                this.i = null;
-                return;
-            }
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
         }
     }
 
-    public bz4(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+    public final ey4 a(String str) {
+        try {
+            return (ey4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
     }
 }

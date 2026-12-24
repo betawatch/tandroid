@@ -1,135 +1,82 @@
 // default package
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.MediaController;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class gu9 implements tw7 {
-    public final int a;
-    public final on9 b;
-    public fc7 c;
-    public fsc d;
-    public String e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class gu9 extends TextView {
+    public final pr2 a;
 
-    public gu9(int i, xv6 xv6Var, on9 on9Var) {
-        this.a = i;
-        this.b = on9Var;
+    public gu9(Context context, h8c h8cVar) {
+        super(context);
+        int i = l8c.s8;
+        int u0 = l8c.u0(i, h8cVar);
+        n9c.X(this, i, h8cVar);
+        l4a X = l8c.X(l8c.q1(0.08f, u0), l8c.q1(0.15f, u0), cn.M(13.0f), cn.M(13.0f));
+        j9c K = n9c.K(0.08f, i);
+        j9c K2 = n9c.K(0.15f, i);
+        setBackground(X);
+        n9c.j(this, X, K, K2, h8cVar);
+        setPadding(cn.M(11.0f), 0, cn.M(11.0f), 0);
+        setGravity(17);
+        setTypeface(cn.o());
+        anf.a(this);
+        pr2 pr2Var = new pr2(R.drawable.arrows_select, 0);
+        this.a = pr2Var;
+        pr2Var.K = 0.8f;
+        float M = cn.M(1.0f);
+        pr2Var.r = 0.0f;
+        pr2Var.s = M;
     }
 
-    public static boolean c(xv6 xv6Var) {
-        if (!xv6Var.b) {
-            ArrayList arrayList = xv6Var.q;
-            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? xv6Var.p : xv6Var.q;
-            if (arrayList2 != null) {
-                int size = arrayList2.size();
-                for (int i = 0; i < size; i++) {
-                    dsc dscVar = (dsc) arrayList2.get(i);
-                    if (dscVar != null) {
-                        if (dscVar.a == 0) {
-                            byte b = dscVar.b;
-                            if ((b & 1) != 0 || (b & 4) != 0) {
-                                return true;
-                            }
-                        }
-                        ArrayList arrayList3 = dscVar.k;
-                        if (arrayList3 != null && !arrayList3.isEmpty()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(26.0f), TLObject.FLAG_30));
     }
 
-    public final void a() {
-        if (this.n || this.h) {
-            return;
-        }
-        this.h = true;
-        if (this.c != null && this.d != null) {
-            try {
-                MediaController.y().c(this.c);
-            } catch (Throwable unused) {
+    /* JADX WARN: Removed duplicated region for block: B:6:0x0060  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setSorting(ou9 ou9Var) {
+        pr2 pr2Var;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("v ");
+        pr2 pr2Var2 = null;
+        if (ou9Var != ou9.d) {
+            if (ou9Var == ou9.b || ou9Var == ou9.c) {
+                pr2 pr2Var3 = new pr2(R.drawable.mini_gift_sorting_price, 0);
+                spannableStringBuilder.setSpan(pr2Var3, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) xo6.M0(ou9Var.a, null));
+                pr2Var2 = pr2Var3;
+            } else if (ou9Var == ou9.e) {
+                pr2Var = new pr2(R.drawable.mini_gift_sorting_num, 0);
+                spannableStringBuilder.setSpan(pr2Var, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) xo6.M0(2131745698, null));
             }
+            if (pr2Var2 != null) {
+                float M = cn.M(1.0f);
+                pr2Var2.r = 0.0f;
+                pr2Var2.s = M;
+            }
+            setText(spannableStringBuilder);
         }
-        d();
+        pr2Var = new pr2(R.drawable.mini_gift_sorting_date, 0);
+        spannableStringBuilder.setSpan(pr2Var, 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) xo6.M0(2131745700, null));
+        pr2Var2 = pr2Var;
+        if (pr2Var2 != null) {
+        }
+        setText(spannableStringBuilder);
     }
 
-    public final void b() {
-        if (this.n) {
-            return;
-        }
-        this.n = true;
-        d();
-        on9 on9Var = this.b;
-        ht9 ht9Var = (ht9) on9Var.d;
-        IdentityHashMap identityHashMap = ht9Var.i4;
-        a87 a87Var = (a87) on9Var.b;
-        identityHashMap.remove(a87Var);
-        a87Var.a = (byte) 3;
-        ht9Var.z4((vl0) on9Var.c, a87Var);
-        ht9Var.p3.onContentChanged();
-    }
-
-    public final void d() {
-        xw7 f = xw7.f(this.a);
-        f.n(this, xw7.c2);
-        f.n(this, xw7.d2);
-        f.n(this, xw7.e2);
-    }
-
-    @Override // tw7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        on9 on9Var = this.b;
-        vl0 vl0Var = (vl0) on9Var.c;
-        a87 a87Var = (a87) on9Var.b;
-        ht9 ht9Var = (ht9) on9Var.d;
-        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
-            return;
-        }
-        if (i != xw7.d2) {
-            if (i == xw7.e2) {
-                b();
-                return;
-            }
-            return;
-        }
-        long longValue = ((Long) objArr[3]).longValue();
-        a87Var.f = ((Float) objArr[4]).floatValue();
-        View K1 = ht9Var.K1(vl0Var);
-        if (K1 instanceof eu9) {
-            K1.requestLayout();
-            K1.invalidate();
-        }
-        if (longValue > 0) {
-            this.n = true;
-            d();
-            String str = this.e;
-            fsc fscVar = this.d;
-            int i3 = fscVar.k;
-            int i4 = fscVar.l;
-            int ceil = (int) Math.ceil(fscVar.r / 1000.0d);
-            ht9Var.i4.remove(a87Var);
-            a87Var.b = true;
-            a87Var.e = str;
-            if (i3 > 0) {
-                a87Var.j = i3;
-            }
-            if (i4 > 0) {
-                a87Var.k = i4;
-            }
-            a87Var.l = 0;
-            a87Var.m = 0;
-            a87Var.f = 0.0f;
-            ht9Var.w4(vl0Var);
-            ht9Var.W4((vl0) on9Var.c, a87Var, str, true, a87Var.j, a87Var.k, ceil);
-        }
+    public void setValue(CharSequence charSequence) {
+        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
+        append.setSpan(this.a, append.length() - 1, append.length(), 33);
+        setText(append);
     }
 }

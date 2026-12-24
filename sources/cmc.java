@@ -1,51 +1,51 @@
 // default package
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class cmc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class cmc extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public cmc(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.c = optString;
-        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
-        if (TextUtils.isEmpty(optString)) {
-            vi6.i("Product type cannot be empty.");
-            throw null;
-        }
-        jSONObject.optString("serializedDocid");
+    static {
+        gtc.h(new cmc());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        dmc dmcVar = (dmc) view;
+        boolean z2 = false;
+        if (htcVar.s) {
+            dmcVar.f();
+        } else {
+            Object obj = htcVar.H;
+            if (obj == null) {
+                if (htcVar.d == -2) {
+                    dmcVar.c();
+                } else {
+                    dmcVar.d((htcVar.z & 1) != 0, htcVar.r, htcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = htcVar.J;
+                long j = htcVar.y;
+                if (z3) {
+                    dmcVar.b(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
+                } else {
+                    dmcVar.g(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
+                }
+            }
         }
-        if (obj instanceof cmc) {
-            return TextUtils.equals(this.a, ((cmc) obj).a);
+        dmcVar.P = the.a(htcVar.z, 8) ? cn.M(10.0f) : 0;
+        if (yucVar != null && yucVar.n3 && dmcVar.s) {
+            z2 = true;
         }
-        return false;
+        dmcVar.setReorder(z2);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return nu9.l(sb, this.d, "}");
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new dmc(i, h8cVar, context);
     }
 }

@@ -1,38 +1,35 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class ld5 extends mi9 {
-    public final /* synthetic */ jg5 a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ld5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    public ld5(jg5 jg5Var) {
-        this.a = jg5Var;
+    public /* synthetic */ ld5(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
-    @Override // mi9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        int U = RecyclerView.U(view);
-        if (U >= 0) {
-            rect.setEmpty();
-            eg5 eg5Var = this.a.E1;
-            int i = eg5Var.H;
-            if (U < i || U >= eg5Var.I) {
-                return;
-            }
-            int i2 = U - i;
-            int i3 = jg5.q5 ? 6 : 2;
-            int i4 = i2 % i3;
-            if (i4 == 0) {
-                rect.right = bm.M(2.0f);
-            } else if (i4 == i3 - 1) {
-                rect.left = bm.M(2.0f);
-            } else {
-                rect.left = bm.M(1.0f);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                wi0 wi0Var = new wi0();
+                wi0Var.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, wi0Var);
+                break;
         }
     }
 }

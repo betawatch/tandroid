@@ -1,182 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.a;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class qx1 extends AnimatorListenerAdapter {
+public final /* synthetic */ class qx1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ wx1 b;
 
-    public /* synthetic */ qx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public /* synthetic */ qx1(wx1 wx1Var, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.b = wx1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        hx5 hx5Var;
+        hx5 hx5Var2;
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 5:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            case 6:
-                if (animator.equals(chatActivityEnterView.g3)) {
-                    chatActivityEnterView.g3 = null;
-                    break;
-                }
-                break;
-            case 7:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            case 8:
-                if (animator.equals(chatActivityEnterView.g3)) {
-                    chatActivityEnterView.g3 = null;
-                    break;
-                }
-                break;
-            case 9:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            case 10:
-                if (animator.equals(chatActivityEnterView.g3)) {
-                    chatActivityEnterView.g3 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        wx1 wx1Var = this.b;
         switch (b) {
             case 0:
-                chatActivityEnterView.W0 = null;
-                xz1 xz1Var = chatActivityEnterView.O3;
-                if (xz1Var != null) {
-                    xz1Var.m(0.0f);
+                yx1 yx1Var = wx1Var.B;
+                wx1Var.e = new SparseIntArray();
+                if (wx1Var.a.isEmpty()) {
+                    wx1Var.n = true;
+                    wx1Var.n();
+                    wx1Var.o();
                 }
-                chatActivityEnterView.requestLayout();
-                chatActivityEnterView.z4.e();
-                break;
-            case 1:
-                chatActivityEnterView.q4 = null;
-                chatActivityEnterView.V0.setLayerType(0, null);
-                break;
-            case 2:
-                chatActivityEnterView.q4 = null;
-                chatActivityEnterView.V0.setLayerType(0, null);
-                chatActivityEnterView.z4.e();
-                break;
-            case 3:
-                chatActivityEnterView.c0.setVisibility(8);
-                break;
-            case 4:
-                sx1 sx1Var = chatActivityEnterView.f1;
-                if (sx1Var != null) {
-                    sx1Var.setVisibility(8);
-                }
-                chatActivityEnterView.A1();
-                ty1 ty1Var = chatActivityEnterView.F0;
-                if (ty1Var != null) {
-                    ty1Var.requestFocus();
-                }
-                chatActivityEnterView.Y0();
-                break;
-            case 5:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.e2.setVisibility(8);
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            case 6:
-                if (animator.equals(chatActivityEnterView.g3)) {
-                    chatActivityEnterView.getSendButtonInternal().setVisibility(8);
-                    chatActivityEnterView.Q0.setVisibility(8);
-                    chatActivityEnterView.a1.setVisibility(8);
-                    wx1 wx1Var = chatActivityEnterView.T0;
-                    if (wx1Var != null) {
-                        wx1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.g3 = null;
-                    chatActivityEnterView.k3 = (byte) 0;
-                    break;
-                }
-                break;
-            case 7:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            case 8:
-                if (animator.equals(chatActivityEnterView.g3)) {
-                    chatActivityEnterView.getSendButtonInternal().setVisibility(8);
-                    chatActivityEnterView.Q0.setVisibility(8);
-                    chatActivityEnterView.setSlowModeButtonVisible(false);
-                    chatActivityEnterView.a1.setVisibility(8);
-                    chatActivityEnterView.T0.setVisibility(0);
-                    chatActivityEnterView.g3 = null;
-                    chatActivityEnterView.k3 = (byte) 0;
-                    break;
-                }
-                break;
-            case 9:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            case 10:
-                if (animator.equals(chatActivityEnterView.g3)) {
-                    chatActivityEnterView.setSlowModeButtonVisible(false);
-                    chatActivityEnterView.g3 = null;
-                    chatActivityEnterView.k3 = (byte) 0;
-                    a aVar = chatActivityEnterView.a1;
-                    if (aVar != null) {
-                        aVar.setVisibility(0);
-                        break;
-                    }
-                }
-                break;
-            case 11:
-                ay1 ay1Var = chatActivityEnterView.c1;
-                if (ay1Var != null) {
-                    ay1Var.setScaleX(1.0f);
-                    ay1Var.setScaleY(1.0f);
-                    break;
-                }
+                fh7 fh7Var = (fh7) yx1Var.getThemedDrawable("drawableMsgOut");
+                wx1Var.o = fh7Var;
+                hx5Var = ((e) yx1Var).parentLayout;
+                fh7Var.J = hx5Var.getMessageDrawableOutStart();
+                fh7 fh7Var2 = (fh7) yx1Var.getThemedDrawable("drawableMsgOutMedia");
+                wx1Var.p = fh7Var2;
+                hx5Var2 = ((e) yx1Var).parentLayout;
+                fh7Var2.J = hx5Var2.getMessageDrawableOutMediaStart();
+                wx1Var.o.K = 0.0f;
+                wx1Var.p.K = 0.0f;
+                yx1Var.qd();
+                wx1Var.v(0.0f);
                 break;
             default:
-                super.onAnimationEnd(animator);
-                ay1 ay1Var2 = chatActivityEnterView.c1;
-                if (ay1Var2 != null) {
-                    ay1Var2.setAlpha(1.0f);
+                wx1Var.o.J = null;
+                wx1Var.p.J = null;
+                wx1Var.e = null;
+                if (wx1Var.n) {
+                    wx1Var.n = false;
+                    wx1Var.a.clear();
+                    wx1Var.b.clear();
                 }
-                a aVar2 = chatActivityEnterView.a1;
-                if (aVar2 != null) {
-                    aVar2.setAlpha(1.0f);
-                    break;
-                }
+                wx1Var.v(1.0f);
                 break;
         }
     }

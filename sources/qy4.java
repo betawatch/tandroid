@@ -1,54 +1,68 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class qy4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final sx4 d;
-    public sx4[] e;
-    public int f;
-    public int g = -1;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class qy4 extends u40 {
+    public final /* synthetic */ byte H;
+    public final /* synthetic */ Context I;
+    public final /* synthetic */ FragmentContextView J;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qy4(int i, int i2, String str, sx4 sx4Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = sx4Var;
-        this.e = new sx4[Math.max(1, i3)];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qy4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
+        super(context);
+        this.H = b;
+        this.J = fragmentContextView;
+        this.I = context2;
     }
 
-    public final void a(sx4 sx4Var) {
-        if (sx4Var.c && this.g < 0) {
-            this.g = this.f;
+    @Override // u40
+    public final TextView a() {
+        byte b = this.H;
+        FragmentContextView fragmentContextView = this.J;
+        Context context = this.I;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView(context);
+                textView.setMaxLines(1);
+                textView.setLines(1);
+                textView.setSingleLine(true);
+                textView.setEllipsize(TextUtils.TruncateAt.END);
+                textView.setTextSize(1, 15.0f);
+                textView.setGravity(19);
+                h8c h8cVar = fragmentContextView.t0;
+                int i = fragmentContextView.a0;
+                if (i == 0 || i == 2) {
+                    textView.setGravity(19);
+                    textView.setTypeface(Typeface.DEFAULT);
+                    textView.setTextSize(1, 15.0f);
+                } else if (i == 4) {
+                    textView.setGravity(51);
+                    n9c.X(textView, l8c.n7, h8cVar);
+                    textView.setTypeface(cn.o());
+                    textView.setTextSize(1, 15.0f);
+                } else if (i == 1 || i == 3) {
+                    textView.setGravity(19);
+                    n9c.X(textView, l8c.u7, h8cVar);
+                    textView.setTypeface(cn.o());
+                    textView.setTextSize(1, 14.0f);
+                }
+                return textView;
+            default:
+                TextView textView2 = new TextView(context);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(3);
+                textView2.setTextSize(1, 13.0f);
+                n9c.X(textView2, l8c.r7, fragmentContextView.t0);
+                return textView2;
         }
-        int i = this.f;
-        sx4[] sx4VarArr = this.e;
-        if (i == sx4VarArr.length) {
-            sx4VarArr = (sx4[]) Arrays.copyOf(sx4VarArr, i << 1);
-            this.e = sx4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        sx4VarArr[i2] = sx4Var;
-    }
-
-    public final px4 b(boolean z) {
-        sx4[] sx4VarArr;
-        int i;
-        int i2;
-        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
-            int i3 = this.f;
-            sx4[] sx4VarArr2 = this.e;
-            sx4VarArr = i3 == sx4VarArr2.length ? sx4VarArr2 : (sx4[]) Arrays.copyOf(sx4VarArr2, i3);
-        } else {
-            sx4[] sx4VarArr3 = this.e;
-            sx4VarArr = sy4.e(sx4VarArr3, i, sx4VarArr3, i, i2);
-        }
-        return new px4(this.a, this.b, this.c, this.d, sx4VarArr);
     }
 }

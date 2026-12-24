@@ -1,45 +1,77 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class j7e {
-    public static r0f a;
+public final class j7e extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final v7e d;
 
-    public static dl0 a(Bitmap bitmap) {
-        try {
-            r0f r0fVar = a;
-            saf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
-            bpe bpeVar = (bpe) r0fVar;
-            Parcel R = bpeVar.R();
-            xzd.b(R, bitmap);
-            Parcel Q = bpeVar.Q(R, 6);
-            xr5 T = o08.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j7e(v7e v7eVar, int i) {
+        super((byte) 9);
+        int size = v7eVar.size();
+        otf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = v7eVar;
     }
 
-    public static dl0 b(int i) {
-        try {
-            r0f r0fVar = a;
-            saf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
-            bpe bpeVar = (bpe) r0fVar;
-            Parcel R = bpeVar.R();
-            R.writeInt(i);
-            Parcel Q = bpeVar.Q(R, 1);
-            xr5 T = o08.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            hed.f(e);
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ff5.o();
             return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ff5.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

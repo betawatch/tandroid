@@ -1,78 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class whd extends qt2 {
-    public final bi0 k;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
 
-    public whd(bi0 bi0Var) {
-        this.k = bi0Var;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class whd implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cid b;
+
+    public /* synthetic */ whd(cid cidVar, byte b) {
+        this.a = b;
+        this.b = cidVar;
     }
 
-    public void A(y4c y4cVar) {
-        n(new np6(y4cVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override // bi0
-    public boolean a(p07 p07Var) {
-        return this.k.a(p07Var);
-    }
-
-    @Override // bi0
-    public y4c h() {
-        return this.k.h();
-    }
-
-    @Override // bi0
-    public final p07 i() {
-        return this.k.i();
-    }
-
-    @Override // bi0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // bi0
-    public final void m(ufc ufcVar) {
-        this.j = spc.q(null);
-        B();
-    }
-
-    @Override // bi0
-    public void t(p07 p07Var) {
-        this.k.t(p07Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qt2
-    public final f77 u(Integer num, f77 f77Var) {
-        return z(f77Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qt2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qt2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qt2
-    public final void x(Integer num, bi0 bi0Var, y4c y4cVar) {
-        A(y4cVar);
-    }
-
-    public f77 z(f77 f77Var) {
-        return f77Var;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        cid cidVar = this.b;
+        switch (b) {
+            case 0:
+                if (cidVar.y != null) {
+                    cn.x1(cidVar.R);
+                    cidVar.t0(cidVar.y, null);
+                    break;
+                }
+                break;
+            case 1:
+                if (cidVar.y != null) {
+                    cn.x1(cidVar.R);
+                    cidVar.t0(cidVar.y, null);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) cidVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(cidVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            cidVar.R.setText(coerceToText.toString().trim());
+                            n7 n7Var = cidVar.R;
+                            n7Var.setSelection(n7Var.length());
+                            break;
+                        } else {
+                            cidVar.W = false;
+                            cidVar.x0(true);
+                            break;
+                        }
+                    } else {
+                        cidVar.W = false;
+                        cidVar.x0(true);
+                        break;
+                    }
+                } else {
+                    cidVar.W = false;
+                    cidVar.x0(true);
+                    break;
+                }
+                break;
+            default:
+                cidVar.p0();
+                break;
+        }
     }
 }

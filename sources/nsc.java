@@ -1,51 +1,75 @@
 // default package
 
-import android.util.Range;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class nsc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nsc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ usc b;
 
-    public nsc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public /* synthetic */ nsc(usc uscVar, byte b) {
+        this.a = b;
+        this.b = uscVar;
     }
 
-    public final void a(long j, long j2) {
-        double doubleValue;
-        vaf.f(j != -9223372036854775807L);
-        vaf.f(j2 != -9223372036854775807L);
-        long j3 = this.a;
-        if (j3 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j3) {
-                doubleValue = (j2 - r4) / (j - j3);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        final usc uscVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() { // from class: qsc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        usc uscVar2 = uscVar;
+                        switch (b4) {
+                            case 0:
+                                uscVar2.q0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                uscVar2.r0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                cn.g3(new psc(uscVar, tL_error, b3));
+                break;
+            case 2:
+                cn.g3(new psc(uscVar, tL_error, b2));
+                break;
+            case 3:
+                cn.g3(new psc(uscVar, tL_error, (byte) 3));
+                break;
+            default:
+                uscVar.getClass();
+                cn.g3(new Runnable() { // from class: qsc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        usc uscVar2 = uscVar;
+                        switch (b4) {
+                            case 0:
+                                uscVar2.q0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                uscVar2.r0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        vaf.f(f > 0.0f);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
     }
 }

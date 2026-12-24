@@ -1,35 +1,7 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class caf {
-    public static final maf a = new maf();
-    public static final abf b = new abf();
-
-    public abstract void a(q6f q6fVar, q6f q6fVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) mjf.l(obj, j);
-        if (list instanceof haf) {
-            unmodifiableList = ((haf) list).zze();
-        } else {
-            if (maf.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof bff) && (list instanceof n8f)) {
-                n8f n8fVar = (n8f) list;
-                if (n8fVar.zza()) {
-                    n8fVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        mjf.d(j, obj, unmodifiableList);
-    }
+public interface caf {
+    byte[] a(int i, int i2, byte[] bArr);
 }

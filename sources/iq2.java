@@ -1,110 +1,79 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class iq2 extends FrameLayout implements h0c {
-    public final k0c a;
-    public final mf0 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class iq2 extends pt4 {
+    public static int c0;
+    public final /* synthetic */ byte b0;
 
-    public iq2(Context context, k0c k0cVar) {
-        super(context);
-        this.a = k0cVar;
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.setRoundRadius(bm.M(7.3125f));
-        addView(mf0Var, o6f.d(26, 26.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, o6f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, o6f.d(-1, -2.0f, 19, 58.0f, 0.0f, 48.0f, 1.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.msg_inputarrow);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ iq2(Context context, h8c h8cVar, byte b) {
+        super(context, h8cVar);
+        this.b0 = b;
     }
 
-    public final void a(int i, TLRPC.Chat chat) {
-        if (chat == null) {
-            return;
+    public static int g(View view) {
+        int i = 0;
+        if (view.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view.getParent();
+            int i2 = 0;
+            while (i < viewGroup.getChildCount()) {
+                View childAt = viewGroup.getChildAt(i);
+                if ((childAt instanceof agd) && childAt.getMeasuredHeight() > 0) {
+                    i2 = Math.max(i2, childAt.getMeasuredHeight());
+                }
+                i++;
+            }
+            i = i2;
         }
-        TLRPC.ChatFull N0 = pk7.u1(i).N0(chat.id);
-        setTitle(qi3.t(chat));
-        setSubtitle(wi6.G(N0 != null ? N0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
-        this.b.g(chat, new ad0(chat));
+        return i > 0 ? i : c0;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.t6));
-        hashSet.add(Integer.valueOf(p0c.A6));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable drawable = p0c.P0;
-        mf0 mf0Var = this.b;
-        eu3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
-        super.dispatchDraw(canvas);
-        k0c k0cVar = this.a;
-        Paint c = k0cVar != null ? k0cVar.c("paintDivider") : null;
-        if (c == null) {
-            c = p0c.h0;
+    @Override // pt4
+    public final int getColumnsCount() {
+        switch (this.b0) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
+            default:
+                return super.getColumnsCount();
         }
-        canvas.drawLine(bm.M(58.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // pt4
+    public final int getViewType() {
+        switch (this.b0) {
+            case 3:
+                return 2;
+            default:
+                return super.getViewType();
+        }
+    }
+
+    @Override // pt4, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        int i = p0c.t6;
-        k0c k0cVar = this.a;
-        this.e.setColorFilter(p0c.u0(i, k0cVar));
-        this.c.setTextColor(p0c.u0(p0c.A6, k0cVar));
-        this.d.setTextColor(p0c.u0(i, k0cVar));
+        switch (this.b0) {
+            case 0:
+                int g = g(this);
+                if (g > 0) {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), g);
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(104.0f));
+                break;
+        }
     }
 }

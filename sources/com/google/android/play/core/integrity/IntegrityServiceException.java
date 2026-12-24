@@ -3,9 +3,9 @@ package com.google.android.play.core.integrity;
 import com.google.android.gms.common.api.Status;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class IntegrityServiceException extends bp {
+public class IntegrityServiceException extends cq {
     private final Throwable a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public class IntegrityServiceException extends bp {
         if (i != 0) {
             this.a = th;
         } else {
-            vi6.i("ErrorCode should not be 0.");
+            wo6.j("ErrorCode should not be 0.");
             throw null;
         }
     }

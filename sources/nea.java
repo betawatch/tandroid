@@ -1,165 +1,41 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class nea extends i9 {
-    public final /* synthetic */ oea c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nea(oea oeaVar, Context context, n83 n83Var) {
-        super(context, n83Var, false);
-        this.c = oeaVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nea extends th3 {
+    @Override // th3, n5b
+    public final boolean r(vp9 vp9Var, gi9 gi9Var, int i, int i2, int i3, int i4) {
+        tea teaVar;
+        sea seaVar;
+        View view = vp9Var.a;
+        if ((view instanceof tea) && (seaVar = (teaVar = (tea) view).a) != null) {
+            seaVar.h = seaVar.M;
+            seaVar.f = seaVar.N;
+            seaVar.g = seaVar.O;
+            teaVar.b.f(true, 0.0f);
+            teaVar.invalidate();
+        }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(vp9Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r11);
+        } else if (i5 == 0) {
+            v(vp9Var);
+            return false;
+        }
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
+        }
+        this.r.add(new sh3(vp9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
-    @Override // i9
-    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        final byte b = 1;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(fp2.f(0.18f, -16777216, -1));
-        oea oeaVar = this.c;
-        wea weaVar = oeaVar.y;
-        vea veaVar = weaVar.F;
-        final byte b2 = 0;
-        boolean z = veaVar != null && veaVar.f;
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : weaVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, wi6.M0(z ? 2131744844 : 2131744845, null), false, weaVar.s);
-        if (!weaVar.P.a) {
-            c.setAlpha(0.5f);
-        }
-        c.setOnClickListener(new View.OnClickListener(this) { // from class: mea
-            public final /* synthetic */ nea b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                nea neaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        wea weaVar2 = neaVar.c.y;
-                        kea keaVar = weaVar2.P;
-                        if (!keaVar.a) {
-                            kea keaVar2 = weaVar2.N;
-                            if (keaVar2 != null) {
-                                keaVar.a = true;
-                                keaVar2.a = true;
-                            } else {
-                                keaVar.a = true;
-                            }
-                            weaVar2.g(true);
-                            weaVar2.e();
-                            weaVar2.O.a(weaVar2);
-                        }
-                        nea neaVar2 = weaVar2.f;
-                        if (neaVar2 != null) {
-                            neaVar2.a();
-                            break;
-                        }
-                        break;
-                    default:
-                        wea weaVar3 = neaVar.c.y;
-                        kea keaVar3 = weaVar3.P;
-                        if (keaVar3.a) {
-                            kea keaVar4 = weaVar3.N;
-                            if (keaVar4 != null) {
-                                keaVar3.a = false;
-                                keaVar4.a = false;
-                            } else {
-                                keaVar3.a = false;
-                            }
-                            weaVar3.g(true);
-                            weaVar3.e();
-                            weaVar3.O.a(weaVar3);
-                        }
-                        nea neaVar3 = weaVar3.f;
-                        if (neaVar3 != null) {
-                            neaVar3.a();
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !weaVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, wi6.M0(2131744843, null), false, weaVar.s);
-        if (weaVar.P.a) {
-            c2.setAlpha(0.5f);
-        }
-        c2.setOnClickListener(new View.OnClickListener(this) { // from class: mea
-            public final /* synthetic */ nea b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                nea neaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        wea weaVar2 = neaVar.c.y;
-                        kea keaVar = weaVar2.P;
-                        if (!keaVar.a) {
-                            kea keaVar2 = weaVar2.N;
-                            if (keaVar2 != null) {
-                                keaVar.a = true;
-                                keaVar2.a = true;
-                            } else {
-                                keaVar.a = true;
-                            }
-                            weaVar2.g(true);
-                            weaVar2.e();
-                            weaVar2.O.a(weaVar2);
-                        }
-                        nea neaVar2 = weaVar2.f;
-                        if (neaVar2 != null) {
-                            neaVar2.a();
-                            break;
-                        }
-                        break;
-                    default:
-                        wea weaVar3 = neaVar.c.y;
-                        kea keaVar3 = weaVar3.P;
-                        if (keaVar3.a) {
-                            kea keaVar4 = weaVar3.N;
-                            if (keaVar4 != null) {
-                                keaVar3.a = false;
-                                keaVar4.a = false;
-                            } else {
-                                keaVar3.a = false;
-                            }
-                            weaVar3.g(true);
-                            weaVar3.e();
-                            weaVar3.O.a(weaVar3);
-                        }
-                        nea neaVar3 = weaVar3.f;
-                        if (neaVar3 != null) {
-                            neaVar3.a();
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        View l8Var = new l8(p0c.B8, weaVar.s, oeaVar.getContext());
-        l8Var.setTag(R.id.fit_width_tag, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, o6f.o(-1, 8));
-        String M0 = wi6.M0(z ? 2131743980 : 2131743923, null);
-        n83 n83Var = weaVar.s;
-        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
-        textView.setTextSize(1, 13.0f);
-        r1c.X(textView, p0c.d5, n83Var);
-        textView.setPadding(bm.M(13.0f), bm.M(8.0f), bm.M(13.0f), bm.M(8.0f));
-        textView.setText(M0);
-        textView.setTag(R.id.fit_width_tag, 1);
-        textView.setMaxWidth(bm.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, o6f.o(-1, -2));
+    @Override // n5b
+    public final boolean t(vp9 vp9Var) {
+        return true;
     }
 }

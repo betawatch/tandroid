@@ -1,54 +1,27 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bu4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k8c b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class bu4 {
-    public static final nxa b = new nxa(0);
-    public final /* synthetic */ hu4 a;
-
-    public bu4(hu4 hu4Var) {
-        this.a = hu4Var;
+    public /* synthetic */ bu4(k8c k8cVar, byte b) {
+        this.a = b;
+        this.b = k8cVar;
     }
 
-    public static Class b(ClassLoader classLoader, String str) {
-        nxa nxaVar = b;
-        nxa nxaVar2 = (nxa) nxaVar.get(classLoader);
-        if (nxaVar2 == null) {
-            nxaVar2 = new nxa(0);
-            nxaVar.put(classLoader, nxaVar2);
-        }
-        Class cls = (Class) nxaVar2.get(str);
-        if (cls != null) {
-            return cls;
-        }
-        Class<?> cls2 = Class.forName(str, false, classLoader);
-        nxaVar2.put(str, cls2);
-        return cls2;
-    }
-
-    public static Class c(ClassLoader classLoader, String str) {
-        try {
-            return b(classLoader, str);
-        } catch (ClassCastException e) {
-            throw new is2(ho4.x("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
-        } catch (ClassNotFoundException e2) {
-            throw new is2(ho4.x("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
-        }
-    }
-
-    public final et4 a(String str) {
-        try {
-            return (et4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
-        } catch (IllegalAccessException e) {
-            throw new is2(ho4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
-        } catch (InstantiationException e2) {
-            throw new is2(ho4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
-        } catch (NoSuchMethodException e3) {
-            throw new is2(ho4.x("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
-        } catch (InvocationTargetException e4) {
-            throw new is2(ho4.x("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k8c k8cVar = this.b;
+        switch (b) {
+            case 0:
+                j38.e().k(j38.C4, k8cVar, Boolean.TRUE, null, -1);
+                break;
+            default:
+                k8cVar.r();
+                break;
         }
     }
 }

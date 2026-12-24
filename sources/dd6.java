@@ -1,58 +1,49 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dd6 implements vpc {
+public final /* synthetic */ class dd6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jd6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ pc6 b;
 
-    public /* synthetic */ dd6(jd6 jd6Var, String str, byte b) {
+    public /* synthetic */ dd6(pc6 pc6Var, byte b) {
         this.a = b;
-        this.b = jd6Var;
-        this.c = str;
+        this.b = pc6Var;
     }
 
-    @Override // vpc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        String str = this.c;
-        jd6 jd6Var = this.b;
+        pc6 pc6Var = this.b;
         switch (b) {
             case 0:
-                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
-                jd6Var.c();
-                if (passkeys != null) {
-                    jd6Var.v(new PasskeysActivity(passkeys.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        jd6Var.y("addPasskeyRow");
-                        break;
-                    }
-                }
-                break;
-            default:
-                kb5 kb5Var = (kb5) obj;
-                String str2 = (String) obj2;
-                jd6Var.c();
-                if (kb5Var != null) {
-                    e T = LaunchActivity.T();
-                    if (T != null && T.getContext() != null) {
-                        pb5.D(T.getContext(), jd6Var.b, kb5Var, null, T.getResourceProvider(), null, new cd6(jd6Var, str, (byte) 3));
-                        break;
-                    }
-                } else {
-                    if (str2 == null) {
-                        str2 = wi6.M0(2131742379, null);
-                    }
-                    j41.c0(str2);
+                String str = LaunchActivity.J1;
+                try {
+                    pc6Var.run();
                     break;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
                 }
-                break;
+            case 1:
+                String str2 = LaunchActivity.J1;
+                try {
+                    pc6Var.run();
+                    break;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
+                }
+            default:
+                String str3 = LaunchActivity.J1;
+                try {
+                    pc6Var.run();
+                    break;
+                } catch (Exception e3) {
+                    tk4.g(e3, true);
+                }
         }
     }
 }

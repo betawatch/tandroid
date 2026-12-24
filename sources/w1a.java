@@ -1,51 +1,47 @@
 // default package
 
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x1a b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class w1a extends p1a {
+    public final Paint c0;
 
-    public /* synthetic */ w1a(x1a x1aVar, byte b) {
-        this.a = b;
-        this.b = x1aVar;
+    public w1a(t2a t2aVar, Rect rect, int i) {
+        super(t2aVar, rect, i);
+        this.c0 = new Paint(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x1a x1aVar = this.b;
-        switch (b) {
-            case 0:
-                x1aVar.requestLayout();
-                break;
-            default:
-                y1a y1aVar = x1aVar.P;
-                OverScroller overScroller = x1aVar.r;
-                if (!overScroller.computeScrollOffset()) {
-                    if (y1aVar.e0 + y1aVar.i0 < a.getCurrentActionBarHeight() + y1aVar.R.b && y1aVar.i0 > (-x1aVar.f())) {
-                        x1aVar.l(-x1aVar.f(), 0.0f, 180.0f);
-                        break;
-                    }
-                } else {
-                    int currY = overScroller.getCurrY();
-                    float f = -x1aVar.f();
-                    float f2 = currY;
-                    x1aVar.k(f2);
-                    if ((f2 > f && currY < 0) || overScroller.isFinished()) {
-                        x1aVar.postOnAnimation(x1aVar.s);
-                        break;
-                    } else {
-                        float min = currY >= 0 ? Math.min(overScroller.getCurrVelocity(), bm.M(1200.0f)) : -Math.min(overScroller.getCurrVelocity(), bm.M(2400.0f));
-                        overScroller.abortAnimation();
-                        x1aVar.l(currY < 0 ? f : 0.0f, min, 380.0f);
-                        break;
-                    }
-                }
-                break;
+    @Override // p1a
+    public final int J() {
+        Rect rect = this.b;
+        return dg9.w(6.0f, rect.top, 1) + rect.bottom;
+    }
+
+    @Override // p1a
+    public final int L() {
+        Rect rect = this.b;
+        return cn.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override // p1a
+    public final void X(Canvas canvas) {
+        t2a t2aVar = this.a;
+        int u0 = l8c.u0(t2aVar.D() ? l8c.pl : l8c.ol, t2aVar.D);
+        Paint paint = this.c0;
+        paint.setColor(u0);
+        float f = -t2aVar.S;
+        int i = t2aVar.C + t2aVar.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (t2aVar.s) {
+            r2 = cn.V1(this.X ? 1.0f : 0.0f, this.W ? 1.0f : 0.0f, t2aVar.t);
+        } else if (this.W) {
+            r2 = 1.0f;
         }
+        float V1 = cn.V1((-1.0f) - (this.R != null ? r8.b.bottom : 0), cn.M(6.0f), r2);
+        canvas.drawRect(f, V1, f2, V1 + 1.0f, paint);
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class whf implements sgf {
-    public final m96 a;
-    public final kff b;
+public final class whf implements y68 {
+    public static final whf a = new whf();
 
-    public whf(Context context, kff kffVar) {
-        this.b = kffVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        gic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new mhf(c, (byte) 0));
-        }
-        this.a = new m96(new mhf(c, (byte) 1));
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
-    @Override // sgf
-    public final void a(oy oyVar) {
-        this.b.getClass();
-        ((hic) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), fx8.b, null), new xhc((byte) 1));
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

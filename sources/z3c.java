@@ -1,129 +1,444 @@
 // default package
 
-import java.util.Arrays;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class z3c {
-    public static final /* synthetic */ long b = cy.a.objectFieldOffset(z3c.class.getDeclaredField("_size$volatile"));
-    private volatile /* synthetic */ int _size$volatile;
-    public y74[] a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class z3c implements xf2 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
 
-    public final void a(y74 y74Var) {
-        y74Var.d((z74) this);
-        y74[] y74VarArr = this.a;
-        if (y74VarArr == null) {
-            y74VarArr = new y74[4];
-            this.a = y74VarArr;
-        } else if (b() >= y74VarArr.length) {
-            y74VarArr = (y74[]) Arrays.copyOf(y74VarArr, b() << 1);
-            this.a = y74VarArr;
-        }
-        int b2 = b();
-        cy.a.putIntVolatile(this, b, b2 + 1);
-        y74VarArr[b2] = y74Var;
-        y74Var.b = b2;
-        e(b2);
+    public z3c(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
     }
 
-    public final int b() {
-        return cy.a.getIntVolatile(this, b);
+    @Override // xf2
+    public final boolean A(eg2 eg2Var, TLRPC.TodoItem todoItem) {
+        return false;
     }
 
-    public final void c(y74 y74Var) {
-        synchronized (this) {
-            if (y74Var.b() != null) {
-                d(y74Var.b);
-            }
-        }
+    @Override // xf2
+    public final boolean G() {
+        return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
-    
-        if (r5.compareTo(r6) >= 0) goto L15;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final y74 d(int i) {
-        Object[] objArr = this.a;
-        objArr.getClass();
-        cy.a.putIntVolatile(this, b, b() - 1);
-        if (i < b()) {
-            f(i, b());
-            int i2 = (i - 1) / 2;
-            if (i > 0) {
-                y74 y74Var = objArr[i];
-                y74Var.getClass();
-                Object obj = objArr[i2];
-                obj.getClass();
-                if (y74Var.compareTo(obj) < 0) {
-                    f(i, i2);
-                    e(i2);
-                }
-            }
-            while (true) {
-                int i3 = i << 1;
-                int i4 = i3 + 1;
-                if (i4 >= b()) {
-                    break;
-                }
-                Object[] objArr2 = this.a;
-                objArr2.getClass();
-                int i5 = i3 + 2;
-                if (i5 < b()) {
-                    Comparable comparable = objArr2[i5];
-                    comparable.getClass();
-                    Object obj2 = objArr2[i4];
-                    obj2.getClass();
-                }
-                i5 = i4;
-                Comparable comparable2 = objArr2[i];
-                comparable2.getClass();
-                Comparable comparable3 = objArr2[i5];
-                comparable3.getClass();
-                if (comparable2.compareTo(comparable3) <= 0) {
-                    break;
-                }
-                f(i, i5);
-                i = i5;
-            }
-        }
-        y74 y74Var2 = objArr[b()];
-        y74Var2.getClass();
-        y74Var2.d(null);
-        y74Var2.b = -1;
-        objArr[b()] = null;
-        return y74Var2;
+    @Override // xf2
+    public final boolean G0(eg2 eg2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
     }
 
-    public final void e(int i) {
-        while (i > 0) {
-            y74[] y74VarArr = this.a;
-            y74VarArr.getClass();
-            int i2 = (i - 1) / 2;
-            y74 y74Var = y74VarArr[i2];
-            y74Var.getClass();
-            y74 y74Var2 = y74VarArr[i];
-            y74Var2.getClass();
-            if (y74Var.compareTo(y74Var2) <= 0) {
-                return;
-            }
-            f(i, i2);
-            i = i2;
-        }
+    @Override // xf2
+    public final cv8 H1() {
+        return null;
     }
 
-    public final void f(int i, int i2) {
-        y74[] y74VarArr = this.a;
-        y74VarArr.getClass();
-        y74 y74Var = y74VarArr[i2];
-        y74Var.getClass();
-        y74 y74Var2 = y74VarArr[i];
-        y74Var2.getClass();
-        y74VarArr[i] = y74Var;
-        y74VarArr[i2] = y74Var2;
-        y74Var.b = i;
-        y74Var2.b = i2;
+    @Override // xf2
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean J1(long j) {
+        return this.a;
+    }
+
+    @Override // xf2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // xf2
+    public final String O0(eg2 eg2Var) {
+        return null;
+    }
+
+    @Override // xf2
+    public final int P(eg2 eg2Var) {
+        return 0;
+    }
+
+    @Override // xf2
+    public final boolean Q0(eg2 eg2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean Q1(fi7 fi7Var) {
+        return true;
+    }
+
+    @Override // xf2
+    public final iy1 R() {
+        return null;
+    }
+
+    @Override // xf2
+    public final boolean T1(eg2 eg2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean V1(eg2 eg2Var) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean X() {
+        return false;
+    }
+
+    @Override // xf2
+    public final CharacterStyle Y(eg2 eg2Var) {
+        return null;
+    }
+
+    @Override // xf2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean b0() {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean e1() {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean e2(int i) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // xf2
+    public final /* synthetic */ boolean f1(fi7 fi7Var) {
+        return ds1.a(fi7Var);
+    }
+
+    @Override // xf2
+    public final boolean f2(eg2 eg2Var, fi7 fi7Var) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean g1(eg2 eg2Var, int i) {
+        return false;
+    }
+
+    @Override // xf2
+    public final n6c h2() {
+        return null;
+    }
+
+    @Override // xf2
+    public final boolean i0(eg2 eg2Var, boolean z) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean m0(eg2 eg2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean p0(eg2 eg2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // xf2
+    public final void r1(eg2 eg2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        m31.u(eg2Var.getContext(), str);
+    }
+
+    @Override // xf2
+    public final String s(long j) {
+        return xo6.M0(this.a ? this.b ? 2131743723 : 2131743731 : 2131743725, null);
+    }
+
+    @Override // xf2
+    public final boolean s0(eg2 eg2Var) {
+        return false;
+    }
+
+    @Override // xf2
+    public final int t0() {
+        return 0;
+    }
+
+    @Override // xf2
+    public final boolean t1() {
+        return false;
+    }
+
+    @Override // xf2
+    public final boolean x0(long j) {
+        return this.a && this.b;
+    }
+
+    @Override // xf2
+    public final boolean y1(co coVar) {
+        return false;
+    }
+
+    @Override // xf2
+    public final void R0() {
+    }
+
+    @Override // xf2
+    public final void a2() {
+    }
+
+    @Override // xf2
+    public final void g2() {
+    }
+
+    @Override // xf2
+    public final void j() {
+    }
+
+    @Override // xf2
+    public final void o0() {
+    }
+
+    @Override // xf2
+    public final void q() {
+    }
+
+    @Override // xf2
+    public final void x1() {
+    }
+
+    @Override // xf2
+    public final void C0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void E(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void E1(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void G1(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void L0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void M1(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void O(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void P0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void Q(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void S(fi7 fi7Var) {
+    }
+
+    @Override // xf2
+    public final void S0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void V0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void W(int i) {
+    }
+
+    @Override // xf2
+    public final void X0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void b2(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void c0(fi7 fi7Var) {
+    }
+
+    @Override // xf2
+    public final void d0(String str) {
+    }
+
+    @Override // xf2
+    public final void d1(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void g0(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void i2(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void j1(ci7 ci7Var) {
+    }
+
+    @Override // xf2
+    public final void k(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void s1(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void z(eg2 eg2Var) {
+    }
+
+    @Override // xf2
+    public final void A0(eg2 eg2Var, boolean z) {
+    }
+
+    @Override // xf2
+    public final void I0(eg2 eg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // xf2
+    public final void I1(String str, String str2) {
+    }
+
+    @Override // xf2
+    public final void S1(eg2 eg2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // xf2
+    public final void T(eg2 eg2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // xf2
+    public final void U(eg2 eg2Var, ad8 ad8Var) {
+    }
+
+    @Override // xf2
+    public final void e0(eg2 eg2Var, int i) {
+    }
+
+    @Override // xf2
+    public final void h1(eg2 eg2Var, boolean z) {
+    }
+
+    @Override // xf2
+    public final void j0(eg2 eg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // xf2
+    public final void o1(eg2 eg2Var, int i) {
+    }
+
+    @Override // xf2
+    public final void r0(eg2 eg2Var, long j) {
+    }
+
+    @Override // xf2
+    public final void u1(eg2 eg2Var, ht0 ht0Var) {
+    }
+
+    @Override // xf2
+    public final void C1(eg2 eg2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // xf2
+    public final void D(eg2 eg2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // xf2
+    public final void H(eg2 eg2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // xf2
+    public final void M0(eg2 eg2Var, float f, float f2) {
+    }
+
+    @Override // xf2
+    public final void Z1(eg2 eg2Var, float f, float f2) {
+    }
+
+    @Override // xf2
+    public final void c1(eg2 eg2Var, float f, float f2) {
+    }
+
+    @Override // xf2
+    public final void d2(eg2 eg2Var, boolean z, boolean z2) {
+    }
+
+    @Override // xf2
+    public final void l0(eg2 eg2Var, int i, int i2) {
+    }
+
+    @Override // xf2
+    public final void p1(eg2 eg2Var, boolean z, boolean z2) {
+    }
+
+    @Override // xf2
+    public final void v(eg2 eg2Var, float f, float f2) {
+    }
+
+    @Override // xf2
+    public final void V(eg2 eg2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // xf2
+    public final void n0(eg2 eg2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // xf2
+    public final void o(eg2 eg2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // xf2
+    public final void y(eg2 eg2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // xf2
+    public final void F(eg2 eg2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // xf2
+    public final void T0(eg2 eg2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // xf2
+    public final void Z0(eg2 eg2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // xf2
+    public final void R1(eg2 eg2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // xf2
+    public final void q1(fi7 fi7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

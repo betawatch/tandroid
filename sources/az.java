@@ -1,49 +1,8 @@
 // default package
 
-import android.os.Build;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class az extends yfd {
-    public final /* synthetic */ hz g;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public az(hz hzVar, ez ezVar) {
-        super(ezVar);
-        this.g = hzVar;
-    }
-
-    @Override // yfd
-    public final void b(mgd mgdVar) {
-        if ((mgdVar.a.c() & 8) != 0) {
-            hz hzVar = this.g;
-            hzVar.U = false;
-            hzVar.b.removeCallbacks(hzVar.V);
-        }
-        super.b(mgdVar);
-    }
-
-    @Override // yfd
-    public final void c(mgd mgdVar) {
-        hz hzVar = this.g;
-        yy yyVar = hzVar.V;
-        ez ezVar = hzVar.b;
-        if (Build.VERSION.SDK_INT < 30 || (mgdVar.a.c() & 8) == 0) {
-            return;
-        }
-        hzVar.U = true;
-        ezVar.removeCallbacks(yyVar);
-        ezVar.postDelayed(yyVar, 150L);
-    }
-
-    @Override // yfd
-    public final awb e(mgd mgdVar, awb awbVar) {
-        if ((mgdVar.a.c() & 8) != 0) {
-            hz hzVar = this.g;
-            hzVar.U = false;
-            hzVar.b.removeCallbacks(hzVar.V);
-        }
-        super.e(mgdVar, awbVar);
-        return awbVar;
-    }
+public final class az extends TL_iv.PageBlock {
 }

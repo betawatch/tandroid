@@ -1,23 +1,34 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class u36 implements lqc {
-    public static final SimpleDateFormat a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface u36 {
+    boolean A();
 
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-    }
+    boolean B();
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        ((mqc) obj2).b(a.format((Date) obj));
-    }
+    boolean D(int[] iArr);
+
+    void L(a27 a27Var, n0d n0dVar, boolean z, int i, boolean z2, long j);
+
+    boolean O();
+
+    boolean T(int[] iArr);
+
+    void Z(ArrayList arrayList);
+
+    float g();
+
+    int getClassGuid();
+
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    void u(Bitmap bitmap);
 }

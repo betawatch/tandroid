@@ -1,89 +1,59 @@
 // default package
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class uo7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+public final /* synthetic */ class uo7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pq7 b;
+    public final /* synthetic */ TLRPC.Dialog c;
 
-    public uo7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public /* synthetic */ uo7(pq7 pq7Var, TLRPC.Dialog dialog, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = dialog;
     }
 
-    public final cf6 a(Callable callable) {
-        return (cf6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.f(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new ijc(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return (cf6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return (cf6) super.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return (cf6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new ijc(callable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Dialog dialog = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                if (g41.a) {
+                    tk4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (pq7Var.getMediaDataController().U(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) pq7Var.W.f(dialog.id);
+                    if (dialog2 != null) {
+                        if (g41.a) {
+                            StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                            sb.append(dialog.id);
+                            sb.append(" current dialog top message ");
+                            y50.q(dialog2.top_message, sb);
+                        }
+                        if (dialog2.top_message == 0) {
+                            pq7Var.V(3, dialog.id, false);
+                            break;
+                        }
+                    } else {
+                        if (g41.a) {
+                            tk4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        et7 messagesStorage = pq7Var.getMessagesStorage();
+                        messagesStorage.a.b(new gp6((Object) messagesStorage, dialog.id, (Object) new uo7(pq7Var, dialog, (byte) 2), (byte) 21));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                pq7Var.Z0.e(dialog.id);
+                break;
+            default:
+                pq7Var.V(3, dialog.id, false);
+                break;
+        }
     }
 }

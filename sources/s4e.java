@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class s4e implements m08 {
-    public static final s4e a = new s4e();
+public final class s4e implements sj1 {
+    public final npd a;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    public s4e(npd npdVar) {
+        this.a = npdVar;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // sj1
+    public final void a(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    @Override // sj1
+    public final void b(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    @Override // sj1
+    public final void c(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    @Override // sj1
+    public final void d(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        return obj != null && s4e.class == obj.getClass() && this.a == ((s4e) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,38 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public enum e9c extends t9c {
-    public e9c() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e9c implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g9c b;
+
+    public /* synthetic */ e9c(g9c g9cVar, byte b) {
+        this.a = b;
+        this.b = g9cVar;
     }
 
-    @Override // t9c
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        u6c u6cVar = d7cVar.m;
-        char d = rl1Var.d();
-        if (d == 0) {
-            d7cVar.m(this);
-            u6cVar.f.append((char) 65533);
-            return;
-        }
-        if (d == '\'') {
-            d7cVar.c = t9c.w0;
-            return;
-        }
-        o7c o7cVar = t9c.a;
-        if (d == '>') {
-            d7cVar.m(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
-        } else {
-            if (d != 65535) {
-                u6cVar.f.append(d);
-                return;
-            }
-            d7cVar.l(this);
-            d7cVar.j();
-            d7cVar.c = o7cVar;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        g9c g9cVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g9cVar.a.setStyleMorphProgress(floatValue);
+                g9cVar.x = floatValue;
+                g9cVar.requestLayout();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g9cVar.s = floatValue2;
+                g9cVar.x = floatValue2;
+                g9cVar.requestLayout();
+                g9cVar.invalidate();
+                break;
         }
     }
 }

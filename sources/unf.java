@@ -1,16 +1,19 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class unf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, xuf xufVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(xufVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(xufVar) != obj && atomicReferenceFieldUpdater.get(xufVar) != obj) {
-                return false;
-            }
+public final class unf implements y68 {
+    public static final unf a = new unf();
+
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
+
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return true;
+        throw null;
     }
 }

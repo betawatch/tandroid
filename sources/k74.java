@@ -1,49 +1,39 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class k74 {
-    public final i74 a = new i74();
-    public final i74 b = new i74();
-    public final j74 c = new j74();
-    public final j74 d = new j74();
-    public final j74 e = new j74();
+public final class k74 extends o54 {
+    public final /* synthetic */ TLRPC.StickerSet P1;
+    public final /* synthetic */ p94 Q1;
 
-    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
-        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
-        if (ephemeralMessage.anchor_msg_id != 0) {
-            this.e.a.add(ephemeralMessage);
-            return;
-        }
-        if (!ephemeralMessage.welcome) {
-            this.d.a.add(ephemeralMessage);
-            return;
-        }
-        TLRPC.TL_message b = l74.b(ephemeralMessage);
-        fc7 fc7Var = new fc7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
-        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
-        b.flags |= 32768;
-        this.b.a(ephemeralMessage, b, fc7Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k74(p94 p94Var, e eVar, Context context, h8c h8cVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, h8cVar, arrayList);
+        this.Q1 = p94Var;
+        this.P1 = stickerSet;
     }
 
-    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
-        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
-        if (ephemeralMessage.anchor_msg_id != 0) {
-            this.e.a.add(ephemeralMessage);
-        } else {
-            if (!ephemeralMessage.welcome) {
-                this.c.a.add(ephemeralMessage);
-                return;
-            }
-            TLRPC.TL_message b = l74.b(ephemeralMessage);
-            this.a.a(ephemeralMessage, b, new fc7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+    @Override // o54
+    public final void B0(boolean z) {
+        p94 p94Var = this.Q1;
+        ArrayList arrayList = p94Var.t1;
+        TLRPC.StickerSet stickerSet = this.P1;
+        if (!z) {
+            arrayList.remove(Long.valueOf(stickerSet.id));
+        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+            arrayList.add(Long.valueOf(stickerSet.id));
         }
+        p94Var.T();
+    }
+
+    @Override // o54, i01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        this.Q1.y2 = false;
+        super.dismiss();
     }
 }

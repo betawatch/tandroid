@@ -1,141 +1,214 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class s2b extends FrameLayout implements nb4, h0c {
-    public final k0c a;
-    public final FrameLayout b;
-    public final r35 c;
-    public final mf0 d;
-    public final TextView e;
-    public final TextView f;
-    public Integer h;
-    public TLRPC.Document n;
-    public final mn0 r;
-    public boolean s;
-    public q2b w;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class s2b {
+    public final yta a;
+    public final vsa b;
+    public final usa c;
+    public final ncc d;
+    public final tc3 e;
+    public final p59 f;
+    public final k23 g;
+    public ksa h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public s2b(Context context, k0c k0cVar) {
-        super(context);
-        this.r = new mn0(0, this, a73.h, 320L, false);
-        this.a = k0cVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        r35 r35Var = new r35(k0cVar, frameLayout, true);
-        this.c = r35Var;
-        frameLayout.setBackground(r35Var);
-        r35Var.x = true;
-        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
-        mf0 mf0Var = new mf0(context);
-        this.d = mf0Var;
-        mf0Var.getImageReceiver().L(0);
-        addView(mf0Var, o6f.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 13.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextColor(-1);
-        addView(textView, o6f.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setClickable(false);
-        textView2.setTypeface(bm.o());
-        textView2.setTextSize(1, 11.0f);
-        textView2.setPadding(bm.M(5.0f), bm.M(1.0f), bm.M(5.0f), bm.M(1.0f));
-        textView2.setBackground(p0c.Z(bm.M(10.0f), 285212671));
-        addView(textView2, o6f.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
+    public s2b(yta ytaVar, vsa vsaVar, usa usaVar, ncc nccVar, tc3 tc3Var, p59 p59Var, k23 k23Var) {
+        ytaVar.getClass();
+        vsaVar.getClass();
+        usaVar.getClass();
+        nccVar.getClass();
+        tc3Var.getClass();
+        p59Var.getClass();
+        k23Var.getClass();
+        this.a = ytaVar;
+        this.b = vsaVar;
+        this.c = usaVar;
+        this.d = nccVar;
+        this.e = tc3Var;
+        this.f = p59Var;
+        this.g = k23Var;
+        this.k = "";
+        bje.b(v3f.a(k23Var), new o2b(this, null, (byte) 0));
     }
 
     public final void a() {
-        int f;
-        r35 r35Var = this.c;
-        r35Var.B = null;
-        Integer num = this.h;
-        mn0 mn0Var = this.r;
-        TextView textView = this.f;
-        if (num != null) {
-            f = p0c.s(p0c.v0(null, p0c.X5, false), p0c.p1(bm.V1(0.15f, 1.0f, mn0Var.e), this.h.intValue()));
-            r35Var.B = this.h;
-            this.b.invalidate();
-            textView.setTextColor(fp2.f(mn0Var.e, this.h.intValue(), -1));
-        } else if (this.s) {
-            int i = p0c.X5;
-            int v0 = p0c.v0(null, i, false);
-            int i2 = p0c.A6;
-            int f2 = fp2.f(mn0Var.e, fp2.f(0.05f, v0, p0c.v0(null, i2, false)), p0c.v0(null, p0c.xi, false));
-            textView.setTextColor(fp2.f(mn0Var.e, fp2.f(0.5f, p0c.v0(null, i, false), p0c.v0(null, i2, false)), -1));
-            f = f2;
-        } else {
-            f = fp2.f(0.5f, fp2.p(this.w.a.center_color, xw7.d4), fp2.p(this.w.a.pattern_color, xw7.d4));
-            textView.setTextColor(-1);
-        }
-        if (textView.getBackground() instanceof ShapeDrawable) {
-            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
-            textView.invalidate();
-        } else if (p0c.F1(textView.getBackground(), f, false)) {
-            textView.invalidate();
-        }
-    }
-
-    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
-        mf0 mf0Var = this.d;
-        if (document == null) {
-            mf0Var.c();
-            this.n = null;
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
             return;
         }
-        if (this.n == document) {
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        bje.b(v3f.a(this.g), new o2b(this, null, (byte) 1));
+    }
+
+    public final void b() {
+        byte b = 1;
+        this.i = true;
+        ksa ksaVar = this.h;
+        if (ksaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
             return;
         }
-        this.n = document;
-        TLRPC.PhotoSize y = uf4.y(document.thumbs, bm.M(100.0f), false, null, false);
-        tsb f = os3.f(document, p0c.U6, 0.3f, null);
-        StringBuilder sb = new StringBuilder();
-        sb.append(i);
-        sb.append("_");
-        sb.append(i);
-        sb.append(z ? "_nolimit_pcache" : "");
-        String sb2 = sb.toString();
-        mf0Var.setLayoutParams(o6f.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
-        mf0Var.k(gu5.b(document), sb2, gu5.c(y, document), sb2, f, obj);
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        q2b q2bVar;
-        try {
-            if (this.f == null || this.b == null || this.c == null) {
-                return;
-            }
-            if (this.h == null && !this.s && ((q2bVar = this.w) == null || q2bVar.a == null)) {
-                return;
-            }
-            a();
-        } catch (Exception e) {
-            zf4.g(e, true);
+        x13 x13Var = null;
+        if (ksaVar == null) {
+            q46.e("localSessionData");
+            throw null;
+        }
+        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+        if (d(ksaVar) || c(ksaVar)) {
+            bje.b(v3f.a(this.g), new ds4(this, ksaVar, x13Var, b));
         }
     }
 
-    @Override // nb4
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        a();
+    public final boolean c(ksa ksaVar) {
+        Map map = ksaVar.c;
+        boolean z = true;
+        p59 p59Var = this.f;
+        if (map == null) {
+            Log.d("FirebaseSessions", "No process data for " + p59Var.a());
+            return true;
+        }
+        p59Var.getClass();
+        n59 n59Var = (n59) map.get(p59Var.a());
+        if (n59Var != null && n59Var.a == p59Var.c && q46.a(n59Var.b, (String) p59Var.d.getValue())) {
+            z = false;
+        }
+        if (z) {
+            Log.d("FirebaseSessions", "Process " + p59Var.a() + " is stale");
+        }
+        return z;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
+    
+        if (xy3.c(r8) == false) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
+    
+        if (xy3.c(r8) == false) goto L17;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(ksa ksaVar) {
+        long c;
+        jcc jccVar = ksaVar.b;
+        osa osaVar = ksaVar.a;
+        if (jccVar == null) {
+            Log.d("FirebaseSessions", "Session " + osaVar.a + " has not backgrounded yet");
+            return false;
+        }
+        this.d.getClass();
+        jcc a = ncc.a();
+        int i = xy3.d;
+        long d = i8f.d(a.a - jccVar.a, bz3.c);
+        yta ytaVar = this.a;
+        xy3 c2 = ytaVar.a.c();
+        if (c2 != null) {
+            c = c2.a;
+            if (c > 0) {
+            }
+        }
+        xy3 c3 = ytaVar.b.c();
+        if (c3 != null) {
+            c = c3.a;
+            if (c > 0) {
+            }
+        }
+        c = i8f.c(30, bz3.e);
+        boolean z = xy3.b(d, c) > 0;
+        if (z) {
+            Log.d("FirebaseSessions", "Session " + osaVar.a + " is expired");
+        }
+        return z;
     }
 
-    @Override // nb4
-    public final void o0(float f, int i) {
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(String str, p2b p2bVar, x13 x13Var) {
+        r2b r2bVar;
+        int i;
+        String str2;
+        if (x13Var instanceof r2b) {
+            r2bVar = (r2b) x13Var;
+            int i2 = r2bVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                r2bVar.e = i2 - TLObject.FLAG_31;
+                Object obj = r2bVar.c;
+                t23 t23Var = t23.a;
+                i = r2bVar.e;
+                if (i != 0) {
+                    jmf.b(obj);
+                    if (q46.a(this.k, str)) {
+                        return nuc.a;
+                    }
+                    this.k = str;
+                    ks4 ks4Var = ks4.a;
+                    r2bVar.a = str;
+                    r2bVar.b = p2bVar;
+                    r2bVar.e = 1;
+                    obj = ks4Var.b(r2bVar);
+                    if (obj == t23Var) {
+                        return t23Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    p2bVar = r2bVar.b;
+                    str = r2bVar.a;
+                    jmf.b(obj);
+                }
+                for (r33 r33Var : ((Map) obj).values()) {
+                    fta ftaVar = new fta(str);
+                    r33Var.getClass();
+                    String str3 = "App Quality Sessions session changed: " + ftaVar;
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", str3, null);
+                    }
+                    bb7 bb7Var = r33Var.b;
+                    synchronized (bb7Var) {
+                        if (!Objects.equals((String) bb7Var.d, str)) {
+                            bb7.j0((am4) bb7Var.b, (String) bb7Var.c, str);
+                            bb7Var.d = str;
+                        }
+                    }
+                    int ordinal = p2bVar.ordinal();
+                    if (ordinal == 0) {
+                        str2 = "Notified " + eta.a + " of new session " + str;
+                    } else {
+                        if (ordinal != 1) {
+                            throw new su2();
+                        }
+                        str2 = "Notified " + eta.a + " of new fallback session " + str;
+                    }
+                    Log.d("FirebaseSessions", str2);
+                }
+                return nuc.a;
+            }
+        }
+        r2bVar = new r2b(this, x13Var);
+        Object obj2 = r2bVar.c;
+        t23 t23Var2 = t23.a;
+        i = r2bVar.e;
+        if (i != 0) {
+        }
+        while (r5.hasNext()) {
+        }
+        return nuc.a;
     }
 }

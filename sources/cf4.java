@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cf4 {
-    public long a;
-    public long b;
+public final class cf4 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    public cf4(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final String toString() {
-        return "Range{start=" + this.a + ", end=" + this.b + '}';
+    public cf4(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

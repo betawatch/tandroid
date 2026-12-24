@@ -1,23 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class p2e implements Runnable {
-    public final w7e a;
-    public final d6e b;
+import android.content.Context;
 
-    public p2e(w7e w7eVar, d6e d6eVar) {
-        this.a = w7eVar;
-        this.b = d6eVar;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p2e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l3e b;
+
+    public /* synthetic */ p2e(l3e l3eVar, byte b) {
+        this.a = b;
+        this.b = l3eVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        if (this.a.a == this) {
-            d6e d6eVar = this.b;
-            if (g3e.h.f(this.a, this, w7e.h(d6eVar))) {
-                w7e.j(this.a);
-            }
+        byte b = this.a;
+        l3e l3eVar = this.b;
+        switch (b) {
+            case 0:
+                e6b e6bVar = l3eVar.e;
+                v97 v97Var = (v97) e6bVar.c;
+                if (v97Var == null) {
+                    v97Var = v97.d((Context) e6bVar.b);
+                    e6bVar.c = v97Var;
+                }
+                v97Var.h(l3eVar);
+                break;
+            default:
+                l3eVar.n();
+                break;
         }
     }
 }

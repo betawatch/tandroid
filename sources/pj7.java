@@ -1,38 +1,45 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getWebBrowserSettings;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pj7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fk7 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class pj7 extends k81 {
-    public final /* synthetic */ pk7 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pj7(pk7 pk7Var) {
-        super(3600000);
-        this.e = pk7Var;
+    public /* synthetic */ pj7(fk7 fk7Var, byte b) {
+        this.a = b;
+        this.b = fk7Var;
     }
 
-    @Override // k81
-    public final void e(int i, Object obj, vpc vpcVar) {
-        en7.a0(i).a.b(new d33(i, vpcVar, (byte) 28));
-    }
-
-    @Override // k81
-    public final void f(int i, Object obj, long j, j81 j81Var) {
-        TLMethod_account_getWebBrowserSettings tLMethod_account_getWebBrowserSettings = new TLMethod_account_getWebBrowserSettings();
-        tLMethod_account_getWebBrowserSettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(tLMethod_account_getWebBrowserSettings, new tc((byte) 0), new ny4((Object) j81Var, (byte) 21));
-    }
-
-    @Override // k81
-    public final void g(int i, Object obj, Object obj2) {
-        en7.a0(i).a.b(new d33(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
-    }
-
-    @Override // k81
-    public final boolean j(Object obj) {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        fk7 fk7Var = this.b;
+        switch (b) {
+            case 0:
+                fk7Var.l();
+                break;
+            case 1:
+                fk7Var.getClass();
+                x8b.f(false);
+                x8b x8bVar = fk7Var.l0;
+                if (x8bVar != null) {
+                    x8bVar.b(fk7Var.I);
+                }
+                cn.g3(new pj7(fk7Var, b2));
+                break;
+            case 2:
+                x8b.f(false);
+                x8b x8bVar2 = fk7Var.l0;
+                if (x8bVar2 != null) {
+                    x8bVar2.b(fk7Var.I);
+                }
+                cn.g3(new pj7(fk7Var, (byte) 3));
+                break;
+            default:
+                fk7Var.k();
+                break;
+        }
     }
 }

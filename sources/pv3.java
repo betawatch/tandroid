@@ -1,214 +1,91 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pv3 implements dy3 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public long c;
-    public int d;
-    public int e;
-    public final Object f;
-    public Object g;
+public final class pv3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public pv3(List list) {
-        this.a = (byte) 0;
-        this.f = list;
-        this.g = new wec[list.size()];
-        this.c = -9223372036854775807L;
+    public pv3(String str) {
+        setName(str);
+        start();
     }
 
-    @Override // dy3
-    public final void b(m88 m88Var) {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                if (this.b) {
-                    if (this.d == 2) {
-                        if (m88Var.a() == 0) {
-                            z2 = false;
-                        } else {
-                            if (m88Var.A() != 32) {
-                                this.b = false;
-                            }
-                            this.d--;
-                            z2 = this.b;
-                        }
-                        if (!z2) {
-                        }
-                    }
-                    if (this.d == 1) {
-                        if (m88Var.a() == 0) {
-                            z = false;
-                        } else {
-                            if (m88Var.A() != 0) {
-                                this.b = false;
-                            }
-                            this.d--;
-                            z = this.b;
-                        }
-                        if (!z) {
-                        }
-                    }
-                    int i = m88Var.b;
-                    int a = m88Var.a();
-                    for (wec wecVar : (wec[]) this.g) {
-                        m88Var.N(i);
-                        wecVar.e(a, m88Var);
-                    }
-                    this.e += a;
-                    break;
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                this.a.removeCallbacks(runnable);
+                return;
+            }
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((ov3) this.c.get(size)).b == runnable) {
+                    this.c.remove(size);
                 }
-                break;
-            default:
-                m88 m88Var2 = (m88) this.f;
-                ((wec) this.g).getClass();
-                if (this.b) {
-                    int a2 = m88Var.a();
-                    int i2 = this.e;
-                    if (i2 < 10) {
-                        int min = Math.min(a2, 10 - i2);
-                        System.arraycopy(m88Var.a, m88Var.b, m88Var2.a, this.e, min);
-                        if (this.e + min == 10) {
-                            m88Var2.N(0);
-                            if (73 != m88Var2.A() || 68 != m88Var2.A() || 51 != m88Var2.A()) {
-                                rtd.f("Id3Reader", "Discarding invalid ID3 tag");
-                                this.b = false;
-                                break;
-                            } else {
-                                m88Var2.O(3);
-                                this.d = m88Var2.z() + 10;
-                            }
-                        }
-                    }
-                    int min2 = Math.min(a2, this.d - this.e);
-                    ((wec) this.g).e(min2, m88Var);
-                    this.e += min2;
-                    break;
-                }
-                break;
+            }
         }
     }
 
-    @Override // dy3
-    public final void d() {
-        switch (this.a) {
-            case 0:
-                this.b = false;
-                this.c = -9223372036854775807L;
-                break;
-            default:
-                this.b = false;
-                this.c = -9223372036854775807L;
-                break;
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
+    }
+
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                return this.a.postAtTime(runnable, max);
+            }
+            arrayList.add(new ov3(0, max, runnable));
+            return true;
         }
     }
 
-    @Override // dy3
-    public final void e() {
-        int i;
-        switch (this.a) {
-            case 0:
-                if (this.b) {
-                    vaf.p(this.c != -9223372036854775807L);
-                    for (wec wecVar : (wec[]) this.g) {
-                        wecVar.a(this.c, 1, this.e, 0, null);
-                    }
-                    this.b = false;
-                    break;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new nv3());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                ov3 ov3Var = (ov3) this.c.get(i);
+                boolean z = ov3Var.a;
+                if (!z) {
+                    handler.postAtTime(ov3Var.b, ov3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(ov3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, ov3Var.c);
                 }
-                break;
-            default:
-                ((wec) this.g).getClass();
-                if (this.b && (i = this.d) != 0 && this.e == i) {
-                    vaf.p(this.c != -9223372036854775807L);
-                    ((wec) this.g).a(this.c, 1, this.d, 0, null);
-                    this.b = false;
-                    break;
-                }
-                break;
+            }
+            this.c = null;
+            this.a = handler;
         }
-    }
-
-    @Override // dy3
-    public final void f() {
-        byte b = this.a;
-    }
-
-    @Override // dy3
-    public final void g(int i, long j) {
-        int i2 = i & 4;
-        switch (this.a) {
-            case 0:
-                if (i2 != 0) {
-                    this.b = true;
-                    this.c = j;
-                    this.e = 0;
-                    this.d = 2;
-                    break;
-                }
-                break;
-            default:
-                if (i2 != 0) {
-                    this.b = true;
-                    this.c = j;
-                    this.d = 0;
-                    this.e = 0;
-                    break;
-                }
-                break;
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
         }
-    }
-
-    @Override // dy3
-    public final void h(bb4 bb4Var, ljc ljcVar) {
-        switch (this.a) {
-            case 0:
-                wec[] wecVarArr = (wec[]) this.g;
-                for (int i = 0; i < wecVarArr.length; i++) {
-                    kjc kjcVar = (kjc) ((List) this.f).get(i);
-                    ljcVar.a();
-                    ljcVar.b();
-                    wec r0 = bb4Var.r0(ljcVar.d, 3);
-                    hs4 hs4Var = new hs4();
-                    ljcVar.b();
-                    hs4Var.a = ljcVar.e;
-                    hs4Var.r = yn7.n("video/mp2t");
-                    hs4Var.s = yn7.n("application/dvbsubs");
-                    hs4Var.v = Collections.singletonList(kjcVar.b);
-                    hs4Var.d = kjcVar.a;
-                    m0c.v(hs4Var, r0);
-                    wecVarArr[i] = r0;
-                }
-                break;
-            default:
-                ljcVar.a();
-                ljcVar.b();
-                wec r02 = bb4Var.r0(ljcVar.d, 5);
-                this.g = r02;
-                hs4 hs4Var2 = new hs4();
-                ljcVar.b();
-                hs4Var2.a = ljcVar.e;
-                hs4Var2.r = yn7.n("video/mp2t");
-                hs4Var2.s = yn7.n("application/id3");
-                m0c.v(hs4Var2, r02);
-                break;
-        }
-    }
-
-    private final void a() {
-    }
-
-    private final void c() {
-    }
-
-    public pv3() {
-        this.a = (byte) 1;
-        this.f = new m88(10);
-        this.c = -9223372036854775807L;
+        Looper.loop();
     }
 }

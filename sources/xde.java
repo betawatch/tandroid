@@ -1,27 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class xde extends c4 {
-    public static final Parcelable.Creator<xde> CREATOR = new u8e((byte) 22);
-    public final int a;
-    public final ConnectionConfiguration[] b;
-
-    public xde(int i, ConnectionConfiguration[] connectionConfigurationArr) {
-        this.a = i;
-        this.b = connectionConfigurationArr;
+public abstract class xde {
+    public boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.b != k2Var) {
+                return false;
+            }
+            t2Var.b = k2Var2;
+            return true;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.o(parcel, 3, this.b, i);
-        vcf.s(parcel, r);
+    public boolean b(t2 t2Var, Object obj, Object obj2) {
+        synchronized (t2Var) {
+            if (t2Var.a != obj) {
+                return false;
+            }
+            t2Var.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.c != s2Var) {
+                return false;
+            }
+            t2Var.c = s2Var2;
+            return true;
+        }
+    }
+
+    public k2 d(t2 t2Var) {
+        k2 k2Var;
+        k2 k2Var2 = k2.d;
+        synchronized (t2Var) {
+            k2Var = t2Var.b;
+            if (k2Var != k2Var2) {
+                t2Var.b = k2Var2;
+            }
+        }
+        return k2Var;
+    }
+
+    public s2 e(t2 t2Var) {
+        s2 s2Var;
+        s2 s2Var2 = s2.c;
+        synchronized (t2Var) {
+            s2Var = t2Var.c;
+            if (s2Var != s2Var2) {
+                t2Var.c = s2Var2;
+            }
+        }
+        return s2Var;
+    }
+
+    public void f(s2 s2Var, s2 s2Var2) {
+        s2Var.b = s2Var2;
+    }
+
+    public void g(s2 s2Var, Thread thread) {
+        s2Var.a = thread;
     }
 }

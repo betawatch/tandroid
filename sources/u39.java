@@ -1,13 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public interface u39 {
-    void a();
+import java.util.List;
 
-    void b(boolean z);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class u39 implements fra {
+    public final String a;
+    public final t39 b;
 
-    void c();
+    public u39(String str, t39 t39Var) {
+        t39Var.getClass();
+        this.a = str;
+        this.b = t39Var;
+    }
 
-    void d();
+    @Override // fra
+    public final String a() {
+        return this.a;
+    }
+
+    @Override // fra
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // fra
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // fra
+    public final fnf e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof u39)) {
+            return false;
+        }
+        u39 u39Var = (u39) obj;
+        return this.a.equals(u39Var.a) && q46.a(this.b, u39Var.b);
+    }
+
+    @Override // fra
+    public final int f() {
+        return 0;
+    }
+
+    @Override // fra
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // fra
+    public final List getAnnotations() {
+        return y94.a;
+    }
+
+    @Override // fra
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override // fra
+    public final fra i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // fra
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
+    }
 }

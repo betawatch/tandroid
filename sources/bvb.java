@@ -1,31 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class bvb implements mt4 {
+    public final /* synthetic */ svb a;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bvb extends fvb {
-    public int d;
-
-    @Override // fvb
-    public final int a(ovb ovbVar, hvb hvbVar, avb avbVar, int i, boolean z) {
-        return Math.max(0, this.a - avbVar.a(hvbVar, i));
+    public bvb(svb svbVar) {
+        this.a = svbVar;
     }
 
-    @Override // fvb
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    @Override // mt4
+    public final void setInvert(float f) {
+        svb svbVar = this.a;
+        cn.n3(svbVar.n, f > 0.5f);
+        cn.q3(svbVar.n, f > 0.5f);
     }
 
-    @Override // fvb
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
-    }
-
-    @Override // fvb
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    @Override // mt4
+    public final void invalidate() {
     }
 }

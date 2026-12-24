@@ -1,31 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gbc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sbc b;
-    public final /* synthetic */ long c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ gbc(sbc sbcVar, long j, byte b) {
-        this.a = b;
-        this.b = sbcVar;
-        this.c = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        sbc sbcVar = this.b;
-        switch (b) {
-            case 0:
-                sbcVar.c.put(j, 0);
-                sbcVar.getNotificationCenter().k(xw7.y5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                sbcVar.o(0, j, false);
-                break;
-        }
-    }
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public interface gbc {
+    void a(TLRPC.WallPaper wallPaper);
 }

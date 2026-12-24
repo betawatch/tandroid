@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qze implements m08 {
+public final class qze implements y68 {
     public static final qze a = new qze();
+    public static final jj4 b = new jj4("appId", y50.o(xyb.o(d1e.class, new wzd(1))));
+    public static final jj4 c = new jj4("appVersion", y50.o(xyb.o(d1e.class, new wzd(2))));
+    public static final jj4 d = new jj4("firebaseProjectId", y50.o(xyb.o(d1e.class, new wzd(3))));
+    public static final jj4 e = new jj4("mlSdkVersion", y50.o(xyb.o(d1e.class, new wzd(4))));
+    public static final jj4 f = new jj4("tfliteSchemaVersion", y50.o(xyb.o(d1e.class, new wzd(5))));
+    public static final jj4 g = new jj4("gcmSenderId", y50.o(xyb.o(d1e.class, new wzd(6))));
+    public static final jj4 h = new jj4("apiKey", y50.o(xyb.o(d1e.class, new wzd(7))));
+    public static final jj4 i = new jj4("languages", y50.o(xyb.o(d1e.class, new wzd(8))));
+    public static final jj4 j = new jj4("mlSdkInstanceId", y50.o(xyb.o(d1e.class, new wzd(9))));
+    public static final jj4 k = new jj4("isClearcutClient", y50.o(xyb.o(d1e.class, new wzd(10))));
+    public static final jj4 l = new jj4("isStandaloneMlkit", y50.o(xyb.o(d1e.class, new wzd(11))));
+    public static final jj4 m = new jj4("isJsonLogging", y50.o(xyb.o(d1e.class, new wzd(12))));
+    public static final jj4 n = new jj4("buildLevel", y50.o(xyb.o(d1e.class, new wzd(13))));
+    public static final jj4 o = new jj4("optionalModuleVersion", y50.o(xyb.o(d1e.class, new wzd(14))));
 
-    static {
-        m0c.y(m0c.q(q3e.class, new i2e(1)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // na4
+    public final void a(Object obj, Object obj2) {
+        plf plfVar = (plf) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, plfVar.a);
+        z68Var.a(c, plfVar.b);
+        z68Var.a(d, null);
+        z68Var.a(e, plfVar.c);
+        z68Var.a(f, plfVar.d);
+        z68Var.a(g, null);
+        z68Var.a(h, null);
+        z68Var.a(i, plfVar.e);
+        z68Var.a(j, plfVar.f);
+        z68Var.a(k, plfVar.g);
+        z68Var.a(l, plfVar.h);
+        z68Var.a(m, plfVar.i);
+        z68Var.a(n, plfVar.j);
+        z68Var.a(o, plfVar.k);
     }
 }

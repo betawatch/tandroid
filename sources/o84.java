@@ -1,57 +1,25 @@
 // default package
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class o84 extends MediaDataSource {
-    public long a;
-    public final /* synthetic */ t84 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class o84 implements Runnable {
+    public final /* synthetic */ p84 a;
 
-    public o84(t84 t84Var) {
-        this.b = t84Var;
+    public o84(p84 p84Var) {
+        this.a = p84Var;
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return -1L;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        t84 t84Var = this.b;
-        DataInputStream dataInputStream = t84Var.a;
-        if (i2 == 0) {
-            return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        String str = this.a.w;
+        j34 j34Var = new j34(this, str, (byte) 6);
+        if (u24.d(str)) {
+            imb.J3.c(hwc.w0, str, new ww1(linkedHashSet, j34Var, (byte) 20));
+        } else {
+            j34Var.run();
         }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        t84Var.b(j);
-                        this.a = j;
-                    }
-                }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = t84Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
-            }
-            this.a = -1L;
-            return -1;
-        }
-        return -1;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
     }
 }

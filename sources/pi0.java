@@ -1,50 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class pi0 extends c4 {
-    public static final Parcelable.Creator<pi0> CREATOR = new fkd((byte) 21);
-    public final boolean a;
-    public final byte[] b;
-    public final String c;
+public final class pi0 extends ri0 {
+    public final char[] e;
 
-    public pi0(boolean z, byte[] bArr, String str) {
-        if (z) {
-            saf.h(bArr);
-            saf.h(str);
+    public pi0(oi0 oi0Var) {
+        super(oi0Var, (Character) null);
+        this.e = new char[512];
+        char[] cArr = oi0Var.b;
+        alf.f(cArr.length == 16);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
         }
-        this.a = z;
-        this.b = bArr;
-        this.c = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ri0
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        alf.n(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        if (!(obj instanceof pi0)) {
-            return false;
-        }
-        pi0 pi0Var = (pi0) obj;
-        return this.a == pi0Var.a && Arrays.equals(this.b, pi0Var.b) && Objects.equals(this.c, pi0Var.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.c(parcel, 2, this.b);
-        vcf.l(parcel, 3, this.c);
-        vcf.s(parcel, r);
     }
 }

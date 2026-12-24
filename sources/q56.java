@@ -1,192 +1,55 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class q56 implements o44 {
-    public final /* synthetic */ y56 a;
+public final /* synthetic */ class q56 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ to9 h;
 
-    public q56(y56 y56Var) {
-        this.a = y56Var;
+    public /* synthetic */ q56(to9 to9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = to9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // o44
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // o44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // o44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // o44
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // o44
-    public final int f() {
-        return 0;
-    }
-
-    @Override // o44
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // o44
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // o44
-    public final boolean l() {
-        ox3 editText = ((hyb) this.a.t0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        h8c h8cVar;
+        byte b = this.a;
+        to9 to9Var = this.h;
+        switch (b) {
+            case 0:
+                a66 a66Var = ((v56) to9Var).c;
+                b4c.b(a66Var.getContext(), a66Var.a, -a66Var.Z1, this.b, this.c, this.d, this.e, this.f, a66Var.K0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((e99) to9Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                h8cVar = ((e) profileActivity).resourceProvider;
+                b4c.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, h8cVar);
+                break;
+            default:
+                a2b a2bVar = ((o0b) to9Var).f;
+                b4c.b(a2bVar.getContext(), a2bVar.k1.getCurrentAccount(), a2bVar.c1, this.b, this.c, this.d, this.e, this.f, a2bVar.u1);
+                break;
         }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // o44
-    public final void m(String str) {
-        hyb hybVar;
-        ox3 editText;
-        py3[] py3VarArr;
-        e74 e74Var = this.a.t0;
-        if (!(e74Var instanceof hyb) || (editText = (hybVar = (hyb) e74Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = sy3.m(str, hybVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (py3VarArr = (py3[]) ((Spanned) m).getSpans(0, m.length(), py3.class)) != null) {
-                for (py3 py3Var : py3VarArr) {
-                    py3Var.b = 0.85f;
-                }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // o44
-    public final void n() {
-        y56 y56Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, y56Var.s1, y56Var.getContext());
-        String M0 = wi6.M0(2131752024, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = wi6.M0(2131752025, null);
-        alertDialog$Builder.j(wi6.M0(2131752055, null), new c45(this, (byte) 20));
-        alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // o44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // o44
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        ox3 editText = ((hyb) this.a.t0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            spannableString.setSpan(document != null ? new bn(document, editText.getPaint().getFontMetricsInt()) : new bn(j, editText.getPaint().getFontMetricsInt()), 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // o44
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // o44
-    public final void p() {
-    }
-
-    @Override // o44
-    public final void t() {
-    }
-
-    @Override // o44
-    public final void v() {
-    }
-
-    @Override // o44
-    public final void g(djc djcVar) {
-    }
-
-    @Override // o44
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // o44
-    public final void j(int i) {
-    }
-
-    @Override // o44
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // o44
-    public final void r(int i) {
-    }
-
-    @Override // o44
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // o44
-    public final void y(long j) {
-    }
-
-    @Override // o44
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // o44
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // o44
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // o44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, bc7 bc7Var, boolean z, int i) {
     }
 }

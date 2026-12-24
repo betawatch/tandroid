@@ -1,71 +1,70 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import android.view.animation.Animation;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jf implements vd {
+public final class jf implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ jf(Activity activity, byte b) {
+    public /* synthetic */ jf(Object obj, byte b) {
         this.a = b;
-        this.b = activity;
+        this.b = obj;
     }
 
-    @Override // vd
-    public final void u(de deVar, int i) {
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
         byte b = this.a;
-        Activity activity = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
+                ((lf) obj).r1.setAlpha(0.0f);
+                break;
             case 1:
-                try {
-                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent2);
-                    break;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent3);
-                    break;
-                } catch (Exception e3) {
-                    zf4.g(e3, true);
-                    return;
-                }
-            case 3:
-                try {
-                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent4);
-                    break;
-                } catch (Exception e4) {
-                    zf4.g(e4, true);
-                    return;
-                }
+                ((fv4) obj).f.post(new dp4(this, (byte) 10));
+                break;
             default:
-                Intent intent5 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                intent5.setData(Uri.fromParts("package", activity.getPackageName(), null));
-                activity.startActivity(intent5);
+                g97 g97Var = ((e97) obj).x;
+                g97Var.S = false;
+                g97Var.o();
                 break;
         }
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                fv4 fv4Var = (fv4) obj;
+                fv4Var.i.setEnabled(false);
+                fv4Var.g.setVisibility(0);
+                fv4Var.h.setVisibility(0);
+                break;
+            default:
+                ((e97) obj).x.S = true;
+                break;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

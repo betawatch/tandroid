@@ -1,36 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class o5f extends gle {
-    private static final o5f zzb;
-    private int zzd;
-    private int zze;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import android.security.keystore.KeyGenParameterSpec;
+import android.util.Log;
+import java.io.IOException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Signature;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.Mac;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
 
-    static {
-        o5f o5fVar = new o5f();
-        zzb = o5fVar;
-        gle.k(o5f.class, o5fVar);
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class o5f {
+    public static cm0 a() {
+        try {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            KeyGenParameterSpec.Builder b = j93.b("androidxBiometric", 3);
+            j93.d(b);
+            j93.e(b);
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            j93.c(keyGenerator, j93.a(b));
+            keyGenerator.generateKey();
+            SecretKey secretKey = (SecretKey) keyStore.getKey("androidxBiometric", null);
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            cipher.init(1, secretKey);
+            return new cm0(cipher);
+        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
+            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+            return null;
+        }
     }
 
-    @Override // gle
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static BiometricPrompt.CryptoObject b(cm0 cm0Var) {
+        IdentityCredential identityCredential;
+        if (cm0Var == null) {
+            return null;
         }
-        if (i2 == 2) {
-            return new xte(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", bae.g});
+        Cipher cipher = cm0Var.b;
+        if (cipher != null) {
+            return k93.b(cipher);
         }
-        if (i2 == 3) {
-            return new o5f();
+        Signature signature = cm0Var.a;
+        if (signature != null) {
+            return k93.a(signature);
         }
-        if (i2 == 4) {
-            return new h8e(zzb);
+        Mac mac = cm0Var.c;
+        if (mac != null) {
+            return k93.c(mac);
         }
-        if (i2 == 5) {
-            return zzb;
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = cm0Var.d) == null) {
+            return null;
         }
-        throw null;
+        return l93.a(identityCredential);
     }
 }

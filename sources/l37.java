@@ -1,170 +1,112 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tlgen.TLMethod_messages_getEmojiKeywords;
+import org.telegram.tlgen.TLMethod_messages_getEmojiKeywordsDifference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class l37 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l37 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x57 b;
+    public final /* synthetic */ String c;
 
-    public l37(Context context, gm3 gm3Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context == null) {
-            vi6.i("context must not be null");
-            throw null;
-        }
-        this.a = context;
-        if (gm3Var == null) {
-            this.d = new gm3((Object) new ComponentName(context, getClass()), (byte) 21);
-        } else {
-            this.d = gm3Var;
-        }
+    public /* synthetic */ l37(x57 x57Var, String str, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = str;
     }
 
-    public j37 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        vi6.i("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract k37 d(String str);
-
-    public k37 e(String str, String str2) {
-        if (str == null) {
-            vi6.i("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return d(str);
-        }
-        vi6.i("routeGroupId cannot be null");
-        return null;
-    }
-
-    public abstract void f(q27 q27Var);
-
-    public final void g(ds4 ds4Var) {
-        u37.b();
-        if (((ds4) this.n) != ds4Var) {
-            this.n = ds4Var;
-            if (this.c) {
-                return;
-            }
-            this.c = true;
-            ((d1) this.e).sendEmptyMessage(1);
-        }
-    }
-
-    public final void h(q27 q27Var) {
-        u37.b();
-        if (Objects.equals((q27) this.h, q27Var)) {
-            return;
-        }
-        this.h = q27Var;
-        if (this.b) {
-            return;
-        }
-        this.b = true;
-        ((d1) this.e).sendEmptyMessage(2);
-    }
-
-    public abstract Object i(xv3 xv3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        return m() != null;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
-            }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
-            }
-        }
-    }
-
-    public final Object m() {
-        xv3 xv3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                xv3Var = xv3.c(this.a, xv3.c, (String) this.f);
-            } catch (uv3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        TLMethod_messages_getEmojiKeywordsDifference tLMethod_messages_getEmojiKeywordsDifference;
+        byte b = this.a;
+        String str = this.c;
+        x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                x57 x57Var2 = this.b;
+                String str2 = this.c;
+                String str3 = null;
                 try {
-                    xv3Var = xv3.c(this.a, xv3.b, concat);
-                } catch (uv3 e) {
-                    q5f.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                    SQLiteCursor queryFinalized = x57Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
+                    if (queryFinalized.next()) {
+                        str3 = queryFinalized.stringValue(0);
+                        i = queryFinalized.intValue(1);
+                        try {
+                            queryFinalized.longValue(2);
+                        } catch (Exception e) {
+                            e = e;
+                            tk4.g(e, true);
+                            String str4 = str3;
+                            i2 = i;
+                            boolean z = g41.a;
+                            if (i2 != -1) {
+                            }
+                            x57Var2.getConnectionsManager().sendRequest(tLMethod_messages_getEmojiKeywordsDifference, new gj((Object) x57Var2, i2, (Object) str4, (Object) str2, (byte) 5));
+                            return;
                         }
-                        String str2 = (String) this.h;
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
+                    } else {
+                        i = -1;
                     }
-                    xv3Var = null;
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    i = -1;
                 }
-            }
-            if (xv3Var != null) {
+                String str42 = str3;
+                i2 = i;
+                boolean z2 = g41.a;
+                if (i2 != -1) {
+                    TLMethod_messages_getEmojiKeywords tLMethod_messages_getEmojiKeywords = new TLMethod_messages_getEmojiKeywords();
+                    tLMethod_messages_getEmojiKeywords.lang_code = str2;
+                    tLMethod_messages_getEmojiKeywordsDifference = tLMethod_messages_getEmojiKeywords;
+                } else {
+                    TLMethod_messages_getEmojiKeywordsDifference tLMethod_messages_getEmojiKeywordsDifference2 = new TLMethod_messages_getEmojiKeywordsDifference();
+                    tLMethod_messages_getEmojiKeywordsDifference2.lang_code = str2;
+                    tLMethod_messages_getEmojiKeywordsDifference2.from_version = i2;
+                    tLMethod_messages_getEmojiKeywordsDifference = tLMethod_messages_getEmojiKeywordsDifference2;
+                }
+                x57Var2.getConnectionsManager().sendRequest(tLMethod_messages_getEmojiKeywordsDifference, new gj((Object) x57Var2, i2, (Object) str42, (Object) str2, (byte) 5));
+            case 1:
                 try {
-                    this.n = i(xv3Var, this.a);
-                } catch (RemoteException | uv3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                    SQLitePreparedStatement executeFast = x57Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    executeFast.dispose();
+                    cn.g3(new l37(x57Var, str, (byte) 3));
+                    break;
+                } catch (Exception e3) {
+                    tk4.g(e3, true);
+                    return;
                 }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (z) {
-                if (obj2 != null) {
-                    Log.w((String) this.e, "Native handle is now available.");
-                }
-            } else if (obj2 == null) {
-                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                this.c = true;
-            }
-            return this.n;
+            case 2:
+                x57Var.F1.remove(str);
+                x57Var.G1.add(str);
+                x57Var.getNotificationCenter().k(j38.r3, new Object[0]);
+                break;
+            case 3:
+                x57Var.F1.remove(str);
+                x57Var.G1.add(str);
+                x57Var.P(new String[]{str}, false);
+                x57Var.getNotificationCenter().k(j38.r3, new Object[0]);
+                break;
+            case 4:
+                x57Var.F1.remove(str);
+                x57Var.getNotificationCenter().k(j38.M2, str);
+                break;
+            default:
+                x57Var.W.remove(str);
+                break;
         }
-    }
-
-    public l37(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
     }
 }

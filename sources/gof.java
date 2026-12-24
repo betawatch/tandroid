@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gof implements b48 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vb4[] b;
+public final class gof implements y68 {
+    public static final gof a = new gof();
 
-    public /* synthetic */ gof(vb4[] vb4VarArr, byte b) {
-        this.a = b;
-        this.b = vb4VarArr;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    @Override // b48
-    public final vb4[] a() {
-        byte b = this.a;
-        vb4[] vb4VarArr = this.b;
-        switch (b) {
-            case 0:
-                vb4[] vb4VarArr2 = c48.a;
-                break;
-            default:
-                vb4[] vb4VarArr3 = c48.a;
-                break;
+    @Override // na4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return vb4VarArr;
+        throw null;
     }
 }

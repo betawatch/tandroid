@@ -1,192 +1,52 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class m72 extends kn8 {
-    public ArrayList a = new ArrayList();
-    public final /* synthetic */ p72 b;
+public final /* synthetic */ class m72 implements dyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t72 b;
 
-    public m72(p72 p72Var) {
-        this.b = p72Var;
+    public /* synthetic */ m72(t72 t72Var, byte b) {
+        this.a = b;
+        this.b = t72Var;
     }
 
-    @Override // kn8, qn8
-    public final void C() {
-        p72 p72Var = this.b;
-        p72Var.c();
-        p72Var.i(p72Var.Q.e0, false);
-    }
-
-    @Override // kn8, qn8
-    public final int D(int i, fsc fscVar) {
-        if (i < 0 || i >= this.a.size()) {
-            return -1;
-        }
-        Integer valueOf = Integer.valueOf(((xv6) this.a.get(i)).C);
-        p72 p72Var = this.b;
-        int indexOf = p72Var.h.indexOf(valueOf);
-        ArrayList arrayList = p72Var.h;
-        if (indexOf < 0) {
-            arrayList.add(valueOf);
-            p72Var.c();
-            return p72Var.h.size() - 1;
-        }
-        if (arrayList.size() <= 1) {
-            return -1;
-        }
-        p72Var.h.remove(indexOf);
-        p72Var.c();
-        return indexOf;
-    }
-
-    @Override // kn8, qn8
-    public final int G() {
-        return this.b.h.size();
-    }
-
-    @Override // kn8, qn8
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        xv6 xv6Var;
-        ArrayList arrayList;
-        p72 p72Var = this.b;
-        q72 q72Var = p72Var.Q;
-        ArrayList arrayList2 = p72Var.b;
-        if (i >= 0 && i < this.a.size() && w(i) && (xv6Var = (xv6) this.a.get(i)) != null) {
-            int size = arrayList2.size();
-            o72 o72Var = null;
-            n72 n72Var = null;
-            for (int i2 = 0; i2 < size; i2++) {
-                o72Var = (o72) arrayList2.get(i2);
-                if (o72Var != null && (arrayList = o72Var.h) != null) {
-                    int size2 = arrayList.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= size2) {
-                            break;
-                        }
-                        n72 n72Var2 = (n72) arrayList.get(i3);
-                        if (n72Var2 != null && n72Var2.b == xv6Var && n72Var2.k > 0.5d) {
-                            n72Var = (n72) arrayList.get(i3);
-                            break;
-                        }
-                        i3++;
+    @Override // dyc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        t72 t72Var = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = t72Var.N;
+                if (!t72Var.c0) {
+                    t72Var.a0 = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        t72Var.b0 = true;
                     }
-                    if (n72Var != null) {
-                        break;
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        t72Var.V = walletuseraddress.address;
+                        t72Var.W = walletuseraddress.public_key;
                     }
+                    t72Var.P.a(t72Var.V, user);
+                    t72Var.x0();
+                    t72Var.m0();
+                    break;
                 }
-            }
-            if (o72Var != null && n72Var != null) {
-                rn8 rn8Var = new rn8();
-                int[] iArr = new int[2];
-                p72Var.getLocationInWindow(iArr);
-                rn8Var.b = iArr[0];
-                rn8Var.c = iArr[1] + ((int) o72Var.a);
-                rn8Var.k = 1.0f;
-                rn8Var.d = p72Var;
-                ImageReceiver imageReceiver = n72Var.c;
-                rn8Var.a = imageReceiver;
-                rn8Var.e = imageReceiver.o();
-                rn8Var.h = new int[]{(int) r7.left, (int) r7.top, (int) r7.right, (int) r7.bottom};
-                RectF rectF = n72Var.q;
-                rn8Var.j = (int) (-p72Var.getY());
-                rn8Var.i = p72Var.getHeight() - ((int) (((-p72Var.getY()) + q72Var.K.getHeight()) - q72Var.d.h0()));
-                return rn8Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // kn8, qn8
-    public final int R(Object obj) {
-        int indexOf;
-        Integer valueOf = Integer.valueOf(((xv6) obj).C);
-        p72 p72Var = this.b;
-        if (p72Var.h.size() <= 1 || (indexOf = p72Var.h.indexOf(valueOf)) < 0) {
-            return -1;
-        }
-        p72Var.h.remove(indexOf);
-        p72Var.c();
-        return indexOf;
-    }
-
-    @Override // kn8, qn8
-    public final int S(int i) {
-        xv6 xv6Var;
-        if (i < 0 || i >= this.a.size() || (xv6Var = (xv6) this.a.get(i)) == null) {
-            return -1;
-        }
-        return this.b.h.indexOf(Integer.valueOf(xv6Var.C));
-    }
-
-    @Override // kn8, qn8
-    public final void X(int i) {
-        xv6 xv6Var;
-        ArrayList arrayList;
-        boolean z;
-        p72 p72Var = this.b;
-        ArrayList arrayList2 = p72Var.b;
-        if (i < 0 || i >= this.a.size() || (xv6Var = (xv6) this.a.get(i)) == null) {
-            return;
-        }
-        int i2 = xv6Var.C;
-        p72Var.invalidate();
-        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            o72 o72Var = (o72) arrayList2.get(i3);
-            if (o72Var != null && (arrayList = o72Var.h) != null) {
-                for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                    n72 n72Var = (n72) arrayList.get(i4);
-                    if (n72Var != null && n72Var.b.C == i2) {
-                        n72Var.f(xv6Var);
-                    }
+                break;
+            default:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (!t72Var.c0 && wallettransaction != null) {
+                    t72Var.v0 = wallettransaction.fee;
+                    t72Var.y0();
+                    break;
                 }
-                k72 k72Var = o72Var.k;
-                if (k72Var == null || ((ArrayList) k72Var.f) == null) {
-                    z = false;
-                } else {
-                    z = false;
-                    for (int i5 = 0; i5 < ((ArrayList) o72Var.k.f).size(); i5++) {
-                        if (((xv6) ((ArrayList) o72Var.k.f).get(i5)).C == i2) {
-                            ((ArrayList) o72Var.k.f).set(i5, xv6Var);
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    o72Var.b(o72Var.k, true);
-                }
-            }
+                break;
         }
-        p72Var.g();
-        p72Var.invalidate();
-    }
-
-    @Override // kn8, qn8
-    public final ArrayList d() {
-        return this.b.h;
-    }
-
-    @Override // kn8, qn8
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // kn8, qn8
-    public final HashMap u() {
-        return this.b.d;
-    }
-
-    @Override // kn8, qn8
-    public final boolean w(int i) {
-        if (i < 0 || i >= this.a.size()) {
-            return false;
-        }
-        return this.b.h.contains(Integer.valueOf(((xv6) this.a.get(i)).C));
     }
 }

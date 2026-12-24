@@ -1,32 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pf2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xf2 b;
-    public final /* synthetic */ long c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ pf2(xf2 xf2Var, long j, byte b) {
-        this.a = b;
-        this.b = xf2Var;
-        this.c = j;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pf2 implements gt4 {
+    public final /* synthetic */ eg2 a;
+
+    public /* synthetic */ pf2(eg2 eg2Var) {
+        this.a = eg2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        xf2 xf2Var = this.b;
-        switch (b) {
-            case 0:
-                xf2Var.n = j;
-                xf2Var.r = true;
-                xf2Var.d0();
-                break;
-            default:
-                xf2Var.i0(j);
-                break;
+    @Override // gt4
+    public final boolean run() {
+        TLRPC.Message message;
+        sp5 sp5Var;
+        eg2 eg2Var = this.a;
+        fi7 fi7Var = eg2Var.W5;
+        if (fi7Var == null || (message = fi7Var.k) == null) {
+            return false;
         }
+        if (fi7Var.D != 29 || ((sp5Var = eg2Var.d6) != null && sp5Var.i)) {
+            return (message.noforwards && !fi7.o3(message)) || eg2Var.W5.e5() || eg2Var.W5.H2();
+        }
+        return true;
     }
 }

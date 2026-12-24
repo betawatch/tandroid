@@ -1,106 +1,38 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class sj extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
+public final class sj implements TextWatcher {
+    public final /* synthetic */ short a;
+    public final /* synthetic */ NumberTextView b;
 
-    public /* synthetic */ sj(byte b) {
-        this.a = b;
+    /* JADX WARN: Multi-variable type inference failed */
+    public sj(int i, NumberTextView numberTextView) {
+        this.a = i;
+        this.b = numberTextView;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), bm.M(6.0f) + view.getMeasuredHeight(), bm.M(6.0f));
-                break;
-            case 1:
-                outline.setRoundRect(0, 0, view.getWidth(), bm.M(29.0f) + view.getHeight(), bm.M(29.0f));
-                break;
-            case 2:
-                int i = bm.u;
-                outline.setOval(0, 0, i, i);
-                break;
-            case 3:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(18.0f));
-                break;
-            case 4:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(4.0f));
-                break;
-            case 5:
-                outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                break;
-            case 6:
-                outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                break;
-            case 7:
-                outline.setRoundRect(bm.M(1.0f), bm.M(1.0f), view.getMeasuredWidth() - bm.M(1.0f), view.getMeasuredHeight() - bm.M(1.0f), bm.M(6.0f));
-                break;
-            case 8:
-                outline.setOval(0, 0, bm.M(56.0f), bm.M(56.0f));
-                break;
-            case 9:
-                outline.setOval(0, 0, bm.M(56.0f), bm.M(56.0f));
-                break;
-            case 10:
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(R.id.parent_tag);
-                if (imageReceiver != null) {
-                    int[] y = imageReceiver.y();
-                    int i2 = 0;
-                    for (int i3 = 0; i3 < 4; i3++) {
-                        i2 = Math.max(i2, y[i3]);
-                    }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i2);
-                    break;
-                } else {
-                    int i4 = bm.u;
-                    outline.setOval(0, 0, i4, i4);
-                    break;
-                }
-            case 11:
-                float M = bm.M(12.0f);
-                outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
-                break;
-            case 12:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.M(12.0f));
-                break;
-            case 13:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(22.0f));
-                break;
-            case 14:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(22.0f));
-                break;
-            case 15:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(22.0f));
-                break;
-            case 16:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(22.0f));
-                break;
-            case 17:
-                outline.setRoundRect(0, bm.M(50.0f), view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
-                break;
-            case 18:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.M(6.0f));
-                break;
-            case 19:
-                outline.setRoundRect(0, 0, bm.M(24.0f) + view.getWidth(), view.getHeight(), bm.M(24.0f));
-                break;
-            case 20:
-                outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                break;
-            case 21:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Math.min(view.getWidth(), view.getHeight()) / 2.0f);
-                break;
-            default:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / view.getScaleX()) * bm.M(4.0f));
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
+        NumberTextView numberTextView = this.b;
+        if (codePointCount >= 30) {
+            cn.V3(numberTextView, false);
+        } else {
+            numberTextView.a(codePointCount, numberTextView.getVisibility() == 0);
+            cn.V3(numberTextView, true);
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

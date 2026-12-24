@@ -1,124 +1,38 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.BadParcelableException;
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zhe extends Binder implements IInterface {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TaskCompletionSource b;
+public final class zhe extends sue {
+    private static final zhe zzb;
+    private int zzd;
+    private dje zze;
+    private dje zzf;
+    private int zzg;
 
-    public zhe(TaskCompletionSource taskCompletionSource, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
-                break;
-            default:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
-                break;
+    static {
+        zhe zheVar = new zhe();
+        zzb = zheVar;
+        sue.k(zhe.class, zheVar);
+    }
+
+    @Override // sue
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0051, code lost:
-    
-        if (super.onTransact(r7, r8, r9, r10) != false) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00b9, code lost:
-    
-        if (super.onTransact(r7, r8, r9, r10) != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0013, code lost:
-    
-        if (super.onTransact(r7, r8, r9, r10) != false) goto L7;
-     */
-    @Override // android.os.Binder
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
-            case 0:
-                if (i > 16777215) {
-                    break;
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    return false;
-                }
-                Parcelable.Creator<Status> creator = Status.CREATOR;
-                int i3 = szd.a;
-                Status createFromParcel = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
-                PendingIntent pendingIntent = (PendingIntent) (parcel.readInt() != 0 ? (Parcelable) PendingIntent.CREATOR.createFromParcel(parcel) : null);
-                int dataAvail = parcel.dataAvail();
-                if (dataAvail > 0) {
-                    throw new BadParcelableException(nu9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
-                }
-                oef.a(createFromParcel, pendingIntent, this.b);
-                return true;
-            case 1:
-                if (i > 16777215) {
-                    break;
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    return false;
-                }
-                Parcelable.Creator<Status> creator2 = Status.CREATOR;
-                int i4 = qzd.a;
-                Status createFromParcel2 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
-                String readString = parcel.readString();
-                int dataAvail2 = parcel.dataAvail();
-                if (dataAvail2 <= 0) {
-                    oef.a(createFromParcel2, readString, this.b);
-                    return true;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(dataAvail2).length() + 45);
-                sb.append("Parcel data not fully consumed, unread size: ");
-                sb.append(dataAvail2);
-                throw new BadParcelableException(sb.toString());
-            default:
-                if (i > 16777215) {
-                    break;
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    return false;
-                }
-                Parcelable.Creator<Status> creator3 = Status.CREATOR;
-                int i5 = p0e.a;
-                Status createFromParcel3 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
-                int dataAvail3 = parcel.dataAvail();
-                if (dataAvail3 > 0) {
-                    throw new BadParcelableException(nu9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
-                }
-                oef.a(createFromParcel3, null, this.b);
-                return true;
+        if (i2 == 2) {
+            return new j3f(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", oje.b});
         }
-    }
-
-    public zhe(ne4 ne4Var, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 1;
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
+        if (i2 == 3) {
+            return new zhe();
+        }
+        if (i2 == 4) {
+            return new uhe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

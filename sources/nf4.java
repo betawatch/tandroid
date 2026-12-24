@@ -1,39 +1,42 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uf4 b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class nf4 extends i6b {
+    public final /* synthetic */ byte a0;
 
-    public /* synthetic */ nf4(uf4 uf4Var, byte b) {
-        this.a = b;
-        this.b = uf4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nf4(Context context, hx5 hx5Var, byte b) {
+        super(context, hx5Var);
+        this.a0 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uf4 uf4Var = this.b;
-        switch (b) {
+    @Override // i6b
+    public final boolean H() {
+        switch (this.a0) {
             case 0:
-                wf4[] wf4VarArr = uf4Var.c;
-                wf4[] wf4VarArr2 = uf4Var.b;
-                for (int i = 0; i < wf4VarArr2.length; i++) {
-                    if (((ArrayList) wf4VarArr2[i].d).size() > 0 || ((ArrayList) wf4VarArr[i].d).size() > 0) {
-                        zf4.b("download queue: dc" + (i + 1) + " account=" + uf4Var.currentAccount + " small_operations=" + ((ArrayList) wf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) wf4VarArr[i].d).size());
-                    }
-                }
-                if (l21.a) {
-                    uf4.K.a(uf4Var.I);
-                    uf4.K.c(uf4Var.I, 10000L);
-                    break;
-                }
+            case 1:
+                return false;
+            default:
+                return super.H();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a0) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
                 break;
             default:
-                uf4Var.getNotificationCenter().k(xw7.j5, new Object[0]);
+                super.onMeasure(i, i2);
                 break;
         }
     }

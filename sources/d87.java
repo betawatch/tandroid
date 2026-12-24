@@ -1,172 +1,171 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import androidx.mediarouter.app.OverlayListView;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class d87 extends FrameLayout {
-    public final ad0 a;
-    public final mf0 b;
-    public final xxa c;
-    public final xxa d;
-    public TLRPC.TL_chatInviteImporter e;
-    public boolean f;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class d87 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ l87 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d87(Context context, final c87 c87Var, boolean z) {
-        super(context);
+    public d87(l87 l87Var, boolean z) {
+        this.b = l87Var;
+        this.a = z;
+    }
+
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
         int i;
-        float f;
-        this.a = new ad0((k0c) null);
-        mf0 mf0Var = new mf0(getContext());
-        this.b = mf0Var;
-        xxa xxaVar = new xxa(getContext());
-        this.c = xxaVar;
-        xxa xxaVar2 = new xxa(getContext());
-        this.d = xxaVar2;
-        mf0Var.setRoundRadius(bm.M(23.0f));
-        addView(mf0Var, o6f.d(46, 46.0f, wi6.a0 ? 5 : 3, 12.0f, 8.0f, 12.0f, 0.0f));
-        xxaVar.setGravity(wi6.a0 ? 5 : 3);
-        final byte b = 1;
-        xxaVar.setMaxLines(1);
-        r1c.W(xxaVar, p0c.A6, null);
-        xxaVar.setTextSize(17);
-        xxaVar.setTypeface(bm.o());
-        boolean z2 = wi6.a0;
-        addView(xxaVar, o6f.d(-1, -2.0f, 48, z2 ? 12.0f : 74.0f, 12.0f, z2 ? 74.0f : 12.0f, 0.0f));
-        xxaVar2.setGravity(wi6.a0 ? 5 : 3);
-        xxaVar2.setMaxLines(1);
-        r1c.W(xxaVar2, p0c.s6, null);
-        xxaVar2.setTextSize(14);
-        boolean z3 = wi6.a0;
-        addView(xxaVar2, o6f.d(-1, -2.0f, 48, z3 ? 12.0f : 74.0f, 36.0f, z3 ? 74.0f : 12.0f, 0.0f));
-        int M = bm.M(17.0f);
-        TextView textView = new TextView(getContext());
-        Object[] objArr = 0;
-        textView.setBackground(g0c.f(p0c.xi, 16.0f));
-        textView.setGravity((wi6.a0 ? 5 : 3) | 16);
-        textView.setMaxLines(1);
-        textView.setPadding(M, 0, M, 0);
-        textView.setText(wi6.M0(z ? 2131754371 : 2131754366, null));
-        r1c.X(textView, p0c.Bi, null);
-        textView.setTextSize(14.0f);
-        textView.setTypeface(bm.o());
-        final Object[] objArr2 = objArr == true ? 1 : 0;
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: b87
-            public final /* synthetic */ d87 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = objArr2;
-                c87 c87Var2 = c87Var;
-                d87 d87Var = this.b;
-                switch (b2) {
-                    case 0:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = d87Var.e;
-                        if (tL_chatInviteImporter != null) {
-                            ((p87) c87Var2).d(tL_chatInviteImporter, true);
-                            break;
-                        }
-                        break;
-                    default:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = d87Var.e;
-                        if (tL_chatInviteImporter2 != null) {
-                            ((p87) c87Var2).d(tL_chatInviteImporter2, false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        boolean z4 = wi6.a0;
-        if (z4) {
-            i = 5;
-            f = 0.0f;
+        HashMap hashMap;
+        HashMap hashMap2;
+        Bitmap bitmap;
+        l87 l87Var = this.b;
+        l87Var.N.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        if (l87Var.z0) {
+            l87Var.A0 = true;
+            return;
+        }
+        t97 t97Var = l87Var.r;
+        int i2 = l87Var.U.getLayoutParams().height;
+        l87.o(-1, l87Var.U);
+        l87Var.u(l87Var.h());
+        View decorView = l87Var.getWindow().getDecorView();
+        decorView.measure(View.MeasureSpec.makeMeasureSpec(l87Var.getWindow().getAttributes().width, TLObject.FLAG_30), 0);
+        l87.o(i2, l87Var.U);
+        if (!(l87Var.O.getDrawable() instanceof BitmapDrawable) || (bitmap = ((BitmapDrawable) l87Var.O.getDrawable()).getBitmap()) == null) {
+            i = 0;
         } else {
-            i = 3;
-            f = 73.0f;
+            i = l87Var.k(bitmap.getWidth(), bitmap.getHeight());
+            l87Var.O.setScaleType(bitmap.getWidth() >= bitmap.getHeight() ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.FIT_CENTER);
         }
-        addView(textView, o6f.d(-2, 32.0f, i, f, 62.0f, z4 ? 73.0f : 0.0f, 0.0f));
-        float e = vu8.e(textView, textView.getPaint()) + (M << 1);
-        TextView textView2 = new TextView(getContext());
-        int M2 = bm.M(16.0f);
-        textView2.setBackground(p0c.h0(M2, M2, M2, M2, 0, p0c.v0(null, p0c.c6, false), -16777216));
-        textView2.setGravity((wi6.a0 ? 5 : 3) | 16);
-        textView2.setMaxLines(1);
-        textView2.setPadding(M, 0, M, 0);
-        textView2.setText(wi6.M0(2131751325, null));
-        r1c.X(textView2, p0c.h6, null);
-        textView2.setTextSize(14.0f);
-        textView2.setTypeface(bm.o());
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: b87
-            public final /* synthetic */ d87 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = b;
-                c87 c87Var2 = c87Var;
-                d87 d87Var = this.b;
-                switch (b2) {
-                    case 0:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = d87Var.e;
-                        if (tL_chatInviteImporter != null) {
-                            ((p87) c87Var2).d(tL_chatInviteImporter, true);
-                            break;
-                        }
-                        break;
-                    default:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = d87Var.e;
-                        if (tL_chatInviteImporter2 != null) {
-                            ((p87) c87Var2).d(tL_chatInviteImporter2, false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, bm.M(32.0f), wi6.a0 ? 5 : 3);
-        layoutParams.topMargin = bm.M(62.0f);
-        layoutParams.leftMargin = wi6.a0 ? 0 : (int) (bm.M(79.0f) + e);
-        layoutParams.rightMargin = wi6.a0 ? (int) (e + bm.M(79.0f)) : 0;
-        addView(textView2, layoutParams);
-    }
-
-    public mf0 getAvatarImageView() {
-        return this.b;
-    }
-
-    public TLRPC.TL_chatInviteImporter getImporter() {
-        return this.e;
-    }
-
-    public String getStatus() {
-        return this.d.getText().toString();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.f) {
-            canvas.drawLine(wi6.a0 ? 0.0f : bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(72.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
+        int l = l87Var.l(l87Var.h());
+        int size = l87Var.a0.size();
+        int size2 = l87Var.n() ? DesugarCollections.unmodifiableList(t97Var.v).size() * l87Var.i0 : 0;
+        if (size > 0) {
+            size2 += l87Var.k0;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(107.0f), TLObject.FLAG_30));
+        int min = Math.min(size2, l87Var.j0);
+        if (!l87Var.y0) {
+            min = 0;
+        }
+        int max = Math.max(i, min) + l;
+        Rect rect = new Rect();
+        decorView.getWindowVisibleDisplayFrame(rect);
+        int height = rect.height() - (l87Var.M.getMeasuredHeight() - l87Var.N.getMeasuredHeight());
+        if (i <= 0 || max > height) {
+            if (l87Var.U.getMeasuredHeight() + l87Var.Y.getLayoutParams().height >= l87Var.N.getMeasuredHeight()) {
+                l87Var.O.setVisibility(8);
+            }
+            max = min + l;
+            i = 0;
+        } else {
+            l87Var.O.setVisibility(0);
+            l87.o(i, l87Var.O);
+        }
+        if (!l87Var.h() || max > height) {
+            l87Var.V.setVisibility(8);
+        } else {
+            l87Var.V.setVisibility(0);
+        }
+        l87Var.u(l87Var.V.getVisibility() == 0);
+        int l2 = l87Var.l(l87Var.V.getVisibility() == 0);
+        int max2 = Math.max(i, min) + l2;
+        if (max2 > height) {
+            min -= max2 - height;
+        } else {
+            height = max2;
+        }
+        l87Var.U.clearAnimation();
+        l87Var.Y.clearAnimation();
+        l87Var.N.clearAnimation();
+        LinearLayout linearLayout = l87Var.U;
+        boolean z = this.a;
+        if (z) {
+            l87Var.f(l2, linearLayout);
+            l87Var.f(min, l87Var.Y);
+            l87Var.f(height, l87Var.N);
+        } else {
+            l87.o(l2, linearLayout);
+            l87.o(min, l87Var.Y);
+            l87.o(height, l87Var.N);
+        }
+        l87.o(rect.height(), l87Var.L);
+        List unmodifiableList = DesugarCollections.unmodifiableList(t97Var.v);
+        boolean isEmpty = unmodifiableList.isEmpty();
+        ArrayList arrayList = l87Var.a0;
+        if (isEmpty) {
+            arrayList.clear();
+            l87Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
+            l87Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (z) {
+            OverlayListView overlayListView = l87Var.Y;
+            k87 k87Var = l87Var.Z;
+            hashMap = new HashMap();
+            int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
+            for (int i3 = 0; i3 < overlayListView.getChildCount(); i3++) {
+                Object item = k87Var.getItem(firstVisiblePosition + i3);
+                View childAt = overlayListView.getChildAt(i3);
+                hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
+            }
+        } else {
+            hashMap = null;
+        }
+        if (z) {
+            Context context = l87Var.s;
+            OverlayListView overlayListView2 = l87Var.Y;
+            k87 k87Var2 = l87Var.Z;
+            hashMap2 = new HashMap();
+            int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
+            for (int i4 = 0; i4 < overlayListView2.getChildCount(); i4++) {
+                Object item2 = k87Var2.getItem(firstVisiblePosition2 + i4);
+                View childAt2 = overlayListView2.getChildAt(i4);
+                Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
+                childAt2.draw(new Canvas(createBitmap));
+                hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
+            }
+        } else {
+            hashMap2 = null;
+        }
+        ArrayList arrayList2 = l87Var.a0;
+        HashSet hashSet = new HashSet(unmodifiableList);
+        hashSet.removeAll(arrayList2);
+        l87Var.b0 = hashSet;
+        HashSet hashSet2 = new HashSet(l87Var.a0);
+        hashSet2.removeAll(unmodifiableList);
+        l87Var.c0 = hashSet2;
+        l87Var.a0.addAll(0, l87Var.b0);
+        l87Var.a0.removeAll(l87Var.c0);
+        l87Var.Z.notifyDataSetChanged();
+        if (z && l87Var.y0) {
+            if (l87Var.c0.size() + l87Var.b0.size() > 0) {
+                l87Var.Y.setEnabled(false);
+                l87Var.Y.requestLayout();
+                l87Var.z0 = true;
+                l87Var.Y.getViewTreeObserver().addOnGlobalLayoutListener(new f87(l87Var, hashMap, hashMap2));
+                return;
+            }
+        }
+        l87Var.b0 = null;
+        l87Var.c0 = null;
     }
 }

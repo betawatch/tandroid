@@ -1,411 +1,151 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Rect;
-import android.location.Location;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class d89 extends FrameLayout {
-    public int E;
-    public boolean F;
-    public a73 G;
-    public uz7 H;
-    public uz7 I;
-    public kj6 J;
-    public b89 K;
-    public TextView L;
-    public boolean M;
-    public TLRPC.User N;
-    public int O;
-    public boolean P;
-    public a89 Q;
-    public lj6 R;
-    public VelocityTracker a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public AnimatorSet h;
-    public Rect n;
-    public boolean r;
-    public AnimatorSet s;
-    public z79 w;
-    public boolean x;
-    public int y;
+public final class d89 extends wt8 {
+    public final /* synthetic */ ProfileActivity a;
 
-    public final void a() {
-        z79 z79Var = this.w;
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        AnimatorSet animatorSet = this.s;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.s = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.s = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(z79Var, (Property<z79, Float>) View.TRANSLATION_Y, bm.M(10.0f) + z79Var.getMeasuredHeight()));
-        if (this.F) {
-            float measuredHeight = z79Var.getMeasuredHeight();
-            this.s.setDuration(Math.max(60, (int) (((measuredHeight - z79Var.getTranslationY()) * 250.0f) / measuredHeight)));
-            this.F = false;
-        } else {
-            this.s.setDuration(250L);
-        }
-        this.s.setInterpolator(a73.f);
-        this.s.addListener(new c89(this, (byte) 2));
-        xw7.e().k(xw7.l1, 512);
-        this.s.start();
+    public d89(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        z79 z79Var = this.w;
-        byte b = 0;
-        if (!this.r) {
-            if (motionEvent == null || (!(motionEvent.getAction() == 0 || motionEvent.getAction() == 2) || this.f || this.e || motionEvent.getPointerCount() != 1)) {
-                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
-                    if (this.a == null) {
-                        this.a = VelocityTracker.obtain();
-                    }
-                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
-                    float y = ((int) motionEvent.getY()) - this.c;
-                    this.a.addMovement(motionEvent);
-                    if (this.e && !this.f && y > 0.0f && y / 3.0f > Math.abs(abs) && Math.abs(y) >= this.E) {
-                        this.c = (int) motionEvent.getY();
-                        this.e = false;
-                        this.f = true;
-                        requestDisallowInterceptTouchEvent(true);
-                    } else if (this.f) {
-                        float translationY = z79Var.getTranslationY() + y;
-                        z79Var.setTranslationY(translationY >= 0.0f ? translationY : 0.0f);
-                        this.c = (int) motionEvent.getY();
-                    }
-                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-                    VelocityTracker velocityTracker = this.a;
-                    if (velocityTracker == null) {
-                        velocityTracker = VelocityTracker.obtain();
-                        this.a = velocityTracker;
-                    }
-                    velocityTracker.computeCurrentVelocity(1000);
-                    float translationY2 = z79Var.getTranslationY();
-                    if (this.f || translationY2 != 0.0f) {
-                        float xVelocity = this.a.getXVelocity();
-                        float yVelocity = this.a.getYVelocity();
-                        if ((z79Var.getTranslationY() >= bm.d1(false, 0.8f) || (yVelocity >= 3500.0f && Math.abs(yVelocity) >= Math.abs(xVelocity))) && (yVelocity >= 0.0f || Math.abs(yVelocity) < 3500.0f)) {
-                            this.F = true;
-                            a();
-                        } else {
-                            AnimatorSet animatorSet = new AnimatorSet();
-                            this.h = animatorSet;
-                            animatorSet.playTogether(ObjectAnimator.ofFloat(z79Var, (Property<z79, Float>) View.TRANSLATION_Y, 0.0f));
-                            this.h.setDuration((int) ((Math.max(0.0f, r6) / bm.d1(false, 0.8f)) * 150.0f));
-                            this.h.setInterpolator(a73.g);
-                            this.h.addListener(new c89(this, b));
-                            xw7.e().k(xw7.l1, 512);
-                            this.h.start();
+    @Override // wt8, cu8
+    public final void F() {
+        this.a.i0.getImageReceiver().u0(true, true);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
+    /* JADX WARN: Type inference failed for: r12v8, types: [yg0] */
+    @Override // wt8, cu8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        boolean z3;
+        r79 r79Var;
+        int i2;
+        boolean z4;
+        long j;
+        r79 r79Var2;
+        r79 r79Var3;
+        oa9 oa9Var;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        if (fileLocation != null) {
+            ProfileActivity profileActivity = this.a;
+            if (profileActivity.b0.getScaleX() <= 0.96f || !z2) {
+                if (profileActivity.h1 != 0) {
+                    TLRPC.FileLocation fileLocation2 = null;
+                    boolean z5 = false;
+                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
+                    r79Var = profileActivity.r0;
+                    if (r79Var != null) {
+                        int realCount = r79Var.getRealCount();
+                        i2 = 0;
+                        while (i2 < realCount) {
+                            xz5 G = profileActivity.r0.G(i2);
+                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
+                                z3 = true;
+                                break;
+                            }
+                            i2++;
                         }
-                        this.f = false;
-                    } else {
-                        this.e = false;
-                        this.f = false;
                     }
-                    VelocityTracker velocityTracker2 = this.a;
-                    if (velocityTracker2 != null) {
-                        velocityTracker2.recycle();
-                        this.a = null;
+                    i2 = -1;
+                    if (z3) {
+                        q79 q79Var = profileActivity.i0;
+                        if (i2 >= 0 && (r79Var2 = profileActivity.r0) != null && r79Var2.getVisibility() == 0) {
+                            if (i2 != profileActivity.r0.getRealPosition() && (oa9Var = (r79Var3 = profileActivity.r0).H0) != null) {
+                                r79Var3.x(oa9Var.j() + i2, false);
+                            }
+                            ?? currentItemView = profileActivity.r0.getCurrentItemView();
+                            if (currentItemView != 0) {
+                                q79Var = currentItemView;
+                                z4 = true;
+                                int[] iArr = new int[2];
+                                q79Var.getLocationInWindow(iArr);
+                                du8 du8Var = new du8();
+                                du8Var.b = iArr[0];
+                                du8Var.c = iArr[1];
+                                du8Var.d = q79Var;
+                                ImageReceiver imageReceiver = q79Var.getImageReceiver();
+                                du8Var.a = imageReceiver;
+                                j = profileActivity.h1;
+                                if (j == 0) {
+                                    du8Var.f = j;
+                                } else {
+                                    long j2 = profileActivity.i1;
+                                    if (j2 != 0) {
+                                        du8Var.f = -j2;
+                                    }
+                                }
+                                du8Var.e = imageReceiver.o();
+                                du8Var.g = -1L;
+                                du8Var.h = q79Var.getImageReceiver().y();
+                                du8Var.k = !z4 ? 1.0f : profileActivity.b0.getScaleX();
+                                du8Var.p = profileActivity.h1 != profileActivity.getUserConfig().n;
+                                if (!z4 && profileActivity.b0.getScaleX() > 0.96f) {
+                                    z5 = true;
+                                }
+                                du8Var.r = z5;
+                                du8Var.s = z4;
+                                return du8Var;
+                            }
+                        }
+                        z4 = false;
+                        int[] iArr2 = new int[2];
+                        q79Var.getLocationInWindow(iArr2);
+                        du8 du8Var2 = new du8();
+                        du8Var2.b = iArr2[0];
+                        du8Var2.c = iArr2[1];
+                        du8Var2.d = q79Var;
+                        ImageReceiver imageReceiver2 = q79Var.getImageReceiver();
+                        du8Var2.a = imageReceiver2;
+                        j = profileActivity.h1;
+                        if (j == 0) {
+                        }
+                        du8Var2.e = imageReceiver2.o();
+                        du8Var2.g = -1L;
+                        du8Var2.h = q79Var.getImageReceiver().y();
+                        du8Var2.k = !z4 ? 1.0f : profileActivity.b0.getScaleX();
+                        du8Var2.p = profileActivity.h1 != profileActivity.getUserConfig().n;
+                        if (!z4) {
+                            z5 = true;
+                        }
+                        du8Var2.r = z5;
+                        du8Var2.s = z4;
+                        return du8Var2;
                     }
-                    this.d = -1;
-                }
-            } else {
-                this.b = (int) motionEvent.getX();
-                int y2 = (int) motionEvent.getY();
-                this.c = y2;
-                if (y2 < z79Var.getTop() || this.b < z79Var.getLeft() || this.b > z79Var.getRight()) {
-                    requestDisallowInterceptTouchEvent(true);
-                    a();
-                    return true;
-                }
-                this.d = motionEvent.getPointerId(0);
-                this.e = true;
-                AnimatorSet animatorSet2 = this.h;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
-                    this.h = null;
-                }
-                VelocityTracker velocityTracker3 = this.a;
-                if (velocityTracker3 != null) {
-                    velocityTracker3.clear();
-                }
-            }
-            if ((!z && this.e) || this.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0158  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x01c2  */
-    /* JADX WARN: Removed duplicated region for block: B:48:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x016c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(boolean z) {
-        boolean z2;
-        TextView textView = this.L;
-        TLRPC.User user = this.N;
-        b89 b89Var = this.K;
-        float value = getValue();
-        String y = wi6.y(value, 2, Boolean.valueOf(this.P));
-        int i = (int) value;
-        ck6 ck6Var = this.J.b;
-        ArrayList arrayList = ck6Var.o0;
-        fn4 fn4Var = ck6Var.L;
-        if (fn4Var != null) {
-            fn4Var.E(i);
-            if (z) {
-                en4 en4Var = (en4) ((lif) a.j()).onCreateLatLngBoundsBuilder();
-                en4Var.J(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()));
-                try {
-                    int max = Math.max(i, xw7.Y3);
-                    xq5 a = en4Var.E().a();
-                    double d = max;
-                    xq5 A0 = ck6.A0(a, d, d);
-                    double d2 = -max;
-                    en4Var.J(ck6.A0(a, d2, d2));
-                    en4Var.J(A0);
-                    b75 E = en4Var.E();
-                    try {
-                        ck6Var.F.n(bm.M(70.0f), 0, bm.M(70.0f), ((int) ((ck6Var.O.getCustomView().getMeasuredHeight() - bm.M(40.0f)) + ck6Var.P.getTranslationY())) + ck6Var.h0 + ck6Var.c0);
-                        ck6Var.F.c(((lif) a.j()).newCameraUpdateLatLngBounds(E, 0));
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                    }
-                } catch (Exception unused) {
-                }
-            }
-        }
-        if (!qi3.y(ck6Var.m0)) {
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                xj6 xj6Var = (xj6) arrayList.get(i2);
-                if (xj6Var.b != null && !moc.D(xj6Var.c)) {
-                    TLRPC.GeoPoint geoPoint = xj6Var.b.media.geo;
-                    Location location = new Location("network");
-                    location.setLatitude(geoPoint.lat);
-                    location.setLongitude(geoPoint._long);
-                    if (ck6Var.z0.distanceTo(location) > i) {
-                    }
-                }
-            }
-            z2 = false;
-            if (z2 && user != null) {
-                textView.setText(wi6.a0("LocationNotifiationCloser", null, 2131748422, y));
-                if (b89Var.getTag() == null) {
-                    b89Var.setTag(1);
-                    b89Var.animate().setDuration(180L).alpha(0.0f).scaleX(0.5f).scaleY(0.5f).start();
-                    textView.animate().setDuration(180L).alpha(1.0f).scaleX(1.0f).scaleY(1.0f).start();
-                    return;
-                }
-                return;
-            }
-            if (user != null) {
-                b89Var.setText(wi6.a0("LocationNotifiationButtonGroup", null, 2131748424, y));
-            } else {
-                b89Var.setText(wi6.a0("LocationNotifiationButtonUser", null, 2131748423, TextUtils.ellipsize(moc.k(user, true), b89Var.getPaint(), Math.max(bm.M(10.0f), (int) (((this.O - bm.M(94.0f)) * 1.5f) - ((int) Math.ceil(b89Var.getPaint().measureText(wi6.M0(2131748423, null)))))), TextUtils.TruncateAt.END), y));
-            }
-            if (b89Var.getTag() == null) {
-                b89Var.setTag(null);
-                b89Var.animate().setDuration(180L).alpha(1.0f).scaleX(1.0f).scaleY(1.0f).start();
-                textView.animate().setDuration(180L).alpha(0.0f).scaleX(0.5f).scaleY(0.5f).start();
-                return;
-            }
-            return;
-        }
-        z2 = true;
-        if (z2) {
-        }
-        if (user != null) {
-        }
-        if (b89Var.getTag() == null) {
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.r) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public View getCustomView() {
-        return this.Q;
-    }
-
-    public boolean getRadiusSet() {
-        return this.M;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x001b, code lost:
-    
-        if (r1 > 1) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0027, code lost:
-    
-        r1 = r1 * 100;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0025, code lost:
-    
-        r1 = r1 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0023, code lost:
-    
-        if (r1 > 1) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public float getValue() {
-        float f;
-        float value = this.H.getValue() * 1000;
-        int value2 = this.I.getValue();
-        boolean z = this.P;
-        if (z) {
-            if (value2 == 1) {
-                f = 47.349f;
-            }
-        } else if (value2 == 1) {
-            f = 50.0f;
-        }
-        float f2 = value + f;
-        return z ? f2 * 1.60934f : f2;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return this.r || b(motionEvent, true);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0079  */
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11 = i4 - i2;
-        z79 z79Var = this.w;
-        int measuredHeight = i11 - z79Var.getMeasuredHeight();
-        int i12 = i3 - i;
-        int measuredWidth = (i12 - z79Var.getMeasuredWidth()) / 2;
-        z79Var.layout(measuredWidth, measuredHeight, z79Var.getMeasuredWidth() + measuredWidth, z79Var.getMeasuredHeight() + measuredHeight);
-        int childCount = getChildCount();
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8 && childAt != z79Var) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth2 = childAt.getMeasuredWidth();
-                int measuredHeight2 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
-                }
-                int i15 = i14 & xw7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth2) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = layoutParams.leftMargin;
-                    if (i15 != 16) {
-                        i8 = ((i11 - measuredHeight2) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    } else if (i15 != 80) {
-                        i10 = layoutParams.topMargin;
-                        childAt.layout(i7, i10, measuredWidth2 + i7, measuredHeight2 + i10);
-                    } else {
-                        i8 = i11 - measuredHeight2;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    childAt.layout(i7, i10, measuredWidth2 + i7, measuredHeight2 + i10);
                 } else {
-                    i5 = i3 - measuredWidth2;
-                    i6 = layoutParams.rightMargin;
+                    TLRPC.FileLocation fileLocation22 = null;
+                    boolean z52 = false;
+                    if (fileLocation22 == null) {
+                    }
+                    r79Var = profileActivity.r0;
+                    if (r79Var != null) {
+                    }
+                    i2 = -1;
+                    if (z3) {
+                    }
                 }
-                i7 = i5 - i6;
-                if (i15 != 16) {
-                }
-                i10 = i8 - i9;
-                childAt.layout(i7, i10, measuredWidth2 + i7, measuredHeight2 + i10);
             }
         }
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        d89 d89Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        getRootView();
-        getWindowVisibleDisplayFrame(this.n);
-        setMeasuredDimension(size, size2);
-        z79 z79Var = this.w;
-        z79Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-        int childCount = getChildCount();
-        int i3 = 0;
-        while (i3 < childCount) {
-            View childAt = this.getChildAt(i3);
-            if (childAt.getVisibility() == 8 || childAt == z79Var) {
-                d89Var = this;
-            } else {
-                d89Var = this;
-                d89Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
-            }
-            i3++;
-            this = d89Var;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.r || b(motionEvent, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        if (this.e && !this.f) {
-            onTouchEvent(null);
-        }
-        super.requestDisallowInterceptTouchEvent(z);
+    @Override // wt8, cu8
+    public final void g(String str, String str2, boolean z) {
+        this.a.u0.p(str, str2, z);
     }
 }

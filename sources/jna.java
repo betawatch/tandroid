@@ -1,28 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class jna {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ws5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
+import android.view.View;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jna(String str, String str2, String str3, String str4, ws5 ws5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = ws5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class jna extends th3 {
+    @Override // th3
+    public final float A(View view) {
+        return 0.3f;
     }
 }

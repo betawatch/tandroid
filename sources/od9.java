@@ -1,80 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class od9 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public int d;
+public final /* synthetic */ class od9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ud9 b;
 
-    public od9(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
+    public /* synthetic */ od9(ud9 ud9Var, byte b) {
+        this.a = b;
+        this.b = ud9Var;
     }
 
-    public final od9 a(od9 od9Var, String str) {
-        od9 od9Var2;
-        long j;
-        String c = ygf.c(str, this.c);
-        if (od9Var == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ud9 ud9Var = this.b;
+        switch (b) {
+            case 0:
+                ud9Var.h0 = true;
+                break;
+            case 1:
+                ud9Var.x();
+                break;
+            default:
+                if (!ud9Var.n0) {
+                    i77 i77Var = ud9Var.M;
+                    i77Var.getClass();
+                    i77Var.R(ud9Var);
+                    break;
+                }
+                break;
         }
-        long j2 = od9Var.b;
-        if (!c.equals(ygf.c(str, od9Var.c))) {
-            return null;
-        }
-        long j3 = this.b;
-        if (j3 != -1) {
-            j = j2;
-            long j4 = this.a;
-            od9Var2 = null;
-            if (j4 + j3 == od9Var.a) {
-                return new od9(j4, j != -1 ? j3 + j : -1L, c);
-            }
-        } else {
-            od9Var2 = null;
-            j = j2;
-        }
-        if (j != -1) {
-            long j5 = od9Var.a;
-            if (j5 + j == this.a) {
-                return new od9(j5, j3 != -1 ? j + j3 : -1L, c);
-            }
-        }
-        return od9Var2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && od9.class == obj.getClass()) {
-            od9 od9Var = (od9) obj;
-            if (this.a == od9Var.a && this.b == od9Var.b && this.c.equals(od9Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.d;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-        this.d = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
-        sb.append(this.a);
-        sb.append(", length=");
-        return j47.p(sb, this.b, ")");
     }
 }

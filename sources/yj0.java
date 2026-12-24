@@ -1,46 +1,142 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class yj0 extends z6c {
-    public final int c;
-    public final int d;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-    public yj0(z6c z6cVar, int i, int i2) {
-        super(z6cVar);
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class yj0 extends Drawable {
+    public TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final float e;
+    public float f;
+    public float g;
+    public final RectF h;
+    public ValueAnimator i;
+
+    public yj0() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = 1.0f;
+        this.f = 0.0f;
+        this.g = 1.0f;
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // z6c
-    public final void a(zk0 zk0Var, byte[] bArr) {
-        int i = 0;
-        while (true) {
-            int i2 = this.d;
-            if (i >= i2) {
-                return;
+    public final void a(boolean z, float f) {
+        float max = Math.max(Math.min(f, 1.0f), 0.0f);
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
+        }
+        if (!z) {
+            this.g = max;
+            invalidateSelf();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 15));
+        this.i.addListener(new v7(this, max, (byte) 1));
+        this.i.setInterpolator(m93.h);
+        this.i.setDuration(200L);
+        this.i.start();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (getBounds() != null) {
+            int i = getBounds().left;
+            int i2 = getBounds().top + ((int) this.f);
+            int width = getBounds().width();
+            int height = getBounds().height();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY() + ((int) this.f);
+            TextPaint textPaint = this.a;
+            Paint paint = this.d;
+            Paint paint2 = this.c;
+            Paint paint3 = this.b;
+            if (textPaint != null) {
+                int color = textPaint.getColor();
+                paint3.setColor(color);
+                paint2.setColor(color);
+                paint.setColor(color);
             }
-            if (i == 0 || (i == 31 && i2 <= 62)) {
-                zk0Var.b(31, 5);
-                if (i2 > 62) {
-                    zk0Var.b(i2 - 31, 16);
-                } else if (i == 0) {
-                    zk0Var.b(Math.min(i2, 31), 5);
-                } else {
-                    zk0Var.b(i2 - 31, 5);
-                }
+            float f = this.e;
+            if (f != 1.0f) {
+                canvas.save();
+                canvas.scale(f, f, centerX, centerY);
             }
-            zk0Var.b(bArr[this.c + i], 8);
-            i++;
+            paint3.setStrokeWidth(cn.O(1.1f));
+            float f2 = i;
+            float f3 = width;
+            float O = (((f3 - cn.O(16.33f)) / 2.0f) + f2) - cn.O(1.33f);
+            float f4 = i2;
+            float f5 = height;
+            float O2 = ((f5 - cn.O(10.33f)) / 2.0f) + f4;
+            float O3 = (((cn.O(16.33f) + f3) / 2.0f) + f2) - cn.O(1.33f);
+            float O4 = ((cn.O(10.33f) + f5) / 2.0f) + f4;
+            RectF rectF = this.h;
+            rectF.set(O, O2, O3, O4);
+            canvas.drawRoundRect(rectF, cn.O(2.33f), cn.O(2.33f), paint3);
+            rectF.set((((f3 - cn.O(13.0f)) / 2.0f) + f2) - cn.O(1.66f), ((f5 - cn.O(7.33f)) / 2.0f) + f4, Math.max(cn.O(1.1f), cn.O(13.0f) * this.g) + ((((f3 - cn.O(13.0f)) / 2.0f) + f2) - cn.O(1.66f)), ((cn.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, cn.O(0.83f), cn.O(0.83f), paint);
+            float f6 = centerY;
+            rectF.set((((cn.O(17.5f) + f3) - cn.O(4.66f)) / 2.0f) + f2, f6 - cn.O(2.65f), ((cn.O(4.66f) + (cn.O(17.5f) + f3)) / 2.0f) + f2, cn.O(2.65f) + f6);
+            canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
+            if (f != 1.0f) {
+                canvas.restore();
+            }
         }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("<");
-        sb.append(this.c);
-        sb.append("::");
-        sb.append((r1 + this.d) - 1);
-        sb.append('>');
-        return sb.toString();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(this.e * 24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(this.e * 24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+        this.d.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public yj0(float f, int i) {
+        this();
+        a(false, f);
+        this.b.setColor(-1);
+        this.c.setColor(-1);
+        this.d.setColor(i);
+        this.e = 1.3f;
+        invalidateSelf();
     }
 }

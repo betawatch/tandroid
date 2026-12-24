@@ -1,41 +1,48 @@
 // default package
 
-import java.util.Iterator;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class xmc implements Iterator {
-    public final /* synthetic */ byte a;
+public final class xmc {
+    public static final String c;
+    public static final String d;
+    public final rmc a;
+    public final b16 b;
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    static {
+        String str = ayc.a;
+        c = "0";
+        d = "1";
+    }
+
+    public xmc(rmc rmcVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= rmcVar.a)) {
+            throw new IndexOutOfBoundsException();
         }
+        this.a = rmcVar;
+        this.b = b16.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xmc.class == obj.getClass()) {
+            xmc xmcVar = (xmc) obj;
+            if (this.a.equals(xmcVar.a) && this.b.equals(xmcVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public xmc(rmc rmcVar, int i) {
+        this(rmcVar, b16.u(Integer.valueOf(i)));
     }
 }

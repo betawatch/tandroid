@@ -2,7 +2,7 @@ package com.google.android.gms.tasks;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
 final class zzk implements Runnable {
     final /* synthetic */ Task zza;
@@ -21,7 +21,7 @@ final class zzk implements Runnable {
             if (zzlVar.zzd() != null) {
                 OnFailureListener zzd = zzlVar.zzd();
                 Exception exception = this.zza.getException();
-                saf.h(exception);
+                zkf.h(exception);
                 zzd.onFailure(exception);
             }
         }

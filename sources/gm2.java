@@ -1,23 +1,101 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class gm2 extends c4 {
-    public static final Parcelable.Creator<gm2> CREATOR = new ynd((byte) 1);
-    public final Intent a;
+public final class gm2 {
+    public final ArrayList a;
 
-    public gm2(Intent intent) {
-        this.a = intent;
+    public gm2(byte b) {
+        switch (b) {
+            case 2:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
+                }
+                this.a = new ArrayList();
+                break;
+            case 3:
+                this.a = new ArrayList();
+                break;
+            default:
+                this.a = new ArrayList();
+                break;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.s(parcel, r);
+    public final void a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj != null) {
+                w5c.o();
+                return;
+            } else {
+                try {
+                    throw null;
+                } catch (Exception e) {
+                    sy7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                }
+            }
+        }
+        arrayList.clear();
+    }
+
+    public final void b(StringBuilder sb) {
+        sb.append(((Boolean) rl4.n(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    }
+
+    public final void c(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            b(sb);
+        }
+    }
+
+    public final fm2 d(int i) {
+        return (fm2) this.a.get(i);
+    }
+
+    public final ArrayList e(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public gm2(fm2 fm2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(fm2Var);
+    }
+
+    public gm2(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

@@ -1,34 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r55 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t55 b;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class r55 {
-    public s55 b;
-    public long c;
-    public final Matrix a = new Matrix();
-    public int d = -1;
-    public int e = -1;
-    public float f = -1.0f;
-    public float g = -1.0f;
+    public /* synthetic */ r55(t55 t55Var, byte b) {
+        this.a = b;
+        this.b = t55Var;
+    }
 
-    public final Matrix a(s55 s55Var, Bitmap bitmap, float f, float f2) {
-        long h = s55Var.h();
-        s55 s55Var2 = this.b;
-        Matrix matrix = this.a;
-        if (s55Var2 == s55Var && this.c == h && this.d == bitmap.getWidth() && this.e == bitmap.getHeight() && this.f == f && this.g == f2) {
-            return matrix;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t55 t55Var = this.b;
+        switch (b) {
+            case 0:
+                t55Var.E();
+                break;
+            default:
+                String str = "https://t.me/giftcode/" + t55Var.h;
+                gq3 gq3Var = new gq3(rl4.k(3, "onlySelect", "dialogsType", true));
+                gq3Var.H2 = new x44(t55Var, str, (byte) 6);
+                t55Var.e.presentFragment(gq3Var);
+                ((u55) t55Var).r.dismiss();
+                break;
         }
-        this.b = s55Var;
-        this.c = h;
-        this.d = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        this.e = height;
-        this.f = f;
-        this.g = f2;
-        s55Var.z(this.d, height, f, f2, matrix);
-        return matrix;
     }
 }

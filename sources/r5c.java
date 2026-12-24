@@ -1,24 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public class r5c {
-    public final String c;
-    public int d;
-    public final /* synthetic */ s5c e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-    public r5c(s5c s5cVar, String str) {
-        this.e = s5cVar;
-        this.c = str;
-        s5cVar.a++;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final class r5c extends s5c {
+    public Drawable H;
+    public int I;
+    public boolean J;
+    public final h8c x;
+    public ColorDrawable y;
+
+    public r5c(Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.x = h8cVar;
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : j47.p(new StringBuilder(), this.b - this.a, "ms"));
-        return sb.toString();
+    public void setBackground(boolean z) {
+        Context context = getContext();
+        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
+        int i2 = l8c.V6;
+        h8c h8cVar = this.x;
+        Drawable X0 = l8c.X0(context, i, l8c.u0(i2, h8cVar));
+        ColorDrawable colorDrawable = new ColorDrawable(l8c.u0(l8c.U6, h8cVar));
+        this.y = colorDrawable;
+        this.H = X0;
+        sr2 sr2Var = new sr2(colorDrawable, X0, 0, 0);
+        sr2Var.x = true;
+        setBackground(sr2Var);
+    }
+
+    @Override // s5c, e8c
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            h8c h8cVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(l8c.u0(l8c.U6, h8cVar));
+            }
+            if (this.H != null) {
+                int u0 = l8c.u0(l8c.V6, h8cVar);
+                if (u0 == this.I && this.J) {
+                    return;
+                }
+                this.I = u0;
+                this.J = true;
+                this.H.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 }

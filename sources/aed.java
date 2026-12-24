@@ -1,19 +1,34 @@
 // default package
 
-import java.util.Set;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class aed {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class aed extends gtc {
+    public static final /* synthetic */ int b = 0;
 
-    public aed(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    static {
+        gtc.h(new aed());
+    }
+
+    @Override // gtc
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        ((bed) view).a(htcVar.k, htcVar.m, htcVar.n);
+    }
+
+    @Override // gtc
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new bed(context, h8cVar);
+    }
+
+    @Override // gtc
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // gtc
+    public final boolean g() {
+        return true;
     }
 }

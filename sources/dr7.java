@@ -1,406 +1,227 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public abstract class dr7 extends FrameLayout {
-    public final RectF E;
-    public final Paint F;
-    public final RectF G;
-    public final RectF H;
-    private final Path I;
-    public boolean J;
-    public final gn K;
-    public dxb L;
-    private final Path M;
-    public boolean N;
-    public final en0 a;
-    public final za b;
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
-    public int f;
-    public final hb7 h;
-    public final b61 n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public dxb x;
-    private final Path y;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dr7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ et7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: Type inference failed for: r5v0, types: [yq7] */
-    public dr7(Activity activity, n83 n83Var, an0 an0Var) {
-        super(activity);
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        final tmb tmbVar = (tmb) this;
-        this.h = new hb7(tmbVar, (byte) 8);
-        this.n = new b61(this);
-        this.r = new RectF();
-        this.s = new RectF();
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.w = paint;
-        Path path = new Path();
-        this.y = path;
-        this.E = new RectF();
-        this.F = new Paint(1);
-        this.G = new RectF();
-        this.H = new RectF();
-        this.I = new Path();
-        this.K = new gn(this, 0L, 320L, a73.h);
-        this.M = new Path();
-        this.N = true;
-        path.rewind();
-        path.moveTo(-bm.M(4.33f), -bm.M(4.33f));
-        path.lineTo(bm.M(4.33f), bm.M(4.33f));
-        path.moveTo(-bm.M(4.33f), bm.M(4.33f));
-        path.lineTo(bm.M(4.33f), -bm.M(4.33f));
-        final byte b2 = 0;
-        this.a = new en0(an0Var, this, 0, !tmbVar.P.s0.c());
-        setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(44.0f));
-        za zaVar = new za(tmbVar, activity, znc.t0, (yq7) new vpc() { // from class: yq7
-            @Override // vpc
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b2;
-                int i = 0;
-                tmb tmbVar2 = tmbVar;
-                switch (b3) {
-                    case 0:
-                        ArrayList arrayList = (ArrayList) obj;
-                        jmc jmcVar = (jmc) obj2;
-                        jmcVar.M();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < tmbVar2.d.size(); i3++) {
-                            Integer num = (Integer) tmbVar2.d.get(i3);
-                            int intValue = num.intValue();
-                            hkb hkbVar = (hkb) tmbVar2.c.get(intValue);
-                            int i4 = br7.b;
-                            ykc M = ykc.M(br7.class);
-                            M.d = intValue;
-                            M.H = hkbVar;
-                            M.A = i2;
-                            M.N(tmbVar2.f == intValue);
-                            M.f = tmbVar2.e.contains(num);
-                            M.E = new w0(tmbVar2, intValue, (byte) 13);
-                            arrayList.add(M);
-                            if (tmbVar2.e.contains(num)) {
-                                i2++;
+    public /* synthetic */ dr7(et7 et7Var, int i, int i2, int i3, long[] jArr, boolean z) {
+        this.b = et7Var;
+        this.c = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = jArr;
+        this.d = z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0194  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0199  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x019e  */
+    /* JADX WARN: Removed duplicated region for block: B:63:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x01a7  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x01ac  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x01b1  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLiteCursor sQLiteCursor;
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        SQLiteCursor queryFinalized;
+        long j;
+        byte b = this.a;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                this.b.D0(this.c, this.e, this.f, (long[]) obj, this.d);
+                return;
+            default:
+                et7 et7Var = this.b;
+                int i = this.c;
+                ArrayList arrayList = (ArrayList) obj;
+                boolean z = this.d;
+                int i2 = this.f;
+                try {
+                    long E = km3.E(i);
+                    SparseArray sparseArray = new SparseArray();
+                    ArrayList arrayList2 = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    int i3 = this.e;
+                    int i4 = 0;
+                    if (arrayList == null) {
+                        SQLiteDatabase sQLiteDatabase3 = et7Var.b;
+                        Locale locale = Locale.US;
+                        queryFinalized = sQLiteDatabase3.queryFinalized("SELECT mid, ttl FROM messages_v2 WHERE uid = " + E + " AND out = " + (z ? 1 : 0) + " AND read_state > 0 AND ttl > 0 AND date <= " + i3 + " AND send_state = 0 AND media != 1", new Object[0]);
+                    } else {
+                        String join = TextUtils.join(",", arrayList);
+                        SQLiteDatabase sQLiteDatabase4 = et7Var.b;
+                        Locale locale2 = Locale.US;
+                        queryFinalized = sQLiteDatabase4.queryFinalized("SELECT m.mid, m.ttl FROM messages_v2 as m INNER JOIN randoms_v2 as r ON m.mid = r.mid AND m.uid = r.uid WHERE r.random_id IN (" + join + ")", new Object[0]);
+                    }
+                    int i5 = Integer.MAX_VALUE;
+                    while (queryFinalized.next()) {
+                        try {
+                            int intValue = queryFinalized.intValue(1);
+                            int intValue2 = queryFinalized.intValue(i4);
+                            if (arrayList != null) {
+                                arrayList2.add(Integer.valueOf(intValue2));
+                            }
+                            if (intValue > 0) {
+                                int max = Math.max(i3, i2) + intValue;
+                                i5 = Math.min(i5, max);
+                                ArrayList arrayList3 = (ArrayList) sparseArray.get(max);
+                                if (arrayList3 == null) {
+                                    arrayList3 = new ArrayList();
+                                    sparseArray.put(max, arrayList3);
+                                }
+                                if (sb.length() != 0) {
+                                    sb.append(",");
+                                }
+                                sb.append(intValue2);
+                                arrayList3.add(Integer.valueOf(intValue2));
+                            }
+                            i4 = 0;
+                        } catch (Exception e) {
+                            e = e;
+                            sQLiteCursor = queryFinalized;
+                            sQLitePreparedStatement = null;
+                            try {
+                                et7Var.p(e, true);
+                                sQLiteDatabase2 = et7Var.b;
+                                if (sQLiteDatabase2 != null) {
+                                    sQLiteDatabase2.commitTransaction();
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                if (sQLiteCursor == null) {
+                                    sQLiteCursor.dispose();
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th) {
+                                th = th;
+                                sQLiteDatabase = et7Var.b;
+                                if (sQLiteDatabase != null) {
+                                    sQLiteDatabase.commitTransaction();
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                }
+                                throw th;
+                            }
+                        } catch (Throwable th2) {
+                            th = th2;
+                            sQLiteCursor = queryFinalized;
+                            sQLitePreparedStatement = null;
+                            sQLiteDatabase = et7Var.b;
+                            if (sQLiteDatabase != null) {
+                            }
+                            if (sQLitePreparedStatement != null) {
+                            }
+                            if (sQLiteCursor != null) {
+                            }
+                            throw th;
+                        }
+                    }
+                    queryFinalized.dispose();
+                    if (arrayList != null) {
+                        j = E;
+                        cn.g3(new ms7(et7Var, j, arrayList2, (byte) 3));
+                    } else {
+                        j = E;
+                    }
+                    if (sparseArray.size() != 0) {
+                        et7Var.b.beginTransaction();
+                        SQLitePreparedStatement executeFast = et7Var.b.executeFast("REPLACE INTO enc_tasks_v4 VALUES(?, ?, ?, ?)");
+                        for (int i6 = 0; i6 < sparseArray.size(); i6++) {
+                            try {
+                                int keyAt = sparseArray.keyAt(i6);
+                                ArrayList arrayList4 = (ArrayList) sparseArray.get(keyAt);
+                                for (int i7 = 0; i7 < arrayList4.size(); i7++) {
+                                    executeFast.requery();
+                                    executeFast.bindInteger(1, ((Integer) arrayList4.get(i7)).intValue());
+                                    executeFast.bindLong(2, j);
+                                    executeFast.bindInteger(3, keyAt);
+                                    executeFast.bindInteger(4, 0);
+                                    executeFast.step();
+                                }
+                            } catch (Exception e2) {
+                                e = e2;
+                                sQLitePreparedStatement = executeFast;
+                                sQLiteCursor = null;
+                                et7Var.p(e, true);
+                                sQLiteDatabase2 = et7Var.b;
+                                if (sQLiteDatabase2 != null) {
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                }
+                                if (sQLiteCursor == null) {
+                                }
+                            } catch (Throwable th3) {
+                                th = th3;
+                                sQLitePreparedStatement = executeFast;
+                                sQLiteCursor = null;
+                                sQLiteDatabase = et7Var.b;
+                                if (sQLiteDatabase != null) {
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                }
+                                if (sQLiteCursor != null) {
+                                }
+                                throw th;
                             }
                         }
-                        jmcVar.L();
-                        break;
-                    default:
-                        ((Integer) obj).getClass();
-                        ArrayList arrayList2 = (ArrayList) obj2;
-                        tmbVar2.d.clear();
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj3 = arrayList2.get(i);
-                            i++;
-                            tmbVar2.d.add(Integer.valueOf(((ykc) obj3).d));
-                        }
-                        bm.e0(tmbVar2.b, new qc7(tmbVar2, (byte) 3));
-                        break;
+                        executeFast.dispose();
+                        et7Var.b.commitTransaction();
+                        SQLiteDatabase sQLiteDatabase5 = et7Var.b;
+                        Locale locale3 = Locale.US;
+                        sQLiteDatabase5.executeFast("UPDATE messages_v2 SET ttl = 0 WHERE mid IN(" + sb.toString() + ") AND uid = " + j).stepThis().dispose();
+                        et7Var.getMessagesController().m0(i5, j, sparseArray);
+                    }
+                    SQLiteDatabase sQLiteDatabase6 = et7Var.b;
+                    if (sQLiteDatabase6 != null) {
+                        sQLiteDatabase6.commitTransaction();
+                        return;
+                    }
+                    return;
+                } catch (Exception e3) {
+                    e = e3;
+                    sQLitePreparedStatement = null;
+                } catch (Throwable th4) {
+                    th = th4;
+                    sQLitePreparedStatement = null;
                 }
-            }
-        }, new rq6(tmbVar, (byte) 17), n83Var);
-        this.b = zaVar;
-        zaVar.g3.r = false;
-        zaVar.setClipToPadding(false);
-        zaVar.setClipChildren(false);
-        zaVar.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
-        addView(zaVar, o6f.e(-2, xw7.E1, 85));
-        zaVar.H1(true);
-        zaVar.M1(new vpc() { // from class: yq7
-            @Override // vpc
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b;
-                int i = 0;
-                tmb tmbVar2 = tmbVar;
-                switch (b3) {
-                    case 0:
-                        ArrayList arrayList = (ArrayList) obj;
-                        jmc jmcVar = (jmc) obj2;
-                        jmcVar.M();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < tmbVar2.d.size(); i3++) {
-                            Integer num = (Integer) tmbVar2.d.get(i3);
-                            int intValue = num.intValue();
-                            hkb hkbVar = (hkb) tmbVar2.c.get(intValue);
-                            int i4 = br7.b;
-                            ykc M = ykc.M(br7.class);
-                            M.d = intValue;
-                            M.H = hkbVar;
-                            M.A = i2;
-                            M.N(tmbVar2.f == intValue);
-                            M.f = tmbVar2.e.contains(num);
-                            M.E = new w0(tmbVar2, intValue, (byte) 13);
-                            arrayList.add(M);
-                            if (tmbVar2.e.contains(num)) {
-                                i2++;
-                            }
-                        }
-                        jmcVar.L();
-                        break;
-                    default:
-                        ((Integer) obj).getClass();
-                        ArrayList arrayList2 = (ArrayList) obj2;
-                        tmbVar2.d.clear();
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj3 = arrayList2.get(i);
-                            i++;
-                            tmbVar2.d.add(Integer.valueOf(((ykc) obj3).d));
-                        }
-                        bm.e0(tmbVar2.b, new qc7(tmbVar2, (byte) 3));
-                        break;
-                }
-            }
-        }, true);
-        d(false, false);
-        setWillNotDraw(false);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(-1);
-    }
-
-    public abstract void a(en0 en0Var, Canvas canvas, RectF rectF, float f);
-
-    public final void b(Canvas canvas, RectF rectF, float f, float f2) {
-        if (f2 < 1.0f) {
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f2), 31);
-        }
-        boolean c = ((tmb) this).P.s0.c();
-        Paint paint = this.F;
-        en0 en0Var = this.a;
-        if (c) {
-            a(en0Var, canvas, rectF, f);
-            paint.setAlpha(38);
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            Paint[] d = en0Var.d();
-            if (d[1] == null) {
-                paint.setAlpha(128);
-                canvas.drawRoundRect(rectF, f, f, paint);
-            } else {
-                Paint paint2 = d[0];
-                if (paint2 != null) {
-                    canvas.drawRoundRect(rectF, f, f, paint2);
-                }
-                Paint paint3 = d[1];
-                if (paint3 != null) {
-                    canvas.drawRoundRect(rectF, f, f, paint3);
-                }
-                paint.setAlpha((int) (f2 * 51.0f));
-                canvas.drawRoundRect(rectF, f, f, paint);
-            }
-        }
-        if (f2 < 1.0f) {
-            canvas.restore();
         }
     }
 
-    public final int c(int i) {
-        if (!this.d.contains(Integer.valueOf(i))) {
-            return -1;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < Math.min(i, this.c.size()); i3++) {
-            if (this.d.contains(Integer.valueOf(i3))) {
-                i2++;
-            }
-        }
-        return i2;
-    }
-
-    public final void d(boolean z, boolean z2) {
-        if (this.N != z) {
-            this.N = z;
-            za zaVar = this.b;
-            zaVar.animate().cancel();
-            if (z2) {
-                zaVar.setVisibility(0);
-                vu8.u(zaVar.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.65f).scaleY(z ? 1.0f : 0.65f).setListener(new xk4((byte) 15, this, z)).setUpdateListener(new hg6(this, (byte) 6)), a73.h, 360L);
-            } else {
-                zaVar.setVisibility(z ? 0 : 8);
-                zaVar.setAlpha(z ? 1.0f : 0.0f);
-                zaVar.setScaleX(z ? 1.0f : 0.65f);
-                zaVar.setScaleY(z ? 1.0f : 0.65f);
-                invalidate();
-            }
-            if (z && this.J) {
-                this.J = false;
-                invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.n.a(0.1f);
-        canvas.save();
-        float width = getWidth() - bm.M(42.0f);
-        float height = getHeight() - bm.M(34.0f);
-        float width2 = getWidth() - bm.M(12.0f);
-        float height2 = getHeight() - bm.M(4.0f);
-        RectF rectF = this.r;
-        rectF.set(width, height, width2, height2);
-        RectF rectF2 = this.s;
-        rectF2.set(rectF);
-        rectF2.inset(-bm.M(8.0f), -bm.M(8.0f));
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        b(canvas, rectF, rectF.width() / 2.0f, 1.0f);
-        float M = bm.M(2.0f);
-        Paint paint = this.w;
-        paint.setStrokeWidth(M);
-        paint.setAlpha(xw7.d4);
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) - bm.M(0.9f), paint);
-        dxb dxbVar = this.x;
-        za zaVar = this.b;
-        if (dxbVar != null) {
-            dxbVar.c(rectF.centerX() - (this.x.c / 2.0f), rectF.centerY() - bm.M(0.6f), 1.0f - zaVar.getAlpha(), -1, canvas);
-        }
-        if (zaVar.getAlpha() > 0.0f) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), rectF.centerY());
-            paint.setAlpha((int) (zaVar.getAlpha() * 255.0f));
-            canvas.drawPath(this.y, paint);
-            canvas.restore();
-        }
-        canvas.restore();
-        if (this.L != null) {
-            float e = this.K.e(this.J);
-            if (e > 0.0f) {
-                float V1 = bm.V1(0.6f, 1.0f, e);
-                float j = this.L.j() + bm.M(11.0f) + bm.M(11.0f);
-                float M2 = bm.M(32.0f);
-                float f = rectF.right - j;
-                float M3 = (rectF.top - bm.M(9.66f)) - M2;
-                float f2 = rectF.right;
-                float M4 = rectF.top - bm.M(9.66f);
-                RectF rectF3 = this.G;
-                rectF3.set(f, M3, f2, M4);
-                rectF3.set(rectF3.right - (rectF3.width() * V1), rectF3.bottom - (rectF3.height() * V1), rectF3.right, rectF3.bottom);
-                rectF3.offset(0.0f, (1.0f - e) * bm.M(4.0f));
-                this.I.rewind();
-                float M5 = bm.M(8.0f);
-                float f3 = rectF3.left;
-                float f4 = rectF3.top;
-                RectF rectF4 = this.H;
-                rectF4.set(f3, f4, f3 + M5, f4 + M5);
-                this.I.arcTo(rectF4, 180.0f, 90.0f, false);
-                float f5 = rectF3.right;
-                float f6 = rectF3.top;
-                rectF4.set(f5 - M5, f6, f5, f6 + M5);
-                this.I.arcTo(rectF4, 270.0f, 90.0f, false);
-                float f7 = rectF3.right;
-                float f8 = rectF3.bottom;
-                rectF4.set(f7 - M5, f8 - M5, f7, f8);
-                this.I.arcTo(rectF4, 0.0f, 90.0f, false);
-                this.I.lineTo(rectF3.right - bm.M(8.0f), rectF3.bottom);
-                this.I.lineTo(rectF3.right - bm.M(14.5f), rectF3.bottom + bm.M(5.66f));
-                this.I.lineTo(rectF3.right - bm.M(21.0f), rectF3.bottom);
-                float f9 = rectF3.left;
-                float f10 = rectF3.bottom;
-                rectF4.set(f9, f10 - M5, f9 + M5, f10);
-                this.I.arcTo(rectF4, 90.0f, 90.0f, false);
-                this.I.close();
-                rectF3.bottom += bm.M(5.66f);
-                canvas.save();
-                canvas.clipPath(this.I);
-                b(canvas, rectF3, M5, e);
-                canvas.restore();
-                canvas.save();
-                canvas.scale(V1, V1, rectF3.right, rectF3.bottom);
-                this.L.c((rectF.right - j) + bm.M(11.0f), (rectF.top - bm.M(9.66f)) - (M2 / 2.0f), e, -1, canvas);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        za zaVar = this.b;
-        if (view != zaVar) {
-            return super.drawChild(canvas, view, j);
-        }
-        float x = zaVar.getX();
-        float y = zaVar.getY();
-        float x2 = zaVar.getX() + zaVar.getWidth();
-        float y2 = zaVar.getY() + zaVar.getHeight();
-        RectF rectF = this.E;
-        rectF.set(x, y, x2, y2);
-        bm.i3(rectF, zaVar.getScaleX(), zaVar.getPivotX() + zaVar.getX(), zaVar.getPivotY() + zaVar.getY());
-        b(canvas, rectF, bm.M(10.0f), zaVar.getAlpha());
-        this.M.rewind();
-        this.M.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.M);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        za zaVar = this.b;
-        zaVar.setPivotX(zaVar.getWidth() - bm.M(15.0f));
-        zaVar.setPivotY(zaVar.getHeight());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(176.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = this.r.contains(motionEvent.getX(), motionEvent.getY());
-        int action = motionEvent.getAction();
-        b61 b61Var = this.n;
-        if (action == 0) {
-            b61Var.c(contains);
-            if (this.N && !contains) {
-                if (!this.E.contains(motionEvent.getX(), motionEvent.getY())) {
-                    d(false, true);
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 2) {
-            if (!contains) {
-                b61Var.c(false);
-            }
-        } else if (motionEvent.getAction() == 1) {
-            if (b61Var.i) {
-                d(!this.N, true);
-            }
-            b61Var.c(false);
-        } else if (motionEvent.getAction() == 3) {
-            b61Var.c(false);
-        }
-        return b61Var.i || super.onTouchEvent(motionEvent);
-    }
-
-    public void setSelected(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        bm.e0(this.b, new qr0(this, i, (byte) 2));
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ dr7(et7 et7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
+        this.b = et7Var;
+        this.c = i;
+        this.h = arrayList;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

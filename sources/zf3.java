@@ -1,192 +1,552 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
+import android.content.Context;
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Trace;
+import android.view.Surface;
 import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Map;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class zf3 extends bfc {
-    public static final zf3 F0 = new zf3(new yf3());
-    public static final String G0;
-    public static final String H0;
-    public static final String I0;
-    public static final String J0;
-    public static final String K0;
-    public static final String L0;
-    public static final String M0;
-    public static final String N0;
-    public static final String O0;
-    public static final String P0;
-    public static final String Q0;
-    public static final String R0;
-    public static final String S0;
-    public static final String T0;
-    public static final String U0;
-    public static final String V0;
-    public static final String W0;
-    public static final String X0;
-    public static final String Y0;
-    public final boolean A0;
-    public final boolean B0;
-    public final boolean C0;
-    public final SparseArray D0;
-    public final SparseBooleanArray E0;
-    public final boolean w0;
-    public final boolean x0;
-    public final boolean y0;
-    public final boolean z0;
+public final class zf3 {
+    public final MediaCodec.BufferInfo a;
+    public final MediaFormat b;
+    public final ix4 c;
+    public final MediaCodec d;
+    public final Surface e;
+    public final int f;
+    public final boolean g;
+    public final boolean h;
+    public final AtomicBoolean i;
+    public ix4 j;
+    public ByteBuffer k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
 
-    static {
-        String str = spc.a;
-        G0 = "rs";
-        H0 = "rt";
-        I0 = "ru";
-        J0 = "rv";
-        K0 = "rw";
-        L0 = "rx";
-        M0 = "ry";
-        N0 = "rz";
-        O0 = "s0";
-        P0 = "s1";
-        Q0 = "s2";
-        R0 = "s3";
-        S0 = "s4";
-        T0 = "s5";
-        U0 = "s6";
-        V0 = "s7";
-        W0 = "s8";
-        X0 = "s9";
-        Y0 = "sa";
-    }
-
-    public zf3(yf3 yf3Var) {
-        super(yf3Var);
-        this.w0 = yf3Var.J;
-        this.x0 = yf3Var.K;
-        this.y0 = yf3Var.L;
-        this.z0 = yf3Var.M;
-        this.A0 = yf3Var.N;
-        this.B0 = yf3Var.O;
-        this.C0 = yf3Var.P;
-        this.D0 = yf3Var.Q;
-        this.E0 = yf3Var.R;
-    }
-
-    @Override // bfc
-    public final afc a() {
-        return new yf3(this);
-    }
-
-    @Override // bfc
-    public final Bundle c() {
-        Bundle c = super.c();
-        c.putBoolean(G0, this.w0);
-        c.putBoolean(H0, false);
-        c.putBoolean(I0, this.x0);
-        c.putBoolean(U0, false);
-        c.putBoolean(J0, this.y0);
-        c.putBoolean(K0, false);
-        c.putBoolean(L0, false);
-        c.putBoolean(M0, false);
-        c.putBoolean(V0, false);
-        c.putBoolean(Y0, this.z0);
-        c.putBoolean(W0, this.A0);
-        c.putBoolean(N0, this.B0);
-        c.putBoolean(O0, false);
-        c.putBoolean(P0, this.C0);
-        c.putBoolean(X0, false);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        SparseArray sparseArray = new SparseArray();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray2 = this.D0;
-            if (i >= sparseArray2.size()) {
-                SparseBooleanArray sparseBooleanArray = this.E0;
-                int[] iArr = new int[sparseBooleanArray.size()];
-                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                    iArr[i2] = sparseBooleanArray.keyAt(i2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public zf3(Context context, ix4 ix4Var, MediaFormat mediaFormat, String str, boolean z, Surface surface) {
+        MediaCodec mediaCodec;
+        this.c = ix4Var;
+        this.b = mediaFormat;
+        this.g = z;
+        String str2 = ix4Var.t;
+        str2.getClass();
+        boolean m = zt7.m(str2);
+        this.h = m;
+        this.a = new MediaCodec.BufferInfo();
+        this.l = -1;
+        this.m = -1;
+        this.i = new AtomicBoolean();
+        re3.a(z, m);
+        int i = Build.VERSION.SDK_INT;
+        boolean z2 = false;
+        Object[] objArr = i >= 31 && ue.j(mediaFormat, "color-transfer-request", 0) == 3;
+        Surface surface2 = null;
+        try {
+            mediaCodec = MediaCodec.createByCodecName(str);
+        } catch (Exception e) {
+            e = e;
+            mediaCodec = null;
+        }
+        try {
+            Trace.beginSection("configureCodec");
+            mediaCodec.configure(mediaFormat, surface, (MediaCrypto) null, !z ? 1 : 0);
+            Trace.endSection();
+            if (objArr != false) {
+                MediaFormat inputFormat = mediaCodec.getInputFormat();
+                if (i >= 31 && ue.j(inputFormat, "color-transfer-request", 0) == 3) {
+                    z2 = true;
                 }
-                c.putIntArray(T0, iArr);
-                return c;
+                alf.e("Tone-mapping requested but not supported by the decoder.", z2);
             }
-            int keyAt = sparseArray2.keyAt(i);
-            for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
-                if (entry.getValue() != null) {
-                    xhc.e();
+            if (m && !z) {
+                surface2 = mediaCodec.createInputSurface();
+            }
+            Trace.beginSection("startCodec");
+            mediaCodec.start();
+            Trace.endSection();
+            this.d = mediaCodec;
+            this.e = surface2;
+            this.f = ayc.Q(context) ? 1 : 5;
+        } catch (Exception e2) {
+            e = e2;
+            j3e.c("DefaultCodec", "MediaCodec error", e);
+            if (surface2 != null) {
+                surface2.release();
+            }
+            if (mediaCodec != null) {
+                mediaCodec.release();
+            }
+            throw xe4.c(e, ((e instanceof IOException) || (e instanceof MediaCodec.CodecException)) ? z ? 3001 : 4001 : e instanceof IllegalArgumentException ? z ? 3003 : 4003 : 1001, new da4(mediaFormat.toString(), str, this.h, z));
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0310  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x038d  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x034f A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ix4 a(MediaFormat mediaFormat, boolean z, qt7 qt7Var) {
+        String string;
+        int i;
+        int i2;
+        tq2 tq2Var;
+        int j;
+        int j2;
+        int j3;
+        Object[] objArr;
+        int i3;
+        ByteBuffer byteBuffer;
+        byte[] bArr;
+        int i4;
+        hx4 hx4Var = new hx4();
+        hx4Var.s = zt7.n(mediaFormat.getString("mime"));
+        hx4Var.d = mediaFormat.getString("language");
+        hx4Var.j = ue.j(mediaFormat, "max-bitrate", -1);
+        hx4Var.i = ue.j(mediaFormat, "bitrate", -1);
+        if (Objects.equals(mediaFormat.getString("mime"), "video/3gpp") && mediaFormat.containsKey("profile") && mediaFormat.containsKey("level")) {
+            int integer = mediaFormat.getInteger("profile");
+            byte[] bArr2 = ip2.a;
+            int i5 = integer != 1 ? integer != 2 ? integer != 4 ? integer != 8 ? integer != 16 ? integer != 32 ? integer != 64 ? integer != 128 ? integer != 256 ? -1 : 8 : 7 : 6 : 5 : 4 : 3 : 2 : 1 : 0;
+            int integer2 = mediaFormat.getInteger("level");
+            int i6 = integer2 != 1 ? integer2 != 2 ? integer2 != 4 ? integer2 != 8 ? integer2 != 16 ? integer2 != 32 ? integer2 != 64 ? integer2 != 128 ? -1 : 70 : 60 : 50 : 45 : 40 : 30 : 20 : 10;
+            String str = ayc.a;
+            Locale locale = Locale.US;
+            string = y50.h(i5, i6, "s263.", ".");
+        } else if (Objects.equals(mediaFormat.getString("mime"), "video/dolby-vision") && mediaFormat.containsKey("profile")) {
+            int j4 = ue.j(mediaFormat, "level", -1);
+            if (j4 == -1) {
+                int j5 = ue.j(mediaFormat, "width", -1);
+                int j6 = ue.j(mediaFormat, "height", -1);
+                float i7 = ue.i(mediaFormat);
+                byte[] bArr3 = ip2.a;
+                int max = Math.max(j5, j6);
+                alf.q(max <= 7680);
+                float f = j5 * j6 * i7;
+                j4 = max <= 1280 ? f <= 2.21184E7f ? 1 : 2 : (max > 1920 || f > 4.97664E7f) ? (max > 2560 || f > 6.2208E7f) ? max <= 3840 ? f <= 1.24416E8f ? 16 : f <= 1.990656E8f ? 32 : f <= 2.48832E8f ? 64 : f <= 3.981312E8f ? 128 : f <= 4.97664E8f ? 256 : 512 : max <= 7680 ? f <= 9.95328E8f ? 1024 : 2048 : -1 : 8 : 4;
+            }
+            int integer3 = mediaFormat.getInteger("profile");
+            byte[] bArr4 = ip2.a;
+            if (integer3 == 1) {
+                i = 0;
+            } else if (integer3 == 2) {
+                i = 1;
+            } else if (integer3 == 4) {
+                i = 2;
+            } else if (integer3 == 8) {
+                i = 3;
+            } else if (integer3 == 16) {
+                i = 4;
+            } else if (integer3 == 32) {
+                i = 5;
+            } else if (integer3 == 64) {
+                i = 6;
+            } else if (integer3 == 128) {
+                i = 7;
+            } else if (integer3 == 256) {
+                i = 8;
+            } else if (integer3 == 512) {
+                i = 9;
+            } else {
+                if (integer3 != 1024) {
+                    wo6.j(dg9.m(integer3, "Unknown Dolby Vision profile: "));
                     return null;
                 }
-                arrayList2.add((tec) entry.getKey());
-                arrayList.add(Integer.valueOf(keyAt));
+                i = 10;
             }
-            c.putIntArray(Q0, p4f.e(arrayList));
-            c.putParcelableArrayList(R0, k41.c(arrayList2, new v41((byte) 5)));
-            SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
-            if (sparseArray.size() > 0) {
-                sparseArray.keyAt(0);
-                xu2.t(sparseArray.valueAt(0));
-                throw null;
+            if (j4 == 1) {
+                i2 = 1;
+            } else if (j4 != 2) {
+                switch (j4) {
+                    case 4:
+                        i2 = 3;
+                        break;
+                    case 8:
+                        i2 = 4;
+                        break;
+                    case 16:
+                        i2 = 5;
+                        break;
+                    case 32:
+                        i2 = 6;
+                        break;
+                    case 64:
+                        i2 = 7;
+                        break;
+                    case 128:
+                        i2 = 8;
+                        break;
+                    case 256:
+                        i2 = 9;
+                        break;
+                    case 512:
+                        i2 = 10;
+                        break;
+                    case 1024:
+                        i2 = 11;
+                        break;
+                    case 2048:
+                        i2 = 12;
+                        break;
+                    case TLObject.FLAG_12 /* 4096 */:
+                        i2 = 13;
+                        break;
+                    default:
+                        wo6.j(dg9.m(j4, "Unknown Dolby Vision level: "));
+                        return null;
+                }
+            } else {
+                i2 = 2;
             }
-            c.putSparseParcelableArray(S0, sparseArray3);
-            i++;
+            if (i > 9) {
+                Object[] objArr2 = {Integer.valueOf(i), Integer.valueOf(i2)};
+                String str2 = ayc.a;
+                string = String.format(Locale.US, "dvh1.%02d.%02d", objArr2);
+            } else if (i > 8) {
+                Object[] objArr3 = {Integer.valueOf(i), Integer.valueOf(i2)};
+                String str3 = ayc.a;
+                string = String.format(Locale.US, "dvav.%02d.%02d", objArr3);
+            } else {
+                Object[] objArr4 = {Integer.valueOf(i), Integer.valueOf(i2)};
+                String str4 = ayc.a;
+                string = String.format(Locale.US, "dvhe.%02d.%02d", objArr4);
+            }
+        } else {
+            string = mediaFormat.getString("codecs-string");
         }
-    }
-
-    @Override // bfc
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        hx4Var.k = string;
+        float i8 = ue.i(mediaFormat);
+        if (i8 <= 0.0f) {
+            i8 = -1.0f;
         }
-        if (obj != null && zf3.class == obj.getClass()) {
-            zf3 zf3Var = (zf3) obj;
-            if (super.equals(zf3Var) && this.w0 == zf3Var.w0 && this.x0 == zf3Var.x0 && this.y0 == zf3Var.y0 && this.z0 == zf3Var.z0 && this.A0 == zf3Var.A0 && this.B0 == zf3Var.B0 && this.C0 == zf3Var.C0) {
-                SparseBooleanArray sparseBooleanArray = zf3Var.E0;
-                SparseBooleanArray sparseBooleanArray2 = this.E0;
-                int size = sparseBooleanArray2.size();
-                if (sparseBooleanArray.size() == size) {
-                    int i = 0;
-                    while (true) {
-                        if (i >= size) {
-                            SparseArray sparseArray = zf3Var.D0;
-                            SparseArray sparseArray2 = this.D0;
-                            int size2 = sparseArray2.size();
-                            if (sparseArray.size() == size2) {
-                                for (int i2 = 0; i2 < size2; i2++) {
-                                    int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
-                                    if (indexOfKey >= 0) {
-                                        Map map = (Map) sparseArray2.valueAt(i2);
-                                        Map map2 = (Map) sparseArray.valueAt(indexOfKey);
-                                        if (map2.size() == map.size()) {
-                                            for (Map.Entry entry : map.entrySet()) {
-                                                tec tecVar = (tec) entry.getKey();
-                                                if (map2.containsKey(tecVar) && Objects.equals(entry.getValue(), map2.get(tecVar))) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                return true;
-                            }
-                        } else {
-                            if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
-                                break;
-                            }
-                            i++;
+        hx4Var.a(i8);
+        hx4Var.z = ue.j(mediaFormat, "width", -1);
+        hx4Var.A = ue.j(mediaFormat, "height", -1);
+        hx4Var.H = (mediaFormat.containsKey("sar-width") && mediaFormat.containsKey("sar-height")) ? mediaFormat.getInteger("sar-width") / mediaFormat.getInteger("sar-height") : 1.0f;
+        hx4Var.t = ue.j(mediaFormat, "max-input-size", -1);
+        int i9 = 0;
+        hx4Var.F = ue.j(mediaFormat, "rotation-degrees", 0);
+        if (Build.VERSION.SDK_INT >= 24) {
+            int j7 = ue.j(mediaFormat, "color-standard", -1);
+            int j8 = ue.j(mediaFormat, "color-range", -1);
+            int j9 = ue.j(mediaFormat, "color-transfer", -1);
+            ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("hdr-static-info");
+            if (byteBuffer2 != null) {
+                byte[] bArr5 = new byte[byteBuffer2.remaining()];
+                byteBuffer2.get(bArr5);
+                bArr = bArr5;
+            } else {
+                bArr = null;
+            }
+            if (j7 == 2 || j7 == 1 || j7 == 6) {
+                i4 = -1;
+            } else {
+                i4 = -1;
+                if (j7 != -1) {
+                    j7 = -1;
+                }
+            }
+            if (j8 != 2 && j8 != 1 && j8 != i4) {
+                j8 = i4;
+            }
+            if (j9 != 1 && j9 != 3 && j9 != 2 && j9 != 6 && j9 != 7 && j9 != i4) {
+                j9 = i4;
+            }
+            if (j7 != i4 || j8 != i4 || j9 != i4 || bArr != null) {
+                tq2Var = new tq2(j7, j8, j9, bArr, -1, -1);
+                hx4Var.K = tq2Var;
+                hx4Var.O = ue.j(mediaFormat, "sample-rate", -1);
+                j = ue.j(mediaFormat, "exo-pcm-encoding-int", -1);
+                if (j == -1) {
+                    j = ue.j(mediaFormat, "pcm-encoding", -1);
+                }
+                hx4Var.P = j;
+                j2 = ue.j(mediaFormat, "channel-count", -1);
+                j3 = ue.j(mediaFormat, "channel-mask", -1);
+                if (j2 != -1 && j3 != -1 && Integer.bitCount(j3) != j2) {
+                    j3 = -1;
+                }
+                hx4Var.M = j2;
+                hx4Var.N = j3;
+                ime.b(4, "initialCapacity");
+                objArr = new Object[4];
+                i3 = 0;
+                while (true) {
+                    byteBuffer = mediaFormat.getByteBuffer("csd-" + i9);
+                    if (byteBuffer != null) {
+                        hx4Var.v = b16.o(i3, objArr);
+                        if (mediaFormat.containsKey("track-id")) {
+                            hx4Var.a = Integer.toString(mediaFormat.getInteger("track-id"));
                         }
+                        ix4 ix4Var = new ix4(hx4Var);
+                        hx4 a = ix4Var.a();
+                        a.l = qt7Var;
+                        if (z && ix4Var.Q == -1 && Objects.equals(ix4Var.t, "audio/raw")) {
+                            a.P = 2;
+                        }
+                        return new ix4(a);
                     }
+                    byte[] bArr6 = new byte[byteBuffer.remaining()];
+                    byteBuffer.get(bArr6);
+                    byteBuffer.rewind();
+                    int i10 = i3 + 1;
+                    int b = v06.b(objArr.length, i10);
+                    if (b > objArr.length) {
+                        objArr = Arrays.copyOf(objArr, b);
+                    }
+                    objArr[i3] = bArr6;
+                    i9++;
+                    i3 = i10;
                 }
             }
         }
-        return false;
+        tq2Var = null;
+        hx4Var.K = tq2Var;
+        hx4Var.O = ue.j(mediaFormat, "sample-rate", -1);
+        j = ue.j(mediaFormat, "exo-pcm-encoding-int", -1);
+        if (j == -1) {
+        }
+        hx4Var.P = j;
+        j2 = ue.j(mediaFormat, "channel-count", -1);
+        j3 = ue.j(mediaFormat, "channel-mask", -1);
+        if (j2 != -1) {
+            j3 = -1;
+        }
+        hx4Var.M = j2;
+        hx4Var.N = j3;
+        ime.b(4, "initialCapacity");
+        objArr = new Object[4];
+        i3 = 0;
+        while (true) {
+            byteBuffer = mediaFormat.getByteBuffer("csd-" + i9);
+            if (byteBuffer != null) {
+            }
+            objArr[i3] = bArr6;
+            i9++;
+            i3 = i10;
+        }
     }
 
-    @Override // bfc
-    public final int hashCode() {
-        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
+    public final xe4 b(RuntimeException runtimeException) {
+        boolean z = this.g;
+        return xe4.c(runtimeException, z ? 3002 : 4002, new da4(this.b.toString(), c(), this.h, z));
+    }
+
+    public final String c() {
+        int i = Build.VERSION.SDK_INT;
+        MediaCodec mediaCodec = this.d;
+        return i >= 29 ? ue.f(mediaCodec) : mediaCodec.getName();
+    }
+
+    public final ByteBuffer d() {
+        if (!g(true)) {
+            return null;
+        }
+        long j = this.a.presentationTimeUs;
+        re3.a(this.g, this.h);
+        return this.k;
+    }
+
+    public final boolean e() {
+        return this.o && this.m == -1;
+    }
+
+    public final boolean f(bf3 bf3Var) {
+        MediaCodec mediaCodec = this.d;
+        if (this.n) {
+            return false;
+        }
+        if (this.l < 0) {
+            try {
+                int dequeueInputBuffer = mediaCodec.dequeueInputBuffer(0L);
+                this.l = dequeueInputBuffer;
+                if (dequeueInputBuffer < 0) {
+                    return false;
+                }
+                try {
+                    bf3Var.c = mediaCodec.getInputBuffer(dequeueInputBuffer);
+                    bf3Var.clear();
+                } catch (RuntimeException e) {
+                    j3e.c("DefaultCodec", "MediaCodec error", e);
+                    throw b(e);
+                }
+            } catch (RuntimeException e2) {
+                j3e.c("DefaultCodec", "MediaCodec error", e2);
+                throw b(e2);
+            }
+        }
+        bf3Var.c.getClass();
+        return true;
+    }
+
+    public final boolean g(boolean z) {
+        MediaCodec mediaCodec = this.d;
+        MediaCodec.BufferInfo bufferInfo = this.a;
+        if (this.m < 0) {
+            if (!this.o) {
+                try {
+                    int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 0L);
+                    this.m = dequeueOutputBuffer;
+                    boolean z2 = this.h;
+                    boolean z3 = this.g;
+                    if (dequeueOutputBuffer >= 0) {
+                        int i = bufferInfo.flags;
+                        if ((i & 4) != 0) {
+                            this.o = true;
+                            re3.a(z3, z2);
+                            if (bufferInfo.size == 0) {
+                                j();
+                                return false;
+                            }
+                            i = bufferInfo.flags & (-5);
+                            bufferInfo.flags = i;
+                        }
+                        if ((i & 2) != 0) {
+                            j();
+                            return false;
+                        }
+                        if (z) {
+                            try {
+                                ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(this.m);
+                                outputBuffer.getClass();
+                                this.k = outputBuffer;
+                                outputBuffer.position(bufferInfo.offset);
+                                this.k.limit(bufferInfo.offset + bufferInfo.size);
+                                return true;
+                            } catch (RuntimeException e) {
+                                j3e.c("DefaultCodec", "MediaCodec error", e);
+                                throw b(e);
+                            }
+                        }
+                    } else if (dequeueOutputBuffer == -2) {
+                        MediaFormat outputFormat = mediaCodec.getOutputFormat();
+                        ix4 ix4Var = this.c;
+                        this.j = a(outputFormat, z3, ix4Var.m);
+                        if (z3) {
+                            if (Objects.equals(ix4Var.t, "audio/raw")) {
+                                hx4 a = this.j.a();
+                                a.M = ix4Var.N;
+                                a.P = ix4Var.Q;
+                                this.j = new ix4(a);
+                            }
+                        } else if (z2) {
+                            this.i.set(true);
+                        } else if (Objects.equals(c(), "c2.android.aac.encoder")) {
+                            hx4 a2 = this.j.a();
+                            a2.Q = 1600;
+                            this.j = new ix4(a2);
+                        }
+                        long j = bufferInfo.presentationTimeUs;
+                        re3.a(z3, z2);
+                    }
+                } catch (RuntimeException e2) {
+                    j3e.c("DefaultCodec", "MediaCodec error", e2);
+                    throw b(e2);
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final void h(bf3 bf3Var) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        long j;
+        boolean z = true;
+        alf.p("Input buffer can not be queued after the input stream has ended.", !this.n);
+        ByteBuffer byteBuffer = bf3Var.c;
+        if (byteBuffer == null || !byteBuffer.hasRemaining()) {
+            i = 0;
+            i2 = 0;
+        } else {
+            i = bf3Var.c.position();
+            i2 = bf3Var.c.remaining();
+        }
+        long j2 = bf3Var.e;
+        boolean isEndOfStream = bf3Var.isEndOfStream();
+        boolean z2 = this.h;
+        boolean z3 = this.g;
+        if (isEndOfStream) {
+            this.n = true;
+            re3.a(z3, z2);
+            if (z3) {
+                ByteBuffer byteBuffer2 = bf3Var.c;
+                if (byteBuffer2 != null && byteBuffer2.hasRemaining()) {
+                    z = false;
+                }
+                alf.q(z);
+                j2 = 0;
+                i3 = 0;
+                i5 = 0;
+            } else {
+                i3 = i;
+                i5 = i2;
+            }
+            j = j2;
+            i4 = 4;
+        } else {
+            i3 = i;
+            i4 = 0;
+            i5 = i2;
+            j = j2;
+        }
+        try {
+            this.d.queueInputBuffer(this.l, i3, i5, j, i4);
+            re3.a(z3, z2);
+            this.l = -1;
+            bf3Var.c = null;
+        } catch (RuntimeException e) {
+            j3e.c("DefaultCodec", "MediaCodec error", e);
+            throw b(e);
+        }
+    }
+
+    public final void i() {
+        this.k = null;
+        Surface surface = this.e;
+        if (surface != null) {
+            surface.release();
+        }
+        this.d.release();
+    }
+
+    public final void j() {
+        MediaCodec.BufferInfo bufferInfo = this.a;
+        bufferInfo.getClass();
+        k(bufferInfo.presentationTimeUs, false);
+    }
+
+    public final void k(long j, boolean z) {
+        this.k = null;
+        try {
+            MediaCodec mediaCodec = this.d;
+            int i = this.m;
+            if (z) {
+                mediaCodec.releaseOutputBuffer(i, j * 1000);
+                re3.a(this.g, this.h);
+            } else {
+                mediaCodec.releaseOutputBuffer(i, false);
+            }
+            this.m = -1;
+        } catch (RuntimeException e) {
+            j3e.c("DefaultCodec", "MediaCodec error", e);
+            throw b(e);
+        }
     }
 }

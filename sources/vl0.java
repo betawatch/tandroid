@@ -1,61 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class vl0 {
-    public static long u = 1;
-    public final long a;
-    public TL_iv.PageBlock b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public a87 g;
-    public ArrayList h;
-    public boolean i;
-    public final ArrayList j;
-    public final ArrayList k;
-    public int l;
-    public int m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public long t;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class vl0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final WeakReference b;
 
-    public vl0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
-        this.j = new ArrayList();
-        this.k = new ArrayList();
-        this.b = pageBlock;
-        this.c = i;
-        this.d = i2;
-        this.a = j;
+    public vl0(hm0 hm0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new WeakReference(hm0Var);
+                break;
+            default:
+                this.b = new WeakReference(hm0Var);
+                break;
+        }
     }
 
-    public final boolean a() {
-        return this.c > 0 && this.e;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        WeakReference weakReference = this.b;
+        switch (b) {
+            case 0:
+                if (weakReference.get() != null) {
+                    ((wl0) weakReference.get()).Y();
+                    break;
+                }
+                break;
+            case 1:
+                if (weakReference.get() != null) {
+                    ((hm0) weakReference.get()).n = false;
+                    break;
+                }
+                break;
+            default:
+                if (weakReference.get() != null) {
+                    ((hm0) weakReference.get()).o = false;
+                    break;
+                }
+                break;
+        }
     }
 
-    public final boolean b() {
-        return this.c > 0;
-    }
-
-    public final boolean c() {
-        return this.d > 0;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public vl0(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, r4);
-        long j = u;
-        u = 1 + j;
+    public vl0(wl0 wl0Var) {
+        this.a = (byte) 0;
+        this.b = new WeakReference(wl0Var);
     }
 }

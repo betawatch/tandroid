@@ -1,20 +1,17 @@
 // default package
 
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class mb5 {
-    public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+public final class mb5 implements cb5 {
+    public cb5 a;
 
-    public mb5(JSONObject jSONObject) {
-        this.a = jSONObject.getString("clientId");
-        this.b = jSONObject.has("challengeAnswer") ? Base64.decode(jSONObject.getString("challengeAnswer"), 2) : null;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
+    @Override // cb5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        cb5 cb5Var = this.a;
+        if (cb5Var != null) {
+            cb5Var.h(f, f2, f3, f4, canvas);
+        }
     }
 }

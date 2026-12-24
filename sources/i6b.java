@@ -1,45 +1,388 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final class i6b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k6b b;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public class i6b extends FrameLayout implements e8c {
+    public static final /* synthetic */ int W = 0;
+    public float H;
+    public int I;
+    public boolean J;
+    public final hx5 K;
+    public kb L;
+    public int M;
+    public boolean N;
+    public h7b O;
+    public f6b P;
+    public g6b Q;
+    public f6b R;
+    public boolean S;
+    public float T;
+    public final cv7 U;
+    public final fka V;
+    public final Rect a;
+    public Drawable b;
+    public boolean c;
+    public Drawable d;
+    public boolean e;
+    public int f;
+    public int h;
+    public h6b n;
+    public final ArrayList r;
+    public boolean s;
+    public qjd w;
+    public float x;
+    public float y;
 
-    public /* synthetic */ i6b(k6b k6bVar, byte b) {
-        this.a = b;
-        this.b = k6bVar;
+    public i6b(Context context, hx5 hx5Var) {
+        super(context);
+        this.a = new Rect();
+        this.r = new ArrayList();
+        this.s = true;
+        this.H = 1.0f;
+        this.J = true;
+        this.T = 1.0f;
+        this.U = new cv7();
+        this.V = new fka(this, (byte) 25);
+        setWillNotDraw(false);
+        this.K = hx5Var;
+        this.L = null;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        k6b k6bVar = this.b;
-        switch (b) {
-            case 0:
-                k6bVar.l0 = false;
-                break;
-            case 1:
-                k6bVar.l0 = false;
-                break;
-            case 2:
-                k6bVar.Q.setVisibility(4);
-                break;
-            case 3:
-                k6bVar.A0 = k6bVar.z0;
-                k6bVar.d(k6bVar.c0);
-                break;
-            default:
-                k6bVar.B0 = 1.0f;
-                FrameLayout frameLayout = k6bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(k6bVar.B0);
-                k6bVar.invalidate();
-                break;
+    public static void N(View view, int i, int i2) {
+        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        if (layoutParams.width == i && layoutParams.height == i2 && view.getWidth() == i && view.getHeight() == i2) {
+            return;
         }
+        layoutParams.width = i;
+        layoutParams.height = i2;
+        view.requestLayout();
+        view.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_30));
+        view.layout(view.getLeft(), view.getTop(), view.getLeft() + i, view.getTop() + i2);
+    }
+
+    public final void E() {
+        if (this.P != null) {
+            Drawable drawable = this.b;
+            int i = ((drawable instanceof dv7) && ((dv7) drawable).l() && this.w == null && this.d == null && this.O == null) ? 2 : 0;
+            if (this.P.getLayerType() != i) {
+                this.P.setLayerType(i, null);
+            }
+        }
+    }
+
+    public final void F() {
+        if (this.e || this.c) {
+            if (this.w == null) {
+                qjd qjdVar = new qjd(getContext());
+                this.w = qjdVar;
+                qjdVar.n = new wka(this, (byte) 8);
+                if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
+                    qjd qjdVar2 = this.w;
+                    int measuredWidth = getMeasuredWidth();
+                    int measuredHeight = getMeasuredHeight();
+                    qjdVar2.getClass();
+                    this.H = qjd.a(measuredWidth, measuredHeight);
+                }
+            }
+            if (!this.J) {
+                this.w.b(true);
+            }
+        } else {
+            qjd qjdVar3 = this.w;
+            if (qjdVar3 != null) {
+                qjdVar3.b(false);
+                this.w = null;
+                this.H = 1.0f;
+                this.x = 0.0f;
+                this.y = 0.0f;
+            }
+        }
+        cn.g3(this.V);
+    }
+
+    public final void G(Canvas canvas) {
+        if (this.P != null && l8c.E1 && ol6.e(32)) {
+            if (this.O == null) {
+                h7b h7bVar = new h7b(1);
+                this.O = h7bVar;
+                h7bVar.g = -1;
+                h7bVar.c();
+            }
+            this.O.b(canvas, this.P);
+        }
+    }
+
+    public boolean H() {
+        return !(this instanceof ri1);
+    }
+
+    public boolean I() {
+        return !(this instanceof ri1);
+    }
+
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.a;
+        getWindowVisibleDisplayFrame(rect);
+        if (rect.bottom == 0 && rect.top == 0) {
+            return 0;
+        }
+        int max = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? cn.m : 0)) - cn.s1(rootView)) - (rect.bottom - rect.top));
+        this.f = max;
+        return max;
+    }
+
+    public void K() {
+        if (this.w != null) {
+            this.H = qjd.a(getMeasuredWidth(), getMeasuredHeight());
+        }
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.f = J();
+        Point point = cn.q;
+        post(new ad8((byte) 12, (Object) this, point.x > point.y));
+    }
+
+    public final void O(Drawable drawable) {
+        if (this.b == drawable) {
+            return;
+        }
+        if (this.P == null) {
+            f6b f6bVar = new f6b(this, getContext(), (byte) 0);
+            this.P = f6bVar;
+            addView(f6bVar, 0, mgf.c(-1.0f, -1));
+            g6b g6bVar = new g6b(this, getContext());
+            this.Q = g6bVar;
+            addView(g6bVar, 1, new FrameLayout.LayoutParams(0, 0, 51));
+            this.R = this.Q.a;
+            E();
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof dv7) {
+            ((dv7) drawable2).s(null);
+            ((dv7) this.b).r(null);
+        }
+        if (drawable instanceof dv7) {
+            dv7 dv7Var = (dv7) drawable;
+            dv7Var.t(this.P);
+            dv7Var.s(this.V);
+            dv7Var.r(this.R);
+        }
+        if (this.S) {
+            Drawable drawable3 = this.b;
+            if (drawable3 instanceof fc2) {
+                ((fc2) drawable3).g(this.P);
+            }
+        }
+        this.b = drawable;
+        if (this.S && (drawable instanceof fc2)) {
+            ((fc2) drawable).f(this.P);
+        }
+        if (this.S) {
+            Drawable drawable4 = this.b;
+            if (drawable4 instanceof dv7) {
+                ((dv7) drawable4).n();
+            }
+        }
+        if (this.S) {
+            Drawable drawable5 = this.b;
+            if (drawable5 instanceof dv7) {
+                ((dv7) drawable5).m();
+            }
+        }
+        M(this.b);
+        F();
+        this.P.invalidate();
+        E();
+    }
+
+    public boolean P() {
+        return !(this instanceof hna);
+    }
+
+    public Drawable getBackgroundImage() {
+        return this.b;
+    }
+
+    public int getBackgroundSizeY() {
+        return getMeasuredHeight() - (this.b instanceof fc2 ? this.I : 0);
+    }
+
+    public int getBackgroundTranslationY() {
+        Drawable drawable = this.b;
+        if (drawable instanceof dv7) {
+            return this.I;
+        }
+        if (drawable instanceof fc2) {
+            return this.I;
+        }
+        return 0;
+    }
+
+    public int getBottomPadding() {
+        return 0;
+    }
+
+    public int getHeightWithKeyboard() {
+        return getMeasuredHeight() + this.f;
+    }
+
+    public int getIndexAboveBackground() {
+        View childAt;
+        int i = 0;
+        while (i < getChildCount() && (childAt = getChildAt(i)) != null && (childAt == this.P || childAt == this.Q)) {
+            i++;
+        }
+        return i;
+    }
+
+    public int getKeyboardHeight() {
+        return this.f;
+    }
+
+    public Drawable getNewDrawable() {
+        return l8c.r0();
+    }
+
+    public boolean getNewDrawableMotion() {
+        return l8c.f0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.S = true;
+        Drawable drawable = this.b;
+        if (drawable instanceof dv7) {
+            ((dv7) drawable).s(this.V);
+            E();
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof fc2) {
+            ((fc2) drawable2).f(this.P);
+        }
+        Drawable drawable3 = this.b;
+        if (drawable3 instanceof dv7) {
+            ((dv7) drawable3).m();
+        }
+        Drawable drawable4 = this.d;
+        if (drawable4 instanceof fc2) {
+            ((fc2) drawable4).f(this.P);
+        }
+        Drawable drawable5 = this.d;
+        if (drawable5 instanceof dv7) {
+            ((dv7) drawable5).m();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.S = false;
+        Drawable drawable = this.b;
+        if (drawable instanceof dv7) {
+            ((dv7) drawable).s(null);
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof fc2) {
+            ((fc2) drawable2).g(this.P);
+        }
+        Drawable drawable3 = this.d;
+        if (drawable3 instanceof fc2) {
+            ((fc2) drawable3).g(this.P);
+        }
+        Drawable drawable4 = this.b;
+        if (drawable4 instanceof dv7) {
+            ((dv7) drawable4).n();
+        }
+        Drawable drawable5 = this.d;
+        if (drawable5 instanceof dv7) {
+            ((dv7) drawable5).n();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setBackgroundTranslation(int i) {
+        if (i != this.I) {
+            this.I = i;
+            f6b f6bVar = this.P;
+            if (f6bVar != null) {
+                f6bVar.invalidate();
+            }
+        }
+    }
+
+    public void setBottomClip(int i) {
+        if (i != this.h) {
+            this.h = i;
+            f6b f6bVar = this.P;
+            if (f6bVar != null) {
+                f6bVar.invalidate();
+            }
+        }
+    }
+
+    public void setDelegate(h6b h6bVar) {
+        this.n = h6bVar;
+    }
+
+    public void setEmojiKeyboardHeight(int i) {
+        if (this.M != i) {
+            this.M = i;
+            f6b f6bVar = this.P;
+            if (f6bVar != null) {
+                f6bVar.invalidate();
+            }
+        }
+    }
+
+    public void setOccupyStatusBar(boolean z) {
+        this.s = z;
+    }
+
+    public void setSkipBackgroundDrawing(boolean z) {
+        if (this.N != z) {
+            this.N = z;
+            f6b f6bVar = this.P;
+            if (f6bVar != null) {
+                f6bVar.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == getBackgroundImage() || super.verifyDrawable(drawable);
+    }
+
+    public void L() {
+    }
+
+    public void updateColors() {
+    }
+
+    public void M(Drawable drawable) {
+    }
+
+    @Override // e8c
+    public void addColorKeys(HashSet hashSet) {
     }
 }

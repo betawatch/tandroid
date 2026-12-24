@@ -1,270 +1,470 @@
 // default package
 
 import android.content.Context;
-import android.net.Uri;
-import java.io.IOException;
+import android.content.SharedPreferences;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yg2 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class yg2 {
+    public final c8 a;
+    public final c8 b;
+    public final c8 c;
+    public final c8 d;
+    public final c8 e;
+    public final wg2 f;
+    public final int g;
+    public o8 h;
+    public final xg2 i;
+    public long j;
+    public int k;
+    public int l;
+    public final FrameLayout m;
+    public final TextView n;
+    public boolean o;
 
-    public /* synthetic */ yg2(p30 p30Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
-        this.e = p30Var;
-        this.c = j;
-        this.d = z;
-        this.f = document;
-        this.b = runnable;
+    public yg2(Context context, int i, h09 h09Var, boolean z, final xg2 xg2Var, h8c h8cVar) {
+        final byte b = 1;
+        this.g = i;
+        this.i = xg2Var;
+        final byte b2 = 0;
+        wg2 wg2Var = new wg2(z ? R.drawable.popup_fixed_alert : 0, 0, h8cVar, context);
+        wg2Var.a0 = new Path();
+        this.f = wg2Var;
+        wg2Var.setFitItems(true);
+        if (h09Var != null) {
+            c8 c = t7.c(false, false, wg2Var, R.drawable.msg_arrow_back, xo6.M0(2131753710, null), false, h8cVar);
+            this.a = c;
+            c.setOnClickListener(new r90(h09Var, (byte) 1));
+        }
+        c8 c2 = t7.c(false, false, wg2Var, R.drawable.msg_tone_on, xo6.M0(2131744799, null), false, h8cVar);
+        this.b = c2;
+        c2.setOnClickListener(new View.OnClickListener(this) { // from class: ug2
+            public final /* synthetic */ yg2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                xg2 xg2Var2 = xg2Var;
+                yg2 yg2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        yg2Var.a();
+                        xg2Var2.w();
+                        break;
+                    case 1:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.l);
+                        break;
+                    case 2:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.k);
+                        break;
+                    case 3:
+                        yg2Var.a();
+                        xg2Var2.r();
+                        break;
+                    case 4:
+                        yg2Var.a();
+                        cn.g3(new mg2(xg2Var2, (byte) 1));
+                        break;
+                    default:
+                        xg2Var2.a();
+                        yg2Var.a();
+                        break;
+                }
+            }
+        });
+        c8 c3 = t7.c(false, false, wg2Var, R.drawable.msg_mute_1h, xo6.M0(2131747942, null), false, h8cVar);
+        this.d = c3;
+        c3.setOnClickListener(new View.OnClickListener(this) { // from class: ug2
+            public final /* synthetic */ yg2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                xg2 xg2Var2 = xg2Var;
+                yg2 yg2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        yg2Var.a();
+                        xg2Var2.w();
+                        break;
+                    case 1:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.l);
+                        break;
+                    case 2:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.k);
+                        break;
+                    case 3:
+                        yg2Var.a();
+                        xg2Var2.r();
+                        break;
+                    case 4:
+                        yg2Var.a();
+                        cn.g3(new mg2(xg2Var2, (byte) 1));
+                        break;
+                    default:
+                        xg2Var2.a();
+                        yg2Var.a();
+                        break;
+                }
+            }
+        });
+        c8 c4 = t7.c(false, false, wg2Var, R.drawable.msg_mute_1h, xo6.M0(2131747942, null), false, h8cVar);
+        this.e = c4;
+        final byte b3 = 2;
+        c4.setOnClickListener(new View.OnClickListener(this) { // from class: ug2
+            public final /* synthetic */ yg2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                xg2 xg2Var2 = xg2Var;
+                yg2 yg2Var = this.b;
+                switch (b32) {
+                    case 0:
+                        yg2Var.a();
+                        xg2Var2.w();
+                        break;
+                    case 1:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.l);
+                        break;
+                    case 2:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.k);
+                        break;
+                    case 3:
+                        yg2Var.a();
+                        xg2Var2.r();
+                        break;
+                    case 4:
+                        yg2Var.a();
+                        cn.g3(new mg2(xg2Var2, (byte) 1));
+                        break;
+                    default:
+                        xg2Var2.a();
+                        yg2Var.a();
+                        break;
+                }
+            }
+        });
+        t7.c(false, false, wg2Var, R.drawable.msg_mute_period, xo6.M0(2131747939, null), false, h8cVar).setOnClickListener(new vg2(this, context, h8cVar, i, xg2Var, (byte) 0));
+        final byte b4 = 3;
+        t7.c(false, false, wg2Var, R.drawable.msg_customize, xo6.M0(2131747479, null), false, h8cVar).setOnClickListener(new View.OnClickListener(this) { // from class: ug2
+            public final /* synthetic */ yg2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b4;
+                xg2 xg2Var2 = xg2Var;
+                yg2 yg2Var = this.b;
+                switch (b32) {
+                    case 0:
+                        yg2Var.a();
+                        xg2Var2.w();
+                        break;
+                    case 1:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.l);
+                        break;
+                    case 2:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.k);
+                        break;
+                    case 3:
+                        yg2Var.a();
+                        xg2Var2.r();
+                        break;
+                    case 4:
+                        yg2Var.a();
+                        cn.g3(new mg2(xg2Var2, (byte) 1));
+                        break;
+                    default:
+                        xg2Var2.a();
+                        yg2Var.a();
+                        break;
+                }
+            }
+        });
+        c8 c5 = t7.c(false, false, wg2Var, 0, "", false, h8cVar);
+        this.c = c5;
+        final byte b5 = 4;
+        c5.setOnClickListener(new View.OnClickListener(this) { // from class: ug2
+            public final /* synthetic */ yg2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b5;
+                xg2 xg2Var2 = xg2Var;
+                yg2 yg2Var = this.b;
+                switch (b32) {
+                    case 0:
+                        yg2Var.a();
+                        xg2Var2.w();
+                        break;
+                    case 1:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.l);
+                        break;
+                    case 2:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.k);
+                        break;
+                    case 3:
+                        yg2Var.a();
+                        xg2Var2.r();
+                        break;
+                    case 4:
+                        yg2Var.a();
+                        cn.g3(new mg2(xg2Var2, (byte) 1));
+                        break;
+                    default:
+                        xg2Var2.a();
+                        yg2Var.a();
+                        break;
+                }
+            }
+        });
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.m = frameLayout;
+        n9c.h(l8c.B8, h8cVar, frameLayout);
+        wg2Var.a(frameLayout, mgf.o(-1, 8));
+        TextView textView = new TextView(context);
+        this.n = textView;
+        textView.setPadding(cn.M(13.0f), cn.M(8.0f), cn.M(13.0f), cn.M(8.0f));
+        textView.setTextSize(1, 13.0f);
+        n9c.X(textView, l8c.y8, h8cVar);
+        frameLayout.setTag(R.id.fit_width_tag, 1);
+        textView.setTag(R.id.fit_width_tag, 1);
+        wg2Var.a(textView, mgf.o(-2, -2));
+        int i2 = l8c.C5;
+        l4a W = l8c.W(l8c.u0(i2, h8cVar), 0, 6);
+        j9c M = n9c.M(i2);
+        textView.setBackground(W);
+        n9c.j(textView, W, null, M, h8cVar);
+        final byte b6 = 5;
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: ug2
+            public final /* synthetic */ yg2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b6;
+                xg2 xg2Var2 = xg2Var;
+                yg2 yg2Var = this.b;
+                switch (b32) {
+                    case 0:
+                        yg2Var.a();
+                        xg2Var2.w();
+                        break;
+                    case 1:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.l);
+                        break;
+                    case 2:
+                        yg2Var.a();
+                        xg2Var2.x(yg2Var.k);
+                        break;
+                    case 3:
+                        yg2Var.a();
+                        xg2Var2.r();
+                        break;
+                    case 4:
+                        yg2Var.a();
+                        cn.g3(new mg2(xg2Var2, (byte) 1));
+                        break;
+                    default:
+                        xg2Var2.a();
+                        yg2Var.a();
+                        break;
+                }
+            }
+        });
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x007a, code lost:
-    
-        if (r3 == null) goto L21;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TLRPC.ChatFull N0;
-        TLRPC.UserFull userFull;
-        String str;
-        Exception exc;
-        j95 j95Var;
-        x95 s;
-        TLRPC.WallPaper wallPaper = null;
-        r3 = null;
-        SQLiteCursor sQLiteCursor = null;
-        r3 = null;
-        r3 = null;
-        j95 j95Var2 = null;
-        switch (this.a) {
-            case 0:
-                hh2 hh2Var = (hh2) this.e;
-                TLObject tLObject = (TLObject) this.f;
-                long j = this.c;
-                boolean z = this.d;
-                String str2 = (String) this.b;
-                if (tLObject instanceof TLRPC.Updates) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    int i = hh2Var.currentAccount;
-                    if (j >= 0) {
-                        userFull = pk7.u1(i).a2(j);
-                        N0 = null;
-                    } else {
-                        N0 = pk7.u1(i).N0(-j);
-                        userFull = null;
-                    }
-                    if (userFull != null) {
-                        wallPaper = userFull.wallpaper;
-                    } else if (N0 != null) {
-                        wallPaper = N0.wallpaper;
-                    }
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < updates.updates.size()) {
-                            if (updates.updates.get(i2) instanceof TL_update.TL_updateNewMessage) {
-                                TLRPC.MessageAction messageAction = ((TL_update.TL_updateNewMessage) updates.updates.get(i2)).message.action;
-                                if (messageAction instanceof TLRPC.TL_messageActionSetChatWallPaper) {
-                                    if (z) {
-                                        TLRPC.TL_messageActionSetChatWallPaper tL_messageActionSetChatWallPaper = (TLRPC.TL_messageActionSetChatWallPaper) messageAction;
-                                        tL_messageActionSetChatWallPaper.wallpaper.uploadingImage = str2;
-                                        if (wallPaper != null && (str = wallPaper.uploadingImage) != null && str.equals(str2)) {
-                                            tL_messageActionSetChatWallPaper.wallpaper.stripedThumb = wallPaper.stripedThumb;
-                                        }
-                                        if (userFull != null) {
-                                            TLRPC.WallPaper wallPaper2 = tL_messageActionSetChatWallPaper.wallpaper;
-                                            userFull.wallpaper = wallPaper2;
-                                            userFull.flags |= 16777216;
-                                            hh2Var.p(j, wallPaper2);
-                                            hh2Var.getMessagesStorage().p2(userFull, false);
-                                            xw7.f(hh2Var.currentAccount).k(70, Long.valueOf(j), userFull);
-                                        } else if (N0 != null) {
-                                            TLRPC.WallPaper wallPaper3 = tL_messageActionSetChatWallPaper.wallpaper;
-                                            N0.wallpaper = wallPaper3;
-                                            N0.flags2 |= 128;
-                                            hh2Var.p(j, wallPaper3);
-                                            hh2Var.getMessagesStorage().S1(N0, false);
-                                            xw7 f = xw7.f(hh2Var.currentAccount);
-                                            Boolean bool = Boolean.FALSE;
-                                            f.k(33, N0, 0, bool, bool);
-                                        }
-                                    }
-                                }
-                            }
-                            i2++;
-                        }
-                    }
-                    pk7.u1(hh2Var.currentAccount).a4(updates.updates, updates.users, updates.chats, false, updates.date);
-                    xw7.f(hh2Var.currentAccount).k(xw7.C5, new Object[0]);
-                    return;
-                }
-                return;
-            case 1:
-                s11.s((Context) this.e, Uri.parse((String) this.b), this.c == 0, this.d, (r11) this.f);
-                return;
-            case 2:
-                p30 p30Var = (p30) this.e;
-                long j2 = this.c;
-                boolean z2 = this.d;
-                TLRPC.Document document = (TLRPC.Document) this.f;
-                Runnable runnable = (Runnable) this.b;
-                HashSet hashSet = pk7.u1(p30Var.a).I1().b;
-                if (z2) {
-                    hashSet.add(Long.valueOf(j2));
-                } else {
-                    hashSet.remove(Long.valueOf(j2));
-                }
-                long e = znc.h(p30Var.a).e();
-                TLRPC.UserFull a2 = pk7.u1(p30Var.a).a2(e);
-                if (a2 != null) {
-                    if (z2) {
-                        a2.flags2 |= TLObject.FLAG_21;
-                        a2.saved_music = document;
-                    } else {
-                        TLRPC.Document document2 = a2.saved_music;
-                        if (document2 != null && document2.id == j2) {
-                            a2.flags2 &= -2097153;
-                            a2.saved_music = null;
-                        }
-                    }
-                    en7.a0(p30Var.a).p2(a2, true);
-                    xw7.f(p30Var.a).k(xw7.c4, Long.valueOf(e));
-                }
-                runnable.run();
-                return;
-            case 3:
-                y95 y95Var = (y95) this.e;
-                long j3 = this.c;
-                String str3 = (String) this.b;
-                boolean z3 = this.d;
-                cqc cqcVar = (cqc) this.f;
-                try {
-                    y95Var.f = null;
-                    Object obj = y95.g;
-                    synchronized (obj) {
-                        y95Var.c(j3);
-                        s = y95Var.s();
-                    }
-                    if (((LinkedHashMap) s.e).containsKey(str3)) {
-                        j95Var = y95Var.h(s, str3, j3);
-                        try {
-                            synchronized (obj) {
-                                y95Var.c(j3);
-                                if (z3) {
-                                    try {
-                                        s.a = ConnectionsManager.getInstance(y95Var.b).getCurrentTime();
-                                        if (y95Var.d.exists()) {
-                                            y95Var.w(s, new LinkedHashMap());
-                                        } else {
-                                            if (!y95Var.r().edit().putInt("lastUsageDate", s.a).commit()) {
-                                                throw new IOException("usage write");
-                                            }
-                                            bm.g3(new fp3((byte) 10));
-                                        }
-                                    } catch (Exception e2) {
-                                        y95Var.m(e2);
-                                    }
-                                }
-                            }
-                            j95Var2 = j95Var;
-                        } catch (Exception e3) {
-                            exc = e3;
-                            y95Var.m(exc);
-                            if (j95Var != null) {
-                                j95Var.close();
-                            }
-                            bm.g3(new ph7(y95Var, j95Var2, cqcVar, j3));
-                            return;
-                        }
-                    }
-                } catch (Exception e4) {
-                    exc = e4;
-                    j95Var = null;
-                }
-                bm.g3(new ph7(y95Var, j95Var2, cqcVar, j3));
-                return;
-            default:
-                en7 en7Var = (en7) this.e;
-                boolean z4 = this.d;
-                long j4 = this.c;
-                Integer[] numArr = (Integer[]) this.f;
-                CountDownLatch countDownLatch = (CountDownLatch) this.b;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = en7Var.b;
-                        if (z4) {
-                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT outbox_max FROM dialogs WHERE did = " + j4, new Object[0]);
-                            if (sQLiteCursor.next()) {
-                                numArr[0] = Integer.valueOf(sQLiteCursor.intValue(0));
-                            }
-                        } else {
-                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT last_mid, inbox_max FROM dialogs WHERE did = " + j4, new Object[0]);
-                            if (sQLiteCursor.next()) {
-                                int intValue = sQLiteCursor.intValue(0);
-                                int intValue2 = sQLiteCursor.intValue(1);
-                                if (intValue2 > intValue) {
-                                    numArr[0] = 0;
-                                } else {
-                                    numArr[0] = Integer.valueOf(intValue2);
-                                }
-                            }
-                        }
-                    } finally {
-                    }
-                } catch (Exception e5) {
-                    en7Var.p(e5, true);
-                    break;
-                }
-                sQLiteCursor.dispose();
-                countDownLatch.countDown();
-                return;
+    public static String b(int i) {
+        StringBuilder sb = new StringBuilder();
+        int i2 = i / 86400;
+        int i3 = i - (86400 * i2);
+        int i4 = i3 / 3600;
+        int i5 = (i3 - (i4 * 3600)) / 60;
+        if (i2 != 0) {
+            sb.append(i2);
+            sb.append(xo6.M0(2131745251, null));
+        }
+        if (i4 != 0) {
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
+            sb.append(i4);
+            sb.append(xo6.M0(2131745250, null));
+        }
+        if (i5 != 0) {
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
+            sb.append(i5);
+            sb.append(xo6.M0(2131745249, null));
+        }
+        return xo6.a0("MuteForButton", null, 2131747940, sb.toString());
+    }
+
+    public static void c(c8 c8Var, int i) {
+        int v0 = l8c.v0(null, i, false);
+        c8Var.c(i, i);
+        c8Var.i(0.1f, i);
+        if (c8Var.getTextView() == null || c8Var.getTextView().getCurrentTextColor() != v0) {
+            c8Var.d(v0, v0);
+            c8Var.setSelectorColor(l8c.q1(0.1f, v0));
         }
     }
 
-    public /* synthetic */ yg2(hh2 hh2Var, TLObject tLObject, long j, boolean z, String str, vc vcVar) {
-        this.e = hh2Var;
-        this.f = tLObject;
-        this.c = j;
-        this.d = z;
-        this.b = str;
+    public final void a() {
+        o8 o8Var = this.h;
+        if (o8Var != null) {
+            o8Var.d(true);
+            this.h.d(true);
+        }
+        this.i.dismiss();
+        this.j = System.currentTimeMillis();
     }
 
-    public /* synthetic */ yg2(y95 y95Var, long j, String str, boolean z, cqc cqcVar) {
-        this.e = y95Var;
-        this.c = j;
-        this.b = str;
-        this.d = z;
-        this.f = cqcVar;
+    public final void d(e eVar, View view, float f, float f2, boolean z) {
+        float measuredWidth;
+        float measuredHeight;
+        if (eVar.getFragmentView() != null) {
+            wg2 wg2Var = this.f;
+            o8 o8Var = new o8(wg2Var, -2, -2);
+            this.h = o8Var;
+            o8Var.e = true;
+            o8Var.c = (short) 220;
+            o8Var.setOutsideTouchable(true);
+            this.h.setClippingEnabled(true);
+            this.h.setAnimationStyle(R.style.PopupContextAnimation);
+            this.h.setFocusable(true);
+            wg2Var.measure(View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), TLObject.FLAG_31));
+            this.h.setInputMethodMode(2);
+            this.h.getContentView().setFocusableInTouchMode(true);
+            while (view != eVar.getFragmentView()) {
+                if (view.getParent() == null) {
+                    return;
+                }
+                f += view.getX();
+                f2 += view.getY();
+                view = (View) view.getParent();
+            }
+            if (z) {
+                measuredWidth = f - cn.O(8.0f);
+                measuredHeight = cn.O(16.0f);
+            } else {
+                measuredWidth = f - (wg2Var.getMeasuredWidth() / 2.0f);
+                measuredHeight = wg2Var.getMeasuredHeight() / 2.0f;
+            }
+            this.h.showAtLocation(eVar.getFragmentView(), 0, (int) measuredWidth, (int) (f2 - measuredHeight));
+            this.h.b();
+        }
     }
 
-    public /* synthetic */ yg2(en7 en7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = en7Var;
-        this.d = z;
-        this.c = j;
-        this.f = numArr;
-        this.b = countDownLatch;
-    }
-
-    public /* synthetic */ yg2(Context context, String str, long j, boolean z, r11 r11Var) {
-        this.e = context;
-        this.b = str;
-        this.c = j;
-        this.d = z;
-        this.f = r11Var;
+    public final void e(long j, long j2, HashSet hashSet) {
+        int i;
+        int i2;
+        int i3;
+        if (System.currentTimeMillis() - this.j < 200) {
+            cn.g3(new g60((Object) this, j, j2, (Object) hashSet, (byte) 1));
+            return;
+        }
+        int i4 = this.g;
+        boolean s2 = pq7.v1(i4).s2(j, j2, null);
+        c8 c8Var = this.c;
+        c8 c8Var2 = this.b;
+        if (s2) {
+            c8Var.k(xo6.M0(2131743294, null), R.drawable.msg_unmute, null);
+            i = l8c.r6;
+            c8Var2.setVisibility(8);
+        } else {
+            c8Var.k(xo6.M0(2131747937, null), R.drawable.msg_mute, null);
+            int i5 = l8c.k7;
+            c8Var2.setVisibility(0);
+            if (pq7.v1(i4).t2(j, j2)) {
+                c8Var2.k(xo6.M0(2131744801, null), R.drawable.msg_tone_off, null);
+            } else {
+                c8Var2.k(xo6.M0(2131744799, null), R.drawable.msg_tone_on, null);
+            }
+            i = i5;
+        }
+        if (this.o) {
+            this.a.setVisibility(8);
+        }
+        if (s2 || this.o) {
+            i2 = 0;
+            i3 = 0;
+        } else {
+            SharedPreferences sharedPreferences = pq7.v1(i4).c4;
+            i3 = sharedPreferences.getInt("last_selected_mute_until_time", 0);
+            i2 = sharedPreferences.getInt("last_selected_mute_until_time2", 0);
+        }
+        c8 c8Var3 = this.d;
+        if (i3 != 0) {
+            this.l = i3;
+            c8Var3.setVisibility(0);
+            c8Var3.getImageView().setImageDrawable(rdc.a(i3));
+            c8Var3.setText(b(i3));
+        } else {
+            c8Var3.setVisibility(8);
+        }
+        c8 c8Var4 = this.e;
+        if (i2 != 0) {
+            this.k = i2;
+            c8Var4.setVisibility(0);
+            c8Var4.getImageView().setImageDrawable(rdc.a(i2));
+            c8Var4.setText(b(i2));
+        } else {
+            c8Var4.setVisibility(8);
+        }
+        c(c8Var, i);
+        FrameLayout frameLayout = this.m;
+        TextView textView = this.n;
+        if (hashSet == null || hashSet.isEmpty()) {
+            frameLayout.setVisibility(8);
+            textView.setVisibility(8);
+        } else {
+            frameLayout.setVisibility(0);
+            textView.setVisibility(0);
+            textView.setText(cn.R2(xo6.G(hashSet.size(), "TopicNotificationsExceptions", new Object[0]), l8c.h6, 1, null, null));
+        }
     }
 }

@@ -1,126 +1,110 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xy7 implements im3, vd, a69 {
-    public final /* synthetic */ NotificationsCustomSettingsActivity a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class xy7 extends i01 {
+    public final gu1 k1;
+    public final ArrayList l1;
+    public boolean m1;
+    public FrameLayout n1;
+    public Integer o1;
 
-    public /* synthetic */ xy7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.a = notificationsCustomSettingsActivity;
-    }
-
-    @Override // im3
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // a69
-    public final void b(iz7 iz7Var) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.x.add(0, iz7Var);
-        notificationsCustomSettingsActivity.r0(true);
-    }
-
-    @Override // im3
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, scc sccVar) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.getClass();
-        int i3 = 0;
-        long j = ((dn7) arrayList.get(0)).a;
-        if (notificationsCustomSettingsActivity.s != 3) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("dialog_id", j);
-            bundle.putBoolean("exception", true);
-            b69 b69Var = new b69(bundle, notificationsCustomSettingsActivity.getResourceProvider());
-            b69Var.s = new xy7(notificationsCustomSettingsActivity);
-            notificationsCustomSettingsActivity.presentFragment(b69Var, true);
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xy7(Context context, h8c h8cVar, View... viewArr) {
+        super(1, h8cVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.l1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
         }
-        ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
-        if (arrayList2 != null) {
-            Iterator it = arrayList2.iterator();
-            while (it.hasNext()) {
-                if (((iz7) it.next()).d == j) {
-                    it.remove();
-                }
+        vy7 vy7Var = new vy7(this, context);
+        this.b = vy7Var;
+        gu1 gu1Var = new gu1((byte) 3, context, this);
+        this.k1 = gu1Var;
+        int i = this.v0;
+        gu1Var.setPadding(i, 0, i, cn.n);
+        vy7Var.addView(gu1Var, mgf.e(-1, -1, j38.D1));
+    }
+
+    @Override // i01
+    public final boolean A() {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    public final void A0(int i) {
+        this.o1 = Integer.valueOf(i);
+        o0(i);
+        F(i);
+        ((vy7) this.b).invalidate();
+    }
+
+    public final void B0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.n1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.n1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.n1.setClipToPadding(false);
+            this.b.addView(this.n1, mgf.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.n1.addView(linearLayout, mgf.e(-1, -2, 80));
+        gu1 gu1Var = this.k1;
+        int i = this.v0;
+        gu1Var.setPadding(i, 0, i, 0);
+        ((vy7) this.b).requestLayout();
+    }
+
+    @Override // i01
+    public final boolean C(MotionEvent motionEvent) {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    @Override // i01, android.app.Dialog
+    public final void onBackPressed() {
+        gu1 gu1Var = this.k1;
+        if (gu1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : gu1Var.getViewPages()) {
+            if (view != null) {
+                cn.x1(view);
             }
         }
-        ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
-        if (arrayList3 != null) {
-            Iterator it2 = arrayList3.iterator();
-            while (it2.hasNext()) {
-                if (((iz7) it2.next()).d == j) {
-                    it2.remove();
-                }
-            }
-        }
-        iz7 iz7Var = new iz7();
-        iz7Var.d = j;
-        iz7Var.e = true;
-        Boolean bool = notificationsCustomSettingsActivity.n;
-        if (bool != null && bool.booleanValue()) {
-            i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        iz7Var.c = i3;
-        ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
-        if (arrayList4 == null) {
-            arrayList4 = new ArrayList();
-            notificationsCustomSettingsActivity.x = arrayList4;
-        }
-        arrayList4.add(iz7Var);
-        notificationsCustomSettingsActivity.r0(true);
-        return true;
+        gu1Var.E(gu1Var.getCurrentPosition() - 1);
     }
 
-    @Override // im3
-    public final boolean t(om3 om3Var) {
-        return false;
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
-        int size = notificationsCustomSettingsActivity.x.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            iz7 iz7Var = (iz7) notificationsCustomSettingsActivity.x.get(i2);
-            if (notificationsCustomSettingsActivity.s == 3) {
-                edit.remove("stories_" + iz7Var.d);
-            } else {
-                edit.remove("notify2_" + iz7Var.d).remove("custom_" + iz7Var.d);
-            }
-            notificationsCustomSettingsActivity.getMessagesStorage().J1(iz7Var.d, 0L);
-            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().T.f(iz7Var.d);
-            if (dialog != null) {
-                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-            }
+    @Override // i01, android.app.Dialog
+    public final void show() {
+        if (!this.m1) {
+            this.m1 = true;
+            this.k1.setAdapter(new fr2(this, (byte) 3));
         }
-        edit.commit();
-        int size2 = notificationsCustomSettingsActivity.x.size();
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = notificationsCustomSettingsActivity.x;
-            if (i3 >= size2) {
-                arrayList.clear();
-                notificationsCustomSettingsActivity.y.clear();
-                notificationsCustomSettingsActivity.r0(true);
-                notificationsCustomSettingsActivity.getNotificationCenter().k(xw7.h0, new Object[0]);
-                return;
-            }
-            notificationsCustomSettingsActivity.getNotificationsController().c0(((iz7) arrayList.get(i3)).d, 0L, false);
-            i3++;
+        super.show();
+        Integer num = this.o1;
+        if (num != null) {
+            t0(num.intValue());
         }
     }
 
-    @Override // a69
-    public final void h() {
+    public final void z0(wy7 wy7Var) {
+        this.l1.add(wy7Var);
+        if (this.m1) {
+            gu1 gu1Var = this.k1;
+            gu1Var.D(false);
+            gu1Var.n(false);
+        }
     }
 }

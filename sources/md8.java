@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class md8 implements cqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oe8 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ md8(oe8 oe8Var, byte b) {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class md8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xd8 b;
+
+    public /* synthetic */ md8(xd8 xd8Var, byte b) {
         this.a = b;
-        this.b = oe8Var;
+        this.b = xd8Var;
     }
 
-    @Override // cqc
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        oe8 oe8Var = this.b;
+        xd8 xd8Var = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                ks1 ks1Var = oe8Var.J;
-                if (ks1Var != null) {
-                    ks1Var.E(num.intValue());
-                    break;
-                }
+                xd8Var.H1 = 0.0f;
+                xd8Var.F1.setAlpha(1.0f);
+                xd8Var.F1.setVisibility(8);
+                xd8Var.F1.k();
+                break;
+            case 1:
+                xd8Var.Z1.setTranslationY(0.0f);
                 break;
             default:
-                oe8Var.r = false;
-                oe8Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    oe8Var.B0();
-                    oe8Var.finishFragment();
-                    oe8Var.J0();
-                    break;
-                }
+                xd8Var.c2 = false;
+                xd8Var.Z1.setTranslationY(0.0f);
+                xd8Var.n0();
                 break;
         }
     }

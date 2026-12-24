@@ -1,78 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.text.InputFilter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class c64 extends pmc {
-    public final /* synthetic */ byte n3;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class c64 extends s8f {
+    public final b64 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c64(Context context, int i, int i2, boolean z, vpc vpcVar, aqc aqcVar, bqc bqcVar, k0c k0cVar, int i3, int i4) {
-        super(context, i, i2, z, vpcVar, aqcVar, bqcVar, k0cVar, i3, i4);
-        this.n3 = (byte) 4;
+    public c64(TextView textView) {
+        this.a = new b64(textView);
     }
 
-    @Override // bi9
-    public final boolean C1(View view) {
-        switch (this.n3) {
-            case 4:
-                if (view instanceof jfc) {
-                    jfc jfcVar = (jfc) view;
-                    if (jfcVar.K > 0.0f || jfcVar.N.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.C1(view);
+    @Override // s8f
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        return !(k44.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
+    }
+
+    @Override // s8f
+    public final void b(boolean z) {
+        if (k44.j != null) {
+            this.a.b(z);
         }
     }
 
-    @Override // bi9
-    public final Integer d1(int i) {
-        switch (this.n3) {
-            case 0:
-                ykc G = this.g3.G(i);
-                if (G != null && G.d == 2) {
-                    break;
-                } else {
-                    break;
-                }
-                break;
+    @Override // s8f
+    public final void c(boolean z) {
+        boolean z2 = k44.j != null;
+        b64 b64Var = this.a;
+        if (z2) {
+            b64Var.c(z);
+        } else {
+            b64Var.c = z;
         }
-        return super.d1(i);
-    }
-
-    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.n3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c64(Context context, int i, int i2, boolean z, vpc vpcVar, aqc aqcVar, bqc bqcVar, k0c k0cVar, byte b) {
-        super(context, i, i2, z, vpcVar, aqcVar, bqcVar, k0cVar);
-        this.n3 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c64(e eVar, vpc vpcVar, aqc aqcVar, bqc bqcVar) {
-        super(eVar, vpcVar, aqcVar, bqcVar);
-        this.n3 = (byte) 0;
     }
 }

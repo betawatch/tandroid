@@ -1,50 +1,88 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.o;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cu implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ tw7 c;
-    public final /* synthetic */ Object d;
+public final class cu extends oa {
+    public final /* synthetic */ du d;
 
-    public /* synthetic */ cu(tw7 tw7Var, Object obj, float f, byte b) {
-        this.a = b;
-        this.c = tw7Var;
-        this.d = obj;
-        this.b = f;
+    public cu(du duVar) {
+        this.d = duVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        tw7 tw7Var = this.c;
-        switch (b) {
-            case 0:
-                o oVar = (o) tw7Var;
-                g16 g16Var = (g16) obj;
-                oVar.i0.N.c(true, 0.0f);
-                g16Var.p = new gu(oVar, f, (byte) 0);
-                g16Var.c0();
-                break;
-            default:
-                MediaController mediaController = (MediaController) tw7Var;
-                fc7 fc7Var = (fc7) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(fc7Var)) {
-                        mediaController.f0(mediaController.v0, f);
-                    }
-                    mediaController.j0.g0();
-                    break;
-                }
-                break;
+    @Override // zo9
+    public final int b() {
+        return this.d.h.size();
+    }
+
+    @Override // zo9
+    public final int d(int i) {
+        ArrayList arrayList = this.d.h;
+        if (i < 0 || i >= arrayList.size()) {
+            return 0;
         }
+        return ((bu) arrayList.get(i)).a;
+    }
+
+    @Override // zo9
+    public final void t(vp9 vp9Var, int i) {
+        boolean z;
+        if (i < 0 || i >= this.d.h.size()) {
+            return;
+        }
+        bu buVar = (bu) this.d.h.get(i);
+        int i2 = i + 1;
+        int i3 = 0;
+        boolean z2 = i2 < this.d.h.size() && ((bu) this.d.h.get(i2)).a == buVar.a;
+        int i4 = vp9Var.f;
+        if (i4 == 0) {
+            ((xr5) vp9Var.a).setText(buVar.c);
+            return;
+        }
+        if (i4 == 2) {
+            s5c s5cVar = (s5c) vp9Var.a;
+            if (TextUtils.isEmpty(buVar.c)) {
+                s5cVar.setFixedSize(12);
+                s5cVar.setText(null);
+                return;
+            } else {
+                s5cVar.setFixedSize(0);
+                s5cVar.setText(buVar.c);
+                return;
+            }
+        }
+        if (i4 == 1) {
+            g5c g5cVar = (g5c) vp9Var.a;
+            byte b = buVar.d;
+            if (b == 1) {
+                z = this.d.d.keep_archived_unmuted;
+                g5cVar.setCheckBoxIcon(0);
+            } else if (b == 4) {
+                z = this.d.d.keep_archived_folders;
+                g5cVar.setCheckBoxIcon(0);
+            } else {
+                if (b != 7) {
+                    return;
+                }
+                du duVar = this.d;
+                boolean z3 = duVar.d.archive_and_mute_new_noncontact_peers;
+                if (!duVar.getUserConfig().p() && !this.d.getMessagesController().r4.a1.f) {
+                    i3 = R.drawable.permission_locked;
+                }
+                g5cVar.setCheckBoxIcon(i3);
+                z = z3;
+            }
+            g5cVar.f(buVar.c, z, z2);
+        }
+    }
+
+    @Override // zo9
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        du duVar = this.d;
+        return new eo9(i == 0 ? new xr5(duVar.getParentActivity()) : i == 1 ? new g5c(duVar.getParentActivity()) : new s5c(duVar.getParentActivity()));
     }
 }

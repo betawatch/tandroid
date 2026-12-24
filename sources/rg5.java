@@ -1,89 +1,87 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rg5 implements kyc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ f81 b;
+    public final /* synthetic */ f81 c;
+    public final /* synthetic */ xy7 d;
+    public final /* synthetic */ h8c e;
+    public final /* synthetic */ bh5 f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class rg5 extends FrameLayout implements h0c {
-    public mf0 a;
-    public xxa b;
-    public xxa c;
-    public ImageView d;
-    public ad0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
-
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        p0c.F1(imageView.getDrawable(), i2 & 620756991, true);
+    public /* synthetic */ rg5(f81 f81Var, f81 f81Var2, fh5 fh5Var, bh5 bh5Var, xy7 xy7Var, h8c h8cVar, qn4 qn4Var) {
+        this.b = f81Var;
+        this.c = f81Var2;
+        this.g = fh5Var;
+        this.f = bh5Var;
+        this.d = xy7Var;
+        this.e = h8cVar;
+        this.h = qn4Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.r) {
-            canvas2 = canvas;
-            canvas2.drawLine(wi6.a0 ? 0.0f : bm.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), TLObject.FLAG_30));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        int v0;
-        try {
-            this.h.setColor(p0c.v0(null, p0c.Pg, false));
-            if (this.d != null && this.c != null && (v0 = p0c.v0(null, this.n, false)) != this.s) {
-                this.s = v0;
-                a(this.n, v0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // kyc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        switch (b) {
+            case 0:
+                fh5 fh5Var = (fh5) obj3;
+                qn4 qn4Var = (qn4) obj2;
+                Boolean bool = (Boolean) obj;
+                f81 f81Var = this.b;
+                f81Var.setEnabled(false);
+                f81 f81Var2 = this.c;
+                f81Var2.setEnabled(false);
+                (bool.booleanValue() ? f81Var2 : f81Var).setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                xy7 xy7Var = this.d;
+                h8c h8cVar = this.e;
+                bh5 bh5Var = this.f;
+                fh5Var.e(bh5Var, booleanValue, new tg5(f81Var, f81Var2, xy7Var, h8cVar, qn4Var, bh5Var));
+                break;
+            default:
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                f81 f81Var3 = this.b;
+                f81Var3.setLoading(false);
+                f81 f81Var4 = this.c;
+                f81Var4.setLoading(false);
+                xy7 xy7Var2 = this.d;
+                if (str != null) {
+                    if (!zArr[0]) {
+                        d61.d0(str, xy7Var2.H, this.e);
+                        bh5 bh5Var2 = this.f;
+                        f81Var3.setEnabled(!bh5Var2.n && zArr2[0]);
+                        if (!bh5Var2.n && !bh5Var2.o) {
+                            z = true;
+                        }
+                        f81Var4.setEnabled(z);
+                        break;
+                    } else {
+                        d61.c0(str);
+                        break;
+                    }
+                } else {
+                    xy7Var2.dismiss();
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ rg5(f81 f81Var, f81 f81Var2, xy7 xy7Var, boolean[] zArr, h8c h8cVar, bh5 bh5Var, boolean[] zArr2) {
+        this.b = f81Var;
+        this.c = f81Var2;
+        this.d = xy7Var;
+        this.g = zArr;
+        this.e = h8cVar;
+        this.f = bh5Var;
+        this.h = zArr2;
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Build;
+import android.os.IBinder;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public abstract class r81 extends oa {
-    public final byte d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public abstract class r81 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public r81(int i) {
-        this.d = i;
-    }
-
-    public abstract void F();
-
-    @Override // gi9
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override // gi9
-    public final int d(int i) {
-        return ((z81) this.e.get(i)).a;
+    static {
+        a = Build.VERSION.SDK_INT >= 30 ? IBinder.getSuggestedMaxIpcSizeBytes() : 65536;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

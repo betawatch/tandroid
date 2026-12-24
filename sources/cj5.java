@@ -1,48 +1,11 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cj5 implements pu4, vd, l18 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pj5 b;
+public final class cj5 {
+    public final /* synthetic */ yl5 a;
 
-    public /* synthetic */ cj5(pj5 pj5Var, byte b) {
-        this.a = b;
-        this.b = pj5Var;
-    }
-
-    @Override // l18
-    public final bhd N1(View view, bhd bhdVar) {
-        int i = bm.J0(bhdVar, false).d;
-        pj5 pj5Var = this.b;
-        pj5Var.n0 = i;
-        m91 m91Var = pj5Var.G;
-        if (m91Var != null) {
-            m91Var.setPadding(0, 0, 0, i);
-        }
-        pj5Var.l0();
-        pj5Var.j0();
-        return bhd.b;
-    }
-
-    @Override // pu4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        byte b = this.a;
-        pj5 pj5Var = this.b;
-        switch (b) {
-            case 1:
-                pj5Var.t0();
-                break;
-            default:
-                pj5Var.finishFragment();
-                break;
-        }
+    public cj5(yl5 yl5Var) {
+        this.a = yl5Var;
     }
 }

@@ -1,105 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes3.dex */
-public final class iw9 extends sp9 implements h0c, pyb {
-    public final k0c n;
-    public final wq9 r;
-    public gw9 s;
-    public final ArrayList w;
-    public boolean x;
+public final class iw9 implements TextWatcher {
+    public final /* synthetic */ jw9 a;
 
-    public iw9(Context context, k0c k0cVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = k0cVar;
-        f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
-        wq9 wq9Var = new wq9(context, k0cVar);
-        this.r = wq9Var;
-        wq9Var.setPadding(bm.M(2.0f), bm.M(1.0f), bm.M(2.0f), bm.M(1.0f));
-        wq9Var.setAllowNewlines(false);
-        wq9Var.setInputType(147457);
-        wq9Var.setGravity(8388659);
-        wq9Var.setTextSize(1, Math.max(8, hqa.T0 - 2));
-        wq9Var.setTypeface(bm.r1("fonts/rmedium.ttf"));
-        wq9Var.setTextColorKey(p0c.xi);
-        wq9Var.setAccentHint(true);
-        wq9Var.setHint(wi6.M0(2131754005, null));
-        wq9Var.setListener(new hm8(this, (byte) 12));
-        wq9Var.setDelegate(new gh9((Object) this, (byte) 10));
-        addView(wq9Var, o6f.e(-1, -2, 51));
-        updateColors();
+    public iw9(jw9 jw9Var) {
+        this.a = jw9Var;
     }
 
-    @Override // h0c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.xi));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        gw9 gw9Var = this.s;
-        qyb textSelectionHelper = gw9Var != null ? ((os9) gw9Var).a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            j(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                azb azbVar = (azb) arrayList.get(i);
-                canvas.save();
-                canvas.translate(azbVar.getX(), azbVar.getY());
-                textSelectionHelper.Y(canvas, this, i);
-                canvas.restore();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        jw9 jw9Var = this.a;
+        if (jw9Var.c2 != null) {
+            jw9Var.c2 = null;
+            jw9Var.Z1.i(xo6.M0(2131754012, null), true, true);
+            suc sucVar = jw9Var.T1;
+            if (sucVar != null) {
+                sucVar.O(true);
             }
         }
-        super.dispatchDraw(canvas);
+        jw9Var.U0();
     }
 
-    public final void g() {
-        vl0 vl0Var;
-        gw9 gw9Var = this.s;
-        if (gw9Var == null || (vl0Var = this.a) == null) {
-            return;
-        }
-        long j = vl0Var.t;
-        TL_iv.RichText f = fx9.f(this.r.getText());
-        HashMap hashMap = ((os9) gw9Var).a.u3;
-        if (f == null || (f instanceof TL_iv.textEmpty)) {
-            hashMap.remove(Long.valueOf(j));
-        } else {
-            hashMap.put(Long.valueOf(j), f);
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    public vl0 getRow() {
-        return this.a;
-    }
-
-    @Override // pyb
-    public final void j(ArrayList arrayList) {
-        wq9 wq9Var = this.r;
-        Layout layout = wq9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new fw9(layout, wq9Var.getPaddingLeft() + wq9Var.getLeft(), wq9Var.getPaddingTop() + wq9Var.getTop(), (byte) 0));
-    }
-
-    @Override // h0c
-    public final void updateColors() {
-        wq9 wq9Var = this.r;
-        wq9Var.updateColors();
-        int i = p0c.xi;
-        k0c k0cVar = this.n;
-        wq9Var.setTextColor(p0c.u0(i, k0cVar));
-        wq9Var.setHintTextColor(p0c.p1(0.5f, p0c.u0(i, k0cVar)));
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

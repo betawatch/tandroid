@@ -1,87 +1,44 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class pd2 extends vd2 {
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ yd2 e;
+public final class pd2 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ yd2 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pd2(yd2 yd2Var, int i) {
-        this.e = yd2Var;
-        this.d = i;
+    public pd2(yd2 yd2Var, Context context) {
+        this.b = yd2Var;
+        this.a = context;
     }
 
-    @Override // vd2
-    public final void a() {
-        xb7 xb7Var;
-        ee2 ee2Var;
-        Rect bounds = getBounds();
-        float f = bounds.left;
-        float f2 = bounds.top;
-        float f3 = bounds.right;
-        float f4 = bounds.bottom;
-        RectF rectF = this.b;
-        rectF.set(f, f2, f3, f4);
-        this.c.rewind();
-        yd2 yd2Var = this.e;
-        int[] iArr = yd2Var.L2;
-        boolean z = this.d;
-        int i = iArr[z ? 1 : 0];
-        if (i == 3 || i == 4) {
-            this.c.addCircle(rectF.centerX(), rectF.centerY(), bm.M(iArr[z ? 1 : 0] == 3 ? 16.0f : 20.0f), Path.Direction.CW);
+    @Override // d6
+    public final void b(int i) {
+        yd2 yd2Var = this.b;
+        if (i == -1) {
+            yd2Var.finishFragment();
             return;
         }
-        if (i != 2) {
-            float M = i == 0 ? bm.M(6.0f) : 0.0f;
-            this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        fc7 fc7Var = yd2Var.T5;
-        boolean z2 = fc7Var != null && fc7Var.Y3();
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (!yd2Var.E2) {
-                if (i2 == (z2 ? 3 : 2)) {
-                    float[] fArr = yd2.ve;
-                    int i3 = i2 << 1;
-                    float M2 = bm.M(hqa.V0);
-                    fArr[i3 + 1] = M2;
-                    fArr[i3] = M2;
-                } else if (((yd2Var.F6 && yd2Var.L == null) || yd2Var.F) && (i2 == 2 || i2 == 3)) {
-                    float[] fArr2 = yd2.ve;
-                    int i4 = i2 << 1;
-                    int i5 = i4 + 1;
-                    float M3 = bm.M(yd2Var.F ? Math.min(5, hqa.V0) : hqa.V0);
-                    fArr2[i5] = M3;
-                    fArr2[i4] = M3;
+        if (i == 1) {
+            y4b y4bVar = yd2Var.r;
+            if (y4bVar == null || !y4bVar.y.f) {
+                String K = hh2.K(yd2Var.b0, false);
+                if (!yd2Var.Z || TextUtils.isEmpty(K)) {
+                    yd2Var.m0();
+                    return;
                 }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yd2Var.getResourceProvider(), this.a);
+                String M0 = xo6.M0(yd2Var.e0 ? 2131748338 : 2131748336, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                efVar.X = cn.W2(xo6.a0(null, null, yd2Var.e0 ? 2131748339 : 2131748337, yz6.o(yd2Var.getMessagesController().S2, "/", K, new StringBuilder())));
+                alertDialog$Builder.j(xo6.M0(2131751694, null), new af1(this, (byte) 24));
+                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                yd2Var.showDialog(efVar);
             }
-            float[] fArr3 = yd2.ve;
-            int i6 = i2 << 1;
-            fArr3[i6 + 1] = 0.0f;
-            fArr3[i6] = 0.0f;
         }
-        if (z2 || yd2Var.J || (xb7Var = yd2Var.L) != null || (xb7Var != null && ((ee2Var = yd2Var.x2) == null || !ee2Var.b))) {
-            this.c.addRoundRect(rectF, yd2.ve, Path.Direction.CW);
-        } else {
-            this.c.moveTo(rectF.left + bm.M(6.0f), rectF.top);
-            this.c.lineTo(rectF.left + bm.M(6.0f), (rectF.bottom - bm.M(6.0f)) - bm.M(5.0f));
-            RectF rectF2 = bm.P;
-            rectF2.set(rectF.left + bm.M(-7.0f), rectF.bottom - bm.M(23.0f), rectF.left + bm.M(6.0f), rectF.bottom);
-            this.c.arcTo(rectF2, 0.0f, 83.0f, false);
-            float f5 = rectF.right;
-            float[] fArr4 = yd2.ve;
-            float f6 = f5 - (fArr4[4] * 2.0f);
-            float f7 = rectF.bottom;
-            rectF2.set(f6, f7 - (fArr4[5] * 2.0f), f5, f7);
-            this.c.arcTo(rectF2, 90.0f, -90.0f, false);
-            this.c.lineTo(rectF.right, rectF.top);
-            this.c.close();
-        }
-        this.c.close();
     }
 }

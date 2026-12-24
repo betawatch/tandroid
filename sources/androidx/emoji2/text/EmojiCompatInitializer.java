@@ -7,22 +7,22 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public class EmojiCompatInitializer implements ow5 {
-    @Override // ow5
+public class EmojiCompatInitializer implements g26 {
+    @Override // g26
     public final List a() {
         return Collections.singletonList(ProcessLifecycleInitializer.class);
     }
 
-    @Override // ow5
+    @Override // g26
     public final Object b(Context context) {
-        ur4 ur4Var = new ur4(new x43(context, (byte) 2));
-        ur4Var.b = true;
-        if (i04.j == null) {
-            synchronized (i04.i) {
-                if (i04.j == null) {
-                    i04.j = new i04(ur4Var);
+        uw4 uw4Var = new uw4(new j73(context, (byte) 2));
+        uw4Var.b = true;
+        if (k44.j == null) {
+            synchronized (k44.i) {
+                if (k44.j == null) {
+                    k44.j = new k44(uw4Var);
                 }
             }
         }
@@ -32,15 +32,15 @@ public class EmojiCompatInitializer implements ow5 {
 
     public final void c(Context context) {
         Object obj;
-        b57 P = b57.P(context);
-        P.getClass();
-        synchronized (b57.h) {
-            obj = ((HashMap) P.b).get(ProcessLifecycleInitializer.class);
+        bb7 T = bb7.T(context);
+        T.getClass();
+        synchronized (bb7.h) {
+            obj = ((HashMap) T.b).get(ProcessLifecycleInitializer.class);
             if (obj == null) {
-                obj = P.C(ProcessLifecycleInitializer.class, new HashSet());
+                obj = T.x(ProcessLifecycleInitializer.class, new HashSet());
             }
         }
-        oa6 m = ((ma6) obj).m();
-        m.a(new j04(this, m));
+        pg6 m = ((ng6) obj).m();
+        m.a(new l44(this, m));
     }
 }

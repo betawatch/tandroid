@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cme implements m08 {
-    public static final cme a = new cme();
+public final class cme extends f73 {
+    public final fu7 b;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+    public cme(fu7 fu7Var) {
+        super((byte) 4);
+        this.b = fu7Var;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // f73
+    public final Object a(Object obj) {
+        e7g b = m7g.b();
+        fu7 fu7Var = this.b;
+        return new jff(fu7Var, (lyb) obj, b, new s8b(fu7Var.b()));
     }
 }

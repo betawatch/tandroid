@@ -1,57 +1,14 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class qp implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq b;
-
-    public /* synthetic */ qp(bq bqVar, byte b) {
-        this.a = b;
-        this.b = bqVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        bq bqVar = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                if ((bqVar.j0 & 1) != 0) {
-                    bqVar.j(0);
-                }
-                if ((bqVar.j0 & TLObject.FLAG_12) != 0) {
-                    bqVar.j(xw7.s1);
-                }
-                bqVar.i0 = false;
-                bqVar.j0 = 0;
-                break;
-            default:
-                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
-                swc swcVar = bqVar.H;
-                if (swcVar != null) {
-                    swcVar.b();
-                }
-                if (bqVar.J && (viewGroup = bqVar.K) != null) {
-                    WeakHashMap weakHashMap = cvc.a;
-                    if (viewGroup.isLaidOut()) {
-                        bqVar.E.setAlpha(0.0f);
-                        swc a = cvc.a(bqVar.E);
-                        a.a(1.0f);
-                        bqVar.H = a;
-                        a.d(new rp(this, b2));
-                        break;
-                    }
-                }
-                bqVar.E.setAlpha(1.0f);
-                bqVar.E.setVisibility(0);
-                break;
-        }
-    }
+public final class qp {
+    public static final ThreadLocal f = new ThreadLocal();
+    public bb7 d;
+    public final f5b a = new f5b(0);
+    public final ArrayList b = new ArrayList();
+    public final qb5 c = new qb5(this);
+    public boolean e = false;
 }

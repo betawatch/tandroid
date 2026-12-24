@@ -1,83 +1,162 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class te implements qz7, um0, mh9, gf6, cw2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+public final class te extends df {
+    public float k;
+    public ValueAnimator l;
+    public boolean m;
+    public final b1 n;
+    public final /* synthetic */ ef o;
 
-    public /* synthetic */ te(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public te(ef efVar) {
+        super(efVar);
+        this.o = efVar;
+        this.n = new b1(this, (byte) 11);
     }
 
-    @Override // cw2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        br8 br8Var = (br8) obj;
-        switch (b) {
-            case 7:
-                br8Var.e0(i);
-                break;
-            case 8:
-                br8Var.K(i);
-                break;
-            case 9:
-                br8Var.n0(i);
-                break;
-            default:
-                br8Var.I0(i);
-                break;
+    @Override // df
+    public final void c() {
+        this.m = false;
+        cn.r(this.n);
+        ValueAnimator valueAnimator = this.l;
+        if (valueAnimator != null) {
+            this.l = null;
+            valueAnimator.cancel();
         }
     }
 
-    @Override // qz7
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
-            default:
-                if (i == 0) {
-                    return wi6.M0(2131748200, null);
-                }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year != i2) {
-                    return wi6.D0().x0().format(epochMilli);
-                }
-                return wi6.D0().z0().format(epochMilli) + ", " + wi6.D0().v0().format(epochMilli);
+    @Override // df
+    public final ValueAnimator e() {
+        return r(0.0f);
+    }
+
+    @Override // df
+    public final View f() {
+        return this.o.b1;
+    }
+
+    @Override // df
+    public final float h() {
+        ef efVar = this.o;
+        Window window = efVar.getWindow();
+        return (!this.i || window == null) ? efVar.R0 : window.getAttributes().dimAmount;
+    }
+
+    @Override // df
+    public final View i() {
+        return this.o.b1;
+    }
+
+    @Override // df
+    public final void k(boolean z) {
+        if (z && this.m) {
+            b1 b1Var = this.n;
+            cn.r(b1Var);
+            cn.g3(b1Var);
         }
     }
 
-    @Override // gf6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        oq8 oq8Var = (oq8) obj;
-        switch (b) {
-            case 4:
-                oq8Var.g(i);
-                break;
-            default:
-                oq8Var.f(i);
-                break;
+    @Override // df
+    public final void n(int i) {
+        Window window = this.o.getWindow();
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.copyFrom(window.getAttributes());
+        layoutParams.width = i;
+        try {
+            window.setAttributes(layoutParams);
+        } catch (Throwable th) {
+            tk4.g(th, true);
         }
     }
 
-    @Override // um0
-    public final int m(k0c k0cVar, boolean z) {
-        return v7e.n(nf6.e(262144) ? 0.85f : 0.8f, p0c.u0(this.b, k0cVar), p0c.u0(p0c.X5, k0cVar));
+    @Override // df
+    public final void o(View view) {
+        ef efVar = this.o;
+        if (efVar.a <= 0) {
+            efVar.setContentView(view);
+            return;
+        }
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
+        layoutParams.gravity = 17;
+        efVar.setContentView(view, layoutParams);
     }
 
-    @Override // mh9
-    public final int run() {
-        return this.b;
+    @Override // df
+    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
+        ef efVar = this.o;
+        if (efVar.j0 == 3) {
+            layoutParams.width = -1;
+        } else {
+            if (efVar.Q0) {
+                layoutParams.dimAmount = efVar.R0;
+                layoutParams.flags |= 2;
+            } else {
+                layoutParams.dimAmount = 0.0f;
+                layoutParams.flags &= -3;
+            }
+            layoutParams.width = efVar.e();
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            layoutParams.layoutInDisplayCutoutMode = 0;
+        }
+        if (!z || i < 30) {
+            return;
+        }
+        this.i = true;
+        layoutParams.windowAnimations = R.style.DialogNoAnimation;
+        float f = (layoutParams.flags & 2) != 0 ? layoutParams.dimAmount : 0.0f;
+        this.k = f;
+        if (f > 0.0f) {
+            layoutParams.dimAmount = 0.0f;
+        }
+    }
+
+    @Override // df
+    public final void q() {
+        Window window = this.o.getWindow();
+        View peekDecorView = window != null ? window.peekDecorView() : null;
+        this.m = true;
+        b1 b1Var = this.n;
+        if (window != null && (window.getAttributes().flags & 131072) == 0 && (peekDecorView == null || !peekDecorView.hasWindowFocus())) {
+            cn.h3(b1Var, 500L);
+            return;
+        }
+        if (this.m) {
+            this.m = false;
+            cn.r(b1Var);
+            ValueAnimator r = r(this.k);
+            if (r != null) {
+                r.start();
+            }
+        }
+    }
+
+    public final ValueAnimator r(float f) {
+        Window window = this.o.getWindow();
+        if (window == null || this.k <= 0.0f) {
+            return null;
+        }
+        ValueAnimator valueAnimator = this.l;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = window.getAttributes().dimAmount;
+        se seVar = new se(this, new ValueAnimator[]{r7}, window, (byte) 0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        ofFloat.addUpdateListener(new f0(seVar, (byte) 6));
+        ofFloat.setDuration(220L).setInterpolator(m93.g);
+        this.l = ofFloat;
+        return ofFloat;
     }
 }

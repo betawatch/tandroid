@@ -1,40 +1,64 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ff8 implements View.OnLongClickListener {
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ff8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vg8 b;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public /* synthetic */ ff8(vg8 vg8Var, byte b) {
+    public /* synthetic */ ff8(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = vg8Var;
+        this.b = passcodeActivity;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        vg8 vg8Var = this.b;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                if (!vg8Var.p0(true)) {
-                    g16 I = g16.I(vg8Var.k0.w, vg8Var.c0, view);
-                    I.b(R.drawable.msg_edit, wi6.M0(2131748479, null), new cf8(vg8Var, (byte) 6), false);
-                    I.l(R.drawable.menu_delete_paid, wi6.M0(2131748478, null), new cf8(vg8Var, (byte) 7), vg8Var.l3 > 0);
-                    I.Y(5);
-                    I.l0 = true;
-                    I.c0();
-                    break;
-                } else {
+                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
+                passcodeActivity.V = true;
+                break;
+            case 1:
+                ln4 ln4Var = passcodeActivity.Z;
+                if (ln4Var != null) {
+                    cn.g3(ln4Var);
+                    passcodeActivity.Z = null;
+                }
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                dj6 dj6Var = passcodeActivity.Y;
+                if (dj6Var != null) {
+                    cn.g3(dj6Var);
+                    passcodeActivity.Y = null;
                     break;
                 }
+                break;
+            case 3:
+                cn.h3(new ff8(passcodeActivity, (byte) 4), passcodeActivity.y0() ? 150L : 1000L);
+                break;
+            case 4:
+                if (passcodeActivity.y0()) {
+                    for (ep2 ep2Var : passcodeActivity.n.f) {
+                        ep2Var.B(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
+            case 5:
+                passcodeActivity.V = false;
+                cn.V3(passcodeActivity.r, false);
+                break;
             default:
-                vg8Var.m0.j(vg8Var.p0(false));
+                passcodeActivity.F0();
                 break;
         }
-        return true;
     }
 }

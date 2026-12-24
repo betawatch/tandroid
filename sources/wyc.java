@@ -1,16 +1,42 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class wyc implements RendererCommon.RendererEvents {
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        bm.g3(new g4b((byte) 13));
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class wyc {
+    public final RectF e = new RectF();
+    public final vyc a = new vyc(0.0f);
+    public final vyc b = new vyc(0.0f);
+    public final vyc c = new vyc(0.0f);
+    public final vyc d = new vyc(0.0f);
+
+    public final boolean a(float f) {
+        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
+    public final boolean b(float f, float f2, float f3, float f4) {
+        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
+    }
+
+    public final void c(boolean z) {
+        this.a.c(z);
+        this.b.c(z);
+        this.c.c(z);
+        this.d.c(z);
+    }
+
+    public final void d(float f, float f2, float f3, float f4) {
+        this.a.d(f);
+        this.b.d(f2);
+        this.c.d(f3);
+        this.d.d(f4);
+    }
+
+    public final void e(float f, float f2, float f3, float f4) {
+        this.a.c = f;
+        this.b.c = f2;
+        this.c.c = f3;
+        this.d.c = f4;
     }
 }

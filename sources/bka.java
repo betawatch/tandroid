@@ -1,23 +1,31 @@
 // default package
 
-import android.view.View;
+import android.os.Build;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class bka implements View.OnClickListener {
-    public final /* synthetic */ jka a;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bka implements ha5, ga5 {
+    public final /* synthetic */ cka a;
 
-    public bka(jka jkaVar) {
-        this.a = jkaVar;
+    public /* synthetic */ bka(cka ckaVar) {
+        this.a = ckaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        fd9 fd9Var = this.a.j1;
-        if (fd9Var.b() || fd9Var.getAnimatedDrawable() == null) {
+    @Override // ha5
+    public final int i() {
+        return l8c.u0(l8c.X5, this.a.K0);
+    }
+
+    @Override // ga5
+    public final void l(int i) {
+        cka ckaVar = this.a;
+        qx3 qx3Var = ckaVar.f2;
+        if (Build.VERSION.SDK_INT < 31 || qx3Var == null) {
             return;
         }
-        fd9Var.getAnimatedDrawable().I(40);
-        fd9Var.d();
+        if (the.a(i, 4)) {
+            qx3Var.h(ckaVar.Y0.e());
+        }
+        qx3Var.e(ckaVar.h2, ckaVar.b.getWidth(), ckaVar.b.getHeight());
     }
 }

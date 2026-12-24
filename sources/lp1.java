@@ -1,52 +1,131 @@
 // default package
 
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_getParticipant;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lp1 implements dqc {
+public final /* synthetic */ class lp1 implements il9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ yx1 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ fi7 d;
 
-    public /* synthetic */ lp1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ lp1(yx1 yx1Var, boolean z, fi7 fi7Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = yx1Var;
+        this.c = z;
+        this.d = fi7Var;
     }
 
-    @Override // dqc
-    public final Object a(Object obj) {
+    @Override // il9
+    public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        byte b2 = 0;
+        fi7 fi7Var = this.d;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                zv1 zv1Var = (zv1) obj3;
-                View view = (View) obj2;
-                zv1Var.l6((URLSpan) obj, false, zv1Var.w5, view instanceof yd2 ? (yd2) view : null);
-                return Boolean.TRUE;
-            case 1:
-                return pr8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                final yx1 yx1Var = this.b;
+                yx1Var.getClass();
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != yx1Var.getUserConfig().e() && z) {
+                    final ArrayList arrayList = new ArrayList(1);
+                    arrayList.add(fi7Var);
+                    TLObject e2 = yx1Var.getMessagesController().e2(j);
+                    final ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(e2);
+                    final TLRPC.ChannelParticipant[] channelParticipantArr = new TLRPC.ChannelParticipant[1];
+                    TLMethod_channels_getParticipant tLMethod_channels_getParticipant = new TLMethod_channels_getParticipant();
+                    tLMethod_channels_getParticipant.channel = pq7.j1(yx1Var.e);
+                    tLMethod_channels_getParticipant.participant = pq7.n1(e2);
+                    final byte b3 = 0;
+                    yx1Var.getConnectionsManager().sendRequestTyped(tLMethod_channels_getParticipant, new oc(b2), new dyc() { // from class: kr1
+                        @Override // dyc
+                        public final void a(Object obj, Object obj2) {
+                            switch (b3) {
+                                case 0:
+                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
+                                    yx1 yx1Var2 = yx1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr2 = channelParticipantArr;
+                                    if (tL_channels_channelParticipant != null) {
+                                        yx1Var2.getMessagesController().o4(tL_channels_channelParticipant.users, false);
+                                        yx1Var2.getMessagesController().h4(tL_channels_channelParticipant.chats, false);
+                                        channelParticipantArr2[0] = tL_channels_channelParticipant.participant;
+                                    } else {
+                                        yx1Var2.getClass();
+                                    }
+                                    new bl3(yx1Var2, yx1Var2.e, arrayList, arrayList2, channelParticipantArr2, yx1Var2.h7, (int) yx1Var2.c(), yx1Var2.k4, true, new wd((byte) 10)).show();
+                                    break;
+                                default:
+                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
+                                    yx1 yx1Var3 = yx1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr;
+                                    if (tL_channels_channelParticipant2 != null) {
+                                        yx1Var3.getMessagesController().o4(tL_channels_channelParticipant2.users, false);
+                                        yx1Var3.getMessagesController().h4(tL_channels_channelParticipant2.chats, false);
+                                        channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
+                                    }
+                                    new bl3(yx1Var3, yx1Var3.e, arrayList, arrayList2, channelParticipantArr3, yx1Var3.h7, (int) yx1Var3.c(), yx1Var3.k4, true, new wd((byte) 10)).show();
+                                    break;
+                            }
+                        }
+                    });
+                    yx1Var.S5(true);
+                    break;
+                }
+                break;
             default:
-                o6b o6bVar = (o6b) obj3;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                ((cqc) obj2).a(starGift);
-                n5b n5bVar = o6bVar.W1.N;
-                for (l5b l5bVar : n5bVar.n) {
-                    if (l5bVar != null) {
-                        TL_stars.StarGift starGift2 = l5bVar.r;
-                        if (starGift2 == null) {
-                            starGift2 = null;
-                        }
-                        if (starGift2 == starGift) {
-                            l5bVar.c(true);
-                        }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    final yx1 yx1Var2 = this.b;
+                    if (j != yx1Var2.getUserConfig().e() && z) {
+                        final ArrayList arrayList3 = new ArrayList(1);
+                        arrayList3.add(fi7Var);
+                        TLObject e22 = yx1Var2.getMessagesController().e2(j);
+                        final ArrayList arrayList4 = new ArrayList(1);
+                        arrayList4.add(e22);
+                        final TLRPC.ChannelParticipant[] channelParticipantArr2 = new TLRPC.ChannelParticipant[1];
+                        TLMethod_channels_getParticipant tLMethod_channels_getParticipant2 = new TLMethod_channels_getParticipant();
+                        tLMethod_channels_getParticipant2.channel = pq7.j1(yx1Var2.e);
+                        tLMethod_channels_getParticipant2.participant = pq7.n1(e22);
+                        final byte b4 = 1;
+                        yx1Var2.getConnectionsManager().sendRequestTyped(tLMethod_channels_getParticipant2, new oc(b2), new dyc() { // from class: kr1
+                            @Override // dyc
+                            public final void a(Object obj, Object obj2) {
+                                switch (b4) {
+                                    case 0:
+                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
+                                        yx1 yx1Var22 = yx1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr22 = channelParticipantArr2;
+                                        if (tL_channels_channelParticipant != null) {
+                                            yx1Var22.getMessagesController().o4(tL_channels_channelParticipant.users, false);
+                                            yx1Var22.getMessagesController().h4(tL_channels_channelParticipant.chats, false);
+                                            channelParticipantArr22[0] = tL_channels_channelParticipant.participant;
+                                        } else {
+                                            yx1Var22.getClass();
+                                        }
+                                        new bl3(yx1Var22, yx1Var22.e, arrayList3, arrayList4, channelParticipantArr22, yx1Var22.h7, (int) yx1Var22.c(), yx1Var22.k4, true, new wd((byte) 10)).show();
+                                        break;
+                                    default:
+                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
+                                        yx1 yx1Var3 = yx1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr2;
+                                        if (tL_channels_channelParticipant2 != null) {
+                                            yx1Var3.getMessagesController().o4(tL_channels_channelParticipant2.users, false);
+                                            yx1Var3.getMessagesController().h4(tL_channels_channelParticipant2.chats, false);
+                                            channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
+                                        }
+                                        new bl3(yx1Var3, yx1Var3.e, arrayList3, arrayList4, channelParticipantArr3, yx1Var3.h7, (int) yx1Var3.c(), yx1Var3.k4, true, new wd((byte) 10)).show();
+                                        break;
+                                }
+                            }
+                        });
+                        yx1Var2.S5(true);
+                        break;
                     }
                 }
-                return new dv7((Object) o6bVar, (Object) starGift, (Object) new co9(n5bVar, starGift, (byte) 19), (byte) 9);
+                break;
         }
     }
 }

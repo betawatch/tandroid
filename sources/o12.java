@@ -1,150 +1,69 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final class o12 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u22 b;
+public final class o12 implements Runnable {
+    public final /* synthetic */ fi7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
+    public final /* synthetic */ fi7 d;
+    public final /* synthetic */ TLRPC.User e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ o12(u22 u22Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = u22Var;
+    public o12(ChatActivityEnterView chatActivityEnterView, fi7 fi7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, fi7 fi7Var2, TLRPC.User user) {
+        this.f = chatActivityEnterView;
+        this.a = fi7Var;
+        this.b = j;
+        this.c = keyboardButtonProto;
+        this.d = fi7Var2;
+        this.e = user;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.save();
-                canvas.clipRect(0.0f, this.b.Z2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        yx1 yx1Var = chatActivityEnterView.H3;
+        if (chatActivityEnterView.e2.J() > cn.M(20.0f) || chatActivityEnterView.Z0()) {
+            chatActivityEnterView.Q0(false);
+            cn.x1(chatActivityEnterView);
+            cn.h3(this, 150L);
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                u22 u22Var = this.b;
-                if (u22Var.L1.getAlpha() > 0.0f) {
-                    int top = u22Var.M1.getTop() + u22Var.o3.a;
-                    float f = u22Var.a3;
-                    if (f != 0.0f) {
-                        float f2 = top;
-                        if (f != f2 + f) {
-                            ValueAnimator valueAnimator = u22Var.b3;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                            }
-                            float f3 = u22Var.a3 - (f2 + u22Var.Z2);
-                            u22Var.Z2 = f3;
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
-                            u22Var.b3 = ofFloat;
-                            ofFloat.addUpdateListener(new a02(this, (byte) 2));
-                            u22Var.b3.setInterpolator(a73.f);
-                            u22Var.b3.setDuration(200L);
-                            u22Var.b3.start();
-                            u22Var.a3 = 0.0f;
-                            break;
-                        }
-                    }
+        if (yx1Var != null) {
+            int i = chatActivityEnterView.U;
+            long j = this.a.k.dialog_id;
+            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
+            String text = keyboardButtonProto.getText();
+            String url = keyboardButtonProto.getUrl();
+            boolean c = p1c.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+            fi7 fi7Var = this.d;
+            ind b = ind.b(i, j, this.b, text, url, c ? 1 : 0, fi7Var != null ? fi7Var.k.id : 0, yx1Var == null ? 0L : yx1Var.q7(), null, false, null, null, 0, false, false);
+            LaunchActivity launchActivity = LaunchActivity.O1;
+            if (launchActivity != null && launchActivity.P() != null && LaunchActivity.O1.P().l(b) != null) {
+                ds0 ds0Var = chatActivityEnterView.p0;
+                if (ds0Var != null) {
+                    ds0Var.setOpened(false);
+                    return;
                 }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 2:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                u22 u22Var = this.b;
-                i22 i22Var = u22Var.H1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = u22Var.p1;
-                if (i22Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(wi6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
-                } else {
-                    b52 b52Var = u22Var.v1;
-                    if (i22Var == b52Var) {
-                        accessibilityNodeInfo.setText(wi6.G(b52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
-                    } else {
-                        e32 e32Var = u22Var.r1;
-                        if (i22Var == e32Var) {
-                            accessibilityNodeInfo.setText(wi6.G(e32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
-                        }
-                    }
-                }
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                u22 u22Var = this.b;
-                if (u22Var.I0 && u22Var.J0 != 0) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), bm.M(36.0f) + (bm.M(80.0f) * Integer.bitCount(u22Var.J0))), TLObject.FLAG_30), i2);
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 1:
-                super.setAlpha(f);
-                invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationY(f);
-                this.b.H1.t();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+                return;
+            }
+            TLRPC.User user = this.e;
+            String H1 = user == null ? null : pq7.v1(chatActivityEnterView.U).H1(user.restriction_reason);
+            if (!TextUtils.isEmpty(H1)) {
+                pq7.v1(chatActivityEnterView.U);
+                pq7.k5(H1, yx1Var);
+            } else {
+                sz0 sz0Var = new sz0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
+                sz0Var.p0 = chatActivityEnterView.G3;
+                sz0Var.x(yx1Var, b);
+                sz0Var.show();
+            }
         }
     }
 }

@@ -1,48 +1,58 @@
 // default package
 
-import java.util.Iterator;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public final class f3a extends g3a implements Iterator {
-    public e3a a;
-    public boolean b = true;
-    public final /* synthetic */ h3a c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public final class f3a implements w6c {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ TL_iv.pageTableCell e;
 
-    public f3a(h3a h3aVar) {
-        this.c = h3aVar;
+    public f3a(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
-    @Override // g3a
-    public final void a(e3a e3aVar) {
-        e3a e3aVar2 = this.a;
-        if (e3aVar == e3aVar2) {
-            e3a e3aVar3 = e3aVar2.d;
-            this.a = e3aVar3;
-            this.b = e3aVar3 == null;
-        }
+    @Override // w6c, nw7
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (this.b) {
-            return this.c.a != null;
-        }
-        e3a e3aVar = this.a;
-        return (e3aVar == null || e3aVar.c == null) ? false : true;
+    @Override // w6c
+    public final Rect c() {
+        return null;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            this.b = false;
-            e3a e3aVar = this.c.a;
-            this.a = e3aVar;
-            return e3aVar;
-        }
-        e3a e3aVar2 = this.a;
-        e3a e3aVar3 = e3aVar2 != null ? e3aVar2.c : null;
-        this.a = e3aVar3;
-        return e3aVar3;
+    @Override // w6c
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // w6c
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override // w6c
+    public final CharSequence getText() {
+        return l3c.h(this.e);
+    }
+
+    @Override // w6c
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // w6c
+    public final int getY() {
+        return this.c;
     }
 }

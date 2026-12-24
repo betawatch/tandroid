@@ -1,154 +1,99 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zo3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ kp3 c;
-    public final /* synthetic */ ue3 d;
-    public final /* synthetic */ lp3 e;
-    public final /* synthetic */ rfc f;
-    public final /* synthetic */ boolean[] h;
+public final class zo3 extends xja {
+    public final /* synthetic */ oja[] i2;
+    public final /* synthetic */ gq3 j2;
 
-    public /* synthetic */ zo3(ArrayList arrayList, kp3 kp3Var, ue3 ue3Var, lp3 lp3Var, rfc rfcVar, boolean[] zArr) {
-        this.b = arrayList;
-        this.c = kp3Var;
-        this.d = ue3Var;
-        this.e = lp3Var;
-        this.f = rfcVar;
-        this.h = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zo3(gq3 gq3Var, gq3 gq3Var2, Activity activity, Integer num, h8c h8cVar, oja[] ojaVarArr) {
+        super(gq3Var2, activity, true, num, 0, h8cVar);
+        this.j2 = gq3Var;
+        this.i2 = ojaVarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                final boolean[] zArr = this.h;
-                final kp3 kp3Var = this.c;
-                final ue3 ue3Var = this.d;
-                final rfc rfcVar = this.f;
-                final ArrayList arrayList = this.b;
-                final lp3 lp3Var = this.e;
-                np3[] np3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (ue3Var != null) {
-                        np3 np3Var = (np3) ue3Var.b;
-                        final Runnable[] runnableArr = {null};
-                        if (!DictationAsr.S(np3Var) && !DictationAsr.N(np3Var) && !DictationAsr.m0(np3Var)) {
-                            gg7 gg7Var = new gg7(runnableArr, zArr, ue3Var, rfcVar, cq3.t(ue3Var.s()), new long[2]);
-                            runnableArr[0] = gg7Var;
-                            DictationAsr.p(gg7Var);
-                        }
-                        DictationAsr.O0(np3Var, false, new op3() { // from class: ep3
-                            @Override // op3
-                            public final void a(boolean z) {
-                                Runnable[] runnableArr2 = runnableArr;
-                                rfc rfcVar2 = rfcVar;
-                                boolean[] zArr2 = zArr;
-                                kp3 kp3Var2 = kp3Var;
-                                ue3 ue3Var2 = ue3Var;
-                                ArrayList arrayList2 = arrayList;
-                                lp3 lp3Var2 = lp3Var;
-                                np3[] np3VarArr2 = DictationAsr.a;
-                                Runnable runnable = runnableArr2[0];
-                                if (runnable != null) {
-                                    DictationAsr.t0(runnable);
-                                    runnableArr2[0] = null;
-                                    rfcVar2.b(false, null, 0L, 0L);
-                                }
-                                if (zArr2[0]) {
-                                    if (kp3Var2 != null) {
-                                        kp3Var2.close();
-                                    }
-                                } else {
-                                    if (z) {
-                                        new Thread(new zo3(arrayList2, kp3Var2, ue3Var2, lp3Var2, rfcVar2, zArr2), "DictationAsrFile").start();
-                                        return;
-                                    }
-                                    if (kp3Var2 != null) {
-                                        kp3Var2.close();
-                                    }
-                                    if (!DictationAsr.m0((np3) ue3Var2.b)) {
-                                        rfcVar2.a(null, null, true);
-                                        return;
-                                    }
-                                    String s = ue3Var2.s();
-                                    HashMap hashMap = tfc.V;
-                                    Integer num = rfcVar2.a;
-                                    hashMap.remove(num);
-                                    tfc.U.remove(num);
-                                    tfc.s(rfcVar2.b, s);
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        if (kp3Var != null) {
-                            kp3Var.close();
-                        }
-                        fc7 fc7Var = rfcVar.b;
-                        Integer valueOf = Integer.valueOf(tfc.v(fc7Var));
-                        int i = fc7Var.K1;
-                        tfc.q(valueOf);
-                        tfc.U.remove(valueOf);
-                        tfc.V.remove(valueOf);
-                        HashMap hashMap = tfc.R;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (l21.a) {
-                            zf4.b("local transcription of msg_id=" + fc7Var.i1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = fc7Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        tfc.u(fc7Var);
-                        xw7 f = xw7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(xw7.C1, fc7Var, null, null, bool, bool);
-                        break;
-                    }
-                } else if (kp3Var != null) {
-                    kp3Var.close();
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = this.b;
-                kp3 kp3Var2 = this.c;
-                ue3 ue3Var2 = this.d;
-                lp3 lp3Var2 = this.e;
-                rfc rfcVar2 = this.f;
-                boolean[] zArr2 = this.h;
-                try {
-                    DictationAsr.I0(arrayList2, kp3Var2, ue3Var2, lp3Var2, rfcVar2, zArr2, true);
-                    break;
-                } catch (Throwable th) {
-                    zf4.e("Dictation: tinyasr: transcription failed", th);
-                    if (kp3Var2 != null) {
-                        kp3Var2.close();
-                    }
-                    bm.g3(new yo3(zArr2, rfcVar2, (byte) 3));
-                }
+    @Override // xja
+    public final boolean E(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i;
+        if (tL_starGiftUnique == null) {
+            return true;
         }
+        i = ((e) this.j2).currentAccount;
+        return ygb.v(i, false).k(tL_starGiftUnique.id) == null || pq7.f1().getInt("statusgiftpage", 0) >= 2;
     }
 
-    public /* synthetic */ zo3(boolean[] zArr, kp3 kp3Var, ue3 ue3Var, rfc rfcVar, ArrayList arrayList, lp3 lp3Var) {
-        this.h = zArr;
-        this.c = kp3Var;
-        this.d = ue3Var;
-        this.f = rfcVar;
-        this.b = arrayList;
-        this.e = lp3Var;
+    @Override // xja
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        int i2;
+        int i3;
+        h8c h8cVar;
+        TLRPC.EmojiStatus emojiStatus;
+        oja[] ojaVarArr = this.i2;
+        gq3 gq3Var = this.j2;
+        if (l == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else if (tL_starGiftUnique != null) {
+            i = ((e) gq3Var).currentAccount;
+            TL_stars.SavedStarGift k = ygb.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && pq7.f1().getInt("statusgiftpage", 0) < 2) {
+                pq7.f1().edit().putInt("statusgiftpage", pq7.f1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) gq3Var).currentAccount;
+                i3 = ((e) gq3Var).currentAccount;
+                long e = hwc.h(i3).e();
+                h8cVar = ((e) gq3Var).resourceProvider;
+                meb mebVar = new meb(context, i2, e, h8cVar, null);
+                mebVar.n2(k, null);
+                mebVar.t2();
+                mebVar.show();
+                oja ojaVar = ojaVarArr[0];
+                if (ojaVar != null) {
+                    gq3Var.Q0 = null;
+                    ojaVar.dismiss();
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
+            emojiStatus = tL_inputEmojiStatusCollectible;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible.flags |= 1;
+                tL_inputEmojiStatusCollectible.until = num.intValue();
+                emojiStatus = tL_inputEmojiStatusCollectible;
+            }
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            emojiStatus = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                emojiStatus = tL_emojiStatus;
+            }
+        }
+        gq3Var.getMessagesController().A5(emojiStatus, tL_starGiftUnique);
+        if (l != null) {
+            ap apVar = gq3Var.J3;
+            pm9 pm9Var = new pm9();
+            long longValue = l.longValue();
+            pm9Var.g = longValue;
+            pm9Var.h = longValue;
+            apVar.a(pm9Var);
+        }
+        oja ojaVar2 = ojaVarArr[0];
+        if (ojaVar2 != null) {
+            gq3Var.Q0 = null;
+            ojaVar2.dismiss();
+        }
     }
 }

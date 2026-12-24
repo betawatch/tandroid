@@ -1,115 +1,311 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.text.TextUtils;
+import android.util.JsonReader;
+import android.util.Log;
+import com.google.android.gms.tasks.Tasks;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.ExecutionException;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes2.dex */
-public final class nr4 extends Drawable {
-    public final Drawable a;
-    private final Path b;
-    public boolean c = true;
-    public final Paint d;
-    public final Paint e;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes.dex */
+public final class nr4 {
+    public static final Pattern d = Pattern.compile("[0-9]+s");
+    public static final Charset e = Charset.forName("UTF-8");
+    public final Context a;
+    public final ne9 b;
+    public final wg1 c;
 
-    public nr4(Context context, int i, int i2) {
-        this.a = context.getResources().getDrawable(i);
-        if (i2 < 0) {
-            this.b = null;
-            this.d = null;
-            this.e = null;
+    public nr4(Context context, ne9 ne9Var) {
+        this.a = context;
+        this.b = ne9Var;
+        wg1 wg1Var = new wg1();
+        nu7 nu7Var = nu7.H;
+        if (nu7Var == null) {
+            Pattern pattern = oyc.b;
+            nu7Var = new nu7();
+            nu7.H = nu7Var;
+        }
+        oyc oycVar = oyc.c;
+        if (oycVar == null) {
+            oycVar = new oyc(nu7Var);
+            oyc.c = oycVar;
+        }
+        wg1Var.c = oycVar;
+        this.c = wg1Var;
+    }
+
+    public static URL a(String str) {
+        try {
+            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
+        } catch (MalformedURLException e2) {
+            throw new rr4(e2.getMessage());
+        }
+    }
+
+    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
+        InputStream errorStream = httpURLConnection.getErrorStream();
+        String str4 = null;
+        if (errorStream != null) {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
+            try {
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                    sb.append('\n');
+                }
+                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
+            } catch (IOException unused) {
+            } catch (Throwable th) {
+                try {
+                    bufferedReader.close();
+                } catch (IOException unused2) {
+                }
+                throw th;
+            }
+            try {
+                bufferedReader.close();
+            } catch (IOException unused3) {
+            }
+        }
+        if (TextUtils.isEmpty(str4)) {
             return;
         }
-        this.b = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        paint2.setStyle(Paint.Style.FILL);
-        int[] iArr = p0c.l8;
-        paint2.setColor(p0c.v0(null, iArr[i2 % iArr.length], false));
-        paint2.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
+        Log.w("Firebase-Installations", str4);
+        Log.w("Firebase-Installations", y50.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, TextUtils.isEmpty(str) ? "" : y50.i(", ", str)));
     }
 
-    public final int a(float f) {
-        return bm.Y1(f, getBounds().left, getBounds().right);
+    public static long d(String str) {
+        zkf.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        if (str == null || str.length() == 0) {
+            return 0L;
+        }
+        return Long.parseLong(str.substring(0, str.length() - 1));
     }
 
-    public final int b(float f) {
-        return bm.Y1(f, getBounds().top, getBounds().bottom);
+    public static sc0 e(HttpURLConnection httpURLConnection) {
+        InputStream inputStream = httpURLConnection.getInputStream();
+        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
+        byte b = (byte) (0 | 1);
+        jsonReader.beginObject();
+        long j = 0;
+        String str = null;
+        String str2 = null;
+        String str3 = null;
+        String str4 = null;
+        md0 md0Var = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            if (nextName.equals("name")) {
+                str2 = jsonReader.nextString();
+            } else if (nextName.equals("fid")) {
+                str3 = jsonReader.nextString();
+            } else if (nextName.equals("refreshToken")) {
+                str4 = jsonReader.nextString();
+            } else if (nextName.equals("authToken")) {
+                jsonReader.beginObject();
+                while (jsonReader.hasNext()) {
+                    String nextName2 = jsonReader.nextName();
+                    if (nextName2.equals("token")) {
+                        str = jsonReader.nextString();
+                    } else if (nextName2.equals("expiresIn")) {
+                        j = d(jsonReader.nextString());
+                        b = (byte) (b | 1);
+                    } else {
+                        jsonReader.skipValue();
+                    }
+                }
+                if (b != 1) {
+                    w5c.h("Missing required properties: tokenExpirationTimestamp");
+                    return null;
+                }
+                md0Var = new md0(str, j, 0);
+                jsonReader.endObject();
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        jsonReader.close();
+        inputStream.close();
+        return new sc0(str2, str3, str4, md0Var, 1);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Path path = this.b;
-        Drawable drawable = this.a;
-        if (path == null) {
-            drawable.setBounds(getBounds());
-            drawable.draw(canvas);
+    public static md0 f(HttpURLConnection httpURLConnection) {
+        InputStream inputStream = httpURLConnection.getInputStream();
+        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
+        byte b = (byte) (0 | 1);
+        jsonReader.beginObject();
+        long j = 0;
+        String str = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            if (nextName.equals("token")) {
+                str = jsonReader.nextString();
+            } else if (nextName.equals("expiresIn")) {
+                j = d(jsonReader.nextString());
+                b = (byte) (b | 1);
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        jsonReader.close();
+        inputStream.close();
+        if (b == 1) {
+            return new md0(str, j, 1);
+        }
+        w5c.h("Missing required properties: tokenExpirationTimestamp");
+        return null;
+    }
+
+    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("fid", str);
+            jSONObject.put("appId", str2);
+            jSONObject.put("authVersion", "FIS_v2");
+            jSONObject.put("sdkVersion", "a:19.1.2");
+            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
+        } catch (JSONException e2) {
+            vga.q(e2);
+        }
+    }
+
+    public static void h(HttpURLConnection httpURLConnection) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("sdkVersion", "a:19.1.2");
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("installation", jSONObject);
+            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
+        } catch (JSONException e2) {
+            vga.q(e2);
+        }
+    }
+
+    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
+        OutputStream outputStream = httpURLConnection.getOutputStream();
+        if (outputStream == null) {
+            wo6.o("Cannot send request to FIS servers. No OutputStream available.");
             return;
         }
-        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, xw7.d4);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        boolean z = this.c;
-        Paint paint = this.d;
-        if (z) {
-            this.b.rewind();
-            this.b.moveTo(a(0.4871f), b(0.6025f));
-            this.b.lineTo(a(0.8974f), b(0.6025f));
-            this.b.lineTo(a(1.0f), b(0.7564f));
-            this.b.lineTo(a(0.8974f), b(0.9102f));
-            this.b.lineTo(a(0.4871f), b(0.9102f));
-            this.b.close();
-            this.c = false;
-            paint.setStrokeWidth(bm.M(3.0f));
+        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
+        try {
+            gZIPOutputStream.write(bArr);
+        } finally {
+            try {
+                gZIPOutputStream.close();
+                outputStream.close();
+            } catch (IOException unused) {
+            }
         }
-        canvas.drawPath(this.b, paint);
-        canvas.drawPath(this.b, this.e);
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a0 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00b9 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final HttpURLConnection c(URL url, String str) {
+        PackageInfo c;
+        Signature[] signatureArr;
+        byte[] bArr;
+        MessageDigest messageDigest;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+            httpURLConnection.setConnectTimeout(10000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setReadTimeout(10000);
+            httpURLConnection.addRequestProperty("Content-Type", "application/json");
+            httpURLConnection.addRequestProperty("Accept", "application/json");
+            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
+            httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
+            Context context = this.a;
+            httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
+            cs5 cs5Var = (cs5) this.b.get();
+            if (cs5Var != null) {
+                try {
+                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((ch3) cs5Var).b()));
+                } catch (InterruptedException e2) {
+                    Thread.currentThread().interrupt();
+                    Log.w("ContentValues", "Failed to get heartbeats header", e2);
+                } catch (ExecutionException e3) {
+                    Log.w("ContentValues", "Failed to get heartbeats header", e3);
+                }
+            }
+            String str2 = null;
+            try {
+                c = lrd.a(context).c(64, context.getPackageName());
+                signatureArr = c.signatures;
+            } catch (PackageManager.NameNotFoundException e4) {
+                Log.e("ContentValues", "No such package: " + context.getPackageName(), e4);
+            }
+            if (signatureArr != null && signatureArr.length == 1) {
+                int i = 0;
+                while (true) {
+                    if (i >= 2) {
+                        messageDigest = null;
+                        break;
+                    }
+                    try {
+                        messageDigest = MessageDigest.getInstance("SHA1");
+                    } catch (NoSuchAlgorithmException unused) {
+                    }
+                    if (messageDigest != null) {
+                        break;
+                    }
+                    i++;
+                }
+                if (messageDigest != null) {
+                    bArr = messageDigest.digest(c.signatures[0].toByteArray());
+                    if (bArr != null) {
+                        Log.e("ContentValues", "Could not get fingerprint hash for package: " + context.getPackageName());
+                    } else {
+                        int length = bArr.length;
+                        StringBuilder sb = new StringBuilder(length << 1);
+                        for (int i2 = 0; i2 < length; i2++) {
+                            char[] cArr = y2e.a;
+                            sb.append(cArr[(bArr[i2] & 240) >>> 4]);
+                            sb.append(cArr[bArr[i2] & 15]);
+                        }
+                        str2 = sb.toString();
+                    }
+                    httpURLConnection.addRequestProperty("X-Android-Cert", str2);
+                    httpURLConnection.addRequestProperty("x-goog-api-key", str);
+                    return httpURLConnection;
+                }
+            }
+            bArr = null;
+            if (bArr != null) {
+            }
+            httpURLConnection.addRequestProperty("X-Android-Cert", str2);
+            httpURLConnection.addRequestProperty("x-goog-api-key", str);
+            return httpURLConnection;
+        } catch (IOException unused2) {
+            throw new rr4("Firebase Installations Service is unavailable. Please try again later.");
+        }
     }
 }

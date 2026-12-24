@@ -1,61 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.HashMap;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes2.dex */
-public abstract class xkc {
-    public final int a;
+public final /* synthetic */ class xkc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jlc b;
 
-    public xkc() {
-        int i = ykc.K;
-        ykc.K = i + 1;
-        this.a = i;
+    public /* synthetic */ xkc(jlc jlcVar, byte b) {
+        this.a = b;
+        this.b = jlcVar;
     }
 
-    public static void h(xkc xkcVar) {
-        if (ykc.M == null) {
-            ykc.M = new HashMap();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jlc jlcVar = this.b;
+        switch (b) {
+            case 0:
+                jlcVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jlcVar.d0 = floatValue;
+                b9c b9cVar = jlcVar.V;
+                b9cVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                b9cVar.setAlpha(floatValue);
+                b9cVar.setTranslationY((1.0f - floatValue) * (-cn.M(8.0f)));
+                jlcVar.b(floatValue);
+                int M = cn.M(100.0f) + cn.m + ((int) (cn.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) jlcVar.r.getLayoutParams()).topMargin = M;
+                View view = jlcVar.I;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                jlcVar.h.requestLayout();
+                break;
+            default:
+                jlcVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        if (ykc.L == null) {
-            ykc.L = new LongSparseArray();
-        }
-        Class<?> cls = xkcVar.getClass();
-        if (ykc.M.containsKey(cls)) {
-            return;
-        }
-        ykc.M.put(cls, xkcVar);
-        ykc.L.put(xkcVar.a, xkcVar);
-    }
-
-    public boolean c(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.K(ykcVar2);
-    }
-
-    public View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        o5 o5Var = new o5(i, k0cVar, context);
-        o5Var.setLayoutParams(o6f.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(ykc ykcVar, ykc ykcVar2) {
-        return ykcVar.L(ykcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof ru9);
-    }
-
-    public boolean g() {
-        return this instanceof c32;
-    }
-
-    public void a(bi9 bi9Var, View view, ykc ykcVar) {
-    }
-
-    public void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
     }
 }

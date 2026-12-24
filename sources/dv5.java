@@ -1,52 +1,51 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
-/* loaded from: classes.dex */
-public abstract class dv5 extends ev5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* loaded from: classes3.dex */
+public abstract class dv5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
 
-    public dv5(int i) {
-        uae.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public dv5(Context context) {
+        super(context);
+        this.a = yxa.o() == 2;
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
-    }
-
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof fv5) {
-                this.b = ((fv5) collection).i(this.b, this.a);
-                return;
-            }
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
         }
-        Iterator it = iterable.iterator();
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
         while (it.hasNext()) {
-            a(it.next());
+            ((View) it.next()).invalidate();
+        }
+        hashSet.clear();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = ev5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }
